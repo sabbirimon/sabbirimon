@@ -35,6 +35,7 @@
 .learning-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .learning-card { --ink: #8af0cf; display: flex; flex-direction: column; border: 1px solid #385448; border-radius: .9rem; overflow: hidden; background: #141e31; }
 .ai-card { --ink: #c1adff; border-color: #4a425f; }
+.ai-eng-card { --ink: #9fe4ff; border-color: #3d4a63; }
 .signal-card { --ink: #ffc790; border-color: #5c4938; }
 .course-copy { padding: clamp(1rem, 2.5vw, 1.75rem); display: flex; flex-direction: column; flex: 1; align-items: start; }
 .course-copy small { font: 600 .8rem/1.5 var(--studio-mono); color: var(--ink); }
@@ -308,6 +309,23 @@ body[data-weather="heavy-snow"] { --weather-glaze:#c5d5ee2e; }
 .quiz-dialog label { display:flex; gap:.7rem; align-items:center; cursor:pointer; padding:.7rem; min-height:44px; background:#1c3047; border:1px solid #586e85; margin:.45rem 0; }
 .quiz-dialog label:has(:checked) { background:#244e4a; border-color:#91efd3; }
 .quiz-dialog [role=status] { color:#c1f0df; line-height:1.55; margin-bottom:1rem; }
+/* The explanation a wrong answer gets. The colour is never the only
+   signal: the text names the right answer and the options are labelled
+   with a word as well as a colour. */
+.quiz-dialog [role=status][data-result="correct"] { color:#a9f0d4; }
+.quiz-dialog [role=status][data-result="incorrect"] { color:#ffc0c8; }
+.quiz-dialog [role=status] strong { display:block; margin-block-end:.3rem; font:750 1rem/1.5 var(--reading); }
+.quiz-dialog [role=status][data-result="correct"] strong { color:#7ee2b8; }
+.quiz-dialog [role=status][data-result="incorrect"] strong { color:#ff9aa4; }
+.quiz-dialog label[data-result="correct"] { background:#14312b; border-color:#7ee2b8; }
+.quiz-dialog label[data-result="expected"] { background:#2c2718; border-color:#ffd166; }
+.quiz-dialog label[data-result="incorrect"] { background:#351d26; border-color:#ff9aa4; }
+.quiz-dialog label[data-result="correct"]::after,
+.quiz-dialog label[data-result="expected"]::after,
+.quiz-dialog label[data-result="incorrect"]::after { margin-inline-start:auto; font:750 .7rem/1 system-ui,sans-serif; letter-spacing:.05em; text-transform:uppercase; }
+.quiz-dialog label[data-result="correct"]::after { content:"Your answer"; color:#7ee2b8; }
+.quiz-dialog label[data-result="expected"]::after { content:"Correct answer"; color:#ffd166; }
+.quiz-dialog label[data-result="incorrect"]::after { content:"Your answer"; color:#ff9aa4; }
 .quiz-dialog button:disabled { opacity:.6; }
 .catalog-page { margin:0; background:#0b1322; color:#e3ebf5; font:1rem/1.55 system-ui,sans-serif; }
 .catalog-page main,.catalog-page header { max-width:76rem; margin:auto; padding:1.5rem clamp(1rem,4vw,3rem); }
@@ -373,6 +391,11 @@ html[data-title-face=sprite] .world-home h2[data-pixel-display]>.pixel-display {
 .results-grid h2 { color:var(--studio-mint); margin:0; }
 .results-grid progress { width:100%; height:.8rem; accent-color:var(--studio-mint); }
 .results-grid details { margin:1rem 0; }
+.results-export { padding:1.25rem; margin-block:1.5rem; border:1px solid var(--line); border-left:4px solid var(--studio-mint); background:#132137; }
+.results-export h2 { margin:0 0 .35rem; color:var(--studio-mint); font-size:1.05rem; }
+.results-export p { margin:.35rem 0; }
+.results-export-actions { display:flex; flex-wrap:wrap; gap:.6rem; }
+.results-export-note { min-height:1.2em; color:var(--gold); }
 .score-scroll { overflow-x:auto; margin:1.4rem 0; }
 .score-scroll table { border-collapse:collapse; width:100%; }
 .score-scroll th,.score-scroll td { padding:.6rem; text-align:start; border-bottom:1px solid var(--line); }

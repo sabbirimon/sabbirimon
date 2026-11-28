@@ -1,0 +1,1235 @@
+{
+  "track": "java",
+  "source": "Original for this site, topic list from the w3schools reference",
+  "exercises": [
+    {
+      "id": "java-01-hello-world",
+      "language": "java",
+      "chapter": "Java · Basics",
+      "title": "Write the first class",
+      "xp": 15,
+      "brief": "Every Java program has a class and a main method that starts it. Write a class called Main with a public static void main method that prints \"Hello World\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write the first class\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "Main",
+        "main",
+        "public",
+        "static",
+        "void",
+        "System.out.println"
+      ],
+      "mustMatch": [
+        "public\\s+static\\s+void\\s+main\\s*\\(",
+        "System\\.out\\.println\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "Main": "the word Main",
+        "main": "the word main",
+        "public": "the word public",
+        "static": "the word static",
+        "void": "the word void",
+        "System.out.println": "the word System.out.println",
+        "public\\s+static\\s+void\\s+main\\s*\\(": "the code that does the task",
+        "System\\.out\\.println\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-02-variables",
+      "language": "java",
+      "chapter": "Java · Basics",
+      "title": "Java Variables",
+      "xp": 15,
+      "brief": "A variable is declared with its type and its name. Declare an int named age holding 30 and a String named name holding \"Sara\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Declare variables\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "int",
+        "age",
+        "String",
+        "name"
+      ],
+      "mustMatch": [
+        "int\\s+age\\s*=\\s*30",
+        "String\\s+name\\s*="
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "int": "the word int",
+        "age": "the word age",
+        "String": "the word String",
+        "name": "the word name",
+        "int\\s+age\\s*=\\s*30": "the code that does the task",
+        "String\\s+name\\s*=": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-03-constants",
+      "language": "java",
+      "chapter": "Java · Basics",
+      "title": "Declare a constant",
+      "xp": 15,
+      "brief": "A constant is declared final and is written in capitals. Declare a final int named MAX holding 100.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Declare a constant\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "final",
+        "MAX",
+        "int"
+      ],
+      "mustMatch": [
+        "final\\s+int\\s+MAX\\s*=\\s*100"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "final": "the word final",
+        "MAX": "the word MAX",
+        "int": "the word int",
+        "final\\s+int\\s+MAX\\s*=\\s*100": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-04-primitive-types",
+      "language": "java",
+      "chapter": "Java · Basics",
+      "title": "Primitive types",
+      "xp": 15,
+      "brief": "Java has small primitive types as well as the big int. Declare a byte named b holding 7 and a double named d holding 2.5.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Use the primitive types\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "byte",
+        "b",
+        "double",
+        "d"
+      ],
+      "mustMatch": [
+        "byte\\s+b\\s*=\\s*7",
+        "double\\s+d\\s*=\\s*2\\.5"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "byte": "the word byte",
+        "b": "the word b",
+        "double": "the word double",
+        "d": "the word d",
+        "byte\\s+b\\s*=\\s*7": "the code that does the task",
+        "double\\s+d\\s*=\\s*2\\.5": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-05-type-casting",
+      "language": "java",
+      "chapter": "Java · Basics",
+      "title": "Type casting",
+      "xp": 20,
+      "brief": "A cast changes a value from one type to another. Write a double named price holding 19.99 and cast it into an int named whole.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Cast between types\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "double",
+        "price",
+        "int",
+        "whole"
+      ],
+      "mustMatch": [
+        "\\(int\\)\\s*price"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "double": "the word double",
+        "price": "the word price",
+        "int": "the word int",
+        "whole": "the word whole",
+        "\\(int\\)\\s*price": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-06-if-statement",
+      "language": "java",
+      "chapter": "Java · Control flow",
+      "title": "Branch on a condition",
+      "xp": 20,
+      "brief": "An if statement runs its block only when the condition holds. Write an if that checks whether an int named score is at least 50 and prints \"Pass\" when it is.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Branch on a condition\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "if",
+        "score",
+        "Pass"
+      ],
+      "mustMatch": [
+        "if\\s*\\(",
+        "System\\.out\\.println\\s*\\(\\s*\"Pass\""
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "if": "the word if",
+        "score": "the word score",
+        "Pass": "the word Pass",
+        "if\\s*\\(": "the code that does the task",
+        "System\\.out\\.println\\s*\\(\\s*\"Pass\"": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-07-else-branch",
+      "language": "java",
+      "chapter": "Java · Control flow",
+      "title": "Else branch",
+      "xp": 20,
+      "brief": "An else runs when the if condition does not hold. Write an if that prints \"Pass\" when score is at least 50 and an else that prints \"Fail\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Add the other branch\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "if",
+        "else",
+        "Fail"
+      ],
+      "mustMatch": [
+        "else\\s*\\{"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "if": "the word if",
+        "else": "the word else",
+        "Fail": "the word Fail",
+        "else\\s*\\{": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-08-switch",
+      "language": "java",
+      "chapter": "Java · Control flow",
+      "title": "The switch statement in Java",
+      "xp": 20,
+      "brief": "A switch sends one value down to a matching case. Write a switch on an int named day with a case 1 that prints \"Monday\" and a default that prints \"Unknown\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Choose with a switch\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "switch",
+        "case",
+        "default"
+      ],
+      "mustMatch": [
+        "switch\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "switch": "the word switch",
+        "case": "the word case",
+        "default": "the word default",
+        "switch\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-09-while-loop",
+      "language": "java",
+      "chapter": "Java · Loops",
+      "title": "While loop",
+      "xp": 20,
+      "brief": "A while loop runs as long as its condition holds. Write a while loop that counts an int named i from 1 up to 5.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Repeat with a while loop\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "while",
+        "i"
+      ],
+      "mustMatch": [
+        "while\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "while": "the word while",
+        "i": "the word i",
+        "while\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-10-for-loop",
+      "language": "java",
+      "chapter": "Java · Loops",
+      "title": "For loop",
+      "xp": 20,
+      "brief": "A for loop has the start, the condition and the step together. Write a for loop that prints the numbers from 1 to 5.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Repeat with a for loop\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "for"
+      ],
+      "mustMatch": [
+        "for\\s*\\(\\s*int\\s+\\w+\\s*=\\s*1"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "for": "the word for",
+        "for\\s*\\(\\s*int\\s+\\w+\\s*=\\s*1": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-11-for-each-loop",
+      "language": "java",
+      "chapter": "Java · Loops",
+      "title": "Walk through an array",
+      "xp": 20,
+      "brief": "A for-each loop walks through the items of an array or a list. Write a for-each loop over a String[] named names that prints each name.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Walk through an array\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "for",
+        "names"
+      ],
+      "mustMatch": [
+        "for\\s*\\(\\s*(String|int|var)\\s+\\w+\\s*:\\s*\\w+\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "for": "the word for",
+        "names": "the word names",
+        "for\\s*\\(\\s*(String|int|var)\\s+\\w+\\s*:\\s*\\w+\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-12-array",
+      "language": "java",
+      "chapter": "Java · Arrays and lists",
+      "title": "Arrays in Java",
+      "xp": 20,
+      "brief": "An array holds a fixed number of values of one type. Declare a String[] named fruits holding \"apple\", \"pear\" and \"plum\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Make an array\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "String",
+        "fruits",
+        "apple"
+      ],
+      "mustMatch": [
+        "String\\[\\]\\s+fruits\\s*="
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "String": "the word String",
+        "fruits": "the word fruits",
+        "apple": "the word apple",
+        "String\\[\\]\\s+fruits\\s*=": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-13-arraylist",
+      "language": "java",
+      "chapter": "Java · Arrays and lists",
+      "title": "Make a list",
+      "xp": 20,
+      "brief": "An ArrayList grows as things are added to it. Declare an ArrayList<String> named names and add \"Sara\" to it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Make a list\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ArrayList",
+        "names",
+        "add"
+      ],
+      "mustMatch": [
+        "ArrayList<\\s*String\\s*>",
+        "\\.add\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ArrayList": "the word ArrayList",
+        "names": "the word names",
+        "add": "the word add",
+        "ArrayList<\\s*String\\s*>": "the code that does the task",
+        "\\.add\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-14-list-operations",
+      "language": "java",
+      "chapter": "Java · Arrays and lists",
+      "title": "List operations",
+      "xp": 20,
+      "brief": "A list can be asked for its size and for one of its items. Write a script that gets the size of the list names and prints it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Work with the list\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "names",
+        "size"
+      ],
+      "mustMatch": [
+        "\\.size\\s*\\(\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "names": "the word names",
+        "size": "the word size",
+        "\\.size\\s*\\(\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-15-method",
+      "language": "java",
+      "chapter": "Java · Methods",
+      "title": "Java Method",
+      "xp": 20,
+      "brief": "A method lives inside a class and does one job. Write a class called Calculator with a public int add method that takes two int values and returns their sum.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write a method\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "Calculator",
+        "public",
+        "int",
+        "add",
+        "return"
+      ],
+      "mustMatch": [
+        "public\\s+int\\s+add\\s*\\(",
+        "return\\s+\\w+\\s*\\+\\s*\\w+"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "Calculator": "the word Calculator",
+        "public": "the word public",
+        "int": "the word int",
+        "add": "the word add",
+        "return": "the word return",
+        "public\\s+int\\s+add\\s*\\(": "the code that does the task",
+        "return\\s+\\w+\\s*\\+\\s*\\w+": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-16-method-parameters",
+      "language": "java",
+      "chapter": "Java · Methods",
+      "title": "Method parameters",
+      "xp": 20,
+      "brief": "A method takes its input as parameters. Write a class called Formatter with a public String greet method that takes a String named name and returns \"Hello, \" followed by the name.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Take the parameters\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "Formatter",
+        "String",
+        "greet",
+        "name",
+        "return"
+      ],
+      "mustMatch": [
+        "public\\s+String\\s+greet\\s*\\(\\s*String\\s+\\w+"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "Formatter": "the word Formatter",
+        "String": "the word String",
+        "greet": "the word greet",
+        "name": "the word name",
+        "return": "the word return",
+        "public\\s+String\\s+greet\\s*\\(\\s*String\\s+\\w+": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-17-static-method",
+      "language": "java",
+      "chapter": "Java · Methods",
+      "title": "Static method",
+      "xp": 25,
+      "brief": "A static method belongs to the class rather than to one object. Write a class called Math2 with a public static int square method that takes an int and returns its square.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Make a static method\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "Math2",
+        "static",
+        "int",
+        "square",
+        "return"
+      ],
+      "mustMatch": [
+        "public\\s+static\\s+int\\s+square\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "Math2": "the word Math2",
+        "static": "the word static",
+        "int": "the word int",
+        "square": "the word square",
+        "return": "the word return",
+        "public\\s+static\\s+int\\s+square\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-18-this-keyword",
+      "language": "java",
+      "chapter": "Java · Classes",
+      "title": "This keyword",
+      "xp": 20,
+      "brief": "this is the object the method is running on. Write a class called Point with a public int x field and a setX method that assigns it through this.x.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Use the this keyword\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "Point",
+        "this",
+        "x",
+        "setX"
+      ],
+      "mustMatch": [
+        "this\\.x\\s*="
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "Point": "the word Point",
+        "this": "the word this",
+        "x": "the word x",
+        "setX": "the word setX",
+        "this\\.x\\s*=": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-19-constructor",
+      "language": "java",
+      "chapter": "Java · Classes",
+      "title": "Function object() { [native code] } in Java",
+      "xp": 20,
+      "brief": "A constructor sets the object up when it is made. Write a class called Car with a public String brand field and a constructor that takes a String and sets the field.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write a constructor\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "Car",
+        "public",
+        "String",
+        "brand",
+        "Car"
+      ],
+      "mustMatch": [
+        "public\\s+Car\\s*\\(\\s*String\\s+\\w+"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "Car": "the word Car",
+        "public": "the word public",
+        "String": "the word String",
+        "brand": "the word brand",
+        "public\\s+Car\\s*\\(\\s*String\\s+\\w+": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-20-encapsulation",
+      "language": "java",
+      "chapter": "Java · Classes",
+      "title": "Hide the fields",
+      "xp": 25,
+      "brief": "Encapsulation keeps a field private and gives it a getter and a setter. Write a class called Account with a private double balance field, a getBalance method and a setBalance method.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Hide the fields\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "Account",
+        "private",
+        "balance",
+        "getBalance",
+        "setBalance"
+      ],
+      "mustMatch": [
+        "private\\s+double\\s+balance",
+        "getBalance\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "Account": "the word Account",
+        "private": "the word private",
+        "balance": "the word balance",
+        "getBalance": "the word getBalance",
+        "setBalance": "the word setBalance",
+        "private\\s+double\\s+balance": "the code that does the task",
+        "getBalance\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-21-inheritance",
+      "language": "java",
+      "chapter": "Java · Classes",
+      "title": "Extend a class",
+      "xp": 25,
+      "brief": "A child class inherits everything from its parent. Write a class called Dog that extends Animal and overrides a sound method that returns \"Woof\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Extend a class\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "Dog",
+        "Animal",
+        "extends",
+        "sound",
+        "Woof",
+        "return"
+      ],
+      "mustMatch": [
+        "class\\s+Dog\\s+extends\\s+Animal",
+        "String\\s+sound\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "Dog": "the word Dog",
+        "Animal": "the word Animal",
+        "extends": "the word extends",
+        "sound": "the word sound",
+        "Woof": "the word Woof",
+        "return": "the word return",
+        "class\\s+Dog\\s+extends\\s+Animal": "the code that does the task",
+        "String\\s+sound\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-22-abstract-class",
+      "language": "java",
+      "chapter": "Java · Classes",
+      "title": "Abstract class",
+      "xp": 25,
+      "brief": "An abstract class cannot be made on its own. Write an abstract class called Shape with an abstract method area that returns a double.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write an abstract class\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "abstract",
+        "class",
+        "Shape",
+        "area",
+        "double"
+      ],
+      "mustMatch": [
+        "abstract\\s+class\\s+Shape",
+        "abstract\\s+(public\\s+)?double\\s+area"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "abstract": "the word abstract",
+        "class": "the word class",
+        "Shape": "the word Shape",
+        "area": "the word area",
+        "double": "the word double",
+        "abstract\\s+class\\s+Shape": "the code that does the task",
+        "abstract\\s+(public\\s+)?double\\s+area": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-23-interface",
+      "language": "java",
+      "chapter": "Java · Classes",
+      "title": "Interfaces in Java",
+      "xp": 25,
+      "brief": "A class can promise to match an interface. Write an interface called Payable with a void pay method that takes a double, then a class called Card that implements it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Implement an interface\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "interface",
+        "Payable",
+        "pay",
+        "class",
+        "Card",
+        "implements",
+        "double"
+      ],
+      "mustMatch": [
+        "interface\\s+Payable",
+        "class\\s+Card\\s+implements\\s+Payable"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "interface": "the word interface",
+        "Payable": "the word Payable",
+        "pay": "the word pay",
+        "class": "the word class",
+        "Card": "the word Card",
+        "implements": "the word implements",
+        "double": "the word double",
+        "interface\\s+Payable": "the code that does the task",
+        "class\\s+Card\\s+implements\\s+Payable": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-24-exceptions",
+      "language": "java",
+      "chapter": "Java · Exceptions",
+      "title": "Catch an exception",
+      "xp": 25,
+      "brief": "A try block holds the work and a catch block handles what goes wrong. Write a try that parses a number from a String and a catch that catches NumberFormatException.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Catch an exception\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "try",
+        "catch",
+        "NumberFormatException"
+      ],
+      "mustMatch": [
+        "catch\\s*\\(\\s*NumberFormatException"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "try": "the word try",
+        "catch": "the word catch",
+        "NumberFormatException": "the word NumberFormatException",
+        "catch\\s*\\(\\s*NumberFormatException": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-25-throw-exception",
+      "language": "java",
+      "chapter": "Java · Exceptions",
+      "title": "Throw IllegalArgumentException",
+      "xp": 25,
+      "brief": "A method can refuse an input by throwing. Write a method called checkAge that takes an int and throws an IllegalArgumentException when the age is under 18.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Throw an exception\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "checkAge",
+        "throw",
+        "IllegalArgumentException"
+      ],
+      "mustMatch": [
+        "throw\\s+new\\s+IllegalArgumentException"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "checkAge": "the word checkAge",
+        "throw": "the word throw",
+        "IllegalArgumentException": "the word IllegalArgumentException",
+        "throw\\s+new\\s+IllegalArgumentException": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-26-collections",
+      "language": "java",
+      "chapter": "Java · Collections",
+      "title": "Use a collection",
+      "xp": 25,
+      "brief": "The collections live in java.util. Write a method called unique that takes a List<String> and returns a Set<String> holding the same names without repeats.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Use a collection\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "List",
+        "Set",
+        "unique",
+        "return"
+      ],
+      "mustMatch": [
+        "Set<\\s*String\\s*>\\s+unique\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "List": "the word List",
+        "Set": "the word Set",
+        "unique": "the word unique",
+        "return": "the word return",
+        "Set<\\s*String\\s*>\\s+unique\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-27-hashmap",
+      "language": "java",
+      "chapter": "Java · Collections",
+      "title": "Use a map",
+      "xp": 25,
+      "brief": "A map holds pairs of a key and a value. Write a method called countByLetter that takes a String and returns a Map<Character, Integer> of how many times each letter appears.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Use a map\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Map",
+        "Character",
+        "Integer",
+        "countByLetter",
+        "return"
+      ],
+      "mustMatch": [
+        "Map<\\s*Character\\s*,\\s*Integer\\s*>"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Map": "the word Map",
+        "Character": "the word Character",
+        "Integer": "the word Integer",
+        "countByLetter": "the word countByLetter",
+        "return": "the word return",
+        "Map<\\s*Character\\s*,\\s*Integer\\s*>": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-28-stream",
+      "language": "java",
+      "chapter": "Java · Collections",
+      "title": "Java Stream",
+      "xp": 25,
+      "brief": "A stream lets you work on a list without a loop. Write a method called longNames that takes a List<String> and returns a List<String> of the names longer than three letters.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Work with a stream\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "longNames",
+        "List",
+        "stream",
+        "filter",
+        "return"
+      ],
+      "mustMatch": [
+        "\\.stream\\s*\\(",
+        "\\.filter\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "longNames": "the word longNames",
+        "List": "the word List",
+        "stream": "the word stream",
+        "filter": "the word filter",
+        "return": "the word return",
+        "\\.stream\\s*\\(": "the code that does the task",
+        "\\.filter\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-29-string-methods",
+      "language": "java",
+      "chapter": "Java · Strings",
+      "title": "String methods",
+      "xp": 20,
+      "brief": "A String is not the same as an array. Write a method called shout that takes a String and returns it in capitals.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Use the string methods\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "shout",
+        "String",
+        "toUpperCase",
+        "return"
+      ],
+      "mustMatch": [
+        "toUpperCase\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "shout": "the word shout",
+        "String": "the word String",
+        "toUpperCase": "the word toUpperCase",
+        "return": "the word return",
+        "toUpperCase\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-30-string-builder",
+      "language": "java",
+      "chapter": "Java · Strings",
+      "title": "String StringBuilder",
+      "xp": 20,
+      "brief": "Joining strings in a loop with + is slow. Write a method called join that takes a String[] and uses a StringBuilder to join the parts with a comma.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Build a string\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "StringBuilder",
+        "join",
+        "append",
+        "return"
+      ],
+      "mustMatch": [
+        "new\\s+StringBuilder\\s*\\(",
+        "\\.append\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "StringBuilder": "the word StringBuilder",
+        "join": "the word join",
+        "append": "the word append",
+        "return": "the word return",
+        "new\\s+StringBuilder\\s*\\(": "the code that does the task",
+        "\\.append\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-31-file-read",
+      "language": "java",
+      "chapter": "Java · Files",
+      "title": "File readLines",
+      "xp": 25,
+      "brief": "A file is read with the Files class or with a BufferedReader. Write a method called readLines that takes a String path and returns a List<String> of the lines in it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Read a file\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "readLines",
+        "List",
+        "String",
+        "Files",
+        "return"
+      ],
+      "mustMatch": [
+        "Files\\.readAllLines\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "readLines": "the word readLines",
+        "List": "the word List",
+        "String": "the word String",
+        "Files": "the word Files",
+        "return": "the word return",
+        "Files\\.readAllLines\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-32-generics",
+      "language": "java",
+      "chapter": "Java · Generics",
+      "title": "Write a generic method",
+      "xp": 25,
+      "brief": "A generic method works for any type. Write a method called first that takes a List<T> and returns a T, using the type parameter T.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write a generic method\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "first",
+        "List",
+        "T",
+        "return"
+      ],
+      "mustMatch": [
+        "<\\s*T\\s*>",
+        "List<T>"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "first": "the word first",
+        "List": "the word List",
+        "T": "the word T",
+        "return": "the word return",
+        "<\\s*T\\s*>": "the code that does the task",
+        "List<T>": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-33-wildcards",
+      "language": "java",
+      "chapter": "Java · Generics",
+      "title": "Use a wildcard",
+      "xp": 25,
+      "brief": "A wildcard says that any type will do. Write a method called sumAll that takes a List<? extends Number> and returns a double.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Use a wildcard\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sumAll",
+        "List",
+        "extends",
+        "Number",
+        "double",
+        "return"
+      ],
+      "mustMatch": [
+        "List<\\s*\\?\\s+extends\\s+Number\\s*>"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sumAll": "the word sumAll",
+        "List": "the word List",
+        "extends": "the word extends",
+        "Number": "the word Number",
+        "double": "the word double",
+        "return": "the word return",
+        "List<\\s*\\?\\s+extends\\s+Number\\s*>": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-34-kotlin-val",
+      "language": "java",
+      "chapter": "Kotlin · Basics",
+      "title": "Kotlin value",
+      "xp": 20,
+      "brief": "Kotlin has val for a value that does not change and var for one that does. Write a Kotlin val named greeting holding the string \"Hello, Kotlin\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Hold a value in Kotlin\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "val",
+        "greeting",
+        "Hello"
+      ],
+      "mustMatch": [
+        "val\\s+greeting\\s*=\\s*\"Hello"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "val": "the word val",
+        "greeting": "the word greeting",
+        "Hello": "the word Hello",
+        "val\\s+greeting\\s*=\\s*\"Hello": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-35-kotlin-function",
+      "language": "java",
+      "chapter": "Kotlin · Basics",
+      "title": "Kotlin function",
+      "xp": 20,
+      "brief": "A Kotlin function names its return type after the parameters. Write a function called add that takes two Int values and returns an Int.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write a Kotlin function\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "fun",
+        "add",
+        "Int",
+        "Int"
+      ],
+      "mustMatch": [
+        "fun\\s+add\\s*\\(\\s*\\w+\\s*:\\s*Int\\s*,\\s*\\w+\\s*:\\s*Int\\s*\\)\\s*:\\s*Int"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "fun": "the word fun",
+        "add": "the word add",
+        "Int": "the word Int",
+        "fun\\s+add\\s*\\(\\s*\\w+\\s*:\\s*Int\\s*,\\s*\\w+\\s*:\\s*Int\\s*\\)\\s*:\\s*Int": "the code that does the task"
+      }
+    },
+    {
+      "id": "java-36-kotlin-null-safety",
+      "language": "java",
+      "chapter": "Kotlin · Basics",
+      "title": "Say what may be null",
+      "xp": 25,
+      "brief": "A Kotlin type that may be null ends with a question mark. Write a function called describe that takes a String? and returns a String.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Say what may be null\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "fun",
+        "describe",
+        "String",
+        "String"
+      ],
+      "mustMatch": [
+        "\\w+\\s*:\\s*String\\?",
+        "fun\\s+describe"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "fun": "the word fun",
+        "describe": "the word describe",
+        "String": "the word String",
+        "\\w+\\s*:\\s*String\\?": "the code that does the task",
+        "fun\\s+describe": "the code that does the task"
+      }
+    }
+  ]
+}

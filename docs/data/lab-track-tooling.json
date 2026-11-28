@@ -1,0 +1,1110 @@
+{
+  "track": "tooling",
+  "source": "Original for this site, topic list from the w3schools reference",
+  "exercises": [
+    {
+      "id": "tooling-01-git-init",
+      "language": "bash",
+      "chapter": "Tooling · Version control",
+      "title": "Start a repository",
+      "xp": 15,
+      "brief": "A repository is a directory that git watches. Make a repository in the current directory with git init.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Start a repository\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "git",
+        "init"
+      ],
+      "mustMatch": [
+        "git\\s+init"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "git": "the word git",
+        "init": "the word init",
+        "git\\s+init": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-02-git-status",
+      "language": "bash",
+      "chapter": "Tooling · Version control",
+      "title": "See what has changed",
+      "xp": 15,
+      "brief": "The git status command shows the files that are changed, the files that are staged and the files that are new. Show the status.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# See what has changed\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "git",
+        "status"
+      ],
+      "mustMatch": [
+        "git\\s+status"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "git": "the word git",
+        "status": "the word status",
+        "git\\s+status": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-03-git-add",
+      "language": "bash",
+      "chapter": "Tooling · Version control",
+      "title": "Stage a file",
+      "xp": 15,
+      "brief": "Staging says which changes go into the next commit. Stage the file notes.md with git add.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Stage a file\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "git",
+        "add",
+        "notes.md"
+      ],
+      "mustMatch": [
+        "git\\s+add\\s+notes\\.md"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "git": "the word git",
+        "add": "the word add",
+        "notes.md": "the word notes.md",
+        "git\\s+add\\s+notes\\.md": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-04-git-commit",
+      "language": "bash",
+      "chapter": "Tooling · Version control",
+      "title": "Git commit",
+      "xp": 20,
+      "brief": "A commit records the staged changes with a message. Commit the staged changes with the message \"first commit\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make a commit\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "git",
+        "commit",
+        "-m",
+        "first commit"
+      ],
+      "mustMatch": [
+        "git\\s+commit\\s+-m\\s+[\"']first commit[\"']"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "git": "the word git",
+        "commit": "the word commit",
+        "-m": "the word -m",
+        "first commit": "the word first commit",
+        "git\\s+commit\\s+-m\\s+[\"']first commit[\"']": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-05-git-log",
+      "language": "bash",
+      "chapter": "Tooling · Version control",
+      "title": "Read the history",
+      "xp": 20,
+      "brief": "The git log command shows the commits, newest first. Show the history with one line per commit.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read the history\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "git",
+        "log"
+      ],
+      "mustMatch": [
+        "git\\s+log"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "git": "the word git",
+        "log": "the word log",
+        "git\\s+log": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-06-git-diff",
+      "language": "bash",
+      "chapter": "Tooling · Version control",
+      "title": "Git difference",
+      "xp": 20,
+      "brief": "The git diff command shows what has changed since the last commit. Show the difference for the file notes.md.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# See the difference\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "git",
+        "diff",
+        "notes.md"
+      ],
+      "mustMatch": [
+        "git\\s+diff\\s+--?\\s*notes\\.md|git\\s+diff\\s+notes\\.md"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "git": "the word git",
+        "diff": "the word diff",
+        "notes.md": "the word notes.md",
+        "git\\s+diff\\s+--?\\s*notes\\.md|git\\s+diff\\s+notes\\.md": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-07-git-branch",
+      "language": "bash",
+      "chapter": "Tooling · Version control",
+      "title": "Git branch",
+      "xp": 20,
+      "brief": "A branch is a line of work that can be moved and merged. Make a branch called feature from the current branch.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make a branch\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "git",
+        "branch",
+        "feature"
+      ],
+      "mustMatch": [
+        "git\\s+(checkout\\s+-b|switch\\s+-c|branch)\\s+feature"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "git": "the word git",
+        "branch": "the word branch",
+        "feature": "the word feature",
+        "git\\s+(checkout\\s+-b|switch\\s+-c|branch)\\s+feature": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-08-git-merge",
+      "language": "bash",
+      "chapter": "Tooling · Version control",
+      "title": "Git merge",
+      "xp": 25,
+      "brief": "Merging brings the work of another branch into the current one. Switch to main and merge the branch feature into it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Merge a branch\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "git",
+        "merge",
+        "feature"
+      ],
+      "mustMatch": [
+        "git\\s+merge\\s+feature"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "git": "the word git",
+        "merge": "the word merge",
+        "feature": "the word feature",
+        "git\\s+merge\\s+feature": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-09-git-remote",
+      "language": "bash",
+      "chapter": "Tooling · Version control",
+      "title": "Git remotes",
+      "xp": 20,
+      "brief": "A remote is the other place the repository lives. Show the remotes with git remote -v.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Look at the remotes\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "git",
+        "remote",
+        "-v"
+      ],
+      "mustMatch": [
+        "git\\s+remote\\s+-v"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "git": "the word git",
+        "remote": "the word remote",
+        "-v": "the word -v",
+        "git\\s+remote\\s+-v": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-10-git-push",
+      "language": "bash",
+      "chapter": "Tooling · Version control",
+      "title": "Send the work up",
+      "xp": 25,
+      "brief": "Pushing sends the commits to the remote. Push the current branch to the remote origin.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Send the work up\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "git",
+        "push",
+        "origin"
+      ],
+      "mustMatch": [
+        "git\\s+push\\s+(\\S+\\s+)?origin"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "git": "the word git",
+        "push": "the word push",
+        "origin": "the word origin",
+        "git\\s+push\\s+(\\S+\\s+)?origin": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-11-git-clone",
+      "language": "bash",
+      "chapter": "Tooling · Version control",
+      "title": "Copy a repository",
+      "xp": 20,
+      "brief": "Cloning makes a copy of a remote repository. Clone the repository at https://github.com/example/project.git.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Copy a repository\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "git",
+        "clone",
+        "https://github.com/example/project.git"
+      ],
+      "mustMatch": [
+        "git\\s+clone\\s+https://github\\.com/example/project\\.git"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "git": "the word git",
+        "clone": "the word clone",
+        "https://github.com/example/project.git": "the word https://github.com/example/project.git",
+        "git\\s+clone\\s+https://github\\.com/example/project\\.git": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-12-git-stash",
+      "language": "bash",
+      "chapter": "Tooling · Version control",
+      "title": "Put the work aside",
+      "xp": 25,
+      "brief": "Stashing puts the uncommitted changes away so you can work on something else. Stash the current changes.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Put the work aside\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "git",
+        "stash"
+      ],
+      "mustMatch": [
+        "git\\s+stash"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "git": "the word git",
+        "stash": "the word stash",
+        "git\\s+stash": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-13-git-tag",
+      "language": "bash",
+      "chapter": "Tooling · Version control",
+      "title": "Mark a version",
+      "xp": 20,
+      "brief": "A tag names a particular commit so you can come back to it. Tag the current commit as v1.0.0.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Mark a version\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "git",
+        "tag",
+        "v1.0.0"
+      ],
+      "mustMatch": [
+        "git\\s+tag\\s+(-\\w+\\s+)?v1\\.0\\.0"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "git": "the word git",
+        "tag": "the word tag",
+        "v1.0.0": "the word v1.0.0",
+        "git\\s+tag\\s+(-\\w+\\s+)?v1\\.0\\.0": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-14-shell-glob",
+      "language": "bash",
+      "chapter": "Tooling · The shell",
+      "title": "Shell glob",
+      "xp": 20,
+      "brief": "The shell expands a pattern before the command sees it. List every file that ends in.log by writing the pattern yourself.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Match names with a glob\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ls",
+        "*.log"
+      ],
+      "mustMatch": [
+        "ls\\s+\\*\\.log"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ls": "the word ls",
+        "*.log": "the word *.log",
+        "ls\\s+\\*\\.log": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-15-shell-brace",
+      "language": "bash",
+      "chapter": "Tooling · The shell",
+      "title": "Expand a range",
+      "xp": 20,
+      "brief": "The brace expansion makes several words out of one. Echo the words a1 through a3 by writing {1..3}.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Expand a range\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "echo",
+        "{1..3}"
+      ],
+      "mustMatch": [
+        "echo\\s+\\S*\\{1\\.\\.3\\}"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "echo": "the word echo",
+        "{1..3}": "the word {1..3}",
+        "echo\\s+\\S*\\{1\\.\\.3\\}": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-16-shell-history",
+      "language": "bash",
+      "chapter": "Tooling · The shell",
+      "title": "Recall the earlier commands",
+      "xp": 20,
+      "brief": "The shell remembers the commands you have run. Show the list of them with the history command.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Recall the earlier commands\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "history"
+      ],
+      "mustMatch": [
+        "^\\s*history\\s*$"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "history": "the word history",
+        "^\\s*history\\s*$": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-17-shell-alias",
+      "language": "bash",
+      "chapter": "Tooling · The shell",
+      "title": "Shell alias",
+      "xp": 25,
+      "brief": "An alias is another name for a command. Make an alias called ll that runs ls -la.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make an alias\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "alias",
+        "ll",
+        "ls -la"
+      ],
+      "mustMatch": [
+        "alias\\s+ll=[\"']ls\\s+-la[\"']"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "alias": "the word alias",
+        "ll": "the word ll",
+        "ls -la": "the word ls -la",
+        "alias\\s+ll=[\"']ls\\s+-la[\"']": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-18-shell-env",
+      "language": "bash",
+      "chapter": "Tooling · The shell",
+      "title": "Shell environment",
+      "xp": 20,
+      "brief": "The environment holds the variables the programs read. Show the value of PATH.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read the environment\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "echo",
+        "$PATH"
+      ],
+      "mustMatch": [
+        "echo\\s+\\$PATH"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "echo": "the word echo",
+        "$PATH": "the word $PATH",
+        "echo\\s+\\$PATH": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-19-shell-quoting",
+      "language": "bash",
+      "chapter": "Tooling · The shell",
+      "title": "Quote the spaces",
+      "xp": 25,
+      "brief": "Without quotes the shell splits a name at every space. List the files in a directory called my documents by quoting the path.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Quote the spaces\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ls",
+        "\"my documents\""
+      ],
+      "mustMatch": [
+        "ls\\s+[\"']my documents[\"']"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ls": "the word ls",
+        "\"my documents\"": "the word \"my documents\"",
+        "ls\\s+[\"']my documents[\"']": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-20-regex-character-class",
+      "language": "bash",
+      "chapter": "Tooling · Regular expressions",
+      "title": "Match one of several characters",
+      "xp": 25,
+      "brief": "A character class matches any one of the characters inside it. Use grep with a pattern that matches a single letter a, e, i, o or u in /etc/passwd.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Match one of several characters\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "grep",
+        "-E",
+        "[aeiou]"
+      ],
+      "mustMatch": [
+        "grep\\s+-E\\s+[\"']?\\[aeiou\\]"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "grep": "the word grep",
+        "-E": "the word -E",
+        "[aeiou]": "the word [aeiou]",
+        "grep\\s+-E\\s+[\"']?\\[aeiou\\]": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-21-regex-anchor",
+      "language": "bash",
+      "chapter": "Tooling · Regular expressions",
+      "title": "regex anchors",
+      "xp": 25,
+      "brief": "The ^ anchors a pattern to the start of a line. Find the lines in /etc/passwd that start with the word root.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Anchor the pattern\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "grep",
+        "^root"
+      ],
+      "mustMatch": [
+        "grep\\s+[\"']\\^root"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "grep": "the word grep",
+        "^root": "the word ^root",
+        "grep\\s+[\"']\\^root": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-22-regex-quantifier",
+      "language": "bash",
+      "chapter": "Tooling · Regular expressions",
+      "title": "Say how many times",
+      "xp": 25,
+      "brief": "A quantifier says how many times the thing before it appears. Find the lines in /etc/passwd where the shell field is exactly /bin/bash by using grep -E and a pattern with {1}.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Say how many times\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "grep",
+        "-E",
+        "/bin/bash"
+      ],
+      "mustMatch": [
+        "grep\\s+-E\\s+[\"'][^\"']*/bin/bash"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "grep": "the word grep",
+        "-E": "the word -E",
+        "/bin/bash": "the word /bin/bash",
+        "grep\\s+-E\\s+[\"'][^\"']*/bin/bash": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-23-regex-extended",
+      "language": "bash",
+      "chapter": "Tooling · Regular expressions",
+      "title": "regex extended",
+      "xp": 25,
+      "brief": "The -E flag turns on the extended syntax, where | means \"or\" and + means \"one or more\". Find the lines in /etc/passwd that contain either root or nobody.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Use the extended syntax\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "grep",
+        "-E",
+        "root|nobody"
+      ],
+      "mustMatch": [
+        "grep\\s+-E\\s+[\"'][^\"']*root[^\"']*\\|[^\"']*nobody"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "grep": "the word grep",
+        "-E": "the word -E",
+        "root|nobody": "the word root|nobody",
+        "grep\\s+-E\\s+[\"'][^\"']*root[^\"']*\\|[^\"']*nobody": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-24-regex-inverted",
+      "language": "bash",
+      "chapter": "Tooling · Regular expressions",
+      "title": "Match what is not there",
+      "xp": 25,
+      "brief": "A caret at the start of a character class inverts it. Find the lines in /etc/passwd that do not contain the letter n.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Match what is not there\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "grep",
+        "-v",
+        "n"
+      ],
+      "mustMatch": [
+        "grep\\s+(-v\\s+|-[^\\s]*v[^\\s]*\\s+)[\"']?n"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "grep": "the word grep",
+        "-v": "the word -v",
+        "n": "the word n",
+        "grep\\s+(-v\\s+|-[^\\s]*v[^\\s]*\\s+)[\"']?n": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-25-regex-capture",
+      "language": "bash",
+      "chapter": "Tooling · Regular expressions",
+      "title": "regex captured",
+      "xp": 30,
+      "brief": "A group in parentheses is captured and can be pulled out. Use grep -oE to pull out the shell path from each line of /etc/passwd.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Capture a group\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "grep",
+        "-oE"
+      ],
+      "mustMatch": [
+        "grep\\s+-oE\\s+[\"'][^\"']*\\([^\"']+\\)[^\"']*"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "grep": "the word grep",
+        "-oE": "the word -oE",
+        "grep\\s+-oE\\s+[\"'][^\"']*\\([^\"']+\\)[^\"']*": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-26-regex-sed",
+      "language": "bash",
+      "chapter": "Tooling · Regular expressions",
+      "title": "regex sed",
+      "xp": 30,
+      "brief": "The sed command rewrites lines. Replace every occurrence of the word root with admin in a copy of /etc/passwd and write the result to passwd.new.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Change the text with sed\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sed",
+        "s/root/admin/g"
+      ],
+      "mustMatch": [
+        "sed\\s+[\"']s/root/admin/g[\"']"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sed": "the word sed",
+        "s/root/admin/g": "the word s/root/admin/g",
+        "sed\\s+[\"']s/root/admin/g[\"']": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-27-test-assert",
+      "language": "bash",
+      "chapter": "Tooling · Testing",
+      "title": "Test assert",
+      "xp": 25,
+      "brief": "A test checks that a result is what it should be. Write a shell test that fails unless the file notes.md exists, using test -f and &&.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write an assertion\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "test",
+        "-f",
+        "notes.md"
+      ],
+      "mustMatch": [
+        "test\\s+-f\\s+notes\\.md"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "test": "the word test",
+        "-f": "the word -f",
+        "notes.md": "the word notes.md",
+        "test\\s+-f\\s+notes\\.md": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-28-test-exit-code",
+      "language": "bash",
+      "chapter": "bashTesting",
+      "title": "Check the exit status",
+      "xp": 25,
+      "brief": "A command reports success with the exit status 0. Write a check that runs git diff --quiet and prints \"clean\" only when the status is 0.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Check the exit status\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "git",
+        "diff",
+        "--quiet",
+        "$?",
+        "clean"
+      ],
+      "mustMatch": [
+        "\\$\\?"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "git": "the word git",
+        "diff": "the word diff",
+        "--quiet": "the word --quiet",
+        "$?": "the word $?",
+        "clean": "the word clean",
+        "\\$\\?": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-29-test-runner",
+      "language": "bash",
+      "chapter": "Tooling · Testing",
+      "title": "Test runner",
+      "xp": 25,
+      "brief": "A test suite is run with one command. Run the test suite of the project with npm test.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Run the test suite\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "npm",
+        "test"
+      ],
+      "mustMatch": [
+        "npm\\s+test"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "npm": "the word npm",
+        "test": "the word test",
+        "npm\\s+test": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-30-test-coverage",
+      "language": "bash",
+      "chapter": "Tooling · Testing",
+      "title": "Test coverage",
+      "xp": 30,
+      "brief": "Coverage says how much of the code the tests actually reach. Run the tests with coverage using npm test -- --coverage.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Measure the coverage\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "npm",
+        "test",
+        "--coverage"
+      ],
+      "mustMatch": [
+        "npm\\s+test\\s+--\\s+--coverage"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "npm": "the word npm",
+        "test": "the word test",
+        "--coverage": "the word --coverage",
+        "npm\\s+test\\s+--\\s+--coverage": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-31-ci-workflow-file",
+      "language": "bash",
+      "chapter": "Tooling · Pipelines",
+      "title": "Write a pipeline definition",
+      "xp": 30,
+      "brief": "A pipeline is defined in a file. Write a GitHub Actions workflow at.github/workflows/ci.yml that runs on push and runs the tests.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write a pipeline definition\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        ".github/workflows/ci.yml",
+        "on",
+        "push",
+        "npm",
+        "test"
+      ],
+      "mustMatch": [
+        "on:\\s*\\n?\\s*push",
+        "run:\\s*npm\\s+test"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        ".github/workflows/ci.yml": "the word .github/workflows/ci.yml",
+        "on": "the word on",
+        "push": "the word push",
+        "npm": "the word npm",
+        "test": "the word test",
+        "on:\\s*\\n?\\s*push": "the code that does the task",
+        "run:\\s*npm\\s+test": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-32-ci-trigger",
+      "language": "bash",
+      "chapter": "Tooling · Pipelines",
+      "title": "CI trigger",
+      "xp": 25,
+      "brief": "A pipeline can run on a push, on a pull request or on a schedule. Write the on block of a workflow that runs on pull_request.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Choose what triggers the run\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "on",
+        "pull_request"
+      ],
+      "mustMatch": [
+        "on:\\s*\\n?\\s*pull_request"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "on": "the word on",
+        "pull_request": "the word pull_request",
+        "on:\\s*\\n?\\s*pull_request": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-33-ci-matrix",
+      "language": "bash",
+      "chapter": "Tooling · Pipelines",
+      "title": "Run against several versions",
+      "xp": 30,
+      "brief": "A matrix runs the same job against several versions. Write a workflow with a strategy and a matrix over the node-version values 18, 20 and 22.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Run against several versions\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "strategy",
+        "matrix",
+        "node-version",
+        "18",
+        "20",
+        "22"
+      ],
+      "mustMatch": [
+        "matrix:",
+        "node-version"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "18": "the word 18",
+        "20": "the word 20",
+        "22": "the word 22",
+        "strategy": "the word strategy",
+        "matrix": "the word matrix",
+        "node-version": "the code that does the task",
+        "matrix:": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-34-ci-cache",
+      "language": "bash",
+      "chapter": "Tooling · Pipelines",
+      "title": "CI cache",
+      "xp": 30,
+      "brief": "Caching the dependencies makes the run faster. Write a workflow step that uses actions/cache with a key built from hashFiles over package-lock.json.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Cache the dependencies\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "actions/cache",
+        "package-lock.json"
+      ],
+      "mustMatch": [
+        "actions/cache@",
+        "hashFiles\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "actions/cache": "the word actions/cache",
+        "package-lock.json": "the word package-lock.json",
+        "actions/cache@": "the code that does the task",
+        "hashFiles\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-35-ci-artifact",
+      "language": "bash",
+      "chapter": "Tooling · Pipelines",
+      "title": "Keep the build output",
+      "xp": 30,
+      "brief": "An artifact is a file the run keeps after it finishes. Write a workflow step that uploads the dist folder with actions/upload-artifact.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Keep the build output\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "actions/upload-artifact",
+        "dist"
+      ],
+      "mustMatch": [
+        "actions/upload-artifact@",
+        "dist"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "actions/upload-artifact": "the word actions/upload-artifact",
+        "dist": "the code that does the task",
+        "actions/upload-artifact@": "the code that does the task"
+      }
+    },
+    {
+      "id": "tooling-36-ci-lint",
+      "language": "bash",
+      "chapter": "Tooling · Pipelines",
+      "title": "Check the style in the pipeline",
+      "xp": 25,
+      "brief": "A linter catches the mistakes a compiler will not. Write a workflow step that runs the linter with npm run lint.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Check the style in the pipeline\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "mustMatch": [
+        "run:\\s*npm\\s+run\\s+lint"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "npm": "the word npm",
+        "run": "the word run",
+        "lint": "the word lint",
+        "run:\\s*npm\\s+run\\s+lint": "the code that does the task"
+      }
+    }
+  ]
+}

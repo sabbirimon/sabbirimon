@@ -1,25 +1,50 @@
 import fs from 'node:fs';
 import {chapterPlacement,courseModules} from '../docs/learning-modules.js';
 import {allExercises,addImportedExercises} from '../docs/lab.js';
-import {toExercises} from '../docs/lab-curriculum.js';
+import {toExercises,TRACK_CURRICULUM,firstSentence} from '../docs/lab-curriculum.js';
 
 import {scenarios} from '../docs/systems-models.js';
+import {TRACKS} from '../docs/lab-tracks.js';
 
 const docs=new URL('../docs/',import.meta.url);
 const read=name=>JSON.parse(fs.readFileSync(new URL('data/'+name+'.json',docs),'utf8'));
 const origin='https://imon.com.bd/';
 const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-addImportedExercises(toExercises(read('lab-curriculum')));
-const tracks=[
-  ['code','Code Lab','lab.html','HTML, CSS and JavaScript',allExercises()],
-  ['ai','AI Lab','ai-lab.html','Python, machine learning and system design',read('ai-course').exercises],
-  ['circuits','Circuits & Signals','circuits.html','Electronics, logic and oscilloscope measurements',read('circuits-course').exercises],
-  ['systems','Systems Lab','systems.html','Networking, cloud usage, device support, defensive security and digital signals',scenarios]
-];
-const courses=tracks.map(([id,title,page,subject,exercises])=>({
-  id,title,subject,url:origin+page,quizUrl:origin+page+'#course-quiz',
-  exercises:exercises.map(({id,title,chapter,brief})=>({id,title,chapter,brief,url:origin+page+'?exercise='+encodeURIComponent(id)}))
-}));
+addImportedExercises([...toExercises(read('lab-curriculum')),...toExercises(read('lab-course-w3'))]);
+
+/**
+ * The exercises for one track.
+ *
+ * The four original tracks have their own exercise lists. Every other
+ * track reads its own JSON file, named by the registry, so adding a
+ * track needs no change here.
+ */
+function exercisesFor(track){
+  if(track.id==='code')return allExercises();
+  if(track.id==='ai')return read('ai-course').exercises;
+  if(track.id==='circuits')return read('circuits-course').exercises;
+  if(track.id==='systems')return scenarios;
+  const file=TRACK_CURRICULUM[track.id];
+  if(!file)return [];
+  const path=new URL(file.replace('./data/','data/'),docs);
+  // A track whose material is still being written stays out of the
+  // catalog rather than breaking the build.
+  if(!fs.existsSync(path))return [];
+  return read(file.replace('./data/','').replace('.json','')).exercises;
+}
+
+const courses=TRACKS.map(track=>{
+  const exercises=exercisesFor(track);
+  return {
+    id:track.id,title:track.title,subject:track.subject,
+    // The exam paper is filed under its own key, which is not always
+    // the same as the track id. The C track is `systems-c` on the site
+    // and `c` on the exam paper.
+    exam:track.exam,
+    url:origin+track.lab,quizUrl:origin+track.lab+'#course-quiz',
+    exercises:exercises.map(({id,title,chapter,brief})=>({id,title:title||firstSentence(brief),chapter,brief,url:origin+track.lab+'?exercise='+encodeURIComponent(id)}))
+  };
+}).filter(course=>course.exercises.length);
 const count=courses.reduce((total,c)=>total+c.exercises.length,0);
 function courseSection(course){
   const chapters=new Map();
@@ -37,7 +62,7 @@ function courseSection(course){
       return `<details data-level="${escape(level)}"><summary><span>${escape(name)}</span><small>${escape(level)} · ${list.length} ${list.length===1?'lesson':'lessons'}</small></summary><ol>${list.map(e=>`<li data-brief="${escape(e.brief || '')}"><a href="${escape(e.url.slice(origin.length))}">${escape(e.title)}</a></li>`).join('\n')}</ol></details>`;
     }).join('\n')}</div>`;
   }).join('\n');
-  return `<section id="${course.id}"><div class="course-cover"><img width="900" height="300" src="art/${course.id==='systems'?'waterfall-valley':'lab-'+course.id}.webp" alt="" loading="lazy"><canvas data-learning-art="${course.id}" width="480" height="160" aria-hidden="true"></canvas></div><div class="catalog-copy"><h2>${escape(course.title)}</h2><p>${escape(course.subject)} · ${counts}</p><div class="track-actions"><a href="${course.url.slice(origin.length)}">Enter workbench</a><a href="exams/?track=${course.id}">Practical exam</a><a href="${new URL(course.quizUrl).pathname.slice(1)}#course-quiz">Take the ${escape(course.title)} quiz</a></div>
+  return `<section id="${course.id}"><div class="course-cover"><img width="900" height="300" src="art/${course.id==='systems'?'waterfall-valley':'lab-'+course.id}.webp" alt="" loading="lazy"><canvas data-learning-art="${course.id}" width="480" height="160" aria-hidden="true"></canvas></div><div class="catalog-copy"><h2>${escape(course.title)}</h2><p>${escape(course.subject)} · ${counts}</p><div class="track-actions"><a href="${course.url.slice(origin.length)}">Enter workbench</a><a href="exams/?track=${course.exam}">Practical exam</a><a href="${new URL(course.quizUrl).pathname.slice(1)}#course-quiz">Take the ${escape(course.title)} quiz</a></div>
 ${navigation}
 </div></section>`;
 }

@@ -21,6 +21,29 @@ python3 scripts/check-site.py
 
 The static checker validates local references, imports, offline assets, source HTML IDs, daily data, and the `docs/CNAME` custom-domain declaration. Browser QA remains necessary for layout and interaction. During local service-worker development, close other local preview tabs and unregister this site's worker if a previous cache obscures changes.
 
+## The curriculum in Supabase
+
+The lessons the learners take are written on disk, in `docs/data/lab-track-<id>.json` and the chapter, quiz and exam modules. The admin panel edits the same material through the `manage_course` function, so the disk content is copied into the `course_*` tables.
+
+```sh
+node scripts/sync-courses.mjs        # push the disk content into the tables
+node scripts/audit-sync-drift.mjs    # report rows the database still holds
+node scripts/audit-sync-drift.mjs --delete
+node scripts/check-editor-access.mjs # show the allowlist and who has signed in
+```
+
+The scripts need the project's secret key, which can write to every curriculum table. It is kept in a local `.env` file that git ignores, and the scripts read it from there:
+
+```sh
+cp .env.example .env
+```
+
+The file holds `SUPABASE_URL` and `SUPABASE_SERVICE_KEY`. The key comes from the project settings, under API Keys. It must never be committed, and `.env` is listed in `.gitignore` for that reason.
+
+The audit compares the database against the disk. The sync is an upsert, so a row that used to be on disk and has since been renamed stays in the database and shows up as a leftover; the audit finds those and the `--delete` run removes them.
+
+Editor access is an allowlist of two addresses, `sabbirimon@gmail.com` and `codeinc.bd@gmail.com`. `claim_editor_access()` puts an allowlisted address into the editor table the first time it signs in, and `can_edit_site()` refuses every other address. Any account can still use the site as a learner.
+
 ## The AI lab
 
 `docs/ai-lab.html` teaches Python, machine learning and system design through 54 exercises in five chapters: Python for models, AI safety, System design, Working with APIs and Working with data. The course lives in `docs/data/ai-course.json` and is loaded at runtime, so a new exercise is a JSON entry and a reference answer, with no build step.
@@ -45,13 +68,31 @@ The interpreter stops a runaway loop with two guards, because a phone is much sl
 The lab is a set of small modules, each with pure exported helpers and all DOM access inside its `init` body:
 
 - `docs/lab-notes.js` holds the note library. Each note explains one tag, property or API. An exercise names what it is about in its `requirements`, and the matching notes are shown; an exercise that names nothing falls back to the general notes for its language.
-- `docs/lab-chapters.js` holds the fourteen chapters. Each carries a goal, study material with worked examples, the exam instructions and the outcome, so the panel above the rail teaches before the task is attempted.
+- `docs/lab-chapters.js` holds the chapter banks. Each carries a goal, study material with worked examples, the exam instructions and the outcome, so the panel above the rail teaches before the task is attempted. `docs/lab-chapters-js.js` holds the JavaScript course card and the added topic chapters; `courseFor()` in `docs/lab-chapters.js` picks the card, so a chapter name alone must not decide the course.
 - `docs/lab-feedback.js` turns a wrong answer into "what is wrong, where it is, and how to fix it". It finds the first line that breaks the rule the checker was looking for and names the file it is in.
 - `docs/lab-reward.js` pays out the coins on a correct answer. The coins fly once per exercise, so the same exercise cannot be farmed for points.
 - `docs/lab-progress.js` draws the track under the course bar — every chapter and how far through it the learner is.
 - `docs/lab-lookup.js` searches a free public service for what other people have written about the tag or property the learner just met. See the third-party services list below.
 
 `docs/lab-curriculum.js` imports the Codédex `html-101` and `css-101` courses from `docs/data/lab-curriculum.json` and turns each entry into a runnable exercise with a real checker. The importer must carry the entry's `requirements` through, because the notes panel and the lookup both read them.
+
+A second file, `docs/data/lab-course-w3.json`, carries the topic lessons that follow the w3schools JavaScript, HTML and CSS reference lists, drawn from the w3schools `module` lessons and the Codédex course repositories. `loadCurriculum()` reads both files through `CURRICULUM_URLS`, so one unreadable file cannot take the other down with it. An entry may carry three extra kinds of rule beyond `requirements`:
+
+- `values` — a declaration and the value it must hold, such as `display: grid`. A property alone is not enough: `grid` is a value of `display`, not a property of its own.
+- `calls` — a function and the exact arguments it must be called with, such as `add('2','3')`.
+- `jsIncludes` — a snippet that must appear verbatim in the JavaScript.
+
+`hasProperty()` matches at-rules, functions and pseudo-classes as plain text, and treats a unit as a property only when it is used as a declaration value, so `rem` matches `font-size: 1rem` but not the bare word.
+
+## The exam and quiz feedback
+
+Both quiz systems show the right answer next to the learner's answer, and both explain why.
+
+`docs/exams/cases.js` grades each task with `grade()` and reports it with `review()`. `review()` returns the expected answer, the answer that was given, the options that were missed and the options that were wrongly picked, so a wrong answer can always be shown beside the real one. A numeric task has no options, so its `missingOptions` and `wrongOptions` are empty lists — never a read of a list that is not there.
+
+`docs/exams/exam.js` writes that review under the question that was asked, in `.task-feedback`, and marks the option labels in place with `data-result="correct"`, `"incorrect"` or `"expected"`. `docs/exams/exam.css` styles those marks and adds a word to each one — "Your answer", "Correct answer" — so colour is never the only signal.
+
+`docs/course-quiz.js` holds one question bank per course, as tuples of question, choices, the right choice and the reason. A wrong answer is never shown alone: the feedback names the right choice, names the choice that was picked and gives the reason, and the options are marked in place. The pass mark is three quarters of the questions, so it stays honest as a bank grows.
 
 `docs/lab.html` pins the brief to the top of the lesson column and gives the workbench the viewport height, so the editor never scrolls away and the space under the code carries the notes rather than emptiness. `docs/lab-layout.css` overrides `docs/lab.css` and must load after it — `tests/css.test.mjs` checks that order, because a stylesheet that loads in the wrong order silently loses every rule it sets.
 
@@ -132,6 +173,18 @@ Both are linked from every page with `<link rel="alternate">`, and both are list
 
 Both files are static and carry nothing about a visitor. Asking for one is an ordinary web request, so the host that serves it sees an IP address — the same as any other request to the site. `docs/privacy.html` explains this in its own section.
 
+The course list inside both files is generated, so a new track cannot fall out of them:
+
+```sh
+node scripts/build-sitemap.mjs     # docs/sitemap.xml and docs/sitemap.html
+node scripts/build-llms-txt.mjs    # the course section of docs/llms.txt
+node scripts/build-agents-json.mjs # the course entries of docs/.well-known/agents.json
+```
+
+Each script reads `docs/data/course-index.json` and `docs/lab-tracks.js`, so a track added to the registry appears in the sitemaps, the agent guide and the agent description on the next run. `docs/llms.txt` keeps its prose about the site, the privacy notice and the contact details between two marker comments; the generator replaces only what is between them.
+
+The XML sitemap lists only the pages that ask to be indexed. A page whose robots tag says `noindex` — the sign-in page, the private progress page and the admin panel — is left out of it, because a sitemap that lists a page the page itself asks to be ignored contradicts itself. Those pages stay on the human site map, where a reader can still reach them. `docs/llms.txt` is a plain-text file with no canonical URL, so it is linked from the human map and named in `agents.json` rather than listed as a page.
+
 ### Final weather polish
 
 Rain uses layered smooth strokes with weather-dependent drop sizes, flow and gust angles; wind, fog, clouds and lightning use soft drawing with subtle reflection ripples. Snow uses feathered layers and melting flakes at the glass. Hailstones approach at different depths, scatter into ice fragments and occasionally leave a fading hairline fracture. Starlight and meteors use round lights and soft trails. Foreground trees sway, and wind turbines rotate faster as wind strength increases. World Studio’s Rotor speed control adjusts turbine blades and windmill sails from stopped to triple speed. The Riverbend waterwheel turns with the current. Cyberpunk uses gentle, sparse drizzle and retains the sound preference. The main weather deck and World Studio share density, strength and intensity settings.
@@ -160,3 +213,5 @@ Run `node scripts/course-catalog.mjs` after changing an exercise or simulator. T
 The Python practice studio uses selected MIT-licensed canonical cases from Exercism. Each imported case retains its UUID and each lesson records the pinned source URL. The HTML table workshop adapts MDN Learning Area CC0 examples. Both license notices ship under `docs/data/`. Systems Lab scenarios are original local numerical and visual models. They use no cloud accounts or paid resources.
 
 Apply `scripts/site-management.sql` after the administration and learning-board migrations to enable the member directory, course authoring, storage reports, audit log and editorial backups. The editor can stage a member by email. Authentication is established by the matching provider sign-in. Snapshots restore the authored library, notices and public site settings in one transaction after validating the previous site version. A reset pauses metrics. Logs, identities, player saves and version-controlled assets have separate lifecycles.
+
+Apply `scripts/course-content.sql` after `scripts/site-management.sql` to add the curriculum to the admin panel. It creates the `course_tracks`, `course_chapters`, `course_exercises`, `course_questions` and `course_cases` tables, plus the `manage_course` function that the Curriculum studio calls. Every table carries a revision number and a published flag, and every change goes through the `course_content_log`. The studio edits the same shapes the course modules and exam papers use on disk, so a track file can be imported and exported without conversion.

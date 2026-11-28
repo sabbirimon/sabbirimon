@@ -1,0 +1,763 @@
+{
+  "track": "sql",
+  "exercises": [
+    {
+      "id": "postgres-001-install-setup-postgresql-creating-tables",
+      "language": "bash",
+      "chapter": "PostgreSQL",
+      "xp": 20,
+      "brief": "PostgreSQL, commonly known as Postgres, is an open-source, powerful, and feature-rich relational database management system (RDBMS). It is known for its stability, scalability, and extensibility, making it a popular choice for modern applications. One of the most popular features of PostgreSQL is its ACID compliance, which ensures data integrity with transactions. It also supports MVCC (Multi-Version Concurrency Control) to handle multiple queries efficiently.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Install & Setup PostgreSQL, Creating Tables, and CRUD Operations\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "/etc/postgresql/12/main/pg_hba.conf",
+        "local",
+        "peer",
+        "systemctl",
+        "restart"
+      ],
+      "mustMatch": [
+        "sudo\\s+vim\\s+/etc/postgresql/12/main/pg_hba\\.conf",
+        "local\\s+all\\s+all\\s+peer",
+        "local\\s+all\\s+all\\s+md5"
+      ],
+      "origin": "Adapted from the IMON Labs collection, PostgreSQL labs",
+      "source": "imon-labs#postgresql-labs",
+      "says": {
+        "sudo\\s+vim\\s+/etc/postgresql/12/main/pg_hba\\.conf": "the command that does the task",
+        "local\\s+all\\s+all\\s+peer": "the command that does the task",
+        "local\\s+all\\s+all\\s+md5": "the command that does the task"
+      },
+      "title": "Install setup PostgreSQL creating tables"
+    },
+    {
+      "id": "postgres-002-intermediate-sql-in-postgresql",
+      "language": "bash",
+      "chapter": "PostgreSQL",
+      "xp": 20,
+      "brief": "PostgreSQL is a powerful and flexible relational database management system that supports advanced SQL features. In this lab, we will explore intermediate SQL like JOINs and learn how to optimize queries for better performance.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Intermediate SQL in PostgreSQL\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "update",
+        "install",
+        "postgresql",
+        "postgresql-contrib",
+        "systemctl"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+update",
+        "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y",
+        "sudo\\s+systemctl\\s+start\\s+postgresql"
+      ],
+      "origin": "Adapted from the IMON Labs collection, PostgreSQL labs",
+      "source": "imon-labs#postgresql-labs",
+      "says": {
+        "sudo\\s+apt\\s+update": "the command that does the task",
+        "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y": "the command that does the task",
+        "sudo\\s+systemctl\\s+start\\s+postgresql": "the command that does the task"
+      },
+      "title": "Intermediate SQL in PostgreSQL"
+    },
+    {
+      "id": "postgres-003-aggregations-grouping-in-sql",
+      "language": "bash",
+      "chapter": "PostgreSQL",
+      "xp": 20,
+      "brief": "When working with large datasets, we often need to summarize, analyze, and extract insights rather than viewing raw data. Aggregations and GROUP BY help in achieving this by allowing us to:",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Aggregations & Grouping in SQL\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "update",
+        "install",
+        "postgresql",
+        "postgresql-contrib",
+        "systemctl"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+update",
+        "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y",
+        "sudo\\s+systemctl\\s+start\\s+postgresql"
+      ],
+      "origin": "Adapted from the IMON Labs collection, PostgreSQL labs",
+      "source": "imon-labs#postgresql-labs",
+      "says": {
+        "sudo\\s+apt\\s+update": "the command that does the task",
+        "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y": "the command that does the task",
+        "sudo\\s+systemctl\\s+start\\s+postgresql": "the command that does the task"
+      },
+      "title": "Aggregations grouping in SQL"
+    },
+    {
+      "id": "postgres-004-indexes-in-postgresql-b-tree-indexes",
+      "language": "bash",
+      "chapter": "PostgreSQL",
+      "xp": 20,
+      "brief": "In this lab, we will explore how data is stored in disk and how it is accessed. We will also explore how indexing is used to optimize the search process. Then we will also find out the difference between the data structure and database storage.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Indexes in PostgreSQL (B-Tree Indexes)\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "postgres",
+        "psql",
+        "CREATE",
+        "DATABASE",
+        "testdb;"
+      ],
+      "mustMatch": [
+        "\\[30,\\s+60\\]",
+        "/\\s+\\|\\s+\\\\",
+        "10\\s+40\\s+80"
+      ],
+      "origin": "Adapted from the IMON Labs collection, PostgreSQL labs",
+      "source": "imon-labs#postgresql-labs",
+      "says": {
+        "\\[30,\\s+60\\]": "the command that does the task",
+        "/\\s+\\|\\s+\\\\": "the command that does the task",
+        "10\\s+40\\s+80": "the command that does the task"
+      },
+      "title": "Indexes in PostgreSQL b tree indexes"
+    },
+    {
+      "id": "postgres-005-using-gin-indexes-in-postgresql",
+      "language": "bash",
+      "chapter": "PostgreSQL",
+      "xp": 20,
+      "brief": "A GIN index is an inverted index, which means it maps values to the rows (or tuples) that contain them. It is particularly useful for data types where a single column value can contain multiple elements (e.g., arrays, JSONB, or full-text search vectors). Unlike a B-tree index, which is optimized for simple *scalar* values, a GIN index is designed to efficiently handle queries that involve containment, overlap, or existence checks.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Using GIN Indexes in PostgreSQL\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "update",
+        "install",
+        "postgresql",
+        "postgresql-contrib",
+        "systemctl"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+update",
+        "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y",
+        "sudo\\s+systemctl\\s+start\\s+postgresql"
+      ],
+      "origin": "Adapted from the IMON Labs collection, PostgreSQL labs",
+      "source": "imon-labs#postgresql-labs",
+      "says": {
+        "sudo\\s+apt\\s+update": "the command that does the task",
+        "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y": "the command that does the task",
+        "sudo\\s+systemctl\\s+start\\s+postgresql": "the command that does the task"
+      },
+      "title": "Using gin indexes in PostgreSQL"
+    },
+    {
+      "id": "postgres-006-understanding-mvcc-and-row-level-locking",
+      "language": "bash",
+      "chapter": "PostgreSQL",
+      "xp": 20,
+      "brief": "PostgreSQL is designed to handle multiple transactions running concurrently without conflicts. To achieve this, it employs Multi-Version Concurrency Control (MVCC), various locking mechanisms, and isolation levels that determine how transactions interact. In this lab, we will explore how PostgreSQL manages concurrency and isolation using MVCC mechanisms.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# **Understanding MVCC and Row-Level Locking in PostgreSQL**\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "BEGIN;",
+        "INSERT",
+        "employees",
+        "name",
+        "salary",
+        "VALUES"
+      ],
+      "mustMatch": [
+        "BEGIN;",
+        "INSERT\\s+INTO\\s+employees\\s+\\(id,\\s+name,\\s+salary\\)\\s+VALUES\\s+\\(1,\\s+'Alice',\\s+5000\\);",
+        "COMMIT;"
+      ],
+      "origin": "Adapted from the IMON Labs collection, PostgreSQL labs",
+      "source": "imon-labs#postgresql-labs",
+      "says": {
+        "BEGIN;": "the command that does the task",
+        "INSERT\\s+INTO\\s+employees\\s+\\(id,\\s+name,\\s+salary\\)\\s+VALUES\\s+\\(1,\\s+'Alice',\\s+5000\\);": "the command that does the task",
+        "COMMIT;": "the command that does the task"
+      },
+      "title": "Understanding mvcc and row level locking"
+    },
+    {
+      "id": "postgres-007-explicit-locking-in-postgresql",
+      "language": "bash",
+      "chapter": "PostgreSQL",
+      "xp": 20,
+      "brief": "PostgreSQL provides concurrency control mechanisms to handle multiple transactions accessing the same data simultaneously. One such mechanism is Pessimistic Locking, which explicitly locks rows or tables to prevent conflicts and ensure data consistency.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Explicit Locking in PostgreSQL\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "BEGIN;",
+        "SELECT",
+        "employees",
+        "WHERE",
+        "UPDATE;",
+        "locked"
+      ],
+      "mustMatch": [
+        "BEGIN;",
+        "SELECT\\s+\\*\\s+FROM\\s+employees\\s+WHERE\\s+id\\s+=\\s+5\\s+FOR\\s+UPDATE;",
+        "--\\s+The\\s+row\\s+with\\s+id\\s+5\\s+is\\s+now\\s+locked,\\s+and\\s+no\\s+other\\s+transaction\\s+can\\s+modify\\s+or\\s+select\\s+it\\s+until\\s+this\\s+transaction\\s+commits\\s+or\\s+rolls\\s+back\\."
+      ],
+      "origin": "Adapted from the IMON Labs collection, PostgreSQL labs",
+      "source": "imon-labs#postgresql-labs",
+      "says": {
+        "BEGIN;": "the command that does the task",
+        "SELECT\\s+\\*\\s+FROM\\s+employees\\s+WHERE\\s+id\\s+=\\s+5\\s+FOR\\s+UPDATE;": "the command that does the task",
+        "--\\s+The\\s+row\\s+with\\s+id\\s+5\\s+is\\s+now\\s+locked,\\s+and\\s+no\\s+other\\s+transaction\\s+can\\s+modify\\s+or\\s+select\\s+it\\s+until\\s+this\\s+transaction\\s+commits\\s+or\\s+rolls\\s+back\\.": "the command that does the task"
+      },
+      "title": "Explicit locking in PostgreSQL"
+    },
+    {
+      "id": "postgres-008-understanding-connection-pooling-in-node",
+      "language": "bash",
+      "chapter": "PostgreSQL",
+      "xp": 20,
+      "brief": "Database connections are an essential aspect of backend development. However, handling them efficiently is crucial to maintaining a scalable and performant application. This is where connection pooling comes into play. In this lab, we will dive deep into how database connections work, why connection pooling is necessary, and how to implement it in Node.js with PostgreSQL.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Understanding Connection Pooling in Node.js with PostgreSQL\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "CREATE",
+        "DATABASE",
+        "testdb;",
+        "TABLE",
+        "users",
+        "SERIAL"
+      ],
+      "mustMatch": [
+        "CREATE\\s+DATABASE\\s+testdb;",
+        "\\\\c\\s+testdb;",
+        "CREATE\\s+TABLE\\s+users\\s+\\("
+      ],
+      "origin": "Adapted from the IMON Labs collection, PostgreSQL labs",
+      "source": "imon-labs#postgresql-labs",
+      "says": {
+        "CREATE\\s+DATABASE\\s+testdb;": "the command that does the task",
+        "\\\\c\\s+testdb;": "the command that does the task",
+        "CREATE\\s+TABLE\\s+users\\s+\\(": "the command that does the task"
+      },
+      "title": "Understanding connection pooling in Node"
+    },
+    {
+      "id": "postgres-009-pgbouncer-enhancing-postgresql-performan",
+      "language": "bash",
+      "chapter": "PostgreSQL",
+      "xp": 20,
+      "brief": "If you're working with large-scale applications, managing concurrent database connections efficiently is crucial. PostgreSQL performs well on its own, handling up to 350 transactions per second, but when the demand exceeds this limit, the number of processes grows exponentially, impacting system performance.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# **PgBouncer: Enhancing PostgreSQL Performance**\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "configure",
+        "mkdir",
+        "db-infra",
+        "sudo",
+        "update",
+        "install"
+      ],
+      "mustMatch": [
+        "aws\\s+configure",
+        "mkdir\\s+db-infra",
+        "cd\\s+db-infra"
+      ],
+      "origin": "Adapted from the IMON Labs collection, PostgreSQL labs",
+      "source": "imon-labs#postgresql-labs",
+      "says": {
+        "aws\\s+configure": "the command that does the task",
+        "mkdir\\s+db-infra": "the command that does the task",
+        "cd\\s+db-infra": "the command that does the task"
+      },
+      "title": "Pgbouncer enhancing PostgreSQL performance"
+    },
+    {
+      "id": "postgres-010-postgres-brin-index-optimizing-large-dat",
+      "language": "bash",
+      "chapter": "PostgreSQL",
+      "xp": 20,
+      "brief": "If you’ve ever had to work with large datasets, you’ve probably faced challenges related to performance and storage management. When dealing with vast amounts of data in PostgreSQL, indexing becomes crucial for performance optimization. Traditional indexes like B-tree indexes are great, but as your data grows, they can take up significant space and require a lot of processing power. This is where PostgreSQL’s Block Range Index (BRIN) comes in. BRIN (Block Range Index)—a lightweight yet powerful index type that offers remarkable storage efficiency and competitive query performance for massive datasets.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# **Postgres BRIN Index — Optimizing Large Data with Minimal Storage**\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "update",
+        "install",
+        "postgresql",
+        "postgresql-contrib",
+        "systemctl"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+update",
+        "sudo\\s+apt\\s+install\\s+-y\\s+postgresql\\s+postgresql-contrib",
+        "sudo\\s+systemctl\\s+start\\s+postgresql"
+      ],
+      "origin": "Adapted from the IMON Labs collection, PostgreSQL labs",
+      "source": "imon-labs#postgresql-labs",
+      "says": {
+        "sudo\\s+apt\\s+update": "the command that does the task",
+        "sudo\\s+apt\\s+install\\s+-y\\s+postgresql\\s+postgresql-contrib": "the command that does the task",
+        "sudo\\s+systemctl\\s+start\\s+postgresql": "the command that does the task"
+      },
+      "title": "Postgres brin index optimizing large datasets"
+    },
+    {
+      "id": "postgres-011-postgresql-shared-memory-and-buffers",
+      "language": "bash",
+      "chapter": "PostgreSQL",
+      "xp": 20,
+      "brief": "PostgreSQL is an advanced, open-source relational database known for its powerful features and performance optimization capabilities. One of its core components is shared memory, which allows multiple processes to efficiently access and manipulate data. In this lab, we will dive deep into PostgreSQL's shared buffers, their role in caching data, and how they interact with system memory.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# PostgreSQL Shared Memory and Buffers\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "update",
+        "install",
+        "postgresql",
+        "postgresql-contrib",
+        "systemctl"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+update",
+        "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y",
+        "sudo\\s+systemctl\\s+start\\s+postgresql"
+      ],
+      "origin": "Adapted from the IMON Labs collection, PostgreSQL labs",
+      "source": "imon-labs#postgresql-labs",
+      "says": {
+        "sudo\\s+apt\\s+update": "the command that does the task",
+        "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y": "the command that does the task",
+        "sudo\\s+systemctl\\s+start\\s+postgresql": "the command that does the task"
+      },
+      "title": "PostgreSQL shared memory and buffers"
+    },
+    {
+      "id": "postgres-012-data-partitioning",
+      "language": "bash",
+      "chapter": "PostgreSQL",
+      "xp": 20,
+      "brief": "Data partitioning is the technique of dividing a large dataset into smaller, more manageable pieces (partitions) while still treating them as a single database. It improves performance, scalability, and maintainability by distributing data across different storage units, nodes, or tables. PostgreSQL stands out for its built-in support for data partitioning, a technique that splits large tables into smaller, more manageable partitions. This approach can enhance your database's performance, scalability, and ease of maintenance. In this lab, we'll walk through the process of partitioning data in PostgreSQL, with practical examples.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Data Partitioning\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "update",
+        "install",
+        "postgresql",
+        "postgresql-contrib",
+        "systemctl"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+update",
+        "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y",
+        "sudo\\s+systemctl\\s+start\\s+postgresql"
+      ],
+      "origin": "Adapted from the IMON Labs collection, PostgreSQL labs",
+      "source": "imon-labs#postgresql-labs",
+      "says": {
+        "sudo\\s+apt\\s+update": "the command that does the task",
+        "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y": "the command that does the task",
+        "sudo\\s+systemctl\\s+start\\s+postgresql": "the command that does the task"
+      },
+      "title": "Data partitioning"
+    },
+    {
+      "id": "postgres-013-ecommerce-database-design-and-sql-querie",
+      "language": "bash",
+      "chapter": "PostgreSQL",
+      "xp": 20,
+      "brief": "In this lab, we will design an ecommerce database and use SQL to fetch data from the database. Here is the ER diagram of the database.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Ecommerce Database Design and SQL Queries\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "update",
+        "install",
+        "postgresql",
+        "postgresql-contrib",
+        "systemctl"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+update",
+        "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y",
+        "sudo\\s+systemctl\\s+start\\s+postgresql"
+      ],
+      "origin": "Adapted from the IMON Labs collection, PostgreSQL labs",
+      "source": "imon-labs#postgresql-labs",
+      "says": {
+        "sudo\\s+apt\\s+update": "the command that does the task",
+        "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y": "the command that does the task",
+        "sudo\\s+systemctl\\s+start\\s+postgresql": "the command that does the task"
+      },
+      "title": "Ecommerce database design and SQL querie"
+    },
+    {
+      "id": "postgres-014-backup-restore-and-recovery-techniques-i",
+      "language": "bash",
+      "chapter": "PostgreSQL",
+      "xp": 20,
+      "brief": "PostgreSQL is a robust, open-source relational database that offers multiple ways to ensure data integrity, backup, and disaster recovery. Implementing the right backup and recovery strategy is crucial to prevent data loss due to system failures, human errors, or cyber threats.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Backup, Restore, and Recovery Techniques in PostgreSQL\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "update",
+        "install",
+        "postgresql",
+        "postgresql-contrib",
+        "systemctl"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+update",
+        "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y",
+        "sudo\\s+systemctl\\s+start\\s+postgresql"
+      ],
+      "origin": "Adapted from the IMON Labs collection, PostgreSQL labs",
+      "source": "imon-labs#postgresql-labs",
+      "says": {
+        "sudo\\s+apt\\s+update": "the command that does the task",
+        "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y": "the command that does the task",
+        "sudo\\s+systemctl\\s+start\\s+postgresql": "the command that does the task"
+      },
+      "title": "Backup restore and recovery techniques i"
+    },
+    {
+      "id": "mysql-001-connect-flask-app-with-mysql",
+      "language": "bash",
+      "chapter": "MySQL",
+      "xp": 20,
+      "brief": "This lab walks you through setting up a Flask application that connects to a MySQL server running in a Docker container. You'll learn how to create and run the Flask app, install the required packages, and set up a MySQL database with a dedicated user.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Connect Flask App with MySQL\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "docker",
+        "--name",
+        "mysql-container",
+        "MYSQL_ROOT_PASSWORD",
+        "root",
+        "3306"
+      ],
+      "mustMatch": [
+        "docker\\s+run\\s+--name\\s+mysql-container\\s+-e\\s+MYSQL_ROOT_PASSWORD=root\\s+-p\\s+3306:3306\\s+-d\\s+mysql:latest",
+        "sudo\\s+docker\\s+exec\\s+-it\\s+mysql-container\\s+mysql\\s+-uroot\\s+-proot",
+        "CREATE\\s+USER\\s+'newuser'@'%'\\s+IDENTIFIED\\s+BY\\s+'newpassword';"
+      ],
+      "origin": "Adapted from the IMON Labs collection, MySQL-Lab",
+      "source": "imon-labs#mysql-lab",
+      "says": {
+        "docker\\s+run\\s+--name\\s+mysql-container\\s+-e\\s+MYSQL_ROOT_PASSWORD=root\\s+-p\\s+3306:3306\\s+-d\\s+mysql:latest": "the command that does the task",
+        "sudo\\s+docker\\s+exec\\s+-it\\s+mysql-container\\s+mysql\\s+-uroot\\s+-proot": "the command that does the task",
+        "CREATE\\s+USER\\s+'newuser'@'%'\\s+IDENTIFIED\\s+BY\\s+'newpassword';": "the command that does the task"
+      },
+      "title": "Connect Flask app with MySQL"
+    },
+    {
+      "id": "mysql-002-flask-rest-api-with-mysql-container",
+      "language": "bash",
+      "chapter": "MySQL",
+      "xp": 20,
+      "brief": "This lab walks you through creating a Flask REST API that connects to a MySQL database running in a Docker container. We'll also create a new MySQL user specifically for this API to enhance security and manage access.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Flask REST API with MySQL Container\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "docker",
+        "--name",
+        "mysql-container",
+        "MYSQL_ROOT_PASSWORD",
+        "root",
+        "3306"
+      ],
+      "mustMatch": [
+        "docker\\s+run\\s+--name\\s+mysql-container\\s+-e\\s+MYSQL_ROOT_PASSWORD=root\\s+-p\\s+3306:3306\\s+-d\\s+mysql:latest",
+        "sudo\\s+docker\\s+exec\\s+-it\\s+mysql-container\\s+mysql\\s+-u\\s+root\\s+-p",
+        "CREATE\\s+USER\\s+'newuser'@'%'\\s+IDENTIFIED\\s+BY\\s+'newpassword';"
+      ],
+      "origin": "Adapted from the IMON Labs collection, MySQL-Lab",
+      "source": "imon-labs#mysql-lab",
+      "says": {
+        "docker\\s+run\\s+--name\\s+mysql-container\\s+-e\\s+MYSQL_ROOT_PASSWORD=root\\s+-p\\s+3306:3306\\s+-d\\s+mysql:latest": "the command that does the task",
+        "sudo\\s+docker\\s+exec\\s+-it\\s+mysql-container\\s+mysql\\s+-u\\s+root\\s+-p": "the command that does the task",
+        "CREATE\\s+USER\\s+'newuser'@'%'\\s+IDENTIFIED\\s+BY\\s+'newpassword';": "the command that does the task"
+      },
+      "title": "Flask REST API with MySQL container"
+    },
+    {
+      "id": "mysql-003-flask-rest-api-with-sqlalchemy-mysql-and",
+      "language": "bash",
+      "chapter": "MySQL",
+      "xp": 20,
+      "brief": "In this lab, we'll demonstrate how to integrate SQLAlchemy with Flask to create a REST API connected to a MySQL database. Additionally, we'll utilize Docker to deploy the entire setup as containers, providing a consistent and isolated environment for development and production.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Flask REST API with SQLAlchemy, MySQL, and Docker\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "flask_mysql_docker/",
+        "mkdir",
+        "flask_mysql_docker",
+        "install",
+        "Flask",
+        "Flask-SQLAlchemy"
+      ],
+      "mustMatch": [
+        "flask_mysql_docker/",
+        "mkdir\\s+flask_mysql_docker",
+        "cd\\s+flask_mysql_docker"
+      ],
+      "origin": "Adapted from the IMON Labs collection, MySQL-Lab",
+      "source": "imon-labs#mysql-lab",
+      "says": {
+        "flask_mysql_docker/": "the command that does the task",
+        "mkdir\\s+flask_mysql_docker": "the command that does the task",
+        "cd\\s+flask_mysql_docker": "the command that does the task"
+      },
+      "title": "A Flask REST API with SQLAlchemy and MySQL"
+    },
+    {
+      "id": "mysql-004-use-init-sql-to-automate-database-creati",
+      "language": "bash",
+      "chapter": "MySQL",
+      "xp": 20,
+      "brief": "This documentation demonstrates how to create a Flask REST API that connects to a MySQL database running in a Docker container using a new MySQL user.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Use init.sql to automate database creation\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "docker-compose",
+        "--build",
+        "curl",
+        "http",
+        "//localhost",
+        "5000"
+      ],
+      "mustMatch": [
+        "docker-compose\\s+up\\s+--build",
+        "docker-compose\\s+up\\s+--build",
+        "curl\\s+http://localhost:5000"
+      ],
+      "origin": "Adapted from the IMON Labs collection, MySQL-Lab",
+      "source": "imon-labs#mysql-lab",
+      "says": {
+        "docker-compose\\s+up\\s+--build": "the command that does the task",
+        "curl\\s+http://localhost:5000": "the command that does the task"
+      },
+      "title": "Using init SQL to automate database creation"
+    },
+    {
+      "id": "mysql-005-mount-docker-volume-to-store-mysql-data",
+      "language": "bash",
+      "chapter": "MySQL",
+      "xp": 20,
+      "brief": "This documentation explains how to set up a simple Flask REST API that connects to a MySQL database running in a Docker container. It demonstrates creating a new MySQL user, configuring a Docker volume to persist MySQL data outside of the container, and ensuring data is retained between container restarts.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Mount Docker Volume to Store MySQL Data\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "mkdir",
+        "flask_mysql_docker",
+        "flask_mysql_docker/",
+        "install",
+        "Flask",
+        "mysql-connector-python"
+      ],
+      "mustMatch": [
+        "mkdir\\s+flask_mysql_docker",
+        "cd\\s+flask_mysql_docker",
+        "flask_mysql_docker/"
+      ],
+      "origin": "Adapted from the IMON Labs collection, MySQL-Lab",
+      "source": "imon-labs#mysql-lab",
+      "says": {
+        "mkdir\\s+flask_mysql_docker": "the command that does the task",
+        "cd\\s+flask_mysql_docker": "the command that does the task",
+        "flask_mysql_docker/": "the command that does the task"
+      },
+      "title": "Mount Docker volume to store MySQL database"
+    },
+    {
+      "id": "mysql-006-save-this-install-sh",
+      "language": "bash",
+      "chapter": "MySQL",
+      "xp": 20,
+      "brief": "Open new terminal to use docker without root permission,or use in terminal 1 with root permission.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Save this install.sh\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "update",
+        "install",
+        "Update",
+        "package",
+        "database"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+update",
+        "sudo\\s+apt\\s+install\\s+vim\\s+-y",
+        "Update\\s+package\\s+database"
+      ],
+      "origin": "Adapted from the IMON Labs collection, MySQL-Lab",
+      "source": "imon-labs#mysql-lab",
+      "says": {
+        "sudo\\s+apt\\s+update": "the command that does the task",
+        "sudo\\s+apt\\s+install\\s+vim\\s+-y": "the command that does the task",
+        "Update\\s+package\\s+database": "the command that does the task"
+      },
+      "title": "Save this install sh"
+    },
+    {
+      "id": "replication-001-setting-up-mysql-master-slave-replicatio",
+      "language": "bash",
+      "chapter": "Replication",
+      "xp": 20,
+      "brief": "This lab provides a step-by-step guide to creating a production-ready MySQL replication cluster with ProxySQL for intelligent query routing and load balancing. You will set up a MySQL master-slave architecture with two read replicas and a ProxySQL instance to distribute read and write queries efficiently. Using Docker containers and GTID-based replication.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Setting Up MySQL Master-Slave Replication with ProxySQL\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "mysql-replication-lab/",
+        "mkdir",
+        "mysql-replication-lab",
+        "master",
+        "slave",
+        "proxysql"
+      ],
+      "mustMatch": [
+        "mysql-replication-lab/",
+        "mkdir\\s+mysql-replication-lab",
+        "cd\\s+mysql-replication-lab"
+      ],
+      "origin": "Adapted from the IMON Labs collection, DB Replication",
+      "source": "imon-labs#db-replication",
+      "says": {
+        "mysql-replication-lab/": "the command that does the task",
+        "mkdir\\s+mysql-replication-lab": "the command that does the task",
+        "cd\\s+mysql-replication-lab": "the command that does the task"
+      },
+      "title": "Setting up MySQL master slave replication"
+    },
+    {
+      "id": "replication-002-setting-up-mysql-replication-using-proxy",
+      "language": "bash",
+      "chapter": "Replication",
+      "xp": 20,
+      "brief": "This lab focuses on setting up a MySQL replication environment using ProxySQL, integrated with a FastAPI application. You will learn how to configure a MySQL master-slave architecture to enhance database performance and reliability, while utilizing ProxySQL for efficient query routing. The FastAPI application will serve as a practical example to demonstrate how to interact with the replicated database setup. By the end of this lab, you will have a comprehensive understanding of integrating MySQL replication with modern web applications using ProxySQL and FastAPI.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Setting Up MySQL Replication using ProxySQL with FastAPI Application\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "clone",
+        "https",
+        "//github.com/imon-labs/mysql-replication-poc.git",
+        "mysql-replication-poc",
+        "version",
+        "services"
+      ],
+      "mustMatch": [
+        "git\\s+clone\\s+https://github\\.com/imon-labs/mysql-replication-poc\\.git",
+        "cd\\s+mysql-replication-poc",
+        "version:\\s+'3'"
+      ],
+      "origin": "Adapted from the IMON Labs collection, DB Replication",
+      "source": "imon-labs#db-replication",
+      "says": {
+        "git\\s+clone\\s+https://github\\.com/imon-labs/mysql-replication-poc\\.git": "the command that does the task",
+        "cd\\s+mysql-replication-poc": "the command that does the task",
+        "version:\\s+'3'": "the command that does the task"
+      },
+      "title": "Setting up MySQL replication using ProxySQL"
+    },
+    {
+      "id": "replication-003-setting-up-mysql-replication-with-proxys",
+      "language": "bash",
+      "chapter": "Replication",
+      "xp": 20,
+      "brief": "This lab focuses on setting up a MySQL replication environment using ProxySQL, integrated with a FastAPI application. You will learn how to configure a MySQL master-slave architecture to enhance database performance and reliability, while utilizing ProxySQL for efficient query routing. The FastAPI application will serve as a practical example to demonstrate how to interact with the replicated database setup. By the end of this lab, you will have a comprehensive understanding of integrating MySQL replication with modern web applications using ProxySQL and FastAPI deployed on AWS.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Setting up MySQL Replication with ProxySQL and FastAPI on AWS\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "configure",
+        "mkdir",
+        "db-infra",
+        "sudo",
+        "update",
+        "install"
+      ],
+      "mustMatch": [
+        "aws\\s+configure",
+        "mkdir\\s+db-infra",
+        "cd\\s+db-infra"
+      ],
+      "origin": "Adapted from the IMON Labs collection, DB Replication",
+      "source": "imon-labs#db-replication",
+      "says": {
+        "aws\\s+configure": "the command that does the task",
+        "mkdir\\s+db-infra": "the command that does the task",
+        "cd\\s+db-infra": "the command that does the task"
+      },
+      "title": "Setting up MySQL replication with ProxySQL"
+    }
+  ]
+}

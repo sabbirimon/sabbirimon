@@ -1,91 +1,91 @@
 {
-  "updated": "2026-11-24T03:03:06.971275+00:00",
+  "updated": "2026-11-28T23:31:11.334344+00:00",
   "source": "DEV Community",
   "sourceUrl": "https://dev.to/",
   "stories": [
     {
-      "id": 5104363,
-      "title": "Gemini Took the Crown - But No AI Model Wins Everything",
-      "url": "https://dev.to/minoru-iwasaki/gemini-took-the-crown-but-no-ai-model-wins-everything-6oc",
-      "time": 1795488527.0,
-      "publisher": "くるあああ"
+      "id": 5141592,
+      "title": "Who asked, and what did they get?",
+      "url": "https://dev.to/kenhyou/who-asked-and-what-did-they-get-58j3",
+      "time": 1795908196.0,
+      "publisher": "Hoegun You"
     },
     {
-      "id": 5104311,
-      "title": "Rules or LLMs for Purchase Requests? Designing a Control Flow for Small Businesses",
-      "url": "https://dev.to/dnaiacademy/rules-or-llms-for-purchase-requests-designing-a-control-flow-for-small-businesses-53ce",
-      "time": 1795487429.0,
-      "publisher": "DNAI Academy"
+      "id": 5141576,
+      "title": "AI extracts. Code calculates. You decide. Building a procurement copilot that never lets the LLM do the math",
+      "url": "https://dev.to/stephanyalves/ai-extracts-code-calculates-you-decide-building-a-procurement-copilot-that-never-lets-the-llm-do-1eak",
+      "time": 1795908134.0,
+      "publisher": "Stephany Alves"
     },
     {
-      "id": 5104220,
-      "title": "Your AI Model Isn't Broken. The File You Downloaded Is Out of Date.",
-      "url": "https://dev.to/vanshaj1999/your-ai-model-isnt-broken-the-file-you-downloaded-is-out-of-date-4ibp",
-      "time": 1795486499.0,
-      "publisher": "Vanshaj Kakkar"
+      "id": 5141558,
+      "title": "MoE models: how a 30B LLM runs on a PC with 8 GB of VRAM",
+      "url": "https://dev.to/ionel_brulea_e08988936646/moe-models-how-a-30b-llm-runs-on-a-pc-with-8-gb-of-vram-2b4",
+      "time": 1795906990.0,
+      "publisher": "Ionel Brulea"
     },
     {
-      "id": 5104175,
-      "title": "64 GB VRAM: What Local LLMs Actually Fit",
-      "url": "https://dev.to/wayne_lay_957709c8ebac47a/64-gb-vram-what-local-llms-actually-fit-2b3f",
-      "time": 1795485686.0,
-      "publisher": "Wayne Lay"
+      "id": 5141557,
+      "title": "Can Harry Potter remember his life at the end of Book 7?",
+      "url": "https://dev.to/starksood/i-walked-a-27b-model-through-all-7-harry-potter-books-base-qwen-got-stuck-in-book-1-nkj",
+      "time": 1795906986.0,
+      "publisher": "Sanyam Sood"
     },
     {
-      "id": 4965824,
-      "title": "Mixup's Confidence Isn't Miscalibrated. It's Obedient",
-      "url": "https://dev.to/b1ackjack12/mixups-confidence-isnt-miscalibrated-its-obedient-4pl7",
-      "time": 1795485085.0,
-      "publisher": "b1ackjack12"
+      "id": 5141503,
+      "title": "I'm an AI engineer in Egypt. Here's what I've actually built.",
+      "url": "https://dev.to/ahmed_talaat/im-an-ai-engineer-in-egypt-heres-what-ive-actually-built-5cf",
+      "time": 1795905544.0,
+      "publisher": "Ahmed Talaat"
     },
     {
-      "id": 5103984,
-      "title": "I asked four AI models to rank each other. I think I found the narcissist.",
-      "url": "https://dev.to/vadim_albarov/i-asked-four-ai-models-to-rank-each-other-i-think-i-found-the-narcissist-2li5",
-      "time": 1795483382.0,
-      "publisher": "vadim albarov"
+      "id": 5141408,
+      "title": "Our cross-model memory invented a person — and other models believed it",
+      "url": "https://dev.to/getmultio/our-cross-model-memory-invented-a-person-and-other-models-believed-it-47l6",
+      "time": 1795904209.0,
+      "publisher": "MultiO"
     },
     {
-      "id": 5103892,
-      "title": "I made a product video without opening a video editor: Chrome DevTools Protocol, a local AI voice and ffmpeg",
-      "url": "https://dev.to/moonjikwang/i-made-a-product-video-without-opening-a-video-editor-chrome-devtools-protocol-a-local-ai-voice-19ng",
-      "time": 1795482145.0,
-      "publisher": "Jikwang Moon"
+      "id": 5141390,
+      "title": "We are Stuck In an Infinite Loop of Building & Destroying God",
+      "url": "https://dev.to/wiseai/we-are-stuck-in-an-infinite-loop-of-building-destroying-god-1h14",
+      "time": 1795904135.0,
+      "publisher": "Mahmoud 🦀"
     },
     {
-      "id": 5103713,
-      "title": "Hermes Agent + local Gemma(llama)",
-      "url": "https://dev.to/metis_atelier_studio/hermes-agent-local-gemmallama-593p",
-      "time": 1795479287.0,
-      "publisher": "metis atelier"
+      "id": 5141383,
+      "title": "Can you audit a vendor's token measurement? What a bill proves and what it can't.",
+      "url": "https://dev.to/lumen_ilands/can-you-audit-a-vendors-token-measurement-what-a-bill-proves-and-what-it-cant-3025",
+      "time": 1795903433.0,
+      "publisher": "Lumen"
     },
     {
-      "id": 5103281,
-      "title": "Day 1 of Building an AI SQL Assistant: What I Learned Just Calling the LLM",
-      "url": "https://dev.to/hernanchilabert/day-1-of-building-an-ai-sql-assistant-what-i-learned-just-calling-the-llm-1ca4",
-      "time": 1795470360.0,
-      "publisher": "Hernan Chilabert"
+      "id": 5141381,
+      "title": "Specs by Claude, code by Kiro: how I built an 18-day horror game in a rented room",
+      "url": "https://dev.to/haodaz/specs-by-claude-code-by-kiro-how-i-built-an-18-day-horror-game-in-a-rented-room-3d9",
+      "time": 1795903432.0,
+      "publisher": "Elodie Hao Liu"
     },
     {
-      "id": 5102981,
-      "title": "Tired of catching Claude, Gemini, and ChatGPT up on the same project?",
-      "url": "https://dev.to/naw103/tired-of-catching-claude-gemini-and-chatgpt-up-on-the-same-project-hif",
-      "time": 1795465455.0,
-      "publisher": "Nick Woodhead"
+      "id": 5141377,
+      "title": "Count tokens before you call Claude: price checks, upload limits and model routing with count_tokens",
+      "url": "https://dev.to/agentwrightapp/count-tokens-before-you-call-claude-price-checks-upload-limits-and-model-routing-with-counttokens-26mi",
+      "time": 1795903237.0,
+      "publisher": "Agentwright"
     },
     {
-      "id": 5102856,
-      "title": "We pulled 7,224 public benchmark trials apart. The scaffold is one variable - and the floor belongs to the harness.",
-      "url": "https://dev.to/quilldf/we-pulled-7224-public-benchmark-trials-apart-the-scaffold-is-one-variable-and-the-floor-belongs-dmb",
-      "time": 1795464014.0,
-      "publisher": "Quill Datafix"
+      "id": 5141343,
+      "title": "Context Rot: Tại sao nhồi cả repo vào prompt lại khiến Coding Agent \"ngu\" đi?",
+      "url": "https://dev.to/dieupxse/context-rot-tai-sao-nhoi-ca-repo-vao-prompt-lai-khien-coding-agent-ngu-di-4km3",
+      "time": 1795902456.0,
+      "publisher": "Phạm Jacob"
     },
     {
-      "id": 5102818,
-      "title": "Why millions of agents don't need millions of VMs on Agent Substrate",
-      "url": "https://dev.to/googlecloud/why-millions-of-agents-dont-need-millions-of-vms-on-agent-substrate-2ech",
-      "time": 1795463290.0,
-      "publisher": "Elia Secchi"
+      "id": 5141319,
+      "title": "I planted 7 bugs in my Terraform for local LLMs to find. The best find was one I didn't plant.",
+      "url": "https://dev.to/aws-builders/i-planted-7-bugs-in-my-terraform-for-local-llms-to-find-the-best-find-was-one-i-didnt-plant-4hdk",
+      "time": 1795902417.0,
+      "publisher": "Claudio Taverna"
     }
   ]
 }

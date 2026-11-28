@@ -38,7 +38,18 @@ export const CHAPTERS = {
     goal:'Use labeled examples to measure decision cost, choose a threshold and score a ranked retrieval result.',
     material:[
       {title:'Count decisions at a fixed cut',body:'A validation set pairs each score with a known label. For a threshold of 40, a score of 40 becomes positive. False positives use reviewer time; false negatives leave an event unnoticed. Apply the specified cost to each error.',code:'labels = [1, 0, 1]\nscores = [30, 80, 70]\n# At 40: one miss, one false alarm, one correct positive.'},
-      {title:'Compare operating points',body:'Repeat the evaluation on the same examples for each candidate. Specify tie behavior before looking at the results. Select your threshold on validation data and reserve a separate set for reporting final performance.',code:'candidates = [30, 50, 70]\n# Write a small table of threshold, misses, false alarms and total cost.'},
+      {title:'Compare operating points',body:'Repeat the evaluation on the same examples for each candidate. Specify tie behavior before looking at the results. Select your threshold on validation data and reserve a separate set for reporting final performance.',code:'candidates = [30, 50, 70]\n# Write a small table of threshold, misses, false alarms and total cost.',
+        chart: {
+          kind: 'meters',
+          title: 'Two thresholds on the same model',
+          caption: 'A lower threshold catches more of the real cases and false alarms with them. The cut is a choice, not a measurement.',
+          data: [
+            { label: 'Precision at 0.5', value: 91, max: 100, color: '#95ffa4' },
+            { label: 'Recall at 0.5', value: 88, max: 100, color: '#65b2ff' },
+            { label: 'Precision at 0.8', value: 97, max: 100, color: '#a7ff80' },
+            { label: 'Recall at 0.8', value: 62, max: 100, color: '#ffb86c' }
+          ]
+        }},
       {title:'Keep retrieval order',body:'A search result is valuable when the first useful item appears early. Scan from rank one. A useful result at rank two earns one half of the maximum reciprocal-rank score; no relevant result earns zero.',code:'relevant = [12, 15]\nresults = [4, 15, 12]\n# First relevant rank: 2. Integer score: 50.'}
     ],
     exam:'The local Python interpreter runs each function on multiple inputs, including ties, repeated documents and empty lists.',
@@ -89,7 +100,17 @@ export const CHAPTERS = {
       {
         title: 'Cost and latency budgets',
         body: 'Two numbers decide whether an AI feature is viable: what a call costs, and how long it takes.\n\nCost is input tokens times the input price plus output tokens times the output price. Latency is the sum of every step — retrieval, the model call, the rewriter — and it has to fit inside a budget you promise the user.',
-        code: 'def call_cost(in_tokens, out_tokens, in_price, out_price):\n    return (in_tokens / 1000.0) * in_price + (out_tokens / 1000.0) * out_price'
+        code: 'def call_cost(in_tokens, out_tokens, in_price, out_price):\n    return (in_tokens / 1000.0) * in_price + (out_tokens / 1000.0) * out_price',
+        chart: {
+          kind: 'meters',
+          title: 'A budget you can hold a request to',
+          caption: 'The budget is a limit on both the money and the time. A request that breaks either of them is a failure, not a slow success.',
+          data: [
+            { label: 'Latency budget used', value: 45, max: 100, color: '#95ffa4' },
+            { label: 'Cost budget used', value: 30, max: 100, color: '#65b2ff' },
+            { label: 'Token budget used', value: 70, max: 100, color: '#ffb86c' }
+          ]
+        }
       },
       {
         title: 'Measuring the model',
@@ -160,12 +181,32 @@ export const CHAPTERS = {
       {
         title: 'Scaling out',
         body: 'Scaling a stateless API is mostly about removing the things that are secretly stateful.\n\nThe load balancer spreads traffic, the app tier holds no session state, and anything shared lives in a cache or a store that the app tier can reach. The parts that cannot be stateless — the model weights, the vector index — sit behind their own service and are scaled on their own schedule.',
-        code: 'client -> LB -> app x N -> cache -> store\n                    |\n                model service'
+        code: 'client -> LB -> app x N -> cache -> store\n                    |\n                model service',
+        chart: {
+          kind: 'meters',
+          title: 'How the options compare',
+          caption: 'Each one buys headroom in a different place, and each one costs something different to operate.',
+          data: [
+            { label: 'Scale up — bigger machines', value: 40, max: 100, color: '#f92672' },
+            { label: 'Scale out — more machines', value: 90, max: 100, color: '#95ffa4' },
+            { label: 'Partition the data', value: 70, max: 100, color: '#65b2ff' }
+          ]
+        }
       },
       {
         title: 'Consistency',
         body: 'Strong consistency means every read sees the latest write. Eventual consistency means it will see it shortly. They are not a quality ladder — they are a choice about what the system promises.\n\nPick per operation. A user editing their profile usually wants strong. A product feed or a leaderboard usually tolerates eventual, and buys throughput with it. Writing it down is the job: name the guarantee in the API, not just in the design doc.',
-        code: 'profile read  -> strong\nfeed read     -> eventual\ninventory     -> strong (reserve, then confirm)'
+        code: 'profile read  -> strong\nfeed read     -> eventual\ninventory     -> strong (reserve, then confirm)',
+        chart: {
+          kind: 'meters',
+          title: 'The consistency models',
+          caption: 'The stronger the guarantee, the more the system has to wait for. That is the whole trade.',
+          data: [
+            { label: 'Eventual', value: 100, max: 100, color: '#95ffa4' },
+            { label: 'Read your writes', value: 70, max: 100, color: '#65b2ff' },
+            { label: 'Strong', value: 30, max: 100, color: '#f92672' }
+          ]
+        }
       },
       {
         title: 'Queues and asynchronous work',
@@ -203,7 +244,18 @@ export const CHAPTERS = {
       {
         title: 'The body is JSON',
         body: "Most APIs return JSON. `response.json()` turns that text into Python lists and dictionaries, so `response.json()[0][\"name\"]` is the first user's name.\n\nThe result is often a list, sometimes an object with the list inside it under a key like `data` or `results`. Check the shape once and then use it.",
-        code: 'for user in response.json():\n    print(user["name"])'
+        code: 'for user in response.json():\n    print(user["name"])',
+        chart: {
+          kind: 'bar',
+          title: 'The parts of a response',
+          caption: 'The status says whether it worked, the body says what it said, and the headers say how to read it.',
+          data: [
+            { label: 'Status code', value: 1, color: '#65b2ff' },
+            { label: 'Headers', value: 1, color: '#95ffa4' },
+            { label: 'Body', value: 1, color: '#ffb86c' },
+            { label: 'Time taken', value: 1, color: '#b9a6ff' }
+          ]
+        }
       },
       {
         title: 'Queries',

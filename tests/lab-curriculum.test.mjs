@@ -14,28 +14,81 @@ import {
 } from '../docs/lab-curriculum.js';
 
 const payload=JSON.parse(await readFile(new URL('../docs/data/lab-curriculum.json',import.meta.url),'utf8'));
+const w3Payload=JSON.parse(await readFile(new URL('../docs/data/lab-course-w3.json',import.meta.url),'utf8'));
+
+/**
+ * Build a solution that satisfies one entry.
+ *
+ * The solution has to cover every shape the checker looks at: the plain
+ * requirements, the property values, the function calls and the exact
+ * snippets. Getting this right is what keeps an exercise from being
+ * impossible.
+ */
+function solutionFor(entry){
+  const exercise=toExercise(entry);
+  let solution='';
+  // The properties a `values` rule pins down are written first, so a
+  // later property cannot overwrite the value the rule is checking.
+  const pinned=new Set((entry.values||[]).map(rule=>rule.property));
+  for(const requirement of entry.requirements||[]){
+    if(exercise.language==='html')solution+=`<${requirement}>text</${requirement}>`;
+    // A CSS requirement is either a property or a selector, so the
+    // solution has to cover both shapes. A property that a `values`
+    // rule pins down is left to that rule.
+    else if(exercise.language==='css'){
+      if(pinned.has(requirement))continue;
+      solution+=`${requirement} { color: red; }`;
+      solution+=`p { ${requirement}: 1px; }`;
+    }
+    else solution+=`${requirement}; ${requirement};`;
+  }
+  for(const rule of entry.values||[]){
+    solution+=`p { ${rule.property}: ${rule.value}; }`;
+  }
+  for(const call of entry.calls||[]){
+    solution+=`${call.name}(${(call.args||[]).join(', ')});`;
+  }
+  for(const snippet of entry.jsIncludes||[]){
+    solution+=`${snippet}\n`;
+  }
+  return {exercise,solution};
+}
 
 test('every imported exercise can be solved by writing its requirements',()=>{
  // The checker must accept a solution that really uses what the brief
  // asks for, so a learner is never stuck on an impossible exercise.
  for(const entry of payload.exercises){
   if(entry.freeform)continue;
-  const exercise=toExercise(entry);
-  let solution='';
-  for(const requirement of entry.requirements||[]){
-   if(exercise.language==='html')solution+=`<${requirement}>text</${requirement}>`;
-   // A CSS requirement is either a property or a selector, so the
-   // solution has to cover both shapes.
-   else if(exercise.language==='css'){
-    solution+=`${requirement} { color: red; }`;
-    solution+=`p { ${requirement}: 1px; }`;
-   }
-   else solution+=`${requirement}; ${requirement};`;
-  }
+  const {exercise,solution}=solutionFor(entry);
   const buffers={html:'',css:'',js:''};
   buffers[exercise.language]=solution;
   const result=exercise.check(buffers);
   assert.equal(result.ok,true,`${exercise.id}: ${result.message}`);
+ }
+});
+
+test('every w3schools topic exercise can be solved by writing its requirements',()=>{
+ // The same promise for the second curriculum file. A requirement that
+ // names a value rather than a property — `grid`, `rem` — has no way
+ // to be satisfied by a property, so this is where that mistake shows.
+ for(const entry of w3Payload.exercises){
+  if(entry.freeform)continue;
+  const {exercise,solution}=solutionFor(entry);
+  const buffers={html:'',css:'',js:''};
+  buffers[exercise.language]=solution;
+  const result=exercise.check(buffers);
+  assert.equal(result.ok,true,`${entry.id}: ${result.message}`);
+ }
+});
+
+test('every w3schools topic exercise rejects its own starter',()=>{
+ for(const entry of w3Payload.exercises){
+  if(entry.freeform)continue;
+  const exercise=toExercise(entry);
+  const result=exercise.check({...exercise.starter});
+  assert.equal(result.ok,false,entry.id);
+  assert.ok(result.message.length>0,entry.id);
+  assert.equal(typeof result.hint,'string',entry.id);
  }
 });
 
@@ -155,7 +208,9 @@ test('loadCurriculum returns an empty course when the file cannot be read',async
  assert.deepEqual(empty.exercises,[]);
  const broken=await loadCurriculum(async()=>({ok:true,json:async()=>{throw new Error('bad');}}));
  assert.deepEqual(broken.exercises,[]);
- const ok=await loadCurriculum(async()=>({ok:true,json:async()=>({exercises:[{id:'a',title:'T'}]})}));
+ // The course is split across two files, so one readable file still
+ // contributes its exercises even when the other one fails.
+ const ok=await loadCurriculum(async url=>({ok:!url.endsWith('lab-course-w3.json'),json:async()=>({exercises:[{id:'a',title:'T'}]})}));
  assert.equal(ok.exercises.length,1);
  assert.equal(CURRICULUM_URL,'./data/lab-curriculum.json');
 });

@@ -1,0 +1,1094 @@
+{
+  "track": "frontend",
+  "source": "Original for this site, topic list from the w3schools reference",
+  "exercises": [
+    {
+      "id": "frontend-01-bootstrap-container",
+      "language": "html",
+      "chapter": "Frontend · Bootstrap",
+      "title": "Bootstrap container",
+      "xp": 15,
+      "brief": "Bootstrap lays the page out with a grid. Write a <div> with the class container that holds a <div> with the class row.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "<!-- Use a Bootstrap container -->\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "<div[^>]*class=[\"'][^\"']*container[^\"']*[\"']"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "class",
+          "value": "container"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "<div[^>]*class=[\"'][^\"']*container[^\"']*[\"']": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-02-bootstrap-grid",
+      "language": "html",
+      "chapter": "Frontend · Bootstrap",
+      "title": "Bootstrap grid",
+      "xp": 20,
+      "brief": "A Bootstrap row holds columns. Write a <div> with the class row that contains a <div> with the class col-md-6.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "<!-- Place a column in the grid -->\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "class=[\"'][^\"']*col-md-6"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "class",
+          "value": "row"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "class=[\"'][^\"']*col-md-6": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-03-bootstrap-components",
+      "language": "html",
+      "chapter": "Frontend · Bootstrap",
+      "title": "Bootstrap components",
+      "xp": 20,
+      "brief": "A Bootstrap button is a <button> or an <a> with the class btn. Write a <button> with the class btn btn-primary and the text \"Save\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "<!-- Add a Bootstrap button -->\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "<button[^>]*class=[\"'][^\"']*btn[^\"']*[\"']"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "class",
+          "value": "btn"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "<button[^>]*class=[\"'][^\"']*btn[^\"']*[\"']": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-04-bootstrap-navbar",
+      "language": "html",
+      "chapter": "Frontend · Bootstrap",
+      "title": "Bootstrap navbar",
+      "xp": 20,
+      "brief": "A Bootstrap navbar is a <nav> with the class navbar. Write a <nav> with the class navbar navbar-expand-lg that contains an <a> with the class navbar-brand.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "<!-- Build a navbar -->\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "<nav[^>]*class=[\"'][^\"']*navbar[^\"']*[\"']"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "class",
+          "value": "navbar"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "<nav[^>]*class=[\"'][^\"']*navbar[^\"']*[\"']": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-05-bootstrap-grid-system",
+      "language": "html",
+      "chapter": "Frontend · Bootstrap",
+      "title": "Use the twelve column grid",
+      "xp": 20,
+      "brief": "The Bootstrap grid has twelve columns. Write a <div> with the class row holding a <div> with the class col-lg-4 and another with the class col-lg-8.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "<!-- Use the twelve column grid -->\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "col-lg-4",
+        "col-lg-8"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "class",
+          "value": "row"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "col-lg-4": "the code that does the task",
+        "col-lg-8": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-06-tailwind-utility",
+      "language": "html",
+      "chapter": "Frontend · Tailwind",
+      "title": "Tailwind utility",
+      "xp": 20,
+      "brief": "Tailwind puts the styling in the class attribute. Write a <div> with the class flex items-center justify-between that holds two <p> elements.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "<!-- Style with a Tailwind class -->\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "class=[\"'][^\"']*flex[^\"']*[\"']"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "class",
+          "value": "flex"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "class=[\"'][^\"']*flex[^\"']*[\"']": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-07-tailwind-spacing",
+      "language": "html",
+      "chapter": "Frontend · Tailwind",
+      "title": "Tailwind spacing",
+      "xp": 20,
+      "brief": "Tailwind has a spacing scale. Write a <div> with the class p-6 mb-4 and a <p> inside it with the class text-lg.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "<!-- Set the spacing -->\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "p-6",
+        "text-lg"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "class",
+          "value": "p-6"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "p-6": "the code that does the task",
+        "text-lg": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-08-tailwind-responsive",
+      "language": "html",
+      "chapter": "Frontend · Tailwind",
+      "title": "Style for a wider screen",
+      "xp": 20,
+      "brief": "A responsive class changes at a screen size. Write a <div> with the class grid grid-cols-1 md:grid-cols-3 that holds three <div> elements.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "<!-- Style for a wider screen -->\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "md:grid-cols-3"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "class",
+          "value": "grid"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "md:grid-cols-3": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-09-sass-variables",
+      "language": "css",
+      "chapter": "Frontend · Sass",
+      "title": "Sass variables",
+      "xp": 20,
+      "brief": "Sass variables hold a value that is used more than once. Write a Sass variable $primary holding the colour #4f46e5, then a rule.btn that uses it with color: $primary.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Make a Sass variable */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "\\$primary\\s*:",
+        "color\\s*:\\s*\\$primary"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "color",
+          "value": "$primary"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "\\$primary\\s*:": "the code that does the task",
+        "color\\s*:\\s*\\$primary": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-10-sass-nesting",
+      "language": "css",
+      "chapter": "Frontend · Sass",
+      "title": "Nest the rules",
+      "xp": 20,
+      "brief": "Sass lets a rule sit inside another. Write a rule.card with a padding and, nested inside it, a rule &:hover with a box-shadow.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Nest the rules */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "\\.card\\s*\\{",
+        "&:hover"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "padding",
+          "value": ""
+        }
+      ],
+      "calls": [],
+      "says": {
+        "\\.card\\s*\\{": "the code that does the task",
+        "&:hover": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-11-sass-mixin",
+      "language": "css",
+      "chapter": "Frontend · Sass",
+      "title": "Sass mixin",
+      "xp": 25,
+      "brief": "A mixin is a block of styles that can be used again. Write a mixin called rounded that takes a $radius and sets border-radius, then use it in.box.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Write a mixin */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "@mixin\\s+rounded",
+        "border-radius"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "border-radius",
+          "value": ""
+        }
+      ],
+      "calls": [],
+      "says": {
+        "@mixin\\s+rounded": "the code that does the task",
+        "border-radius": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-12-sass-extend",
+      "language": "css",
+      "chapter": "Frontend · Sass",
+      "title": "Sass extended",
+      "xp": 25,
+      "brief": "A placeholder can be shared and extended. Write a %message rule with a padding and a.notice rule that uses @extend %message.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Extend a rule */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "@extend\\s+%message",
+        "%message"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "padding",
+          "value": ""
+        }
+      ],
+      "calls": [],
+      "says": {
+        "@extend\\s+%message": "the code that does the task",
+        "%message": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-13-jquery-select",
+      "language": "js",
+      "chapter": "Frontend · jQuery",
+      "title": "Jquery selector",
+      "xp": 20,
+      "brief": "jQuery finds elements with a selector. Write a script that uses $ to select every element with the class item and stores it in a variable named $items.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Find an element with jQuery\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "\\$\\(\\s*['\"]\\.item['\"]\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "jquery",
+          "value": "$('.item')"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "\\$\\(\\s*['\"]\\.item['\"]\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-14-jquery-event",
+      "language": "js",
+      "chapter": "Frontend · jQuery",
+      "title": "Jquery events",
+      "xp": 20,
+      "brief": "jQuery listens for events with.on. Write a script that handles a click on the button with the id save and calls a function named saveItem.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Handle a click with jQuery\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "\\.on\\s*\\(\\s*['\"]click['\"]"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "jquery",
+          "value": ".on('click')"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "\\.on\\s*\\(\\s*['\"]click['\"]": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-15-jquery-ajax",
+      "language": "js",
+      "chapter": "Frontend · jQuery",
+      "title": "Jquery ajax",
+      "xp": 25,
+      "brief": "jQuery makes requests with $.get. Write a script that calls $.get for the URL /api/items and handles the answer in a function named showItems.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Make a request with jQuery\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "\\$\\.get\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "jquery",
+          "value": "$.get"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "\\$\\.get\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-16-jquery-dom",
+      "language": "js",
+      "chapter": "Frontend · jQuery",
+      "title": "Jquery dom",
+      "xp": 20,
+      "brief": "jQuery changes the text of an element with.text. Write a script that sets the text of the element with the id status to \"Saved\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Change the page with jQuery\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "\\.text\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "jquery",
+          "value": ".text("
+        }
+      ],
+      "calls": [],
+      "says": {
+        "\\.text\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-17-fetch-request",
+      "language": "js",
+      "chapter": "Frontend · Browser APIs",
+      "title": "Fetch request",
+      "xp": 20,
+      "brief": "The fetch function asks the network for something. Write an async function called loadUsers that calls fetch for the URL /api/users and awaits the answer.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Fetch data from the network\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "async\\s+function\\s+loadUsers",
+        "await\\s+fetch\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "fetch",
+          "value": "/api/users"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "async\\s+function\\s+loadUsers": "the code that does the task",
+        "await\\s+fetch\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-18-local-storage",
+      "language": "js",
+      "chapter": "Frontend · Browser APIs",
+      "title": "Local storage",
+      "xp": 20,
+      "brief": "Local storage keeps a value between visits. Write a script that puts the string \"dark\" into local storage under the key theme with setItem.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Keep a value in local storage\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "localStorage\\.setItem\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "localStorage",
+          "value": "setItem"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "localStorage\\.setItem\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-19-session-storage",
+      "language": "js",
+      "chapter": "Frontend · Browser APIs",
+      "title": "Session sessionStorage",
+      "xp": 20,
+      "brief": "Session storage lasts until the tab is closed. Write a script that stores the number of items under the key count with sessionStorage.setItem.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Use session storage\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "sessionStorage\\.setItem\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "sessionStorage",
+          "value": "setItem"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "sessionStorage\\.setItem\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-20-intersection-observer",
+      "language": "js",
+      "chapter": "Frontend · Browser APIs",
+      "title": "Intersection IntersectionObserver",
+      "xp": 25,
+      "brief": "The IntersectionObserver tells you when an element comes into view. Write a script that creates an IntersectionObserver named observer that watches the element with the id card.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Watch an element with the observer\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "new\\s+IntersectionObserver\\s*\\(",
+        "\\.observe\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "IntersectionObserver",
+          "value": "observe"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "new\\s+IntersectionObserver\\s*\\(": "the code that does the task",
+        "\\.observe\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-21-canvas-draw",
+      "language": "js",
+      "chapter": "Frontend · Browser APIs",
+      "title": "Canvas drawn",
+      "xp": 25,
+      "brief": "A canvas is drawn on with its context. Write a script that gets the element with the id board, takes its 2d context and fills a rectangle with fillRect.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Draw on a canvas\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "getContext\\s*\\(\\s*['\"]2d['\"]",
+        "fillRect\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "canvas",
+          "value": "fillRect"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "getContext\\s*\\(\\s*['\"]2d['\"]": "the code that does the task",
+        "fillRect\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-22-geolocation",
+      "language": "js",
+      "chapter": "Frontend · Browser APIs",
+      "title": "Ask where the user is",
+      "xp": 25,
+      "brief": "The geolocation API asks the browser where the user is. Write a script that calls navigator.geolocation.getCurrentPosition and handles the position in a function called showPosition.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Ask where the user is\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "navigator\\.geolocation\\.getCurrentPosition\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "geolocation",
+          "value": "getCurrentPosition"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "navigator\\.geolocation\\.getCurrentPosition\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-23-history-api",
+      "language": "js",
+      "chapter": "Frontend · Browser APIs",
+      "title": "Change the address without a page load",
+      "xp": 25,
+      "brief": "The History API changes the address of the page without loading a new one. Write a script that calls history.pushState with the state null, the title \"\" and the URL /profile.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Change the address without a page load\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "history\\.pushState\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "history",
+          "value": "pushState"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "history\\.pushState\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-24-service-worker",
+      "language": "js",
+      "chapter": "Frontend · Browser APIs",
+      "title": "Service serviceWorker",
+      "xp": 25,
+      "brief": "A service worker runs in the background of the page. Write a script that registers the file sw.js with navigator.serviceWorker.register.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Register a service worker\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "navigator\\.serviceWorker\\.register\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "serviceWorker",
+          "value": "register"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "navigator\\.serviceWorker\\.register\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-25-web-components",
+      "language": "js",
+      "chapter": "Frontend · Browser APIs",
+      "title": "Write a custom element",
+      "xp": 25,
+      "brief": "A custom element is a tag of your own. Write a class called MyElement that extends HTMLElement and register it with customElements.define under the name my-element.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write a custom element\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "class\\s+MyElement\\s+extends\\s+HTMLElement",
+        "customElements\\.define\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "customElements",
+          "value": "define"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "class\\s+MyElement\\s+extends\\s+HTMLElement": "the code that does the task",
+        "customElements\\.define\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-26-dom-query",
+      "language": "js",
+      "chapter": "Frontend · Browser APIs",
+      "title": "Find an element in the page",
+      "xp": 20,
+      "brief": "The DOM can be searched with querySelector. Write a script that finds the first <li> element inside the element with the id list and stores it in a variable named firstItem.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Find an element in the page\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "querySelector\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "querySelector",
+          "value": "li"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "querySelector\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-27-dom-create",
+      "language": "js",
+      "chapter": "Frontend · Browser APIs",
+      "title": "Build an element in the page",
+      "xp": 20,
+      "brief": "An element is made with createElement and added with appendChild. Write a script that creates a <li> with the text \"New\" and appends it to the element with the id list.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Build an element in the page\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "createElement\\s*\\(\\s*['\"]li['\"]",
+        "appendChild\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "createElement",
+          "value": "li"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "createElement\\s*\\(\\s*['\"]li['\"]": "the code that does the task",
+        "appendChild\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-28-dom-events",
+      "language": "js",
+      "chapter": "Frontend · Browser APIs",
+      "title": "Listen for an event",
+      "xp": 20,
+      "brief": "An event listener is added with addEventListener. Write a script that listens for the submit event on the form with the id signup and stops the default with preventDefault.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Listen for an event\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "addEventListener\\s*\\(\\s*['\"]submit['\"]",
+        "preventDefault\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "addEventListener",
+          "value": "submit"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "addEventListener\\s*\\(\\s*['\"]submit['\"]": "the code that does the task",
+        "preventDefault\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-29-webpack-config",
+      "language": "js",
+      "chapter": "Frontend · Build tools",
+      "title": "webpack configuration",
+      "xp": 25,
+      "brief": "A build tool reads a configuration file. Write a module.exports that exports an object with an entry of./src/index.js and an output object with a filename of bundle.js.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write a build configuration\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "module\\.exports\\s*=",
+        "entry"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "entry",
+          "value": "./src/index.js"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "module\\.exports\\s*=": "the code that does the task",
+        "entry": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-30-vite-config",
+      "language": "js",
+      "chapter": "Frontend · Build tools",
+      "title": "Vite configuration",
+      "xp": 25,
+      "brief": "Vite reads a configuration file. Write an export default object with a server object that has a port of 3000 and a proxy object pointing /api at http://localhost:8080.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Configure a dev server\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "export\\s+default",
+        "port\\s*:\\s*3000"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "server",
+          "value": "port"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "export\\s+default": "the code that does the task",
+        "port\\s*:\\s*3000": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-31-css-grid",
+      "language": "css",
+      "chapter": "Frontend · Modern CSS",
+      "title": "CSS grid",
+      "xp": 20,
+      "brief": "CSS grid lays the page out in rows and columns. Write a rule for.gallery that sets display to grid and grid-template-columns to repeat(3, 1fr).",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Lay out with CSS grid */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "display\\s*:\\s*grid",
+        "grid-template-columns"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "display",
+          "value": "grid"
+        },
+        {
+          "property": "grid-template-columns",
+          "value": "repeat(3, 1fr)"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "display\\s*:\\s*grid": "the code that does the task",
+        "grid-template-columns": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-32-css-flexbox",
+      "language": "css",
+      "chapter": "Frontend · Modern CSS",
+      "title": "CSS flexbox",
+      "xp": 20,
+      "brief": "Flexbox lines the children up in a row or a column. Write a rule for.row that sets display to flex and justify-content to space-between.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Lay out with flexbox */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "display\\s*:\\s*flex",
+        "justify-content"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "display",
+          "value": "flex"
+        },
+        {
+          "property": "justify-content",
+          "value": "space-between"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "display\\s*:\\s*flex": "the code that does the task",
+        "justify-content": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-33-css-variables",
+      "language": "css",
+      "chapter": "Frontend · Modern CSS",
+      "title": "Use a custom property",
+      "xp": 20,
+      "brief": "A custom property holds a value for the whole page. Write a rule for:root that sets --brand to #4f46e5, then a rule for.btn that uses it in color.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Use a custom property */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "--brand\\s*:",
+        "var\\(\\s*--brand"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "--brand",
+          "value": "#4f46e5"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "--brand\\s*:": "the code that does the task",
+        "var\\(\\s*--brand": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-34-css-media-query",
+      "language": "css",
+      "chapter": "Frontend · Modern CSS",
+      "title": "Change the style for a wide screen",
+      "xp": 20,
+      "brief": "A media query applies a style only at a certain width. Write a media query for min-width: 768px that sets the padding of.container to 2rem.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Change the style for a wide screen */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "@media\\s*\\(\\s*min-width\\s*:\\s*768px\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "padding",
+          "value": "2rem"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "@media\\s*\\(\\s*min-width\\s*:\\s*768px\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-35-dark-mode",
+      "language": "css",
+      "chapter": "Frontend · Modern CSS",
+      "title": "Dark mode",
+      "xp": 25,
+      "brief": "The browser can say whether the reader wants a dark page. Write a prefers-color-scheme media query for dark that sets the background of body to #111 and the color to #eee.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Support a dark colour scheme */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "@media\\s*\\(\\s*prefers-color-scheme\\s*:\\s*dark\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "background",
+          "value": "#111"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "@media\\s*\\(\\s*prefers-color-scheme\\s*:\\s*dark\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "frontend-36-form-validation",
+      "language": "html",
+      "chapter": "Frontend · Forms",
+      "title": "Mark a field as required",
+      "xp": 20,
+      "brief": "The browser checks a field before the form is sent. Write an <input> with the id email, the type email, the attribute required and the attribute pattern for an email address.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "<!-- Mark a field as required -->\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [],
+      "mustMatch": [
+        "<input[^>]*required",
+        "pattern="
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [
+        {
+          "property": "type",
+          "value": "email"
+        }
+      ],
+      "calls": [],
+      "says": {
+        "<input[^>]*required": "the code that does the task",
+        "pattern=": "the code that does the task"
+      }
+    }
+  ]
+}

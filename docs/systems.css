@@ -2,6 +2,21 @@
   padding-block: .5rem;
 }
 
+/* The study panel is drawn by the shared renderer, so it needs the
+   same tokens the other workbenches use. The page is not a `.lab-page`,
+   so they are set here rather than inherited. */
+.systems-page {
+  --lab-panel: #172136;
+  --lab-panel-2: #1b2840;
+  --lab-rim: #34455d;
+  --lab-rim-strong: #50647c;
+  --lab-code-bg: #101c2d;
+  --lab-console-bg: #0b1423;
+  --lab-lime: #85eed1;
+  --lab-gold: #ffda85;
+  --lab-blue: #14adff;
+}
+
 .systems-page > header nav {
   align-items: center;
   gap: .35rem 1rem;
@@ -181,6 +196,56 @@
 #workbench h1 {
   color: #ffe69b;
   font: 400 clamp(1.75rem, 3.9vw, 2.75rem)/1.15 Silkscreen, monospace;
+}
+
+/* The chapter material sits under the model, in the same frame the
+   two panels above it use. */
+.systems-study {
+  margin-top: 1rem;
+  padding: 1rem 1.3rem;
+  border: 1px solid #486477;
+  background: #142238;
+}
+
+.systems-study > h2 {
+  color: #a7efdf;
+}
+
+.systems-study .study-chapter {
+  margin: .75rem 0 0;
+  background: #101d2e;
+  border-left: 3px solid #a29ae1;
+}
+
+.systems-study .study-chapter > summary {
+  cursor: pointer;
+  padding: .8rem 1rem;
+  font-weight: 750;
+  color: #e9e6ff;
+}
+
+.systems-study .study-chapter > summary span {
+  color: #86e9d1;
+  font-weight: 400;
+}
+
+.systems-study .lab-learn {
+  padding: 0 .75rem .75rem;
+}
+
+.systems-study .lab-learn-block {
+  border: 1px solid #40516c;
+  border-inline-start: 3px solid #84d7c9;
+  background: #121f32;
+}
+
+.systems-study .lab-learn-block-title {
+  color: #a4ead9;
+}
+
+.systems-study .lab-learn-card {
+  background: #0f1c2e;
+  border: 1px solid #3a4c66;
 }
 
 @media (max-width: 730px) {

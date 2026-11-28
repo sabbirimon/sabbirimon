@@ -9,6 +9,9 @@ const scope='https://imon.test/nested/';
 function offlineVisit(path) {
   const handlers={}, cached=new Map();
   const cache={
+    // The worker adds each file on its own, so one file that is not
+    // available does not take the rest of the precache with it.
+    add: async url=>{cached.set(url,new Response(url))},
     addAll: async files=>{for(const url of files)cached.set(url,new Response(url))},
     match: async request=>cached.get(typeof request==='string'?request:request.url)
   };

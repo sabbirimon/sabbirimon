@@ -35,6 +35,59 @@
   }
 }
 
+/* The explanation a wrong answer gets, shown under the question it
+   belongs to. The colour is never the only signal: the text says
+   whether the answer was right, and the options are labelled too. */
+#paper .task-feedback {
+  margin: .6rem 0 .2rem;
+  padding: .7rem .8rem;
+  border-left: 4px solid #8ea6b8;
+  background: #16273a;
+  color: #dfe7f1;
+  font-size: .95rem;
+  line-height: 1.5;
+}
+#paper .task-feedback[data-result="correct"] {
+  border-left-color: #7ee2b8;
+  background: #14312b;
+}
+#paper .task-feedback[data-result="incorrect"] {
+  border-left-color: #ff9aa4;
+  background: #351d26;
+}
+#paper .task-feedback strong {
+  display: block;
+  color: #fff;
+  margin-block-end: .25rem;
+}
+#paper label[data-result="correct"] {
+  border-color: #7ee2b8;
+  background: #14312b;
+}
+#paper label[data-result="incorrect"] {
+  border-color: #ff9aa4;
+  background: #351d26;
+}
+#paper label[data-result="expected"] {
+  border-color: #ffd166;
+  background: #2c2718;
+}
+#paper label[data-result="expected"]::after,
+#paper label[data-result="correct"]::after,
+#paper label[data-result="incorrect"]::after {
+  margin-inline-start: auto;
+  font: .75rem/1 system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+#paper label[data-result="expected"]::after { content: "Correct answer"; color: #ffd166; }
+#paper label[data-result="correct"]::after { content: "Your answer"; color: #7ee2b8; }
+#paper label[data-result="incorrect"]::after { content: "Your answer"; color: #ff9aa4; }
+#report article[data-result="incorrect"] { border-inline-start: 4px solid #ff9aa4; padding-inline-start: .8rem; }
+#report article[data-result="correct"] { border-inline-start: 4px solid #7ee2b8; padding-inline-start: .8rem; }
+#report article p { margin-block: .3rem; }
+
 @font-face {
   font-family: ExamPixel;
   src: url("../fonts/press-start-2p.ttf") format("truetype");
@@ -99,9 +152,27 @@
   color: var(--track-ink); background: #192034; border: 2px solid #4b4c63;
   text-decoration: none; box-shadow: 0 3px #080f1c;
 }
+/* Each track keeps the colour its cover artwork is drawn in, so a
+   card on this page matches the poster a learner sees in the catalog. */
 #tracks [data-track=ai] { --track-ink: #e0bbff; }
+#tracks [data-track=ai-engineering] { --track-ink: #c9a6ff; }
 #tracks [data-track=circuits] { --track-ink: #ffc397; }
 #tracks [data-track=systems] { --track-ink: #a4dcff; }
+#tracks [data-track=networking] { --track-ink: #74d8c4; }
+#tracks [data-track=support] { --track-ink: #f2a3c0; }
+#tracks [data-track=sql] { --track-ink: #9ad4f7; }
+#tracks [data-track=typescript] { --track-ink: #9ad4f7; }
+#tracks [data-track=node] { --track-ink: #8ce6ce; }
+#tracks [data-track=react] { --track-ink: #9ad4f7; }
+#tracks [data-track=django] { --track-ink: #8ce6ce; }
+#tracks [data-track=devops] { --track-ink: #c9a6ff; }
+#tracks [data-track=python] { --track-ink: #c9a6ff; }
+#tracks [data-track=mobile] { --track-ink: #ffc397; }
+#tracks [data-track=php] { --track-ink: #8ce6ce; }
+#tracks [data-track=java] { --track-ink: #f2a3c0; }
+#tracks [data-track=c] { --track-ink: #74d8c4; }
+#tracks [data-track=frontend] { --track-ink: #ffc397; }
+#tracks [data-track=tooling] { --track-ink: #9ad4f7; }
 #tracks a:hover, #tracks a:focus-visible, #tracks [aria-current] { border-color: var(--track-ink); }
 #tracks [aria-current]::before {
   content: "✓"; position: absolute; right: 0; top: 0; padding: .05rem .5rem;

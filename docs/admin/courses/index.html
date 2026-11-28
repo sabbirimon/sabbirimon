@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://zscjhwxeshnbslvqmpui.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Curriculum studio · IMON.world</title><meta name="description" content="IMON World course curriculum administration."><link rel="icon" href="../../icon.svg"><link rel="stylesheet" href="../../admin/admin.css"><script type="module" src="../../admin/admin.js"></script></head><body data-admin="courses"><main><nav aria-label="Administration"><a href="../../">IMON.world</a><a href="../../admin/">Dashboard</a><a href="../../admin/courses/">Curriculum</a><a href="../../admin/content/">Content</a><a href="../../admin/metrics/">Metrics</a><a href="../../admin/settings/">Settings</a><a href="../../admin/users/">Users</a><a href="../../admin/library/">Course studio</a><a href="../../admin/data/">Storage and logs</a><a href="../../admin/backups/">Backups</a><a href="../../admin/guide/">Editor field guide</a></nav><h1>Curriculum studio</h1><p id="status" role="status">Checking owner access…</p><a id="account" href="../../login.html?return=admin/courses/">Sign in to continue</a><section id="signin" hidden><h2>Sign in to edit</h2><p>The curriculum studio is open to the editor accounts. Sign in with Google using one of the addresses on the editor list.</p><p><button type="button" data-admin-google>Continue with Google</button></p><p class="admin-note">The editor list holds two addresses: sabbirimon@gmail.com and codeinc.bd@gmail.com. Any other account can use the site as a learner but cannot edit it.</p></section><section id="private" hidden><p>Edit the tracks, chapters, exercises, question banks and exam papers that make up the courses. Everything is saved against a revision number, so two editors cannot overwrite each other.</p>
+
+<div id="summary" class="admin-cards" aria-live="polite"></div>
+
+<form id="track-form"><fieldset><legend>Track</legend>
+<label>Track id<input id="track-id" required pattern="[a-z0-9][a-z0-9\-]{0,59}" maxlength="60" placeholder="networking"></label>
+<label>Title<input id="track-title" maxlength="120" required placeholder="Networking Lab"></label>
+<label>Subject<input id="track-subject" maxlength="200" placeholder="CCNA 200-301"></label>
+<label>Summary<textarea id="track-summary" maxlength="1000"></textarea></label>
+<div class="admin-cards">
+<label>Lab page<input id="track-lab" maxlength="120" placeholder="track-lab.html"></label>
+<label>Chapter module<input id="track-chapters" maxlength="120" placeholder="networking-chapters.js"></label>
+<label>Quiz bank key<input id="track-quiz" maxlength="60" placeholder="networking"></label>
+<label>Exam key<input id="track-exam" maxlength="60" placeholder="networking"></label>
+<label>Editor file<input id="track-editor" maxlength="60" placeholder="solution.py"></label>
+<label>Accent<input id="track-accent" maxlength="30" placeholder="mint"></label>
+</div>
+<label><span><input type="checkbox" id="track-published"> Published</span></label>
+<button type="submit">Save track</button> <button type="button" id="track-new">New track</button></fieldset></form>
+
+<label>Pick a track to edit<select id="tracks"><option value="">Choose a track</option></select></label>
+
+<nav id="tabs" aria-label="Content kinds"><button type="button" data-kind="chapters" aria-pressed="true">Chapters</button><button type="button" data-kind="exercises" aria-pressed="false">Exercises</button><button type="button" data-kind="questions" aria-pressed="false">Questions</button><button type="button" data-kind="cases" aria-pressed="false">Exam cases</button></nav>
+
+<section id="panel-chapters"><label>Chapter<select id="chapter-pick"></select></label>
+<form id="chapter-form"><label>Chapter id<input id="chapter-id" required pattern="[a-z0-9][a-z0-9\-]{0,119}" maxlength="120"></label>
+<label>Title<input id="chapter-title" maxlength="160" required></label>
+<label>Goal<textarea id="chapter-goal" maxlength="1000"></textarea></label>
+<label>Outcome<textarea id="chapter-outcome" maxlength="1000"></textarea></label>
+<label>Study material (one block per line, <code>Title | body | code</code>)<textarea id="chapter-material" rows="8"></textarea></label>
+<label>How the chapter is examined<textarea id="chapter-exam" maxlength="2000" rows="6"></textarea></label>
+<label><span><input type="checkbox" id="chapter-published"> Published</span></label>
+<button type="submit">Save chapter</button> <button type="button" id="chapter-new">New chapter</button></form></section>
+
+<section id="panel-exercises" hidden><label>Exercise<select id="exercise-pick"></select></label>
+<form id="exercise-form"><label>Exercise id<input id="exercise-id" required pattern="[a-z0-9][a-z0-9\-]{0,119}" maxlength="120"></label>
+<label>Title<input id="exercise-title" maxlength="200" required></label>
+<label>Chapter<input id="exercise-chapter" maxlength="200" list="chapter-names"></label>
+<datalist id="chapter-names"></datalist>
+<label>Brief<textarea id="exercise-brief" maxlength="4000"></textarea></label>
+<div class="admin-cards">
+<label>Language<input id="exercise-language" maxlength="40" placeholder="python"></label>
+<label>XP<input id="exercise-xp" type="number" min="0" max="500" value="20"></label>
+</div>
+<label>Must contain (one per line)<textarea id="exercise-contain" rows="4"></textarea></label>
+<label>Must match (one per line, regular expressions)<textarea id="exercise-match" rows="4"></textarea></label>
+<label>Origin<input id="exercise-origin" maxlength="300"></label>
+<label><span><input type="checkbox" id="exercise-published"> Published</span></label>
+<button type="submit">Save exercise</button> <button type="button" id="exercise-new">New exercise</button></form></section>
+
+<section id="panel-questions" hidden><label>Question<select id="question-pick"></select></label>
+<form id="question-form"><label>Prompt<textarea id="question-prompt" maxlength="800" required></textarea></label>
+<label>Options (one per line)<textarea id="question-options" rows="5" required></textarea></label>
+<label>Correct option (1 is the first)<input id="question-answer" type="number" min="1" max="8" value="1"></label>
+<label>Why this answer<textarea id="question-explanation" maxlength="2000"></textarea></label>
+<label><span><input type="checkbox" id="question-published"> Published</span></label>
+<button type="submit">Save question</button> <button type="button" id="question-new">New question</button></form></section>
+
+<section id="panel-cases" hidden><label>Exam case<select id="case-pick"></select></label>
+<form id="case-form"><label>Title<input id="case-title" maxlength="200" required></label>
+<label>Brief<textarea id="case-brief" maxlength="4000"></textarea></label>
+<label>Tasks (one per line, <code>kind | skill | prompt | answer or options | why</code>)<textarea id="case-tasks" rows="10"></textarea></label>
+<label><span><input type="checkbox" id="case-published"> Published</span></label>
+<button type="submit">Save case</button> <button type="button" id="case-new">New case</button></form></section>
+
+<details><summary>Import a track file</summary><p>Paste the contents of a <code>lab-track-*.json</code> file to bring its exercises into the selected track. Existing exercises with the same id are updated.</p>
+<label>Track file<textarea id="import-text" rows="8"></textarea></label>
+<button type="button" id="import-run">Import exercises</button>
+<button type="button" id="export-run">Export the track</button></details>
+
+<details><summary>Delete</summary><label>Type the id to confirm<input id="delete-confirm"></label><button id="delete-run" disabled>Delete the selected item</button></details>
+
+<details><summary>Recent curriculum changes</summary><div id="log"></div></details>
+</section></main></body></html>

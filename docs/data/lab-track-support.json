@@ -1,0 +1,2995 @@
+{
+  "source": "The CompTIA A+ 220-1201 and 220-1202 objectives, with the brief and starter for each exercise written for this site.",
+  "license": "A+ is a CompTIA trademark. The teaching material on this site is original and describes the publicly documented concepts; no CompTIA course text is reproduced.",
+  "repo": "https://www.comptia.org/certifications/a-plus",
+  "exercises": [
+    {
+      "id": "aplus-hardware-01-toolkit",
+      "language": "python",
+      "chapter": "Device support · The toolkit",
+      "xp": 20,
+      "brief": "A technician needs the right tool for the job. Write a function tool_for that takes a task name and returns the tool needed: \"psu\" needs a multimeter, \"cable\" needs a crimper, \"drive\" needs an antistatic wrist strap and \"screen\" needs a screwdriver.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Which tool does this job need?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "multimeter",
+        "crimper"
+      ],
+      "mustMatch": [
+        "def\\s+tool_for\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#tools",
+      "says": {
+        "def\\s+tool_for\\s*\\([^)]*\\)\\s*:": "a function called tool_for"
+      },
+      "title": "A+: Hardware — Toolkit"
+    },
+    {
+      "id": "aplus-hardware-02-esd",
+      "language": "python",
+      "chapter": "Device support · The toolkit",
+      "xp": 20,
+      "brief": "Static electricity can damage a component without anyone noticing. Write a function esd_safe that takes a list of steps and returns True when a wrist strap is among them.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Was the wrist strap used?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "wrist strap",
+        "any"
+      ],
+      "mustMatch": [
+        "def\\s+esd_safe\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#esd",
+      "says": {
+        "any": "any",
+        "def\\s+esd_safe\\s*\\([^)]*\\)\\s*:": "a function called esd_safe"
+      },
+      "title": "A+: Hardware — ESD"
+    },
+    {
+      "id": "aplus-hardware-03-safety",
+      "language": "python",
+      "chapter": "Device support · The toolkit",
+      "xp": 20,
+      "brief": "Before opening a machine the power is disconnected and the power cord is removed. Write a function safe_first_step that returns the steps in the right order as a list.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# The first steps of any repair.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "disconnect",
+        "cord"
+      ],
+      "mustMatch": [
+        "def\\s+safe_first_step\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#safety",
+      "says": {
+        "def\\s+safe_first_step\\s*\\([^)]*\\)\\s*:": "a function called safe_first_step"
+      },
+      "title": "A+: Hardware — Safety"
+    },
+    {
+      "id": "aplus-hardware-04-labels",
+      "language": "python",
+      "chapter": "Device support · The toolkit",
+      "xp": 20,
+      "brief": "Good practice is to label a cable before it is removed. Write a function label_ports that takes a list of port names and returns the same list with \"label:\" in front of each one.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Label every port before pulling the cable.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "label:",
+        "for"
+      ],
+      "mustMatch": [
+        "def\\s+label_ports\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#labelling",
+      "says": {
+        "for": "for",
+        "def\\s+label_ports\\s*\\([^)]*\\)\\s*:": "a function called label_ports"
+      },
+      "title": "A+: Hardware — Labels"
+    },
+    {
+      "id": "aplus-boot-01-post",
+      "language": "python",
+      "chapter": "Device support · Booting and firmware",
+      "xp": 20,
+      "brief": "The power-on self test runs before the operating system loads. Write a function post_stage that takes a stage name and returns \"firmware\" for POST and \"operating system\" for boot.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Which stage of the boot are we in?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "firmware",
+        "operating system"
+      ],
+      "mustMatch": [
+        "def\\s+post_stage\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#post",
+      "says": {
+        "def\\s+post_stage\\s*\\([^)]*\\)\\s*:": "a function called post_stage"
+      },
+      "title": "A+: Boot and Firmware — POST"
+    },
+    {
+      "id": "aplus-boot-02-bios",
+      "language": "python",
+      "chapter": "Device support · Booting and firmware",
+      "xp": 20,
+      "brief": "The BIOS settings choose the boot device and hold the date and time. Write a function bios_setting that takes a setting name and returns the value it should hold: \"boot\" is the disk, \"clock\" is the time and \"tpm\" is on.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# What should this BIOS setting hold?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "boot",
+        "clock",
+        "tpm"
+      ],
+      "mustMatch": [
+        "def\\s+bios_setting\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#bios",
+      "says": {
+        "tpm": "tpm",
+        "def\\s+bios_setting\\s*\\([^)]*\\)\\s*:": "a function called bios_setting"
+      },
+      "title": "A+: Boot and Firmware — BIOS"
+    },
+    {
+      "id": "aplus-boot-03-boot-order",
+      "language": "python",
+      "chapter": "Device support · Booting and firmware",
+      "xp": 25,
+      "brief": "The boot order says which device is tried first. Write a function boot_order that takes a list of devices and returns them ordered with the hard drive first and the network last.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Put the boot devices in the right order.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "sort",
+        "key"
+      ],
+      "mustMatch": [
+        "def\\s+boot_order\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#boot-order",
+      "says": {
+        "key": "key",
+        "def\\s+boot_order\\s*\\([^)]*\\)\\s*:": "a function called boot_order"
+      },
+      "title": "A+: Boot and Firmware — Boot order"
+    },
+    {
+      "id": "aplus-boot-04-uefi-secure",
+      "language": "python",
+      "chapter": "Device support · Booting and firmware",
+      "xp": 20,
+      "brief": "Secure Boot only loads software that is signed by a trusted authority. Write a function secure_boot_allows that takes a signature status and returns True when the image may load.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# May this image load?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "signed"
+      ],
+      "mustMatch": [
+        "def\\s+secure_boot_allows\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#secure-boot",
+      "says": {
+        "def\\s+secure_boot_allows\\s*\\([^)]*\\)\\s*:": "a function called secure_boot_allows"
+      },
+      "title": "A+: Boot and Firmware — UEFI secure"
+    },
+    {
+      "id": "aplus-boot-05-no-post",
+      "language": "python",
+      "chapter": "Device support · Booting and firmware",
+      "xp": 25,
+      "brief": "No display at all suggests the fault is before the graphics driver loads. Write a function fault_stage that takes a list of symptoms and returns \"power\", \"post\" or \"os\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Which stage has the fault?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "power",
+        "post",
+        "os"
+      ],
+      "mustMatch": [
+        "def\\s+fault_stage\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#boot-failure",
+      "says": {
+        "os": "os",
+        "def\\s+fault_stage\\s*\\([^)]*\\)\\s*:": "a function called fault_stage"
+      },
+      "title": "A+: Boot and Firmware — No POST found"
+    },
+    {
+      "id": "aplus-boot-06-firmware-update",
+      "language": "python",
+      "chapter": "Device support · Booting and firmware",
+      "xp": 20,
+      "brief": "A firmware update must not be interrupted by a power cut. Write a function safe_to_update that takes a battery percentage and an AC connected flag and returns True when it is safe.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Is it safe to flash the firmware right now?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "and"
+      ],
+      "mustMatch": [
+        "def\\s+safe_to_update\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#firmware-update",
+      "says": {
+        "and": "and",
+        "def\\s+safe_to_update\\s*\\([^)]*\\)\\s*:": "a function called safe_to_update"
+      },
+      "title": "A+: Boot and Firmware — Firmware update"
+    },
+    {
+      "id": "aplus-power-01-watts",
+      "language": "python",
+      "chapter": "Device support · Power and cooling",
+      "xp": 20,
+      "brief": "Power is voltage times current. Write a function watts that takes a voltage and a current in amps and returns the power in watts.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# How much power is this draw?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "*"
+      ],
+      "mustMatch": [
+        "def\\s+watts\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#power",
+      "says": {
+        "*": "*",
+        "def\\s+watts\\s*\\([^)]*\\)\\s*:": "a function called watts"
+      },
+      "title": "A+: Power Supply — Watts"
+    },
+    {
+      "id": "aplus-power-02-psu-headroom",
+      "language": "python",
+      "chapter": "Device support · Power and cooling",
+      "xp": 25,
+      "brief": "A power supply should have headroom over the total draw of the components. Write a function has_headroom that takes the supply rating and the total draw and returns True when the rating is enough.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Is this power supply big enough?\n\n"
+      },
+      "mustContain": [
+        "return",
+        ">"
+      ],
+      "mustMatch": [
+        "def\\s+has_headroom\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#power-supply",
+      "says": {
+        ">": ">",
+        "def\\s+has_headroom\\s*\\([^)]*\\)\\s*:": "a function called has_headroom"
+      },
+      "title": "A+: Power Supply — PSU headroom"
+    },
+    {
+      "id": "aplus-power-03-psu-rail",
+      "language": "python",
+      "chapter": "Device support · Power and cooling",
+      "xp": 20,
+      "brief": "Modern power supplies have several rails, each with its own voltage. Write a function rail_voltage that takes a rail name and returns its voltage: \"12V\" is 12, \"5V\" is 5 and \"3.3V\" is 3.3.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# What voltage is this rail?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "12",
+        "5",
+        "3.3"
+      ],
+      "mustMatch": [
+        "def\\s+rail_voltage\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#psu-rails",
+      "says": {
+        "5": "5",
+        "12": "12",
+        "3.3": "3.3",
+        "def\\s+rail_voltage\\s*\\([^)]*\\)\\s*:": "a function called rail_voltage"
+      },
+      "title": "A+: Power Supply — PSU Rails"
+    },
+    {
+      "id": "aplus-power-04-fan",
+      "language": "python",
+      "chapter": "Device support · Power and cooling",
+      "xp": 25,
+      "brief": "A fan that runs constantly or not at all is usually a sensor fault rather than a motor fault. Write a function fan_fault that takes the temperature and the fan speed and returns \"sensor\", \"fan\" or \"ok\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# What is wrong with the cooling?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "sensor",
+        "fan",
+        "ok"
+      ],
+      "mustMatch": [
+        "def\\s+fan_fault\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#cooling",
+      "says": {
+        "fan": "fan",
+        "ok": "ok",
+        "def\\s+fan_fault\\s*\\([^)]*\\)\\s*:": "a function called fan_fault"
+      },
+      "title": "A+: Power Supply — Fan"
+    },
+    {
+      "id": "aplus-power-05-thermal",
+      "language": "python",
+      "chapter": "Device support · Power and cooling",
+      "xp": 20,
+      "brief": "A machine that shuts down under load is overheating. Write a function thermal_shutdown that takes a list of temperatures and returns the highest one.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# What was the highest temperature?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "max"
+      ],
+      "mustMatch": [
+        "def\\s+thermal_shutdown\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#thermal",
+      "says": {
+        "max": "max",
+        "def\\s+thermal_shutdown\\s*\\([^)]*\\)\\s*:": "a function called thermal_shutdown"
+      },
+      "title": "A+: Power Supply — Thermal"
+    },
+    {
+      "id": "aplus-power-06-celsius-fahrenheit",
+      "language": "python",
+      "chapter": "Device support · Power and cooling",
+      "xp": 20,
+      "brief": "Convert a temperature to Fahrenheit. Write a function to_fahrenheit that takes a Celsius value and returns the Fahrenheit value, rounded to one decimal place.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Convert Celsius to Fahrenheit.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "round",
+        "9",
+        "5"
+      ],
+      "mustMatch": [
+        "def\\s+to_fahrenheit\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#temperature",
+      "says": {
+        "5": "5",
+        "9": "9",
+        "def\\s+to_fahrenheit\\s*\\([^)]*\\)\\s*:": "a function called to_fahrenheit"
+      },
+      "title": "A+: Power Supply — Celsius Fahrenheit"
+    },
+    {
+      "id": "aplus-storage-01-drive-types",
+      "language": "python",
+      "chapter": "Device support · Storage and memory",
+      "xp": 20,
+      "brief": "A hard drive uses platters and a head, while a solid state drive has no moving parts. Write a function has_moving_parts that takes a drive type and returns True only for a hard drive.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Does this drive have moving parts?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "hdd",
+        "ssd"
+      ],
+      "mustMatch": [
+        "def\\s+has_moving_parts\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#storage",
+      "says": {
+        "hdd": "hdd",
+        "ssd": "ssd",
+        "def\\s+has_moving_parts\\s*\\([^)]*\\)\\s*:": "a function called has_moving_parts"
+      },
+      "title": "A+: Storage — Drive types"
+    },
+    {
+      "id": "aplus-storage-02-raid-levels",
+      "language": "python",
+      "chapter": "Device support · Storage and memory",
+      "xp": 25,
+      "brief": "RAID 0 is fast with no redundancy, RAID 1 mirrors, RAID 5 needs three disks and uses a parity stripe, and RAID 10 needs four. Write a function min_disks that takes a RAID level and returns the smallest number of disks it can use.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# How many disks does this RAID level need?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "raid"
+      ],
+      "mustMatch": [
+        "def\\s+min_disks\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#raid",
+      "says": {
+        "def\\s+min_disks\\s*\\([^)]*\\)\\s*:": "a function called min_disks"
+      },
+      "title": "A+: Storage — RAID levels"
+    },
+    {
+      "id": "aplus-storage-03-raid-health",
+      "language": "python",
+      "chapter": "Device support · Storage and memory",
+      "xp": 25,
+      "brief": "RAID 5 keeps working with one failed disk, but RAID 0 and RAID 1 with a failed disk lose data. Write a function survives_failure that takes a RAID level and returns True when it can survive one disk failing.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Can this RAID level survive a disk failure?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "raid"
+      ],
+      "mustMatch": [
+        "def\\s+survives_failure\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#raid",
+      "says": {
+        "def\\s+survives_failure\\s*\\([^)]*\\)\\s*:": "a function called survives_failure"
+      },
+      "title": "A+: Storage — RAID health"
+    },
+    {
+      "id": "aplus-storage-04-disk-format",
+      "language": "python",
+      "chapter": "Device support · Storage and memory",
+      "xp": 25,
+      "brief": "Formatting a disk writes a new file system on it. Write a function needs_format that takes a list of volumes and returns the ones with no file system.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Which volumes have no file system?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "for",
+        "if",
+        "not"
+      ],
+      "mustMatch": [
+        "def\\s+needs_format\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#formatting",
+      "says": {
+        "for": "for",
+        "if": "if",
+        "not": "not",
+        "def\\s+needs_format\\s*\\([^)]*\\)\\s*:": "a function called needs_format"
+      },
+      "title": "A+: Storage — Disk formatting"
+    },
+    {
+      "id": "aplus-storage-05-bad-sectors",
+      "language": "python",
+      "chapter": "Device support · Storage and memory",
+      "xp": 25,
+      "brief": "A drive with unreadable sectors throws an error when the bad blocks are mapped. Write a function bad_blocks that takes a list of sector results and returns the count of the ones that failed.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# How many sectors failed?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "for",
+        "if"
+      ],
+      "mustMatch": [
+        "def\\s+bad_blocks\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#bad-sectors",
+      "says": {
+        "for": "for",
+        "if": "if",
+        "def\\s+bad_blocks\\s*\\([^)]*\\)\\s*:": "a function called bad_blocks"
+      },
+      "title": "A+: Storage — Bad sectors"
+    },
+    {
+      "id": "aplus-storage-06-clone",
+      "language": "python",
+      "chapter": "Device support · Storage and memory",
+      "xp": 20,
+      "brief": "Cloning copies the whole disk, while imaging copies the files. Write a function copy_method that takes a task and returns \"clone\" for a full disk copy and \"image\" for a file copy.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Which copy method is this?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "clone",
+        "image"
+      ],
+      "mustMatch": [
+        "def\\s+copy_method\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#cloning",
+      "says": {
+        "def\\s+copy_method\\s*\\([^)]*\\)\\s*:": "a function called copy_method"
+      },
+      "title": "A+: Storage — Clone"
+    },
+    {
+      "id": "aplus-memory-01-ram-types",
+      "language": "python",
+      "chapter": "Device support · Storage and memory",
+      "xp": 20,
+      "brief": "DDR4 and DDR5 differ in their pin count and their speed. Write a function memory_generation that takes a name and returns the generation as a number.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Which generation of memory is this?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "DDR"
+      ],
+      "mustMatch": [
+        "def\\s+memory_generation\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#memory",
+      "says": {
+        "DDR": "DDR",
+        "def\\s+memory_generation\\s*\\([^)]*\\)\\s*:": "a function called memory_generation"
+      },
+      "title": "A+: Memory — RAM types"
+    },
+    {
+      "id": "aplus-memory-02-channel",
+      "language": "python",
+      "chapter": "Device support · Storage and memory",
+      "xp": 25,
+      "brief": "Two matched sticks in the right slots give dual channel and more bandwidth. Write a function channels that takes the number of slots used and returns 1 or 2.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Is this running in dual channel?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "2",
+        "1"
+      ],
+      "mustMatch": [
+        "def\\s+channels\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#memory-channels",
+      "says": {
+        "1": "1",
+        "2": "2",
+        "def\\s+channels\\s*\\([^)]*\\)\\s*:": "a function called channels"
+      },
+      "title": "A+: Memory — Channels"
+    },
+    {
+      "id": "aplus-memory-03-virtual-memory",
+      "language": "python",
+      "chapter": "Device support · Storage and memory",
+      "xp": 20,
+      "brief": "Virtual memory is disk space used as extra memory. Write a function paging_ratio that takes the page file size and the physical memory size and returns the ratio of one to the other.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# How big is the page file compared with the memory?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "/"
+      ],
+      "mustMatch": [
+        "def\\s+paging_ratio\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#virtual-memory",
+      "says": {
+        "/": "/",
+        "def\\s+paging_ratio\\s*\\([^)]*\\)\\s*:": "a function called paging_ratio"
+      },
+      "title": "A+: Memory — Virtual memory"
+    },
+    {
+      "id": "aplus-memory-04-memory-error",
+      "language": "python",
+      "chapter": "Device support · Storage and memory",
+      "xp": 25,
+      "brief": "A machine that crashes at random often has a memory fault. Write a function suspect_memory that takes the list of memory test results and returns True when any of them failed.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Did the memory test fail anywhere?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "any",
+        "for"
+      ],
+      "mustMatch": [
+        "def\\s+suspect_memory\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#memory-testing",
+      "says": {
+        "any": "any",
+        "for": "for",
+        "def\\s+suspect_memory\\s*\\([^)]*\\)\\s*:": "a function called suspect_memory"
+      },
+      "title": "A+: Memory — Memory error testing"
+    },
+    {
+      "id": "aplus-memory-05-cmos-battery",
+      "language": "python",
+      "chapter": "Device support · Storage and memory",
+      "xp": 20,
+      "brief": "The coin cell on the motherboard keeps the clock and the BIOS settings. Write a function loses_settings that takes a list of symptoms and returns True when the date resets or settings are lost.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Is this the battery?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "any",
+        "for"
+      ],
+      "mustMatch": [
+        "def\\s+loses_settings\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#cmos",
+      "says": {
+        "any": "any",
+        "for": "for",
+        "def\\s+loses_settings\\s*\\([^)]*\\)\\s*:": "a function called loses_settings"
+      },
+      "title": "A+: Memory — CMOS battery"
+    },
+    {
+      "id": "aplus-network-01-cabling",
+      "language": "python",
+      "chapter": "Device support · Cabling and networking basics",
+      "xp": 20,
+      "brief": "A T568B cable puts the white-orange pair on pin 1. Write a function pin_order that takes a pin number and returns the wire colour it carries on a T568B cable.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Which wire is on this pin?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "orange",
+        "green"
+      ],
+      "mustMatch": [
+        "def\\s+pin_order\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#cabling",
+      "says": {
+        "def\\s+pin_order\\s*\\([^)]*\\)\\s*:": "a function called pin_order"
+      },
+      "title": "A+: Networking — Cabling"
+    },
+    {
+      "id": "aplus-network-02-loopback",
+      "language": "python",
+      "chapter": "Device support · Cabling and networking basics",
+      "xp": 20,
+      "brief": "A loopback plug sends a signal back to the port it is in, which tests the port and the driver. Write a function is_loopback that takes a test name and returns True for a loopback test.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Is this a loopback test?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "loopback"
+      ],
+      "mustMatch": [
+        "def\\s+is_loopback\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#loopback",
+      "says": {
+        "def\\s+is_loopback\\s*\\([^)]*\\)\\s*:": "a function called is_loopback"
+      },
+      "title": "A+: Networking — Loopback"
+    },
+    {
+      "id": "aplus-network-03-ip-config",
+      "language": "python",
+      "chapter": "Device support · Cabling and networking basics",
+      "xp": 25,
+      "brief": "A host needs an address, a mask and a gateway. Write a function ip_config that takes those three and returns them as a dictionary.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Describe the network settings of a host.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "{"
+      ],
+      "mustMatch": [
+        "def\\s+ip_config\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#ip-configuration",
+      "says": {
+        "{": "{",
+        "def\\s+ip_config\\s*\\([^)]*\\)\\s*:": "a function called ip_config"
+      },
+      "title": "A+: Networking — IP configuration"
+    },
+    {
+      "id": "aplus-network-04-ping-test",
+      "language": "python",
+      "chapter": "Device support · Cabling and networking basics",
+      "xp": 25,
+      "brief": "Pinging the loopback address tests the TCP/IP stack without touching the network. Write a function test_order that returns the addresses to test in order: the loopback, then the default gateway, then the outside address.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Which address do we test first?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "127.0.0.1",
+        "gateway"
+      ],
+      "mustMatch": [
+        "def\\s+test_order\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#testing-network",
+      "says": {
+        "def\\s+test_order\\s*\\([^)]*\\)\\s*:": "a function called test_order"
+      },
+      "title": "A+: Networking — Ping test"
+    },
+    {
+      "id": "aplus-network-05-dhcp-conflict",
+      "language": "python",
+      "chapter": "Device support · Cabling and networking basics",
+      "xp": 25,
+      "brief": "Two hosts with the same address on one network is an address conflict. Write a function has_conflict that takes a list of addresses and returns True when any address appears twice.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Are two hosts using the same address?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "set",
+        "len"
+      ],
+      "mustMatch": [
+        "def\\s+has_conflict\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#dhcp",
+      "says": {
+        "set": "set",
+        "len": "len",
+        "def\\s+has_conflict\\s*\\([^)]*\\)\\s*:": "a function called has_conflict"
+      },
+      "title": "A+: Networking — DHCP conflict"
+    },
+    {
+      "id": "aplus-network-06-wifi-standard",
+      "language": "python",
+      "chapter": "Device support · Cabling and networking basics",
+      "xp": 20,
+      "brief": "The 802.11 standards gave the bands their names: 802.11b and g use 2.4 GHz, 802.11a uses 5 GHz and 802.11n uses both. Write a function band_for that takes a standard and returns the band it uses.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Which band does this standard use?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "2.4",
+        "5"
+      ],
+      "mustMatch": [
+        "def\\s+band_for\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#wireless",
+      "says": {
+        "5": "5",
+        "2.4": "2.4",
+        "def\\s+band_for\\s*\\([^)]*\\)\\s*:": "a function called band_for"
+      },
+      "title": "A+: Networking — Wi-Fi standards"
+    },
+    {
+      "id": "aplus-display-01-resolution",
+      "language": "python",
+      "chapter": "Device support · Displays and printers",
+      "xp": 20,
+      "brief": "Resolution is the number of pixels across and down. Write a function pixel_count that takes a width and a height and returns the total number of pixels.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# How many pixels is this display?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "*"
+      ],
+      "mustMatch": [
+        "def\\s+pixel_count\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#display",
+      "says": {
+        "*": "*",
+        "def\\s+pixel_count\\s*\\([^)]*\\)\\s*:": "a function called pixel_count"
+      },
+      "title": "A+: Displays — Resolution"
+    },
+    {
+      "id": "aplus-display-02-blank-screen",
+      "language": "python",
+      "chapter": "Device support · Displays and printers",
+      "xp": 25,
+      "brief": "A blank screen may be the display, the cable or the graphics card. Write a function test_display that returns the tests to run in order: the cable, then the external display, then the reseat of the card.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# What do we test first?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "cable",
+        "display"
+      ],
+      "mustMatch": [
+        "def\\s+test_display\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#display",
+      "says": {
+        "def\\s+test_display\\s*\\([^)]*\\)\\s*:": "a function called test_display"
+      },
+      "title": "A+: Displays — Blank screen"
+    },
+    {
+      "id": "aplus-display-03-backlight",
+      "language": "python",
+      "chapter": "Device support · Displays and printers",
+      "xp": 25,
+      "brief": "A backlight fault shows a faint image where there should be a bright one. Write a function is_backlight that takes a symptom and returns True when the image is visible but dim.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Is the backlight at fault?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "dim",
+        "or"
+      ],
+      "mustMatch": [
+        "def\\s+is_backlight\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#display",
+      "says": {
+        "dim": "dim",
+        "or": "or",
+        "def\\s+is_backlight\\s*\\([^)]*\\)\\s*:": "a function called is_backlight"
+      },
+      "title": "A+: Displays — Backlight"
+    },
+    {
+      "id": "aplus-printer-01-queue",
+      "language": "python",
+      "chapter": "Device support · Displays and printers",
+      "xp": 20,
+      "brief": "A printer that does not print may have a stuck job in the queue. Write a function clear_queue that takes a list of jobs and returns the list with the stuck one removed.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Clear the stuck job.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "for",
+        "if",
+        "append"
+      ],
+      "mustMatch": [
+        "def\\s+clear_queue\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#printing",
+      "says": {
+        "for": "for",
+        "if": "if",
+        "def\\s+clear_queue\\s*\\([^)]*\\)\\s*:": "a function called clear_queue"
+      },
+      "title": "A+: Printers — Queue"
+    },
+    {
+      "id": "aplus-printer-02-toner",
+      "language": "python",
+      "chapter": "Device support · Displays and printers",
+      "xp": 25,
+      "brief": "A laser printer that prints faintly is usually out of toner, not out of ink. Write a function consumable that takes a printer type and a symptom and returns the part to replace.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Which part do we replace?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "toner",
+        "ink",
+        "or"
+      ],
+      "mustMatch": [
+        "def\\s+consumable\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#printing",
+      "says": {
+        "ink": "ink",
+        "or": "or",
+        "def\\s+consumable\\s*\\([^)]*\\)\\s*:": "a function called consumable"
+      },
+      "title": "A+: Printers — Toner"
+    },
+    {
+      "id": "aplus-printer-03-network-print",
+      "language": "python",
+      "chapter": "Device support · Displays and printers",
+      "xp": 25,
+      "brief": "A network printer needs an address and the right driver. Write a function print_diagnosis that takes a boolean for the address working and one for the driver installed, and returns the cause.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Why is the network printer not printing?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "driver",
+        "address"
+      ],
+      "mustMatch": [
+        "def\\s+print_diagnosis\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#printing",
+      "says": {
+        "def\\s+print_diagnosis\\s*\\([^)]*\\)\\s*:": "a function called print_diagnosis"
+      },
+      "title": "A+: Printers — Network printer"
+    },
+    {
+      "id": "aplus-mobile-01-battery-health",
+      "language": "python",
+      "chapter": "Device support · Mobile and laptops",
+      "xp": 25,
+      "brief": "A battery that charges to full but drains quickly is worn out. Write a function battery_health that takes the design capacity and the current full charge and returns the health as a percentage.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# How healthy is this battery?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "round",
+        "*",
+        "100"
+      ],
+      "mustMatch": [
+        "def\\s+battery_health\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#mobile",
+      "says": {
+        "100": "100",
+        "*": "*",
+        "def\\s+battery_health\\s*\\([^)]*\\)\\s*:": "a function called battery_health"
+      },
+      "title": "A+: Mobile Devices — Battery health"
+    },
+    {
+      "id": "aplus-mobile-02-airplane-mode",
+      "language": "python",
+      "chapter": "Device support · Mobile and laptops",
+      "xp": 20,
+      "brief": "Airplane mode turns the radios off without turning the device off. Write a function airplane_mode that takes a list of radios and returns True when they are all off.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Are all the radios off?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "all"
+      ],
+      "mustMatch": [
+        "def\\s+airplane_mode\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#mobile",
+      "says": {
+        "all": "all",
+        "def\\s+airplane_mode\\s*\\([^)]*\\)\\s*:": "a function called airplane_mode"
+      },
+      "title": "A+: Mobile Devices — Airplane mode"
+    },
+    {
+      "id": "aplus-mobile-03-laptop-battery",
+      "language": "python",
+      "chapter": "Device support · Mobile and laptops",
+      "xp": 25,
+      "brief": "A laptop that will not charge may have a worn battery or a bad charger. Write a function charge_fault that takes the charger voltage and the battery voltage and returns the cause.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Why is the laptop not charging?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "charger",
+        "battery"
+      ],
+      "mustMatch": [
+        "def\\s+charge_fault\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#laptop",
+      "says": {
+        "def\\s+charge_fault\\s*\\([^)]*\\)\\s*:": "a function called charge_fault"
+      },
+      "title": "A+: Mobile Devices — Laptop battery"
+    },
+    {
+      "id": "aplus-mobile-04-dock",
+      "language": "python",
+      "chapter": "Device support · Mobile and laptops",
+      "xp": 20,
+      "brief": "A dock that does not bring the network up is usually a driver or a firmware fault. Write a function dock_fault that takes a list of checks and returns the first one that failed.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Which check failed first?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "for",
+        "if"
+      ],
+      "mustMatch": [
+        "def\\s+dock_fault\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#laptop",
+      "says": {
+        "for": "for",
+        "if": "if",
+        "def\\s+dock_fault\\s*\\([^)]*\\)\\s*:": "a function called dock_fault"
+      },
+      "title": "A+: Mobile Devices — Dock"
+    },
+    {
+      "id": "aplus-workflow-01-question",
+      "language": "python",
+      "chapter": "Device support · The diagnostic workflow",
+      "xp": 25,
+      "brief": "A good technician asks questions before opening the machine. Write a function first_questions that returns the questions to ask first as a list.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# What do we ask first?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "["
+      ],
+      "mustMatch": [
+        "def\\s+first_questions\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#troubleshooting-process",
+      "says": {
+        "[": "[",
+        "def\\s+first_questions\\s*\\([^)]*\\)\\s*:": "a function called first_questions"
+      },
+      "title": "A+: Troubleshooting — Ask the right questions"
+    },
+    {
+      "id": "aplus-workflow-02-backup-first",
+      "language": "python",
+      "chapter": "Device support · The diagnostic workflow",
+      "xp": 20,
+      "brief": "Before replacing a drive, the data on it is copied off. Write a function backup_first that takes the steps and returns True when the backup comes before the replacement.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Did we back up before we swapped the drive?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "index",
+        "backup"
+      ],
+      "mustMatch": [
+        "def\\s+backup_first\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#troubleshooting-process",
+      "says": {
+        "def\\s+backup_first\\s*\\([^)]*\\)\\s*:": "a function called backup_first"
+      },
+      "title": "A+: Troubleshooting — Back up first"
+    },
+    {
+      "id": "aplus-workflow-03-reproduce",
+      "language": "python",
+      "chapter": "Device support · The diagnostic workflow",
+      "xp": 25,
+      "brief": "A fault that cannot be reproduced is hard to fix. Write a function is_reproducible that takes a list of attempts and returns True when the fault appeared every time.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Did the fault happen every time?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "all",
+        "for"
+      ],
+      "mustMatch": [
+        "def\\s+is_reproducible\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#troubleshooting-process",
+      "says": {
+        "all": "all",
+        "for": "for",
+        "def\\s+is_reproducible\\s*\\([^)]*\\)\\s*:": "a function called is_reproducible"
+      },
+      "title": "A+: Troubleshooting — Reproduce the fault"
+    },
+    {
+      "id": "aplus-workflow-04-escalate",
+      "language": "python",
+      "chapter": "Device support · The diagnostic workflow",
+      "xp": 25,
+      "brief": "Some faults need another team. Write a function should_escalate that takes a list of reasons and returns True when one of them means the fault is out of scope.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Does this need another team?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "any",
+        "for"
+      ],
+      "mustMatch": [
+        "def\\s+should_escalate\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#escalation",
+      "says": {
+        "any": "any",
+        "for": "for",
+        "def\\s+should_escalate\\s*\\([^)]*\\)\\s*:": "a function called should_escalate"
+      },
+      "title": "A+: Troubleshooting — Know when to escalate"
+    },
+    {
+      "id": "aplus-workflow-05-document",
+      "language": "python",
+      "chapter": "Device support · The diagnostic workflow",
+      "xp": 20,
+      "brief": "A ticket records what was found and what was done. Write a function ticket that takes the fault and the action and returns the ticket as a dictionary.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write the ticket.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "{"
+      ],
+      "mustMatch": [
+        "def\\s+ticket\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#documentation",
+      "says": {
+        "{": "{",
+        "def\\s+ticket\\s*\\([^)]*\\)\\s*:": "a function called ticket"
+      },
+      "title": "A+: Troubleshooting — Document the work"
+    },
+    {
+      "id": "aplus-workflow-06-verify",
+      "language": "python",
+      "chapter": "Device support · The diagnostic workflow",
+      "xp": 20,
+      "brief": "The job is not done until the fault is gone and the machine works. Write a function verified that takes the test results and returns True when every test passed.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Has the repair been verified?\n\n"
+      },
+      "mustContain": [
+        "return",
+        "all",
+        "for"
+      ],
+      "mustMatch": [
+        "def\\s+verified\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ objectives",
+      "source": "aplus#verification",
+      "says": {
+        "all": "all",
+        "for": "for",
+        "def\\s+verified\\s*\\([^)]*\\)\\s*:": "a function called verified"
+      },
+      "title": "A+: Troubleshooting — Verify the fix"
+    },
+    {
+      "id": "aplus-tools-01-capture-filter",
+      "language": "python",
+      "chapter": "Device support · The tools on the bench",
+      "xp": 20,
+      "brief": "A capture filter narrows what Wireshark records. Write a function capture_filter that takes a host address as a string and returns the capture filter string that records traffic to or from that host.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# A capture filter narrows what Wireshark records.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "host "
+      ],
+      "mustMatch": [
+        "def\\s+capture_filter\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
+      "source": "aplus#tools",
+      "says": {
+        "def\\s+capture_filter\\s*\\([^)]*\\)\\s*:": "a function called capture_filter",
+        "host ": "host "
+      },
+      "title": "A+: Tools on the Bench — Capture filters"
+    },
+    {
+      "id": "aplus-tools-02-arp-filter",
+      "language": "python",
+      "chapter": "Device support · The tools on the bench",
+      "xp": 20,
+      "brief": "ARP maps an IP address to a hardware address on the local segment. Write a function arp_filter that returns the Wireshark filter that shows only address resolution traffic.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# ARP maps an IP address to a hardware address on the local segment.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "arp"
+      ],
+      "mustMatch": [
+        "def\\s+arp_filter\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
+      "source": "aplus#tools",
+      "says": {
+        "0": "T",
+        "1": "h",
+        "2": "e",
+        "3": " ",
+        "4": "f",
+        "5": "i",
+        "6": "l",
+        "7": "t",
+        "8": "e",
+        "9": "r",
+        "10": " ",
+        "11": "i",
+        "12": "s",
+        "13": " ",
+        "14": "t",
+        "15": "h",
+        "16": "e",
+        "17": " ",
+        "18": "p",
+        "19": "r",
+        "20": "o",
+        "21": "t",
+        "22": "o",
+        "23": "c",
+        "24": "o",
+        "25": "l",
+        "26": " ",
+        "27": "n",
+        "28": "a",
+        "29": "m",
+        "30": "e",
+        "31": " ",
+        "32": "i",
+        "33": "t",
+        "34": "s",
+        "35": "e",
+        "36": "l",
+        "37": "f",
+        "38": ",",
+        "39": " ",
+        "40": "a",
+        "41": "r",
+        "42": "p",
+        "43": ".",
+        "def\\s+arp_filter\\s*\\([^)]*\\)\\s*:": "a function called arp_filter",
+        "arp": "arp"
+      },
+      "title": "A+: Tools on the Bench — ARP filters"
+    },
+    {
+      "id": "aplus-tools-03-dhcp-filter",
+      "language": "python",
+      "chapter": "Device support · The tools on the bench",
+      "xp": 20,
+      "brief": "DHCP is how a machine asks for and receives an address. Write a function dhcp_filter that returns the Wireshark filter that shows only DHCP traffic.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# DHCP is how a machine asks for and receives an address.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "dhcp"
+      ],
+      "mustMatch": [
+        "def\\s+dhcp_filter\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
+      "source": "aplus#tools",
+      "says": {
+        "0": "T",
+        "1": "h",
+        "2": "e",
+        "3": " ",
+        "4": "f",
+        "5": "i",
+        "6": "l",
+        "7": "t",
+        "8": "e",
+        "9": "r",
+        "10": " ",
+        "11": "i",
+        "12": "s",
+        "13": " ",
+        "14": "t",
+        "15": "h",
+        "16": "e",
+        "17": " ",
+        "18": "p",
+        "19": "r",
+        "20": "o",
+        "21": "t",
+        "22": "o",
+        "23": "c",
+        "24": "o",
+        "25": "l",
+        "26": " ",
+        "27": "n",
+        "28": "a",
+        "29": "m",
+        "30": "e",
+        "31": " ",
+        "32": "i",
+        "33": "t",
+        "34": "s",
+        "35": "e",
+        "36": "l",
+        "37": "f",
+        "38": ",",
+        "39": " ",
+        "40": "d",
+        "41": "h",
+        "42": "c",
+        "43": "p",
+        "44": ".",
+        "def\\s+dhcp_filter\\s*\\([^)]*\\)\\s*:": "a function called dhcp_filter",
+        "dhcp": "dhcp"
+      },
+      "title": "A+: Tools on the Bench — DHCP filters"
+    },
+    {
+      "id": "aplus-tools-04-dns-filter",
+      "language": "python",
+      "chapter": "Device support · The tools on the bench",
+      "xp": 20,
+      "brief": "DNS turns a name into an address. Write a function dns_filter that returns the Wireshark filter that shows only DNS traffic.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# DNS turns a name into an address.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "dns"
+      ],
+      "mustMatch": [
+        "def\\s+dns_filter\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
+      "source": "aplus#tools",
+      "says": {
+        "0": "T",
+        "1": "h",
+        "2": "e",
+        "3": " ",
+        "4": "f",
+        "5": "i",
+        "6": "l",
+        "7": "t",
+        "8": "e",
+        "9": "r",
+        "10": " ",
+        "11": "i",
+        "12": "s",
+        "13": " ",
+        "14": "t",
+        "15": "h",
+        "16": "e",
+        "17": " ",
+        "18": "p",
+        "19": "r",
+        "20": "o",
+        "21": "t",
+        "22": "o",
+        "23": "c",
+        "24": "o",
+        "25": "l",
+        "26": " ",
+        "27": "n",
+        "28": "a",
+        "29": "m",
+        "30": "e",
+        "31": " ",
+        "32": "i",
+        "33": "t",
+        "34": "s",
+        "35": "e",
+        "36": "l",
+        "37": "f",
+        "38": ",",
+        "39": " ",
+        "40": "d",
+        "41": "n",
+        "42": "s",
+        "43": ".",
+        "def\\s+dns_filter\\s*\\([^)]*\\)\\s*:": "a function called dns_filter",
+        "dns": "dns"
+      },
+      "title": "A+: Tools on the Bench — DNS filters"
+    },
+    {
+      "id": "aplus-tools-05-self-assigned",
+      "language": "python",
+      "chapter": "Device support · The tools on the bench",
+      "xp": 20,
+      "brief": "A machine that could not reach a DHCP server falls back to an address in the 169.254.0.0 range. Write a function is_self_assigned that takes an address as a string and returns True when it starts with 169.254.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# A machine that could not reach a DHCP server falls back to an address in the 169.254.0.0 range.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "startswith",
+        "169.254"
+      ],
+      "mustMatch": [
+        "def\\s+is_self_assigned\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
+      "source": "aplus#tools",
+      "says": {
+        "0": "T",
+        "1": "h",
+        "2": "e",
+        "3": " ",
+        "4": "s",
+        "5": "e",
+        "6": "l",
+        "7": "f",
+        "8": "-",
+        "9": "a",
+        "10": "s",
+        "11": "s",
+        "12": "i",
+        "13": "g",
+        "14": "n",
+        "15": "e",
+        "16": "d",
+        "17": " ",
+        "18": "r",
+        "19": "a",
+        "20": "n",
+        "21": "g",
+        "22": "e",
+        "23": " ",
+        "24": "b",
+        "25": "e",
+        "26": "g",
+        "27": "i",
+        "28": "n",
+        "29": "s",
+        "30": " ",
+        "31": "w",
+        "32": "i",
+        "33": "t",
+        "34": "h",
+        "35": " ",
+        "36": "1",
+        "37": "6",
+        "38": "9",
+        "39": ".",
+        "40": "2",
+        "41": "5",
+        "42": "4",
+        "43": ".",
+        "def\\s+is_self_assigned\\s*\\([^)]*\\)\\s*:": "a function called is_self_assigned",
+        "169.254": "169.254"
+      },
+      "title": "A+: Tools on the Bench — Self-assigned addresses"
+    },
+    {
+      "id": "aplus-tools-06-arp-no-reply",
+      "language": "python",
+      "chapter": "Device support · The tools on the bench",
+      "xp": 20,
+      "brief": "An ARP request with no ARP reply means the machine asked and nothing on the segment answered. Write a function arp_is_unanswered that takes the number of requests and the number of replies and returns True when there are requests but no replies.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# An ARP request with no ARP reply means the machine asked and nothing on the segment answered.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "and"
+      ],
+      "mustMatch": [
+        "def\\s+arp_is_unanswered\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
+      "source": "aplus#tools",
+      "says": {
+        "0": "T",
+        "1": "h",
+        "2": "e",
+        "3": "r",
+        "4": "e",
+        "5": " ",
+        "6": "m",
+        "7": "u",
+        "8": "s",
+        "9": "t",
+        "10": " ",
+        "11": "b",
+        "12": "e",
+        "13": " ",
+        "14": "a",
+        "15": " ",
+        "16": "r",
+        "17": "e",
+        "18": "q",
+        "19": "u",
+        "20": "e",
+        "21": "s",
+        "22": "t",
+        "23": " ",
+        "24": "f",
+        "25": "o",
+        "26": "r",
+        "27": " ",
+        "28": "t",
+        "29": "h",
+        "30": "e",
+        "31": " ",
+        "32": "f",
+        "33": "a",
+        "34": "u",
+        "35": "l",
+        "36": "t",
+        "37": " ",
+        "38": "t",
+        "39": "o",
+        "40": " ",
+        "41": "e",
+        "42": "x",
+        "43": "i",
+        "44": "s",
+        "45": "t",
+        "46": ",",
+        "47": " ",
+        "48": "a",
+        "49": "n",
+        "50": "d",
+        "51": " ",
+        "52": "n",
+        "53": "o",
+        "54": " ",
+        "55": "r",
+        "56": "e",
+        "57": "p",
+        "58": "l",
+        "59": "y",
+        "60": " ",
+        "61": "f",
+        "62": "o",
+        "63": "r",
+        "64": " ",
+        "65": "i",
+        "66": "t",
+        "67": " ",
+        "68": "t",
+        "69": "o",
+        "70": " ",
+        "71": "b",
+        "72": "e",
+        "73": " ",
+        "74": "u",
+        "75": "n",
+        "76": "a",
+        "77": "n",
+        "78": "s",
+        "79": "w",
+        "80": "e",
+        "81": "r",
+        "82": "e",
+        "83": "d",
+        "84": ".",
+        "def\\s+arp_is_unanswered\\s*\\([^)]*\\)\\s*:": "a function called arp_is_unanswered",
+        "and": "and"
+      },
+      "title": "A+: Tools on the Bench — An unanswered ARP"
+    },
+    {
+      "id": "aplus-tools-07-ipconfig",
+      "language": "python",
+      "chapter": "Device support · The tools on the bench",
+      "xp": 20,
+      "brief": "The fastest way to see the addressing on a machine is the ipconfig command. Write a function ipconfig_command that returns the command that shows every adapter and its settings on Windows.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# The fastest way to see the addressing on a machine is the ipconfig command.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "ipconfig"
+      ],
+      "mustMatch": [
+        "def\\s+ipconfig_command\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
+      "source": "aplus#tools",
+      "says": {
+        "0": "T",
+        "1": "h",
+        "2": "e",
+        "3": " ",
+        "4": "/",
+        "5": "a",
+        "6": "l",
+        "7": "l",
+        "8": " ",
+        "9": "s",
+        "10": "w",
+        "11": "i",
+        "12": "t",
+        "13": "c",
+        "14": "h",
+        "15": " ",
+        "16": "s",
+        "17": "h",
+        "18": "o",
+        "19": "w",
+        "20": "s",
+        "21": " ",
+        "22": "t",
+        "23": "h",
+        "24": "e",
+        "25": " ",
+        "26": "f",
+        "27": "u",
+        "28": "l",
+        "29": "l",
+        "30": " ",
+        "31": "d",
+        "32": "e",
+        "33": "t",
+        "34": "a",
+        "35": "i",
+        "36": "l",
+        "37": "s",
+        "38": " ",
+        "39": "o",
+        "40": "f",
+        "41": " ",
+        "42": "e",
+        "43": "v",
+        "44": "e",
+        "45": "r",
+        "46": "y",
+        "47": " ",
+        "48": "a",
+        "49": "d",
+        "50": "a",
+        "51": "p",
+        "52": "t",
+        "53": "e",
+        "54": "r",
+        "55": ".",
+        "def\\s+ipconfig_command\\s*\\([^)]*\\)\\s*:": "a function called ipconfig_command",
+        "ipconfig": "ipconfig"
+      },
+      "title": "A+: Tools on the Bench — Reading ipconfig"
+    },
+    {
+      "id": "aplus-tools-08-tracert",
+      "language": "python",
+      "chapter": "Device support · The tools on the bench",
+      "xp": 20,
+      "brief": "A traceroute command shows every hop a packet takes. Write a function traceroute_command that returns the Windows command that shows the path to a host.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# A traceroute command shows every hop a packet takes.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "tracert"
+      ],
+      "mustMatch": [
+        "def\\s+traceroute_command\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
+      "source": "aplus#tools",
+      "says": {
+        "0": "T",
+        "1": "h",
+        "2": "e",
+        "3": " ",
+        "4": "c",
+        "5": "o",
+        "6": "m",
+        "7": "m",
+        "8": "a",
+        "9": "n",
+        "10": "d",
+        "11": " ",
+        "12": "i",
+        "13": "s",
+        "14": " ",
+        "15": "s",
+        "16": "p",
+        "17": "e",
+        "18": "l",
+        "19": "l",
+        "20": "e",
+        "21": "d",
+        "22": " ",
+        "23": "t",
+        "24": "r",
+        "25": "a",
+        "26": "c",
+        "27": "e",
+        "28": "r",
+        "29": "t",
+        "30": " ",
+        "31": "o",
+        "32": "n",
+        "33": " ",
+        "34": "W",
+        "35": "i",
+        "36": "n",
+        "37": "d",
+        "38": "o",
+        "39": "w",
+        "40": "s",
+        "41": " ",
+        "42": "a",
+        "43": "n",
+        "44": "d",
+        "45": " ",
+        "46": "t",
+        "47": "r",
+        "48": "a",
+        "49": "c",
+        "50": "e",
+        "51": "r",
+        "52": "o",
+        "53": "u",
+        "54": "t",
+        "55": "e",
+        "56": " ",
+        "57": "o",
+        "58": "n",
+        "59": " ",
+        "60": "m",
+        "61": "a",
+        "62": "c",
+        "63": "O",
+        "64": "S",
+        "65": " ",
+        "66": "a",
+        "67": "n",
+        "68": "d",
+        "69": " ",
+        "70": "L",
+        "71": "i",
+        "72": "n",
+        "73": "u",
+        "74": "x",
+        "75": ".",
+        "def\\s+traceroute_command\\s*\\([^)]*\\)\\s*:": "a function called traceroute_command",
+        "tracert": "tracert"
+      },
+      "title": "A+: Tools on the Bench — Reading a traceroute"
+    },
+    {
+      "id": "aplus-tools-09-cpu-z-memory",
+      "language": "python",
+      "chapter": "Device support · The tools on the bench",
+      "xp": 20,
+      "brief": "CPU-Z reports the memory that is actually fitted. Write a function memory_channel that takes the channel count read from CPU-Z as a string and returns the number of channels in use.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# CPU-Z reports the memory that is actually fitted.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "2"
+      ],
+      "mustMatch": [
+        "def\\s+memory_channel\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
+      "source": "aplus#tools",
+      "says": {
+        "0": "D",
+        "1": "u",
+        "2": "2",
+        "3": "l",
+        "4": " ",
+        "5": "c",
+        "6": "h",
+        "7": "a",
+        "8": "n",
+        "9": "n",
+        "10": "e",
+        "11": "l",
+        "12": " ",
+        "13": "m",
+        "14": "e",
+        "15": "a",
+        "16": "n",
+        "17": "s",
+        "18": " ",
+        "19": "t",
+        "20": "w",
+        "21": "o",
+        "22": " ",
+        "23": "c",
+        "24": "h",
+        "25": "a",
+        "26": "n",
+        "27": "n",
+        "28": "e",
+        "29": "l",
+        "30": "s",
+        "31": " ",
+        "32": "a",
+        "33": "r",
+        "34": "e",
+        "35": " ",
+        "36": "i",
+        "37": "n",
+        "38": " ",
+        "39": "u",
+        "40": "s",
+        "41": "e",
+        "42": ",",
+        "43": " ",
+        "44": "w",
+        "45": "h",
+        "46": "i",
+        "47": "c",
+        "48": "h",
+        "49": " ",
+        "50": "i",
+        "51": "s",
+        "52": " ",
+        "53": "s",
+        "54": "h",
+        "55": "o",
+        "56": "w",
+        "57": "n",
+        "58": " ",
+        "59": "i",
+        "60": "n",
+        "61": " ",
+        "62": "t",
+        "63": "h",
+        "64": "e",
+        "65": " ",
+        "66": "C",
+        "67": "P",
+        "68": "U",
+        "69": "-",
+        "70": "Z",
+        "71": " ",
+        "72": "m",
+        "73": "e",
+        "74": "m",
+        "75": "o",
+        "76": "r",
+        "77": "y",
+        "78": " ",
+        "79": "t",
+        "80": "a",
+        "81": "b",
+        "82": ".",
+        "def\\s+memory_channel\\s*\\([^)]*\\)\\s*:": "a function called memory_channel"
+      },
+      "title": "A+: Tools on the Bench — Reading CPU-Z memory"
+    },
+    {
+      "id": "aplus-tools-10-temperature-rise",
+      "language": "python",
+      "chapter": "Device support · The tools on the bench",
+      "xp": 20,
+      "brief": "A cooler that is failing shows as a large temperature rise under load. Write a function temperature_rise that takes the idle and load temperatures and returns the difference between them.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# A cooler that is failing shows as a large temperature rise under load.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "-"
+      ],
+      "mustMatch": [
+        "def\\s+temperature_rise\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
+      "source": "aplus#tools",
+      "says": {
+        "0": "T",
+        "1": "h",
+        "2": "e",
+        "3": " ",
+        "4": "r",
+        "5": "i",
+        "6": "s",
+        "7": "e",
+        "8": " ",
+        "9": "i",
+        "10": "s",
+        "11": " ",
+        "12": "t",
+        "13": "h",
+        "14": "e",
+        "15": " ",
+        "16": "l",
+        "17": "o",
+        "18": "a",
+        "19": "d",
+        "20": " ",
+        "21": "t",
+        "22": "e",
+        "23": "m",
+        "24": "p",
+        "25": "e",
+        "26": "r",
+        "27": "a",
+        "28": "t",
+        "29": "u",
+        "30": "r",
+        "31": "e",
+        "32": " ",
+        "33": "m",
+        "34": "i",
+        "35": "n",
+        "36": "u",
+        "37": "s",
+        "38": " ",
+        "39": "t",
+        "40": "h",
+        "41": "e",
+        "42": " ",
+        "43": "i",
+        "44": "d",
+        "45": "l",
+        "46": "e",
+        "47": " ",
+        "48": "t",
+        "49": "e",
+        "50": "m",
+        "51": "p",
+        "52": "e",
+        "53": "r",
+        "54": "a",
+        "55": "t",
+        "56": "u",
+        "57": "r",
+        "58": "e",
+        "59": ".",
+        "def\\s+temperature_rise\\s*\\([^)]*\\)\\s*:": "a function called temperature_rise",
+        "-": "-"
+      },
+      "title": "A+: Tools on the Bench — Temperature rise under load"
+    },
+    {
+      "id": "aplus-tools-11-bootable-usb",
+      "language": "python",
+      "chapter": "Device support · The tools on the bench",
+      "xp": 20,
+      "brief": "A bootable rescue USB carries the operating system image, the memory test and the imaging tool. Write a function rescue_tools that returns the name of the memory test carried on the stick.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# A bootable rescue USB carries the operating system image, the memory test and the imaging tool.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "Memtest86"
+      ],
+      "mustMatch": [
+        "def\\s+rescue_tools\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
+      "source": "aplus#tools",
+      "says": {
+        "0": "M",
+        "1": "e",
+        "2": "m",
+        "3": "t",
+        "4": "e",
+        "5": "s",
+        "6": "t",
+        "7": "8",
+        "8": "6",
+        "9": " ",
+        "10": "i",
+        "11": "s",
+        "12": " ",
+        "13": "t",
+        "14": "h",
+        "15": "e",
+        "16": " ",
+        "17": "m",
+        "18": "e",
+        "19": "m",
+        "20": "o",
+        "21": "r",
+        "22": "y",
+        "23": " ",
+        "24": "t",
+        "25": "e",
+        "26": "s",
+        "27": "t",
+        "28": " ",
+        "29": "t",
+        "30": "h",
+        "31": "a",
+        "32": "t",
+        "33": " ",
+        "34": "r",
+        "35": "u",
+        "36": "n",
+        "37": "s",
+        "38": " ",
+        "39": "f",
+        "40": "r",
+        "41": "o",
+        "42": "m",
+        "43": " ",
+        "44": "t",
+        "45": "h",
+        "46": "e",
+        "47": " ",
+        "48": "s",
+        "49": "t",
+        "50": "i",
+        "51": "c",
+        "52": "k",
+        "53": ".",
+        "def\\s+rescue_tools\\s*\\([^)]*\\)\\s*:": "a function called rescue_tools",
+        "Memtest86": "Memtest86"
+      },
+      "title": "A+: Tools on the Bench — What a rescue USB carries"
+    },
+    {
+      "id": "aplus-tools-12-crystaldiskinfo",
+      "language": "python",
+      "chapter": "Device support · The tools on the bench",
+      "xp": 20,
+      "brief": "A drive reports its own health through the S.M.A.R.T. data. Write a function health_tool that returns the name of the tool that reads those records.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# A drive reports its own health through the S.M.A.R.T.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "CrystalDiskInfo"
+      ],
+      "mustMatch": [
+        "def\\s+health_tool\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
+      "source": "aplus#tools",
+      "says": {
+        "0": "C",
+        "1": "r",
+        "2": "y",
+        "3": "s",
+        "4": "t",
+        "5": "a",
+        "6": "l",
+        "7": "D",
+        "8": "i",
+        "9": "s",
+        "10": "k",
+        "11": "I",
+        "12": "n",
+        "13": "f",
+        "14": "o",
+        "15": " ",
+        "16": "r",
+        "17": "e",
+        "18": "a",
+        "19": "d",
+        "20": "s",
+        "21": " ",
+        "22": "t",
+        "23": "h",
+        "24": "e",
+        "25": " ",
+        "26": "S",
+        "27": ".",
+        "28": "M",
+        "29": ".",
+        "30": "A",
+        "31": ".",
+        "32": "R",
+        "33": ".",
+        "34": "T",
+        "35": ".",
+        "36": " ",
+        "37": "a",
+        "38": "t",
+        "39": "t",
+        "40": "r",
+        "41": "i",
+        "42": "b",
+        "43": "u",
+        "44": "t",
+        "45": "e",
+        "46": "s",
+        "47": " ",
+        "48": "a",
+        "49": "n",
+        "50": "d",
+        "51": " ",
+        "52": "s",
+        "53": "h",
+        "54": "o",
+        "55": "w",
+        "56": "s",
+        "57": " ",
+        "58": "t",
+        "59": "h",
+        "60": "e",
+        "61": " ",
+        "62": "d",
+        "63": "r",
+        "64": "i",
+        "65": "v",
+        "66": "e",
+        "67": " ",
+        "68": "h",
+        "69": "e",
+        "70": "a",
+        "71": "l",
+        "72": "t",
+        "73": "h",
+        "74": ".",
+        "def\\s+health_tool\\s*\\([^)]*\\)\\s*:": "a function called health_tool",
+        "CrystalDiskInfo": "CrystalDiskInfo"
+      },
+      "title": "A+: Tools on the Bench — Reading S.M.A.R.T. health"
+    },
+    {
+      "id": "aplus-tools-13-multimeter-rails",
+      "language": "python",
+      "chapter": "Device support · The tools on the bench",
+      "xp": 20,
+      "brief": "A power supply test means reading each rail. Write a function rail_reading that takes the 12 volt rail reading and returns True when it is within 10 percent of 12.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# A power supply test means reading each rail.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "and",
+        "10.8",
+        "13.2"
+      ],
+      "mustMatch": [
+        "def\\s+rail_reading\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
+      "source": "aplus#tools",
+      "says": {
+        "0": "T",
+        "1": "e",
+        "2": "n",
+        "3": " ",
+        "4": "p",
+        "5": "e",
+        "6": "r",
+        "7": "c",
+        "8": "e",
+        "9": "n",
+        "10": "t",
+        "11": " ",
+        "12": "o",
+        "13": "f",
+        "14": " ",
+        "15": "1",
+        "16": "2",
+        "17": " ",
+        "18": "i",
+        "19": "s",
+        "20": " ",
+        "21": "1",
+        "22": ".",
+        "23": "2",
+        "24": ",",
+        "25": " ",
+        "26": "s",
+        "27": "o",
+        "28": " ",
+        "29": "t",
+        "30": "h",
+        "31": "e",
+        "32": " ",
+        "33": "r",
+        "34": "e",
+        "35": "a",
+        "36": "d",
+        "37": "i",
+        "38": "n",
+        "39": "g",
+        "40": " ",
+        "41": "m",
+        "42": "u",
+        "43": "s",
+        "44": "t",
+        "45": " ",
+        "46": "l",
+        "47": "i",
+        "48": "e",
+        "49": " ",
+        "50": "b",
+        "51": "e",
+        "52": "t",
+        "53": "w",
+        "54": "e",
+        "55": "e",
+        "56": "n",
+        "57": " ",
+        "58": "1",
+        "59": "0",
+        "60": ".",
+        "61": "8",
+        "62": " ",
+        "63": "a",
+        "64": "n",
+        "65": "d",
+        "66": " ",
+        "67": "1",
+        "68": "3",
+        "69": ".",
+        "70": "2",
+        "71": ".",
+        "def\\s+rail_reading\\s*\\([^)]*\\)\\s*:": "a function called rail_reading",
+        "and": "and",
+        "10.8": "10.8",
+        "13.2": "13.2"
+      },
+      "title": "A+: Tools on the Bench — Reading PSU rails"
+    },
+    {
+      "id": "aplus-tools-14-cable-tester",
+      "language": "python",
+      "chapter": "Device support · The tools on the bench",
+      "xp": 20,
+      "brief": "A cable tester finds a broken run in a patch lead. Write a function cable_is_good that takes the tester result as a string and returns True when it reads OK.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# A cable tester finds a broken run in a patch lead.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "OK"
+      ],
+      "mustMatch": [
+        "def\\s+cable_is_good\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
+      "source": "aplus#tools",
+      "says": {
+        "0": "A",
+        "1": " ",
+        "2": "t",
+        "3": "e",
+        "4": "s",
+        "5": "t",
+        "6": "e",
+        "7": "r",
+        "8": " ",
+        "9": "r",
+        "10": "e",
+        "11": "p",
+        "12": "o",
+        "13": "r",
+        "14": "t",
+        "15": "s",
+        "16": " ",
+        "17": "O",
+        "18": "K",
+        "19": " ",
+        "20": "w",
+        "21": "h",
+        "22": "e",
+        "23": "n",
+        "24": " ",
+        "25": "e",
+        "26": "v",
+        "27": "e",
+        "28": "r",
+        "29": "y",
+        "30": " ",
+        "31": "w",
+        "32": "i",
+        "33": "r",
+        "34": "e",
+        "35": " ",
+        "36": "i",
+        "37": "s",
+        "38": " ",
+        "39": "c",
+        "40": "o",
+        "41": "n",
+        "42": "t",
+        "43": "i",
+        "44": "n",
+        "45": "u",
+        "46": "o",
+        "47": "u",
+        "48": "s",
+        "49": " ",
+        "50": "e",
+        "51": "n",
+        "52": "d",
+        "53": " ",
+        "54": "t",
+        "55": "o",
+        "56": " ",
+        "57": "e",
+        "58": "n",
+        "59": "d",
+        "60": ".",
+        "def\\s+cable_is_good\\s*\\([^)]*\\)\\s*:": "a function called cable_is_good",
+        "OK": "OK"
+      },
+      "title": "A+: Tools on the Bench — Using a cable tester"
+    },
+    {
+      "id": "aplus-tools-15-fact-not-guess",
+      "language": "python",
+      "chapter": "Device support · The tools on the bench",
+      "xp": 20,
+      "brief": "The tools turn a guess into a fact. Write a function is_fact that takes a diagnosis as a string and returns True when it names a measurement rather than a part.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# The tools turn a guess into a fact.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "and",
+        "reads"
+      ],
+      "mustMatch": [
+        "def\\s+is_fact\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
+      "source": "aplus#tools",
+      "says": {
+        "0": "A",
+        "1": " ",
+        "2": "f",
+        "3": "a",
+        "4": "c",
+        "5": "t",
+        "6": " ",
+        "7": "n",
+        "8": "a",
+        "9": "m",
+        "10": "e",
+        "11": "s",
+        "12": " ",
+        "13": "w",
+        "14": "h",
+        "15": "a",
+        "16": "t",
+        "17": " ",
+        "18": "w",
+        "19": "a",
+        "20": "s",
+        "21": " ",
+        "22": "m",
+        "23": "e",
+        "24": "a",
+        "25": "s",
+        "26": "u",
+        "27": "r",
+        "28": "e",
+        "29": "d",
+        "30": ",",
+        "31": " ",
+        "32": "s",
+        "33": "u",
+        "34": "c",
+        "35": "h",
+        "36": " ",
+        "37": "a",
+        "38": "s",
+        "39": " ",
+        "40": "t",
+        "41": "h",
+        "42": "e",
+        "43": " ",
+        "44": "r",
+        "45": "e",
+        "46": "a",
+        "47": "d",
+        "48": "i",
+        "49": "n",
+        "50": "g",
+        "51": " ",
+        "52": "a",
+        "53": " ",
+        "54": "s",
+        "55": "u",
+        "56": "p",
+        "57": "p",
+        "58": "l",
+        "59": "y",
+        "60": " ",
+        "61": "g",
+        "62": "a",
+        "63": "v",
+        "64": "e",
+        "65": ",",
+        "66": " ",
+        "67": "r",
+        "68": "a",
+        "69": "t",
+        "70": "h",
+        "71": "e",
+        "72": "r",
+        "73": " ",
+        "74": "t",
+        "75": "h",
+        "76": "a",
+        "77": "n",
+        "78": " ",
+        "79": "n",
+        "80": "a",
+        "81": "m",
+        "82": "i",
+        "83": "n",
+        "84": "g",
+        "85": " ",
+        "86": "a",
+        "87": " ",
+        "88": "p",
+        "89": "a",
+        "90": "r",
+        "91": "t",
+        "92": ".",
+        "def\\s+is_fact\\s*\\([^)]*\\)\\s*:": "a function called is_fact",
+        "and": "and",
+        "reads": "reads"
+      },
+      "title": "A+: Tools on the Bench — Fact, not guess"
+    },
+    {
+      "id": "aplus-memory-01-dimm-vs-sodimm",
+      "language": "python",
+      "chapter": "Device support · Memory",
+      "xp": 20,
+      "brief": "A desktop takes full size DIMM modules and a laptop takes the smaller SO-DIMM. Write a function `memory_form_factor` that takes a device kind and returns \"DIMM\" for a desktop and \"SO-DIMM\" for a laptop.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# A desktop takes full size DIMM modules and a laptop takes the smaller SO-DIMM.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "DIMM"
+      ],
+      "mustMatch": [
+        "def\\s+memory_form_factor\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
+      "source": "aplus#memory",
+      "says": {
+        "def\\s+memory_form_factor\\s*\\([^)]*\\)\\s*:": "a function called memory_form_factor"
+      },
+      "title": "A+: Memory — DIMM or SO-DIMM"
+    },
+    {
+      "id": "aplus-memory-02-ddr-generation-key",
+      "language": "python",
+      "chapter": "Device support · Memory",
+      "xp": 20,
+      "brief": "DDR4 and DDR5 modules are physically keyed so a DDR4 board will not accept a DDR5 module. Write a function `fits_slot` that takes the generation on the board and the generation on the module and returns True only when they match.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# DDR4 and DDR5 modules are physically keyed so a DDR4 board will not accept a DDR5 module.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "and"
+      ],
+      "mustMatch": [
+        "def\\s+fits_slot\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
+      "source": "aplus#memory",
+      "says": {
+        "def\\s+fits_slot\\s*\\([^)]*\\)\\s*:": "a function called fits_slot"
+      },
+      "title": "A+: Memory — The DDR generation key"
+    },
+    {
+      "id": "aplus-memory-03-ecc-needs-support",
+      "language": "python",
+      "chapter": "Device support · Memory",
+      "xp": 20,
+      "brief": "ECC memory carries extra error correction, and it only runs on a board that supports it. Write a function `ecc_supported` that takes the board support and the module type and returns True only when an ECC module is fitted to a board that supports ECC.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# ECC memory carries extra error correction, and it only runs on a board that supports it.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "and"
+      ],
+      "mustMatch": [
+        "def\\s+ecc_supported\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
+      "source": "aplus#memory",
+      "says": {
+        "def\\s+ecc_supported\\s*\\([^)]*\\)\\s*:": "a function called ecc_supported"
+      },
+      "title": "A+: Memory — ECC needs a board that supports it"
+    },
+    {
+      "id": "aplus-memory-04-channel-bandwidth",
+      "language": "python",
+      "chapter": "Device support · Memory",
+      "xp": 20,
+      "brief": "Two channels give twice the bandwidth of one because the bus is twice as wide. Write a function `bandwidth` that takes the number of channels and the per-channel width and returns the total bandwidth.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Two channels give twice the bandwidth of one because the bus is twice as wide.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "*"
+      ],
+      "mustMatch": [
+        "def\\s+bandwidth\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
+      "source": "aplus#memory",
+      "says": {
+        "def\\s+bandwidth\\s*\\([^)]*\\)\\s*:": "a function called bandwidth"
+      },
+      "title": "A+: Memory — Channels and bandwidth"
+    },
+    {
+      "id": "aplus-memory-05-fill-the-pairs",
+      "language": "python",
+      "chapter": "Device support · Memory",
+      "xp": 20,
+      "brief": "Dual channel needs both slots of a pair filled. Write a function `channels_in_use` that takes the number of populated slots and the number of slots per pair and returns the number of channels in use.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Dual channel needs both slots of a pair filled.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "/"
+      ],
+      "mustMatch": [
+        "def\\s+channels_in_use\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
+      "source": "aplus#memory",
+      "says": {
+        "def\\s+channels_in_use\\s*\\([^)]*\\)\\s*:": "a function called channels_in_use"
+      },
+      "title": "A+: Memory — Filling the channel pairs"
+    },
+    {
+      "id": "aplus-memory-06-memtest-error-is-fatal",
+      "language": "python",
+      "chapter": "Device support · Memory",
+      "xp": 20,
+      "brief": "Memtest86 writes and reads the same data over and over. Write a function `memory_is_faulty` that takes the number of errors the test found and returns True when the module should be replaced.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Memtest86 writes and reads the same data over and over.\n\n"
+      },
+      "mustContain": [
+        "return",
+        ">"
+      ],
+      "mustMatch": [
+        "def\\s+memory_is_faulty\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
+      "source": "aplus#memory",
+      "says": {
+        "def\\s+memory_is_faulty\\s*\\([^)]*\\)\\s*:": "a function called memory_is_faulty"
+      },
+      "title": "A+: Memory — A single Memtest86 error"
+    },
+    {
+      "id": "aplus-memory-07-memory-symptom",
+      "language": "python",
+      "chapter": "Device support · Memory",
+      "xp": 20,
+      "brief": "Failing memory looks like everything else. Write a function `is_memory_symptom` that takes a symptom and returns True when it is one of the classic memory faults: random restarts, blue screens, boot failures or corrupted files.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Failing memory looks like everything else.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "or"
+      ],
+      "mustMatch": [
+        "def\\s+is_memory_symptom\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
+      "source": "aplus#memory",
+      "says": {
+        "def\\s+is_memory_symptom\\s*\\([^)]*\\)\\s*:": "a function called is_memory_symptom"
+      },
+      "title": "A+: Memory — The classic memory symptoms"
+    },
+    {
+      "id": "aplus-memory-08-test-one-module",
+      "language": "python",
+      "chapter": "Device support · Memory",
+      "xp": 20,
+      "brief": "The reliable way to find a bad module is to test one module at a time in a known-good slot. Write a function `test_plan` that takes the number of modules and returns the number of modules to test in one pass.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# The reliable way to find a bad module is to test one module at a time in a known-good slot.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "1"
+      ],
+      "mustMatch": [
+        "def\\s+test_plan\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
+      "source": "aplus#memory",
+      "says": {
+        "def\\s+test_plan\\s*\\([^)]*\\)\\s*:": "a function called test_plan"
+      },
+      "title": "A+: Memory — Test one module at a time"
+    },
+    {
+      "id": "aplus-memory-09-mixed-speed",
+      "language": "python",
+      "chapter": "Device support · Memory",
+      "xp": 20,
+      "brief": "Modules of different speeds both run at the speed of the slowest one. Write a function `effective_speed` that takes a list of module speeds and returns the slowest of them.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Modules of different speeds both run at the speed of the slowest one.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "min"
+      ],
+      "mustMatch": [
+        "def\\s+effective_speed\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
+      "source": "aplus#memory",
+      "says": {
+        "def\\s+effective_speed\\s*\\([^)]*\\)\\s*:": "a function called effective_speed"
+      },
+      "title": "A+: Memory — The slowest module wins"
+    },
+    {
+      "id": "aplus-memory-10-mixed-capacity",
+      "language": "python",
+      "chapter": "Device support · Memory",
+      "xp": 20,
+      "brief": "Modules of different capacities work, but the smaller capacity is used on both sticks. Write a function `usable_capacity` that takes a list of module capacities and returns the smallest of them.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Modules of different capacities work, but the smaller capacity is used on both sticks.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "min"
+      ],
+      "mustMatch": [
+        "def\\s+usable_capacity\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
+      "source": "aplus#memory",
+      "says": {
+        "def\\s+usable_capacity\\s*\\([^)]*\\)\\s*:": "a function called usable_capacity"
+      },
+      "title": "A+: Memory — The smaller capacity is used"
+    },
+    {
+      "id": "aplus-memory-11-mixed-brands-unstable",
+      "language": "python",
+      "chapter": "Device support · Memory",
+      "xp": 20,
+      "brief": "Mixing brands and timings is a common source of instability that looks like a fault. Write a function `mixed_modules_unstable` that takes the brand list and returns True when more than one brand is present.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Mixing brands and timings is a common source of instability that looks like a fault.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "len",
+        ">"
+      ],
+      "mustMatch": [
+        "def\\s+mixed_modules_unstable\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
+      "source": "aplus#memory",
+      "says": {
+        "def\\s+mixed_modules_unstable\\s*\\([^)]*\\)\\s*:": "a function called mixed_modules_unstable"
+      },
+      "title": "A+: Memory — Mixed brands and instability"
+    },
+    {
+      "id": "aplus-memory-12-page-file-is-not-ram",
+      "language": "python",
+      "chapter": "Device support · Memory",
+      "xp": 20,
+      "brief": "The page file is overflow space on disk, not a substitute for memory. Write a function `is_page_file_substitute` that takes the page file size and returns False, because a page file never makes heavy work fast.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# The page file is overflow space on disk, not a substitute for memory.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "False"
+      ],
+      "mustMatch": [
+        "def\\s+is_page_file_substitute\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
+      "source": "aplus#memory",
+      "says": {
+        "def\\s+is_page_file_substitute\\s*\\([^)]*\\)\\s*:": "a function called is_page_file_substitute"
+      },
+      "title": "A+: Memory — The page file is not RAM"
+    },
+    {
+      "id": "aplus-memory-13-page-file-on-fast-disk",
+      "language": "python",
+      "chapter": "Device support · Memory",
+      "xp": 20,
+      "brief": "A large page file on a fast SSD is reasonable. Write a function `page_file_recommendation` that takes the page file size and the disk type and returns the recommended page file size, which is the same size on an SSD and zero on a slow disk.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# A large page file on a fast SSD is reasonable.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "SSD"
+      ],
+      "mustMatch": [
+        "def\\s+page_file_recommendation\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
+      "source": "aplus#memory",
+      "says": {
+        "def\\s+page_file_recommendation\\s*\\([^)]*\\)\\s*:": "a function called page_file_recommendation"
+      },
+      "title": "A+: Memory — A page file on an SSD"
+    },
+    {
+      "id": "aplus-memory-14-capacity-above-installed",
+      "language": "python",
+      "chapter": "Device support · Memory",
+      "xp": 20,
+      "brief": "You can never use more memory than is fitted. Write a function `usable_above` that takes the installed memory and the memory a workload wants and returns how much of that workload the machine can actually hold.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# You can never use more memory than is fitted.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "min"
+      ],
+      "mustMatch": [
+        "def\\s+usable_above\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
+      "source": "aplus#memory",
+      "says": {
+        "def\\s+usable_above\\s*\\([^)]*\\)\\s*:": "a function called usable_above"
+      },
+      "title": "A+: Memory — Only the fitted memory counts"
+    },
+    {
+      "id": "aplus-memory-15-rank-does-not-change-size",
+      "language": "python",
+      "chapter": "Device support · Memory",
+      "xp": 20,
+      "brief": "The rank changes which boards accept a module but not the physical size of the slot. Write a function `rank_changes_fit` that takes the rank and returns True when the rank affects which board accepts the module.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# The rank changes which boards accept a module but not the physical size of the slot.\n\n"
+      },
+      "mustContain": [
+        "return",
+        "True"
+      ],
+      "mustMatch": [
+        "def\\s+rank_changes_fit\\s*\\([^)]*\\)\\s*:"
+      ],
+      "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
+      "source": "aplus#memory",
+      "says": {
+        "def\\s+rank_changes_fit\\s*\\([^)]*\\)\\s*:": "a function called rank_changes_fit"
+      },
+      "title": "A+: Memory — What the rank changes"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+/**
+ * The search box and its results.
+ *
+ * The colours are the ones the rest of the site uses, so the search looks
+ * like part of the site rather than a borrowed widget.
+ */
+
+.course-search {
+  margin: 0 0 0.5rem;
+}
+
+.course-search-label {
+  display: block;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim, #7c8aa0);
+  margin-bottom: 0.4rem;
+}
+
+.course-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.9rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--ink, #e8eef7);
+  background: var(--panel, #10151d);
+  border: 1px solid var(--line, #253040);
+  border-radius: 8px;
+}
+
+.course-search-input:focus-visible {
+  outline: 2px solid var(--accent, #65b2ff);
+  outline-offset: 2px;
+  border-color: var(--accent, #65b2ff);
+}
+
+.course-search-count {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-dim, #7c8aa0);
+  min-height: 1.4em;
+}
+
+.course-search-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.course-search-result {
+  padding: 0.9rem 1rem;
+  background: var(--panel, #10151d);
+  border: 1px solid var(--line, #253040);
+  border-left: 3px solid var(--accent, #65b2ff);
+  border-radius: 8px;
+}
+
+.course-search-kind {
+  margin: 0 0 0.3rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim, #7c8aa0);
+}
+
+.course-search-title {
+  display: inline-block;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink, #e8eef7);
+  text-decoration: none;
+}
+
+.course-search-title:hover,
+.course-search-title:focus-visible {
+  color: var(--accent, #65b2ff);
+  text-decoration: underline;
+}
+
+.course-search-passage {
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft, #b9c4d4);
+  line-height: 1.55;
+}
+
+.course-search-where {
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-dim, #7c8aa0);
+}
+
+.course-search-result mark {
+  background: rgba(101, 178, 255, 0.22);
+  color: var(--ink, #e8eef7);
+  border-radius: 2px;
+  padding: 0 0.1em;
+}
+
+@media (prefers-color-scheme: light) {
+  .course-search-input {
+    background: #ffffff;
+    color: #16202c;
+    border-color: #ccd4e0;
+  }
+
+  .course-search-result {
+    background: #ffffff;
+    border-color: #dde3ec;
+  }
+
+  .course-search-title {
+    color: #16202c;
+  }
+
+  .course-search-passage {
+    color: #3d4a5c;
+  }
+
+  .course-search-result mark {
+    background: rgba(40, 110, 190, 0.16);
+    color: #16202c;
+  }
+}
+
+/* The search page gives the box room to breathe. */
+.search-page main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.search-lead {
+  color: var(--ink-soft, #b9c4d4);
+  line-height: 1.6;
+  margin-bottom: 1.8rem;
+}

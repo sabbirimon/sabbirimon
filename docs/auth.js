@@ -9,6 +9,8 @@
  * Postgres row-level security limits each authenticated user to their own save.
  */
 import {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY} from './site-services.js';
+import {TRACKS} from './lab-tracks.js';
+import {TRACK_PROGRESS_KEY, progressKeys, quizKey} from './progress-store.js';
 
 /* ── Supabase REST endpoints ───────────────────────────────────────────── */
 const AUTH_BASE = () => `${SUPABASE_URL}/auth/v1`;
@@ -20,7 +22,7 @@ const PROGRESS_TABLE = 'progress';
 /* The localStorage keys the games already use. An anonymous player's scores
    are read from here and merged into the cloud row on first sign-in, so a
    returning visitor never loses their high scores. */
-export const LOCAL_PROGRESS_KEYS = [
+const ARCADE_KEYS = [
   'sabbir-arcade-v1-snake-easy',
   'sabbir-arcade-v1-snake-normal',
   'sabbir-arcade-v1-snake-hard',
@@ -42,15 +44,14 @@ export const LOCAL_PROGRESS_KEYS = [
   'imon-quiz-best-20',
   'imon-quiz-best-30',
   'imon-dev-slots-v1',
-  'imon-gridworks-progress-v1',
-  'imon-systems-v1',
-  'imon-course-quiz-systems',
-  'imon-course-quiz-code',
-  'imon-course-quiz-ai',
-  'imon-course-quiz-circuits',
-  'imon-lab-progress-v1',
-  'imon-ai-lab-v1',
-  'imon-circuits-v1',
+  'imon-gridworks-progress-v1'
+];
+
+export const LOCAL_PROGRESS_KEYS = [
+  ...ARCADE_KEYS,
+  ...progressKeys(),
+  ...TRACKS.map(track => quizKey(track.id)),
+  ...TRACKS.map(track => 'imon-practice-exam-v1-' + track.exam),
   'imon-lab-preferred-v1',
   'imon-ai-lab-preferred-v1',
   'imon-circuits-preferred-v1'
@@ -415,12 +416,53 @@ export function mergeProgress(local, cloud) {
   const right = cloud && typeof cloud === 'object' && !Array.isArray(cloud) ? cloud : {};
   for (const key of new Set([...Object.keys(left), ...Object.keys(right)])) {
     result[key] = mergeValue(left[key], right[key]);
-    if (['imon-lab-progress-v1','imon-ai-lab-v1','imon-circuits-v1','imon-systems-v1'].includes(key)
-        && Array.isArray(left[key]?.solved) && Array.isArray(right[key]?.solved)) {
-      result[key].solved = [...new Set([...left[key].solved, ...right[key].solved])];
-    }
+    if (isProgressKey(key)) result[key].solved = mergeSolved(left[key]?.solved, right[key]?.solved);
   }
   return result;
+}
+
+/**
+ * Whether a storage key holds course progress.
+ *
+ * @param {string} key
+ * @returns {boolean}
+ */
+function isProgressKey(key) {
+  return PROGRESS_KEYS.has(key);
+}
+
+/**
+ * The progress keys, so a merge knows which blobs to union by exercise.
+ */
+const PROGRESS_KEYS = new Set(progressKeys());
+
+/**
+ * Union two `solved` collections.
+ *
+ * The old workbenches store an array of exercise ids. The generic track
+ * workbench stores an object of id to the time it was solved, so the
+ * union keeps the earlier timestamp. Either way the result is the set of
+ * exercises the learner has done across both devices.
+ *
+ * @param {*} local
+ * @param {*} cloud
+ * @returns {Array<string>|Record<string, number>}
+ */
+function mergeSolved(local, cloud) {
+  const localIsObject = local && typeof local === 'object' && !Array.isArray(local);
+  const cloudIsObject = cloud && typeof cloud === 'object' && !Array.isArray(cloud);
+  if (localIsObject || cloudIsObject) {
+    const left = localIsObject ? local : {};
+    const right = cloudIsObject ? cloud : {};
+    const merged = {...left};
+    for (const [id, stamp] of Object.entries(right)) {
+      if (!(id in merged) || (Number.isFinite(stamp) && Number.isFinite(merged[id]) && stamp < merged[id])) merged[id] = stamp;
+    }
+    return merged;
+  }
+  const left = Array.isArray(local) ? local : [];
+  const right = Array.isArray(cloud) ? cloud : [];
+  return [...new Set([...left, ...right])];
 }
 
 /**

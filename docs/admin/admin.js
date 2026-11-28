@@ -1,4 +1,4 @@
-import {currentSession} from '../auth.js';
+import {currentSession,signIn,signOut} from '../auth.js';
 import {siteRequest} from '../site-services.js';
 const $=selector=>document.querySelector(selector);
 const status=$('#status');
@@ -11,6 +11,18 @@ async function request(path,options={}){
     throw Error(r.status===403||r.status===401?'Owner access is required.':detail.message||'The request failed. Try again.');
   }
   return r.json();
+}
+/**
+ * The same call, but it hands back the raw response.
+ *
+ * The curriculum studio reads the body itself, because a function call
+ * returns one JSON value and the panel's helper hands back a parsed
+ * body, which is the same thing but only for the tables it knows about.
+ */
+async function rawRequest(path,options={}){
+  const session=await currentSession();
+  if(!session)throw Error('Sign in with the owner account to continue.');
+  return siteRequest(path,{...options,headers:{Authorization:'Bearer '+session.access_token,...options.headers}});
 }
 async function editor(){
   const slots=$('#slot'),title=$('#heading'),body=$('#body'),publish=$('#publish');
@@ -79,17 +91,80 @@ async function settings(){
   };
   $('#reload-settings').onclick=load;await load();
 }
-try{
-  if(!await request('rpc/can_edit_site',{method:'POST'}))throw Error('This account does not have site editor access.');
-  $('#account').hidden=true;
-  const loadingLibrary=document.body.dataset.admin==='library';
-  $('#private').hidden=loadingLibrary;
-  status.textContent=loadingLibrary?'Loading the content studio…':'Signed in as site editor.';
-  if(['users','library','data','backups'].includes(document.body.dataset.admin)){
-    const {setupManagement}=await import('./management.js');await setupManagement(document.body.dataset.admin,request);
-    if(loadingLibrary)$('#private').hidden=false;
+/**
+ * The gate in front of every admin page.
+ *
+ * The access rule is a list of addresses held in the database, so the
+ * check is made on the server rather than here. A signed-in account
+ * whose address is on the list is added to the editor table the first
+ * time it reaches this page, which is what lets a new address start
+ * working without anybody adding a row by hand.
+ */
+async function gate(){
+  const account=$('#account');
+  const signInBox=$('#signin');
+  const session=await currentSession();
+
+  if(!session){
+    status.textContent='Sign in to continue.';
+    account.hidden=true;
+    if(signInBox)signInBox.hidden=false;
+    return false;
   }
-  if(document.body.dataset.admin==='content')await editor();
-  if(document.body.dataset.admin==='settings')await settings();
-  if(document.body.dataset.admin==='metrics')await metrics();
+
+  // The account may be on the list but not on the editor table yet.
+  await request('rpc/claim_editor_access',{method:'POST'}).catch(()=>false);
+
+  const allowed=await request('rpc/can_edit_site',{method:'POST'});
+  if(!allowed){
+    // Signing in worked. This account simply is not one of the two
+    // addresses that may edit, so say that, and say that the rest of
+    // the site still works for them.
+    status.textContent='You are signed in, but this account cannot edit the site. '
+      +'The editor list holds sabbirimon@gmail.com and codeinc.bd@gmail.com. '
+      +'Every other account can still use the courses as a learner.';
+    account.hidden=false;
+    account.textContent='Sign out and use an editor account';
+    account.onclick=async()=>{await signOut();location.reload();};
+    if(signInBox)signInBox.hidden=true;
+    return false;
+  }
+
+  account.hidden=true;
+  if(signInBox)signInBox.hidden=true;
+  return true;
+}
+
+// The sign-in button starts the Google flow. It is only wired up
+// once the page knows there is a session to lose.
+const googleButton=document.querySelector('[data-admin-google]');
+if(googleButton){
+  googleButton.onclick=async()=>{
+    googleButton.disabled=true;
+    const started=await signIn('google');
+    if(!started){
+      googleButton.disabled=false;
+      status.textContent='The Google sign-in could not start. Check the site configuration.';
+    }
+  };
+}
+
+try{
+  if(await gate()){
+    const loadingLibrary=document.body.dataset.admin==='library';
+    $('#private').hidden=loadingLibrary;
+    status.textContent=loadingLibrary?'Loading the content studio…':'Signed in as site editor.';
+    if(['users','library','data','backups'].includes(document.body.dataset.admin)){
+      const {setupManagement}=await import('./management.js');await setupManagement(document.body.dataset.admin,request);
+      if(loadingLibrary)$('#private').hidden=false;
+    }
+    if(document.body.dataset.admin==='content')await editor();
+    if(document.body.dataset.admin==='settings')await settings();
+    if(document.body.dataset.admin==='metrics')await metrics();
+    if(document.body.dataset.admin==='courses'){
+      const {setupCourses}=await import('./courses/courses.js');
+      await setupCourses(rawRequest);
+      $('#private').hidden=false;
+    }
+  }
 }catch(e){status.textContent=e.message;}

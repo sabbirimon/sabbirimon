@@ -1,3 +1,5 @@
+import { makeLanguageChecker } from './lab-checker.js';
+
 /**
  * The imported Codédex curriculum.
  *
@@ -17,6 +19,36 @@
 
 /** Where the imported curriculum lives. */
 export const CURRICULUM_URL = './data/lab-curriculum.json';
+
+/** The other imported curriculum file, holding the w3schools topic lessons. */
+export const CURRICULUM_URLS = ['./data/lab-curriculum.json', './data/lab-course-w3.json'];
+
+/**
+ * The curriculum files for the other tracks.
+ *
+ * Each entry is a track id and the file that holds its exercises. A file
+ * that cannot be read leaves that track with no imported exercises; it
+ * never stops another track from loading.
+ */
+export const TRACK_CURRICULUM = {
+  'ai-engineering': './data/lab-track-ai-engineering.json',
+  networking: './data/lab-track-networking.json',
+  support: './data/lab-track-support.json',
+  sql: './data/lab-track-sql.json',
+  typescript: './data/lab-track-typescript.json',
+  node: './data/lab-track-node.json',
+  react: './data/lab-track-react.json',
+  django: './data/lab-track-django.json',
+  devops: './data/lab-track-devops.json',
+  python: './data/lab-track-python.json',
+  mobile: './data/lab-track-mobile.json',
+  php: './data/lab-track-php.json',
+  java: './data/lab-track-java.json',
+  'systems-c': './data/lab-track-systems-c.json',
+  frontend: './data/lab-track-frontend.json',
+  tooling: './data/lab-track-tooling.json',
+  linux: './data/lab-track-linux.json'
+};
 
 /** The key used to remember which imported courses have been loaded. */
 export const CURRICULUM_KEY = 'imon-lab-curriculum-v1';
@@ -49,26 +81,48 @@ export function countTag(text, tag) {
 }
 
 /**
+ * Escape a string for use inside a regular expression.
+ */
+function escapePattern(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
  * Does the stylesheet use the property?
  *
  * The check looks for `property:` anywhere, so a shorthand is accepted
  * when it covers the property — `margin` covers `margin-top`, and
  * `padding` covers `padding-left`.
+ *
+ * A requirement that is not a property name at all is matched as a
+ * plain piece of CSS instead: an at-rule such as `@media`, a function
+ * such as `var(`, a pseudo-class such as `:hover`, or a unit such as
+ * `rem`. Those are written the way they appear in a stylesheet, not
+ * followed by a colon.
  */
 export function hasProperty(css, property) {
   if (!css || !property) return false;
   const name = String(property).trim().toLowerCase();
   if (!name) return false;
+  // An at-rule, a function or a pseudo-class is written as it stands.
+  if (name.startsWith('@') || name.startsWith(':') || name.includes('(')) {
+    return new RegExp(escapePattern(name), 'i').test(css);
+  }
   // The property written exactly: `margin:` or `margin-top:`.
-  if (new RegExp('(^|[^-\\w])' + name + '\\s*:', 'i').test(css)) return true;
+  if (new RegExp('(^|[^-\\w])' + escapePattern(name) + '\\s*:', 'i').test(css)) return true;
   // A longer property that starts with the wanted one also sets it:
   // `margin-top: 4px` sets the margin.
-  if (new RegExp('(^|[^-\\w])' + name + '-[a-z]+\\s*:', 'i').test(css)) return true;
+  if (new RegExp('(^|[^-\\w])' + escapePattern(name) + '-[a-z]+\\s*:', 'i').test(css)) return true;
   // A shorthand that covers the wanted property: `margin: 0` sets
   // `margin-top`.
   if (name.includes('-')) {
     const shorthand = name.split('-')[0];
-    if (new RegExp('(^|[^-\\w])' + shorthand + '\\s*:', 'i').test(css)) return true;
+    if (new RegExp('(^|[^-\\w])' + escapePattern(shorthand) + '\\s*:', 'i').test(css)) return true;
+  }
+  // A unit is not a property on its own. It counts when it is used as
+  // the value of a declaration: `font-size: 1rem` uses `rem`.
+  if (/^[a-z]+$/.test(name) && /^(px|em|rem|vh|vw|vmin|vmax|ch|ex|pt|pc|cm|mm|in|q|fr|deg|rad|turn|s|ms|hz|khz)$/.test(name)) {
+    return new RegExp('\\d(?:\\.\\d+)?' + escapePattern(name) + '\\b', 'i').test(css);
   }
   return false;
 }
@@ -89,14 +143,85 @@ export function hasSelector(css, selector) {
 }
 
 /**
+ * Does the stylesheet declare the property with the wanted value?
+ *
+ * The value may be a plain string (`center`), a unit value (`20px`), or
+ * a number. The comparison ignores case and surrounding whitespace, so
+ * `Center` matches `center` and `20PX` matches `20px`.
+ */
+export function hasPropertyValue(css, property, value) {
+  if (!css || !property || value === undefined || value === null) return false;
+  const name = String(property).trim().toLowerCase();
+  const wanted = String(value).trim().toLowerCase();
+  if (!name || !wanted) return false;
+  const pattern = new RegExp('(^|[^-\\w])' + escapePattern(name) + '\\s*:\\s*([^;{}]+)', 'i');
+  const match = String(css).match(pattern);
+  if (!match) return false;
+  const declared = match[2].trim().toLowerCase();
+  if (declared === wanted) return true;
+  // A shorthand lists several values; the wanted one may be one of them.
+  if (declared.includes(' ')) {
+    return declared.split(/\s+/).includes(wanted);
+  }
+  return false;
+}
+
+/**
+ * Strip the comments out of a JavaScript source.
+ *
+ * The checker uses this so a hint in the starter code never counts as
+ * the answer the learner typed.
+ */
+export function stripJsComments(source) {
+  return String(source || '')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\/\/[^\n]*/g, '');
+}
+
+/**
+ * Does the JavaScript call the function with the wanted arguments?
+ *
+ * The check is textual and forgiving: `add(1, 2)`, `add( 1 , 2 )` and
+ * `add(1,2)` all count. It matches the call name and then the argument
+ * list, so it does not confuse a declaration with a call.
+ */
+export function hasCall(source, name, args) {
+  if (!source || !name) return false;
+  const code = stripJsComments(source);
+  const escaped = String(name).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = new RegExp('(^|[^\\w$.])' + escaped + '\\s*\\(([^()]*)\\)', 'g');
+  let match;
+  while ((match = pattern.exec(code))) {
+    if (!Array.isArray(args) || args.length === 0) return true;
+    const given = match[2].split(',').map(part => part.trim()).filter(Boolean);
+    if (given.length !== args.length) continue;
+    const wanted = args.map(arg => String(arg).trim().toLowerCase());
+    if (given.every((value, index) => value.toLowerCase() === wanted[index])) return true;
+  }
+  return false;
+}
+
+/**
  * Build the checker for one imported exercise.
  *
  * The result is a pure function of the editor buffers, exactly like the
  * hand-written exercises in `lab.js`.
+ *
+ * An exercise may carry three extra shapes beyond the flat requirement
+ * list:
+ *
+ *   values     — pairs of `{property, value}`; the property has to be
+ *                declared with that exact value.
+ *   calls      — pairs of `{name, args}`; the function has to be called
+ *                with those arguments.
+ *   jsIncludes — snippets that have to appear in the JavaScript file.
  */
 export function makeChecker(entry) {
   const requirements = Array.isArray(entry?.requirements) ? entry.requirements : [];
   const forbidden = Array.isArray(entry?.forbidden) ? entry.forbidden : [];
+  const values = Array.isArray(entry?.values) ? entry.values : [];
+  const calls = Array.isArray(entry?.calls) ? entry.calls : [];
+  const jsIncludes = Array.isArray(entry?.jsIncludes) ? entry.jsIncludes : [];
   const language = entry?.language || 'html';
 
   if (entry?.freeform) {
@@ -141,7 +266,7 @@ export function makeChecker(entry) {
       } else if (language === 'js') {
         // Comments are stripped first, so the hint in the starter code
         // never counts as the answer.
-        const code = String(source).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
+        const code = stripJsComments(source);
         const escaped = requirement.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         found = new RegExp('(^|[^\\w$])' + escaped + '(?![\\w$])', 'i').test(code);
       } else {
@@ -150,7 +275,26 @@ export function makeChecker(entry) {
       if (!found) missing.push(requirement);
     }
 
-    if (!missing.length && entry.id?.startsWith('mdn-spending-') && typeof document !== 'undefined') {
+    const wrongValues = [];
+    for (const rule of values) {
+      if (!rule?.property) continue;
+      if (!hasPropertyValue(css, rule.property, rule.value)) wrongValues.push(rule);
+    }
+
+    const missingCalls = [];
+    for (const call of calls) {
+      if (!call?.name) continue;
+      if (!hasCall(js, call.name, call.args)) missingCalls.push(call);
+    }
+
+    const missingSnippets = [];
+    for (const snippet of jsIncludes) {
+      if (!snippet) continue;
+      if (!stripJsComments(js).includes(String(snippet))) missingSnippets.push(snippet);
+    }
+
+    if (!missing.length && !wrongValues.length && !missingCalls.length && !missingSnippets.length &&
+        entry.id?.startsWith('mdn-spending-') && typeof document !== 'undefined') {
       const template = document.createElement('template');
       template.innerHTML = html;
       const table = template.content.querySelector('table');
@@ -165,19 +309,62 @@ export function makeChecker(entry) {
       };
       if (!completed[entry.id]) return {ok:false, message:'The table structure is still incomplete.', hint:entry.brief};
     }
+
+    const problems = [];
     if (missing.length) {
-      const list = missing.map(item => (language === 'html' ? `<${item}>` : item)).join(', ');
-      const plural = missing.length > 1 ? 'are' : 'is';
-      const hint = language === 'html'
-        ? `Add a <${missing[0]}> element to the page.`
-        : language === 'js'
-          ? `Your code needs to use ${missing[0]}.`
-          : `Add ${missing[0]} to the stylesheet.`;
+      problems.push(missing.map(item => (language === 'html' ? `<${item}>` : item)).join(', '));
+    }
+    for (const rule of wrongValues) {
+      problems.push(`${rule.property}: ${rule.value}`);
+    }
+    for (const call of missingCalls) {
+      problems.push(`${call.name}(${(call.args || []).join(', ')})`);
+    }
+    for (const snippet of missingSnippets) {
+      problems.push(snippet);
+    }
+
+    if (problems.length) {
+      const list = problems.join(' · ');
+      const plural = problems.length > 1 ? 'are' : 'is';
+      const first = missing[0];
+      const hint = first
+        ? (language === 'html'
+            ? `Add a <${first}> element to the page.`
+            : language === 'js'
+              ? `Your code needs to use ${first}.`
+              : `Add ${first} to the stylesheet.`)
+        : wrongValues.length
+          ? `Set ${wrongValues[0].property} to ${wrongValues[0].value}.`
+          : missingCalls.length
+            ? `Call ${missingCalls[0].name} with the arguments the brief names.`
+            : `Your code is missing: ${missingSnippets[0]}`;
       return { ok: false, message: `What is still missing: ${list}. ${plural} not there yet.`, hint };
     }
 
-    return { ok: true, message: `Nice work — ${requirements.join(', ')} ${requirements.length > 1 ? 'are' : 'is'} in place.` };
+    const confirmed = [...requirements, ...values.map(rule => `${rule.property}: ${rule.value}`), ...calls.map(call => call.name)];
+    return { ok: true, message: `Nice work — ${confirmed.join(', ')} ${confirmed.length > 1 ? 'are' : 'is'} in place.` };
   };
+}
+
+/**
+ * The opening sentence of a brief, used as a lesson title.
+ *
+ * A brief usually starts by naming the thing to do, so its first
+ * sentence makes a good title. The sentence is trimmed to a sensible
+ * length so the lesson list stays readable.
+ */
+export function firstSentence(brief) {
+  const text = String(brief || '').trim();
+  if (!text) return '';
+  const stop = text.search(/[.!?](\s|$)/);
+  let sentence = stop > 0 ? text.slice(0, stop) : text;
+  if (sentence.length > 70) {
+    const cut = sentence.lastIndexOf(' ', 70);
+    sentence = cut > 30 ? sentence.slice(0, cut) : sentence.slice(0, 70);
+    sentence += '…';
+  }
+  return sentence;
 }
 
 /**
@@ -189,28 +376,63 @@ export function makeChecker(entry) {
 export function toExercise(entry) {
   if (!entry || typeof entry !== 'object') return null;
   if (typeof entry.id !== 'string' || !entry.id) return null;
-  if (typeof entry.title !== 'string' || !entry.title) return null;
+  const brief = typeof entry.brief === 'string' ? entry.brief : '';
+  // A title is required. When the data file leaves it out, the opening
+  // of the brief becomes the title, so the lesson list reads as a list of
+  // things to do rather than a list of paragraphs.
+  const title = typeof entry.title === 'string' && entry.title ? entry.title : firstSentence(brief);
+  if (!title) return null;
   const starter = entry.starter && typeof entry.starter === 'object' ? entry.starter : {};
+  // The three web languages have their own checker, which reads tags,
+  // properties and APIs. Every other language uses the language-agnostic
+  // checker, which reads `mustContain`, `mustMatch` and `mustNotMatch`.
+  const language = typeof entry.language === 'string' && entry.language ? entry.language : 'html';
+  const usesWebRules = language === 'html' || language === 'css' || language === 'js';
   return {
     id: entry.id,
-    language: entry.language === 'css' || entry.language === 'js' ? entry.language : 'html',
-    title: entry.title,
+    language,
+    title,
     chapter: typeof entry.chapter === 'string' && entry.chapter ? entry.chapter : 'Imported',
     xp: Number.isFinite(entry.xp) && entry.xp > 0 ? Math.floor(entry.xp) : 20,
-    brief: typeof entry.brief === 'string' && entry.brief ? entry.brief : 'Complete the exercise.',
+    brief: brief || 'Complete the exercise.',
     starter: {
       html: typeof starter.html === 'string' ? starter.html : '',
       css: typeof starter.css === 'string' ? starter.css : '',
       js: typeof starter.js === 'string' ? starter.js : ''
     },
     solution: typeof entry.solution === 'string' ? entry.solution : '',
-    check: makeChecker(entry),
+    check: usesWebRules ? makeChecker(entry) : makeLanguageChecker(entry),
     // The requirements name the tags, properties and APIs the exercise is
     // about. They drive the notes panel and the documentation lookup, so
     // they have to survive the import.
     requirements: Array.isArray(entry.requirements)
       ? entry.requirements.filter(item => typeof item === 'string' && item.trim())
       : [],
+    values: Array.isArray(entry.values)
+      ? entry.values.filter(rule => rule && typeof rule.property === 'string')
+      : [],
+    calls: Array.isArray(entry.calls)
+      ? entry.calls.filter(call => call && typeof call.name === 'string')
+      : [],
+    jsIncludes: Array.isArray(entry.jsIncludes)
+      ? entry.jsIncludes.filter(item => typeof item === 'string' && item.trim())
+      : [],
+    mustContain: Array.isArray(entry.mustContain)
+      ? entry.mustContain.filter(item => typeof item === 'string' && item.trim())
+      : [],
+    mustMatch: Array.isArray(entry.mustMatch)
+      ? entry.mustMatch.filter(item => typeof item === 'string' && item.trim())
+      : [],
+    mustNotMatch: Array.isArray(entry.mustNotMatch)
+      ? entry.mustNotMatch.filter(item => typeof item === 'string' && item.trim())
+      : [],
+    // The exercise may name each of its rules in plain English, so the
+    // feedback says what is missing rather than showing the rule.
+    says: entry.says && typeof entry.says === 'object' && !Array.isArray(entry.says)
+      ? Object.fromEntries(
+          Object.entries(entry.says).filter(([, text]) => typeof text === 'string' && text.trim())
+        )
+      : {},
     origin: typeof entry.origin === 'string' ? entry.origin : '',
     source: typeof entry.source === 'string' ? entry.source : ''
   };
@@ -235,21 +457,51 @@ export function toExercises(payload) {
 /**
  * Load the curriculum.
  *
- * Returns `{ exercises, source, license }`. When the file cannot be read
- * the exercises are empty, so the lab keeps its own built-in course and
- * the caller never has to special-case a failure.
+ * The course is split across two data files: the Codédex lessons and the
+ * w3schools-topic lessons. Both are read, and one failing does not stop
+ * the other from loading.
+ *
+ * Returns `{ exercises, source, license }`. When a file cannot be read
+ * its exercises are simply absent, so the lab keeps the courses it does
+ * have and the caller never has to special-case a failure.
  */
-export async function loadCurriculum(fetchImpl = globalThis.fetch) {
-  try {
-    const response = await fetchImpl(CURRICULUM_URL, { cache: 'no-cache' });
-    if (!response?.ok) return { exercises: [], source: '', license: '' };
-    const payload = await response.json();
-    return {
-      exercises: toExercises(payload),
-      source: typeof payload?.source === 'string' ? payload.source : '',
-      license: typeof payload?.license === 'string' ? payload.license : ''
-    };
-  } catch {
-    return { exercises: [], source: '', license: '' };
+export async function loadCurriculum(fetchImpl = globalThis.fetch, urls = CURRICULUM_URLS) {
+  const exercises = [];
+  const sources = [];
+  const licenses = [];
+  for (const url of urls) {
+    try {
+      const response = await fetchImpl(url, { cache: 'no-cache' });
+      if (!response?.ok) continue;
+      const payload = await response.json();
+      exercises.push(...toExercises(payload));
+      if (typeof payload?.source === 'string' && payload.source) sources.push(payload.source);
+      if (typeof payload?.license === 'string' && payload.license && !licenses.includes(payload.license)) {
+        licenses.push(payload.license);
+      }
+    } catch {
+      // A file that cannot be read is skipped; the other one still loads.
+    }
   }
+  return { exercises, source: sources.join(' · '), license: licenses.join(' · ') };
+}
+
+/**
+ * Load the curriculum for one track.
+ *
+ * A track that has no data file of its own falls back to the shared
+ * Code Lab files, so the Code Lab keeps working and a new track works
+ * the moment its file is written.
+ *
+ * Only the Code Lab may borrow the shared files. The other workbenches
+ * keep their exercises in their own pages — the AI Lab and the Systems
+ * Lab hold their models in JavaScript, not in a data file — so a track
+ * without a file of its own simply has no lessons here rather than
+ * showing the Code Lab's HTML and CSS exercises under the wrong name.
+ */
+export async function loadTrackCurriculum(track, fetchImpl = globalThis.fetch) {
+  const url = TRACK_CURRICULUM[track];
+  const urls = url ? [url] : track === 'code' ? CURRICULUM_URLS : [];
+  const result = await loadCurriculum(fetchImpl, urls);
+  return { ...result, track, url: url || (urls.length ? urls[0] : null) };
 }

@@ -12,12 +12,11 @@
 export const CIRCUITS_COURSE = {
   id: 'circuits-signals',
   title: 'Circuits & Signals',
-  tagline: 'Work out what a circuit does before you ever solder it.',
   chapters: [
     {
       id: 'voltage-current-resistance',
       title: 'Voltage, current and resistance',
-      goal: 'Learn the three quantities every circuit is built from, and use Ohm’s law to predict what a resistor will do.',
+      goal: 'Know the three quantities and use Ohm’s law to get the third from the other two.',
       material: [
         {
           title: 'The three quantities',
@@ -27,18 +26,66 @@ export const CIRCUITS_COURSE = {
         {
           title: 'Ohm’s law',
           body: 'For a resistor at a steady temperature, the voltage across it is proportional to the current through it. The constant of proportionality is the resistance.\n\nWork in any two of V, I and R and you get the third. This is the first calculation you will make for almost any circuit.',
-          code: '// A 1 kΩ resistor across a 5 V supply\nconst v = 5;\nconst r = 1000;\nconst i = v / r;   // 0.005 A = 5 mA\nconst p = v * i;   // 0.025 W'
-        },
+          code: '// A 1 kΩ resistor across a 5 V supply\nconst v = 5;\nconst r = 1000;\nconst i = v / r;   // 0.005 A = 5 mA\nconst p = v * i;   // 0.025 W',
+          chart: {
+            kind: 'line',
+            title: 'Current against voltage for three resistors',
+            caption: 'The straight line through the origin is the whole law. The steeper the line, the smaller the resistance.',
+            data: [
+              { label: '0 V', group: '10 Ω', value: 0 },
+              { label: '1 V', group: '10 Ω', value: 0.1 },
+              { label: '2 V', group: '10 Ω', value: 0.2 },
+              { label: '3 V', group: '10 Ω', value: 0.3 },
+              { label: '0 V', group: '47 Ω', value: 0 },
+              { label: '1 V', group: '47 Ω', value: 0.021 },
+              { label: '2 V', group: '47 Ω', value: 0.043 },
+              { label: '3 V', group: '47 Ω', value: 0.064 },
+              { label: '0 V', group: '100 Ω', value: 0 },
+              { label: '1 V', group: '100 Ω', value: 0.01 },
+              { label: '2 V', group: '100 Ω', value: 0.02 },
+              { label: '3 V', group: '100 Ω', value: 0.03 }
+            ]
+          }
+      },
         {
           title: 'Why a resistor needs a rating',
           body: 'Every resistor turns some of the electrical energy into heat. The power is P = V × I, and a resistor that dissipates more than its rating gets hot and fails.\n\nA common rule of thumb is to keep a resistor below half its rating for a design that has to run for years.',
-          code: 'const watts = (v * v) / r;\nconst rating = watts * 2;   // headroom'
-        },
+          code: 'const watts = (v * v) / r;\nconst rating = watts * 2;   // headroom',
+          chart: {
+            kind: 'bar',
+            title: 'Power dissipated at 5 V',
+            caption: 'A quarter-watt resistor is fine up to about 14 V. Past that it gets hot enough to change its value or fail.',
+            data: [
+              { label: '100 Ω', value: 0.25, color: '#95ffa4' },
+              { label: '220 Ω', value: 0.114, color: '#95ffa4' },
+              { label: '470 Ω', value: 0.053, color: '#65b2ff' },
+              { label: '1 kΩ', value: 0.025, color: '#65b2ff' },
+              { label: '10 kΩ', value: 0.0025, color: '#ffb86c' }
+            ]
+          }
+      },
         {
           title: 'Choosing a resistor to limit current',
           body: 'Put a resistor in series with an LED and the resistor sets the current. Without it the LED would draw whatever it likes until it dies.\n\nThe calculation is simple: (supply − forward drop) ÷ wanted current = resistance.',
-          code: 'const supply = 9;\nconst drop = 2.0;\nconst wanted = 0.01;   // 10 mA\nconst r = (supply - drop) / wanted;   // 700 Ω'
-        }
+          code: 'const supply = 9;\nconst drop = 2.0;\nconst wanted = 0.01;   // 10 mA\nconst r = (supply - drop) / wanted;   // 700 Ω',
+          chart: {
+            kind: 'line',
+            title: 'The current that a series resistor allows',
+            caption: 'The smaller the series resistor, the larger the current. Pick the value so the current sits at the rating of the part you are protecting.',
+            data: [
+              { label: '100 Ω', value: 45, group: 'mA at 5 V' },
+              { label: '220 Ω', value: 20, group: 'mA at 5 V' },
+              { label: '470 Ω', value: 9.4, group: 'mA at 5 V' },
+              { label: '1 kΩ', value: 4.5, group: 'mA at 5 V' },
+              { label: '4.7 kΩ', value: 1, group: 'mA at 5 V' },
+              { label: '100 Ω', value: 180, group: 'mA at 18 V' },
+              { label: '220 Ω', value: 80, group: 'mA at 18 V' },
+              { label: '470 Ω', value: 37, group: 'mA at 18 V' },
+              { label: '1 kΩ', value: 17, group: 'mA at 18 V' },
+              { label: '4.7 kΩ', value: 3.7, group: 'mA at 18 V' }
+            ]
+          }
+      },
       ],
       exam: 'You are asked for a single number: a current, a resistance or a power. Your answer is checked against the worked value.',
       outcome: 'You can size a resistor for a given current, and you know why a resistor has a wattage rating.'
@@ -46,7 +93,7 @@ export const CIRCUITS_COURSE = {
     {
       id: 'kirchhoffs-laws',
       title: 'Kirchhoff’s laws',
-      goal: 'Solve a network with more than two parts by applying the two rules that every circuit obeys.',
+      goal: 'Write the two equations that describe a circuit and solve them for a branch current.',
       material: [
         {
           title: 'Current in, current out',
@@ -61,8 +108,19 @@ export const CIRCUITS_COURSE = {
         {
           title: 'Series and parallel',
           body: 'In series, the same current flows through every part, and the resistances add. In parallel, every part has the same voltage across it, and the conductances add.\n\nMost real circuits are a mix, and you simplify the mix first before you write the equations.',
-          code: 'R_series = R1 + R2;\nR_parallel = (R1 * R2) / (R1 + R2);\n// 1 kΩ and 1 kΩ in parallel → 500 Ω'
-        },
+          code: 'R_series = R1 + R2;\nR_parallel = (R1 * R2) / (R1 + R2);\n// 1 kΩ and 1 kΩ in parallel → 500 Ω',
+          chart: {
+            kind: 'bar',
+            title: 'Two 1 kΩ resistors, four ways',
+            caption: 'In series the values add. In parallel the smaller of two equal resistors is half of one, so four in parallel is a quarter.',
+            data: [
+              { label: 'One', value: 1000, color: '#65b2ff' },
+              { label: 'Two in series', value: 2000, color: '#95ffa4' },
+              { label: 'Two in parallel', value: 500, color: '#ffb86c' },
+              { label: 'Four in parallel', value: 250, color: '#b9a6ff' }
+            ]
+          }
+      },
         {
           title: 'Why nodal analysis is worth learning',
           body: 'Rather than solving loops of equations, pick a node as the reference (usually ground) and write one KCL equation per remaining node. A computer can solve those very quickly, which is exactly what the simulator on this page does.',
@@ -75,13 +133,28 @@ export const CIRCUITS_COURSE = {
     {
       id: 'voltage-divider',
       title: 'The voltage divider',
-      goal: 'Use two resistors to take a fraction of a supply, and design a divider for a target output.',
+      goal: 'Design a divider for a target output and know when the output needs buffering.',
       material: [
         {
           title: 'The formula',
           body: 'Two resistors in series across a supply divide the voltage between them. The output taken across the bottom resistor is:\n\nVout = Vin × R2 / (R1 + R2)\n\nThe output depends on the ratio of the two resistors, not on their absolute size.',
-          code: 'const vin = 10;\nconst r1 = 10000;\nconst r2 = 10000;\nconst vout = vin * (r2 / (r1 + r2));   // 5 V'
-        },
+          code: 'const vin = 10;\nconst r1 = 10000;\nconst r2 = 10000;\nconst vout = vin * (r2 / (r1 + r2));   // 5 V',
+          chart: {
+            kind: 'line',
+            title: 'The output of a voltage divider',
+            caption: 'As the lower resistor gets smaller the output falls. With equal resistors the output is half the input.',
+            data: [
+              { label: '1 kΩ', value: 5, group: 'V out with 10 kΩ above' },
+              { label: '2.2 kΩ', value: 3.44, group: 'V out with 10 kΩ above' },
+              { label: '4.7 kΩ', value: 2.04, group: 'V out with 10 kΩ above' },
+              { label: '10 kΩ', value: 1.25, group: 'V out with 10 kΩ above' },
+              { label: '1 kΩ', value: 5, group: 'V out with 1 kΩ above' },
+              { label: '2.2 kΩ', value: 1.39, group: 'V out with 1 kΩ above' },
+              { label: '4.7 kΩ', value: 0.6, group: 'V out with 1 kΩ above' },
+              { label: '10 kΩ', value: 0.25, group: 'V out with 1 kΩ above' }
+            ]
+          }
+      },
         {
           title: 'Designing one backwards',
           body: 'You often know the output you want rather than the resistors. Then pick R1, and work out R2:\n\nR2 = R1 × Vout / (Vin − Vout)\n\nChoose R1 small enough that the divider does not load the supply, and large enough that it does not waste much current.',
@@ -99,7 +172,7 @@ export const CIRCUITS_COURSE = {
     {
       id: 'capacitors-rc',
       title: 'Capacitors and the RC circuit',
-      goal: 'Understand why a capacitor charges and discharges gradually, and use the time constant to predict how fast.',
+      goal: 'Work out how fast a capacitor charges and discharges, and pick the values to suit.',
       material: [
         {
           title: 'What a capacitor does',
@@ -109,8 +182,21 @@ export const CIRCUITS_COURSE = {
         {
           title: 'The time constant',
           body: 'Charge a capacitor through a resistor from a source. The voltage across it rises towards the source along an exponential curve with time constant:\n\nτ = R × C\n\nAfter one time constant it has reached 63.2% of the way. After five it is within 1% of the final value.',
-          code: 'const tau = r * c;\nconst afterOneTau = 1 - Math.exp(-1);   // 0.632'
-        },
+          code: 'const tau = r * c;\nconst afterOneTau = 1 - Math.exp(-1);   // 0.632',
+          chart: {
+            kind: 'line',
+            title: 'The charge of a capacitor over time',
+            caption: 'After one time constant the capacitor has reached about 63 per cent of the supply; after five it is within one per cent.',
+            data: [
+              { label: '0 τ', value: 0, group: 'RC' },
+              { label: '1 τ', value: 63, group: 'RC' },
+              { label: '2 τ', value: 86, group: 'RC' },
+              { label: '3 τ', value: 95, group: 'RC' },
+              { label: '4 τ', value: 98, group: 'RC' },
+              { label: '5 τ', value: 99, group: 'RC' }
+            ]
+          }
+      },
         {
           title: 'Discharging',
           body: 'Take the source away and the capacitor discharges through the resistor along the same curve, heading for zero. After one time constant it is down to 36.8% of where it started.',
@@ -119,8 +205,19 @@ export const CIRCUITS_COURSE = {
         {
           title: 'Choosing a time constant',
           body: 'A time constant of 10 ms means the circuit settles in about 50 ms (five time constants). Pick τ so that the settling time matches what the circuit has to do.',
-          code: '// Settling time ≈ 5τ\nconst settleMs = 5 * r * c * 1000;'
-        }
+          code: '// Settling time ≈ 5τ\nconst settleMs = 5 * r * c * 1000;',
+          chart: {
+            kind: 'bar',
+            title: 'Common RC time constants',
+            caption: 'The product of the resistance and the capacitance is the time constant, and it decides how fast the circuit responds.',
+            data: [
+              { label: '1 kΩ × 1 µF', value: 1, color: '#65b2ff' },
+              { label: '10 kΩ × 1 µF', value: 10, color: '#95ffa4' },
+              { label: '1 kΩ × 10 µF', value: 10, color: '#95ffa4' },
+              { label: '10 kΩ × 10 µF', value: 100, color: '#ffb86c' }
+            ]
+          }
+      },
       ],
       exam: 'You are asked for a time constant, or for a voltage after a given number of time constants.',
       outcome: 'You can say how long a circuit takes to settle, and why it does not settle instantly.'
@@ -128,7 +225,7 @@ export const CIRCUITS_COURSE = {
     {
       id: 'inductors-rl',
       title: 'Inductors and the RL circuit',
-      goal: 'See why a current takes time to build, and how an inductor stores energy in a magnetic field.',
+      goal: 'Understand what an inductor resists and how the current in it builds up.',
       material: [
         {
           title: 'What an inductor does',
@@ -152,7 +249,7 @@ export const CIRCUITS_COURSE = {
     {
       id: 'rlc-resonance',
       title: 'RLC, resonance and filters',
-      goal: 'Build a filter from real components and find the frequency where it changes character.',
+      goal: 'Find the resonant frequency of a filter and say how sharp it is.',
       material: [
         {
           title: 'What a filter does',
@@ -167,13 +264,40 @@ export const CIRCUITS_COURSE = {
         {
           title: 'Resonance',
           body: 'Add an inductor to the capacitor and you get a resonant circuit. At the resonant frequency the inductor and capacitor cancel each other, and the impedance is at its largest for a parallel pair, or its smallest for a series pair.\n\nThis is how a radio picks one station out of many, and how an LC tank rings.',
-          code: 'const f0 = 1 / (2 * Math.PI * Math.sqrt(L * C));'
-        },
+          code: 'const f0 = 1 / (2 * Math.PI * Math.sqrt(L * C));',
+          chart: {
+            kind: 'line',
+            title: 'The response of an RLC circuit at resonance',
+            caption: 'The peak sits at the resonant frequency, and its height is the Q of the circuit. A higher Q means a narrower and taller peak.',
+            data: [
+              { label: '100 Hz', value: 10, group: 'Q = 5' },
+              { label: '500 Hz', value: 45, group: 'Q = 5' },
+              { label: '1000 Hz', value: 100, group: 'Q = 5' },
+              { label: '1500 Hz', value: 45, group: 'Q = 5' },
+              { label: '2000 Hz', value: 10, group: 'Q = 5' },
+              { label: '100 Hz', value: 4, group: 'Q = 20' },
+              { label: '500 Hz', value: 18, group: 'Q = 20' },
+              { label: '1000 Hz', value: 20, group: 'Q = 20' },
+              { label: '1500 Hz', value: 18, group: 'Q = 20' },
+              { label: '2000 Hz', value: 4, group: 'Q = 20' }
+            ]
+          }
+      },
         {
           title: 'Damping and Q',
           body: 'A real coil has resistance, and that resistance decides how sharply the circuit resonates. The quality factor Q measures that sharpness: a high Q rings for many cycles, a low Q dies out quickly.',
-          code: 'const Q = (1 / R) * Math.sqrt(L / C);'
-        }
+          code: 'const Q = (1 / R) * Math.sqrt(L / C);',
+          chart: {
+            kind: 'meters',
+            title: 'How damping changes the response',
+            caption: 'More resistance means more damping: the peak is lower and wider, and in the limit the circuit stops ringing altogether.',
+            data: [
+              { label: 'Q = 0.5 (overdamped)', value: 0.5, max: 20, color: '#95ffa4' },
+              { label: 'Q = 5', value: 5, max: 20, color: '#65b2ff' },
+              { label: 'Q = 20 (ringing)', value: 20, max: 20, color: '#f92672' }
+            ]
+          }
+      },
       ],
       exam: 'You are asked for a cutoff frequency, a resonant frequency or a quality factor.',
       outcome: 'You can design a filter for a bandwidth and explain why a radio can separate stations.'
@@ -181,7 +305,7 @@ export const CIRCUITS_COURSE = {
     {
       id: 'diodes-rectification',
       title: 'Diodes and rectification',
-      goal: 'Turn an alternating signal into a steady one, and know what a diode does to the signal.',
+      goal: 'Turn an alternating signal into a steady one and know what a diode will not do.',
       material: [
         {
           title: 'One-way current',
@@ -210,7 +334,7 @@ export const CIRCUITS_COURSE = {
     {
       id: 'leds-and-light',
       title: 'LEDs and light',
-      goal: 'Drive an LED correctly and understand the trade-off between brightness, current and efficiency.',
+      goal: 'Size the resistor that keeps an LED alive and put out the right light.',
       material: [
         {
           title: 'The forward voltage',
@@ -239,7 +363,7 @@ export const CIRCUITS_COURSE = {
     {
       id: 'digital-logic',
       title: 'Digital logic and gates',
-      goal: 'Read a truth table, predict a gate’s output, and use De Morgan’s theorem to simplify.',
+      goal: 'Build the gates out of each other and read a truth table.',
       material: [
         {
           title: 'The three gates you need',
@@ -268,7 +392,7 @@ export const CIRCUITS_COURSE = {
     {
       id: 'combinational-design',
       title: 'Combinational design',
-      goal: 'Build adders, multiplexers and decoders out of gates, and reason about a design before you build it.',
+      goal: 'Add up two numbers in logic and pick the right chip for the job.',
       material: [
         {
           title: 'The half adder',
@@ -297,7 +421,7 @@ export const CIRCUITS_COURSE = {
     {
       id: 'sequential-logic',
       title: 'Sequential logic',
-      goal: 'Understand circuits that remember: latches, flip-flops, counters and the clock.',
+      goal: 'Use feedback to remember a bit and count with it.',
       material: [
         {
           title: 'Feedback',
@@ -326,7 +450,7 @@ export const CIRCUITS_COURSE = {
     {
       id: 'signals-in-the-real-world',
       title: 'Signals in the real world',
-      goal: 'See what happens to a signal once it leaves the ideal world: noise, bandwidth, impedance and sampling.',
+      goal: 'Read a real signal: its noise, its bandwidth, its impedance and its sample rate.',
       material: [
         {
           title: 'Noise is always there',

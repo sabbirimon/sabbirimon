@@ -11,16 +11,17 @@ import { EXERCISES as CODE_BUILTINS, addImportedExercises, allExercises } from '
 import { JS_QUIZ, quizExercises } from '../docs/lab-quiz.js';
 
 const codePayload = JSON.parse(await readFile(new URL('../docs/data/lab-curriculum.json', import.meta.url), 'utf8'));
+const w3Payload = JSON.parse(await readFile(new URL('../docs/data/lab-course-w3.json', import.meta.url), 'utf8'));
 const aiPayload = JSON.parse(await readFile(new URL('../docs/data/ai-course.json', import.meta.url), 'utf8'));
 const circuitsPayload = JSON.parse(await readFile(new URL('../docs/data/circuits-course.json', import.meta.url), 'utf8'));
 
-// The Code Lab draws its exercises from three places: the ones it ships
-// with, the imported curriculum, and the JavaScript quiz. All three have
-// to be covered by the chapter bank. The registry keeps the first
+// The Code Lab draws its exercises from four places: the ones it ships
+// with, the two imported curricula, and the JavaScript quiz. All four
+// have to be covered by the chapter bank. The registry keeps the first
 // exercise for an id and drops the later ones, so the list is built the
 // same way the page builds it.
 const quizList = quizExercises(JS_QUIZ);
-addImportedExercises([...toExercises(codePayload), ...quizList]);
+addImportedExercises([...toExercises(codePayload), ...toExercises(w3Payload), ...quizList]);
 const codeExercises = allExercises();
 const aiExercises = toAiExercises(aiPayload);
 const circuitExercises = toCircuitExercises(circuitsPayload);

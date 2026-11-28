@@ -1,0 +1,110 @@
+/* The panel that stands in for a locked module.
+   ---------------------------------------------------------------------------
+   The panel is the same shape as the lesson it replaces: a card with a
+   badge, a heading and a line of text. It sits where the study material
+   would be, so the reader sees it in the place they looked. */
+
+.course-lock-host {
+  margin: 0 0 18px;
+}
+
+.course-lock {
+  padding: 22px 22px 24px;
+  background: linear-gradient(160deg, #12182f 0%, #0b1026 100%);
+  border: 2px solid #2a3049;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.course-lock-badge {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 11px;
+  border: 1px solid #6d5bbd;
+  border-radius: 999px;
+  background: rgba(144, 108, 255, 0.12);
+  color: #b9a6ff;
+  font-family: var(--pixel);
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.course-lock-title {
+  margin: 0 0 10px;
+  font-size: 22px;
+  line-height: 1.3;
+  color: #e6ecf7;
+}
+
+.course-lock-body {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #94a3b8;
+  max-width: 56ch;
+}
+
+.course-lock-actions {
+  margin: 0;
+}
+
+.course-lock-signin {
+  display: inline-block;
+  padding: 11px 20px;
+  border-radius: 10px;
+  background: #65b2ff;
+  color: #06121f;
+  font-family: var(--pixel);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.course-lock-signin:hover,
+.course-lock-signin:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(101, 178, 255, 0.28);
+}
+
+/* A locked lesson in the rail. */
+.lab-rail-item-locked {
+  color: #5b6577;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.lab-rail-item-locked:hover,
+.lab-rail-item-locked:focus-visible {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+.lab-rail-lock {
+  margin-right: 6px;
+  font-size: 10px;
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
+/* A page whose module is locked. The workbench is dimmed so the lock
+   panel is what the reader looks at first. */
+.course-locked .lab-editor-pane,
+.course-locked .lab-work-top {
+  opacity: 0.4;
+  filter: grayscale(0.6);
+  pointer-events: none;
+}
+
+.course-locked .lab-lesson-inner {
+  opacity: 1;
+}
+
+/* The instructions and the help belong to the lesson that is not shown,
+   so they go too. */
+.course-locked .lab-instructions,
+.course-locked .lab-help,
+.course-locked .study-chapter {
+  display: none;
+}

@@ -1,0 +1,1110 @@
+{
+  "source": "The w3schools module lesson set (https://github.com/w3schools/module) and the Codédex course repositories (https://github.com/codedex-io). The topic coverage follows the w3schools JavaScript, HTML and CSS reference lists; the briefs and starters on this site are written for it, and the borrowed lessons keep their original behaviour.",
+  "license": "MIT",
+  "licenseUrl": "https://github.com/codedex-io/html-101/blob/main/LICENSE",
+  "repo": "https://github.com/w3schools/module",
+  "exercises": [
+    {
+      "id": "w3-js-variables-01-declare",
+      "language": "js",
+      "title": "Declare a variable",
+      "chapter": "JavaScript · Variables & types",
+      "xp": 15,
+      "brief": "A variable is a name for a value. Declare one with let and give it the string \"Hello\". Then print it with console.log.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Declare a variable and print it\n\n"
+      },
+      "requirements": [
+        "let",
+        "console.log"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#variables"
+    },
+    {
+      "id": "w3-js-variables-02-types",
+      "language": "js",
+      "title": "Name each type",
+      "chapter": "JavaScript · Variables & types",
+      "xp": 15,
+      "brief": "A string is text in quotes, a number is written bare, and a boolean is true or false. Declare one of each and print the type of each with typeof.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "let name = \"Ada\";\nlet age = 36;\nlet isLearning = true;\n\n// print the type of each one\n\n"
+      },
+      "requirements": [
+        "typeof"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#types"
+    },
+    {
+      "id": "w3-js-variables-03-const",
+      "language": "js",
+      "title": "Fix the constant",
+      "chapter": "JavaScript · Variables & types",
+      "xp": 15,
+      "brief": "A value that never changes is declared with const. Change let to const for the tax rate, then print it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "let taxRate = 0.15;\n\nconsole.log(taxRate);\n"
+      },
+      "requirements": [
+        "const"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#const"
+    },
+    {
+      "id": "w3-js-operators-01-arithmetic",
+      "language": "js",
+      "title": "Do the arithmetic",
+      "chapter": "JavaScript · Operators",
+      "xp": 15,
+      "brief": "JavaScript has the arithmetic operators you expect: +, -, *, / and the remainder %. Work out 17 % 5 and print the answer.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// what is the remainder of 17 divided by 5?\n\n"
+      },
+      "requirements": [
+        "%"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#operators"
+    },
+    {
+      "id": "w3-js-operators-02-comparison",
+      "language": "js",
+      "title": "Compare the values",
+      "chapter": "JavaScript · Operators",
+      "xp": 15,
+      "brief": "The comparison operators are ==,!=, === and!==. Use === to test whether 5 equals the string \"5\", and print the result.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// does 5 equal \"5\"?\n\n"
+      },
+      "requirements": [
+        "==="
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#operators_comparison"
+    },
+    {
+      "id": "w3-js-operators-03-logical",
+      "language": "js",
+      "title": "Combine the conditions",
+      "chapter": "JavaScript · Operators",
+      "xp": 15,
+      "brief": "The logical operators are &&, || and!. Print the result of age > 18 && hasTicket, where age is 20 and hasTicket is true.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "let age = 20;\nlet hasTicket = true;\n\n"
+      },
+      "requirements": [
+        "&&",
+        "||"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#operators_logical"
+    },
+    {
+      "id": "w3-js-strings-01-concat",
+      "language": "js",
+      "title": "Join the strings",
+      "chapter": "JavaScript · Strings",
+      "xp": 15,
+      "brief": "The + operator joins two strings. Build a greeting out of a first name and a last name, then print it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "let first = \"Ada\";\nlet last = \"Lovelace\";\n\n// join them into one name\n\n"
+      },
+      "requirements": [
+        "+"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#strings"
+    },
+    {
+      "id": "w3-js-strings-02-template",
+      "language": "js",
+      "title": "Use a template literal",
+      "chapter": "JavaScript · Strings",
+      "xp": 15,
+      "brief": "A template literal uses backticks and puts a value straight into the text with ${}. Write a sentence that names a product and its price.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "let product = \"Notebook\";\nlet price = 12;\n\n// write the sentence with a template literal\n\n"
+      },
+      "requirements": [
+        "${"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#strings_template"
+    },
+    {
+      "id": "w3-js-strings-03-methods",
+      "language": "js",
+      "title": "Change the case",
+      "chapter": "JavaScript · Strings",
+      "xp": 15,
+      "brief": "A string has methods on it. Use toUpperCase to shout the text and toLowerCase to quieten it, then print both.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "let text = \"Sabbir\";\n\n"
+      },
+      "requirements": [
+        "toUpperCase",
+        "toLowerCase"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#strings_methods"
+    },
+    {
+      "id": "w3-js-arrays-01-create",
+      "language": "js",
+      "title": "Make an array",
+      "chapter": "JavaScript · Arrays",
+      "xp": 15,
+      "brief": "An array holds a list of values in square brackets. Make an array of three fruits and print its length.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// make an array of three fruits\n\n"
+      },
+      "requirements": [
+        "length"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#arrays"
+    },
+    {
+      "id": "w3-js-arrays-02-push",
+      "language": "js",
+      "title": "Add to the list",
+      "chapter": "JavaScript · Arrays",
+      "xp": 15,
+      "brief": "push adds an item to the end of an array and gives back the new length. Add a fourth fruit and print the new length.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "let fruits = [\"apple\", \"pear\", \"plum\"];\n\n"
+      },
+      "requirements": [
+        "push"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#arrays"
+    },
+    {
+      "id": "w3-js-arrays-03-methods",
+      "language": "js",
+      "title": "Work through the list",
+      "chapter": "JavaScript · Arrays",
+      "xp": 15,
+      "brief": "forEach runs a function once per item and map builds a new array from the old one. Use map to double every score, then print the result.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "let scores = [4, 7, 9];\n\n"
+      },
+      "requirements": [
+        "map"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#arrays_methods"
+    },
+    {
+      "id": "w3-js-objects-01-create",
+      "language": "js",
+      "title": "Make an object",
+      "chapter": "JavaScript · Objects",
+      "xp": 15,
+      "brief": "An object holds key–value pairs inside curly braces. Make a book object with a title and an author, then print the title.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// make a book object\n\n"
+      },
+      "requirements": [
+        "title",
+        "author"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#objects"
+    },
+    {
+      "id": "w3-js-objects-02-access",
+      "language": "js",
+      "title": "Read the property",
+      "chapter": "JavaScript · Objects",
+      "xp": 15,
+      "brief": "A property is read with a dot. Change the year on the object and print the new value.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "let book = {\n  title: \"The Origins\",\n  author: \"Codédex\"\n};\n\n"
+      },
+      "requirements": [
+        "year"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#objects_properties"
+    },
+    {
+      "id": "w3-js-functions-01-declare",
+      "language": "js",
+      "title": "Write a function",
+      "chapter": "JavaScript · Functions",
+      "xp": 15,
+      "brief": "A function is a named block of code you can call. Write function greet(name) that returns a greeting, then print the result of calling it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// write a function called greet\n\n"
+      },
+      "requirements": [
+        "function",
+        "return"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#functions"
+    },
+    {
+      "id": "w3-js-functions-02-parameters",
+      "language": "js",
+      "title": "Take a parameter",
+      "chapter": "JavaScript · Functions",
+      "xp": 15,
+      "brief": "Parameters are the names a function expects. Write function add(a, b) that returns the sum, then print add(2, 3).",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// write add(a, b) and print add(2, 3)\n\n"
+      },
+      "requirements": [
+        "function"
+      ],
+      "calls": [
+        {
+          "name": "add",
+          "args": [
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#functions_parameters"
+    },
+    {
+      "id": "w3-js-functions-03-arrow",
+      "language": "js",
+      "title": "Write it as an arrow function",
+      "chapter": "JavaScript · Functions",
+      "xp": 15,
+      "brief": "An arrow function writes the parameters, then the arrow, then the body. Write const double = n => n * 2 and print double(21).",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// write double as an arrow function\n\n"
+      },
+      "requirements": [
+        "=>"
+      ],
+      "calls": [
+        {
+          "name": "double",
+          "args": [
+            "21"
+          ]
+        }
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#functions_arrow"
+    },
+    {
+      "id": "w3-js-conditions-01-if",
+      "language": "js",
+      "title": "Make a decision",
+      "chapter": "JavaScript · Conditions & loops",
+      "xp": 15,
+      "brief": "An if statement runs a block only when the condition is true. Print \"Enough\" when the score is 10 or more.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "let score = 10;\n\n// use if\n\n"
+      },
+      "requirements": [
+        "if"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#conditions"
+    },
+    {
+      "id": "w3-js-conditions-02-else",
+      "language": "js",
+      "title": "Handle the other case",
+      "chapter": "JavaScript · Conditions & loops",
+      "xp": 15,
+      "brief": "else covers the case the if missed, and else if covers a second condition. Print \"Pass\" for 50 or more, \"Almost\" for 30 or more, and \"Fail\" otherwise.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "let score = 40;\n\n// use if, else if and else\n\n"
+      },
+      "requirements": [
+        "else"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#conditions"
+    },
+    {
+      "id": "w3-js-loops-01-for",
+      "language": "js",
+      "title": "Loop with a counter",
+      "chapter": "JavaScript · Conditions & loops",
+      "xp": 15,
+      "brief": "A for loop runs a block a fixed number of times. Print the numbers 1 to 5, one per line.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// print 1 to 5 with a for loop\n\n"
+      },
+      "requirements": [
+        "for"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#loops"
+    },
+    {
+      "id": "w3-js-loops-02-while",
+      "language": "js",
+      "title": "Loop until it stops",
+      "chapter": "JavaScript · Conditions & loops",
+      "xp": 15,
+      "brief": "A while loop keeps going while the condition is true. Count down from 5 and print each number.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "let count = 5;\n\n// count down with a while loop\n\n"
+      },
+      "requirements": [
+        "while"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#loops"
+    },
+    {
+      "id": "w3-js-dom-01-query",
+      "language": "js",
+      "title": "Find the element",
+      "chapter": "JavaScript · The DOM",
+      "xp": 20,
+      "brief": "The DOM is the page as a tree of objects. Use getElementById to find the heading and read its textContent.",
+      "starter": {
+        "html": "<h1 id=\"title\">IMON World</h1>",
+        "css": "",
+        "js": "// find the heading and print its text\n\n"
+      },
+      "requirements": [
+        "getElementById",
+        "textContent"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#dom"
+    },
+    {
+      "id": "w3-js-dom-02-write",
+      "language": "js",
+      "title": "Change the page",
+      "chapter": "JavaScript · The DOM",
+      "xp": 20,
+      "brief": "Writing to textContent changes what the reader sees. Find the element with the id status and set its text to \"Ready\".",
+      "starter": {
+        "html": "<p id=\"status\">Waiting</p>",
+        "css": "",
+        "js": "// change the text of the status paragraph\n\n"
+      },
+      "requirements": [
+        "getElementById",
+        "textContent"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#dom"
+    },
+    {
+      "id": "w3-js-dom-03-queryselector",
+      "language": "js",
+      "title": "Query with a selector",
+      "chapter": "JavaScript · The DOM",
+      "xp": 20,
+      "brief": "querySelector takes a CSS selector. Use it to find the first p and print its text.",
+      "starter": {
+        "html": "<div class=\"note\"><p>First note</p><p>Second note</p></div>",
+        "css": "",
+        "js": "// find the first paragraph\n\n"
+      },
+      "requirements": [
+        "querySelector"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#dom"
+    },
+    {
+      "id": "w3-js-dom-04-create",
+      "language": "js",
+      "title": "Build an element",
+      "chapter": "JavaScript · The DOM",
+      "xp": 20,
+      "brief": "createElement makes a new element and appendChild puts it on the page. Add a li saying \"New\" to the list.",
+      "starter": {
+        "html": "<ul id=\"list\"><li>First</li></ul>",
+        "css": "",
+        "js": "// add a new list item\n\n"
+      },
+      "requirements": [
+        "createElement",
+        "appendChild"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#dom"
+    },
+    {
+      "id": "w3-js-events-01-click",
+      "language": "js",
+      "title": "Answer a click",
+      "chapter": "JavaScript · Events",
+      "xp": 20,
+      "brief": "A button fires a click event. Use addEventListener to run a function named go when the button is pressed.",
+      "starter": {
+        "html": "<button id=\"go\">Go</button>\n<p id=\"out\"></p>",
+        "css": "",
+        "js": "function go() {\n  // write into the paragraph\n}\n\n// attach the listener\n\n"
+      },
+      "requirements": [
+        "addEventListener",
+        "click"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#events"
+    },
+    {
+      "id": "w3-js-events-02-target",
+      "language": "js",
+      "title": "Read the event",
+      "chapter": "JavaScript · Events",
+      "xp": 20,
+      "brief": "The event object tells you what happened. Use addEventListener with a click and read event.target to find the element that was clicked.",
+      "starter": {
+        "html": "<button class=\"pick\">One</button>\n<button class=\"pick\">Two</button>",
+        "css": "",
+        "js": "// listen for a click and read event.target\n\n"
+      },
+      "requirements": [
+        "addEventListener",
+        "event.target"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#events"
+    },
+    {
+      "id": "w3-js-events-03-prevent",
+      "language": "js",
+      "title": "Stop the form",
+      "chapter": "JavaScript · Events",
+      "xp": 20,
+      "brief": "preventDefault stops the browser doing its normal thing. Listen for the form's submit and stop it.",
+      "starter": {
+        "html": "<form id=\"f\"><input name=\"n\"><button>Send</button></form>",
+        "css": "",
+        "js": "// stop the form from submitting\n\n"
+      },
+      "requirements": [
+        "addEventListener",
+        "submit",
+        "preventDefault"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#events"
+    },
+    {
+      "id": "w3-js-timers-01-settimeout",
+      "language": "js",
+      "title": "Run it later",
+      "chapter": "JavaScript · Timers & storage",
+      "xp": 20,
+      "brief": "setTimeout runs a function after a delay in milliseconds. Print \"Ready\" after half a second.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// print \"Ready\" after 500 milliseconds\n\n"
+      },
+      "requirements": [
+        "setTimeout"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#timers"
+    },
+    {
+      "id": "w3-js-timers-02-setinterval",
+      "language": "js",
+      "title": "W3 JavaScript timers setinterval",
+      "chapter": "JavaScript · Timers & storage",
+      "xp": 20,
+      "brief": "setInterval runs a function over and over until you stop it. Print a counter every second.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// print a counter every second\n\n"
+      },
+      "requirements": [
+        "setInterval"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#timers"
+    },
+    {
+      "id": "w3-js-storage-01-setitem",
+      "language": "js",
+      "title": "Remember a value",
+      "chapter": "JavaScript · Timers & storage",
+      "xp": 20,
+      "brief": "localStorage keeps a value between visits. Save a score with setItem under the key score.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// save a score under the key \"score\"\n\n"
+      },
+      "requirements": [
+        "localStorage",
+        "setItem",
+        "score"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#storage"
+    },
+    {
+      "id": "w3-js-storage-02-getitem",
+      "language": "js",
+      "title": "Read it back",
+      "chapter": "JavaScript · Timers & storage",
+      "xp": 20,
+      "brief": "getItem reads a saved value back. Read the key score and print it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// read the saved score and print it\n\n"
+      },
+      "requirements": [
+        "localStorage",
+        "getItem",
+        "score"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#storage"
+    },
+    {
+      "id": "w3-js-errors-01-try",
+      "language": "js",
+      "title": "Catch a failure",
+      "chapter": "JavaScript · Error handling",
+      "xp": 20,
+      "brief": "A try block can fail. Wrap it in try and catch and print the error message instead of the page breaking.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// something that can fail\n\n"
+      },
+      "requirements": [
+        "try",
+        "catch"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#errors"
+    },
+    {
+      "id": "w3-js-errors-02-throw",
+      "language": "js",
+      "title": "Throw your own error",
+      "chapter": "JavaScript · Error handling",
+      "xp": 20,
+      "brief": "throw raises an error on purpose. Throw an error when a value is negative, then catch it and print the message.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "function check(value) {\n  // throw when the value is negative\n}\n\n"
+      },
+      "requirements": [
+        "throw",
+        "catch"
+      ],
+      "origin": "Original for this site, topic list from the w3schools JavaScript reference",
+      "source": "w3schools/js#errors"
+    },
+    {
+      "id": "w3-html-tables-01-table",
+      "language": "html",
+      "title": "Build a table",
+      "chapter": "HTML · Tables & media",
+      "xp": 20,
+      "brief": "A table holds rows and cells. Make a table with a thead row of th headings and a tbody with two rows of td cells.",
+      "starter": {
+        "html": "<table>\n  <!-- headings go here -->\n  <!-- rows go here -->\n</table>\n",
+        "css": "",
+        "js": ""
+      },
+      "requirements": [
+        "table",
+        "thead",
+        "th",
+        "tbody",
+        "td"
+      ],
+      "origin": "Original for this site, topic list from the w3schools HTML reference",
+      "source": "w3schools/html#tables"
+    },
+    {
+      "id": "w3-html-tables-02-rowspan",
+      "language": "html",
+      "title": "Span the columns",
+      "chapter": "HTML · Tables & media",
+      "xp": 20,
+      "brief": "colspan makes a cell cover several columns. Give the first cell of the table a colspan of 2.",
+      "starter": {
+        "html": "<table>\n  <tr>\n    <td>Wide</td>\n    <td>Other</td>\n  </tr>\n</table>\n",
+        "css": "",
+        "js": ""
+      },
+      "requirements": [
+        "colspan"
+      ],
+      "origin": "Original for this site, topic list from the w3schools HTML reference",
+      "source": "w3schools/html#tables"
+    },
+    {
+      "id": "w3-html-lists-01-ordered",
+      "language": "html",
+      "title": "Number the list",
+      "chapter": "HTML · Tables & media",
+      "xp": 20,
+      "brief": "An ordered list numbers its items. Write the three steps of a task as an ol with three li items.",
+      "starter": {
+        "html": "<!-- three numbered steps -->\n",
+        "css": "",
+        "js": ""
+      },
+      "requirements": [
+        "ol",
+        "li"
+      ],
+      "origin": "Original for this site, topic list from the w3schools HTML reference",
+      "source": "w3schools/html#lists"
+    },
+    {
+      "id": "w3-html-lists-02-nested",
+      "language": "html",
+      "title": "Nest a list",
+      "chapter": "HTML · Tables & media",
+      "xp": 20,
+      "brief": "A list can sit inside a list item. Make an ul with two li items, and inside the first one put another ul.",
+      "starter": {
+        "html": "<!-- outer list, with a nested list in the first item -->\n",
+        "css": "",
+        "js": ""
+      },
+      "requirements": [
+        "ul",
+        "li"
+      ],
+      "origin": "Original for this site, topic list from the w3schools HTML reference",
+      "source": "w3schools/html#lists"
+    },
+    {
+      "id": "w3-html-media-01-image",
+      "language": "html",
+      "title": "Add an image",
+      "chapter": "HTML · Tables & media",
+      "xp": 20,
+      "brief": "An img needs a src and an alt. Add an image with a source and alternative text.",
+      "starter": {
+        "html": "<!-- add the image -->\n",
+        "css": "",
+        "js": ""
+      },
+      "requirements": [
+        "img",
+        "src",
+        "alt"
+      ],
+      "origin": "Original for this site, topic list from the w3schools HTML reference",
+      "source": "w3schools/html#images"
+    },
+    {
+      "id": "w3-html-media-02-video",
+      "language": "html",
+      "title": "Embed a video",
+      "chapter": "HTML · Tables & media",
+      "xp": 20,
+      "brief": "A video element plays a clip and needs controls so the reader can pause it. Add a video with controls.",
+      "starter": {
+        "html": "<!-- add the video -->\n",
+        "css": "",
+        "js": ""
+      },
+      "requirements": [
+        "video",
+        "controls"
+      ],
+      "origin": "Original for this site, topic list from the w3schools HTML reference",
+      "source": "w3schools/html#video"
+    },
+    {
+      "id": "w3-html-media-03-audio",
+      "language": "html",
+      "title": "Play a sound",
+      "chapter": "HTML · Tables & media",
+      "xp": 20,
+      "brief": "An audio element plays a sound file. Add an audio element with controls.",
+      "starter": {
+        "html": "<!-- add the audio -->\n",
+        "css": "",
+        "js": ""
+      },
+      "requirements": [
+        "audio",
+        "controls"
+      ],
+      "origin": "Original for this site, topic list from the w3schools HTML reference",
+      "source": "w3schools/html#audio"
+    },
+    {
+      "id": "w3-css-grid-01-container",
+      "language": "css",
+      "title": "Start a grid",
+      "chapter": "CSS · Grid",
+      "xp": 20,
+      "brief": "A grid container lays its children out in rows and columns. Set display to grid on the container and give the columns a width with grid-template-columns.",
+      "starter": {
+        "html": "<div class=\"grid\">\n  <div>One</div>\n  <div>Two</div>\n  <div>Three</div>\n</div>",
+        "css": ".grid {\n  /* make it a grid */\n}\n",
+        "js": ""
+      },
+      "requirements": [
+        "display"
+      ],
+      "values": [
+        {
+          "property": "display",
+          "value": "grid"
+        }
+      ],
+      "origin": "Original for this site, topic list from the w3schools CSS reference",
+      "source": "w3schools/css#grid"
+    },
+    {
+      "id": "w3-css-grid-02-columns",
+      "language": "css",
+      "title": "Set the columns",
+      "chapter": "CSS · Grid",
+      "xp": 20,
+      "brief": "grid-template-columns decides how many columns there are and how wide each one is. Set the container to three equal columns.",
+      "starter": {
+        "html": "<div class=\"grid\">\n  <div>One</div>\n  <div>Two</div>\n  <div>Three</div>\n</div>",
+        "css": ".grid {\n  display: grid;\n  /* three equal columns */\n}\n",
+        "js": ""
+      },
+      "requirements": [
+        "grid-template-columns"
+      ],
+      "origin": "Original for this site, topic list from the w3schools CSS reference",
+      "source": "w3schools/css#grid"
+    },
+    {
+      "id": "w3-css-grid-03-gap",
+      "language": "css",
+      "title": "Leave a gap",
+      "chapter": "CSS · Grid",
+      "xp": 20,
+      "brief": "gap puts space between the tracks. Give the grid a gap of 16 pixels.",
+      "starter": {
+        "html": "<div class=\"grid\">\n  <div>One</div>\n  <div>Two</div>\n</div>",
+        "css": ".grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n  /* space between the cells */\n}\n",
+        "js": ""
+      },
+      "requirements": [
+        "gap"
+      ],
+      "values": [
+        {
+          "property": "gap",
+          "value": "16px"
+        }
+      ],
+      "origin": "Original for this site, topic list from the w3schools CSS reference",
+      "source": "w3schools/css#grid"
+    },
+    {
+      "id": "w3-css-grid-04-area",
+      "language": "css",
+      "title": "Place an item by name",
+      "chapter": "CSS · Grid",
+      "xp": 20,
+      "brief": "grid-area puts an item in a named area, and grid-template-areas draws the map. Give the first item the area header and define that area in the container.",
+      "starter": {
+        "html": "<div class=\"grid\">\n  <div class=\"head\">Top</div>\n  <div>Body</div>\n</div>",
+        "css": ".grid {\n  display: grid;\n  /* draw the areas */\n}\n\n.head {\n  /* place it in the header area */\n}\n",
+        "js": ""
+      },
+      "requirements": [
+        "grid-template-areas",
+        "grid-area"
+      ],
+      "origin": "Original for this site, topic list from the w3schools CSS reference",
+      "source": "w3schools/css#grid"
+    },
+    {
+      "id": "w3-css-responsive-01-viewport",
+      "language": "html",
+      "title": "Make it fit the phone",
+      "chapter": "HTML · Tables & media",
+      "xp": 20,
+      "brief": "A responsive page needs a viewport meta tag so the phone knows how wide the screen is. Add the viewport meta tag to the page head.",
+      "starter": {
+        "html": "<head>\n  <!-- add the viewport meta tag -->\n</head>\n<body>\n  <p>Hello</p>\n</body>",
+        "css": "",
+        "js": ""
+      },
+      "requirements": [
+        "meta",
+        "viewport"
+      ],
+      "origin": "Original for this site, topic list from the w3schools HTML reference",
+      "source": "w3schools/html#head"
+    },
+    {
+      "id": "w3-css-responsive-02-media",
+      "language": "css",
+      "title": "Answer the screen size",
+      "chapter": "CSS · Grid",
+      "xp": 20,
+      "brief": "A media query lets a rule apply only when the screen is a certain width or narrower. Write a @media query for screens at most 600 pixels wide that sets the grid to one column.",
+      "starter": {
+        "html": "<div class=\"grid\">\n  <div>One</div>\n  <div>Two</div>\n</div>",
+        "css": ".grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n}\n\n/* add the media query */\n",
+        "js": ""
+      },
+      "requirements": [
+        "@media"
+      ],
+      "origin": "Original for this site, topic list from the w3schools CSS reference",
+      "source": "w3schools/css#mediqueries"
+    },
+    {
+      "id": "w3-css-pseudo-01-hover",
+      "language": "css",
+      "title": "React to a hover",
+      "chapter": "CSS · Selectors",
+      "xp": 20,
+      "brief": "A pseudo-class matches an element in a particular state. Write a rule for a:hover that changes the colour.",
+      "starter": {
+        "html": "<a href=\"#\">A link</a>",
+        "css": "a {\n  color: #0f766e;\n}\n\n/* add the hover rule */\n",
+        "js": ""
+      },
+      "requirements": [
+        ":hover"
+      ],
+      "origin": "Original for this site, topic list from the w3schools CSS reference",
+      "source": "w3schools/css#pseudo_classes"
+    },
+    {
+      "id": "w3-css-pseudo-02-nth",
+      "language": "css",
+      "title": "Style every other row",
+      "chapter": "CSS · Selectors",
+      "xp": 20,
+      "brief": ":nth-child picks an element by its position among its siblings. Style every second li with a different background colour.",
+      "starter": {
+        "html": "<ul>\n  <li>One</li>\n  <li>Two</li>\n  <li>Three</li>\n</ul>",
+        "css": "/* style every second list item */\n",
+        "js": ""
+      },
+      "requirements": [
+        ":nth-child"
+      ],
+      "origin": "Original for this site, topic list from the w3schools CSS reference",
+      "source": "w3schools/css#pseudo_classes"
+    },
+    {
+      "id": "w3-css-specificity-01-order",
+      "language": "css",
+      "title": "Break the tie",
+      "chapter": "CSS · Selectors",
+      "xp": 20,
+      "brief": "When two rules set the same property, the more specific selector wins. Give the class selector a higher specificity than the tag selector so the class rule is the one that applies.",
+      "starter": {
+        "html": "<p class=\"lead\">Text</p>",
+        "css": "p {\n  color: #111827;\n}\n\n/* add a more specific rule */\n",
+        "js": ""
+      },
+      "requirements": [
+        ".lead"
+      ],
+      "origin": "Original for this site, topic list from the w3schools CSS reference",
+      "source": "w3schools/css#specificity"
+    },
+    {
+      "id": "w3-css-transform-01-move",
+      "language": "css",
+      "title": "Move an element",
+      "chapter": "CSS · Layout",
+      "xp": 20,
+      "brief": "transform moves, rotates or scales an element without disturbing the space it takes up. Use transform with translate to shift the box 20 pixels to the right.",
+      "starter": {
+        "html": "<div class=\"box\">Moved</div>",
+        "css": ".box {\n  width: 80px;\n  height: 80px;\n  background: #7dd3fc;\n  /* move it */\n}\n",
+        "js": ""
+      },
+      "requirements": [
+        "transform",
+        "translate"
+      ],
+      "origin": "Original for this site, topic list from the w3schools CSS reference",
+      "source": "w3schools/css#transform"
+    },
+    {
+      "id": "w3-css-transition-01-animate",
+      "language": "css",
+      "title": "Animate the change",
+      "chapter": "CSS · Layout",
+      "xp": 20,
+      "brief": "transition animates a change when a property changes. Give the box a transition on background-color over half a second.",
+      "starter": {
+        "html": "<div class=\"box\">Hover me</div>",
+        "css": ".box {\n  width: 120px;\n  height: 60px;\n  background: #7dd3fc;\n  /* add the transition */\n}\n\n.box:hover {\n  background: #f472b6;\n}\n",
+        "js": ""
+      },
+      "requirements": [
+        "transition"
+      ],
+      "origin": "Original for this site, topic list from the w3schools CSS reference",
+      "source": "w3schools/css#transitions"
+    },
+    {
+      "id": "w3-css-animation-01-keyframes",
+      "language": "css",
+      "title": "Run a keyframe animation",
+      "chapter": "CSS · Layout",
+      "xp": 20,
+      "brief": "An animation is described with @keyframes and applied with the animation property. Write a keyframe block that fades the box in, then apply it.",
+      "starter": {
+        "html": "<div class=\"box\">Animate me</div>",
+        "css": ".box {\n  width: 80px;\n  height: 80px;\n  background: #a7f3d0;\n}\n\n/* add the keyframes and the animation */\n",
+        "js": ""
+      },
+      "requirements": [
+        "@keyframes",
+        "animation"
+      ],
+      "origin": "Original for this site, topic list from the w3schools CSS reference",
+      "source": "w3schools/css#animations"
+    },
+    {
+      "id": "w3-css-variables-01-root",
+      "language": "css",
+      "title": "Name a colour once",
+      "chapter": "CSS · Properties",
+      "xp": 20,
+      "brief": "A custom property is declared on:root and used with var(). Declare --brand on the root and use it for the heading colour.",
+      "starter": {
+        "html": "<h1>Brand</h1>",
+        "css": ":root {\n  /* declare the custom property */\n}\n\nh1 {\n  /* use it */\n}\n",
+        "js": ""
+      },
+      "requirements": [
+        ":root",
+        "--brand",
+        "var("
+      ],
+      "origin": "Original for this site, topic list from the w3schools CSS reference",
+      "source": "w3schools/css#variables"
+    },
+    {
+      "id": "w3-css-units-01-rem",
+      "language": "css",
+      "title": "Size in relative units",
+      "chapter": "CSS · Properties",
+      "xp": 20,
+      "brief": "rem follows the root font size and em follows the element's own. Set the body font size in rem and the heading size in em.",
+      "starter": {
+        "html": "<h1>Heading</h1>\n<p>Paragraph</p>",
+        "css": "body {\n  /* set the size in rem */\n}\n\nh1 {\n  /* set the size in em */\n}\n",
+        "js": ""
+      },
+      "requirements": [
+        "rem",
+        "em"
+      ],
+      "origin": "Original for this site, topic list from the w3schools CSS reference",
+      "source": "w3schools/css#units"
+    },
+    {
+      "id": "w3-css-overflow-01-scroll",
+      "language": "css",
+      "title": "Deal with the overflow",
+      "chapter": "CSS · Layout",
+      "xp": 20,
+      "brief": "overflow decides what happens to content that does not fit. Set the container to auto so a scrollbar appears only when it is needed.",
+      "starter": {
+        "html": "<div class=\"box\">\n  <p>A very long line of text that will not fit on one line inside the box.</p>\n</div>",
+        "css": ".box {\n  width: 200px;\n  height: 60px;\n  /* set the overflow */\n}\n",
+        "js": ""
+      },
+      "requirements": [
+        "overflow"
+      ],
+      "values": [
+        {
+          "property": "overflow",
+          "value": "auto"
+        }
+      ],
+      "origin": "Original for this site, topic list from the w3schools CSS reference",
+      "source": "w3schools/css#overflow"
+    },
+    {
+      "id": "w3-css-visibility-01-hide",
+      "language": "css",
+      "title": "Hide it from sight",
+      "chapter": "CSS · Properties",
+      "xp": 20,
+      "brief": "visibility: hidden hides an element but keeps the space it takes up. Hide the note while keeping its space.",
+      "starter": {
+        "html": "<p class=\"note\">A hidden note</p>",
+        "css": ".note {\n  /* hide it */\n}\n",
+        "js": ""
+      },
+      "requirements": [
+        "visibility"
+      ],
+      "values": [
+        {
+          "property": "visibility",
+          "value": "hidden"
+        }
+      ],
+      "origin": "Original for this site, topic list from the w3schools CSS reference",
+      "source": "w3schools/css#visibility"
+    }
+  ]
+}

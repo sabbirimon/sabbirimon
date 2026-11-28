@@ -1,24 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://imon.com.bd/</loc></url>
-  <url><loc>https://imon.com.bd/gridworks/</loc></url>
-  <url><loc>https://imon.com.bd/tools/</loc></url>
-  <url><loc>https://imon.com.bd/lab.html</loc></url>
-  <url><loc>https://imon.com.bd/ai-lab.html</loc></url>
-  <url><loc>https://imon.com.bd/circuits.html</loc></url>
-  <url><loc>https://imon.com.bd/courses.html</loc></url>
-  <url><loc>https://imon.com.bd/privacy.html</loc></url>
-  <url><loc>https://imon.com.bd/meshlit/</loc></url>
-  <url><loc>https://imon.com.bd/hyperl/</loc></url>
-  <url><loc>https://imon.com.bd/arcade/</loc></url>
-  <url><loc>https://imon.com.bd/quests.html</loc></url>
-  <url><loc>https://imon.com.bd/sitemap.html</loc></url>
-  <url><loc>https://imon.com.bd/leaderboard.html</loc></url>
-  <url><loc>https://imon.com.bd/systems.html</loc></url>
-  <url><loc>https://imon.com.bd/library.html</loc></url>
+  <url><loc>https://imon.com.bd/exams/</loc></url>
+  <url><loc>https://imon.com.bd/watch/</loc></url>
   <url><loc>https://imon.com.bd/guide/</loc></url>
   <url><loc>https://imon.com.bd/sounds/</loc></url>
-  <url><loc>https://imon.com.bd/watch/</loc></url>
-  <url><loc>https://imon.com.bd/exams/</loc></url>
+  <url><loc>https://imon.com.bd/courses.html</loc></url>
+  <url><loc>https://imon.com.bd/search.html</loc></url>
+  <url><loc>https://imon.com.bd/library.html</loc></url>
+  <url><loc>https://imon.com.bd/aws-sim.html</loc></url>
+  <url><loc>https://imon.com.bd/leaderboard.html</loc></url>
+  <url><loc>https://imon.com.bd/quests.html</loc></url>
+  <url><loc>https://imon.com.bd/arcade/</loc></url>
   <url><loc>https://imon.com.bd/arcade/puzzles/</loc></url>
+  <url><loc>https://imon.com.bd/gridworks/</loc></url>
+  <url><loc>https://imon.com.bd/tools/</loc></url>
+  <url><loc>https://imon.com.bd/meshlit/</loc></url>
+  <url><loc>https://imon.com.bd/hyperl/</loc></url>
+  <url><loc>https://imon.com.bd/privacy.html</loc></url>
+  <url><loc>https://imon.com.bd/sitemap.html</loc></url>
+  <url><loc>https://imon.com.bd/lab.html</loc></url>
+  <url><loc>https://imon.com.bd/ai-lab.html</loc></url>
+  <url><loc>https://imon.com.bd/ai-engineering.html</loc></url>
+  <url><loc>https://imon.com.bd/circuits.html</loc></url>
+  <url><loc>https://imon.com.bd/systems.html</loc></url>
+  <url><loc>https://imon.com.bd/networking.html</loc></url>
+  <url><loc>https://imon.com.bd/support.html</loc></url>
+  <url><loc>https://imon.com.bd/sql.html</loc></url>
+  <url><loc>https://imon.com.bd/typescript.html</loc></url>
+  <url><loc>https://imon.com.bd/node.html</loc></url>
+  <url><loc>https://imon.com.bd/react.html</loc></url>
+  <url><loc>https://imon.com.bd/django.html</loc></url>
+  <url><loc>https://imon.com.bd/devops.html</loc></url>
+  <url><loc>https://imon.com.bd/python.html</loc></url>
+  <url><loc>https://imon.com.bd/mobile.html</loc></url>
+  <url><loc>https://imon.com.bd/php.html</loc></url>
+  <url><loc>https://imon.com.bd/java.html</loc></url>
+  <url><loc>https://imon.com.bd/c.html</loc></url>
+  <url><loc>https://imon.com.bd/frontend.html</loc></url>
+  <url><loc>https://imon.com.bd/tooling.html</loc></url>
+  <url><loc>https://imon.com.bd/linux.html</loc></url>
+  <url><loc>https://imon.com.bd/track-lab.html</loc></url>
 </urlset>
