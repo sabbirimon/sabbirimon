@@ -1,0 +1,1396 @@
+{
+  "track": "mobile",
+  "source": "Original for this site, topic list from the w3schools reference",
+  "exercises": [
+    {
+      "id": "mobile-01-swift-let-binding",
+      "language": "swift",
+      "chapter": "Mobile · Swift basics",
+      "title": "Hold a value with a constant binding",
+      "xp": 15,
+      "brief": "Swift uses let for a value that never changes and var for one that does. Declare a let named greeting holding the string \"Hello, Swift\" and a var named count holding 0.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Hold a value with a constant binding\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "let",
+        "var",
+        "greeting",
+        "count"
+      ],
+      "mustMatch": [
+        "let\\s+greeting\\s*:\\s*String",
+        "var\\s+count\\s*:\\s*Int"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "let": "the word let",
+        "var": "the word var",
+        "greeting": "the word greeting",
+        "count": "the word count",
+        "let\\s+greeting\\s*:\\s*String": "the code that does the task",
+        "var\\s+count\\s*:\\s*Int": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-02-swift-string-interpolation",
+      "language": "swift",
+      "chapter": "Mobile · Swift basics",
+      "title": "Put a value inside a string",
+      "xp": 20,
+      "brief": "Swift builds a string from other values with interpolation, writing the value inside backslash and parentheses. Declare a let named message holding \"Hello, Sara\" where Sara comes from a let named who.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Put a value inside a string\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "let",
+        "who",
+        "message"
+      ],
+      "mustMatch": [
+        "let\\s+who\\s*:\\s*String",
+        "let\\s+message\\s*:\\s*String\\s*=\\s*\"[^\"]*\\(\\s*who\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "let": "the word let",
+        "who": "the word who",
+        "message": "the word message",
+        "let\\s+who\\s*:\\s*String": "the code that does the task",
+        "let\\s+message\\s*:\\s*String\\s*=\\s*\"[^\"]*\\(\\s*who\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-03-swift-array",
+      "language": "swift",
+      "chapter": "Mobile · Swift basics",
+      "title": "Collect values in an ordered list",
+      "xp": 20,
+      "brief": "An array holds values in order. Declare a var named fruits of type [String] holding \"apple\", \"pear\" and \"plum\", then append \"fig\" to it with the append method.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Collect values in an ordered list\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "var",
+        "fruits",
+        "append"
+      ],
+      "mustMatch": [
+        "var\\s+fruits\\s*:\\s*\\[\\s*String\\s*\\]",
+        "\\.append\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "var": "the word var",
+        "fruits": "the word fruits",
+        "append": "the word append",
+        "var\\s+fruits\\s*:\\s*\\[\\s*String\\s*\\]": "the code that does the task",
+        "\\.append\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-04-swift-dictionary",
+      "language": "swift",
+      "chapter": "Mobile · Swift basics",
+      "title": "Look values up by key",
+      "xp": 20,
+      "brief": "A dictionary holds pairs of a key and a value. Declare a let named ages of type [String: Int] with the key \"Sara\" set to 21 and the key \"Tom\" set to 19.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Look values up by key\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "let",
+        "ages",
+        "String",
+        "Int"
+      ],
+      "mustMatch": [
+        "let\\s+ages\\s*:\\s*\\[\\s*String\\s*:\\s*Int\\s*\\]",
+        "\"Sara\"\\s*:\\s*21"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "let": "the word let",
+        "ages": "the word ages",
+        "String": "the word String",
+        "Int": "the word Int",
+        "let\\s+ages\\s*:\\s*\\[\\s*String\\s*:\\s*Int\\s*\\]": "the code that does the task",
+        "\"Sara\"\\s*:\\s*21": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-05-swift-for-in-loop",
+      "language": "swift",
+      "chapter": "Mobile · Swift basics",
+      "title": "Walk through the items",
+      "xp": 20,
+      "brief": "A for-in loop walks through the items of a sequence. Write a for loop over an array named names that prints each name inside the loop body.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Walk through the items\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "for",
+        "in",
+        "names"
+      ],
+      "mustMatch": [
+        "for\\s+\\w+\\s+in\\s+names",
+        "print\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "for": "the word for",
+        "in": "the word in",
+        "names": "the word names",
+        "for\\s+\\w+\\s+in\\s+names": "the code that does the task",
+        "print\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-06-swift-conditionals",
+      "language": "swift",
+      "chapter": "Mobile · Swift basics",
+      "title": "Branch on a condition",
+      "xp": 25,
+      "brief": "An if statement runs its block only when the condition holds, and a switch compares one value against several case values. Write an if that checks whether an Int named score is at least 50 and prints \"Pass\" when it does, and a switch on a String named day with a case \"Monday\" and a default case.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Branch on a condition\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "if",
+        "else",
+        "score",
+        "Pass",
+        "switch",
+        "case",
+        "default",
+        "day"
+      ],
+      "mustMatch": [
+        "if\\s+score\\s*>=\\s*50",
+        "switch\\s+day\\s*\\{",
+        "case\\s+\"Monday\""
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "if": "the word if",
+        "else": "the word else",
+        "score": "the word score",
+        "Pass": "the word Pass",
+        "switch": "the word switch",
+        "case": "the word case",
+        "default": "the word default",
+        "day": "the word day",
+        "if\\s+score\\s*>=\\s*50": "the code that does the task",
+        "switch\\s+day\\s*\\{": "the code that does the task",
+        "case\\s+\"Monday\"": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-07-swift-class-initializer",
+      "language": "swift",
+      "chapter": "Mobile · Swift basics",
+      "title": "Build a type and set it up",
+      "xp": 25,
+      "brief": "A Swift class holds values and an init puts the first ones in place. Write a class called Car with a var named brand of type String and an init that takes a String named brand and assigns it to the property.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Build a type and set it up\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "Car",
+        "init",
+        "brand",
+        "String",
+        "var"
+      ],
+      "mustMatch": [
+        "class\\s+Car\\s*\\{",
+        "init\\s*\\(\\s*brand\\s*:\\s*String",
+        "self\\.brand\\s*="
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "Car": "the word Car",
+        "init": "the word init",
+        "brand": "the word brand",
+        "String": "the word String",
+        "var": "the word var",
+        "class\\s+Car\\s*\\{": "the code that does the task",
+        "init\\s*\\(\\s*brand\\s*:\\s*String": "the code that does the task",
+        "self\\.brand\\s*=": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-08-swift-function-return",
+      "language": "swift",
+      "chapter": "Mobile · Swift basics",
+      "title": "Write a function that gives a value back",
+      "xp": 20,
+      "brief": "A Swift function names its parameter types and its return type. Write a func called greet that takes a String named who and returns a String saying \"Hello, \" followed by the name.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write a function that gives a value back\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "func",
+        "greet",
+        "who",
+        "String",
+        "return"
+      ],
+      "mustMatch": [
+        "func\\s+greet\\s*\\(\\s*who\\s*:\\s*String\\s*\\)\\s*->\\s*String",
+        "return\\s+\""
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "func": "the word func",
+        "greet": "the word greet",
+        "who": "the word who",
+        "String": "the word String",
+        "return": "the word return",
+        "func\\s+greet\\s*\\(\\s*who\\s*:\\s*String\\s*\\)\\s*->\\s*String": "the code that does the task",
+        "return\\s+\"": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-09-swift-optionals",
+      "language": "swift",
+      "chapter": "Mobile · Swift basics",
+      "title": "Handle a value that may be missing",
+      "xp": 25,
+      "brief": "An optional type ends with a question mark and may hold no value at all. Write a func called describe that takes a String? named nickname and uses a guard to leave the function early when the value is nil.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Handle a value that may be missing\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "func",
+        "describe",
+        "nickname",
+        "String",
+        "guard"
+      ],
+      "mustMatch": [
+        "func\\s+describe\\s*\\(\\s*nickname\\s*:\\s*String\\?\\s*\\)",
+        "guard\\s+let\\s+\\w+\\s*=\\s*nickname"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "func": "the word func",
+        "describe": "the word describe",
+        "nickname": "the word nickname",
+        "String": "the word String",
+        "guard": "the word guard",
+        "func\\s+describe\\s*\\(\\s*nickname\\s*:\\s*String\\?\\s*\\)": "the code that does the task",
+        "guard\\s+let\\s+\\w+\\s*=\\s*nickname": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-10-swift-struct-and-enum",
+      "language": "swift",
+      "chapter": "Mobile · Swift basics",
+      "title": "Group values into a type",
+      "xp": 25,
+      "brief": "A struct groups values into one type and an enum lists the cases that type allows. Write a struct called Point with a var named x of type Int, and an enum called Direction with the cases north, south and east.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Group values into a type\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "struct",
+        "Point",
+        "var",
+        "x",
+        "Int",
+        "enum",
+        "Direction",
+        "north",
+        "south",
+        "east"
+      ],
+      "mustMatch": [
+        "struct\\s+Point\\s*\\{",
+        "enum\\s+Direction\\s*\\{",
+        "case\\s+north"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "struct": "the word struct",
+        "Point": "the word Point",
+        "var": "the word var",
+        "x": "the word x",
+        "Int": "the word Int",
+        "enum": "the word enum",
+        "Direction": "the word Direction",
+        "north": "the word north",
+        "south": "the word south",
+        "east": "the word east",
+        "struct\\s+Point\\s*\\{": "the code that does the task",
+        "enum\\s+Direction\\s*\\{": "the code that does the task",
+        "case\\s+north": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-11-swiftui-view-struct",
+      "language": "swift",
+      "chapter": "Mobile · SwiftUI",
+      "title": "Make the first screen",
+      "xp": 20,
+      "brief": "A SwiftUI screen is a struct that conforms to View and gives a body. Write a struct called HomeScreen that conforms to View, has a var body: some View, and returns a Text reading \"Home\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Make the first screen\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "import",
+        "SwiftUI",
+        "struct",
+        "HomeScreen",
+        "View",
+        "body",
+        "Text"
+      ],
+      "mustMatch": [
+        "import\\s+SwiftUI",
+        "struct\\s+HomeScreen\\s*:\\s*View",
+        "var\\s+body\\s*:\\s*some\\s+View"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "import": "the word import",
+        "SwiftUI": "the word SwiftUI",
+        "struct": "the word struct",
+        "HomeScreen": "the word HomeScreen",
+        "View": "the word View",
+        "body": "the word body",
+        "Text": "the word Text",
+        "import\\s+SwiftUI": "the code that does the task",
+        "struct\\s+HomeScreen\\s*:\\s*View": "the code that does the task",
+        "var\\s+body\\s*:\\s*some\\s+View": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-12-swiftui-text-and-button",
+      "language": "swift",
+      "chapter": "Mobile · SwiftUI",
+      "title": "Show a label and a tappable control",
+      "xp": 20,
+      "brief": "SwiftUI draws a line of text with Text and a tappable control with Button. Write a struct called HomeScreen conforming to View whose body returns a VStack holding a Text and a Button whose action calls toggle.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Show a label and a tappable control\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Text",
+        "Button",
+        "body",
+        "VStack"
+      ],
+      "mustMatch": [
+        "Button\\s*\\(",
+        "Text\\s*\\(",
+        "action\\s*:|Button\\s*\\([^)]*\\)\\s*\\{"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Text": "the word Text",
+        "Button": "the word Button",
+        "body": "the word body",
+        "VStack": "the word VStack",
+        "Button\\s*\\(": "the code that does the task",
+        "Text\\s*\\(": "the code that does the task",
+        "action\\s*:|Button\\s*\\([^)]*\\)\\s*\\{": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-13-swiftui-state",
+      "language": "swift",
+      "chapter": "Mobile · SwiftUI",
+      "title": "Keep a value that can change",
+      "xp": 25,
+      "brief": "A value the user can change is held in @State inside the view that owns it. Write a struct called CounterScreen conforming to View with a @State named count of type Int and a Button whose action changes it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Keep a value that can change\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "State",
+        "count",
+        "Button",
+        "body"
+      ],
+      "mustMatch": [
+        "@State\\s+var\\s+count\\s*:\\s*Int",
+        "struct\\s+CounterScreen\\s*:\\s*View"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "State": "the word State",
+        "count": "the word count",
+        "Button": "the word Button",
+        "body": "the word body",
+        "@State\\s+var\\s+count\\s*:\\s*Int": "the code that does the task",
+        "struct\\s+CounterScreen\\s*:\\s*View": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-14-swiftui-binding",
+      "language": "swift",
+      "chapter": "Mobile · SwiftUI",
+      "title": "Hand a value down to a child",
+      "xp": 25,
+      "brief": "A @Binding gives a child view a way to change the value its parent owns. Write a struct called NameField conforming to View with a @Binding named name of type String and a TextField bound to it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Hand a value down to a child\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Binding",
+        "name",
+        "TextField"
+      ],
+      "mustMatch": [
+        "@Binding\\s+var\\s+name\\s*:\\s*String",
+        "\\$name"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Binding": "the word Binding",
+        "name": "the word name",
+        "TextField": "the word TextField",
+        "@Binding\\s+var\\s+name\\s*:\\s*String": "the code that does the task",
+        "\\$name": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-15-swiftui-list-foreach",
+      "language": "swift",
+      "chapter": "Mobile · SwiftUI",
+      "title": "Show repeating rows",
+      "xp": 25,
+      "brief": "SwiftUI draws repeating rows with a List and a ForEach. Write a struct called ItemsScreen conforming to View with a let named items of type [String] whose body holds a List with a ForEach over items.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Show repeating rows\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "List",
+        "ForEach",
+        "items",
+        "body"
+      ],
+      "mustMatch": [
+        "List\\s*\\{",
+        "ForEach\\s*\\(\\s*items"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "List": "the word List",
+        "ForEach": "the word ForEach",
+        "items": "the word items",
+        "body": "the word body",
+        "List\\s*\\{": "the code that does the task",
+        "ForEach\\s*\\(\\s*items": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-16-swiftui-navigationstack",
+      "language": "swift",
+      "chapter": "Mobile · SwiftUI",
+      "title": "Move between screens",
+      "xp": 25,
+      "brief": "A NavigationStack holds the screens a user moves between. Write a struct called RootScreen conforming to View whose body returns a NavigationStack with a Text and a NavigationLink to DetailScreen.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Move between screens\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "NavigationStack",
+        "NavigationLink",
+        "DetailScreen",
+        "body"
+      ],
+      "mustMatch": [
+        "NavigationStack\\s*\\{",
+        "NavigationLink\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "NavigationStack": "the word NavigationStack",
+        "NavigationLink": "the word NavigationLink",
+        "DetailScreen": "the word DetailScreen",
+        "body": "the word body",
+        "NavigationStack\\s*\\{": "the code that does the task",
+        "NavigationLink\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-17-kotlin-val-var",
+      "language": "kotlin",
+      "chapter": "Mobile · Android",
+      "title": "Kotlin val var",
+      "xp": 15,
+      "brief": "Kotlin has val for a value that does not change and var for one that does. Declare a val named greeting holding the string \"Hello, Kotlin\" and a var named count holding 0.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Hold a value in Kotlin\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "val",
+        "var",
+        "greeting",
+        "count"
+      ],
+      "mustMatch": [
+        "val\\s+greeting\\s*(?::\\s*String\\s*)?=",
+        "var\\s+count\\s*(?::\\s*Int\\s*)?="
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "val": "the word val",
+        "var": "the word var",
+        "greeting": "the word greeting",
+        "count": "the word count",
+        "val\\s+greeting\\s*(?::\\s*String\\s*)?=": "the code that does the task",
+        "var\\s+count\\s*(?::\\s*Int\\s*)?=": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-18-kotlin-string-template",
+      "language": "kotlin",
+      "chapter": "Mobile · Android",
+      "title": "Put a value inside a string (part 2)",
+      "xp": 20,
+      "brief": "A Kotlin string template writes a value inside the string with a dollar sign. Declare a val named who holding \"Sara\" and a val named message holding \"Hello, \" followed by who.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Put a value inside a string\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "val",
+        "who",
+        "message"
+      ],
+      "mustMatch": [
+        "val\\s+who\\s*(?::\\s*String\\s*)?=",
+        "\\$who"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "val": "the word val",
+        "who": "the word who",
+        "message": "the word message",
+        "val\\s+who\\s*(?::\\s*String\\s*)?=": "the code that does the task",
+        "\\$who": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-19-kotlin-function",
+      "language": "kotlin",
+      "chapter": "Mobile · Android",
+      "title": "Kotlin function",
+      "xp": 20,
+      "brief": "A Kotlin function names its parameter types and its return type after the parentheses. Write a fun called add that takes two Int values and returns their sum as an Int.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write a Kotlin function\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "fun",
+        "add",
+        "Int",
+        "return"
+      ],
+      "mustMatch": [
+        "fun\\s+add\\s*\\(\\s*\\w+\\s*:\\s*Int\\s*,\\s*\\w+\\s*:\\s*Int\\s*\\)\\s*:\\s*Int",
+        "return\\s+\\w+\\s*\\+\\s*\\w+"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "fun": "the word fun",
+        "add": "the word add",
+        "Int": "the word Int",
+        "return": "the word return",
+        "fun\\s+add\\s*\\(\\s*\\w+\\s*:\\s*Int\\s*,\\s*\\w+\\s*:\\s*Int\\s*\\)\\s*:\\s*Int": "the code that does the task",
+        "return\\s+\\w+\\s*\\+\\s*\\w+": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-20-kotlin-default-arguments",
+      "language": "kotlin",
+      "chapter": "Mobile · Android",
+      "title": "Give a parameter a default",
+      "xp": 20,
+      "brief": "A Kotlin parameter can carry a default value, so the caller may leave it out. Write a fun called greet that takes a String named who and a String named greeting whose default is \"Hello\" and returns them joined.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Give a parameter a default\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "fun",
+        "greet",
+        "who",
+        "greeting",
+        "String"
+      ],
+      "mustMatch": [
+        "fun\\s+greet\\s*\\(",
+        "greeting\\s*:\\s*String\\s*=\\s*\"Hello\""
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "fun": "the word fun",
+        "greet": "the word greet",
+        "who": "the word who",
+        "greeting": "the word greeting",
+        "String": "the word String",
+        "fun\\s+greet\\s*\\(": "the code that does the task",
+        "greeting\\s*:\\s*String\\s*=\\s*\"Hello\"": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-21-kotlin-collections",
+      "language": "kotlin",
+      "chapter": "Mobile · Android",
+      "title": "Work with a list of values",
+      "xp": 20,
+      "brief": "Kotlin makes lists with listOf and transforms them with map. Write a fun called lengths that takes a List<String> named words and returns the List<Int> of each word length.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Work with a list of values\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "fun",
+        "lengths",
+        "map",
+        "words"
+      ],
+      "mustMatch": [
+        "fun\\s+lengths\\s*\\(",
+        "\\.map\\s*\\{",
+        "\\.length\\s*\\}"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "fun": "the word fun",
+        "lengths": "the word lengths",
+        "map": "the word map",
+        "words": "the word words",
+        "fun\\s+lengths\\s*\\(": "the code that does the task",
+        "\\.map\\s*\\{": "the code that does the task",
+        "\\.length\\s*\\}": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-22-kotlin-class-constructor",
+      "language": "kotlin",
+      "chapter": "Mobile · Android",
+      "title": "Give a type its own setup step",
+      "xp": 25,
+      "brief": "A Kotlin class takes its values through a constructor. Write a class called Car with a constructor that takes a String named brand and holds it in a property named brand.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Give a type its own setup step\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "Car",
+        "constructor",
+        "brand",
+        "String"
+      ],
+      "mustMatch": [
+        "class\\s+Car\\s*\\(",
+        "constructor\\s*\\(",
+        "(var|val)\\s+brand\\s*:\\s*String"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "Car": "the word Car",
+        "constructor": "the word constructor",
+        "brand": "the word brand",
+        "String": "the word String",
+        "class\\s+Car\\s*\\(": "the code that does the task",
+        "constructor\\s*\\(": "the code that does the task",
+        "(var|val)\\s+brand\\s*:\\s*String": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-23-kotlin-data-class",
+      "language": "kotlin",
+      "chapter": "Mobile · Android",
+      "title": "Compare whole objects easily",
+      "xp": 25,
+      "brief": "A Kotlin data class is written for holding values, and the compiler writes the comparison and copy methods for it. Write a data class called User with a val named name of type String and a val named age of type Int.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Compare whole objects easily\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "data",
+        "class",
+        "User",
+        "name",
+        "age",
+        "val"
+      ],
+      "mustMatch": [
+        "data\\s+class\\s+User\\s*\\(",
+        "val\\s+name\\s*:\\s*String",
+        "val\\s+age\\s*:\\s*Int"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "data": "the word data",
+        "class": "the word class",
+        "User": "the word User",
+        "name": "the word name",
+        "age": "the word age",
+        "val": "the word val",
+        "data\\s+class\\s+User\\s*\\(": "the code that does the task",
+        "val\\s+name\\s*:\\s*String": "the code that does the task",
+        "val\\s+age\\s*:\\s*Int": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-24-kotlin-object",
+      "language": "kotlin",
+      "chapter": "Mobile · Android",
+      "title": "Hold one shared instance",
+      "xp": 25,
+      "brief": "A Kotlin object is made once and shared everywhere, and a companion object inside a class holds members that belong to the class itself. Write an object called Config with a val named apiUrl holding the string \"https://example.com/api\", and a class called Counter with a companion object holding a var named total of type Int.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Hold one shared instance\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "object",
+        "Config",
+        "apiUrl",
+        "val",
+        "class",
+        "Counter",
+        "companion",
+        "total",
+        "var"
+      ],
+      "mustMatch": [
+        "object\\s+Config\\s*\\{",
+        "companion\\s+object",
+        "var\\s+total\\s*:\\s*Int"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "object": "the word object",
+        "Config": "the word Config",
+        "apiUrl": "the word apiUrl",
+        "val": "the word val",
+        "class": "the word class",
+        "Counter": "the word Counter",
+        "companion": "the word companion",
+        "total": "the word total",
+        "var": "the word var",
+        "object\\s+Config\\s*\\{": "the code that does the task",
+        "companion\\s+object": "the code that does the task",
+        "var\\s+total\\s*:\\s*Int": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-25-kotlin-nullable-type",
+      "language": "kotlin",
+      "chapter": "Mobile · Android",
+      "title": "Say what may hold no value",
+      "xp": 25,
+      "brief": "A Kotlin type that may hold no value ends with a question mark. Write a fun called describe that takes a String? named nickname and returns a String saying \"Unknown\" when it is null.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Say what may hold no value\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "fun",
+        "describe",
+        "nickname",
+        "String",
+        "null"
+      ],
+      "mustMatch": [
+        "fun\\s+describe\\s*\\(",
+        "nickname\\s*:\\s*String\\?",
+        "==\\s*null"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "fun": "the word fun",
+        "describe": "the word describe",
+        "nickname": "the word nickname",
+        "String": "the word String",
+        "null": "the word null",
+        "fun\\s+describe\\s*\\(": "the code that does the task",
+        "nickname\\s*:\\s*String\\?": "the code that does the task",
+        "==\\s*null": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-26-kotlin-when-expression",
+      "language": "kotlin",
+      "chapter": "Mobile · Android",
+      "title": "Choose a value from several branches",
+      "xp": 25,
+      "brief": "A Kotlin when expression picks one of several branches and gives back the value of the branch it took. Write a fun called label that takes an Int named score and uses a when expression to return \"High\" for 80 and above.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Choose a value from several branches\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "fun",
+        "label",
+        "when",
+        "score",
+        "High"
+      ],
+      "mustMatch": [
+        "fun\\s+label\\s*\\(",
+        "when\\s*[({]",
+        "score\\s*>=\\s*80"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "fun": "the word fun",
+        "label": "the word label",
+        "when": "the word when",
+        "score": "the word score",
+        "High": "the word High",
+        "fun\\s+label\\s*\\(": "the code that does the task",
+        "when\\s*[({]": "the code that does the task",
+        "score\\s*>=\\s*80": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-27-kotlin-for-loop",
+      "language": "kotlin",
+      "chapter": "Mobile · Android",
+      "title": "Count through a range",
+      "xp": 20,
+      "brief": "A Kotlin for loop counts through a range. Write a for loop over 1..5 that prints each number, and add the numbers up into a var named sum of type Int.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Count through a range\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "for",
+        "sum",
+        "Int"
+      ],
+      "mustMatch": [
+        "for\\s*\\(\\s*\\w+\\s+in\\s+1\\.\\.5",
+        "var\\s+sum\\s*:\\s*Int"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "for": "the word for",
+        "sum": "the word sum",
+        "Int": "the word Int",
+        "for\\s*\\(\\s*\\w+\\s+in\\s+1\\.\\.5": "the code that does the task",
+        "var\\s+sum\\s*:\\s*Int": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-28-kotlin-when-type-check",
+      "language": "kotlin",
+      "chapter": "Mobile · Android",
+      "title": "Kotlin when type check",
+      "xp": 25,
+      "brief": "A Kotlin when branch can test the type of a value with is. Write a fun called describe that takes a value named input of type Any and uses a when branch with an is Int test returning \"Number\" and an is String test returning \"Text\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Check the type inside a branch\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "fun",
+        "describe",
+        "when",
+        "is",
+        "input",
+        "Any",
+        "Number"
+      ],
+      "mustMatch": [
+        "fun\\s+describe\\s*\\(",
+        "is\\s+Int",
+        "is\\s+String"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "fun": "the word fun",
+        "describe": "the word describe",
+        "when": "the word when",
+        "is": "the word is",
+        "input": "the word input",
+        "Any": "the word Any",
+        "Number": "the word Number",
+        "fun\\s+describe\\s*\\(": "the code that does the task",
+        "is\\s+Int": "the code that does the task",
+        "is\\s+String": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-29-flutter-stateless-widget",
+      "language": "dart",
+      "chapter": "Mobile · Flutter",
+      "title": "Make the first screen (part 2)",
+      "xp": 20,
+      "brief": "A Flutter screen is a class that extends StatelessWidget and builds its widgets. Write a class called HomePage extending StatelessWidget with a Widget build(BuildContext context) method returning a Scaffold.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Make the first screen\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "import",
+        "flutter",
+        "material",
+        "class",
+        "HomePage",
+        "StatelessWidget",
+        "build",
+        "BuildContext",
+        "Scaffold"
+      ],
+      "mustMatch": [
+        "import\\s+['\"]package:flutter/material\\.dart['\"]",
+        "class\\s+HomePage\\s+extends\\s+StatelessWidget",
+        "Widget\\s+build\\s*\\(\\s*BuildContext\\s+\\w+\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "import": "the word import",
+        "flutter": "the word flutter",
+        "material": "the word material",
+        "class": "the word class",
+        "HomePage": "the word HomePage",
+        "StatelessWidget": "the word StatelessWidget",
+        "build": "the word build",
+        "BuildContext": "the word BuildContext",
+        "Scaffold": "the word Scaffold",
+        "import\\s+['\"]package:flutter/material\\.dart['\"]": "the code that does the task",
+        "class\\s+HomePage\\s+extends\\s+StatelessWidget": "the code that does the task",
+        "Widget\\s+build\\s*\\(\\s*BuildContext\\s+\\w+\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-30-flutter-appbar-and-text",
+      "language": "dart",
+      "chapter": "Mobile · Flutter",
+      "title": "Give the screen a bar and some words",
+      "xp": 20,
+      "brief": "A Scaffold holds an AppBar and the body of the screen. Write a class called HomePage extending StatelessWidget whose build method returns a Scaffold with an AppBar titled \"Home\" and a body holding a Text.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Give the screen a bar and some words\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "HomePage",
+        "StatelessWidget",
+        "build",
+        "Scaffold",
+        "AppBar",
+        "Text"
+      ],
+      "mustMatch": [
+        "AppBar\\s*\\(",
+        "Text\\s*\\(",
+        "class\\s+HomePage\\s+extends\\s+StatelessWidget"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "HomePage": "the word HomePage",
+        "StatelessWidget": "the word StatelessWidget",
+        "build": "the word build",
+        "Scaffold": "the word Scaffold",
+        "AppBar": "the word AppBar",
+        "Text": "the word Text",
+        "AppBar\\s*\\(": "the code that does the task",
+        "Text\\s*\\(": "the code that does the task",
+        "class\\s+HomePage\\s+extends\\s+StatelessWidget": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-31-flutter-column-layout",
+      "language": "dart",
+      "chapter": "Mobile · Flutter",
+      "title": "Stack widgets one under the other",
+      "xp": 20,
+      "brief": "A Column places its children one under the other, and a Container wraps a child with padding and colour. Write a class called HomePage extending StatelessWidget whose build method returns a Scaffold whose body holds a Column with a Text and a Container.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Stack widgets one under the other\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "HomePage",
+        "StatelessWidget",
+        "build",
+        "Scaffold",
+        "Column",
+        "Text",
+        "Container"
+      ],
+      "mustMatch": [
+        "Column\\s*\\(",
+        "Container\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "HomePage": "the word HomePage",
+        "StatelessWidget": "the word StatelessWidget",
+        "build": "the word build",
+        "Scaffold": "the word Scaffold",
+        "Column": "the word Column",
+        "Text": "the word Text",
+        "Container": "the word Container",
+        "Column\\s*\\(": "the code that does the task",
+        "Container\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-32-flutter-stateful-widget",
+      "language": "dart",
+      "chapter": "Mobile · Flutter",
+      "title": "Keep a value that can change (part 2)",
+      "xp": 25,
+      "brief": "A widget that changes over time extends StatefulWidget and keeps its state in a State class. Write a class called CounterPage extending StatefulWidget with a State class and a count field of type int.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Keep a value that can change\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "CounterPage",
+        "StatefulWidget",
+        "State",
+        "count",
+        "int"
+      ],
+      "mustMatch": [
+        "class\\s+CounterPage\\s+extends\\s+StatefulWidget",
+        "State<\\s*CounterPage\\s*>",
+        "int\\s+count"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "CounterPage": "the word CounterPage",
+        "StatefulWidget": "the word StatefulWidget",
+        "State": "the word State",
+        "count": "the word count",
+        "int": "the word int",
+        "class\\s+CounterPage\\s+extends\\s+StatefulWidget": "the code that does the task",
+        "State<\\s*CounterPage\\s*>": "the code that does the task",
+        "int\\s+count": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-33-flutter-setstate",
+      "language": "dart",
+      "chapter": "Mobile · Flutter",
+      "title": "Redraw the screen after a change",
+      "xp": 25,
+      "brief": "A setState call tells Flutter that something changed and the screen must be drawn again. Write a void method called increment inside the State class that raises the count field and then calls setState.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Redraw the screen after a change\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "void",
+        "increment",
+        "count",
+        "setState"
+      ],
+      "mustMatch": [
+        "void\\s+increment\\s*\\(",
+        "setState\\s*\\(",
+        "count\\s*\\+\\+"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "void": "the word void",
+        "increment": "the word increment",
+        "count": "the word count",
+        "setState": "the word setState",
+        "void\\s+increment\\s*\\(": "the code that does the task",
+        "setState\\s*\\(": "the code that does the task",
+        "count\\s*\\+\\+": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-34-flutter-button-action",
+      "language": "dart",
+      "chapter": "Mobile · Flutter",
+      "title": "React to a tap",
+      "xp": 25,
+      "brief": "A Flutter Button takes an onPressed callback that runs when the user taps it. Write a class called HomePage extending StatelessWidget whose build method returns a Scaffold holding a Text and a Button with an onPressed that calls greet.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// React to a tap\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "HomePage",
+        "StatelessWidget",
+        "build",
+        "Scaffold",
+        "Text",
+        "Button",
+        "onPressed",
+        "greet"
+      ],
+      "mustMatch": [
+        "onPressed\\s*:",
+        "Button\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "HomePage": "the word HomePage",
+        "StatelessWidget": "the word StatelessWidget",
+        "build": "the word build",
+        "Scaffold": "the word Scaffold",
+        "Text": "the word Text",
+        "Button": "the word Button",
+        "onPressed": "the word onPressed",
+        "greet": "the word greet",
+        "onPressed\\s*:": "the code that does the task",
+        "Button\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-35-react-native-component",
+      "language": "react",
+      "chapter": "Mobile · React Native",
+      "title": "React native component",
+      "xp": 20,
+      "brief": "A React Native screen is a component function that returns View and Text elements. Write a component function called HomeScreen that returns a View holding a Text reading \"Home\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Make the first React Native screen\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "import",
+        "View",
+        "Text",
+        "HomeScreen",
+        "return"
+      ],
+      "mustMatch": [
+        "import\\s*\\{[^}]*View[^}]*\\}\\s*from\\s*['\"]react-native['\"]",
+        "function\\s+HomeScreen\\s*\\(",
+        "return\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "import": "the word import",
+        "View": "the word View",
+        "Text": "the word Text",
+        "HomeScreen": "the word HomeScreen",
+        "return": "the word return",
+        "import\\s*\\{[^}]*View[^}]*\\}\\s*from\\s*['\"]react-native['\"]": "the code that does the task",
+        "function\\s+HomeScreen\\s*\\(": "the code that does the task",
+        "return\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "mobile-36-react-native-stylesheet",
+      "language": "react",
+      "chapter": "Mobile · React Native",
+      "title": "Give the screen its own look",
+      "xp": 25,
+      "brief": "React Native styles are written with StyleSheet.create and then applied through a style prop. Write a const named styles built with StyleSheet.create holding a container style, and apply it to a View in a component called HomeScreen.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Give the screen its own look\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "StyleSheet",
+        "create",
+        "styles",
+        "container",
+        "View",
+        "style"
+      ],
+      "mustMatch": [
+        "StyleSheet\\.create\\s*\\(",
+        "const\\s+styles\\s*=",
+        "style\\s*=\\s*\\{\\s*styles\\.container"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "StyleSheet": "the word StyleSheet",
+        "create": "the word create",
+        "styles": "the word styles",
+        "container": "the word container",
+        "View": "the word View",
+        "style": "the word style",
+        "StyleSheet\\.create\\s*\\(": "the code that does the task",
+        "const\\s+styles\\s*=": "the code that does the task",
+        "style\\s*=\\s*\\{\\s*styles\\.container": "the code that does the task"
+      }
+    }
+  ]
+}

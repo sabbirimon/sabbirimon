@@ -1,90 +1,90 @@
 {
-  "updated": "2026-11-22T13:03:17.538601+00:00",
+  "updated": "2026-11-28T23:31:11.334344+00:00",
   "source": "Spaceflight News API",
   "sourceUrl": "https://www.spaceflightnewsapi.net/",
   "stories": [
     {
-      "id": 40931,
-      "title": "APOD: 2026 November 22 – Swirls and Colors on Jupiter from Juno",
-      "url": "https://science.nasa.gov/image-article/apod-2026-november-22-swirls-and-colors-on-jupiter-from-juno/",
-      "time": 1795323900.0,
-      "publisher": "NASA"
-    },
-    {
-      "id": 40930,
-      "title": "Live coverage: SpaceX to launch intelligence-gathering satellites for the National Reconnaissance Office",
-      "url": "https://spaceflightnow.com/2026/11/21/live-coverage-spacex-to-launch-intelligence-gathering-satellites-for-the-national-reconnaissance-office-3/",
-      "time": 1795279851.0,
-      "publisher": "Spaceflight Now"
-    },
-    {
-      "id": 40929,
-      "title": "Denmark’s GomSpace Secures €8M Contract for Blue Origin Moon Mission",
-      "url": "https://europeanspaceflight.com/denmarks-gomspace-secures-e8m-contract-for-blue-origin-moon-mission/",
-      "time": 1795240835.0,
-      "publisher": "European Spaceflight"
-    },
-    {
-      "id": 40928,
-      "title": "APOD: 2026 November 21 – Voyager’s Neptune",
-      "url": "https://science.nasa.gov/image-article/apod-2026-november-21-voyagers-neptune/",
-      "time": 1795237500.0,
-      "publisher": "NASA"
-    },
-    {
-      "id": 40927,
-      "title": "Curiosity Spots Drifting Twilight Clouds",
-      "url": "https://science.nasa.gov/photojournal/curiosity-spots-drifting-twilight-clouds/",
-      "time": 1795213625.0,
-      "publisher": "NASA"
-    },
-    {
-      "id": 40926,
-      "title": "Incoming House chair threatens SpaceX funding over Ukraine controversy",
-      "url": "https://arstechnica.com/space/2026/11/incoming-house-chair-threatens-spacex-funding-over-ukraine-controversy/",
-      "time": 1795213011.0,
-      "publisher": "Arstechnica"
-    },
-    {
-      "id": 40925,
-      "title": "New NASA Seed Funding Primes Small Businesses for Innovation",
-      "url": "https://www.nasa.gov/directorates/rtmd/new-nasa-seed-funding-primes-small-businesses-for-innovation/",
-      "time": 1795207574.0,
-      "publisher": "NASA"
-    },
-    {
-      "id": 40924,
-      "title": "Following Ship 42’s catch, SpaceX looks to the future",
-      "url": "https://www.nasaspaceflight.com/2026/11/ship-42-catch-future/",
-      "time": 1795204146.0,
+      "id": 40998,
+      "title": "Falcon 9 set to launch Cygnus XL to ISS on CRS NG-25 mission",
+      "url": "https://www.nasaspaceflight.com/2026/11/crs-ng-25-launch/",
+      "time": 1795902273.0,
       "publisher": "NASASpaceflight"
     },
     {
-      "id": 40923,
-      "title": "NASA Honor Awards Ceremony Recognizes Employees at Stennis Space Center",
-      "url": "https://www.nasa.gov/centers-and-facilities/stennis/honor-awards-ceremony-at-stennis/",
-      "time": 1795192066.0,
-      "publisher": "NASA"
+      "id": 40996,
+      "title": "Live coverage: NASA, SpaceX to launch Northrop Grumman Cygnus spacecraft to the International Space Station",
+      "url": "https://spaceflightnow.com/2026/11/28/live-coverage-nasa-spacex-to-launch-northrop-grumman-cygnus-spacecraft-to-the-international-space-station/",
+      "time": 1795893424.0,
+      "publisher": "Spaceflight Now"
     },
     {
-      "id": 40922,
-      "title": "NASA’s Curiosity Mars Rover Collects Samples",
-      "url": "https://www.nasa.gov/image-article/nasas-curiosity-mars-rover-collects-samples/",
-      "time": 1795190004.0,
-      "publisher": "NASA"
+      "id": 40995,
+      "title": "Live coverage: SpaceX to launch satellites for U.S. Space Force’s data network",
+      "url": "https://spaceflightnow.com/2026/11/28/live-coverage-spacex-to-launch-satellites-for-u-s-space-forces-data-network/",
+      "time": 1795874709.0,
+      "publisher": "Spaceflight Now"
     },
     {
-      "id": 40921,
-      "title": "Danish Soldiers Are Sneaking Starlink Terminals into Greenland",
-      "url": "https://europeanspaceflight.com/danish-soldiers-are-sneaking-starlink-terminals-into-greenland/",
-      "time": 1795158589.0,
+      "id": 40997,
+      "title": "Rocket Lab Electron launch marks new record for small-lift rocket",
+      "url": "https://spaceflightnow.com/2026/11/28/rocket-lab-electron-launch-marks-new-record-for-small-lift-rocket/",
+      "time": 1795860707.0,
+      "publisher": "Spaceflight Now"
+    },
+    {
+      "id": 40994,
+      "title": "HyImpulse Completes First Hot-Fire Test with SL1 Thrust Vector Control System",
+      "url": "https://europeanspaceflight.com/hyimpulse-completes-first-hot-fire-test-with-sl1-thrust-vector-control-system/",
+      "time": 1795845622.0,
       "publisher": "European Spaceflight"
     },
     {
-      "id": 40920,
-      "title": "APOD: 2026 November 20 – V-G-R",
-      "url": "https://science.nasa.gov/image-article/apod-2026-november-20-v-g-r/",
-      "time": 1795151100.0,
+      "id": 40993,
+      "title": "APOD: 2026 November 28 – Apollo 17 VIP Site Anaglyph",
+      "url": "https://science.nasa.gov/image-article/apod-2026-november-28-apollo-17-vip-site-anaglyph/",
+      "time": 1795842300.0,
+      "publisher": "NASA"
+    },
+    {
+      "id": 40992,
+      "title": "Governments Invest $71.8B in Space Defense as Militarization of Space Accelerates",
+      "url": "https://spacenews.com/governments-invest-71-8b-in-space-defense-as-militarization-of-space-accelerates/",
+      "time": 1795793722.0,
+      "publisher": "SpaceNews"
+    },
+    {
+      "id": 40991,
+      "title": "Artemis III Astronaut Andre Douglas Visits VAB",
+      "url": "https://www.nasa.gov/image-article/artemis-iii-astronaut-andre-douglas-visits-vab/",
+      "time": 1795791660.0,
+      "publisher": "NASA"
+    },
+    {
+      "id": 40990,
+      "title": "Stoke Space’s Nova Pathfinder booster arrives at SLC-14 ahead of 2027 debut",
+      "url": "https://www.nasaspaceflight.com/2026/11/stoke-nova-booster-slc-14-2027-debut/",
+      "time": 1795791160.0,
+      "publisher": "NASASpaceflight"
+    },
+    {
+      "id": 40989,
+      "title": "Hundreds of ArianeGroup Workers Strike in Bremen",
+      "url": "https://europeanspaceflight.com/hundreds-of-arianegroup-workers-strike-in-bremen/",
+      "time": 1795789927.0,
+      "publisher": "European Spaceflight"
+    },
+    {
+      "id": 40988,
+      "title": "NASA’s NG-25 Mission to Launch Pioneering Space Crops Research",
+      "url": "https://science.nasa.gov/science-research/biological-physical-sciences/nasas-ng-25-mission-to-launch-pioneering-space-crops-research/",
+      "time": 1795789320.0,
+      "publisher": "NASA"
+    },
+    {
+      "id": 40986,
+      "title": "APOD: 2026 November 27 – The Moon Watchers",
+      "url": "https://science.nasa.gov/image-article/apod-2026-november-27-the-moon-watchers/",
+      "time": 1795755900.0,
       "publisher": "NASA"
     }
   ]

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS VPC simulator · IMON.world</title>
+<meta name="description" content="Build a VPC in the browser: subnets, an internet gateway, a NAT gateway, route tables and security groups. Then test what can reach what, and read the AWS CLI that does the same thing.">
+<link rel="canonical" href="https://imon.com.bd/aws-sim.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="aws-sim.css">
+<script type="module" src="aws-sim.js"></script>
+</head>
+<body class="aws-sim-page">
+
+<a class="skip-link" href="#sim">Skip to the simulator</a>
+
+<header class="aws-sim-head">
+  <p class="aws-sim-crumb"><a href="networking.html">The Network Path: CCNA</a> <span aria-hidden="true">/</span> AWS VPC simulator</p>
+  <h1>Build a VPC, then find out what can reach what.</h1>
+  <p class="aws-sim-lede">
+    This is a simulator that runs in your browser. There is no AWS account behind it, nothing you
+    do here costs money, and no resource is created anywhere. You build the network the way you
+    would on a real console, and the simulator tells you whether the traffic you expect actually
+    flows. When it does not, it says which rule is in the way.
+  </p>
+  <p class="aws-sim-callout" role="note">
+    <strong>This is a learning lab, not a live account.</strong>
+    For the real thing later, two free emulators run AWS APIs on your own machine:
+    <a href="https://github.com/localstack/localstack" rel="noopener">LocalStack</a> and
+    <a href="https://github.com/localemu/localemu" rel="noopener">localemu</a>. Both need Docker.
+    The <a href="#emulators">bottom of this page</a> explains what each one covers.
+  </p>
+</header>
+
+<main id="sim">
+
+  <section class="aws-sim-toolbar" aria-label="Simulator actions">
+    <div class="aws-sim-toolbar-group">
+      <button type="button" id="aws-reset" class="aws-btn aws-btn-quiet">Start over</button>
+      <button type="button" id="aws-preset-private" class="aws-btn">Load the broken starter</button>
+      <button type="button" id="aws-preset-three-tier" class="aws-btn">Load a three tier stack</button>
+      <button type="button" id="aws-preset-peering" class="aws-btn">Load two peered VPCs</button>
+    </div>
+    <div class="aws-sim-toolbar-group aws-sim-progress">
+      <span id="aws-score" role="status">Nothing built yet</span>
+    </div>
+  </section>
+
+  <div class="aws-sim-layout">
+
+    <section class="aws-sim-canvas-panel" aria-labelledby="canvas-title">
+      <h2 id="canvas-title" class="aws-sim-h2">The network</h2>
+      <p class="aws-sim-hint" id="aws-canvas-hint">
+        Nothing is drawn yet. Pick something from the panel on the right, or load one of the
+        examples above.
+      </p>
+      <div class="aws-sim-canvas" id="aws-canvas" role="img" aria-labelledby="canvas-title"></div>
+      <div class="aws-sim-legend" aria-hidden="true">
+        <span class="aws-legend-item"><i class="aws-legend-swatch aws-legend-public"></i> public subnet</span>
+        <span class="aws-legend-item"><i class="aws-legend-swatch aws-legend-private"></i> private subnet</span>
+        <span class="aws-legend-item"><i class="aws-legend-swatch aws-legend-igw"></i> internet gateway</span>
+        <span class="aws-legend-item"><i class="aws-legend-swatch aws-legend-nat"></i> NAT gateway</span>
+        <span class="aws-legend-item"><i class="aws-legend-swatch aws-legend-vpc"></i> VPC</span>
+        <span class="aws-legend-item"><i class="aws-legend-swatch aws-legend-peering"></i> peering</span>
+      </div>
+    </section>
+
+    <section class="aws-sim-side" aria-labelledby="build-title">
+      <h2 id="build-title" class="aws-sim-h2">Build it</h2>
+
+      <details class="aws-sim-panel" open>
+        <summary>1 · The VPC</summary>
+        <div class="aws-sim-panel-body">
+          <label class="aws-field">
+            <span>CIDR block</span>
+            <input type="text" id="aws-vpc-cidr" value="10.0.0.0/16" spellcheck="false">
+          </label>
+          <button type="button" id="aws-add-vpc" class="aws-btn aws-btn-wide">Create the VPC</button>
+          <p class="aws-sim-note">
+            A /16 leaves room to carve the tiers into /24s. A /24 leaves nothing to split.
+          </p>
+        </div>
+      </details>
+
+      <details class="aws-sim-panel">
+        <summary>2 · Subnets</summary>
+        <div class="aws-sim-panel-body">
+          <label class="aws-field">
+            <span>Which VPC</span>
+            <select id="aws-subnet-vpc"></select>
+          </label>
+          <label class="aws-field">
+            <span>CIDR block</span>
+            <input type="text" id="aws-subnet-cidr" value="10.0.1.0/24" spellcheck="false">
+          </label>
+          <label class="aws-field">
+            <span>Availability zone</span>
+            <input type="text" id="aws-subnet-az" value="ap-southeast-1a" spellcheck="false">
+          </label>
+          <label class="aws-sim-check">
+            <input type="checkbox" id="aws-subnet-public">
+            <span>Give instances a public address (mapPublicIpOnLaunch)</span>
+          </label>
+          <button type="button" id="aws-add-subnet" class="aws-btn aws-btn-wide">Create the subnet</button>
+          <p class="aws-sim-note">
+            The public flag on its own does not make a subnet public. The route table does.
+          </p>
+        </div>
+      </details>
+
+      <details class="aws-sim-panel">
+        <summary>3 · Gateways</summary>
+        <div class="aws-sim-panel-body">
+          <label class="aws-field">
+            <span>Which VPC</span>
+            <select id="aws-gateway-vpc"></select>
+          </label>
+          <button type="button" id="aws-add-igw" class="aws-btn aws-btn-wide">Create and attach an internet gateway</button>
+          <button type="button" id="aws-add-nat" class="aws-btn aws-btn-wide">Create a NAT gateway</button>
+          <p class="aws-sim-note">
+            The internet gateway is created attached. Creating one and forgetting to attach it is
+            the most common reason an instance has a public address and still cannot reach the
+            internet.
+          </p>
+        </div>
+      </details>
+
+      <details class="aws-sim-panel">
+        <summary>4 · Route tables</summary>
+        <div class="aws-sim-panel-body">
+          <label class="aws-field">
+            <span>Which VPC</span>
+            <select id="aws-route-vpc"></select>
+          </label>
+          <label class="aws-field">
+            <span>Which subnet uses it</span>
+            <select id="aws-route-subnet"></select>
+          </label>
+          <label class="aws-field">
+            <span>The default route goes to</span>
+            <select id="aws-route-target">
+              <option value="igw">The internet gateway</option>
+              <option value="nat">The NAT gateway</option>
+              <option value="none">Nothing (no default route)</option>
+            </select>
+          </label>
+          <button type="button" id="aws-add-route" class="aws-btn aws-btn-wide">Create and associate the route table</button>
+          <p class="aws-sim-note">
+            A route table only matters once it is associated with a subnet. Until then it is a
+            list of rules that nothing reads.
+          </p>
+        </div>
+      </details>
+
+      <details class="aws-sim-panel">
+        <summary>5 · Security groups</summary>
+        <div class="aws-sim-panel-body">
+          <label class="aws-field">
+            <span>Which VPC</span>
+            <select id="aws-sg-vpc"></select>
+          </label>
+          <label class="aws-field">
+            <span>Allow SSH from</span>
+            <select id="aws-sg-source">
+              <option value="0.0.0.0/0">The whole world (0.0.0.0/0)</option>
+              <option value="sg">Another security group</option>
+              <option value="vpc">The VPC CIDR</option>
+            </select>
+          </label>
+          <label class="aws-field">
+            <span>Which security group, if not the world</span>
+            <select id="aws-sg-source-sg"></select>
+          </label>
+          <button type="button" id="aws-add-sg" class="aws-btn aws-btn-wide">Create the security group</button>
+          <p class="aws-sim-note">
+            A security group holds allow rules only. A packet that matches nothing is dropped.
+            Allow from a security group rather than an address and the rule follows the instance.
+          </p>
+        </div>
+      </details>
+
+      <details class="aws-sim-panel">
+        <summary>6 · Instances</summary>
+        <div class="aws-sim-panel-body">
+          <label class="aws-field">
+            <span>Which subnet</span>
+            <select id="aws-instance-subnet"></select>
+          </label>
+          <label class="aws-field">
+            <span>Which security group</span>
+            <select id="aws-instance-sg"></select>
+          </label>
+          <label class="aws-field">
+            <span>Role</span>
+            <select id="aws-instance-role">
+              <option value="web">A web server</option>
+              <option value="app">An application server</option>
+              <option value="db">A database</option>
+              <option value="bastion">A bastion host</option>
+            </select>
+          </label>
+          <button type="button" id="aws-add-instance" class="aws-btn aws-btn-wide">Launch the instance</button>
+          <p class="aws-sim-note">
+            The role only tells the simulator what the instance does, so it can work out which
+            ports the other instances would need open.
+          </p>
+        </div>
+      </details>
+
+      <details class="aws-sim-panel">
+        <summary>7 · Peering</summary>
+        <div class="aws-sim-panel-body">
+          <label class="aws-field">
+            <span>First VPC</span>
+            <select id="aws-peer-a"></select>
+          </label>
+          <label class="aws-field">
+            <span>Second VPC</span>
+            <select id="aws-peer-b"></select>
+          </label>
+          <button type="button" id="aws-add-peering" class="aws-btn aws-btn-wide">Create and accept the peering</button>
+          <p class="aws-sim-note">
+            The connection is accepted on both sides here, but the routes still have to be
+            written by hand. That half is the classic mistake.
+          </p>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <section class="aws-sim-tests" aria-labelledby="tests-title">
+    <h2 id="tests-title" class="aws-sim-h2">Try the traffic</h2>
+    <p class="aws-sim-hint">
+      Pick a source and a destination. The simulator works out what the rules say, and if the
+      traffic is blocked it names the rule that blocked it.
+    </p>
+    <div class="aws-sim-test-bar">
+      <label class="aws-field">
+        <span>From</span>
+        <select id="aws-test-from"></select>
+      </label>
+      <label class="aws-field">
+        <span>To</span>
+        <select id="aws-test-to"></select>
+      </label>
+      <label class="aws-field">
+        <span>Port</span>
+        <input type="number" id="aws-test-port" value="22" min="1" max="65535">
+      </label>
+      <button type="button" id="aws-test-run" class="aws-btn">Send the packet</button>
+    </div>
+    <div class="aws-sim-test-bar aws-sim-test-bar-extra">
+      <label class="aws-field">
+        <span>From</span>
+        <select id="aws-test-solo"></select>
+      </label>
+      <button type="button" id="aws-test-internet" class="aws-btn aws-btn-quiet">Can it reach the internet?</button>
+      <button type="button" id="aws-test-inbound" class="aws-btn aws-btn-quiet">Can the internet reach it?</button>
+    </div>
+    <ol class="aws-sim-log" id="aws-log" aria-live="polite"></ol>
+  </section>
+
+  <section class="aws-sim-cli" aria-labelledby="cli-title">
+    <h2 id="cli-title" class="aws-sim-h2">The commands that build what you built</h2>
+    <p class="aws-sim-hint">
+      Every action above has a real AWS CLI equivalent. This is the script for the network you
+      have right now.
+    </p>
+    <div class="aws-sim-cli-row">
+      <pre class="aws-sim-code" id="aws-cli" tabindex="0"></pre>
+      <div class="aws-sim-cli-side">
+        <button type="button" id="aws-copy-cli" class="aws-btn">Copy the script</button>
+        <p class="aws-sim-note" id="aws-copy-note" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="aws-sim-emulators" id="emulators" aria-labelledby="emulators-title">
+    <h2 id="emulators-title" class="aws-sim-h2">The real thing, on your own machine</h2>
+    <p class="aws-sim-hint">
+      When you want to run the commands for real, two free emulators give you a local AWS API
+      with no account and no bill. Both need Docker, and both run on port 4566.
+    </p>
+
+    <article class="aws-sim-emulator">
+      <h3>LocalStack</h3>
+      <p>
+        The better known of the two, and the larger community around it. It emulates a wide
+        range of AWS services, and the <code>awslocal</code> command is a wrapper that points
+        the ordinary AWS CLI at it, so the commands you already know are the commands you run.
+      </p>
+      <pre class="aws-sim-code">brew install localstack/tap/localstack-cli
+localstack start -d
+localstack status services
+
+pip install awscli-local
+awslocal s3 mb s3://my-bucket
+awslocal sqs create-queue --queue-name my-queue</pre>
+      <p class="aws-sim-note">
+        LocalStack focuses on the services that applications actually call: S3, Lambda, DynamoDB,
+        SQS, SNS, Kinesis, API Gateway and CloudFormation. Its VPC and EC2 coverage is thin, so
+        it is a poor place to practise the routing and subnetting in this chapter.
+      </p>
+      <p><a href="https://github.com/localstack/localstack" rel="noopener">LocalStack on GitHub</a></p>
+    </article>
+
+    <article class="aws-sim-emulator">
+      <h3>localemu</h3>
+      <p>
+        Apache 2.0 licensed and built around one idea: emulating the AWS APIs themselves, so the
+        same code that talks to AWS talks to localemu. It claims support for well over a hundred
+        services, which is broader than LocalStack, and it works with the AWS CLI, boto3,
+        Terraform, CDK and Pulumi.
+      </p>
+      <pre class="aws-sim-code">pip install localemu
+localemu start
+
+# the dashboard runs at
+# http://localhost:4566/_localemu/dashboard</pre>
+      <p class="aws-sim-note">
+        Because it emulates the API rather than the console, you can point a Terraform file at
+        it and see the same plan you would see against a real account.
+      </p>
+      <p><a href="https://github.com/localemu/localemu" rel="noopener">localemu on GitHub</a></p>
+    </article>
+
+    <article class="aws-sim-emulator">
+      <h3>And the free tier</h3>
+      <p>
+        AWS itself has a free tier for new accounts, with a small monthly allowance of EC2
+        time, S3 storage and data transfer. It is not a simulator and it is not free forever,
+        but it is enough to create one small VPC, launch one instance and see the routing you
+        built here actually work. The differences that matter are that a real account bills you
+        for what you leave running, and that a real internet gateway has a real route to a real
+        internet.
+      </p>
+      <p><a href="https://aws.amazon.com/free/" rel="noopener">The AWS free tier</a></p>
+    </article>
+  </section>
+</main>
+
+<footer class="aws-sim-foot">
+  <p>
+    Part of <a href="networking.html">The Network Path: CCNA</a>. This simulator teaches the
+    shape of a VPC, the order of the steps and the reasoning behind the rules. It runs entirely
+    in your browser and talks to nothing.
+  </p>
+</footer>
+
+</body>
+</html>

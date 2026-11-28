@@ -1,0 +1,1270 @@
+{
+  "track": "c",
+  "source": "Original for this site, topic list from the w3schools reference",
+  "exercises": [
+    {
+      "id": "c-01-hello-world",
+      "language": "c",
+      "chapter": "C · Basics",
+      "title": "Print your first line",
+      "xp": 15,
+      "brief": "Every C program starts at main. Include the standard input and output header <stdio.h>, write an int main(void) function, and call printf to print the text \"Hello World\" on the screen.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Print your first line */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "int",
+        "main",
+        "printf"
+      ],
+      "mustMatch": [
+        "#include\\s*<stdio\\.h>",
+        "int\\s+main\\s*\\(\\s*void\\s*\\)",
+        "printf\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "int": "the word int",
+        "main": "the word main",
+        "printf": "the word printf",
+        "#include\\s*<stdio\\.h>": "the code that does the task",
+        "int\\s+main\\s*\\(\\s*void\\s*\\)": "the code that does the task",
+        "printf\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-02-variables",
+      "language": "c",
+      "chapter": "C · Basics",
+      "title": "C Variables",
+      "xp": 15,
+      "brief": "A variable is declared by writing its type and then its name. Declare an int named age holding 30 and a double named price holding 19.99, then print both of them with printf.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Declare your first variables */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "int",
+        "double",
+        "age",
+        "price",
+        "printf"
+      ],
+      "mustMatch": [
+        "int\\s+age\\s*=\\s*30",
+        "double\\s+price\\s*=\\s*19\\.99"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "int": "the word int",
+        "double": "the word double",
+        "age": "the word age",
+        "price": "the word price",
+        "printf": "the word printf",
+        "int\\s+age\\s*=\\s*30": "the code that does the task",
+        "double\\s+price\\s*=\\s*19\\.99": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-03-const",
+      "language": "c",
+      "chapter": "C · Basics",
+      "title": "Fix a value in place",
+      "xp": 15,
+      "brief": "The const keyword stops a value from changing after it is set. Declare a const int named MAX holding 100, and print that value with printf so the number is on the screen.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Fix a value in place */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "const",
+        "int",
+        "MAX",
+        "printf"
+      ],
+      "mustMatch": [
+        "const\\s+int\\s+MAX\\s*=\\s*100"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "const": "the word const",
+        "int": "the word int",
+        "MAX": "the word MAX",
+        "printf": "the word printf",
+        "const\\s+int\\s+MAX\\s*=\\s*100": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-04-float-and-double",
+      "language": "c",
+      "chapter": "C · Basics",
+      "title": "Hold a number with a fraction",
+      "xp": 15,
+      "brief": "C has two ways to hold a number that has a fraction in it. Declare a float named ratio holding 0.5 and a double named precise holding 3.14159, then print both values with printf.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Hold a number with a fraction */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "float",
+        "double",
+        "ratio",
+        "precise",
+        "printf"
+      ],
+      "mustMatch": [
+        "float\\s+ratio\\s*=\\s*0\\.5",
+        "double\\s+precise\\s*="
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "float": "the word float",
+        "double": "the word double",
+        "ratio": "the word ratio",
+        "precise": "the word precise",
+        "printf": "the word printf",
+        "float\\s+ratio\\s*=\\s*0\\.5": "the code that does the task",
+        "double\\s+precise\\s*=": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-05-scanf",
+      "language": "c",
+      "chapter": "C · Basics",
+      "title": "Read a value from the keyboard",
+      "xp": 20,
+      "brief": "The scanf function reads what the learner types in. Declare an int named count, read a number into it with scanf using the %d format and the address of count, then print the value with printf.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Read a value from the keyboard */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "int",
+        "count",
+        "scanf",
+        "printf"
+      ],
+      "mustMatch": [
+        "scanf\\s*\\(\\s*\"%d\"",
+        "scanf\\s*\\(\\s*&\\s*\\w+"
+      ],
+      "mustNotMatch": [
+        "scanf\\s*\\(\\s*count\\s*\\)\\s*;"
+      ],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "int": "the word int",
+        "count": "the word count",
+        "scanf": "the word scanf",
+        "printf": "the word printf",
+        "scanf\\s*\\(\\s*\"%d\"": "the code that does the task",
+        "scanf\\s*\\(\\s*&\\s*\\w+": "the code that does the task",
+        "scanf\\s*\\(\\s*count\\s*\\)\\s*;": "a pattern the answer must not use"
+      }
+    },
+    {
+      "id": "c-06-if-else",
+      "language": "c",
+      "chapter": "C · Basics",
+      "title": "Choose between two paths",
+      "xp": 20,
+      "brief": "An if runs its block only when the condition holds, and else covers the case where it does not. Write an if that prints \"Pass\" when an int named score is at least 50, and an else that prints \"Fail\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Choose between two paths */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "if",
+        "else",
+        "score",
+        "Pass",
+        "Fail"
+      ],
+      "mustMatch": [
+        "if\\s*\\(",
+        "else\\s*\\{"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "if": "the word if",
+        "else": "the word else",
+        "score": "the word score",
+        "Pass": "the word Pass",
+        "Fail": "the word Fail",
+        "if\\s*\\(": "the code that does the task",
+        "else\\s*\\{": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-07-switch",
+      "language": "c",
+      "chapter": "C · Basics",
+      "title": "The switch statement in C",
+      "xp": 20,
+      "brief": "A switch sends one value down to the case that matches it. Write a switch on an int named day with a case 1 that prints \"Monday\" and a default that prints \"Unknown\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Match a value with switch */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "switch",
+        "case",
+        "default",
+        "day"
+      ],
+      "mustMatch": [
+        "switch\\s*\\(",
+        "case\\s+1\\s*:"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "switch": "the word switch",
+        "case": "the word case",
+        "default": "the word default",
+        "day": "the word day",
+        "switch\\s*\\(": "the code that does the task",
+        "case\\s+1\\s*:": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-08-while",
+      "language": "c",
+      "chapter": "C · Basics",
+      "title": "The while loop in C",
+      "xp": 20,
+      "brief": "A while loop runs as long as its condition holds. Write a while loop that counts an int named i from 1 up to 5, printing each value with printf as the loop turns over.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Repeat with a while loop */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "while",
+        "int",
+        "i",
+        "printf"
+      ],
+      "mustMatch": [
+        "while\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "while": "the word while",
+        "int": "the word int",
+        "i": "the word i",
+        "printf": "the word printf",
+        "while\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-09-for",
+      "language": "c",
+      "chapter": "C · Basics",
+      "title": "The for loop in C",
+      "xp": 20,
+      "brief": "A for loop keeps the start, the condition and the step together in one place. Write a for loop that starts an int counter at 1 and prints the numbers from 1 to 5 with printf.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Repeat with a for loop */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "for",
+        "printf"
+      ],
+      "mustMatch": [
+        "for\\s*\\(\\s*int\\s+\\w+\\s*=\\s*1"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "for": "the word for",
+        "printf": "the word printf",
+        "for\\s*\\(\\s*int\\s+\\w+\\s*=\\s*1": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-10-do-while",
+      "language": "c",
+      "chapter": "C · Basics",
+      "title": "Do while",
+      "xp": 20,
+      "brief": "A do-while loop runs its body before it checks the condition, so the body always runs at least one time. Write a do-while loop that prints the text \"At least once\" with printf.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Repeat at least once with do-while */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "do",
+        "while",
+        "printf"
+      ],
+      "mustMatch": [
+        "do\\s*\\{",
+        "while\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "do": "the word do",
+        "while": "the word while",
+        "printf": "the word printf",
+        "do\\s*\\{": "the code that does the task",
+        "while\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-11-break-continue",
+      "language": "c",
+      "chapter": "C · Basics",
+      "title": "Break continue",
+      "xp": 20,
+      "brief": "The break statement leaves a loop early and continue skips straight to the next turn of it. Write a for loop over an int named i that uses continue for the even numbers and break when i reaches 10.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Stop and skip with break and continue */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "for",
+        "break",
+        "continue",
+        "i"
+      ],
+      "mustMatch": [
+        "break\\s*;",
+        "continue\\s*;"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "for": "the word for",
+        "break": "the word break",
+        "continue": "the word continue",
+        "i": "the word i",
+        "break\\s*;": "the code that does the task",
+        "continue\\s*;": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-12-function-return",
+      "language": "c",
+      "chapter": "C · Basics",
+      "title": "Function returns",
+      "xp": 25,
+      "brief": "A function has a return type and hands a value back with return. Write an int function called square that takes an int named n and returns n multiplied by itself.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Write a function that returns a value */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "int",
+        "square",
+        "return",
+        "n"
+      ],
+      "mustMatch": [
+        "int\\s+square\\s*\\(\\s*int\\s+\\w+",
+        "return\\s+"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "int": "the word int",
+        "square": "the word square",
+        "return": "the word return",
+        "n": "the word n",
+        "int\\s+square\\s*\\(\\s*int\\s+\\w+": "the code that does the task",
+        "return\\s+": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-13-function-parameters",
+      "language": "c",
+      "chapter": "C · Basics",
+      "title": "Function parameters",
+      "xp": 25,
+      "brief": "A function takes its work in as parameters. Write a double function called average that takes two double parameters and returns the average of the two numbers it was given.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Pass values into a function */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "double",
+        "average",
+        "return"
+      ],
+      "mustMatch": [
+        "double\\s+average\\s*\\(\\s*double\\s+\\w+\\s*,\\s*double\\s+\\w+"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "double": "the word double",
+        "average": "the word average",
+        "return": "the word return",
+        "double\\s+average\\s*\\(\\s*double\\s+\\w+\\s*,\\s*double\\s+\\w+": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-14-void-function",
+      "language": "c",
+      "chapter": "C · Basics",
+      "title": "Void function",
+      "xp": 20,
+      "brief": "A void function does its work and hands nothing back to the caller. Write a void function called greet that takes a char array named name and prints it with printf.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Write a function that gives nothing back */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "void",
+        "greet",
+        "char",
+        "printf"
+      ],
+      "mustMatch": [
+        "void\\s+greet\\s*\\(\\s*char\\s+\\w+\\s*\\[\\s*\\]"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "void": "the word void",
+        "greet": "the word greet",
+        "char": "the word char",
+        "printf": "the word printf",
+        "void\\s+greet\\s*\\(\\s*char\\s+\\w+\\s*\\[\\s*\\]": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-15-array-declaration",
+      "language": "c",
+      "chapter": "C · Arrays and strings",
+      "title": "Array declaration",
+      "xp": 20,
+      "brief": "An array holds a fixed number of values of one type, and each item is reached by its index. Declare an int array named scores with 5 elements, set the third one to 30, and print that item with printf.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Declare an array and read one of its items */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "int",
+        "scores",
+        "printf"
+      ],
+      "mustMatch": [
+        "int\\s+scores\\s*\\[\\s*5\\s*\\]",
+        "scores\\s*\\[\\s*2\\s*\\]"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "int": "the word int",
+        "scores": "the word scores",
+        "printf": "the word printf",
+        "int\\s+scores\\s*\\[\\s*5\\s*\\]": "the code that does the task",
+        "scores\\s*\\[\\s*2\\s*\\]": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-16-sizeof",
+      "language": "c",
+      "chapter": "C · Arrays and strings",
+      "title": "Ask how much space a type takes",
+      "xp": 20,
+      "brief": "The sizeof operator gives the size of a type in bytes. Use sizeof on the type int and on the type double, and print both of the sizes with printf so the numbers show up on the screen.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Ask how much space a type takes */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sizeof",
+        "printf",
+        "int",
+        "double"
+      ],
+      "mustMatch": [
+        "sizeof\\s*\\(\\s*int\\s*\\)",
+        "sizeof\\s*\\(\\s*double\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sizeof": "the word sizeof",
+        "printf": "the word printf",
+        "int": "the word int",
+        "double": "the word double",
+        "sizeof\\s*\\(\\s*int\\s*\\)": "the code that does the task",
+        "sizeof\\s*\\(\\s*double\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-17-char-string",
+      "language": "c",
+      "chapter": "C · Arrays and strings",
+      "title": "Char string",
+      "xp": 20,
+      "brief": "A string in C is a char array that ends with a null byte. Declare a char array named name holding the text \"Sara\", print it with printf, and then print its length with strlen from the string header.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Hold a string in a char array */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "char",
+        "name",
+        "printf",
+        "strlen"
+      ],
+      "mustMatch": [
+        "char\\s+name\\s*\\[\\s*\\]\\s*=",
+        "strlen\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "char": "the word char",
+        "name": "the word name",
+        "printf": "the word printf",
+        "strlen": "the word strlen",
+        "char\\s+name\\s*\\[\\s*\\]\\s*=": "the code that does the task",
+        "strlen\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-18-string-functions",
+      "language": "c",
+      "chapter": "C · Arrays and strings",
+      "title": "String functions",
+      "xp": 25,
+      "brief": "The strcpy function copies one string into another and strcmp compares two of them. Declare two char arrays named first and second, copy first into second with strcpy, then compare them with strcmp and print the result.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Copy and compare strings */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "char",
+        "first",
+        "second",
+        "strcpy",
+        "strcmp",
+        "printf"
+      ],
+      "mustMatch": [
+        "strcpy\\s*\\(",
+        "strcmp\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "char": "the word char",
+        "first": "the word first",
+        "second": "the word second",
+        "strcpy": "the word strcpy",
+        "strcmp": "the word strcmp",
+        "printf": "the word printf",
+        "strcpy\\s*\\(": "the code that does the task",
+        "strcmp\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-19-two-dimensional-array",
+      "language": "c",
+      "chapter": "C · Arrays and strings",
+      "title": "Two dimensional array",
+      "xp": 25,
+      "brief": "A two-dimensional array holds a grid of values, and it needs two indexes. Declare an int array named grid with 3 rows and 3 columns, set the cell in row 1 column 2, and print that cell with printf.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Make a two-dimensional array */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "int",
+        "grid",
+        "printf"
+      ],
+      "mustMatch": [
+        "int\\s+grid\\s*\\[\\s*3\\s*\\]\\s*\\[\\s*3\\s*\\]",
+        "grid\\s*\\[\\s*1\\s*\\]\\s*\\[\\s*2\\s*\\]"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "int": "the word int",
+        "grid": "the word grid",
+        "printf": "the word printf",
+        "int\\s+grid\\s*\\[\\s*3\\s*\\]\\s*\\[\\s*3\\s*\\]": "the code that does the task",
+        "grid\\s*\\[\\s*1\\s*\\]\\s*\\[\\s*2\\s*\\]": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-20-pointer-declaration",
+      "language": "c",
+      "chapter": "C · Pointers",
+      "title": "Pointer declaration",
+      "xp": 20,
+      "brief": "A pointer variable holds the address of another variable. Declare an int named value holding 42 and an int pointer named ptr that points at it, using the address-of operator & to get that address.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Declare a pointer */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "int",
+        "value",
+        "ptr"
+      ],
+      "mustMatch": [
+        "int\\s*\\*\\s*ptr\\s*=",
+        "&\\s*value"
+      ],
+      "mustNotMatch": [
+        "int\\s+ptr\\s*="
+      ],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "int": "the word int",
+        "value": "the word value",
+        "ptr": "the word ptr",
+        "int\\s*\\*\\s*ptr\\s*=": "the code that does the task",
+        "&\\s*value": "the code that does the task",
+        "int\\s+ptr\\s*=": "a pattern the answer must not use"
+      }
+    },
+    {
+      "id": "c-21-address-of",
+      "language": "c",
+      "chapter": "C · Pointers",
+      "title": "Address of",
+      "xp": 20,
+      "brief": "The & operator gives the address of a variable rather than its value. Declare an int named count holding 7, then print the address of count with printf using the & operator inside the call.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Take the address of a variable */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "int",
+        "count",
+        "printf"
+      ],
+      "mustMatch": [
+        "&\\s*count",
+        "printf\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "int": "the word int",
+        "count": "the word count",
+        "printf": "the word printf",
+        "&\\s*count": "the code that does the task",
+        "printf\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-22-dereference",
+      "language": "c",
+      "chapter": "C · Pointers",
+      "title": "Read through a pointer",
+      "xp": 20,
+      "brief": "The * operator in front of a pointer reads the value that the pointer points at. Declare an int named number holding 25, an int pointer named p set to the address of number, and print the value behind p with printf.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Read through a pointer */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "int",
+        "number",
+        "printf"
+      ],
+      "mustMatch": [
+        "int\\s*\\*\\s*p\\s*=",
+        "printf\\s*\\(\\s*\\*\\s*p\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "int": "the word int",
+        "number": "the word number",
+        "printf": "the word printf",
+        "int\\s*\\*\\s*p\\s*=": "the code that does the task",
+        "printf\\s*\\(\\s*\\*\\s*p\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-23-pointer-arithmetic",
+      "language": "c",
+      "chapter": "C · Pointers",
+      "title": "Pointer arithmetic",
+      "xp": 25,
+      "brief": "Adding a number to a pointer moves it along to another item of the array. Declare an int array named values with 3 elements, an int pointer named p set to the start of values, and print the second item through the pointer with printf.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Move a pointer along an array */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "int",
+        "values",
+        "printf"
+      ],
+      "mustMatch": [
+        "int\\s*\\*\\s*p\\s*=",
+        "\\*\\s*\\(\\s*p\\s*\\+\\s*1\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "int": "the word int",
+        "values": "the word values",
+        "printf": "the word printf",
+        "int\\s*\\*\\s*p\\s*=": "the code that does the task",
+        "\\*\\s*\\(\\s*p\\s*\\+\\s*1\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-24-pointer-to-array",
+      "language": "c",
+      "chapter": "C · Pointers",
+      "title": "Point at an array",
+      "xp": 25,
+      "brief": "A pointer can point at the first item of an array, and the items are then reached by their index. Declare an int array named row with 3 elements, an int pointer named p set to the start of row, and print the second item through p with printf.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Point at an array */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "int",
+        "row",
+        "printf"
+      ],
+      "mustMatch": [
+        "int\\s*\\*\\s*p\\s*=\\s*row",
+        "p\\s*\\[\\s*1\\s*\\]"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "int": "the word int",
+        "row": "the word row",
+        "printf": "the word printf",
+        "int\\s*\\*\\s*p\\s*=\\s*row": "the code that does the task",
+        "p\\s*\\[\\s*1\\s*\\]": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-25-pointer-parameter",
+      "language": "c",
+      "chapter": "C · Pointers",
+      "title": "Pointer parameter",
+      "xp": 25,
+      "brief": "A function can take a pointer so that it is able to change the variable of the caller. Write a void function called doubleIt that takes an int pointer named n and doubles the value it points at, then call it with the address of an int named value.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Take a pointer as a parameter */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "void",
+        "doubleIt",
+        "int",
+        "value"
+      ],
+      "mustMatch": [
+        "void\\s+doubleIt\\s*\\(\\s*int\\s*\\*\\s*\\w+",
+        "&\\s*value"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "void": "the word void",
+        "doubleIt": "the word doubleIt",
+        "int": "the word int",
+        "value": "the word value",
+        "void\\s+doubleIt\\s*\\(\\s*int\\s*\\*\\s*\\w+": "the code that does the task",
+        "&\\s*value": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-26-null-void-pointer",
+      "language": "c",
+      "chapter": "C · Pointers",
+      "title": "Handle a pointer that points at nothing",
+      "xp": 25,
+      "brief": "A pointer that points at nothing is written NULL, and a void * points at memory of any type at all. Write a function called isNull that takes a void * pointer named p and returns whether p equals NULL.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Handle a pointer that points at nothing */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "void",
+        "NULL",
+        "isNull",
+        "return"
+      ],
+      "mustMatch": [
+        "void\\s*\\*\\s*p",
+        "p\\s*==\\s*NULL"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "void": "the word void",
+        "NULL": "the word NULL",
+        "isNull": "the word isNull",
+        "return": "the word return",
+        "void\\s*\\*\\s*p": "the code that does the task",
+        "p\\s*==\\s*NULL": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-27-struct-and-union",
+      "language": "c",
+      "chapter": "C · Structs",
+      "title": "Struct and union",
+      "xp": 25,
+      "brief": "A struct holds several values of different types under one name, while a union keeps the same members but shares one block of memory. Declare a struct called Point with an int member named x and an int member named y, and a union called PointValue with a double member named number.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Group values in a struct and a union */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "struct",
+        "union",
+        "Point",
+        "PointValue",
+        "x",
+        "y",
+        "number"
+      ],
+      "mustMatch": [
+        "struct\\s+Point\\s*\\{",
+        "union\\s+PointValue\\s*\\{"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "struct": "the word struct",
+        "union": "the word union",
+        "Point": "the word Point",
+        "PointValue": "the word PointValue",
+        "x": "the word x",
+        "y": "the word y",
+        "number": "the word number",
+        "struct\\s+Point\\s*\\{": "the code that does the task",
+        "union\\s+PointValue\\s*\\{": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-28-typedef",
+      "language": "c",
+      "chapter": "C · Structs",
+      "title": "Give a struct a shorter name",
+      "xp": 25,
+      "brief": "A typedef gives a type a shorter name so that the rest of the code reads better. Use typedef on a struct called Point that has an int member named x, then declare a Point named origin and print the x member with printf.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Give a struct a shorter name */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "typedef",
+        "struct",
+        "Point",
+        "origin",
+        "printf"
+      ],
+      "mustMatch": [
+        "typedef\\s+struct\\s+\\w+",
+        "struct\\s+Point\\s*\\{"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "typedef": "the word typedef",
+        "struct": "the word struct",
+        "Point": "the word Point",
+        "origin": "the word origin",
+        "printf": "the word printf",
+        "typedef\\s+struct\\s+\\w+": "the code that does the task",
+        "struct\\s+Point\\s*\\{": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-29-nested-struct",
+      "language": "c",
+      "chapter": "C · Structs",
+      "title": "Nested struct",
+      "xp": 30,
+      "brief": "A struct can hold another struct as one of its own members. Declare a struct called Date with an int member named day, and a struct called Event that holds a struct Date member named when, then print the day of an Event named event with printf.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Put one struct inside another */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "struct",
+        "Date",
+        "day",
+        "Event",
+        "when",
+        "printf"
+      ],
+      "mustMatch": [
+        "struct\\s+Date\\s*\\{",
+        "struct\\s+Event\\s*\\{",
+        "event\\.when\\.day"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "struct": "the word struct",
+        "Date": "the word Date",
+        "day": "the word day",
+        "Event": "the word Event",
+        "when": "the word when",
+        "printf": "the word printf",
+        "struct\\s+Date\\s*\\{": "the code that does the task",
+        "struct\\s+Event\\s*\\{": "the code that does the task",
+        "event\\.when\\.day": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-30-enum",
+      "language": "c",
+      "chapter": "C · Structs",
+      "title": "Enums in C",
+      "xp": 25,
+      "brief": "An enum gives names to a list of whole numbers. Declare an enum called Color with the members RED, GREEN and BLUE, then declare a Color named favorite set to GREEN and print it with printf.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Name a set of choices with an enum */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "enum",
+        "Color",
+        "RED",
+        "GREEN",
+        "BLUE",
+        "printf"
+      ],
+      "mustMatch": [
+        "enum\\s+Color\\s*\\{",
+        "GREEN"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "enum": "the word enum",
+        "Color": "the word Color",
+        "RED": "the word RED",
+        "GREEN": "the code that does the task",
+        "BLUE": "the word BLUE",
+        "printf": "the word printf",
+        "enum\\s+Color\\s*\\{": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-31-malloc-free",
+      "language": "c",
+      "chapter": "C · Memory",
+      "title": "Take memory and give it back",
+      "xp": 25,
+      "brief": "The malloc function asks the system for a block of memory and free hands that block back again. Use malloc to reserve room for 10 int values, keep the pointer in an int * named data, and release the block with free when the work is done.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Take memory and give it back */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "malloc",
+        "free",
+        "int"
+      ],
+      "mustMatch": [
+        "malloc\\s*\\(",
+        "free\\s*\\(",
+        "int\\s*\\*\\s*data"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "malloc": "the word malloc",
+        "free": "the word free",
+        "int": "the word int",
+        "malloc\\s*\\(": "the code that does the task",
+        "free\\s*\\(": "the code that does the task",
+        "int\\s*\\*\\s*data": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-32-calloc",
+      "language": "c",
+      "chapter": "C · Memory",
+      "title": "C Calloc",
+      "xp": 25,
+      "brief": "The calloc function asks for a block of memory and sets every byte of it to zero for you. Use calloc to reserve room for 5 int values, keep the pointer in an int * named numbers, and release the block with free at the end.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "/* Start memory cleared with calloc */\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "calloc",
+        "free",
+        "int"
+      ],
+      "mustMatch": [
+        "calloc\\s*\\(",
+        "free\\s*\\(",
+        "int\\s*\\*\\s*numbers"
+      ],
+      "mustNotMatch": [
+        "malloc\\s*\\("
+      ],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "calloc": "the word calloc",
+        "free": "the word free",
+        "int": "the word int",
+        "calloc\\s*\\(": "the code that does the task",
+        "free\\s*\\(": "the code that does the task",
+        "int\\s*\\*\\s*numbers": "the code that does the task",
+        "malloc\\s*\\(": "a pattern the answer must not use"
+      }
+    },
+    {
+      "id": "c-33-namespace",
+      "language": "cpp",
+      "chapter": "C++ · Basics",
+      "title": "Give your code its own name",
+      "xp": 20,
+      "brief": "A namespace keeps your names apart from everyone else's. Declare a namespace called math and put a function inside it called add that takes two int values and returns their sum.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Give your code its own name\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "namespace",
+        "std",
+        "int",
+        "add",
+        "return"
+      ],
+      "mustMatch": [
+        "namespace\\s+math\\s*\\{",
+        "int\\s+add\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "namespace": "the word namespace",
+        "std": "the word std",
+        "int": "the word int",
+        "add": "the word add",
+        "return": "the word return",
+        "namespace\\s+math\\s*\\{": "the code that does the task",
+        "int\\s+add\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-34-std-string",
+      "language": "cpp",
+      "chapter": "C++ · Basics",
+      "title": "Hold text in a value",
+      "xp": 20,
+      "brief": "In C++ a std::string holds text and knows its own length without any extra work. Declare a std::string named greeting holding \"Hello\", then print its length with std::cout using the size method.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Hold text in a value\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "std",
+        "string",
+        "cout"
+      ],
+      "mustMatch": [
+        "std::string\\s+greeting\\s*=",
+        "std::cout\\s*<<"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "std": "the word std",
+        "string": "the word string",
+        "cout": "the word cout",
+        "std::string\\s+greeting\\s*=": "the code that does the task",
+        "std::cout\\s*<<": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-35-cout",
+      "language": "cpp",
+      "chapter": "C++ · Basics",
+      "title": "Write to the output",
+      "xp": 20,
+      "brief": "C++ prints with std::cout and the << operator. Declare an int named answer holding 42, print the text \"Hello C++\" with std::cout, and then print the value of answer with std::cout as well.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write to the output\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "std",
+        "cout",
+        "int",
+        "answer"
+      ],
+      "mustMatch": [
+        "std::cout\\s*<<",
+        "int\\s+answer\\s*=\\s*42"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "std": "the word std",
+        "cout": "the word cout",
+        "int": "the word int",
+        "answer": "the word answer",
+        "std::cout\\s*<<": "the code that does the task",
+        "int\\s+answer\\s*=\\s*42": "the code that does the task"
+      }
+    },
+    {
+      "id": "c-36-class-vector",
+      "language": "cpp",
+      "chapter": "C++ · Basics",
+      "title": "Bundle data and items together",
+      "xp": 30,
+      "brief": "A C++ class holds its own data, and a std::vector holds a list of items that can grow. Write a class called Bag with a std::vector<int> member named items and a constructor that pushes one value into items.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Bundle data and items together\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "std",
+        "vector",
+        "int"
+      ],
+      "mustMatch": [
+        "class\\s+Bag\\s*\\{",
+        "std::vector<\\s*int\\s*>"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "std": "the word std",
+        "vector": "the word vector",
+        "int": "the word int",
+        "class\\s+Bag\\s*\\{": "the code that does the task",
+        "std::vector<\\s*int\\s*>": "the code that does the task"
+      }
+    }
+  ]
+}

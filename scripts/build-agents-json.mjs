@@ -1,0 +1,135 @@
+/**
+ * Keep the agent description in step with the site.
+ *
+ * The file says how many courses there are, how many exercises each
+ * one holds and which pages exist. Every one of those numbers was
+ * hand-written and went stale as soon as a course was added, so the
+ * parts that come from the course index are generated here.
+ *
+ * Run: node scripts/build-agents-json.mjs
+ */
+
+import fs from 'node:fs';
+
+const docs = new URL('../docs/', import.meta.url);
+const index = JSON.parse(fs.readFileSync(new URL('data/course-index.json', docs), 'utf8'));
+
+const agentsPath = new URL('.well-known/agents.json', docs);
+const agents = JSON.parse(fs.readFileSync(agentsPath, 'utf8'));
+
+const courseCount = index.courses.length;
+const exerciseCount = index.exerciseCount;
+
+// The entry points that have a hand-written summary, because they are
+// simulations rather than editors. Their counts still come from the
+// index so they cannot go stale.
+const KNOWN = {
+  '/lab.html': 'A browser practice lab for HTML, CSS and JavaScript: lesson panel, file rail, editor, live preview and terminal. Exercises carry a goal, study material, exam instructions and an outcome; correct answers pay XP, wrong answers explain what is wrong, where and how to fix it.',
+  '/ai-lab.html': 'Learn Python, machine learning and system design. Python runs in the browser through a small teaching interpreter, with a fake HTTP client and an in-memory SQL engine.',
+  '/ai-engineering.html': 'The engineering bench for machine learning: training, MLOps, LLMOps, retrieval, the Claude API and agents, each with the material behind the exercises.',
+  '/circuits.html': 'Build virtual circuits, change their connections, and inspect signals on a scope.'
+};
+
+const pathOf = course => '/' + course.url.replace('https://imon.com.bd/', '');
+
+const entryFor = course => ({
+  path: pathOf(course),
+  title: course.title,
+  summary: 'Learn ' + course.subject.toLowerCase() + ' through '
+    + course.exercises.length + ' exercises in '
+    + new Set(course.exercises.map(e => e.chapter)).size + ' chapters, '
+    + 'with a practical exam paper.'
+});
+
+// The four original workbenches keep the hand-written summaries that
+// say what makes each one different, but their counts come from the
+// index so they cannot go stale.
+for (const course of index.courses) {
+  const path = pathOf(course);
+  if (!(path in KNOWN)) continue;
+  let entry = agents.entryPoints.find(e => e.path === path);
+  if (!entry) {
+    entry = { path, title: course.title, summary: KNOWN[path] };
+    agents.entryPoints.push(entry);
+  } else {
+    entry.summary = KNOWN[path];
+  }
+  const chapters = new Set(course.exercises.map(e => e.chapter)).size;
+  entry.summary = entry.summary
+    .replace(/\d+ exercises? in \w+ chapters?/, course.exercises.length + ' exercises in ' + chapters + ' chapters');
+}
+
+const existing = agents.entryPoints;
+const present = new Set(existing.map(e => e.path));
+const added = index.courses
+  .filter(c => !present.has(pathOf(c)))
+  .map(entryFor);
+
+// The course entry points sit after the catalog and before the
+// non-course pages, so the file keeps a sensible order.
+const catalogAt = existing.findIndex(e => e.path === '/courses.html');
+const head = existing.slice(0, catalogAt + 1);
+const tail = existing.slice(catalogAt + 1);
+agents.entryPoints = [...head, ...added, ...tail];
+
+// The machine-readable list names the course data file of every track
+// that keeps one.
+const DATA_FILE = {
+  code: '/data/lab-curriculum.json',
+  ai: '/data/ai-course.json',
+  circuits: '/data/circuits-course.json',
+  'ai-engineering': '/data/lab-track-ai-engineering.json',
+  networking: '/data/lab-track-networking.json',
+  support: '/data/lab-track-support.json',
+  sql: '/data/lab-track-sql.json',
+  typescript: '/data/lab-track-typescript.json',
+  node: '/data/lab-track-node.json',
+  react: '/data/lab-track-react.json',
+  django: '/data/lab-track-django.json',
+  devops: '/data/lab-track-devops.json',
+  python: '/data/lab-track-python.json',
+  mobile: '/data/lab-track-mobile.json',
+  php: '/data/lab-track-php.json',
+  java: '/data/lab-track-java.json',
+  'systems-c': '/data/lab-track-systems-c.json',
+  frontend: '/data/lab-track-frontend.json',
+  tooling: '/data/lab-track-tooling.json',
+  linux: '/data/lab-track-linux.json'
+};
+
+const knownData = new Set(Object.values(DATA_FILE));
+const dataEntries = index.courses
+  .filter(c => DATA_FILE[c.id])
+  .map(c => ({
+    path: DATA_FILE[c.id],
+    format: 'application/json',
+    description: 'The ' + c.title + ' course: ' + c.exercises.length
+      + ' exercises across ' + new Set(c.exercises.map(e => e.chapter)).size
+      + ' chapters, with briefs, requirements and reference answers.'
+  }));
+
+const otherData = agents.machineReadable
+  .filter(e => !knownData.has(e.path) && e.path !== '/data/course-index.json')
+  .map(e => e.path === '/data/circuits-course.json'
+    // The circuits file is already in the generated list.
+    ? null : e)
+  .filter(Boolean);
+
+agents.machineReadable = [
+  {
+    path: '/data/course-index.json',
+    format: 'application/json',
+    description: 'All ' + courseCount + ' courses with exercise IDs, titles, chapters, briefs and stable absolute exercise URLs, plus the quiz URL for each course.'
+  },
+  ...dataEntries,
+  ...otherData
+];
+
+agents.site.courseCount = courseCount;
+agents.site.exerciseCount = exerciseCount;
+
+fs.writeFileSync(agentsPath, JSON.stringify(agents, null, 2) + '\n');
+
+console.log(
+  'the agent description now names ' + courseCount + ' courses, '
+  + exerciseCount + ' exercises and ' + dataEntries.length + ' course data files');

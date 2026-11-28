@@ -18,6 +18,17 @@ errors = []
 checked = set()
 html_documents = {}
 
+# The tags whose opening and closing have to balance. The ones that
+# hold the page together are the ones a missing closing tag breaks:
+# an unclosed <nav> or <section> swallows the rest of the document.
+BALANCED_TAGS = {
+    'nav', 'section', 'article', 'main', 'header', 'footer', 'aside',
+    'dialog', 'form', 'figure', 'details', 'ul', 'ol', 'li', 'table',
+    'thead', 'tbody', 'tr', 'td', 'th', 'p', 'div', 'span', 'button',
+    'label', 'fieldset', 'legend', 'select', 'option', 'textarea', 'video',
+    'audio', 'picture', 'iframe', 'template', 'blockquote', 'pre', 'code',
+}
+
 
 def fail(message):
     errors.append(message)
@@ -25,6 +36,28 @@ def fail(message):
 
 def label(path):
     return str(path.relative_to(ROOT))
+
+
+def html_pages():
+    """Every published HTML page, wherever it sits under docs/.
+
+    A page in a subdirectory is still a page: the admin panel, the
+    exam runner, the puzzle games and the guide all live in their own
+    folders, and a broken link in any of them is a broken link on the
+    site. The files under `docs/admin/guide/` are the printed rulebook
+    and are checked as pages too.
+    """
+    return sorted(DOCS.rglob('*.html'))
+
+
+def css_files():
+    """Every published stylesheet, wherever it sits under docs/."""
+    return sorted(DOCS.rglob('*.css'))
+
+
+def js_files():
+    """Every published script, wherever it sits under docs/."""
+    return sorted(DOCS.rglob('*.js'))
 
 
 class Page(HTMLParser):
@@ -37,6 +70,14 @@ class Page(HTMLParser):
         self.has_title = False
         self.has_description = False
         self.jsonld = []
+        # The tags whose opening and closing have to balance. A missing
+        # closing tag swallows the rest of the page into the element
+        # that was left open, and the layout falls apart.
+        self.open_tags = []
+        self.unbalanced = []
+        # How many of each tag are open right now. Two <nav> elements
+        # and one </nav> means one of them was left open.
+        self.depth = Counter()
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
@@ -65,6 +106,24 @@ class Page(HTMLParser):
             relations = {item.lower() for item in (attrs.get('rel') or '').split()}
             if 'canonical' in relations and attrs.get('href'):
                 self.canonical = attrs['href']
+        if tag in BALANCED_TAGS:
+            self.open_tags.append(tag)
+            self.depth[tag] += 1
+
+    def handle_endtag(self, tag):
+        if tag not in BALANCED_TAGS:
+            return
+        if self.depth[tag] == 0:
+            self.unbalanced.append('</%s>' % tag)
+            return
+        # Close the tag, and anything that was opened inside it and
+        # never closed. The innermost unclosed tag is the culprit.
+        while self.open_tags:
+            open_tag = self.open_tags.pop()
+            self.depth[open_tag] -= 1
+            if open_tag == tag:
+                break
+            self.unbalanced.append(open_tag)
 
     handle_startendtag = handle_starttag
 
@@ -73,11 +132,60 @@ def parse_page(path):
     if path not in html_documents:
         parser = Page()
         parser.feed(path.read_text())
+        parser.close()
         html_documents[path] = parser
         for identifier, count in parser.ids.items():
             if count > 1:
                 fail(f'{label(path)}: duplicate DOM id {identifier!r} ({count} instances)')
+        # A tag that was never closed holds the rest of the page inside
+        # it, and the layout falls apart. The tag that was left open is
+        # named, so the fix is obvious.
+        if parser.unbalanced:
+            names = ', '.join(sorted(set(parser.unbalanced)))
+            fail(f'{label(path)}: unbalanced HTML tags ({names})')
+        if parser.open_tags:
+            names = ', '.join(parser.open_tags)
+            fail(f'{label(path)}: tags left open at the end of the page ({names})')
+        for tag, count in parser.depth.items():
+            if count > 0:
+                fail(f'{label(path)}: <{tag}> opened {count} time(s) but not closed')
     return html_documents[path]
+
+
+def strip_string_literals(text):
+    """Blank out the contents of string literals, keeping the quotes.
+
+    A chapter module holds its code samples as string literals, so a
+    `fetch("./api/tracks")` written for a reader is not a request this
+    site makes. Blanking the literal contents keeps the quote marks in
+    place, so the surrounding code still parses the same way.
+
+    The quotes themselves are kept, because a call such as
+    `fetch('./missing.js')` has its argument inside a literal. That
+    argument is real, so the caller reads it back from the original
+    text rather than from this blanked copy.
+    """
+    def blank(match):
+        return match.group(0)[0] + ' ' * (len(match.group(0)) - 2) + match.group(0)[-1]
+
+    text = re.sub(r"'(?:\\.|[^'\\])*'", blank, text)
+    text = re.sub(r'"(?:\\.|[^"\\])*"', blank, text)
+    text = re.sub(r'`(?:\\.|[^`\\])*`', blank, text, flags=re.S)
+    return text
+
+
+def runtime_references(text):
+    """The paths a runtime call asks for, with the argument left intact.
+
+    The call site is found in the blanked copy, so a call written inside
+    a code sample is skipped. The argument is then read from the
+    original text at the same offset, because blanking removes it.
+    """
+    blanked = strip_string_literals(text)
+    for match in re.finditer(r'''\b(?:fetch|new\s+URL|register)\s*\(\s*(['"])([^'"]+)\1''', blanked):
+        start = match.start(2)
+        value = text[start:start + len(match.group(2))]
+        yield value
 
 
 def check_reference(value, owner, kind='reference'):
@@ -182,7 +290,7 @@ def check_jsonld():
     so a broken one costs the page its rich result without any visible
     error. Every block on every page is parsed here.
     """
-    for path in list(DOCS.glob('*.html')) + list((DOCS / 'gridworks').glob('*.html')):
+    for path in html_pages():
         text = path.read_text()
         blocks = re.findall(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
                             text, re.DOTALL | re.IGNORECASE)
@@ -319,21 +427,21 @@ def main():
         elif '\n' in cname_path.read_text().strip():
             fail('docs/CNAME: the custom domain declaration must be a single line')
 
-    for path in list(DOCS.glob('*.html')) + list((DOCS / 'gridworks').glob('*.html')):
+    for path in html_pages():
         page = parse_page(path)
         for value, kind in page.references:
             check_reference(value, path, kind)
 
     # Inspect current first-party modules/styles only. The retired Workbox
     # runtime is deliberately excluded.
-    for path in list(DOCS.glob('*.css')) + list((DOCS / 'gridworks').glob('*.css')):
+    for path in css_files():
         text = path.read_text()
         for value in re.findall(r'''url\(\s*['"]?([^)'"\s]+)['"]?\s*\)''', text):
             check_reference(value, path, 'CSS asset')
         for value in re.findall(r'''@import\s+['"]([^'"]+)['"]''', text):
             check_reference(value, path, 'CSS import')
 
-    for path in list(DOCS.glob('*.js')) + list((DOCS / 'gridworks').glob('*.js')):
+    for path in js_files():
         if path.name.startswith('workbox-'):
             continue
         text = path.read_text()
@@ -341,7 +449,7 @@ def main():
         for value in imports:
             if value.startswith(('.', '/')):
                 check_reference(value, path, 'JavaScript import')
-        for _, value in re.findall(r'''\b(?:fetch|new\s+URL|register)\s*\(\s*(['"])([^'"]+)\1''', text):
+        for value in runtime_references(text):
             if value.startswith(('.', '/')):
                 check_reference(value, path, 'runtime asset')
         if path.name == 'sw.js':

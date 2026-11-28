@@ -3,6 +3,26 @@ __pycache__/
 *.pyc
 node_modules/
 
+# The local environment file holds the Supabase secret key, which can write
+# to every curriculum table. It must never be committed.
+.env
+.env.*
+!.env.example
+
 # Hookify rules are local to a checkout and are ignored by default. Tracked rules
 # stay disabled unless ECC_HOOKIFY_ALLOW_TRACKED=1 is set.
 .claude/hookify.*.local.md
+
+# The archived course files are kept out of the repository: they are stale
+# duplicates of data that has already been rebuilt, and they are large.
+# The live curriculum lives in docs/data/.
+scripts/.archive/
+
+# The scratchpad holds one-off migration and check scripts that were run
+# once and have already been applied. The SQL worth keeping was moved to
+# scripts/supabase/.
+scratchpad/
+
+# The search index over the course material is generated, not committed.
+# It is built by scripts/build-search-index.mjs during the deployment.
+docs/data/search-index.json

@@ -5,7 +5,10 @@
   "canonicalUrl": "https://imon.com.bd/",
   "owner": {
     "name": "Sabbir Hassan Imon",
-    "alternateNames": ["IMON", "sabbirimon"],
+    "alternateNames": [
+      "IMON",
+      "sabbirimon"
+    ],
     "profileUrl": "https://imon.com.bd/#about",
     "profiles": {
       "github": "https://github.com/sabbirimon",
@@ -21,7 +24,12 @@
     "serverSideRuntime": false,
     "buildStep": false,
     "bundler": false,
-    "languages": ["html", "css", "javascript", "python (browser-side teaching interpreter)"],
+    "languages": [
+      "html",
+      "css",
+      "javascript",
+      "python (browser-side teaching interpreter)"
+    ],
     "contentLanguage": "en",
     "mobileReady": true,
     "serviceWorker": {
@@ -33,25 +41,156 @@
     "privacySummary": "Optional first-party usage counts are aggregated daily. Location personalization is separately opt-in. A small number of free public APIs are contacted directly from the browser, each of which necessarily sees the visitor's IP address.",
     "textSummary": "https://imon.com.bd/llms.txt",
     "sitemap": "https://imon.com.bd/sitemap.xml",
-    "robots": "https://imon.com.bd/robots.txt"
+    "robots": "https://imon.com.bd/robots.txt",
+    "courseCount": 21,
+    "exerciseCount": 2110
   },
   "entryPoints": [
-    { "path": "/quests.html", "title": "Mystery quests", "summary": "Six trails, 24 coins, and a local quest journal." },
-    { "path": "/sitemap.html", "title": "Site map", "summary": "Public navigation directory." },
-    { "path": "/courses.html", "title": "Course catalog", "summary": "Crawlable lesson links grouped by course and chapter, with links to the three built-in quizzes. All lessons can be opened without an account." },
+    {
+      "path": "/quests.html",
+      "title": "Mystery quests",
+      "summary": "Six trails, 24 coins, and a local quest journal."
+    },
+    {
+      "path": "/sitemap.html",
+      "title": "Site map",
+      "summary": "Public navigation directory."
+    },
+    {
+      "path": "/courses.html",
+      "title": "Course catalog",
+      "summary": "Crawlable lesson links grouped by course and chapter, with links to the three built-in quizzes. All lessons can be opened without an account."
+    },
+    {
+      "path": "/systems.html",
+      "title": "Systems Lab",
+      "summary": "Learn networking, cloud usage, device support, defensive security and digital signals through 17 exercises in 9 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/networking.html",
+      "title": "Networking Lab",
+      "summary": "Learn ccna routing, switching, services and troubleshooting through 181 exercises in 14 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/support.html",
+      "title": "Device Support Lab",
+      "summary": "Learn a+ hardware, boot, storage, power and troubleshooting through 64 exercises in 9 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/sql.html",
+      "title": "SQL Lab",
+      "summary": "Learn queries, joins, aggregates and schema design through 23 exercises in 3 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/typescript.html",
+      "title": "TypeScript Lab",
+      "summary": "Learn types, interfaces, generics and safe application code through 36 exercises in 7 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/node.html",
+      "title": "Node.js Lab",
+      "summary": "Learn server-side javascript, modules, http and express through 266 exercises in 11 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/react.html",
+      "title": "React Lab",
+      "summary": "Learn components, state, effects and modern react through 36 exercises in 12 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/django.html",
+      "title": "Django Lab",
+      "summary": "Learn models, views, templates, forms and the admin site through 36 exercises in 12 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/devops.html",
+      "title": "DevOps Lab",
+      "summary": "Learn docker, kubernetes, ci, terraform, ansible and the cloud through 543 exercises in 37 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/python.html",
+      "title": "Python & Data Lab",
+      "summary": "Learn python, numpy, pandas, matplotlib and machine learning through 55 exercises in 15 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/mobile.html",
+      "title": "Mobile Lab",
+      "summary": "Learn swift, kotlin, flutter and react native through 36 exercises in 5 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/php.html",
+      "title": "PHP Lab",
+      "summary": "Learn php syntax, forms, sessions and databases through 36 exercises in 11 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/java.html",
+      "title": "Java & Kotlin Lab",
+      "summary": "Learn java classes, collections, streams and kotlin syntax through 36 exercises in 12 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/c.html",
+      "title": "C & C++ Lab",
+      "summary": "Learn pointers, memory, structs, compilation and the standard library through 36 exercises in 6 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/frontend.html",
+      "title": "Frontend Lab",
+      "summary": "Learn css frameworks, jquery, sass, tailwind and browser apis through 36 exercises in 8 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/tooling.html",
+      "title": "Tooling Lab",
+      "summary": "Learn git, bash, regex, testing, ci and the developer workflow through 36 exercises in 6 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/linux.html",
+      "title": "Linux Lab",
+      "summary": "Learn ubuntu, the shell, permissions, packages, services and the open source workflow through 128 exercises in 10 chapters, with a practical exam paper."
+    },
     {
       "path": "/",
       "title": "IMON | Sabbir Hassan Imon — Learning Labs, Open Source & Pixel Games",
       "description": "The main site: open-source projects, a live pixel world with weather, free browser games, daily headlines and a quiz, an interactive world map, and achievements.",
       "sections": [
-        { "id": "learn", "title": "Learning labs", "summary": "Browse the coding, electronics and AI courses." },
-        { "id": "projects", "title": "Projects", "summary": "Open-source repositories and what each one does." },
-        { "id": "pixel-world", "title": "Pixel world", "summary": "An illustrated scene with a live weather layer, World Studio controls, a day/night cycle and optional synthesised ambience." },
-        { "id": "arcade", "title": "Arcade", "summary": "Free browser games: Snake, Surf, 2048, Ludo, Puzzle, Dev Slots and a racer." },
-        { "id": "news", "title": "Daily", "summary": "Live technology and science/space headlines plus a daily computer-science quiz." },
-        { "id": "map", "title": "Map", "summary": "A searchable atlas of 176 country and territory outlines, with optional approximate country matching." },
-        { "id": "achievements", "title": "Achievements", "summary": "Badges earned from the games and the labs." },
-        { "id": "about", "title": "About", "summary": "Who the owner is, the toolkit and the current focus." }
+        {
+          "id": "learn",
+          "title": "Learning labs",
+          "summary": "Browse the coding, electronics and AI courses."
+        },
+        {
+          "id": "projects",
+          "title": "Projects",
+          "summary": "Open-source repositories and what each one does."
+        },
+        {
+          "id": "pixel-world",
+          "title": "Pixel world",
+          "summary": "An illustrated scene with a live weather layer, World Studio controls, a day/night cycle and optional synthesised ambience."
+        },
+        {
+          "id": "arcade",
+          "title": "Arcade",
+          "summary": "Free browser games: Snake, Surf, 2048, Ludo, Puzzle, Dev Slots and a racer."
+        },
+        {
+          "id": "news",
+          "title": "Daily",
+          "summary": "Live technology and science/space headlines plus a daily computer-science quiz."
+        },
+        {
+          "id": "map",
+          "title": "Map",
+          "summary": "A searchable atlas of 176 country and territory outlines, with optional approximate country matching."
+        },
+        {
+          "id": "achievements",
+          "title": "Achievements",
+          "summary": "Badges earned from the games and the labs."
+        },
+        {
+          "id": "about",
+          "title": "About",
+          "summary": "Who the owner is, the toolkit and the current focus."
+        }
       ]
     },
     {
@@ -62,10 +201,18 @@
     {
       "path": "/ai-lab.html",
       "title": "AI Lab",
-      "summary": "Learn Python, machine learning and system design through 54 exercises in five chapters. Python runs in the browser through a small teaching interpreter, with a fake HTTP client and an in-memory SQL engine."
+      "summary": "Learn Python, machine learning and system design. Python runs in the browser through a small teaching interpreter, with a fake HTTP client and an in-memory SQL engine."
     },
-    { "path": "/circuits.html", "title": "Circuits & Signals", "summary": "Build virtual circuits, change their connections, and inspect signals on a scope." },
-    { "path": "/arcade/", "title": "Pixel Arcade", "summary": "Signal Runner, Prism Breaker and Star Patrol." },
+    {
+      "path": "/circuits.html",
+      "title": "Circuits & Signals",
+      "summary": "Build virtual circuits, change their connections, and inspect signals on a scope."
+    },
+    {
+      "path": "/arcade/",
+      "title": "Pixel Arcade",
+      "summary": "Signal Runner, Prism Breaker and Star Patrol."
+    },
     {
       "path": "/gridworks/",
       "title": "IMON Gridworks",
@@ -85,35 +232,221 @@
       "path": "/login.html",
       "title": "Log in",
       "summary": "Optional Google registration and sign-in, account passwords and private cloud progress."
+    },
+    {
+      "path": "/ai-engineering.html",
+      "title": "AI Engineering Lab",
+      "summary": "The engineering bench for machine learning: training, MLOps, LLMOps, retrieval, the Claude API and agents, each with the material behind the exercises."
     }
   ],
   "machineReadable": [
-    { "path": "/data/course-index.json", "format": "application/json", "description": "All three courses with exercise IDs, titles, chapters, briefs and stable absolute exercise URLs, plus the quiz URL for each course." },
-    { "path": "/data/circuits-course.json", "format": "application/json", "description": "The electronics and signals curriculum and exercise requirements." },
-    { "path": "/llms.txt", "format": "text/plain", "description": "A hand-written plain-text map of the site for language models." },
-    { "path": "/.well-known/agents.json", "format": "application/json", "description": "This file." },
-    { "path": "/sitemap.xml", "format": "application/xml", "description": "Canonical URL list." },
-    { "path": "/robots.txt", "format": "text/plain", "description": "Crawling policy." },
-    { "path": "/manifest.webmanifest", "format": "application/manifest+json", "description": "Installable web app identity for the main site." },
-    { "path": "/ai-lab.webmanifest", "format": "application/manifest+json", "description": "Installable web app identity for the AI Lab, separate from the main site." },
-    { "path": "/data/news.json", "format": "application/json", "description": "The daily headline snapshot." },
-    { "path": "/data/science.json", "format": "application/json", "description": "The daily science and space headline snapshot." },
-    { "path": "/data/quiz.json", "format": "application/json", "description": "The daily 30-question computer-science quiz pack." },
-    { "path": "/data/quiz-bank.json", "format": "application/json", "description": "The original local question bank used when the quiz API is unavailable." },
-    { "path": "/data/ai-course.json", "format": "application/json", "description": "The AI Lab course: 54 exercises with briefs, requirements and reference answers." },
-    { "path": "/data/lab-curriculum.json", "format": "application/json", "description": "The imported Code Lab curriculum." },
-    { "path": "/art/world-countries.json", "format": "application/json", "description": "Locally hosted country and territory outlines and flags." }
+    {
+      "path": "/data/course-index.json",
+      "format": "application/json",
+      "description": "All 21 courses with exercise IDs, titles, chapters, briefs and stable absolute exercise URLs, plus the quiz URL for each course."
+    },
+    {
+      "path": "/data/lab-curriculum.json",
+      "format": "application/json",
+      "description": "The Code Lab course: 172 exercises across 29 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/ai-course.json",
+      "format": "application/json",
+      "description": "The AI Lab course: 69 exercises across 7 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-ai-engineering.json",
+      "format": "application/json",
+      "description": "The AI Engineering Lab course: 211 exercises across 15 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/circuits-course.json",
+      "format": "application/json",
+      "description": "The Circuits & Signals course: 42 exercises across 13 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-networking.json",
+      "format": "application/json",
+      "description": "The Networking Lab course: 181 exercises across 14 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-support.json",
+      "format": "application/json",
+      "description": "The Device Support Lab course: 79 exercises across 10 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-sql.json",
+      "format": "application/json",
+      "description": "The SQL Lab course: 23 exercises across 3 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-typescript.json",
+      "format": "application/json",
+      "description": "The TypeScript Lab course: 36 exercises across 7 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-node.json",
+      "format": "application/json",
+      "description": "The Node.js Lab course: 266 exercises across 11 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-react.json",
+      "format": "application/json",
+      "description": "The React Lab course: 36 exercises across 12 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-django.json",
+      "format": "application/json",
+      "description": "The Django Lab course: 36 exercises across 12 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-devops.json",
+      "format": "application/json",
+      "description": "The DevOps Lab course: 543 exercises across 37 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-python.json",
+      "format": "application/json",
+      "description": "The Python & Data Lab course: 55 exercises across 15 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-mobile.json",
+      "format": "application/json",
+      "description": "The Mobile Lab course: 36 exercises across 5 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-php.json",
+      "format": "application/json",
+      "description": "The PHP Lab course: 36 exercises across 11 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-java.json",
+      "format": "application/json",
+      "description": "The Java & Kotlin Lab course: 36 exercises across 12 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-systems-c.json",
+      "format": "application/json",
+      "description": "The C & C++ Lab course: 36 exercises across 6 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-frontend.json",
+      "format": "application/json",
+      "description": "The Frontend Lab course: 36 exercises across 8 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-tooling.json",
+      "format": "application/json",
+      "description": "The Tooling Lab course: 36 exercises across 6 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-linux.json",
+      "format": "application/json",
+      "description": "The Linux Lab course: 128 exercises across 10 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/llms.txt",
+      "format": "text/plain",
+      "description": "A hand-written plain-text map of the site for language models."
+    },
+    {
+      "path": "/.well-known/agents.json",
+      "format": "application/json",
+      "description": "This file."
+    },
+    {
+      "path": "/sitemap.xml",
+      "format": "application/xml",
+      "description": "Canonical URL list."
+    },
+    {
+      "path": "/robots.txt",
+      "format": "text/plain",
+      "description": "Crawling policy."
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "format": "application/manifest+json",
+      "description": "Installable web app identity for the main site."
+    },
+    {
+      "path": "/ai-lab.webmanifest",
+      "format": "application/manifest+json",
+      "description": "Installable web app identity for the AI Lab, separate from the main site."
+    },
+    {
+      "path": "/data/news.json",
+      "format": "application/json",
+      "description": "The daily headline snapshot."
+    },
+    {
+      "path": "/data/science.json",
+      "format": "application/json",
+      "description": "The daily science and space headline snapshot."
+    },
+    {
+      "path": "/data/quiz.json",
+      "format": "application/json",
+      "description": "The daily 30-question computer-science quiz pack."
+    },
+    {
+      "path": "/data/quiz-bank.json",
+      "format": "application/json",
+      "description": "The original local question bank used when the quiz API is unavailable."
+    },
+    {
+      "path": "/art/world-countries.json",
+      "format": "application/json",
+      "description": "Locally hosted country and territory outlines and flags."
+    }
   ],
   "thirdPartyServices": [
-    { "host": "ipapi.co", "purpose": "Approximate city lookup from the visitor's IP address.", "when": "Weather widget, first choice." },
-    { "host": "freeipapi.com", "purpose": "Approximate city lookup from the visitor's IP address.", "when": "Weather widget, fallback when ipapi.co does not answer." },
-    { "host": "api.open-meteo.com", "purpose": "Current conditions, day/night state, sunrise and sunset.", "when": "Weather widget. Receives rounded one-decimal coordinates." },
-    { "host": "hacker-news.firebaseio.com", "purpose": "Community-ranked technology headlines.", "when": "Daily section." },
-    { "host": "api.spaceflightnewsapi.net", "purpose": "Science and space headlines.", "when": "Daily section." },
-    { "host": "dev.to", "purpose": "Fallback headlines for the tech and science feeds.", "when": "Daily section, only when a preferred provider is unreachable." },
-    { "host": "api.stackexchange.com", "purpose": "Public Stack Overflow question search.", "when": "Code Lab lookup button. Only the search words are sent." },
-    { "host": "cloudflare-dns.com", "purpose": "DNS-over-HTTPS resolution of a domain the visitor types.", "when": "Tools page DNS lookup, only on an explicit button press." },
-    { "host": "supabase.co", "purpose": "Published content and settings, optional usage metrics, authentication and private cloud saves.", "when": "Public editorial pages, opted-in metrics, and account operations." }
+    {
+      "host": "ipapi.co",
+      "purpose": "Approximate city lookup from the visitor's IP address.",
+      "when": "Weather widget, first choice."
+    },
+    {
+      "host": "freeipapi.com",
+      "purpose": "Approximate city lookup from the visitor's IP address.",
+      "when": "Weather widget, fallback when ipapi.co does not answer."
+    },
+    {
+      "host": "api.open-meteo.com",
+      "purpose": "Current conditions, day/night state, sunrise and sunset.",
+      "when": "Weather widget. Receives rounded one-decimal coordinates."
+    },
+    {
+      "host": "hacker-news.firebaseio.com",
+      "purpose": "Community-ranked technology headlines.",
+      "when": "Daily section."
+    },
+    {
+      "host": "api.spaceflightnewsapi.net",
+      "purpose": "Science and space headlines.",
+      "when": "Daily section."
+    },
+    {
+      "host": "dev.to",
+      "purpose": "Fallback headlines for the tech and science feeds.",
+      "when": "Daily section, only when a preferred provider is unreachable."
+    },
+    {
+      "host": "api.stackexchange.com",
+      "purpose": "Public Stack Overflow question search.",
+      "when": "Code Lab lookup button. Only the search words are sent."
+    },
+    {
+      "host": "cloudflare-dns.com",
+      "purpose": "DNS-over-HTTPS resolution of a domain the visitor types.",
+      "when": "Tools page DNS lookup, only on an explicit button press."
+    },
+    {
+      "host": "supabase.co",
+      "purpose": "Published content and settings, optional usage metrics, authentication and private cloud saves.",
+      "when": "Public editorial pages, opted-in metrics, and account operations."
+    }
   ],
   "content": {
     "writtenBy": "Maintained by the site owner with AI-assisted development",

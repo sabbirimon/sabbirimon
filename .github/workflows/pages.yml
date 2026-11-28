@@ -53,8 +53,17 @@ jobs:
           path.write_text(text)
           print(f'Offline cache: {version}')
           PY
+      - name: Build the search index over the course material
+        # The index is generated, not committed. Without this step the
+        # search page and the workbench search have nothing to read.
+        run: node scripts/build-search-index.mjs
       - name: Check the published course catalog matches the labs
         run: node scripts/course-catalog.mjs --check
+      - name: Check every precached file is on disk
+        # A name in the service worker that is not on disk used to kill
+        # the whole offline install. The worker is now tolerant of one
+        # miss, but a miss is still a bug worth failing the build on.
+        run: node scripts/check-precache.mjs
       - name: Test game and interaction models
         run: node --test tests/*.test.mjs
       - name: Version local scripts and styles for browsers and the CDN

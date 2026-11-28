@@ -1,0 +1,1219 @@
+{
+  "track": "react",
+  "source": "Original for this site, topic list from the w3schools reference",
+  "exercises": [
+    {
+      "id": "react-01-render-a-component",
+      "language": "tsx",
+      "chapter": "React · Components",
+      "title": "Render a component",
+      "xp": 15,
+      "brief": "A React component is a function that returns JSX. Write a function called Welcome that takes no arguments and returns a <h1> element holding the text \"Hello React\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Render a component\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "function",
+        "Welcome",
+        "return"
+      ],
+      "mustMatch": [
+        "function\\s+Welcome\\s*\\(",
+        "return\\s*\\(\\s*<h1"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "function": "the word function",
+        "Welcome": "the word Welcome",
+        "return": "the word return",
+        "function\\s+Welcome\\s*\\(": "the code that does the task",
+        "return\\s*\\(\\s*<h1": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-02-build-a-parent-and-child",
+      "language": "tsx",
+      "chapter": "React · Components",
+      "title": "Build a parent and child",
+      "xp": 20,
+      "brief": "A parent component places another component inside it. Write a function called Parent that returns a <div> containing a <Child /> element, and a function called Child that returns a <span> with the text \"Hi\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Build a parent and a child\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Parent",
+        "Child"
+      ],
+      "mustMatch": [
+        "function\\s+Parent\\s*\\(",
+        "function\\s+Child\\s*\\(",
+        "<Child\\s*/>"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Parent": "the word Parent",
+        "Child": "the word Child",
+        "function\\s+Parent\\s*\\(": "the code that does the task",
+        "function\\s+Child\\s*\\(": "the code that does the task",
+        "<Child\\s*/>": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-03-render-a-fragment",
+      "language": "tsx",
+      "chapter": "React · JSX",
+      "title": "Wrap without a DOM Node",
+      "xp": 20,
+      "brief": "A fragment lets a component return more than one element with no extra tag. Write a function called Pair that returns a fragment with a <h2> and a <p> inside it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Wrap without a DOM node\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Pair",
+        "Fragment"
+      ],
+      "mustMatch": [
+        "function\\s+Pair\\s*\\(",
+        "<>"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Pair": "the word Pair",
+        "Fragment": "the word Fragment",
+        "function\\s+Pair\\s*\\(": "the code that does the task",
+        "<>": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-04-send-values-with-props",
+      "language": "tsx",
+      "chapter": "React · Props",
+      "title": "Send values with props",
+      "xp": 20,
+      "brief": "Props are the values a parent hands to a child. Write a function called Badge that takes a prop called label and returns a <span> that shows the label value.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Send values with props\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "props",
+        "label"
+      ],
+      "mustMatch": [
+        "function\\s+Badge\\s*\\(",
+        "props\\.label"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "props": "the word props",
+        "label": "the word label",
+        "function\\s+Badge\\s*\\(": "the code that does the task",
+        "props\\.label": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-05-pass-props-down",
+      "language": "tsx",
+      "chapter": "React · Props",
+      "title": "Pass props down",
+      "xp": 20,
+      "brief": "A parent passes a value down by putting it on the child element. Write a function called Page that returns a <section> containing <Article title=\"Hello\" />, and a function called Article that returns an <h1> showing props.title.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Pass props down the tree\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Page",
+        "Article",
+        "props",
+        "title"
+      ],
+      "mustMatch": [
+        "function\\s+Page\\s*\\(",
+        "function\\s+Article\\s*\\(",
+        "<Article[^>]*title="
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Page": "the word Page",
+        "Article": "the word Article",
+        "props": "the word props",
+        "title": "the word title",
+        "function\\s+Page\\s*\\(": "the code that does the task",
+        "function\\s+Article\\s*\\(": "the code that does the task",
+        "<Article[^>]*title=": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-06-render-children",
+      "language": "tsx",
+      "chapter": "React · Props",
+      "title": "Render children",
+      "xp": 20,
+      "brief": "A wrapper component can render whatever markup sits between its opening and closing tags. Write a function called Card that takes a props argument and returns a <div> element that wraps props.children inside it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Render the children prop\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Card",
+        "props",
+        "children"
+      ],
+      "mustMatch": [
+        "function\\s+Card\\s*\\(",
+        "props\\.children"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Card": "the word Card",
+        "props": "the word props",
+        "children": "the word children",
+        "function\\s+Card\\s*\\(": "the code that does the task",
+        "props\\.children": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-07-hold-a-value-in-state",
+      "language": "tsx",
+      "chapter": "React · State",
+      "title": "Hold a value in useState",
+      "xp": 20,
+      "brief": "The useState hook gives a component a value it can change. Write a function called Counter that calls useState for count and setCount and returns a <p> showing the count.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Hold a value in state\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useState",
+        "count",
+        "setCount"
+      ],
+      "mustMatch": [
+        "function\\s+Counter\\s*\\(",
+        "const\\s*\\[\\s*count\\s*,\\s*setCount\\s*\\]\\s*=\\s*useState"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useState": "the word useState",
+        "count": "the word count",
+        "setCount": "the word setCount",
+        "function\\s+Counter\\s*\\(": "the code that does the task",
+        "const\\s*\\[\\s*count\\s*,\\s*setCount\\s*\\]\\s*=\\s*useState": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-08-update-state-from-the-old-value",
+      "language": "tsx",
+      "chapter": "React · State",
+      "title": "Update state from the old value",
+      "xp": 25,
+      "brief": "When the next value depends on the old one, pass a function to the setter. Write a function called Ticker that keeps a count in state and calls setCount with a function that adds one to the current count.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Update state from the old value\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useState",
+        "count",
+        "setCount"
+      ],
+      "mustMatch": [
+        "function\\s+Ticker\\s*\\(",
+        "setCount\\s*\\(\\s*\\(\\s*\\w+\\s*\\)\\s*=>"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useState": "the word useState",
+        "count": "the word count",
+        "setCount": "the word setCount",
+        "function\\s+Ticker\\s*\\(": "the code that does the task",
+        "setCount\\s*\\(\\s*\\(\\s*\\w+\\s*\\)\\s*=>": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-09-hold-two-values-in-state",
+      "language": "tsx",
+      "chapter": "React · State",
+      "title": "Hold two values in useState",
+      "xp": 20,
+      "brief": "One useState call can hold an object with two fields. Write a function called Form that keeps an object state called form with the fields name and email, and returns a <form>.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Hold two values in one state\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useState",
+        "form",
+        "name",
+        "email"
+      ],
+      "mustMatch": [
+        "function\\s+Form\\s*\\(",
+        "const\\s*\\[\\s*form\\s*,\\s*setForm\\s*\\]\\s*=\\s*useState",
+        "<form"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useState": "the word useState",
+        "form": "the word form",
+        "name": "the word name",
+        "email": "the word email",
+        "function\\s+Form\\s*\\(": "the code that does the task",
+        "const\\s*\\[\\s*form\\s*,\\s*setForm\\s*\\]\\s*=\\s*useState": "the code that does the task",
+        "<form": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-10-change-one-field-of-an-object",
+      "language": "tsx",
+      "chapter": "React · State",
+      "title": "Change one field of an object",
+      "xp": 25,
+      "brief": "Updating one field of an object state means spreading the old object first. Write a function called Form that keeps a form object in state and calls setForm with a spread of the current form and a new name.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Change one field of an object\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useState",
+        "form",
+        "setForm",
+        "name"
+      ],
+      "mustMatch": [
+        "function\\s+Form\\s*\\(",
+        "\\.\\.\\.form"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useState": "the word useState",
+        "form": "the word form",
+        "setForm": "the word setForm",
+        "name": "the word name",
+        "function\\s+Form\\s*\\(": "the code that does the task",
+        "\\.\\.\\.form": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-11-toggle-a-boolean-in-state",
+      "language": "tsx",
+      "chapter": "React · State",
+      "title": "Toggle a boolean in state",
+      "xp": 20,
+      "brief": "A boolean state flips between true and false. Write a function called Toggle that keeps an open boolean in state, gives a <button> an onClick handler that flips it, and renders the open value.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Toggle a boolean in state\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useState",
+        "open",
+        "onClick"
+      ],
+      "mustMatch": [
+        "function\\s+Toggle\\s*\\(",
+        "const\\s*\\[\\s*open\\s*,\\s*setOpen\\s*\\]\\s*=\\s*useState"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useState": "the word useState",
+        "open": "the word open",
+        "onClick": "the word onClick",
+        "function\\s+Toggle\\s*\\(": "the code that does the task",
+        "const\\s*\\[\\s*open\\s*,\\s*setOpen\\s*\\]\\s*=\\s*useState": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-12-change-state-on-a-click",
+      "language": "tsx",
+      "chapter": "React · Events",
+      "title": "Change state on a onClick",
+      "xp": 20,
+      "brief": "An onClick handler runs a function when a button is pressed. Write a function called Counter that keeps a count in state and gives a <button> an onClick handler that calls setCount.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Change state on a click\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useState",
+        "count",
+        "setCount",
+        "onClick"
+      ],
+      "mustMatch": [
+        "function\\s+Counter\\s*\\(",
+        "<button[^>]*onClick"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useState": "the word useState",
+        "count": "the word count",
+        "setCount": "the word setCount",
+        "onClick": "the word onClick",
+        "function\\s+Counter\\s*\\(": "the code that does the task",
+        "<button[^>]*onClick": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-13-handle-a-change-event",
+      "language": "tsx",
+      "chapter": "React · Forms",
+      "title": "Handle a change event",
+      "xp": 20,
+      "brief": "An input reports every keystroke through onChange. Write a function called Search that keeps a query string in state and gives an <input> an onChange handler that stores the event target value.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Handle a change event\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useState",
+        "query",
+        "onChange",
+        "input"
+      ],
+      "mustMatch": [
+        "function\\s+Search\\s*\\(",
+        "<input[^>]*onChange"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useState": "the word useState",
+        "query": "the word query",
+        "onChange": "the word onChange",
+        "input": "the word input",
+        "function\\s+Search\\s*\\(": "the code that does the task",
+        "<input[^>]*onChange": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-14-control-an-input-value",
+      "language": "tsx",
+      "chapter": "React · Forms",
+      "title": "Control an input value",
+      "xp": 20,
+      "brief": "A controlled input shows the state it is given. Write a function called Search that keeps a query string in state and gives an <input> a value attribute holding query.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Control an input value\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useState",
+        "query",
+        "value"
+      ],
+      "mustMatch": [
+        "function\\s+Search\\s*\\(",
+        "<input[^>]*value"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useState": "the word useState",
+        "query": "the word query",
+        "value": "the word value",
+        "function\\s+Search\\s*\\(": "the code that does the task",
+        "<input[^>]*value": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-15-submit-a-form",
+      "language": "tsx",
+      "chapter": "React · Forms",
+      "title": "Submit a form",
+      "xp": 25,
+      "brief": "A form can be handled without reloading the page. Write a function called Signup that keeps a email string in state, gives a <form> an onSubmit handler that calls preventDefault, and returns a <button> with a type of \"submit\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Submit a form\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useState",
+        "email",
+        "onSubmit",
+        "preventDefault"
+      ],
+      "mustMatch": [
+        "function\\s+Signup\\s*\\(",
+        "<form[^>]*onSubmit"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useState": "the word useState",
+        "email": "the word email",
+        "onSubmit": "the word onSubmit",
+        "preventDefault": "the word preventDefault",
+        "function\\s+Signup\\s*\\(": "the code that does the task",
+        "<form[^>]*onSubmit": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-16-render-conditionally",
+      "language": "tsx",
+      "chapter": "React · Conditional Rendering",
+      "title": "Render conditionally",
+      "xp": 20,
+      "brief": "A conditional expression picks what JSX shows. Write a function called Status that takes a prop called isActive and returns a <p> showing \"Active\" when isActive is true and \"Inactive\" otherwise.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Render one thing or the other\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "isActive",
+        "true",
+        "false"
+      ],
+      "mustMatch": [
+        "function\\s+Status\\s*\\(",
+        "isActive\\s*\\?"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "isActive": "the word isActive",
+        "true": "the word true",
+        "false": "the word false",
+        "function\\s+Status\\s*\\(": "the code that does the task",
+        "isActive\\s*\\?": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-17-render-nothing-when-empty",
+      "language": "tsx",
+      "chapter": "React · Conditional Rendering",
+      "title": "Render nothing when empty",
+      "xp": 20,
+      "brief": "Returning null renders no markup at all. Write a function called Empty that takes an array called items and returns null when items.length is zero, otherwise a <ul> of the items.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Render nothing when there is nothing\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "items",
+        "null"
+      ],
+      "mustMatch": [
+        "function\\s+Empty\\s*\\(",
+        "return\\s+null",
+        "items\\.length"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "items": "the word items",
+        "null": "the word null",
+        "function\\s+Empty\\s*\\(": "the code that does the task",
+        "return\\s+null": "the code that does the task",
+        "items\\.length": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-18-hide-a-part-with-a-logical-and",
+      "language": "tsx",
+      "chapter": "React · Conditional Rendering",
+      "title": "Hide a part with a logical and",
+      "xp": 25,
+      "brief": "The && operator hides a piece of JSX when the left side is false. Write a function called Notice that takes a prop called showNotice and renders a <p> only when showNotice is true.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Hide a part with a logical and\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "showNotice"
+      ],
+      "mustMatch": [
+        "function\\s+Notice\\s*\\(",
+        "&&"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "showNotice": "the word showNotice",
+        "function\\s+Notice\\s*\\(": "the code that does the task",
+        "&&": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-19-give-list-items-a-key",
+      "language": "tsx",
+      "chapter": "React · Lists",
+      "title": "Give list items a key",
+      "xp": 20,
+      "brief": "A key tells React which item is which. Write a function called Row that maps over an array called rows and gives each <li> a key built from the row id.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Give every list item a key\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "rows",
+        "map",
+        "key"
+      ],
+      "mustMatch": [
+        "function\\s+Row\\s*\\(",
+        "<li[^>]*key="
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "rows": "the word rows",
+        "map": "the word map",
+        "key": "the word key",
+        "function\\s+Row\\s*\\(": "the code that does the task",
+        "<li[^>]*key=": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-20-filter-a-list-before-mapping",
+      "language": "tsx",
+      "chapter": "React · Lists",
+      "title": "Filter a list before mapping",
+      "xp": 25,
+      "brief": "Filtering narrows a list down before it is rendered. Write a function called Active that maps over an array called tasks and renders only the ones whose done is false, giving each a key.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Filter a list before mapping\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "tasks",
+        "filter",
+        "map",
+        "key"
+      ],
+      "mustMatch": [
+        "function\\s+Active\\s*\\(",
+        "\\.filter\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "tasks": "the word tasks",
+        "filter": "the word filter",
+        "map": "the word map",
+        "key": "the word key",
+        "function\\s+Active\\s*\\(": "the code that does the task",
+        "\\.filter\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-21-sort-a-list-without-changing-the-original",
+      "language": "tsx",
+      "chapter": "React · Lists",
+      "title": "Sort a list without changing the original",
+      "xp": 25,
+      "brief": "Copy the array before sorting it, so the original stays as it was. Write a function called ByName that copies an array called people with the spread operator, sorts the copy by name, and maps over it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Sort a list without changing the original\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "people",
+        "sort",
+        "map"
+      ],
+      "mustMatch": [
+        "function\\s+ByName\\s*\\(",
+        "\\.\\.\\.people",
+        "\\.sort\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "people": "the word people",
+        "sort": "the word sort",
+        "map": "the word map",
+        "function\\s+ByName\\s*\\(": "the code that does the task",
+        "\\.\\.\\.people": "the code that does the task",
+        "\\.sort\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-22-run-an-effect-on-mount",
+      "language": "tsx",
+      "chapter": "React · Lifecycle",
+      "title": "Run an effect on mounted",
+      "xp": 20,
+      "brief": "A useEffect hook runs after the component is on the screen. Write a function called Clock that calls useEffect with a function that logs \"mounted\" and an empty dependency array.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Run an effect when the page loads\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useEffect",
+        "Clock"
+      ],
+      "mustMatch": [
+        "function\\s+Clock\\s*\\(",
+        "useEffect\\s*\\(\\s*\\(\\s*\\)\\s*=>",
+        "\\[\\s*\\]"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useEffect": "the word useEffect",
+        "Clock": "the word Clock",
+        "function\\s+Clock\\s*\\(": "the code that does the task",
+        "useEffect\\s*\\(\\s*\\(\\s*\\)\\s*=>": "the code that does the task",
+        "\\[\\s*\\]": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-23-clean-up-an-effect",
+      "language": "tsx",
+      "chapter": "React · Lifecycle",
+      "title": "Clean up an useEffect",
+      "xp": 25,
+      "brief": "An effect can return a function that tidies up. Write a function called Ticker that calls useEffect with a function that starts an interval and returns a function that clears that interval.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Clean up after an effect\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useEffect",
+        "interval"
+      ],
+      "mustMatch": [
+        "function\\s+Ticker\\s*\\(",
+        "setInterval",
+        "clearInterval"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useEffect": "the word useEffect",
+        "interval": "the word interval",
+        "function\\s+Ticker\\s*\\(": "the code that does the task",
+        "setInterval": "the code that does the task",
+        "clearInterval": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-24-run-an-effect-when-a-value-changes",
+      "language": "tsx",
+      "chapter": "React · Lifecycle",
+      "title": "Run an effect when a value changes",
+      "xp": 25,
+      "brief": "A dependency array says which values the effect watches. Write a function called DocumentTitle that keeps a title string in state, calls useEffect that sets document.title, and lists title in the dependency array.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Run an effect when a value changes\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useEffect",
+        "title",
+        "document"
+      ],
+      "mustMatch": [
+        "function\\s+DocumentTitle\\s*\\(",
+        "document\\.title",
+        "\\[\\s*title\\s*\\]"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useEffect": "the word useEffect",
+        "title": "the word title",
+        "document": "the word document",
+        "function\\s+DocumentTitle\\s*\\(": "the code that does the task",
+        "document\\.title": "the code that does the task",
+        "\\[\\s*title\\s*\\]": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-25-fetch-data-in-an-effect",
+      "language": "tsx",
+      "chapter": "React · Lifecycle",
+      "title": "Fetch data in an useEffect",
+      "xp": 25,
+      "brief": "Loading data usually means an effect and a state value to hold it. Write a function called Loader that keeps a data value in state and calls useEffect that fetches a list and stores it with setData.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Fetch data inside an effect\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useEffect",
+        "data",
+        "setData",
+        "fetch"
+      ],
+      "mustMatch": [
+        "function\\s+Loader\\s*\\(",
+        "fetch\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useEffect": "the word useEffect",
+        "data": "the word data",
+        "setData": "the word setData",
+        "fetch": "the word fetch",
+        "function\\s+Loader\\s*\\(": "the code that does the task",
+        "fetch\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-26-read-a-context-value",
+      "language": "tsx",
+      "chapter": "React · Hooks",
+      "title": "Read a context value",
+      "xp": 25,
+      "brief": "The useContext hook reads a value that a provider put into context. Write a function called ThemeLabel that calls useContext with a context called ThemeContext and returns a <p> showing the theme.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Read a value from context\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useContext",
+        "ThemeContext",
+        "theme"
+      ],
+      "mustMatch": [
+        "function\\s+ThemeLabel\\s*\\(",
+        "useContext\\s*\\(\\s*ThemeContext\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useContext": "the word useContext",
+        "ThemeContext": "the word ThemeContext",
+        "theme": "the word theme",
+        "function\\s+ThemeLabel\\s*\\(": "the code that does the task",
+        "useContext\\s*\\(\\s*ThemeContext\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-27-create-a-context",
+      "language": "tsx",
+      "chapter": "React · Hooks",
+      "title": "Create a createContext",
+      "xp": 25,
+      "brief": "Context is made with the createContext function and a starting value that any reader gets by default. Write a context called ThemeContext that is created with createContext and the string \"light\" as its starting value.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Create a context\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "createContext",
+        "ThemeContext",
+        "light"
+      ],
+      "mustMatch": [
+        "createContext\\s*\\(",
+        "ThemeContext"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "createContext": "the word createContext",
+        "ThemeContext": "the code that does the task",
+        "light": "the word light",
+        "createContext\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-28-reduce-state-with-a-reducer",
+      "language": "tsx",
+      "chapter": "React · Hooks",
+      "title": "Reduce state with a counterReducer",
+      "xp": 30,
+      "brief": "A reducer decides the next state from the current one. Write a function called counterReducer that takes a state and an action and returns the next state, and a function called Counter that uses useReducer with it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Reduce state with a reducer\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useReducer",
+        "state",
+        "action",
+        "Counter"
+      ],
+      "mustMatch": [
+        "function\\s+counterReducer\\s*\\(",
+        "useReducer\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useReducer": "the word useReducer",
+        "state": "the word state",
+        "action": "the word action",
+        "Counter": "the word Counter",
+        "function\\s+counterReducer\\s*\\(": "the code that does the task",
+        "useReducer\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-29-dispatch-an-action",
+      "language": "tsx",
+      "chapter": "React · Hooks",
+      "title": "Dispatch an action",
+      "xp": 25,
+      "brief": "A reducer changes state when it is sent an action. Write a function called Counter that calls useReducer and gives a <button> an onClick handler that dispatches an action with a type of \"increment\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Send an action to the reducer\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useReducer",
+        "dispatch",
+        "onClick",
+        "increment"
+      ],
+      "mustMatch": [
+        "function\\s+Counter\\s*\\(",
+        "dispatch\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useReducer": "the word useReducer",
+        "dispatch": "the word dispatch",
+        "onClick": "the word onClick",
+        "increment": "the word increment",
+        "function\\s+Counter\\s*\\(": "the code that does the task",
+        "dispatch\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-30-keep-a-value-in-a-ref",
+      "language": "tsx",
+      "chapter": "React · Hooks",
+      "title": "Keep a value in a useRef",
+      "xp": 25,
+      "brief": "A ref holds a value that changes without causing a re-render. Write a function called Input that calls useRef for an element called inputRef and gives the <input> a ref of inputRef.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Keep a value in a ref\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useRef",
+        "inputRef"
+      ],
+      "mustMatch": [
+        "function\\s+Input\\s*\\(",
+        "useRef\\s*\\(",
+        "ref=\\{inputRef\\}"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useRef": "the word useRef",
+        "inputRef": "the word inputRef",
+        "function\\s+Input\\s*\\(": "the code that does the task",
+        "useRef\\s*\\(": "the code that does the task",
+        "ref=\\{inputRef\\}": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-31-remember-a-calculated-value",
+      "language": "tsx",
+      "chapter": "React · Hooks",
+      "title": "Remember a calculated value",
+      "xp": 25,
+      "brief": "The useMemo hook keeps a calculated value until its inputs change. Write a function called Report that calls useMemo for a total built from a rows array and a price number, and returns a <p> showing the total.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Remember a calculated value\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useMemo",
+        "total",
+        "rows",
+        "price"
+      ],
+      "mustMatch": [
+        "function\\s+Report\\s*\\(",
+        "useMemo\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useMemo": "the word useMemo",
+        "total": "the word total",
+        "rows": "the word rows",
+        "price": "the word price",
+        "function\\s+Report\\s*\\(": "the code that does the task",
+        "useMemo\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-32-remember-a-handler",
+      "language": "tsx",
+      "chapter": "React · Hooks",
+      "title": "Remember a handler",
+      "xp": 25,
+      "brief": "The useCallback hook keeps the same function between renders. Write a function called Toolbar that calls useCallback for a handler called onSave and returns a <button> with an onClick of onSave.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Remember a handler between renders\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "useCallback",
+        "onSave",
+        "onClick"
+      ],
+      "mustMatch": [
+        "function\\s+Toolbar\\s*\\(",
+        "useCallback\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "useCallback": "the word useCallback",
+        "onSave": "the word onSave",
+        "onClick": "the word onClick",
+        "function\\s+Toolbar\\s*\\(": "the code that does the task",
+        "useCallback\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-33-style-a-component-inline",
+      "language": "tsx",
+      "chapter": "React · Styling",
+      "title": "Style a component inline",
+      "xp": 20,
+      "brief": "A style attribute takes an object of CSS values. Write a function called Box that returns a <div> whose style attribute sets the background colour to \"lightblue\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Style a component inline\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Box",
+        "style"
+      ],
+      "mustMatch": [
+        "function\\s+Box\\s*\\(",
+        "style=\\{\\{",
+        "backgroundColor"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Box": "the word Box",
+        "style": "the word style",
+        "function\\s+Box\\s*\\(": "the code that does the task",
+        "style=\\{\\{": "the code that does the task",
+        "backgroundColor": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-34-style-a-component-with-a-class",
+      "language": "tsx",
+      "chapter": "React · Styling",
+      "title": "Style a component with a className",
+      "xp": 20,
+      "brief": "React uses the className attribute where plain HTML uses class, so a stylesheet can target the element. Write a function called Alert that returns a <div> element with a className of \"alert\" on it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Style a component with a class name\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Alert",
+        "className"
+      ],
+      "mustMatch": [
+        "function\\s+Alert\\s*\\(",
+        "className="
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Alert": "the word Alert",
+        "className": "the word className",
+        "function\\s+Alert\\s*\\(": "the code that does the task",
+        "className=": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-35-lift-state-up-to-the-parent",
+      "language": "tsx",
+      "chapter": "React · State Management",
+      "title": "Lift state up to the parent",
+      "xp": 30,
+      "brief": "Two children that share a value need the state to live in their parent. Write a function called Parent that keeps a count in state, passes count and a setCount handler down as props, and renders two <Child /> elements.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Lift state up to the parent\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Parent",
+        "Child",
+        "count",
+        "setCount",
+        "props"
+      ],
+      "mustMatch": [
+        "function\\s+Parent\\s*\\(",
+        "function\\s+Child\\s*\\(",
+        "<Child[^>]*setCount="
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Parent": "the word Parent",
+        "Child": "the word Child",
+        "count": "the word count",
+        "setCount": "the word setCount",
+        "props": "the word props",
+        "function\\s+Parent\\s*\\(": "the code that does the task",
+        "function\\s+Child\\s*\\(": "the code that does the task",
+        "<Child[^>]*setCount=": "the code that does the task"
+      }
+    },
+    {
+      "id": "react-36-share-a-value-through-a-provider",
+      "language": "tsx",
+      "chapter": "React · State Management",
+      "title": "Share a value through a provider",
+      "xp": 30,
+      "brief": "A provider puts a value into context for the whole tree. Write a function called Provider that renders a <ThemeContext.Provider> element with the value prop set to \"dark\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Share a value through a provider\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Provider",
+        "ThemeContext",
+        "value"
+      ],
+      "mustMatch": [
+        "function\\s+Provider\\s*\\(",
+        "ThemeContext\\.Provider"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Provider": "the word Provider",
+        "ThemeContext": "the word ThemeContext",
+        "value": "the word value",
+        "function\\s+Provider\\s*\\(": "the code that does the task",
+        "ThemeContext\\.Provider": "the code that does the task"
+      }
+    }
+  ]
+}

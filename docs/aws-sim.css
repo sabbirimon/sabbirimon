@@ -1,0 +1,546 @@
+/* The AWS VPC simulator.
+ *
+ * The colours come from the site palette: a deep navy ground, a teal
+ * accent for what works and an amber for what is blocked. The canvas
+ * uses the same grid the rest of the site draws on.
+ */
+
+:root {
+  --aws-ground: #0b1420;
+  --aws-panel: #142339;
+  --aws-panel-2: #1b2e47;
+  --aws-line: #2c4560;
+  --aws-ink: #eaf3fb;
+  --aws-ink-soft: #b7cbdd;
+  --aws-ink-dim: #8aa3bb;
+  --aws-accent: #7ee0c4;
+  --aws-warn: #f0b45f;
+  --aws-bad: #f08a7a;
+  --aws-public: #4fb9e8;
+  --aws-private: #9b8ce0;
+  --aws-igw: #f0b45f;
+  --aws-nat: #7ee0c4;
+  --aws-peering: #e08ad2;
+}
+
+* { box-sizing: border-box; }
+
+body.aws-sim-page {
+  margin: 0;
+  color: var(--aws-ink);
+  background: var(--aws-ground);
+  font: 400 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: .7rem 1rem;
+  color: var(--aws-ground);
+  background: var(--aws-accent);
+  font-weight: 700;
+  z-index: 100;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+/* --- head --- */
+
+.aws-sim-head {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 1rem;
+}
+
+.aws-sim-crumb {
+  margin: 0 0 1rem;
+  color: var(--aws-ink-dim);
+  font-size: .9rem;
+}
+.aws-sim-crumb a { color: var(--aws-accent); }
+
+.aws-sim-head h1 {
+  margin: 0 0 .8rem;
+  font-size: clamp(1.7rem, 4.2vw, 2.7rem);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+
+.aws-sim-lede {
+  max-width: 52rem;
+  margin: 0 0 1rem;
+  color: var(--aws-ink-soft);
+  font-size: 1.05rem;
+}
+
+.aws-sim-callout {
+  max-width: 52rem;
+  margin: 0;
+  padding: .9rem 1.1rem;
+  color: var(--aws-ink-soft);
+  background: #17263b;
+  border: 1px solid var(--aws-line);
+  border-left: 4px solid var(--aws-warn);
+  border-radius: 6px;
+  font-size: .95rem;
+}
+.aws-sim-callout strong { color: var(--aws-warn); }
+.aws-sim-callout a { color: var(--aws-accent); }
+
+/* --- toolbar --- */
+
+.aws-sim-toolbar {
+  max-width: 74rem;
+  margin: 1.5rem auto 0;
+  padding: 0 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.aws-sim-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+
+.aws-sim-progress {
+  color: var(--aws-ink-dim);
+  font-size: .92rem;
+}
+
+.aws-btn {
+  padding: .55rem .95rem;
+  color: var(--aws-ground);
+  background: var(--aws-accent);
+  border: 1px solid var(--aws-accent);
+  border-radius: 5px;
+  font: 650 .92rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+  min-height: 40px;
+}
+.aws-btn:hover { filter: brightness(1.08); }
+.aws-btn:focus-visible { outline: 3px solid var(--aws-igw); outline-offset: 2px; }
+.aws-btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+.aws-btn-quiet {
+  color: var(--aws-ink-soft);
+  background: transparent;
+  border-color: var(--aws-line);
+}
+.aws-btn-wide { width: 100%; margin-top: .55rem; }
+
+/* --- layout --- */
+
+.aws-sim-layout {
+  max-width: 74rem;
+  margin: 1.25rem auto 0;
+  padding: 0 1.25rem;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1.55fr) minmax(19rem, .95fr);
+  align-items: start;
+}
+
+@media (max-width: 60rem) {
+  .aws-sim-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+.aws-sim-canvas-panel,
+.aws-sim-side,
+.aws-sim-tests,
+.aws-sim-cli,
+.aws-sim-emulators {
+  background: var(--aws-panel);
+  border: 1px solid var(--aws-line);
+  border-radius: 8px;
+}
+
+.aws-sim-canvas-panel { padding: 1.1rem; }
+.aws-sim-side { padding: .75rem; }
+.aws-sim-tests,
+.aws-sim-cli,
+.aws-sim-emulators { padding: 1.1rem; margin: 1.25rem auto 0; max-width: 74rem; }
+
+.aws-sim-h2 {
+  margin: 0 0 .5rem;
+  font-size: 1.15rem;
+  letter-spacing: .01em;
+}
+
+.aws-sim-hint {
+  margin: 0 0 1rem;
+  color: var(--aws-ink-dim);
+  font-size: .93rem;
+}
+
+.aws-sim-note {
+  margin: .6rem 0 0;
+  color: var(--aws-ink-dim);
+  font-size: .84rem;
+  line-height: 1.5;
+}
+
+/* --- canvas --- */
+
+.aws-sim-canvas {
+  min-height: 26rem;
+  border: 1px solid var(--aws-line);
+  border-radius: 6px;
+  background:
+    linear-gradient(180deg, rgba(126, 224, 196, .05), transparent 30%),
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(255, 255, 255, .035) 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, rgba(255, 255, 255, .035) 23px 24px),
+    #0d1928;
+  padding: .9rem;
+  overflow: auto;
+}
+
+.aws-canvas-empty {
+  margin: 4rem auto;
+  max-width: 26rem;
+  text-align: center;
+  color: var(--aws-ink-dim);
+  font-size: .95rem;
+}
+
+.aws-vpc {
+  border: 2px dashed var(--aws-line);
+  border-radius: 8px;
+  padding: .8rem;
+  margin-bottom: .9rem;
+  position: relative;
+}
+.aws-vpc-title {
+  font-size: .82rem;
+  color: var(--aws-ink-dim);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  margin-bottom: .6rem;
+}
+.aws-vpc-title code { color: var(--aws-accent); text-transform: none; letter-spacing: 0; }
+
+.aws-subnets {
+  display: grid;
+  gap: .7rem;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+
+.aws-subnet {
+  border: 1px solid var(--aws-line);
+  border-top: 3px solid var(--aws-private);
+  border-radius: 5px;
+  background: #101d2e;
+  padding: .55rem .65rem;
+  min-height: 5.4rem;
+}
+.aws-subnet[data-public="yes"] { border-top-color: var(--aws-public); }
+.aws-subnet[data-route="igw"] { border-top-color: var(--aws-public); }
+.aws-subnet[data-route="nat"] { border-top-color: var(--aws-nat); }
+
+.aws-subnet-name {
+  font-weight: 700;
+  font-size: .88rem;
+  display: flex;
+  justify-content: space-between;
+  gap: .4rem;
+  align-items: baseline;
+}
+.aws-subnet-tag {
+  font-size: .7rem;
+  font-weight: 600;
+  padding: .05rem .35rem;
+  border-radius: 3px;
+  color: var(--aws-ground);
+  background: var(--aws-private);
+  white-space: nowrap;
+}
+.aws-subnet[data-public="yes"] .aws-subnet-tag,
+.aws-subnet[data-route="igw"] .aws-subnet-tag { background: var(--aws-public); }
+.aws-subnet[data-route="nat"] .aws-subnet-tag { background: var(--aws-nat); }
+
+.aws-subnet-cidr {
+  display: block;
+  color: var(--aws-ink-dim);
+  font-size: .78rem;
+  margin-top: .2rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.aws-subnet-route {
+  display: block;
+  margin-top: .35rem;
+  font-size: .76rem;
+  color: var(--aws-ink-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.aws-instances { margin-top: .5rem; display: grid; gap: .3rem; }
+
+.aws-instance {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .78rem;
+  color: var(--aws-ink-soft);
+}
+.aws-instance-dot {
+  width: 9px; height: 9px;
+  border-radius: 2px;
+  background: var(--aws-accent);
+  flex: none;
+}
+.aws-instance[data-role="bastion"] .aws-instance-dot { background: var(--aws-igw); }
+.aws-instance[data-role="db"] .aws-instance-dot { background: var(--aws-private); }
+.aws-instance[data-role="app"] .aws-instance-dot { background: var(--aws-public); }
+.aws-instance code { color: var(--aws-ink); }
+
+.aws-gateways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .9rem 0;
+}
+
+.aws-gateway {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .4rem .65rem;
+  border: 1px solid var(--aws-line);
+  border-radius: 5px;
+  background: #101d2e;
+  font-size: .8rem;
+}
+.aws-gateway-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+.aws-gateway[data-kind="igw"] .aws-gateway-dot { background: var(--aws-igw); }
+.aws-gateway[data-kind="nat"] .aws-gateway-dot { background: var(--aws-nat); }
+.aws-gateway[data-kind="peering"] .aws-gateway-dot { background: var(--aws-peering); }
+.aws-gateway code { color: var(--aws-ink-dim); font-size: .74rem; }
+
+.aws-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .78rem;
+  color: var(--aws-ink-dim);
+}
+.aws-legend-swatch {
+  width: 11px; height: 11px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.aws-legend-public { background: var(--aws-public); }
+.aws-legend-private { background: var(--aws-private); }
+.aws-legend-igw { background: var(--aws-igw); }
+.aws-legend-nat { background: var(--aws-nat); }
+.aws-legend-vpc { background: var(--aws-line); }
+.aws-legend-peering { background: var(--aws-peering); }
+
+.aws-sim-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  margin-top: .8rem;
+}
+
+/* --- build panel --- */
+
+.aws-sim-panel {
+  border: 1px solid var(--aws-line);
+  border-radius: 6px;
+  margin-bottom: .6rem;
+  background: #101d2e;
+}
+.aws-sim-panel > summary {
+  padding: .65rem .8rem;
+  cursor: pointer;
+  font-weight: 650;
+  font-size: .93rem;
+  list-style: none;
+}
+.aws-sim-panel > summary::-webkit-details-marker { display: none; }
+.aws-sim-panel > summary::before {
+  content: "▸ ";
+  color: var(--aws-accent);
+}
+.aws-sim-panel[open] > summary::before { content: "▾ "; }
+.aws-sim-panel > summary:focus-visible { outline: 2px solid var(--aws-accent); outline-offset: -2px; }
+
+.aws-sim-panel-body { padding: 0 .8rem .8rem; }
+
+.aws-field {
+  display: block;
+  margin-bottom: .55rem;
+}
+.aws-field > span {
+  display: block;
+  font-size: .78rem;
+  color: var(--aws-ink-dim);
+  margin-bottom: .2rem;
+}
+.aws-field input,
+.aws-field select {
+  width: 100%;
+  padding: .45rem .55rem;
+  color: var(--aws-ink);
+  background: #0b1725;
+  border: 1px solid var(--aws-line);
+  border-radius: 4px;
+  font: 400 .88rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  min-height: 38px;
+}
+.aws-field input:focus-visible,
+.aws-field select:focus-visible {
+  outline: 2px solid var(--aws-accent);
+  outline-offset: 1px;
+}
+
+.aws-sim-check {
+  display: flex;
+  align-items: flex-start;
+  gap: .45rem;
+  margin: .3rem 0 .5rem;
+  font-size: .8rem;
+  color: var(--aws-ink-soft);
+}
+.aws-sim-check input { margin-top: .2rem; accent-color: var(--aws-accent); }
+
+/* --- traffic test --- */
+
+.aws-sim-test-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+.aws-sim-test-bar .aws-field { margin-bottom: 0; flex: 1 1 12rem; }
+.aws-sim-test-bar .aws-field input[type="number"] { max-width: 7rem; }
+
+.aws-sim-test-bar-extra {
+  padding-top: .9rem;
+  border-top: 1px dashed var(--aws-line);
+}
+.aws-sim-test-bar-extra .aws-field { flex: 0 1 14rem; }
+
+.aws-sim-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .5rem;
+}
+
+.aws-log-entry {
+  padding: .6rem .8rem;
+  border-radius: 5px;
+  border-left: 4px solid var(--aws-line);
+  background: #101d2e;
+  font-size: .88rem;
+}
+.aws-log-entry[data-result="allowed"] { border-left-color: var(--aws-accent); }
+.aws-log-entry[data-result="blocked"] { border-left-color: var(--aws-bad); }
+.aws-log-entry[data-result="info"] { border-left-color: var(--aws-igw); }
+
+.aws-log-head {
+  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  align-items: baseline;
+}
+.aws-log-entry[data-result="allowed"] .aws-log-head { color: var(--aws-accent); }
+.aws-log-entry[data-result="blocked"] .aws-log-head { color: var(--aws-bad); }
+.aws-log-entry[data-result="info"] .aws-log-head { color: var(--aws-igw); }
+
+.aws-log-steps {
+  margin: .4rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--aws-ink-soft);
+  font-size: .84rem;
+  display: grid;
+  gap: .2rem;
+}
+.aws-log-steps code { color: var(--aws-ink); font-size: .82rem; }
+
+/* --- cli --- */
+
+.aws-sim-cli-row {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+  align-items: start;
+}
+@media (max-width: 48rem) {
+  .aws-sim-cli-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+.aws-sim-code {
+  margin: 0;
+  padding: .9rem 1rem;
+  overflow: auto;
+  color: #d8e6f2;
+  background: #0a1420;
+  border: 1px solid var(--aws-line);
+  border-radius: 6px;
+  font: 400 .84rem/1.65 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre;
+}
+.aws-sim-code:focus-visible { outline: 2px solid var(--aws-accent); outline-offset: 2px; }
+
+/* The script for a full stack is long, so it scrolls rather than
+ * pushing the rest of the page down. */
+.aws-sim-cli-row .aws-sim-code {
+  max-height: 32rem;
+}
+
+/* --- emulators --- */
+
+.aws-sim-emulator {
+  padding: 1rem;
+  margin-bottom: .9rem;
+  background: #101d2e;
+  border: 1px solid var(--aws-line);
+  border-radius: 6px;
+}
+.aws-sim-emulator h3 {
+  margin: 0 0 .5rem;
+  font-size: 1.05rem;
+}
+.aws-sim-emulator p { margin: .5rem 0; color: var(--aws-ink-soft); font-size: .93rem; }
+.aws-sim-emulator code {
+  padding: .05rem .3rem;
+  background: #0a1420;
+  border-radius: 3px;
+  font-size: .86em;
+}
+.aws-sim-emulator a { color: var(--aws-accent); }
+.aws-sim-emulator .aws-sim-code { margin-top: .6rem; }
+
+/* --- foot --- */
+
+.aws-sim-foot {
+  max-width: 74rem;
+  margin: 2rem auto 0;
+  padding: 1.25rem;
+  color: var(--aws-ink-dim);
+  font-size: .88rem;
+  border-top: 1px solid var(--aws-line);
+}
+.aws-sim-foot a { color: var(--aws-accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .aws-log-entry { animation: aws-log-in .22s ease-out; }
+  @keyframes aws-log-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+}

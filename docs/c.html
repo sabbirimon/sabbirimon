@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>C & C++ Lab · IMON.world</title>
+  <meta name="description" content="Close to the machine. Pointers, memory, structs, the compiler and what the standard library gives you.">
+  <link rel="canonical" href="https://imon.com.bd/c.html">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="study-nav.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="lab-layout.css">
+  <link rel="stylesheet" href="ghostty.css">
+  <link rel="stylesheet" href="course-access.css">
+  <script type="module" src="track-lab.js"></script>
+  <script type="module" src="mastery.js"></script>
+  <script type="module" src="course-quiz.js"></script>
+</head>
+<body class="lab-page track-page" data-track="systems-c">
+<a class="lab-skip" href="#lab-work">Skip to the workbench</a>
+
+<header class="lab-topbar">
+  <a class="lab-brand" href="./">
+    <span class="lab-brand-mark" aria-hidden="true">I</span>
+    <span class="lab-brand-text" data-wordmark>IMON.WORLD</span>
+  </a>
+  <nav class="lab-topnav" aria-label="Learning">
+    <a href="./#learn">All labs</a>
+    <a href="courses.html">Course catalog</a>
+    <a href="progress.html">My progress</a>
+    <a data-track-exam data-track-exam-key="c" href="exams/?track=c">Practical exam</a>
+  </nav>
+  <button class="studio-control" type="button" data-lab-sound aria-pressed="false">Sound off</button>
+  <p class="lab-xp nes-pixel-badge"><span aria-hidden="true">★</span> <span data-lab-xp>0 XP</span></p>
+</header>
+
+<dialog class="lesson-dialog" aria-labelledby="lesson-library">
+  <form method="dialog"><button class="studio-control">Close</button></form>
+  <nav class="lab-rail" aria-label="Exercises">
+    <div class="lab-rail-head">
+      <h2 class="lab-rail-title" id="lesson-library">Lessons</h2>
+      <button type="button" class="lab-rail-filter" data-lab-preferred-only aria-pressed="false">Favourites only</button>
+    </div>
+    <p class="lab-rail-count" data-lab-preferred-count hidden></p>
+    <ol class="lab-rail-list" data-lab-rail></ol>
+  </nav>
+</dialog>
+
+<main class="lab-layout">
+  <section class="lab-lesson" aria-labelledby="lab-title">
+    <div class="lab-lesson-inner">
+      <article class="lab-brief">
+        <p class="lab-kicker" data-lab-brief-kicker>Chapter</p>
+        <h1 class="lab-title" id="lab-title" data-lab-title>Loading…</h1>
+        <p class="lab-lead" data-lab-brief></p>
+        <p class="lab-source" data-track-source hidden></p>
+        <nav class="track-switch" aria-label="Learning tracks" data-track-switch="systems-c"><a href="lab.html">Code</a><a href="ai-lab.html">AI</a><a href="ai-engineering.html">AI Engineering</a><a href="circuits.html">Circuits</a><a href="systems.html">Systems</a><a href="networking.html">Networking</a><a href="support.html">Device Support</a><a href="sql.html">SQL</a><a href="typescript.html">TypeScript</a><a href="node.html">Node.js</a><a href="react.html">React</a><a href="django.html">Django</a><a href="devops.html">DevOps</a><a href="python.html">Python</a><a href="mobile.html">Mobile</a><a href="php.html">PHP</a><a href="java.html">Java</a><a href="c.html" aria-current="page">C & C++</a><a href="frontend.html">Frontend</a><a href="tooling.html">Tooling</a><a href="linux.html">Linux</a><a href="exams/?track=c">Practical exam →</a></nav>
+        <div class="course-lock-host" data-lab-lock hidden></div>
+        <details class="study-chapter">
+          <summary>Study this chapter</summary>
+          <div class="lab-learn" data-lab-learn></div>
+        </details>
+        <div class="lab-instructions">
+          <h2 class="lab-instructions-title">Instructions</h2>
+          <ol class="lab-steps" data-lab-steps-code>
+            <li>Read the brief and study the chapter if you need to.</li>
+            <li>Write your answer in the editor.</li>
+            <li>Press <strong>Check answer</strong> when you are ready.</li>
+            <li>A wrong answer tells you what is missing and how to fix it.</li>
+          </ol>
+        </div>
+        <div class="lab-help">
+          <h2 class="lab-help-title">Help</h2>
+          <p data-lab-help-code>If you get stuck, press <strong>Reset</strong> to bring the starting code back, then work through it one step at a time.</p>
+          <p class="lab-help-note">Everything runs in your browser. Nothing you type is sent anywhere.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="lab-work" id="lab-work" aria-label="Workbench">
+    <div class="lab-work-top">
+      <div class="lab-tabs" role="tablist" aria-label="File" data-lab-tabs>
+        <button type="button" role="tab" class="lab-tab" data-lab-tab="js" aria-selected="true" tabindex="0">main.c</button>
+      </div>
+      <div class="lab-actions">
+        <button type="button" class="nes-button nes-button-blue lab-run" data-lab-run><span>Run</span></button>
+        <button type="button" class="nes-button nes-button-lime lab-check" data-lab-check><span>Check answer</span></button>
+        <button type="button" class="nes-button lab-reset" data-lab-reset><span>Reset</span></button>
+        <button type="button" class="studio-control lab-open" data-lab-open>Lessons</button>
+        <button type="button" class="studio-control lab-export" data-lab-export hidden>Export work</button>
+      </div>
+    </div>
+    <div class="lab-editor-pane">
+      <label class="lab-editor-label" for="lab-editor" data-lab-editor-label>main.c</label>
+      <textarea id="lab-editor" class="lab-editor" data-lab-editor spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off"></textarea>
+    </div>
+
+    <div class="lab-reward" data-lab-reward hidden aria-live="polite">
+      <div class="lab-reward-coins" data-lab-reward-coins aria-hidden="true"></div>
+      <p class="lab-reward-text" data-lab-reward-text></p>
+    </div>
+
+    <div class="lab-feedback" data-lab-feedback hidden>
+      <div class="lab-feedback-head">
+        <h2 class="lab-feedback-title">What went wrong</h2>
+        <span class="lab-feedback-where" data-lab-feedback-where></span>
+      </div>
+      <ul class="lab-feedback-list" data-lab-feedback-list></ul>
+      <div class="lab-feedback-fix">
+        <h3 class="lab-feedback-fix-title">How to fix it</h3>
+        <pre class="lab-feedback-code" data-lab-feedback-code><code></code></pre>
+      </div>
+    </div>
+
+    <div class="lab-output" data-lab-output role="status" aria-live="polite"></div>
+  </section>
+</main>
+
+<dialog class="lesson-dialog quiz-dialog" id="course-quiz" data-course-quiz="c" aria-labelledby="quiz-heading">
+  <div class="quiz-top"><h2 id="quiz-heading">Course quiz</h2><button class="studio-control" type="button" data-close-quiz>Close</button></div>
+  <p data-score></p><fieldset><legend tabindex="-1"></legend><div data-choices></div></fieldset>
+  <p role="status" aria-live="polite" class="quiz-feedback"></p>
+  <button type="button" class="nes-button nes-button-lime" data-grade>Check answer</button>
+</dialog>
+
+<script>
+  // The page is one template for every language track. The URL says which
+  // track it is, and the script fills in the rest.
+  (function () {
+    var track = 'systems-c';
+    document.documentElement.setAttribute('data-track', track);
+    var exam = document.querySelector('[data-track-exam]');
+    if (exam) exam.href = 'exams/?track=' + exam.dataset.trackExam;
+  })();
+</script>
+</body>
+</html>

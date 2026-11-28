@@ -3,9 +3,9 @@ export const levels = ['Foundation', 'Intermediate', 'Advanced'];
 const curriculum = {
   code: [
     ['Web fundamentals', ['Markup basics','Styling basics','Logic basics']],
-    ['HTML & accessible forms', ['HTML · Elements','HTML · Structure'], ['HTML · Forms','HTML · Semantic HTML'], ['HTML · Form engineering']],
-    ['CSS & layout', ['CSS · Selectors','CSS · Properties','CSS · Box Model'], ['CSS · Layout','CSS · Flexbox']],
-    ['JavaScript', ['JavaScript · The Basics']],
+    ['HTML & accessible forms', ['HTML · Elements','HTML · Structure'], ['HTML · Forms','HTML · Semantic HTML','HTML · Tables & media'], ['HTML · Form engineering']],
+    ['CSS & layout', ['CSS · Selectors','CSS · Properties','CSS · Box Model'], ['CSS · Layout','CSS · Flexbox','CSS · Grid']],
+    ['JavaScript', ['JavaScript · The Basics','JavaScript · Variables & types','JavaScript · Operators','JavaScript · Strings'], ['JavaScript · Arrays','JavaScript · Objects','JavaScript · Functions'], ['JavaScript · Conditions & loops','JavaScript · The DOM','JavaScript · Events','JavaScript · Timers & storage','JavaScript · Error handling']],
     ['Web projects', [], ['Challenges · Freeform']],
     ['Quiz & Q&A', [], ['JavaScript · Quiz']]
   ],
@@ -29,8 +29,110 @@ const curriculum = {
   ]
 };
 
+/**
+ * The modules for the tracks that read their own data file.
+ *
+ * The first band is the foundation, the second is the working material
+ * and the third is the advanced part. A chapter that is not listed here
+ * still browses: it lands in Additional studies until an editor assigns
+ * it a level.
+ */
+const trackModules = {
+  linux: [
+    ['Getting on the machine', ['Linux · What Linux is'], ['Linux · The shell']],
+    ['Files, users and packages', ['Linux · Files and permissions', 'Linux · Users and groups', 'Linux · Packages']],
+    ['Running services', ['Linux · Processes and services', 'Linux · Networking'], ['Linux · Storage', 'Linux · Staying safe', 'Linux · The shell in earnest']]
+  ],
+  networking: [
+    ['The protocol stack', ['Networking · The protocol stack', 'Networking · IP addressing']],
+    ['Routing and switching', ['Networking · Routing', 'Networking · Switching'], ['Networking · Network services']],
+    ['Securing the network', ['Networking · Security', 'Networking · Security · Security'], ['Networking · Wireless', 'Networking · Troubleshooting', 'Networking · IPv6', 'Networking · Packet Tracer and Wireshark', 'Networking · Containerlab']],
+    ['The cloud network', ['Networking · AWS VPC']]
+  ],
+  support: [
+    ['The toolkit', ['Device support · The toolkit', 'Device support · Booting and firmware']],
+    ['On the bench', ['Device support · Power and cooling', 'Device support · Storage and memory', 'Device support · Memory', 'Device support · Cabling and networking basics'], ['Device support · Displays and printers', 'Device support · Mobile and laptops']],
+    ['The diagnostic workflow', ['Device support · The tools on the bench'], ['Device support · The diagnostic workflow']]
+  ],
+  sql: [
+    ['Foundations', ['PostgreSQL']],
+    ['Working with data', ['MySQL']],
+    ['Advanced', ['Replication']]
+  ],
+  typescript: [
+    ['Foundations', ['TypeScript · Basics', 'TypeScript · Types']],
+    ['Working with types', ['TypeScript · Generics', 'TypeScript · Functions'], ['TypeScript · Classes', 'TypeScript · Modules']],
+    ['Advanced', ['TypeScript · Async']]
+  ],
+  node: [
+    ['Foundations', ['Node.js', 'Node.js · node_modules']],
+    ['Working on the server', ['Building an ORM', 'Building a web framework', 'Algorithms'], ['Full stack']],
+    ['Advanced', ['Go', 'Go · Docker-Go-Labs', 'Go · Framework Labs', 'Go · Go gRPC Labs', 'Go · VM-LaunchPad']]
+  ],
+  react: [
+    ['Foundations', ['React · Components', 'React · JSX', 'React · Props']],
+    ['Working with React', ['React · State', 'React · Events', 'React · Conditional Rendering', 'React · Lists'], ['React · Forms', 'React · Lifecycle', 'React · Hooks']],
+    ['Advanced', ['React · Styling', 'React · State Management']]
+  ],
+  django: [
+    ['Foundations', ['Django · Setup', 'Django · Apps', 'Django · Models']],
+    ['Working with Django', ['Django · ORM', 'Django · Views', 'Django · Templates', 'Django · URLs'], ['Django · Forms', 'Django · Middleware']],
+    ['Advanced', ['Django · Admin', 'Django · Testing', 'Django · REST framework']]
+  ],
+  devops: [
+    ['Foundations', ['Containers', 'Containers · Docker in Action', 'Containers · Docker Deep Dive']],
+    ['Working with delivery', ['CI/CD', 'Automation', 'Secrets', 'Infrastructure as code'], ['Orchestration', 'Kubernetes', 'Custom', 'Custom · Group01']],
+    ['Advanced', ['Kubernetes · old_labs', 'Kubernetes · Old Labs', 'Kubernetes · Configuration, Secrets & Runtime Settings', 'Kubernetes · Labels, Namespaces & Access Boundaries', 'Kubernetes · Scheduling & Workload Placement', 'Kubernetes · kubernetes Workload Fundamentals And Lifecycle', 'Custom · Docker', 'Custom · Kubernetes'], ['Observability', 'Observability · Distributed Log collecting', 'Observability · Grafana Git Sync', 'Observability · K8s-monitoring-grafana', 'Observability · Loki Labs', 'Observability · Prometheus Labs', 'Observability · Tempo for K8s', 'Networking', 'Operations', 'Operations · Container-snapshoot-labs', 'Cloud', 'Cloud · XGBoost', 'System design', 'System design · Design Problems', 'System design · Introduction', 'System design · Merkle tree file sync', 'Data services']]
+  ],
+  python: [
+    ['Foundations', ['Python · Basics', 'Python · Strings', 'Python · Booleans']],
+    ['Working with the language', ['Python · Conditionals', 'Python · Loops', 'Python · Lists', 'Python · Dictionaries'], ['Python · Functions', 'Python · Modules', 'Python · Classes and objects', 'Python · Files']],
+    ['Advanced', ['Data · NumPy', 'Data · pandas', 'Data · Matplotlib', 'gRPC']]
+  ],
+  mobile: [
+    ['Foundations', ['Mobile · Swift basics']],
+    ['Working with apps', ['Mobile · SwiftUI', 'Mobile · Android'], ['Mobile · Flutter']],
+    ['Advanced', ['Mobile · React Native']]
+  ],
+  php: [
+    ['Foundations', ['PHP · Basics', 'PHP · Control flow', 'PHP · Loops']],
+    ['Working with PHP', ['PHP · Arrays', 'PHP · Functions', 'PHP · Superglobals'], ['PHP · Sessions and cookies', 'PHP · Files', 'PHP · JSON and dates']],
+    ['Advanced', ['PHP · Databases', 'PHP · Object oriented PHP']]
+  ],
+  java: [
+    ['Foundations', ['Java · Basics', 'Java · Control flow', 'Java · Loops']],
+    ['Working with Java', ['Java · Arrays and lists', 'Java · Methods', 'Java · Classes', 'Java · Exceptions'], ['Java · Collections', 'Java · Strings', 'Java · Files']],
+    ['Advanced', ['Java · Generics', 'Kotlin · Basics']]
+  ],
+  'systems-c': [
+    ['Foundations', ['C · Basics']],
+    ['Working with C', ['C · Arrays and strings', 'C · Pointers']],
+    ['Advanced', ['C · Structs', 'C · Memory', 'C++ · Basics']]
+  ],
+  frontend: [
+    ['Foundations', ['Frontend · Modern CSS', 'Frontend · Forms']],
+    ['Working on the front end', ['Frontend · Sass', 'Frontend · Bootstrap', 'Frontend · Tailwind']],
+    ['Advanced', ['Frontend · jQuery', 'Frontend · Browser APIs', 'Frontend · Build tools']]
+  ],
+  tooling: [
+    ['Foundations', ['Tooling · The shell', 'Tooling · Version control']],
+    ['Working with code', ['Tooling · Regular expressions'], ['Tooling · Testing', 'bashTesting']],
+    ['Advanced', ['Tooling · Pipelines']]
+  ],
+  'ai-engineering': [
+    ['Training a model', ['AI engineering', 'AI engineering · Minitorch Labs']],
+    ['The MLOps pipeline', ['MLOps', 'MLOps · Airflow Labs', 'MLOps · Data Engineering'], ['MLOps · Docker For MlOps', 'MLOps · Docker and Containerization'], ['MLOps · MLOps Deployment Strategies', 'MLOps · MLflow Labs', 'LLMOps']],
+    ['Retrieval and the Claude API', ['Embeddings', 'Claude'], ['Claude Code', 'Claude architecture']],
+    ['Agents', ['Agents']]
+  ]
+};
+
 export function chapterPlacement(track, chapter) {
   for (const [module, ...bands] of curriculum[track] || []) {
+    const index = bands.findIndex(chapters => chapters.includes(chapter));
+    if (index >= 0) return {module, level:levels[index]};
+  }
+  for (const [module, ...bands] of trackModules[track] || []) {
     const index = bands.findIndex(chapters => chapters.includes(chapter));
     if (index >= 0) return {module, level:levels[index]};
   }
@@ -40,5 +142,20 @@ export function chapterPlacement(track, chapter) {
 
 export function courseModules(track, chapters) {
   const available = new Set(chapters.map(chapter => chapterPlacement(track, chapter).module));
-  return [...(curriculum[track] || []).map(([name]) => name), 'Additional studies'].filter(name => available.has(name));
+  const named = (curriculum[track] || []).map(([name]) => name)
+    .concat((trackModules[track] || []).map(([name]) => name));
+  return [...named, 'Additional studies'].filter(name => available.has(name));
+}
+
+/**
+ * The modules of a course, in the order the curriculum teaches them.
+ *
+ * Unlike `courseModules`, this does not depend on which chapters happen
+ * to be present. The gate uses it, because the order is what decides
+ * which module is the free one: the first module in the list is the one
+ * every reader gets.
+ */
+export function moduleOrder(track) {
+  return (curriculum[track] || []).map(([name]) => name)
+    .concat((trackModules[track] || []).map(([name]) => name));
 }

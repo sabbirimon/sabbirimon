@@ -1,10 +1,9 @@
 import {readLocalProgress} from './auth.js';
 import {playSound} from './audio.js';
-
-export const trackKeys = {code:'imon-lab-progress-v1',ai:'imon-ai-lab-v1',circuits:'imon-circuits-v1',systems:'imon-systems-v1'};
+import {courseProgress, solvedIds} from './progress-store.js';
 
 export function mastery(course, saved) {
-  const solved = new Set(Array.isArray(saved?.solved) ? saved.solved : []);
+  const solved = solvedIds(saved);
   const done = course.exercises.filter(e => solved.has(e.id)).length;
   const chapters = new Map();
   for (const exercise of course.exercises) {
@@ -29,7 +28,8 @@ export async function initMastery(root) {
   let previous;
   const title = panel.querySelector('strong'), note = panel.querySelector('p'), next = panel.querySelector('a');
   function render() {
-    const state = mastery(course,readLocalProgress()[trackKeys[course.id]]);
+    const blob = readLocalProgress();
+    const state = mastery(course,blob[courseProgress(blob,course.id).key]);
     title.textContent = 'Level ' + state.level + ' · ' + state.done + ' solved';
     const badge = state.badges.length ? ' Chapter badges: ' + state.badges.join(' · ') + '.' : '';
     note.textContent = (state.goal ? (state.goal-state.done) + ' more to reach level ' + (state.level+1) + '.' : 'Every exercise complete.') + badge;

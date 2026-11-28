@@ -82,6 +82,45 @@
   margin-bottom: 8px;
 }
 
+/* The exam objective sits beside the chapter name. It is small and
+   quiet, because it is a label and not part of the lesson title. */
+.lab-kicker-objective {
+  display: inline-block;
+  margin-left: .55rem;
+  padding: .12rem .45rem;
+  border: 1px solid var(--lab-rim-strong);
+  border-radius: .35rem;
+  background: var(--lab-panel);
+  color: var(--lab-gold);
+  font: 700 .72rem/1.5 var(--studio-mono, ui-monospace, monospace);
+  letter-spacing: .02em;
+  vertical-align: .1em;
+  white-space: nowrap;
+}
+
+/* The objective beside a lesson in the rail. */
+.lab-objective {
+  display: inline-block;
+  margin-left: .45rem;
+  padding: 0 .32rem;
+  border: 1px solid var(--lab-rim);
+  border-radius: .3rem;
+  color: var(--muted, #8fa3bd);
+  font: 650 .68rem/1.6 var(--studio-mono, ui-monospace, monospace);
+  white-space: nowrap;
+  vertical-align: .08em;
+}
+
+/* A chapter whose objectives moved between the two blueprints shows the
+   old and the new number, so the reader can see the change. */
+.lab-rail-objective {
+  display: block;
+  margin-top: .2rem;
+  color: var(--lab-gold);
+  font: 650 .72rem/1.5 var(--studio-mono, ui-monospace, monospace);
+  letter-spacing: .02em;
+}
+
 /* The rail scrolls under the pinned brief. It starts below it, so the
    first chapter heading is never hidden behind the brief. */
 .lab-rail {
@@ -142,10 +181,31 @@
 }
 
 /* The editor pane grows to fill the space the workbench has left, so
-   there is never a stretch of empty page below the code. */
+   there is never a stretch of empty page below the code.
+
+   The Code Lab puts the editor beside a live preview, so its pane is
+   two columns. A course track has no preview: it has a file name and
+   the editor. Without this the file name takes the first column and
+   the code sits in the second, half the width of the workbench. */
 .lab-editor-pane {
   flex: 1 1 auto;
   min-height: 300px;
+}
+
+.track-page .lab-editor-pane {
+  display: flex;
+  flex-direction: column;
+  grid-template-columns: none;
+}
+
+.track-page .lab-editor-label {
+  flex: none;
+}
+
+.track-page .lab-editor {
+  flex: 1 1 auto;
+  min-height: 0;
+  border-right: 0;
 }
 
 /* The quiz panel stands in for the editor pane, so it grows the same way
@@ -198,6 +258,20 @@
   line-height: 1.6;
   color: #cbd5e1;
   margin: 0 0 10px;
+}
+
+/* The notice sits above the rest of the material and says what is about
+   to change, so it is called out with a rule down its edge. */
+.lab-learn-notice {
+  border-left: 3px solid var(--lab-gold);
+  background: var(--lab-panel);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.lab-learn-block-notice {
+  margin: 0;
+  color: #f0e6cf;
 }
 
 .lab-learn-block-outcome {
@@ -257,6 +331,69 @@
   line-height: 1.6;
   color: #cbd5e1;
   margin: 0;
+}
+
+/* The tools a course needs, each with its own tutorial. */
+.lab-learn-tools {
+  display: grid;
+  gap: 10px;
+}
+
+.lab-learn-tool {
+  background: #0d1430;
+  border: 2px solid var(--lab-rim);
+  border-left: 3px solid var(--lab-blue);
+  padding: 13px 15px 14px;
+  min-width: 0;
+}
+
+.lab-learn-tool-title {
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #f8fafc;
+  margin: 0 0 6px;
+}
+
+.lab-learn-tool-purpose {
+  font-family: var(--body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #cbd5e1;
+  margin: 0 0 8px;
+}
+
+.lab-learn-tool-link {
+  display: inline-block;
+  font-family: var(--pixel);
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  color: #0d1430;
+  background: var(--lab-blue);
+  border: 2px solid var(--lab-blue);
+  padding: 5px 10px;
+  margin: 0 0 10px;
+  text-decoration: none;
+}
+
+.lab-learn-tool-link:hover,
+.lab-learn-tool-link:focus-visible {
+  background: transparent;
+  color: var(--lab-blue);
+}
+
+.lab-learn-tool-steps {
+  font-family: var(--body);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.lab-learn-tool-steps li {
+  margin: 0 0 4px;
 }
 
 .lab-learn-code {

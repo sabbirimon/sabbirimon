@@ -5,3 +5,11 @@ fieldset{border:1px solid #496581;margin:1rem 0;padding:1rem}input,textarea,sele
 body:not(.book) :is(button,.admin-cards a) {border-width:2px;border-radius:0;box-shadow:inset 0 2px #a3dacf25,3px 3px #080f1d}
 body:not(.book) .admin-cards a {font:400 1rem/1.45 Silkscreen,monospace;color:#ffe39c}
 body:not(.book) section {border-width:2px;box-shadow:4px 4px #080f1d}
+
+/* The editor sign-in panel. It is the first thing an editor sees when
+ * the page opens without a session, so it carries the note about which
+ * addresses are on the list. */
+#signin{max-width:42rem;margin-top:1.25rem}
+#signin h2{margin-top:0}
+#signin .admin-note{color:#a8bdd2;font-size:.9rem;border-left:3px solid #455871;padding-left:.8rem}
+#signin button{font:400 1rem/1.45 Silkscreen,monospace;color:#ffe39c}

@@ -1,0 +1,400 @@
+/* The Ghostty terminal look for the lab code window.
+   ---------------------------------------------------------------------------
+   The colours are taken from the ChallengerDeep theme, the one Ghostty ships
+   and the one the reference screenshot shows:
+
+     background      #1e1c31   the code pane
+     title bar       #1a1a1a   the bar with the traffic lights
+     sidebar         #000000   the file list down the left
+     foreground      #cbe1e7   ordinary text
+     comment         #7e8a96   grey, the dimmest thing on screen
+     keyword         #906cff   violet
+     string          #95ffa4   green
+     number          #ffb86c   orange
+     function        #65b2ff   blue
+     type            #63f2f1   cyan
+     cursor          #f92672   pink
+
+   The window is drawn with a border-radius and a shadow so it sits on the
+   page as a window rather than a box in a layout. */
+
+/* The window ------------------------------------------------------------- */
+
+.ghostty-window {
+  --ghostty-bg: #1e1c31;
+  --ghostty-title: #1a1a1a;
+  --ghostty-side: #000000;
+  --ghostty-fg: #cbe1e7;
+  --ghostty-dim: #7e8a96;
+  --ghostty-keyword: #906cff;
+  --ghostty-string: #95ffa4;
+  --ghostty-number: #ffb86c;
+  --ghostty-func: #65b2ff;
+  --ghostty-type: #63f2f1;
+  --ghostty-cursor: #f92672;
+  --ghostty-muted: #92a0ab;
+
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--ghostty-bg);
+  border: 1px solid #2c2a45;
+  border-radius: 12px;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* The pane the window sits in. The pane is a column, so the window takes
+   the room that is left under the buttons. */
+.lab-editor-pane:has(> .ghostty-window) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* The old file-name label is not needed: the window has its own title bar
+   and its own file line. */
+.lab-editor-pane:has(> .ghostty-window) > .lab-editor-label {
+  display: none;
+}
+
+/* The title bar ---------------------------------------------------------- */
+
+.ghostty-titlebar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: var(--ghostty-title);
+  border-bottom: 1px solid #000;
+}
+
+/* The three dots on the left, the way a macOS window has them. */
+.ghostty-lights {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+.ghostty-lights span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #3a3a3c;
+}
+
+.ghostty-lights span:nth-child(1) { background: #ff5f57; }
+.ghostty-lights span:nth-child(2) { background: #febc2e; }
+.ghostty-lights span:nth-child(3) { background: #28c840; }
+
+.ghostty-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+  font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbe1e7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ghostty-title .ghostty-ghost {
+  color: #cbe1e7;
+}
+
+/* The body: the sidebar of files, then the code ---------------------------- */
+
+.ghostty-body {
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 0;
+}
+
+/* The left rail, the way the theme preview lists its themes. */
+.ghostty-sidebar {
+  flex: none;
+  width: 168px;
+  padding: 10px 0;
+  background: var(--ghostty-side);
+  border-right: 1px solid #2c2a45;
+  overflow: auto;
+}
+
+.ghostty-sidebar-item {
+  display: block;
+  width: 100%;
+  padding: 3px 14px;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #cbe1e7;
+  cursor: pointer;
+}
+
+.ghostty-sidebar-item:hover {
+  background: #1a1a2e;
+}
+
+.ghostty-sidebar-item[aria-current='true'] {
+  background: #16213a;
+  color: #95ffa4;
+}
+
+/* The number of labs in the section, on the right of the name. */
+.ghostty-count {
+  float: right;
+  color: #525767;
+  font-size: 11px;
+}
+
+.ghostty-sidebar-item[aria-current='true'] .ghostty-count {
+  color: #3f8f5a;
+}
+
+.ghostty-sidebar-item .ghostty-arrow {
+  color: #28c840;
+  margin-right: 6px;
+}
+
+/* The code pane ----------------------------------------------------------- */
+
+.ghostty-code {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ghostty-bg);
+}
+
+/* The file name across the top of the code. */
+.ghostty-file {
+  flex: none;
+  padding: 7px 18px;
+  background: #26243f;
+  border-bottom: 1px solid #32304f;
+  font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: #cbe1e7;
+}
+
+.ghostty-file strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* The scroll area holding the line numbers and the code. */
+.ghostty-editor {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+/* The line numbers down the side. */
+.ghostty-gutter {
+  flex: none;
+  padding: 14px 0 14px 16px;
+  text-align: right;
+  font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #525767;
+  background: var(--ghostty-bg);
+  user-select: none;
+  white-space: pre;
+  overflow: hidden;
+}
+
+.ghostty-gutter span {
+  display: block;
+}
+
+/* The code itself. */
+.ghostty-source {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--ghostty-bg);
+  color: var(--ghostty-fg);
+  font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre;
+  overflow: visible;
+  tab-size: 2;
+}
+
+.ghostty-source code {
+  font: inherit;
+}
+
+/* The syntax colours. */
+.tok-comment { color: var(--ghostty-dim); font-style: italic; }
+.tok-keyword { color: var(--ghostty-keyword); }
+.tok-string  { color: var(--ghostty-string); }
+.tok-number  { color: var(--ghostty-number); }
+.tok-func    { color: var(--ghostty-func); }
+.tok-type    { color: var(--ghostty-type); }
+.tok-builtin { color: var(--ghostty-type); }
+.tok-flag    { color: var(--ghostty-number); }
+.tok-prompt  { color: var(--ghostty-muted); }
+.tok-ok      { color: #28c840; }
+.tok-err     { color: #ff5f57; }
+
+/* The prompt line at the bottom, the way Ghostty shows the shell state. */
+.ghostty-status {
+  flex: none;
+  padding: 8px 18px;
+  background: var(--ghostty-bg);
+  border-top: 1px solid #32304f;
+  font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ghostty-muted);
+}
+
+.ghostty-status .tok-keyword { color: var(--ghostty-keyword); }
+.ghostty-status .tok-func { color: var(--ghostty-func); }
+.ghostty-status .tok-type { color: var(--ghostty-type); }
+.ghostty-status .tok-ok { color: #28c840; }
+
+/* The blinking cursor at the end of the prompt. */
+.ghostty-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  vertical-align: text-bottom;
+  background: var(--ghostty-cursor);
+  animation: ghostty-blink 1.1s steps(1) infinite;
+}
+
+@keyframes ghostty-blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+/* The holder holds the painted code. It is moved sideways and down when
+   the learner scrolls the field, so the two stay lined up. */
+.ghostty-holder {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* The real editor, hidden behind the drawn one.
+   The learner types into a real textarea so the browser handles selection,
+   undo and spell-check the way it should. The painted view sits over it,
+   so what is on screen is the syntax-highlighted version of exactly what
+   is in the field.
+
+   The field is laid over the code area, not over the whole editor, so the
+   line numbers stay clear of it. Its padding and font match the painted
+   code exactly, so the caret lands on the right character. */
+
+.ghostty-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 14px 18px;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--ghostty-cursor);
+  font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  letter-spacing: normal;
+  white-space: pre;
+  overflow: hidden;
+  resize: none;
+  outline: none;
+  tab-size: 2;
+  z-index: 1;
+}
+
+.ghostty-input::selection {
+  background: rgba(122, 162, 247, 0.35);
+  color: transparent;
+}
+
+/* The painted code sits under the field. */
+.ghostty-holder .ghostty-source {
+  position: relative;
+  z-index: 0;
+}
+
+/* The Ghostty logo animation --------------------------------------------- */
+
+.lab-learn-terminal {
+  margin: 16px 0 4px;
+  border: 1px solid #2c2a45;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1e1c31;
+}
+
+.lab-learn-terminal-art {
+  margin: 0;
+  padding: 14px 8px;
+  background: #1e1c31;
+  color: #cbe1e7;
+  font-family: 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 6px;
+  line-height: 1.06;
+  text-align: center;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* The mascot's outline. */
+.ghostty-art-bold {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.lab-learn-terminal-caption {
+  margin: 0;
+  padding: 11px 16px;
+  background: #1a1a2e;
+  border-top: 1px solid #2c2a45;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #92a0ab;
+}
+
+.lab-learn-terminal-link {
+  color: #65b2ff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Narrow screens ---------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .ghostty-sidebar {
+    display: none;
+  }
+  .ghostty-title {
+    font-size: 12px;
+  }
+  .lab-learn-terminal-art {
+    font-size: 4.5px;
+  }
+}

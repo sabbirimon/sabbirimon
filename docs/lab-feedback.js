@@ -267,6 +267,56 @@ export function buildFeedback(buffers, result) {
 }
 
 /**
+ * Build the feedback for a language track.
+ *
+ * The Code Lab's feedback is about HTML, CSS and JavaScript, so it names
+ * tags and properties. A language track knows its own rules, so the
+ * feedback is built from those: the file the learner is editing, the
+ * line they are working on, and what is still missing, in words.
+ *
+ * Returns a plain object so it can be tested without a browser.
+ */
+export function buildTrackFeedback(source, result, options = {}) {
+  const file = options.file || 'solution.js';
+  const lines = String(source || '').split('\n');
+  // The place the learner is working is the first line that is neither
+  // empty nor only a comment.
+  const meaningful = lines.findIndex(line => {
+    const trimmed = line.trim();
+    if (!trimmed) return false;
+    if (trimmed.startsWith('#') || trimmed.startsWith('//') || trimmed.startsWith('/*') || trimmed.startsWith('--')) return false;
+    return true;
+  });
+  const line = meaningful >= 0 ? meaningful + 1 : 1;
+  const where = {
+    language: options.language || 'python',
+    file,
+    line,
+    total: lines.length,
+    text: lines[line - 1] ?? '',
+    excerpt: lines.slice(Math.max(0, line - 2), line + 1).join('\n')
+  };
+  const problems = [];
+  problems.push({
+    title: result?.message || 'The answer did not match what the exercise asked for.',
+    detail: `The check runs on ${file}, which is where the answer has to change.`
+  });
+  if (result?.hint) {
+    problems.push({
+      title: 'What the checker is looking for',
+      detail: result.hint
+    });
+  }
+  return {
+    ok: false,
+    where,
+    problems,
+    fix: fixExample(result),
+    headline: result?.message || 'Not quite yet.'
+  };
+}
+
+/**
  * Fill the feedback panel.
  *
  * Every DOM access happens here, so the helpers above stay pure.

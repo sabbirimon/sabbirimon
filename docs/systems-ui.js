@@ -1,12 +1,16 @@
 import {showTopicCheck} from './topic-check.js';
 import {chapterPlacement,courseModules,levels} from './learning-modules.js';
 import {scenarios} from './systems-models.js';
+import {initSystemsChapters} from './systems-chapters-ui.js';
 import {scheduleProgressSync} from './auth.js';
 import {playSound} from './audio.js';
 const $ = selector => document.querySelector(selector);
 const select = $('#scenario'), range = $('#setting'), number = $('#setting-number'), answer = $('#prediction'), feedback = $('#feedback');
 const moduleSelect = $('#system-module'), levelSelect = $('#system-level');
 const placements = new Map(scenarios.map(item=>[item.id,chapterPlacement('systems',item.chapter)]));
+// The chapter material is loaded alongside the workbench, so the study
+// panel can be filled in whenever the learner changes scenario.
+const chapters = initSystemsChapters(document);
 for (const name of courseModules('systems',scenarios.map(item=>item.chapter))) moduleSelect.add(new Option(name,name));
 for (const level of levels) levelSelect.add(new Option(level,level));
 
@@ -66,6 +70,11 @@ function open(id) {
   $('#brief').textContent = scenario.brief;
   $('#study').textContent = scenario.study;
   $('#formula').textContent = scenario.formula;
+  // The full chapter material is drawn for the chapter this scenario
+  // belongs to, so the learner can read the notes and the charts
+  // alongside the model.
+  $('#systems-study-chapter').textContent = '· ' + scenario.chapter;
+  chapters.render(scenario.chapter);
   $('#control').textContent = scenario.control;
   $('#legend').textContent = scenario.legend;
   $('#target').textContent = 'Set the control to ' + scenario.target + ', then predict the result in ' + scenario.unit + '.';

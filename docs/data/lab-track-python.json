@@ -1,0 +1,1728 @@
+{
+  "track": "python",
+  "source": "Original for this site, topic list from the w3schools reference",
+  "exercises": [
+    {
+      "id": "grpcpy-001-understanding-grpc-fundamentals",
+      "language": "bash",
+      "chapter": "gRPC",
+      "xp": 20,
+      "brief": "Welcome to your first gRPC lab! In this lab, you'll learn the fundamental concepts of gRPC (Google Remote Procedure Call) and build your very first gRPC service using Python. gRPC is a modern, high-performance RPC framework that uses Protocol Buffers as its serialization format and HTTP/2 for transport.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Understanding gRPC Fundamentals\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "result",
+        "add2",
+        "Client",
+        "Application",
+        "gRPC",
+        "Stub"
+      ],
+      "mustMatch": [
+        "result\\s+=\\s+add\\(2,\\s+3\\)",
+        "result\\s+=\\s+add\\(2,\\s+3\\)",
+        "Client\\s+Application\\s+←→\\s+gRPC\\s+Client\\s+Stub\\s+←→\\s+HTTP/2\\s+Transport\\s+←→\\s+gRPC\\s+Server\\s+Stub\\s+←→\\s+Server\\s+Application"
+      ],
+      "origin": "Adapted from the IMON Labs collection, gRPC Labs (Python)",
+      "source": "imon-labs#grpc-labs-python",
+      "says": {
+        "result\\s+=\\s+add\\(2,\\s+3\\)": "the command that does the task",
+        "Client\\s+Application\\s+←→\\s+gRPC\\s+Client\\s+Stub\\s+←→\\s+HTTP/2\\s+Transport\\s+←→\\s+gRPC\\s+Server\\s+Stub\\s+←→\\s+Server\\s+Application": "the command that does the task"
+      },
+      "title": "Understanding grpc fundamentals"
+    },
+    {
+      "id": "grpcpy-002-protocol-buffers-deep-dive-with-complex-",
+      "language": "bash",
+      "chapter": "gRPC",
+      "xp": 20,
+      "brief": "In Lab 1, you built a simple calculator service using basic Protocol Buffer messages. Now we'll explore the full power of Protocol Buffers by creating complex data structures and building a comprehensive user management system.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Protocol Buffers Deep Dive with Complex Services\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "message",
+        "User",
+        "int32",
+        "important",
+        "field",
+        "uses"
+      ],
+      "mustMatch": [
+        "message\\s+User\\s+\\{",
+        "int32\\s+id\\s+=\\s+1;\\s+//\\s+Most\\s+important\\s+field,\\s+uses\\s+1\\s+byte",
+        "string\\s+name\\s+=\\s+2;\\s+//\\s+Second\\s+most\\s+important"
+      ],
+      "origin": "Adapted from the IMON Labs collection, gRPC Labs (Python)",
+      "source": "imon-labs#grpc-labs-python",
+      "says": {
+        "message\\s+User\\s+\\{": "the command that does the task",
+        "int32\\s+id\\s+=\\s+1;\\s+//\\s+Most\\s+important\\s+field,\\s+uses\\s+1\\s+byte": "the command that does the task",
+        "string\\s+name\\s+=\\s+2;\\s+//\\s+Second\\s+most\\s+important": "the command that does the task"
+      },
+      "title": "Protocol buffers deep dive with complex"
+    },
+    {
+      "id": "grpcpy-003-grpc-streaming-patterns",
+      "language": "bash",
+      "chapter": "gRPC",
+      "xp": 20,
+      "brief": "In Labs 1 and 2, you learned gRPC fundamentals and complex data structures using simple request-response patterns. Now you'll explore three of gRPC's four streaming capabilities: unary RPC, server streaming, and client streaming.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# gRPC Streaming Patterns\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "lab03/",
+        "syntax",
+        "proto3",
+        "package",
+        "calculator;",
+        "Unary"
+      ],
+      "mustMatch": [
+        "lab03/",
+        "syntax\\s+=\\s+\"proto3\";",
+        "package\\s+calculator;"
+      ],
+      "origin": "Adapted from the IMON Labs collection, gRPC Labs (Python)",
+      "source": "imon-labs#grpc-labs-python",
+      "says": {
+        "lab03/": "the command that does the task",
+        "syntax\\s+=\\s+\"proto3\";": "the command that does the task",
+        "package\\s+calculator;": "the command that does the task"
+      },
+      "title": "Grpc streaming patterns"
+    },
+    {
+      "id": "grpcpy-004-grpc-bidirectional-streaming",
+      "language": "bash",
+      "chapter": "gRPC",
+      "xp": 20,
+      "brief": "In Lab 3, you mastered the first three gRPC streaming patterns: unary RPC, server streaming, and client streaming. Now you'll tackle the most sophisticated pattern: bidirectional streaming, which combines elements from both client and server streaming to enable true real-time, interactive communication.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# gRPC Bidirectional Streaming\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "lab04/",
+        "syntax",
+        "proto3",
+        "package",
+        "chat;",
+        "Bidirectional"
+      ],
+      "mustMatch": [
+        "lab04/",
+        "syntax\\s+=\\s+\"proto3\";",
+        "package\\s+chat;"
+      ],
+      "origin": "Adapted from the IMON Labs collection, gRPC Labs (Python)",
+      "source": "imon-labs#grpc-labs-python",
+      "says": {
+        "lab04/": "the command that does the task",
+        "syntax\\s+=\\s+\"proto3\";": "the command that does the task",
+        "package\\s+chat;": "the command that does the task"
+      },
+      "title": "Grpc bidirectional streaming"
+    },
+    {
+      "id": "grpcpy-005-understanding-buf-with-grpc-service",
+      "language": "bash",
+      "chapter": "gRPC",
+      "xp": 20,
+      "brief": "This lab provides hands-on experience with building a gRPC service in Python using Buf, a modern tool that revolutionizes Protocol Buffer management. You'll learn how to define services, generate code efficiently, and implement a functional client-server application with real-world features. By the end of this lab, you'll understand how Buf transforms the traditionally complex gRPC development workflow into a streamlined, maintainable process.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Understanding Buf with gRPC service\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "Create",
+        "project",
+        "root",
+        "directory",
+        "structure",
+        "mkdir"
+      ],
+      "mustMatch": [
+        "Create\\s+project\\s+root\\s+and\\s+directory\\s+structure",
+        "mkdir\\s+grpc-task-manager",
+        "cd\\s+grpc-task-manager"
+      ],
+      "origin": "Adapted from the IMON Labs collection, gRPC Labs (Python)",
+      "source": "imon-labs#grpc-labs-python",
+      "says": {
+        "Create\\s+project\\s+root\\s+and\\s+directory\\s+structure": "the command that does the task",
+        "mkdir\\s+grpc-task-manager": "the command that does the task",
+        "cd\\s+grpc-task-manager": "the command that does the task"
+      },
+      "title": "Understanding buf with grpc Services"
+    },
+    {
+      "id": "py-01-hello-world",
+      "language": "python",
+      "chapter": "Python · Basics",
+      "title": "Print your first line",
+      "xp": 15,
+      "brief": "A Python program prints with the print function. Write a statement that prints the text \"Hello World\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Print your first line\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "print",
+        "Hello World"
+      ],
+      "mustMatch": [
+        "print\\s*\\(\\s*[\"']Hello World[\"']"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "print": "the word print",
+        "Hello World": "the word Hello World",
+        "print\\s*\\(\\s*[\"']Hello World[\"']": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-02-variables",
+      "language": "python",
+      "chapter": "Python · Basics",
+      "title": "Hold a value in a variable",
+      "xp": 15,
+      "brief": "A variable holds a value and its name is written plainly. Assign the string \"Hello\" to a variable named name and print it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Hold a value in a variable\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "name",
+        "print"
+      ],
+      "mustMatch": [
+        "name\\s*=\\s*[\"']Hello[\"']"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "name": "the word name",
+        "print": "the word print",
+        "name\\s*=\\s*[\"']Hello[\"']": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-03-numbers",
+      "language": "python",
+      "chapter": "Python · Basics",
+      "title": "Python Numbers",
+      "xp": 15,
+      "brief": "Python does arithmetic directly. Write a statement that adds 10 and 5 and prints the result.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Work with numbers\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "print"
+      ],
+      "mustMatch": [
+        "10\\s*\\+\\s*5"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "print": "the word print",
+        "10\\s*\\+\\s*5": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-04-float",
+      "language": "python",
+      "chapter": "Python · Basics",
+      "title": "Use a decimal number",
+      "xp": 15,
+      "brief": "A number with a decimal point is a float. Assign the value 2.5 to a variable named price and print it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Use a decimal number\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "price",
+        "print"
+      ],
+      "mustMatch": [
+        "price\\s*=\\s*2\\.5"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "price": "the word price",
+        "print": "the word print",
+        "price\\s*=\\s*2\\.5": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-05-multiple-assignment",
+      "language": "python",
+      "chapter": "Python · Basics",
+      "title": "Give several names at once",
+      "xp": 15,
+      "brief": "One line can give values to several names. Assign 1 to x and 2 to y in a single statement using the comma form.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Give several names at once\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "x",
+        "y"
+      ],
+      "mustMatch": [
+        "x\\s*,\\s*y\\s*=\\s*1\\s*,\\s*2"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "x": "the word x",
+        "y": "the word y",
+        "x\\s*,\\s*y\\s*=\\s*1\\s*,\\s*2": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-06-strings",
+      "language": "python",
+      "chapter": "Python · Strings",
+      "title": "Python Strings",
+      "xp": 20,
+      "brief": "A string is written between quotes. Assign the text \"Python\" to a variable named language and print its length with len.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Work with strings\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "language",
+        "len",
+        "print"
+      ],
+      "mustMatch": [
+        "language\\s*=\\s*[\"']Python[\"']",
+        "len\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "language": "the word language",
+        "len": "the word len",
+        "print": "the word print",
+        "language\\s*=\\s*[\"']Python[\"']": "the code that does the task",
+        "len\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-07-string-index",
+      "language": "python",
+      "chapter": "Python · Strings",
+      "title": "String index",
+      "xp": 20,
+      "brief": "The first character of a string is at index 0. Assign the text \"Python\" to word and print the character at index 0 with word[0].",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Take a character from a string\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "word",
+        "print"
+      ],
+      "mustMatch": [
+        "word\\s*\\[\\s*0\\s*\\]"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "word": "the word word",
+        "print": "the word print",
+        "word\\s*\\[\\s*0\\s*\\]": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-08-string-slice",
+      "language": "python",
+      "chapter": "Python · Strings",
+      "title": "String slice",
+      "xp": 20,
+      "brief": "A slice takes a range out of a string. Assign the text \"Python\" to word and print the first three characters with word[0:3].",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Cut a piece out of a string\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "word",
+        "print"
+      ],
+      "mustMatch": [
+        "word\\s*\\[\\s*0\\s*:\\s*3\\s*\\]"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "word": "the word word",
+        "print": "the word print",
+        "word\\s*\\[\\s*0\\s*:\\s*3\\s*\\]": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-09-string-methods",
+      "language": "python",
+      "chapter": "Python · Strings",
+      "title": "String methods",
+      "xp": 20,
+      "brief": "A string carries its own methods. Assign the text \"python\" to word and print it in capitals with word.upper().",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Use the string methods\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "word",
+        "upper",
+        "print"
+      ],
+      "mustMatch": [
+        "word\\.upper\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "word": "the word word",
+        "upper": "the word upper",
+        "print": "the word print",
+        "word\\.upper\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-10-fstring",
+      "language": "python",
+      "chapter": "Python · Strings",
+      "title": "Put a value inside a string",
+      "xp": 20,
+      "brief": "An f-string lets a value sit inside the text. Assign the name \"Sara\" to name and print f\"Hello, {name}\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Put a value inside a string\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "name"
+      ],
+      "mustMatch": [
+        "f[\"'][^\"']*\\{name\\}[^\"']*[\"']"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "name": "the word name",
+        "f[\"'][^\"']*\\{name\\}[^\"']*[\"']": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-11-boolean",
+      "language": "python",
+      "chapter": "Python · Booleans",
+      "title": "Hold a yes or no",
+      "xp": 15,
+      "brief": "A boolean is True or False. Assign True to a variable named is_ready and print it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Hold a yes or no\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "is_ready",
+        "True",
+        "print"
+      ],
+      "mustMatch": [
+        "is_ready\\s*=\\s*True"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "is_ready": "the word is_ready",
+        "True": "the word True",
+        "print": "the word print",
+        "is_ready\\s*=\\s*True": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-12-comparison",
+      "language": "python",
+      "chapter": "Python · Booleans",
+      "title": "Compare two values",
+      "xp": 20,
+      "brief": "A comparison gives a boolean. Write an expression that is True when the variable age is at least 18, and print it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Compare two values\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "age",
+        "True"
+      ],
+      "mustMatch": [
+        "age\\s*>=\\s*18"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "age": "the word age",
+        "True": "the word True",
+        "age\\s*>=\\s*18": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-13-if-statement",
+      "language": "python",
+      "chapter": "Python · Conditionals",
+      "title": "Branch on a condition",
+      "xp": 20,
+      "brief": "An if runs its block only when the condition holds. Write an if that prints \"Adult\" when age is at least 18.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Branch on a condition\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "if",
+        "age",
+        "Adult"
+      ],
+      "mustMatch": [
+        "if\\s+\\w+\\s*>=\\s*18"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "if": "the word if",
+        "age": "the word age",
+        "Adult": "the word Adult",
+        "if\\s+\\w+\\s*>=\\s*18": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-14-elif",
+      "language": "python",
+      "chapter": "Python · Conditionals",
+      "title": "Chain the conditions",
+      "xp": 20,
+      "brief": "An elif is checked when the first condition failed. Write an if and elif that print \"Child\" under 13 and \"Teen\" under 18.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Chain the conditions\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "if",
+        "elif"
+      ],
+      "mustMatch": [
+        "elif\\s+\\w+"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "if": "the word if",
+        "elif": "the word elif",
+        "elif\\s+\\w+": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-15-else",
+      "language": "python",
+      "chapter": "Python · Conditionals",
+      "title": "Add the other branch",
+      "xp": 20,
+      "brief": "An else runs when nothing above matched. Write an if and elif for the age checks and an else that prints \"Adult\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Add the other branch\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "if",
+        "elif",
+        "else",
+        "Adult"
+      ],
+      "mustMatch": [
+        "else\\s*:"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "if": "the word if",
+        "elif": "the word elif",
+        "else": "the word else",
+        "Adult": "the word Adult",
+        "else\\s*:": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-16-ternary",
+      "language": "python",
+      "chapter": "Python · Conditionals",
+      "title": "Write a conditional expression",
+      "xp": 25,
+      "brief": "A conditional expression picks one of two values. Write an expression that gives \"yes\" when n is even and \"no\" otherwise, using the % operator.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write a conditional expression\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "n",
+        "yes",
+        "no"
+      ],
+      "mustMatch": [
+        "[\"']yes[\"']\\s+if\\s+.*%\\s*2\\s*==\\s*0\\s+else\\s+[\"']no[\"']"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "n": "the word n",
+        "yes": "the word yes",
+        "no": "the word no",
+        "[\"']yes[\"']\\s+if\\s+.*%\\s*2\\s*==\\s*0\\s+else\\s+[\"']no[\"']": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-17-while-loop",
+      "language": "python",
+      "chapter": "Python · Loops",
+      "title": "While loop",
+      "xp": 20,
+      "brief": "A while loop runs as long as its condition holds. Write a loop that counts an i from 1 up to 5 and prints each number.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Repeat with a while loop\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "while",
+        "i"
+      ],
+      "mustMatch": [
+        "while\\s+\\w+\\s*<\\s*"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "while": "the word while",
+        "i": "the word i",
+        "while\\s+\\w+\\s*<\\s*": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-18-for-loop",
+      "language": "python",
+      "chapter": "Python · Loops",
+      "title": "For loop",
+      "xp": 20,
+      "brief": "A for loop walks through a sequence. Write a for loop that prints the numbers from 1 to 5 using range.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Repeat with a for loop\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "for",
+        "range",
+        "print"
+      ],
+      "mustMatch": [
+        "for\\s+\\w+\\s+in\\s+range\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "for": "the word for",
+        "range": "the word range",
+        "print": "the word print",
+        "for\\s+\\w+\\s+in\\s+range\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-19-range",
+      "language": "python",
+      "chapter": "Python · Loops",
+      "title": "Ranges in Python",
+      "xp": 20,
+      "brief": "The range function makes the numbers a loop walks through. Write a loop over range(1, 6) that prints each number.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Use a range\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "for",
+        "range",
+        "print"
+      ],
+      "mustMatch": [
+        "for\\s+\\w+\\s+in\\s+range\\s*\\(\\s*1\\s*,\\s*6\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "for": "the word for",
+        "range": "the word range",
+        "print": "the word print",
+        "for\\s+\\w+\\s+in\\s+range\\s*\\(\\s*1\\s*,\\s*6\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-20-loop-else",
+      "language": "python",
+      "chapter": "Python · Loops",
+      "title": "Loop else",
+      "xp": 25,
+      "brief": "A for loop can have an else that runs when the loop finished without a break. Write a loop over range(1, 6) with an else that prints \"done\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Use the else of a loop\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "for",
+        "range",
+        "else",
+        "done"
+      ],
+      "mustMatch": [
+        "for\\s+.*:\\s*\\n(?:\\s+.*\\n)*?\\s+else\\s*:"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "for": "the word for",
+        "range": "the word range",
+        "else": "the word else",
+        "done": "the word done",
+        "for\\s+.*:\\s*\\n(?:\\s+.*\\n)*?\\s+else\\s*:": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-21-list",
+      "language": "python",
+      "chapter": "Python · Lists",
+      "title": "Lists in Python",
+      "xp": 15,
+      "brief": "A list holds values in order. Make a list named fruits holding \"apple\", \"pear\" and \"plum\", then print it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make a list\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "fruits",
+        "print"
+      ],
+      "mustMatch": [
+        "fruits\\s*=\\s*\\["
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "fruits": "the word fruits",
+        "print": "the word print",
+        "fruits\\s*=\\s*\\[": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-22-list-index",
+      "language": "python",
+      "chapter": "Python · Lists",
+      "title": "List index",
+      "xp": 20,
+      "brief": "The first item of a list is at index 0. Make a list fruits holding \"apple\", \"pear\" and \"plum\" and print the first item with fruits[0].",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Take an item from a list\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "fruits",
+        "print"
+      ],
+      "mustMatch": [
+        "fruits\\s*\\[\\s*0\\s*\\]"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "fruits": "the word fruits",
+        "print": "the word print",
+        "fruits\\s*\\[\\s*0\\s*\\]": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-23-list-slice",
+      "language": "python",
+      "chapter": "Python · Lists",
+      "title": "List slice",
+      "xp": 20,
+      "brief": "A slice takes a range out of a list. Make a list numbers holding 1 to 5 and print the first two items with numbers[:2].",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Cut a piece out of a list\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "numbers",
+        "print"
+      ],
+      "mustMatch": [
+        "numbers\\s*\\[\\s*:\\s*2\\s*\\]"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "numbers": "the word numbers",
+        "print": "the word print",
+        "numbers\\s*\\[\\s*:\\s*2\\s*\\]": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-24-list-methods",
+      "language": "python",
+      "chapter": "Python · Lists",
+      "title": "List methods",
+      "xp": 20,
+      "brief": "A list can be asked for its length and can be sorted. Make a list numbers holding 3, 1 and 2 and print its length with len.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Use the list methods\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "numbers",
+        "len",
+        "print"
+      ],
+      "mustMatch": [
+        "len\\s*\\(\\s*numbers\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "numbers": "the word numbers",
+        "len": "the word len",
+        "print": "the word print",
+        "len\\s*\\(\\s*numbers\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-25-list-append",
+      "language": "python",
+      "chapter": "Python · Lists",
+      "title": "List append",
+      "xp": 20,
+      "brief": "The append method adds an item to the end of a list. Make a list fruits holding \"apple\" and append \"pear\" to it with fruits.append.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Add to a list\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "fruits",
+        "append"
+      ],
+      "mustMatch": [
+        "fruits\\.append\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "fruits": "the word fruits",
+        "append": "the word append",
+        "fruits\\.append\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-26-list-comprehension",
+      "language": "python",
+      "chapter": "Python · Lists",
+      "title": "List comprehension",
+      "xp": 25,
+      "brief": "A list comprehension builds a list from a loop in one line. Write a comprehension that puts the squares of 0 to 4 into a list called squares.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Build a list from a loop\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "squares"
+      ],
+      "mustMatch": [
+        "\\[[^\\]]*for\\s+\\w+\\s+in\\s+range\\s*\\([^\\]]*\\]"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "squares": "the word squares",
+        "\\[[^\\]]*for\\s+\\w+\\s+in\\s+range\\s*\\([^\\]]*\\]": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-27-dictionary",
+      "language": "python",
+      "chapter": "Python · Dictionaries",
+      "title": "Python Dictionary",
+      "xp": 20,
+      "brief": "A dictionary holds values under names. Make a dictionary person with the key \"name\" set to \"Sara\" and the key \"age\" set to 30.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make a dictionary\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "person",
+        "name",
+        "Sara",
+        "age"
+      ],
+      "mustMatch": [
+        "person\\s*=\\s*\\{",
+        "[\"']name[\"']\\s*:"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "person": "the word person",
+        "name": "the word name",
+        "Sara": "the word Sara",
+        "age": "the word age",
+        "person\\s*=\\s*\\{": "the code that does the task",
+        "[\"']name[\"']\\s*:": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-28-dictionary-access",
+      "language": "python",
+      "chapter": "Python · Dictionaries",
+      "title": "Dictionary access",
+      "xp": 20,
+      "brief": "A value is read with its key in square brackets. Make a dictionary person with the key \"name\" set to \"Sara\" and print person[\"name\"].",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read a value out of a dictionary\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "person",
+        "name",
+        "print"
+      ],
+      "mustMatch": [
+        "person\\s*\\[\\s*[\"']name[\"']\\s*\\]"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "person": "the word person",
+        "name": "the word name",
+        "print": "the word print",
+        "person\\s*\\[\\s*[\"']name[\"']\\s*\\]": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-29-dictionary-loop",
+      "language": "python",
+      "chapter": "Python · Dictionaries",
+      "title": "Dictionary loop",
+      "xp": 25,
+      "brief": "A for loop can walk through the keys and the values of a dictionary together. Write a loop over the dictionary person that prints each key and each value.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Walk through a dictionary\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "person",
+        "for",
+        "print"
+      ],
+      "mustMatch": [
+        "for\\s+\\w+\\s*,\\s*\\w+\\s+in\\s+\\w+\\.items\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "person": "the word person",
+        "for": "the word for",
+        "print": "the word print",
+        "for\\s+\\w+\\s*,\\s*\\w+\\s+in\\s+\\w+\\.items\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-30-function",
+      "language": "python",
+      "chapter": "Python · Functions",
+      "title": "Python Function",
+      "xp": 20,
+      "brief": "A function is defined with def and gives a value back with return. Write a function called greet that takes a name and returns \"Hello, \" followed by the name.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write a function\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "greet",
+        "name",
+        "return"
+      ],
+      "mustMatch": [
+        "def\\s+greet\\s*\\(\\s*name\\s*\\)\\s*:"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "greet": "the word greet",
+        "name": "the word name",
+        "return": "the word return",
+        "def\\s+greet\\s*\\(\\s*name\\s*\\)\\s*:": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-31-function-default",
+      "language": "python",
+      "chapter": "Python · Functions",
+      "title": "Function defaults",
+      "xp": 25,
+      "brief": "An argument can have a default value. Write a function called greet that takes a name and a greeting that defaults to \"Hello\", and returns the two joined.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Give an argument a default\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "greet",
+        "greeting",
+        "Hello",
+        "return"
+      ],
+      "mustMatch": [
+        "def\\s+greet\\s*\\(\\s*name\\s*,\\s*greeting\\s*=\\s*[\"']Hello[\"']"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "greet": "the word greet",
+        "greeting": "the word greeting",
+        "Hello": "the word Hello",
+        "return": "the word return",
+        "def\\s+greet\\s*\\(\\s*name\\s*,\\s*greeting\\s*=\\s*[\"']Hello[\"']": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-32-function-keyword",
+      "language": "python",
+      "chapter": "Python · Functions",
+      "title": "Function keyword",
+      "xp": 25,
+      "brief": "An argument can be named at the call. Write a function called greet that takes a name and a greeting, and call it with greeting=\"Hi\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Call with a keyword\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "greet",
+        "greeting"
+      ],
+      "mustMatch": [
+        "greeting\\s*=\\s*[\"']Hi[\"']"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "greet": "the word greet",
+        "greeting": "the word greeting",
+        "greeting\\s*=\\s*[\"']Hi[\"']": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-33-function-args",
+      "language": "python",
+      "chapter": "Python · Functions",
+      "title": "Take any number of arguments",
+      "xp": 25,
+      "brief": "A *args parameter gathers the arguments that are left over. Write a function called total that takes *numbers and returns their sum.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Take any number of arguments\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "total",
+        "numbers",
+        "return"
+      ],
+      "mustMatch": [
+        "def\\s+total\\s*\\(\\s*\\*numbers\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "total": "the word total",
+        "numbers": "the word numbers",
+        "return": "the word return",
+        "def\\s+total\\s*\\(\\s*\\*numbers\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-34-function-kwargs",
+      "language": "python",
+      "chapter": "Python · Functions",
+      "title": "Take named arguments",
+      "xp": 25,
+      "brief": "A kwargs parameter gathers the named arguments. Write a function called build that takes options and returns the options.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Take named arguments\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "build",
+        "options",
+        "return"
+      ],
+      "mustMatch": [
+        "def\\s+build\\s*\\(\\s*\\*\\*options\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "build": "the word build",
+        "options": "the word options",
+        "return": "the word return",
+        "def\\s+build\\s*\\(\\s*\\*\\*options\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-35-lambda",
+      "language": "python",
+      "chapter": "Python · Functions",
+      "title": "Python Lambda",
+      "xp": 25,
+      "brief": "A lambda is a small function written on one line. Write a lambda that takes an x and returns x multiplied by 2.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write a lambda\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "lambda",
+        "x"
+      ],
+      "mustMatch": [
+        "lambda\\s+\\w+\\s*:\\s*\\w+\\s*\\*\\s*2"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "lambda": "the word lambda",
+        "x": "the word x",
+        "lambda\\s+\\w+\\s*:\\s*\\w+\\s*\\*\\s*2": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-36-module-import",
+      "language": "python",
+      "chapter": "Python · Modules",
+      "title": "Module imports",
+      "xp": 20,
+      "brief": "A module is brought in with import. Write a statement that imports the math module and prints math.sqrt of 16.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Import a module\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "import",
+        "math",
+        "sqrt",
+        "print"
+      ],
+      "mustMatch": [
+        "import\\s+math",
+        "math\\.sqrt\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "import": "the word import",
+        "math": "the word math",
+        "sqrt": "the word sqrt",
+        "print": "the word print",
+        "import\\s+math": "the code that does the task",
+        "math\\.sqrt\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-37-class",
+      "language": "python",
+      "chapter": "Python · Classes and objects",
+      "title": "Classes in Python",
+      "xp": 25,
+      "brief": "A class is defined with class and its own method with def. Write a class called Dog with an init that takes a name and a speak method that returns \"Woof\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write a class\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "Dog",
+        "def",
+        "name",
+        "speak",
+        "return"
+      ],
+      "mustMatch": [
+        "class\\s+Dog\\s*:",
+        "def\\s+__init__\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "Dog": "the word Dog",
+        "def": "the word def",
+        "name": "the word name",
+        "speak": "the word speak",
+        "return": "the word return",
+        "class\\s+Dog\\s*:": "the code that does the task",
+        "def\\s+__init__\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-38-object",
+      "language": "python",
+      "chapter": "Python · Classes and objects",
+      "title": "Python Object",
+      "xp": 25,
+      "brief": "An object is made by calling the class. Make an object called rex of the class Dog with the name \"Rex\" and print rex.speak().",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make an object\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Dog",
+        "rex",
+        "print"
+      ],
+      "mustMatch": [
+        "rex\\s*=\\s*Dog\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Dog": "the word Dog",
+        "rex": "the word rex",
+        "print": "the word print",
+        "rex\\s*=\\s*Dog\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-39-class-attribute",
+      "language": "python",
+      "chapter": "Python · Classes and objects",
+      "title": "Class attribute",
+      "xp": 25,
+      "brief": "A class attribute belongs to the class rather than to one object. Write a class called Dog with a class attribute species set to \"Canis familiaris\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Set a class attribute\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "Dog",
+        "species"
+      ],
+      "mustMatch": [
+        "class\\s+Dog\\s*:\\s*\\n\\s+species\\s*="
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "Dog": "the word Dog",
+        "species": "the word species",
+        "class\\s+Dog\\s*:\\s*\\n\\s+species\\s*=": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-40-inheritance",
+      "language": "python",
+      "chapter": "Python · Classes and objects",
+      "title": "Inherit from a class",
+      "xp": 25,
+      "brief": "A child class takes everything from its parent. Write a class called Puppy that extends Dog and overrides speak to return \"Yip\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Inherit from a class\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "Puppy",
+        "Dog",
+        "speak",
+        "Yip",
+        "return"
+      ],
+      "mustMatch": [
+        "class\\s+Puppy\\s*\\(Dog\\s*\\):"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "Puppy": "the word Puppy",
+        "Dog": "the word Dog",
+        "speak": "the word speak",
+        "Yip": "the word Yip",
+        "return": "the word return",
+        "class\\s+Puppy\\s*\\(Dog\\s*\\):": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-41-file-write",
+      "language": "python",
+      "chapter": "Python · Files",
+      "title": "File writes",
+      "xp": 25,
+      "brief": "A file is opened with open and written with write. Write a with block that opens \"notes.txt\" for writing and writes the line \"Hello\" into it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write to a file\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "with",
+        "open",
+        "notes.txt",
+        "write"
+      ],
+      "mustMatch": [
+        "with\\s+open\\s*\\(\\s*[\"']notes\\.txt[\"']\\s*,\\s*[\"']w[\"']"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "with": "the word with",
+        "open": "the word open",
+        "notes.txt": "the word notes.txt",
+        "write": "the word write",
+        "with\\s+open\\s*\\(\\s*[\"']notes\\.txt[\"']\\s*,\\s*[\"']w[\"']": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-42-file-read",
+      "language": "python",
+      "chapter": "Python · Files",
+      "title": "File reading",
+      "xp": 25,
+      "brief": "A file is read with read or line by line. Write a with block that opens \"notes.txt\" for reading and prints what it holds with read().",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read a file\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "with",
+        "open",
+        "notes.txt",
+        "read",
+        "print"
+      ],
+      "mustMatch": [
+        "with\\s+open\\s*\\(\\s*[\"']notes\\.txt[\"']\\s*,\\s*[\"']r[\"']"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "with": "the word with",
+        "open": "the word open",
+        "notes.txt": "the word notes.txt",
+        "read": "the word read",
+        "print": "the word print",
+        "with\\s+open\\s*\\(\\s*[\"']notes\\.txt[\"']\\s*,\\s*[\"']r[\"']": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-43-json",
+      "language": "python",
+      "chapter": "Python · Modules",
+      "title": "JSON in Python",
+      "xp": 25,
+      "brief": "JSON becomes Python with json.loads. Write a statement that decodes the string {\"a\": 1} into a variable named data.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Work with JSON\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "json",
+        "loads",
+        "data"
+      ],
+      "mustMatch": [
+        "json\\.loads\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "json": "the word json",
+        "loads": "the word loads",
+        "data": "the word data",
+        "json\\.loads\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-44-numpy-array",
+      "language": "python",
+      "chapter": "Data · NumPy",
+      "title": "NumPy array",
+      "xp": 20,
+      "brief": "NumPy holds numbers in an array. Write a statement that makes an array called values holding 1, 2 and 3 with np.array.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make an array with NumPy\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "np",
+        "array",
+        "values"
+      ],
+      "mustMatch": [
+        "np\\.array\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "np": "the word np",
+        "array": "the word array",
+        "values": "the word values",
+        "np\\.array\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-45-numpy-mean",
+      "language": "python",
+      "chapter": "Data · NumPy",
+      "title": "NumPy mean",
+      "xp": 20,
+      "brief": "NumPy finds the mean of an array. Write a statement that makes an array values of 1, 2 and 3 and prints its mean with np.mean.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Take the mean of an array\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "np",
+        "mean",
+        "print"
+      ],
+      "mustMatch": [
+        "np\\.mean\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "np": "the word np",
+        "mean": "the word mean",
+        "print": "the word print",
+        "np\\.mean\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-46-pandas-series",
+      "language": "python",
+      "chapter": "Data · pandas",
+      "title": "pandas series",
+      "xp": 20,
+      "brief": "A pandas Series is a column of values with a label. Write a statement that makes a Series called scores from the list 80, 90 and 70 with pd.Series.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make a pandas Series\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "pd",
+        "Series",
+        "scores"
+      ],
+      "mustMatch": [
+        "pd\\.Series\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "pd": "the word pd",
+        "Series": "the word Series",
+        "scores": "the word scores",
+        "pd\\.Series\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-47-pandas-dataframe",
+      "language": "python",
+      "chapter": "Data · pandas",
+      "title": "pandas dataframe",
+      "xp": 25,
+      "brief": "A DataFrame holds rows and columns. Write a statement that makes a DataFrame called df from a dictionary of lists with pd.DataFrame.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make a DataFrame\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "pd",
+        "DataFrame",
+        "df"
+      ],
+      "mustMatch": [
+        "pd\\.DataFrame\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "pd": "the word pd",
+        "DataFrame": "the word DataFrame",
+        "df": "the word df",
+        "pd\\.DataFrame\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-48-pandas-filter",
+      "language": "python",
+      "chapter": "Data · pandas",
+      "title": "pandas filter",
+      "xp": 25,
+      "brief": "A boolean condition picks the rows that match it. Write a statement that keeps only the rows of df where the column \"score\" is at least 80.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Filter the rows of a DataFrame\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "df",
+        "score"
+      ],
+      "mustMatch": [
+        "df\\s*\\[\\s*df\\s*\\[s*[\"']score[\"']\\s*\\]>=\\s*80"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "df": "the word df",
+        "score": "the word score",
+        "df\\s*\\[\\s*df\\s*\\[s*[\"']score[\"']\\s*\\]>=\\s*80": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-49-matplotlib-plot",
+      "language": "python",
+      "chapter": "Data · Matplotlib",
+      "title": "Matplotlib Matplotlib",
+      "xp": 25,
+      "brief": "Matplotlib draws a figure. Write a statement that imports matplotlib.pyplot as plt, makes a plot of the list 1, 2 and 3 with plt.plot and shows it with plt.show.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Draw a plot with Matplotlib\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "matplotlib",
+        "plt",
+        "plot",
+        "show"
+      ],
+      "mustMatch": [
+        "import\\s+matplotlib\\.pyplot\\s+as\\s+plt",
+        "plt\\.plot\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "matplotlib": "the word matplotlib",
+        "plt": "the word plt",
+        "plot": "the word plot",
+        "show": "the word show",
+        "import\\s+matplotlib\\.pyplot\\s+as\\s+plt": "the code that does the task",
+        "plt\\.plot\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "py-50-matplotlib-labels",
+      "language": "python",
+      "chapter": "Data · Matplotlib",
+      "title": "Label the axes",
+      "xp": 25,
+      "brief": "A plot is easier to read when it has labels. Write a statement that draws a plot and then labels the x axis with plt.xlabel(\"x\") and the y axis with plt.ylabel(\"y\").",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Label the axes\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "plt",
+        "xlabel",
+        "ylabel"
+      ],
+      "mustMatch": [
+        "plt\\.xlabel\\s*\\(",
+        "plt\\.ylabel\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "plt": "the word plt",
+        "xlabel": "the word xlabel",
+        "ylabel": "the word ylabel",
+        "plt\\.xlabel\\s*\\(": "the code that does the task",
+        "plt\\.ylabel\\s*\\(": "the code that does the task"
+      }
+    }
+  ]
+}

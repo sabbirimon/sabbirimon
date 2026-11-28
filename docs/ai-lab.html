@@ -66,8 +66,11 @@
 <link rel="stylesheet" href="studio.css">
 <script type="module" src="mastery.js"></script><script type="module" src="course-quiz.js"></script>
 <link rel="stylesheet" href="quests.css"><script type="module" src="quests.js" data-quest-page="ai"></script>
-<link rel="stylesheet" href="site-public.css"><script type="module" src="site-public.js" data-public-page="ai"></script><link rel="stylesheet" href="study-nav.css"></head>
-<body class="lab-page ai-lab-page">
+<link rel="stylesheet" href="site-public.css"><script type="module" src="site-public.js" data-public-page="ai"></script><link rel="stylesheet" href="study-nav.css">
+<link rel="stylesheet" href="ghostty.css">
+<link rel="stylesheet" href="course-charts.css">
+<link rel="stylesheet" href="course-access.css"></head>
+<body class="lab-page ai-lab-page" data-course-track="ai" data-course-rail="[data-ai-rail]">
 <a class="lab-skip" href="#ai-lab-work">Skip to the workbench</a>
 
 <header class="lab-topbar">
@@ -103,8 +106,9 @@
       <h1 class="lab-title" id="ai-lab-title" data-ai-title>Loading the course</h1>
       <p class="lab-lead" data-ai-brief>The course is being loaded. If it does not appear, the JSON file could not be read.</p>
 
-      <aside hidden data-published-content aria-label="Course update"></aside><nav class="track-switch" aria-label="Learning tracks"><a href="lab.html">Code</a><a href="ai-lab.html" aria-current="page">AI</a><a href="circuits.html">Circuits</a><a href="systems.html">Systems</a><a href="exams/?track=ai">Practical exam →</a></nav><div class="study-actions"><a class="workbench-link" href="#ai-lab-work">Go to workbench</a><button type="button" class="workbench-link quiz-launch" data-open-quiz>Take course quiz</button><a class="workbench-link" href="progress.html">My progress</a></div>
+      <aside hidden data-published-content aria-label="Course update"></aside><nav class="track-switch" aria-label="Learning tracks" data-track-switch="ai"><a href="lab.html">Code</a><a href="ai-lab.html" aria-current="page">AI</a><a href="ai-engineering.html">AI Engineering</a><a href="circuits.html">Circuits</a><a href="systems.html">Systems</a><a href="networking.html">Networking</a><a href="support.html">Device Support</a><a href="sql.html">SQL</a><a href="typescript.html">TypeScript</a><a href="node.html">Node.js</a><a href="react.html">React</a><a href="django.html">Django</a><a href="devops.html">DevOps</a><a href="python.html">Python</a><a href="mobile.html">Mobile</a><a href="php.html">PHP</a><a href="java.html">Java</a><a href="c.html">C & C++</a><a href="frontend.html">Frontend</a><a href="tooling.html">Tooling</a><a href="linux.html">Linux</a><a href="exams/?track=ai">Practical exam →</a></nav><div class="study-actions"><a class="workbench-link" href="#ai-lab-work">Go to workbench</a><button type="button" class="workbench-link quiz-launch" data-open-quiz>Take course quiz</button><a class="workbench-link" href="progress.html">My progress</a></div>
       <section class="mastery" data-mastery="ai" hidden><strong aria-live="polite"></strong><p></p><a></a></section>
+      <div class="course-lock-host" data-lab-lock hidden></div>
       <details class="study-chapter"><summary>Study this chapter</summary><div class="lab-learn" data-ai-learn></div></details>
       <div class="lab-instructions">
         <h2 class="lab-instructions-title">Instructions</h2>
@@ -210,15 +214,21 @@
 import { initAiLab } from './ai-lab-ui.js';
 import { initWordmark } from './logo.js';
 import { initLessonControls } from './lesson-controls.js';
+import { initCourseGate } from './course-gate.js';
 
 const root = document.querySelector('.ai-lab-page');
 initWordmark(document);
 initLessonControls(document);
 
 const lab = initAiLab(root);
+// The first module of the course is free. The rest are for members, so
+// their lessons are locked until the reader signs in.
+const gate = initCourseGate(document);
 const requested = new URLSearchParams(location.search).get('exercise');
 
 lab.importCourse().then(() => {
+  // The rail has been redrawn, so the gate locks it again.
+  gate.refresh();
   if (!requested) return;
   const link = document.querySelector('[data-ai-rail-item="' + CSS.escape(requested) + '"]');
   if (link) {

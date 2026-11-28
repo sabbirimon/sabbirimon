@@ -1,0 +1,4040 @@
+{
+  "track": "linux",
+  "source": "Original for this site, topic list from the w3schools reference",
+  "exercises": [
+    {
+      "id": "linux-001-mastering-linux-file-system-navigation",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "Navigating the Linux file system is a fundamental skill for anyone working with Linux. This lab will guide you through the essential commands for file system navigation, directory management, and file searching. By the end of this lab, you'll have a solid understanding of basic Bash commands and how to use them effectively.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Mastering Linux File System Navigation\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "Create",
+        "main",
+        "directory",
+        "structure",
+        "mkdir",
+        "~/code/lab/projects/website"
+      ],
+      "mustMatch": [
+        "Create\\s+main\\s+directory\\s+structure",
+        "mkdir\\s+-p\\s+~/code/lab/projects/website",
+        "mkdir\\s+-p\\s+~/code/lab/documents/reports"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "Create\\s+main\\s+directory\\s+structure": "the command that does the task",
+        "mkdir\\s+-p\\s+~/code/lab/projects/website": "the command that does the task",
+        "mkdir\\s+-p\\s+~/code/lab/documents/reports": "the command that does the task"
+      },
+      "title": "Mastering Linux file system navigation"
+    },
+    {
+      "id": "linux-002-linux-user-and-group-management",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "Managing users and groups is a fundamental aspect of Linux system administration. This lab will guide you through creating user accounts, managing groups, assigning users to groups, and locking user accounts. These tasks are crucial for effectively controlling user access and permissions.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Linux User and Group Management\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "useradd",
+        "username",
+        "nabil",
+        "minhaz",
+        "yasin"
+      ],
+      "mustMatch": [
+        "sudo\\s+useradd\\s+<username>",
+        "sudo\\s+useradd\\s+nabil",
+        "sudo\\s+useradd\\s+minhaz"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "sudo\\s+useradd\\s+<username>": "the command that does the task",
+        "sudo\\s+useradd\\s+nabil": "the command that does the task",
+        "sudo\\s+useradd\\s+minhaz": "the command that does the task"
+      },
+      "title": "Linux user and group management"
+    },
+    {
+      "id": "linux-003-user-account-management-in-linux",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "User account management is a fundamental aspect of system administration. It ensures that users have the appropriate access and permissions while maintaining security and organization within the system. This documentation provides a step-by-step guide on managing user accounts in a Linux environment.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# User Account Management in Linux\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "useradd",
+        "joker",
+        "grep",
+        "/etc/passwd",
+        "/home/bob"
+      ],
+      "mustMatch": [
+        "sudo\\s+useradd\\s+joker",
+        "sudo\\s+grep\\s+-w\\s+'joker'\\s+/etc/passwd",
+        "sudo\\s+useradd\\s+-m\\s+bob"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "sudo\\s+useradd\\s+joker": "the command that does the task",
+        "sudo\\s+grep\\s+-w\\s+'joker'\\s+/etc/passwd": "the command that does the task",
+        "sudo\\s+useradd\\s+-m\\s+bob": "the command that does the task"
+      },
+      "title": "User account management in Linux"
+    },
+    {
+      "id": "linux-004-managing-sudo-access-for-system-administ",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "In a production environment, granting root password access to multiple users poses security risks. Instead, privileged users are given sudo access based on their roles. This lab will guide you through creating users with different levels of sudo privileges and configuring restricted administrative access.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Managing Sudo Access for System Administration\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "groupadd",
+        "superadmin",
+        "useradd",
+        "serviceop",
+        "rootuser"
+      ],
+      "mustMatch": [
+        "sudo\\s+groupadd\\s+superadmin",
+        "sudo\\s+useradd\\s+-m\\s+serviceop",
+        "sudo\\s+useradd\\s+-G\\s+superadmin\\s+-m\\s+rootuser"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "sudo\\s+groupadd\\s+superadmin": "the command that does the task",
+        "sudo\\s+useradd\\s+-m\\s+serviceop": "the command that does the task",
+        "sudo\\s+useradd\\s+-G\\s+superadmin\\s+-m\\s+rootuser": "the command that does the task"
+      },
+      "title": "Managing sudo Access for System Administration"
+    },
+    {
+      "id": "linux-005-understanding-etc-skel-in-linux",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "The /etc/skel/ directory in Linux serves as a template for new user home directories. Whenever a new user is created, the contents of /etc/skel/ are copied into their home directory (/home/username). This ensures that each new user starts with predefined settings and necessary configuration files.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Understanding `/etc/skel/` in Linux\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        ".bashrc",
+        "User-specific",
+        "bash",
+        "settings",
+        ".profile",
+        "Environment"
+      ],
+      "mustMatch": [
+        "\\.bashrc\\s+#\\s+User-specific\\s+bash\\s+settings",
+        "\\.profile\\s+#\\s+Environment\\s+variables\\s+and\\s+login\\s+shell\\s+configuration",
+        "\\.bash_logout\\s+#\\s+Commands\\s+executed\\s+when\\s+the\\s+user\\s+logs\\s+out"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "\\.bashrc\\s+#\\s+User-specific\\s+bash\\s+settings": "the command that does the task",
+        "\\.profile\\s+#\\s+Environment\\s+variables\\s+and\\s+login\\s+shell\\s+configuration": "the command that does the task",
+        "\\.bash_logout\\s+#\\s+Commands\\s+executed\\s+when\\s+the\\s+user\\s+logs\\s+out": "the command that does the task"
+      },
+      "title": "Understanding etc skel in Linux"
+    },
+    {
+      "id": "linux-006-linux-user-modification",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "This lab provides hands-on experience with Linux user modification commands. You'll learn how to create, modify, and manage user accounts and their attributes in a Linux environment. These skills are essential for system administrators who need to adjust user settings in multi-user environments.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Linux User Modification\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "Create",
+        "user",
+        "named",
+        "testuser",
+        "sudo",
+        "useradd"
+      ],
+      "mustMatch": [
+        "Create\\s+a\\s+new\\s+user\\s+named\\s+\"testuser\"",
+        "sudo\\s+useradd\\s+-m\\s+testuser",
+        "Verify\\s+the\\s+user\\s+was\\s+created"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "Create\\s+a\\s+new\\s+user\\s+named\\s+\"testuser\"": "the command that does the task",
+        "sudo\\s+useradd\\s+-m\\s+testuser": "the command that does the task",
+        "Verify\\s+the\\s+user\\s+was\\s+created": "the command that does the task"
+      },
+      "title": "Linux user modification"
+    },
+    {
+      "id": "linux-007-mastering-linux-file-permissions",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "Every file on a Linux system carries a small but powerful set of labels: who owns it, which group it belongs to, and what each category of user is allowed to do with it. Get these right, and you have a system where people can collaborate freely without stepping on each other's work. Linux gives you three tools to control this. umask decides what permissions new files start with. chmod changes permissions on files that already exist. setfacl goes further, letting you assign different permissions to multiple users and groups on the same file — something the basic model can't do alone.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Mastering Linux File Permissions\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "-rwxr-xr--",
+        "alice",
+        "4096",
+        "deploy.sh",
+        "sudo",
+        "update"
+      ],
+      "mustMatch": [
+        "-rwxr-xr--\\s+1\\s+alice\\s+dev\\s+4096\\s+Mar\\s+10\\s+09:00\\s+deploy\\.sh",
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+-y\\s+acl",
+        "which\\s+setfacl\\s+getfacl"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "-rwxr-xr--\\s+1\\s+alice\\s+dev\\s+4096\\s+Mar\\s+10\\s+09:00\\s+deploy\\.sh": "the command that does the task",
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+-y\\s+acl": "the command that does the task",
+        "which\\s+setfacl\\s+getfacl": "the command that does the task"
+      },
+      "title": "Mastering Linux file permissions"
+    },
+    {
+      "id": "linux-008-linux-performance-analysis",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "Ever wondered what's going on under the hood of your Linux system? Whether you're a sysadmin, developer, or just a curious tech enthusiast, understanding system performance is key to keeping things running smoothly. In this lab, we'll dive into a hands-on exploration of Linux performance analysis using a suite of powerful, built-in tools.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Linux Performance Analysis\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "uptime",
+        "dmesg",
+        "tail",
+        "vmstat",
+        "mpstat",
+        "pidstat"
+      ],
+      "mustMatch": [
+        "uptime",
+        "dmesg\\s+\\|\\s+tail",
+        "vmstat\\s+1"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "uptime": "the command that does the task",
+        "dmesg\\s+\\|\\s+tail": "the command that does the task",
+        "vmstat\\s+1": "the command that does the task"
+      },
+      "title": "Linux performance analysis"
+    },
+    {
+      "id": "linux-009-system-logging-and-monitoring",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "Every action on a Linux system leaves a trace. When a service starts or stops, when a user authenticates, when the kernel detects a hardware fault, when a daemon encounters an error — all of it gets recorded. These records are called logs, and they are the most reliable source of truth you have when something goes wrong.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# System Logging and Monitoring\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "/var/log/",
+        "sudo",
+        "find",
+        "/var/log",
+        "-type",
+        "-name"
+      ],
+      "mustMatch": [
+        "ls\\s+-lh\\s+/var/log/",
+        "sudo\\s+find\\s+/var/log\\s+-type\\s+f\\s+-name\\s+\"\\*\\.log\"\\s+2>/dev/null",
+        "sudo\\s+mkdir\\s+-p\\s+/var/log/apptrack"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "ls\\s+-lh\\s+/var/log/": "the command that does the task",
+        "sudo\\s+find\\s+/var/log\\s+-type\\s+f\\s+-name\\s+\"\\*\\.log\"\\s+2>/dev/null": "the command that does the task",
+        "sudo\\s+mkdir\\s+-p\\s+/var/log/apptrack": "the command that does the task"
+      },
+      "title": "System logging and monitoring"
+    },
+    {
+      "id": "linux-010-linux-pipes-and-i-o-redirection",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "Every command in Linux communicates through three channels: standard input (where it reads data from), standard output (where it writes normal results), and standard error (where it writes errors). By default, these channels connect to your keyboard and terminal screen. I/O redirection lets you reconnect them — sending output to files, reading input from files, and separating errors from normal results. Pipes go further, connecting the output of one command directly to the input of the next to build multi-step data processing pipelines in a single line.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Linux Pipes and I/O Redirection\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "mkdir",
+        "pipeline/data",
+        "pipeline/reports",
+        "pipeline/data/access.log",
+        "192.168.1.10",
+        "/api/users"
+      ],
+      "mustMatch": [
+        "mkdir\\s+-p\\s+pipeline/data",
+        "mkdir\\s+-p\\s+pipeline/reports",
+        "cat\\s+>\\s+pipeline/data/access\\.log\\s+<<\\s+'EOF'"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "mkdir\\s+-p\\s+pipeline/data": "the command that does the task",
+        "mkdir\\s+-p\\s+pipeline/reports": "the command that does the task",
+        "cat\\s+>\\s+pipeline/data/access\\.log\\s+<<\\s+'EOF'": "the command that does the task"
+      },
+      "title": "Linux pipes and i o redirection"
+    },
+    {
+      "id": "linux-011-text-processing-with-grep-sed-and-awk",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "Linux gives you three tools that each handle a different level of text processing. grep finds lines that match a pattern. sed edits the text stream — substituting, deleting, or inserting content. awk treats each line as a structured record with named fields, letting you filter rows, extract columns, and compute values. Together they cover the full range of text processing tasks you'll encounter working with logs, exports, and data files.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Text Processing with `grep`, `sed`, and `awk`\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "mkdir",
+        "textlab/data",
+        "textlab/data/employees.csv",
+        "name",
+        "department",
+        "salary"
+      ],
+      "mustMatch": [
+        "mkdir\\s+-p\\s+textlab/data",
+        "cat\\s+>\\s+textlab/data/employees\\.csv\\s+<<\\s+'EOF'",
+        "id,name,department,salary,status"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "mkdir\\s+-p\\s+textlab/data": "the command that does the task",
+        "cat\\s+>\\s+textlab/data/employees\\.csv\\s+<<\\s+'EOF'": "the command that does the task",
+        "id,name,department,salary,status": "the command that does the task"
+      },
+      "title": "Text processing with grep sed and awk"
+    },
+    {
+      "id": "linux-012-log-analysis-with-awk-and-grep",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "A production server generates thousands of log lines per minute. Raw logs contain everything — successful requests, errors, slow responses, and suspicious activity all mixed together. Reading them line by line is impossible. The job of a log analyst is to write targeted queries that reduce thousands of lines to the handful that actually matter.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Log Analysis with `awk` and `grep`\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "METHOD",
+        "ENDPOINT",
+        "STATUS",
+        "RESPONSE_TIME",
+        "192.168.1.12",
+        "POST"
+      ],
+      "mustMatch": [
+        "IP\\s+METHOD\\s+ENDPOINT\\s+STATUS\\s+RESPONSE_TIME",
+        "192\\.168\\.1\\.12\\s+POST\\s+/api/upload\\s+500\\s+891ms",
+        "mkdir\\s+-p\\s+loglab"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "IP\\s+METHOD\\s+ENDPOINT\\s+STATUS\\s+RESPONSE_TIME": "the command that does the task",
+        "192\\.168\\.1\\.12\\s+POST\\s+/api/upload\\s+500\\s+891ms": "the command that does the task",
+        "mkdir\\s+-p\\s+loglab": "the command that does the task"
+      },
+      "title": "Log analysis with awk and grep"
+    },
+    {
+      "id": "linux-013-bulk-file-editing-with-sed",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "In previous lab, sed output went to a new file using redirection — the original was never touched. That approach works for one-off transformations, but it doesn't scale. When a dozen configuration files all need the same hostname updated, writing individual redirects for each file is slow and error-prone. sed has a built-in solution: the -i flag edits files in-place — no temporary files, no redirects.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Bulk File Editing with `sed`\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "s/old/new/",
+        "file.conf",
+        "updated.conf",
+        "writes",
+        "file",
+        "modifies"
+      ],
+      "mustMatch": [
+        "sed\\s+'s/old/new/'\\s+file\\.conf\\s+>\\s+updated\\.conf\\s+#\\s+writes\\s+to\\s+a\\s+new\\s+file",
+        "sed\\s+-i\\s+'s/old/new/'\\s+file\\.conf\\s+#\\s+modifies\\s+file\\.conf\\s+directly",
+        "sed\\s+-i\\.bak\\s+'s/old/new/'\\s+file\\.conf\\s+#\\s+saves\\s+original\\s+as\\s+file\\.conf\\.bak"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "sed\\s+'s/old/new/'\\s+file\\.conf\\s+>\\s+updated\\.conf\\s+#\\s+writes\\s+to\\s+a\\s+new\\s+file": "the command that does the task",
+        "sed\\s+-i\\s+'s/old/new/'\\s+file\\.conf\\s+#\\s+modifies\\s+file\\.conf\\s+directly": "the command that does the task",
+        "sed\\s+-i\\.bak\\s+'s/old/new/'\\s+file\\.conf\\s+#\\s+saves\\s+original\\s+as\\s+file\\.conf\\.bak": "the command that does the task"
+      },
+      "title": "Bulk file editing with sed"
+    },
+    {
+      "id": "linux-014-pattern-matching-with-regular-expression",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "grep, sed, and awk each accept patterns as input — but up to now, the patterns used were mostly literal strings like staging or DEBUG=. Regular expressions (regex) extend this: instead of matching fixed text, you describe the *shape* of what you want to match. A pattern like [0-9]{3}-[0-9]{4} matches any seven-digit phone segment without naming every possible number.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Pattern Matching with Regular Expressions\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "mkdir",
+        "regexlab",
+        "regexlab/users.csv",
+        "username",
+        "email",
+        "phone"
+      ],
+      "mustMatch": [
+        "mkdir\\s+-p\\s+regexlab",
+        "cat\\s+>\\s+regexlab/users\\.csv\\s+<<\\s+'EOF'",
+        "id,username,email,phone,status"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "mkdir\\s+-p\\s+regexlab": "the command that does the task",
+        "cat\\s+>\\s+regexlab/users\\.csv\\s+<<\\s+'EOF'": "the command that does the task",
+        "id,username,email,phone,status": "the command that does the task"
+      },
+      "title": "Pattern matching with regular expressions"
+    },
+    {
+      "id": "linux-015-the-scenario-configuring-a-new-applicati",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "Before any process can send or receive data across a network, the operating system needs to know three things: which physical or virtual device to use, what address to assign to that device, and where to send packets that are not destined for the local subnet. The ip command controls all three — replacing the older ifconfig and route utilities that you may still encounter in legacy scripts and tutorials.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# The Scenario: Configuring a New Application Server\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "link",
+        "show",
+        "index",
+        "name",
+        "flags",
+        "link/type"
+      ],
+      "mustMatch": [
+        "ip\\s+link\\s+show",
+        "<index>:\\s+<name>:\\s+<flags>\\s+mtu\\s+<mtu>\\s+\\.\\.\\.",
+        "link/<type>\\s+<mac-address>\\s+brd\\s+<broadcast-mac>"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "ip\\s+link\\s+show": "the command that does the task",
+        "<index>:\\s+<name>:\\s+<flags>\\s+mtu\\s+<mtu>\\s+\\.\\.\\.": "the command that does the task",
+        "link/<type>\\s+<mac-address>\\s+brd\\s+<broadcast-mac>": "the command that does the task"
+      },
+      "title": "Configuring a new application on the network"
+    },
+    {
+      "id": "linux-016-connection-monitoring-with-netstat-and-s",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "When an application stops accepting connections, a port appears to be in use by an unknown process, or connection counts are climbing unexpectedly — the first step is not to guess, it is to ask the kernel directly. Two tools give you a live, complete view of every socket on the system: ss (socket statistics, the modern tool built into iproute2) and netstat (the classic, still present on almost every Linux system in existence).",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Connection Monitoring with `netstat` and `ss`\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "-tlnp",
+        "state",
+        "established",
+        "Recv-Q",
+        "data"
+      ],
+      "mustMatch": [
+        "sudo\\s+ss\\s+-tlnp",
+        "ss\\s+-tn\\s+state\\s+established",
+        "Recv-Q\\s+→\\s+data\\s+received\\s+but\\s+not\\s+yet\\s+read\\s+by\\s+the\\s+app\\s+\\(0\\s+=\\s+healthy\\)"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "sudo\\s+ss\\s+-tlnp": "the command that does the task",
+        "ss\\s+-tn\\s+state\\s+established": "the command that does the task",
+        "Recv-Q\\s+→\\s+data\\s+received\\s+but\\s+not\\s+yet\\s+read\\s+by\\s+the\\s+app\\s+\\(0\\s+=\\s+healthy\\)": "the command that does the task"
+      },
+      "title": "Connection monitoring with netstat and s"
+    },
+    {
+      "id": "linux-017-packet-capture-and-traffic-analysis-with",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "When a service is misbehaving intermittently, connection diagnostics with ss tell you *that* traffic is failing — but they cannot tell you *what* is actually in the packets. That is where tcpdump comes in. It listens on a network interface and records every packet that flows through it, letting you see the raw conversation between two hosts in real time.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Packet Capture and Traffic Analysis with `tcpdump`\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "timestamp",
+        "protocol",
+        "src-ip.src-port",
+        "dst-ip.dst-port",
+        "Flags",
+        "flags"
+      ],
+      "mustMatch": [
+        "<timestamp>\\s+<protocol>\\s+<src-ip>\\.<src-port>\\s+>\\s+<dst-ip>\\.<dst-port>:\\s+Flags\\s+\\[<flags>\\],\\s+seq\\s+<n>,\\s+length\\s+<n>",
+        "12:34:56\\.789012\\s+IP\\s+127\\.0\\.0\\.1\\.45231\\s+>\\s+127\\.0\\.0\\.1\\.9090:\\s+Flags\\s+\\[S\\],\\s+seq\\s+12345678,\\s+win\\s+65535,\\s+length\\s+0",
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+-y\\s+tcpdump"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "<timestamp>\\s+<protocol>\\s+<src-ip>\\.<src-port>\\s+>\\s+<dst-ip>\\.<dst-port>:\\s+Flags\\s+\\[<flags>\\],\\s+seq\\s+<n>,\\s+length\\s+<n>": "the command that does the task",
+        "12:34:56\\.789012\\s+IP\\s+127\\.0\\.0\\.1\\.45231\\s+>\\s+127\\.0\\.0\\.1\\.9090:\\s+Flags\\s+\\[S\\],\\s+seq\\s+12345678,\\s+win\\s+65535,\\s+length\\s+0": "the command that does the task",
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+-y\\s+tcpdump": "the command that does the task"
+      },
+      "title": "Packet capture and traffic analysis with tcpdump"
+    },
+    {
+      "id": "linux-018-firewall-management-with-ufw",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "When a server is exposed to the internet, every open port is a potential attack surface. Without a firewall, anyone on the internet can attempt to connect to any service running on your server — whether you intended them to or not.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Firewall Management with `ufw`\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "update",
+        "install",
+        "netcat-openbsd",
+        "telnet",
+        "status"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+-y\\s+ufw\\s+netcat-openbsd\\s+telnet",
+        "sudo\\s+ufw\\s+status\\s+verbose",
+        "Status:\\s+inactive"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+-y\\s+ufw\\s+netcat-openbsd\\s+telnet": "the command that does the task",
+        "sudo\\s+ufw\\s+status\\s+verbose": "the command that does the task",
+        "Status:\\s+inactive": "the command that does the task"
+      },
+      "title": "Firewall management with UFW"
+    },
+    {
+      "id": "linux-019-advanced-firewall-rules-with-iptables",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "xp": 20,
+      "brief": "ufw is a clean, user-friendly interface — but underneath every ufw allow 22 command is a raw iptables rule that the kernel actually enforces. Understanding iptables directly gives you the ability to write rules that ufw cannot express: logging dropped packets with custom prefixes, rate-limiting connection attempts, and building multi-stage filtering pipelines.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Advanced Firewall Rules with `iptables`\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "iptables",
+        "--line-numbers",
+        "update",
+        "install",
+        "netcat-openbsd"
+      ],
+      "mustMatch": [
+        "sudo\\s+iptables\\s+-L\\s+-v\\s+-n\\s+--line-numbers",
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+-y\\s+netcat-openbsd\\s+iptables-persistent\\s+iptables",
+        "python3\\s+-m\\s+http\\.server\\s+8080"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Linux Labs",
+      "source": "imon-labs#linux-labs",
+      "says": {
+        "sudo\\s+iptables\\s+-L\\s+-v\\s+-n\\s+--line-numbers": "the command that does the task",
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+-y\\s+netcat-openbsd\\s+iptables-persistent\\s+iptables": "the command that does the task",
+        "python3\\s+-m\\s+http\\.server\\s+8080": "the command that does the task"
+      },
+      "title": "Advanced firewall rules with iptables"
+    },
+    {
+      "id": "bash-001-aws-vpc-infrastructure-creation-using-ba",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "xp": 20,
+      "brief": "This lab walks through creating and managing AWS Virtual Private Clouds (VPCs) using Bash scripts, implementing state management to prevent duplicate resources, and following AWS networking best practices.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# AWS VPC Infrastructure Creation using Bash Script\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "Update",
+        "package",
+        "list",
+        "sudo",
+        "apt-get",
+        "update"
+      ],
+      "mustMatch": [
+        "Update\\s+package\\s+list",
+        "sudo\\s+apt-get\\s+update",
+        "Install\\s+jq"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Bash Script Labs",
+      "source": "imon-labs#bash-script-labs",
+      "says": {
+        "Update\\s+package\\s+list": "the command that does the task",
+        "sudo\\s+apt-get\\s+update": "the command that does the task",
+        "Install\\s+jq": "the command that does the task"
+      },
+      "title": "AWS VPC infrastructure creation using Bash"
+    },
+    {
+      "id": "bash-002-parsing-and-manipulating-json-with-jq",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "xp": 20,
+      "brief": "JSON (JavaScript Object Notation) is a lightweight and widely-used data format for exchanging structured information. It is commonly found in configuration files, API responses, and log files. To efficiently parse and manipulate JSON data from the command line, we use jq, a powerful command-line tool designed specifically for working with JSON.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Parsing and Manipulating JSON with jq\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "apt-get",
+        "update",
+        "install",
+        "company",
+        "name"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt-get\\s+update",
+        "sudo\\s+apt-get\\s+install\\s+jq",
+        "\"company\":\\s+\\{"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Bash Script Labs",
+      "source": "imon-labs#bash-script-labs",
+      "says": {
+        "sudo\\s+apt-get\\s+update": "the command that does the task",
+        "sudo\\s+apt-get\\s+install\\s+jq": "the command that does the task",
+        "\"company\":\\s+\\{": "the command that does the task"
+      },
+      "title": "Parsing and manipulating JSON with jq"
+    },
+    {
+      "id": "bash-003-introduction-to-bash-scripting",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "xp": 20,
+      "brief": "This lab introduces the basics of Bash scripting. You will learn how to create, execute, and understand a simple Bash script step by step.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction to Bash Scripting\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "chmod",
+        "greetings.sh",
+        "./greetings.sh",
+        "script",
+        "user",
+        "input"
+      ],
+      "mustMatch": [
+        "chmod\\s+\\+x\\s+greetings\\.sh",
+        "\\./greetings\\.sh",
+        "This\\s+script\\s+takes\\s+user\\s+input\\s+and\\s+prints\\s+a\\s+personalized\\s+greeting"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Bash Script Labs",
+      "source": "imon-labs#bash-script-labs",
+      "says": {
+        "chmod\\s+\\+x\\s+greetings\\.sh": "the command that does the task",
+        "\\./greetings\\.sh": "the command that does the task",
+        "This\\s+script\\s+takes\\s+user\\s+input\\s+and\\s+prints\\s+a\\s+personalized\\s+greeting": "the command that does the task"
+      },
+      "title": "Introduction to Bash scripting"
+    },
+    {
+      "id": "bash-004-variables-in-bash-scripting",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "xp": 20,
+      "brief": "Variables in Bash scripting play a crucial role in storing and managing data. They allow scripts to handle dynamic values, making automation more efficient. In this lab, we will explore different types of variables, their scope, and best practices for using them effectively in Bash scripts.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Variables in Bash Scripting\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "Assigning",
+        "values",
+        "variables",
+        "name",
+        "Nabil",
+        "department"
+      ],
+      "mustMatch": [
+        "Assigning\\s+values\\s+to\\s+variables",
+        "name=\"Nabil\"",
+        "age=25"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Bash Script Labs",
+      "source": "imon-labs#bash-script-labs",
+      "says": {
+        "Assigning\\s+values\\s+to\\s+variables": "the command that does the task",
+        "name=\"Nabil\"": "the command that does the task",
+        "age=25": "the command that does the task"
+      },
+      "title": "Variables in Bash scripting"
+    },
+    {
+      "id": "bash-005-arrays-in-bash-scripting",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "xp": 20,
+      "brief": "Arrays in Bash scripting allow you to store multiple values in a single variable, making it easier to manage lists and collections of data. In this lab, you'll learn how to declare, manipulate, and iterate over arrays for scripting.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Arrays in Bash Scripting\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "Declare",
+        "array",
+        "fruits",
+        "Apple",
+        "Banana",
+        "Orange"
+      ],
+      "mustMatch": [
+        "Declare\\s+an\\s+array\\s+of\\s+fruits",
+        "fruits=\\(\"Apple\"\\s+\"Banana\"\\s+\"Orange\"\\s+\"Grape\"\\)",
+        "Print\\s+all\\s+elements"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Bash Script Labs",
+      "source": "imon-labs#bash-script-labs",
+      "says": {
+        "Declare\\s+an\\s+array\\s+of\\s+fruits": "the command that does the task",
+        "fruits=\\(\"Apple\"\\s+\"Banana\"\\s+\"Orange\"\\s+\"Grape\"\\)": "the command that does the task",
+        "Print\\s+all\\s+elements": "the command that does the task"
+      },
+      "title": "Arrays in Bash scripting"
+    },
+    {
+      "id": "bash-006-string-operations-in-bash-scripting",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "xp": 20,
+      "brief": "Working with strings is a crucial skill in Bash scripting, enabling you to handle text efficiently for automation, data processing, and system administration tasks. This guide walks you through essential string operations, from basic declaration to advanced manipulation techniques.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# String Operations in Bash Scripting\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "Declare",
+        "strings",
+        "str1",
+        "Bash",
+        "str2",
+        "Scripting"
+      ],
+      "mustMatch": [
+        "Declare\\s+strings",
+        "str1=\"Bash\"",
+        "str2='Scripting'"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Bash Script Labs",
+      "source": "imon-labs#bash-script-labs",
+      "says": {
+        "Declare\\s+strings": "the command that does the task",
+        "str1=\"Bash\"": "the command that does the task",
+        "str2='Scripting'": "the command that does the task"
+      },
+      "title": "String operations in Bash scripting"
+    },
+    {
+      "id": "bash-007-conditional-statements-in-bash-scripting",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "xp": 20,
+      "brief": "Conditional statements are the backbone of decision-making in Bash scripts. They allow your scripts to execute different commands based on specific conditions, enabling dynamic and responsive automation. In this lab, you'll learn the syntax of conditional statements and apply them to a real-world scenario: a system health monitoring script.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Conditional Statements in Bash Scripting\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "condition",
+        "Commands",
+        "true",
+        "elif",
+        "another_condition",
+        "conditions"
+      ],
+      "mustMatch": [
+        "if\\s+\\[\\s+condition\\s+\\];\\s+then",
+        "Commands\\s+if\\s+condition\\s+is\\s+true",
+        "elif\\s+\\[\\s+another_condition\\s+\\];\\s+then"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Bash Script Labs",
+      "source": "imon-labs#bash-script-labs",
+      "says": {
+        "if\\s+\\[\\s+condition\\s+\\];\\s+then": "the command that does the task",
+        "Commands\\s+if\\s+condition\\s+is\\s+true": "the command that does the task",
+        "elif\\s+\\[\\s+another_condition\\s+\\];\\s+then": "the command that does the task"
+      },
+      "title": "Conditional statements in Bash scripting"
+    },
+    {
+      "id": "bash-008-loops-in-bash-scripting",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "xp": 20,
+      "brief": "Loops are essential for automating repetitive tasks in Bash scripts. They allow you to execute commands multiple times, process lists of data, and handle complex workflows efficiently. In this lab, you'll learn how to use different types of loops (for, while, until) and control statements (break, continue) to build dynamic scripts. We'll apply these concepts to a practical scenario: Simulated Backup System with Controlled Failures.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Loops in Bash Scripting\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "item",
+        "list;",
+        "Commands",
+        "Iterate",
+        "list",
+        "fruits"
+      ],
+      "mustMatch": [
+        "for\\s+item\\s+in\\s+list;\\s+do",
+        "Commands",
+        "Iterate\\s+over\\s+a\\s+list\\s+of\\s+fruits"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Bash Script Labs",
+      "source": "imon-labs#bash-script-labs",
+      "says": {
+        "for\\s+item\\s+in\\s+list;\\s+do": "the command that does the task",
+        "Commands": "the command that does the task",
+        "Iterate\\s+over\\s+a\\s+list\\s+of\\s+fruits": "the command that does the task"
+      },
+      "title": "Loops in Bash scripting"
+    },
+    {
+      "id": "bash-009-functions-in-bash-scripting",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "xp": 20,
+      "brief": "Functions in Bash scripting allow you to encapsulate reusable blocks of code, making your scripts modular, organized, and easier to debug. In this lab, you'll learn how to define and use functions, pass arguments to them, and handle return values. We'll apply these concepts to a real-world scenario: automated log file processing.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Functions in Bash Scripting\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "function",
+        "function_name",
+        "Commands",
+        "Define",
+        "greet_user",
+        "echo"
+      ],
+      "mustMatch": [
+        "function\\s+function_name\\s+\\{",
+        "Commands",
+        "function_name\\(\\)\\s+\\{"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Bash Script Labs",
+      "source": "imon-labs#bash-script-labs",
+      "says": {
+        "function\\s+function_name\\s+\\{": "the command that does the task",
+        "Commands": "the command that does the task",
+        "function_name\\(\\)\\s+\\{": "the command that does the task"
+      },
+      "title": "Functions in Bash scripting"
+    },
+    {
+      "id": "bash-010-mastering-redirection-in-bash-scripting",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "xp": 20,
+      "brief": "Redirection is an essential feature in Bash scripting that enables you to control input and output streams effectively. By mastering redirection, you can efficiently log activities, debug errors, and manage file input/output operations. This lab will guide you through different types of redirections, including standard output, standard error, combined redirection, and input redirection.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Mastering Redirection in Bash Scripting\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "echo",
+        "Hello",
+        "IMON",
+        "output.txt",
+        "line",
+        "/non-existent-directory"
+      ],
+      "mustMatch": [
+        "echo\\s+\"Hello\\s+IMON\"\\s+>\\s+output\\.txt",
+        "cat\\s+output\\.txt",
+        "echo\\s+\"New\\s+line\"\\s+>>\\s+output\\.txt"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Bash Script Labs",
+      "source": "imon-labs#bash-script-labs",
+      "says": {
+        "echo\\s+\"Hello\\s+IMON\"\\s+>\\s+output\\.txt": "the command that does the task",
+        "cat\\s+output\\.txt": "the command that does the task",
+        "echo\\s+\"New\\s+line\"\\s+>>\\s+output\\.txt": "the command that does the task"
+      },
+      "title": "Mastering redirection in Bash scripting"
+    },
+    {
+      "id": "bash-011-aws-ec2-infrastructure-with-bash-script",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "xp": 20,
+      "brief": "This lab provides a hands-on guide to automating AWS EC2 infrastructure creation using the AWS CLI. It first explores the challenges of stateless infrastructure automation, then introduces a state-managed approach using JSON tracking to enhance reliability and prevent resource duplication.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# AWS EC2 Infrastructure with Bash Script\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "configure",
+        "create-key-pair",
+        "--key-name",
+        "MyKeyPair",
+        "--query",
+        "KeyMaterial"
+      ],
+      "mustMatch": [
+        "aws\\s+configure",
+        "aws\\s+ec2\\s+create-key-pair\\s+\\\\",
+        "--key-name\\s+MyKeyPair\\s+\\\\"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Bash Script Labs",
+      "source": "imon-labs#bash-script-labs",
+      "says": {
+        "aws\\s+configure": "the command that does the task",
+        "aws\\s+ec2\\s+create-key-pair\\s+\\\\": "the command that does the task",
+        "--key-name\\s+MyKeyPair\\s+\\\\": "the command that does the task"
+      },
+      "title": "AWS EC2 infrastructure with Bash script"
+    },
+    {
+      "id": "systemd-001-running-a-node-js-application-with-syste",
+      "language": "bash",
+      "chapter": "Linux · Processes and services",
+      "xp": 20,
+      "brief": "Using systemd to manage a Node.js application simplifies the process by ensuring the application starts automatically on boot, restarts on failure, and runs efficiently in the background. This lab provides a step-by-step guide to configuring systemd to manage a Node.js application.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Running a Node.js Application with systemd\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "const",
+        "http",
+        "require",
+        "hostname",
+        "127.0.0.1",
+        "Listen"
+      ],
+      "mustMatch": [
+        "const\\s+http\\s+=\\s+require\\('http'\\);",
+        "const\\s+hostname\\s+=\\s+'127\\.0\\.0\\.1';\\s+//\\s+Listen\\s+on\\s+all\\s+ports",
+        "const\\s+port\\s+=\\s+3311;"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Systemd Labs",
+      "source": "imon-labs#systemd-labs",
+      "says": {
+        "const\\s+http\\s+=\\s+require\\('http'\\);": "the command that does the task",
+        "const\\s+hostname\\s+=\\s+'127\\.0\\.0\\.1';\\s+//\\s+Listen\\s+on\\s+all\\s+ports": "the command that does the task",
+        "const\\s+port\\s+=\\s+3311;": "the command that does the task"
+      },
+      "title": "Running a Node JavaScript application with systemd"
+    },
+    {
+      "id": "systemd-002-health-monitoring-of-a-node-js-applicati",
+      "language": "bash",
+      "chapter": "Linux · Processes and services",
+      "xp": 20,
+      "brief": "In modern application deployment, ensuring uptime and reliability is critical. This lab provides a comprehensive guide to running a Node.js application as a systemd service while implementing an automated health monitoring mechanism. By the end of this lab, you will have a resilient Node.js application that:",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Health Monitoring of a Node.js Application using Bash Script\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "mkdir",
+        "/root/code/node",
+        "const",
+        "http",
+        "require",
+        "hostname"
+      ],
+      "mustMatch": [
+        "mkdir\\s+-p\\s+/root/code/node",
+        "cd\\s+/root/code/node",
+        "const\\s+http\\s+=\\s+require\\('http'\\);"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Systemd Labs",
+      "source": "imon-labs#systemd-labs",
+      "says": {
+        "mkdir\\s+-p\\s+/root/code/node": "the command that does the task",
+        "cd\\s+/root/code/node": "the command that does the task",
+        "const\\s+http\\s+=\\s+require\\('http'\\);": "the command that does the task"
+      },
+      "title": "Health monitoring of a Node JavaScript application"
+    },
+    {
+      "id": "systemd-003-running-mysql-node-js-using-systemd-serv",
+      "language": "bash",
+      "chapter": "Linux · Processes and services",
+      "xp": 20,
+      "brief": "When deploying applications on multiple servers, ensuring that services start in the correct order is crucial. In this setup, our Node.js application depends on the MySQL database running on a separate server. We use systemd to manage both services efficiently.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# **Running MySQL & Node.js using systemd Services**\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "configure",
+        "mkdir",
+        "service-infra",
+        "sudo",
+        "update",
+        "install"
+      ],
+      "mustMatch": [
+        "aws\\s+configure",
+        "mkdir\\s+service-infra",
+        "cd\\s+service-infra"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Systemd Labs",
+      "source": "imon-labs#systemd-labs",
+      "says": {
+        "aws\\s+configure": "the command that does the task",
+        "mkdir\\s+service-infra": "the command that does the task",
+        "cd\\s+service-infra": "the command that does the task"
+      },
+      "title": "Running MySQL Node JavaScript using systemd servers"
+    },
+    {
+      "id": "systemd-004-automate-running-mysql-node-js-using-sys",
+      "language": "bash",
+      "chapter": "Linux · Processes and services",
+      "xp": 20,
+      "brief": "Deploying and managing MySQL and Node.js applications manually can be time-consuming and error-prone. In this lab, we will follow a structured approach to automating the deployment process using systemd services ensuring reliability, scalability, and maintainability. The automation covers MySQL installation, Node.js setup, and MySQL health monitoring, all within a robust AWS infrastructure provisioned using Pulumi.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Automate Running MySQL & Node.js using systemd Services\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "exec",
+        "/var/log/mysql-setup.log",
+        "Update",
+        "system",
+        "update",
+        "upgrade"
+      ],
+      "mustMatch": [
+        "exec\\s+>\\s+>\\(tee\\s+/var/log/mysql-setup\\.log\\)\\s+2>&1",
+        "Update\\s+system",
+        "apt\\s+update"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Systemd Labs",
+      "source": "imon-labs#systemd-labs",
+      "says": {
+        "exec\\s+>\\s+>\\(tee\\s+/var/log/mysql-setup\\.log\\)\\s+2>&1": "the command that does the task",
+        "Update\\s+system": "the command that does the task",
+        "apt\\s+update": "the command that does the task"
+      },
+      "title": "Automate running MySQL Node JavaScript using systemd"
+    },
+    {
+      "id": "ssh-001-introduction-to-secure-shell-ssh",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "xp": 20,
+      "brief": "SSH (Secure Shell) is a secure, encrypted protocol that allows us to connect a local computer to a remote server. It helps us configure the server, check its status, transfer files, and run commands or scripts—all without needing physical access. This is essential for deploying websites or applications, especially when the server is in a different location.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction to Secure Shell (SSH)\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "adduser",
+        "testuser",
+        "usermod",
+        "ssh-keygen",
+        "4096"
+      ],
+      "mustMatch": [
+        "sudo\\s+adduser\\s+testuser",
+        "sudo\\s+usermod\\s+-aG\\s+sudo\\s+testuser",
+        "ssh-keygen\\s+-t\\s+rsa\\s+-b\\s+4096"
+      ],
+      "origin": "Adapted from the IMON Labs collection, SSH Labs",
+      "source": "imon-labs#ssh-labs",
+      "says": {
+        "sudo\\s+adduser\\s+testuser": "the command that does the task",
+        "sudo\\s+usermod\\s+-aG\\s+sudo\\s+testuser": "the command that does the task",
+        "ssh-keygen\\s+-t\\s+rsa\\s+-b\\s+4096": "the command that does the task"
+      },
+      "title": "Introduction to secure Shell SSH"
+    },
+    {
+      "id": "ssh-002-ssh-authentication-methods",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "xp": 20,
+      "brief": "Secure Shell (SSH) is a cryptographic network protocol used to securely access and manage remote machines over an unsecured network. It provides a secure channel for communication by encrypting data, ensuring confidentiality and integrity. This lab demonstrates the two primary methods of SSH authentication: password-based and key-based. We will understand how to configure, implement, and compare both authentication methods in a controlled environment.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# SSH Authentication Methods\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "adduser",
+        "testuser",
+        "usermod",
+        "/home/testuser",
+        "ifconfig"
+      ],
+      "mustMatch": [
+        "sudo\\s+adduser\\s+testuser",
+        "sudo\\s+usermod\\s+-aG\\s+sudo\\s+testuser",
+        "ls\\s+-la\\s+/home/testuser"
+      ],
+      "origin": "Adapted from the IMON Labs collection, SSH Labs",
+      "source": "imon-labs#ssh-labs",
+      "says": {
+        "sudo\\s+adduser\\s+testuser": "the command that does the task",
+        "sudo\\s+usermod\\s+-aG\\s+sudo\\s+testuser": "the command that does the task",
+        "ls\\s+-la\\s+/home/testuser": "the command that does the task"
+      },
+      "title": "SSH authentication methods"
+    },
+    {
+      "id": "ssh-003-linux-user-creation-ssh-authentication-o",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "xp": 20,
+      "brief": "Secure Shell (SSH) is a cryptographic network protocol used to securely log into remote systems. This lab will guide you through setting up SSH authentication using key-based methods on AWS EC2 instance. By the end of this lab, you will understand how to provision an EC2 instance using Pulumi and configure, use, and secure SSH authentication on a Linux server.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Linux User Creation & SSH Authentication on AWS EC2\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "configure",
+        "sudo",
+        "systemctl",
+        "status",
+        "ssh-keygen",
+        "ed25519"
+      ],
+      "mustMatch": [
+        "aws\\s+configure",
+        "ssh\\s+-V",
+        "sudo\\s+systemctl\\s+status\\s+ssh"
+      ],
+      "origin": "Adapted from the IMON Labs collection, SSH Labs",
+      "source": "imon-labs#ssh-labs",
+      "says": {
+        "aws\\s+configure": "the command that does the task",
+        "ssh\\s+-V": "the command that does the task",
+        "sudo\\s+systemctl\\s+status\\s+ssh": "the command that does the task"
+      },
+      "title": "Linux user creation SSH authentication o"
+    },
+    {
+      "id": "ssh-004-secure-server-communication-and-file-man",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "xp": 20,
+      "brief": "Secure server communication and efficient file management are critical skills for modern system administration and DevOps workflows. In this lab, we'll dive into setting up password-less SSH access using key-based authentication, transferring and extracting files between servers, managing file permissions with umask, and executing deployment scripts. To make this hands-on and realistic, we'll use Pulumi with Python to provision two AWS EC2 instances (server1 and server2).",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Secure Server Communication and File Management with SSH\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "configure",
+        "*.tar.gz",
+        "ubuntu@server2_public_ip",
+        "/home/ubuntu/",
+        "chmod",
+        "0600"
+      ],
+      "mustMatch": [
+        "aws\\s+configure",
+        "scp\\s+\\*\\.tar\\.gz\\s+ubuntu@<server2_public_ip>:/home/ubuntu/",
+        "ssh\\s+ubuntu@<server2_public_ip>"
+      ],
+      "origin": "Adapted from the IMON Labs collection, SSH Labs",
+      "source": "imon-labs#ssh-labs",
+      "says": {
+        "aws\\s+configure": "the command that does the task",
+        "scp\\s+\\*\\.tar\\.gz\\s+ubuntu@<server2_public_ip>:/home/ubuntu/": "the command that does the task",
+        "ssh\\s+ubuntu@<server2_public_ip>": "the command that does the task"
+      },
+      "title": "Secure server communication and file management"
+    },
+    {
+      "id": "sshtunnel-001-local-port-forwarding-using-ssh-tunnel-i",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "xp": 20,
+      "brief": "SSH tunneling is a method of transporting arbitrary networking data over an encrypted SSH connection. It can be used to securely forward traffic from a local machine to a remote server or vice versa. SSH tunnels are commonly used to:",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# **Local Port Forwarding Using SSH Tunnel in AWS**\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "configure",
+        "mkdir",
+        "aws-pulumi-infra",
+        "sudo",
+        "update",
+        "install"
+      ],
+      "mustMatch": [
+        "aws\\s+configure",
+        "mkdir\\s+aws-pulumi-infra",
+        "cd\\s+aws-pulumi-infra"
+      ],
+      "origin": "Adapted from the IMON Labs collection, SSH Tunnel Labs",
+      "source": "imon-labs#ssh-tunnel-labs",
+      "says": {
+        "aws\\s+configure": "the command that does the task",
+        "mkdir\\s+aws-pulumi-infra": "the command that does the task",
+        "cd\\s+aws-pulumi-infra": "the command that does the task"
+      },
+      "title": "Local port forwarding using SSH tunneling i"
+    },
+    {
+      "id": "sshtunnel-002-local-port-forwarding-with-bastion-host",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "xp": 20,
+      "brief": "In cloud environments, it is common to have resources deployed in private subnets that are not directly accessible from the internet. To securely access these resources, a bastion host (also known as a jump box) is used. A bastion host resides in a public subnet and acts as an intermediary for accessing resources in private subnets.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Local Port Forwarding with Bastion Host\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "configure",
+        "mkdir",
+        "aws-pulumi-infra",
+        "sudo",
+        "update",
+        "install"
+      ],
+      "mustMatch": [
+        "aws\\s+configure",
+        "mkdir\\s+aws-pulumi-infra",
+        "cd\\s+aws-pulumi-infra"
+      ],
+      "origin": "Adapted from the IMON Labs collection, SSH Tunnel Labs",
+      "source": "imon-labs#ssh-tunnel-labs",
+      "says": {
+        "aws\\s+configure": "the command that does the task",
+        "mkdir\\s+aws-pulumi-infra": "the command that does the task",
+        "cd\\s+aws-pulumi-infra": "the command that does the task"
+      },
+      "title": "Local port forwarding with bastion host"
+    },
+    {
+      "id": "sshtunnel-003-remote-port-forwarding-using-ssh-tunnel-",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "xp": 20,
+      "brief": "Remote port forwarding is a technique that allows external users to access services running on a private network by forwarding connections through an SSH tunnel. This is useful when the local machine hosting the service is not directly accessible from the internet, but an intermediary (gateway) machine with SSH access can relay traffic.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# **Remote Port Forwarding Using SSH Tunnel in AWS**\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "3306",
+        "localhost",
+        "user@bastion-host",
+        "configure",
+        "mkdir",
+        "aws-pulumi-infra"
+      ],
+      "mustMatch": [
+        "ssh\\s+-N\\s+-R\\s+3306:localhost:3306\\s+user@bastion-host",
+        "aws\\s+configure",
+        "mkdir\\s+aws-pulumi-infra"
+      ],
+      "origin": "Adapted from the IMON Labs collection, SSH Tunnel Labs",
+      "source": "imon-labs#ssh-tunnel-labs",
+      "says": {
+        "ssh\\s+-N\\s+-R\\s+3306:localhost:3306\\s+user@bastion-host": "the command that does the task",
+        "aws\\s+configure": "the command that does the task",
+        "mkdir\\s+aws-pulumi-infra": "the command that does the task"
+      },
+      "title": "Remote port forwarding using SSH tunnel"
+    },
+    {
+      "id": "sshtunnel-004-ssh-dynamic-port-forwarding-socks-proxy-",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "xp": 20,
+      "brief": "SSH Dynamic Port Forwarding is a technique that allows your local machine to act as a SOCKS proxy, routing traffic through a remote server via an encrypted SSH tunnel.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# **SSH Dynamic Port Forwarding (SOCKS Proxy Tunneling)**\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "configure",
+        "mkdir",
+        "aws-pulumi-infra",
+        "sudo",
+        "update",
+        "install"
+      ],
+      "mustMatch": [
+        "aws\\s+configure",
+        "mkdir\\s+aws-pulumi-infra",
+        "cd\\s+aws-pulumi-infra"
+      ],
+      "origin": "Adapted from the IMON Labs collection, SSH Tunnel Labs",
+      "source": "imon-labs#ssh-tunnel-labs",
+      "says": {
+        "aws\\s+configure": "the command that does the task",
+        "mkdir\\s+aws-pulumi-infra": "the command that does the task",
+        "cd\\s+aws-pulumi-infra": "the command that does the task"
+      },
+      "title": "SSH dynamic port forwarding socks proxy"
+    },
+    {
+      "id": "linux-01-find-the-kernel",
+      "language": "bash",
+      "chapter": "Linux · What Linux is",
+      "title": "Find the kernel",
+      "xp": 15,
+      "brief": "The uname command with the -a flag prints the kernel version, the architecture and the hostname all at once. Run it and show the result.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Find the kernel version\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "uname"
+      ],
+      "mustMatch": [
+        "uname\\s+-a"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "uname": "the word uname",
+        "uname\\s+-a": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-02-find-the-release",
+      "language": "bash",
+      "chapter": "Linux · What Linux is",
+      "title": "Find the release",
+      "xp": 15,
+      "brief": "The file /etc/os-release says which distribution and release this is. Show it with cat.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read the release file\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "cat",
+        "/etc/os-release"
+      ],
+      "mustMatch": [
+        "cat\\s+/etc/os-release"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "cat": "the word cat",
+        "/etc/os-release": "the word /etc/os-release",
+        "cat\\s+/etc/os-release": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-03-who-am-i",
+      "language": "bash",
+      "chapter": "Linux · What Linux is",
+      "title": "Who whoami i",
+      "xp": 15,
+      "brief": "The whoami command prints the account you are running as, and id prints it with every group you belong to. Show both.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Say who you are\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "whoami",
+        "id"
+      ],
+      "mustMatch": [
+        "whoami",
+        "^id\\s*$|\\sid\\s"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "whoami": "the code that does the task",
+        "id": "the word id",
+        "^id\\s*$|\\sid\\s": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-04-hostname",
+      "language": "bash",
+      "chapter": "Linux · What Linux is",
+      "title": "Read the machine name",
+      "xp": 15,
+      "brief": "The hostname command prints the name of the machine. Run it and show the result.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read the machine name\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "hostname"
+      ],
+      "mustMatch": [
+        "hostname"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "hostname": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-05-where-am-i",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "title": "Print the current directory",
+      "xp": 15,
+      "brief": "The pwd command prints the directory you are standing in. Run it and show the result.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Print the current directory\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "pwd"
+      ],
+      "mustMatch": [
+        "pwd"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "pwd": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-06-change-directory",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "title": "Change directory",
+      "xp": 15,
+      "brief": "The cd command changes directory and ~ is your home directory. Change into your home directory and print where you ended up.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Move to a directory\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "cd",
+        "pwd"
+      ],
+      "mustMatch": [
+        "cd\\s+~?",
+        "pwd"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "cd": "the word cd",
+        "pwd": "the code that does the task",
+        "cd\\s+~?": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-07-go-back",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "title": "Go back",
+      "xp": 20,
+      "brief": "The cd - shortcut returns to the directory you were in before the last cd. Use it and print where you are.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Go back to the previous directory\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "cd",
+        "pwd"
+      ],
+      "mustMatch": [
+        "cd\\s+-"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "cd": "the word cd",
+        "pwd": "the word pwd",
+        "cd\\s+-": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-08-list-files",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "title": "List files",
+      "xp": 15,
+      "brief": "The ls command lists what is in a directory. List the files with the long format so the permissions and sizes show.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# List the files\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ls"
+      ],
+      "mustMatch": [
+        "ls\\s+-l"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ls": "the word ls",
+        "ls\\s+-l": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-09-hidden-files",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "title": "Hidden files",
+      "xp": 20,
+      "brief": "A file whose name starts with a dot is hidden, and ls -a shows them. List every file including the hidden ones with the long format.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Show the hidden files too\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ls"
+      ],
+      "mustMatch": [
+        "ls\\s+-[a-zA-Z]*a"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ls": "the word ls",
+        "ls\\s+-[a-zA-Z]*a": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-10-list-a-directory",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "title": "List a directory",
+      "xp": 20,
+      "brief": "The ls command takes the directory to list. List the contents of /etc and show the result.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# List another directory\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ls",
+        "/etc"
+      ],
+      "mustMatch": [
+        "ls\\s+/etc"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ls": "the word ls",
+        "/etc": "the word /etc",
+        "ls\\s+/etc": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-11-cat-a-file",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "title": "Cat a file",
+      "xp": 15,
+      "brief": "The cat command prints the whole of a file. Show the contents of /etc/hostname.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read a file\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "cat",
+        "/etc/hostname"
+      ],
+      "mustMatch": [
+        "cat\\s+/etc/hostname"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "cat": "the word cat",
+        "/etc/hostname": "the word /etc/hostname",
+        "cat\\s+/etc/hostname": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-12-head-and-tail",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "title": "Read the first and last lines",
+      "xp": 20,
+      "brief": "The head command prints the first lines of a file and tail the last. Show the first five lines of /etc/passwd.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read the first and last lines\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "head",
+        "/etc/passwd"
+      ],
+      "mustMatch": [
+        "head\\s+(-\\w+\\s+)*\\d*\\s*/etc/passwd|head\\s+-n\\s*5\\s+/etc/passwd"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "head": "the word head",
+        "/etc/passwd": "the word /etc/passwd",
+        "head\\s+(-\\w+\\s+)*\\d*\\s*/etc/passwd|head\\s+-n\\s*5\\s+/etc/passwd": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-13-man-page",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "title": "Man page",
+      "xp": 20,
+      "brief": "The man command opens the manual page for a command. Open the manual page for ls and show the first section of it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Open the manual page\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "man",
+        "ls"
+      ],
+      "mustMatch": [
+        "man\\s+ls"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "man": "the word man",
+        "ls": "the word ls",
+        "man\\s+ls": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-14-copy-a-file",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "title": "Copy a file",
+      "xp": 20,
+      "brief": "The cp command copies a file and takes the source and the target. Copy /etc/hostname to a file called hostname.copy in the current directory.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Copy a file\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "cp",
+        "/etc/hostname",
+        "hostname.copy"
+      ],
+      "mustMatch": [
+        "cp\\s+/etc/hostname\\s+hostname\\.copy"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "cp": "the word cp",
+        "/etc/hostname": "the word /etc/hostname",
+        "hostname.copy": "the word hostname.copy",
+        "cp\\s+/etc/hostname\\s+hostname\\.copy": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-15-move-and-rename",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "title": "Rename a file",
+      "xp": 20,
+      "brief": "The mv command renames a file when the target is a new name. Rename hostname.copy to hostname.bak.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Rename a file\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "mv",
+        "hostname.copy",
+        "hostname.bak"
+      ],
+      "mustMatch": [
+        "mv\\s+hostname\\.copy\\s+hostname\\.bak"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "mv": "the word mv",
+        "hostname.copy": "the word hostname.copy",
+        "hostname.bak": "the word hostname.bak",
+        "mv\\s+hostname\\.copy\\s+hostname\\.bak": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-16-copy-a-directory",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "title": "Copy a directory",
+      "xp": 25,
+      "brief": "Copying a directory needs the -r flag. Copy the directory /etc/ssl into a new directory called ssl-backup in the current directory.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Copy a whole directory\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "cp",
+        "-r",
+        "/etc/ssl",
+        "ssl-backup"
+      ],
+      "mustMatch": [
+        "cp\\s+-[a-zA-Z]*r[a-zA-Z]*\\s+/etc/ssl\\s+ssl-backup"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "cp": "the word cp",
+        "-r": "the word -r",
+        "/etc/ssl": "the word /etc/ssl",
+        "ssl-backup": "the word ssl-backup",
+        "cp\\s+-[a-zA-Z]*r[a-zA-Z]*\\s+/etc/ssl\\s+ssl-backup": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-17-remove-a-file",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "title": "Remove a file",
+      "xp": 20,
+      "brief": "The rm command removes a file and there is no undo. Remove the file hostname.bak that you made.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Remove a file\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "rm",
+        "hostname.bak"
+      ],
+      "mustMatch": [
+        "rm\\s+(-[a-zA-Z]+\\s+)*hostname\\.bak"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "rm": "the word rm",
+        "hostname.bak": "the word hostname.bak",
+        "rm\\s+(-[a-zA-Z]+\\s+)*hostname\\.bak": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-18-remove-a-directory",
+      "language": "bash",
+      "chapter": "Linux · The shell",
+      "title": "Remove a directory",
+      "xp": 25,
+      "brief": "Removing a directory needs the -r flag. Remove the directory ssl-backup and everything in it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Remove a directory\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "rm",
+        "-r",
+        "ssl-backup"
+      ],
+      "mustMatch": [
+        "rm\\s+-[a-zA-Z]*r[a-zA-Z]*\\s+ssl-backup"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "rm": "the word rm",
+        "-r": "the word -r",
+        "ssl-backup": "the word ssl-backup",
+        "rm\\s+-[a-zA-Z]*r[a-zA-Z]*\\s+ssl-backup": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-19-ls-permissions",
+      "language": "bash",
+      "chapter": "Linux · Files and permissions",
+      "title": "Ls permissions",
+      "xp": 20,
+      "brief": "The permissions of a file are shown by ls -l. Show the long listing of /etc/passwd and point out the permissions.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read the permissions of a file\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ls",
+        "-l",
+        "/etc/passwd"
+      ],
+      "mustMatch": [
+        "ls\\s+-[a-zA-Z]*l[a-zA-Z]*\\s+/etc/passwd"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ls": "the word ls",
+        "-l": "the word -l",
+        "/etc/passwd": "the word /etc/passwd",
+        "ls\\s+-[a-zA-Z]*l[a-zA-Z]*\\s+/etc/passwd": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-20-chmod-numeric",
+      "language": "bash",
+      "chapter": "Linux · Files and permissions",
+      "title": "Set permissions with numbers",
+      "xp": 25,
+      "brief": "A mode of 644 gives the owner read and write and everyone else read. Set the file notes.txt to mode 644.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Set permissions with numbers\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "chmod",
+        "644",
+        "notes.txt"
+      ],
+      "mustMatch": [
+        "chmod\\s+644\\s+notes\\.txt"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "644": "the word 644",
+        "chmod": "the word chmod",
+        "notes.txt": "the word notes.txt",
+        "chmod\\s+644\\s+notes\\.txt": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-21-chmod-symbolic",
+      "language": "bash",
+      "chapter": "Linux · Files and permissions",
+      "title": "Set permissions with letters",
+      "xp": 25,
+      "brief": "The symbolic form adds or removes rights for the owner, the group or others. Add the execute right for the owner only on the file deploy.sh.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Set permissions with letters\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "chmod",
+        "u+x",
+        "deploy.sh"
+      ],
+      "mustMatch": [
+        "chmod\\s+u\\+x\\s+deploy\\.sh"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "chmod": "the word chmod",
+        "u+x": "the word u+x",
+        "deploy.sh": "the word deploy.sh",
+        "chmod\\s+u\\+x\\s+deploy\\.sh": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-22-private-key-permissions",
+      "language": "bash",
+      "chapter": "Linux · Files and permissions",
+      "title": "Private key permissions",
+      "xp": 25,
+      "brief": "A private key must not be readable by anyone else. Set the file id_ed25519 to mode 600.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Protect a private key\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "chmod",
+        "600",
+        "id_ed25519"
+      ],
+      "mustMatch": [
+        "chmod\\s+600\\s+id_ed25519"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "600": "the word 600",
+        "chmod": "the word chmod",
+        "id_ed25519": "the word id_ed25519",
+        "chmod\\s+600\\s+id_ed25519": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-23-private-directory",
+      "language": "bash",
+      "chapter": "Linux · Files and permissions",
+      "title": "Private directory",
+      "xp": 25,
+      "brief": "The.ssh directory holds the keys and must be reachable only by its owner. Set the directory ~/.ssh to mode 700.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make a private directory\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "chmod",
+        "700",
+        ".ssh"
+      ],
+      "mustMatch": [
+        "chmod\\s+700\\s+(~\\s*)?\\.ssh|chmod\\s+700\\s+[^\\s]*\\.ssh"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "700": "the word 700",
+        "chmod": "the word chmod",
+        ".ssh": "the word .ssh",
+        "chmod\\s+700\\s+(~\\s*)?\\.ssh|chmod\\s+700\\s+[^\\s]*\\.ssh": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-24-chown",
+      "language": "bash",
+      "chapter": "Linux · Files and permissions",
+      "title": "Change the owner of a file",
+      "xp": 25,
+      "brief": "The chown command changes the owner of a file. Give the file report.txt to the user sara and the group devs.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Change the owner of a file\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "chown",
+        "sara",
+        "devs",
+        "report.txt"
+      ],
+      "mustMatch": [
+        "chown\\s+(\\S+:)?sara(:\\S+)?\\s+report\\.txt"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "chown": "the word chown",
+        "sara": "the word sara",
+        "devs": "the word devs",
+        "report.txt": "the word report.txt",
+        "chown\\s+(\\S+:)?sara(:\\S+)?\\s+report\\.txt": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-25-find-by-name",
+      "language": "bash",
+      "chapter": "Linux · Files and permissions",
+      "title": "Find by name",
+      "xp": 25,
+      "brief": "The find command walks the tree and matches on the name. Find every file under /var/log whose name ends in.log.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Find a file by name\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "find",
+        "/var/log",
+        "-name",
+        ".log"
+      ],
+      "mustMatch": [
+        "find\\s+/var/log\\s+.*-name\\s+[\"']?\\*\\.log"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "find": "the word find",
+        "/var/log": "the word /var/log",
+        "-name": "the word -name",
+        ".log": "the word .log",
+        "find\\s+/var/log\\s+.*-name\\s+[\"']?\\*\\.log": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-26-find-by-size",
+      "language": "bash",
+      "chapter": "Linux · Files and permissions",
+      "title": "Find by size",
+      "xp": 25,
+      "brief": "The -size flag of find matches on the size in blocks. Find every file under /home that is bigger than 100 megabytes.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Find a file by size\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "find",
+        "/home",
+        "-size",
+        "+100M"
+      ],
+      "mustMatch": [
+        "find\\s+/home\\s+.*-size\\s+\\+100M"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "find": "the word find",
+        "/home": "the word /home",
+        "-size": "the word -size",
+        "+100M": "the word +100M",
+        "find\\s+/home\\s+.*-size\\s+\\+100M": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-27-grep-in-file",
+      "language": "bash",
+      "chapter": "Linux · Files and permissions",
+      "title": "grep in file",
+      "xp": 25,
+      "brief": "The grep command searches the contents of a file. Find every line in /etc/passwd that mentions the user root.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Search inside a file\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "grep",
+        "/etc/passwd",
+        "root"
+      ],
+      "mustMatch": [
+        "grep\\s+(-[a-zA-Z]+\\s+)*root\\s+/etc/passwd|grep\\s+(-[a-zA-Z]+\\s+)*/etc/passwd\\s+root"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "grep": "the word grep",
+        "/etc/passwd": "the word /etc/passwd",
+        "root": "the word root",
+        "grep\\s+(-[a-zA-Z]+\\s+)*root\\s+/etc/passwd|grep\\s+(-[a-zA-Z]+\\s+)*/etc/passwd\\s+root": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-28-grep-recursive",
+      "language": "bash",
+      "chapter": "Linux · Files and permissions",
+      "title": "Search a whole tree",
+      "xp": 25,
+      "brief": "The -r flag of grep searches every file under a directory. Find every file under /etc whose contents mention PermitRootLogin.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Search a whole tree\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "grep",
+        "-r",
+        "/etc",
+        "PermitRootLogin"
+      ],
+      "mustMatch": [
+        "grep\\s+(-[a-zA-Z]+\\s+)*-r\\w*\\s+.*PermitRootLogin|grep\\s+-r\\w*\\s+/etc"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "grep": "the word grep",
+        "-r": "the word -r",
+        "/etc": "the word /etc",
+        "PermitRootLogin": "the word PermitRootLogin",
+        "grep\\s+(-[a-zA-Z]+\\s+)*-r\\w*\\s+.*PermitRootLogin|grep\\s+-r\\w*\\s+/etc": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-29-read-passwd",
+      "language": "bash",
+      "chapter": "Linux · Users and groups",
+      "title": "Read passwd",
+      "xp": 20,
+      "brief": "The accounts live in /etc/passwd. Show the line for the user root with grep.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read the account database\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "grep",
+        "/etc/passwd",
+        "root"
+      ],
+      "mustMatch": [
+        "grep\\s+(-[a-zA-Z]+\\s+)*root\\s+/etc/passwd|grep\\s+(-[a-zA-Z]+\\s+)*/etc/passwd\\s+root"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "grep": "the word grep",
+        "/etc/passwd": "the word /etc/passwd",
+        "root": "the word root",
+        "grep\\s+(-[a-zA-Z]+\\s+)*root\\s+/etc/passwd|grep\\s+(-[a-zA-Z]+\\s+)*/etc/passwd\\s+root": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-30-read-groups",
+      "language": "bash",
+      "chapter": "Linux · Users and groups",
+      "title": "Read groups",
+      "xp": 20,
+      "brief": "The groups live in /etc/group. Show the contents of that file.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read the group database\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "cat",
+        "/etc/group"
+      ],
+      "mustMatch": [
+        "cat\\s+/etc/group"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "cat": "the word cat",
+        "/etc/group": "the word /etc/group",
+        "cat\\s+/etc/group": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-31-id-command",
+      "language": "bash",
+      "chapter": "Linux · Users and groups",
+      "title": "Show the groups you are in",
+      "xp": 20,
+      "brief": "The id command prints your account and every group you belong to. Run it and show the result.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Show the groups you are in\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "id"
+      ],
+      "mustMatch": [
+        "^id\\s*$|\\sid\\s"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "id": "the word id",
+        "^id\\s*$|\\sid\\s": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-32-add-a-user",
+      "language": "bash",
+      "chapter": "Linux · Users and groups",
+      "title": "Add a useradd",
+      "xp": 25,
+      "brief": "The useradd command makes an account and the -m flag gives it a home directory. Create the user tom with a home directory.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Add an account\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "useradd",
+        "-m",
+        "tom"
+      ],
+      "mustMatch": [
+        "sudo\\s+useradd\\s+(-[a-zA-Z]+\\s+)*-m\\s+tom"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sudo": "the word sudo",
+        "useradd": "the word useradd",
+        "-m": "the word -m",
+        "tom": "the word tom",
+        "sudo\\s+useradd\\s+(-[a-zA-Z]+\\s+)*-m\\s+tom": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-33-add-to-group",
+      "language": "bash",
+      "chapter": "Linux · Users and groups",
+      "title": "Give an account a group",
+      "xp": 25,
+      "brief": "The usermod command changes an account, and the -G flag adds it to a group. Add the user sara to the sudo group.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Give an account a group\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "usermod",
+        "-aG",
+        "sudo",
+        "sara"
+      ],
+      "mustMatch": [
+        "usermod\\s+(-[a-zA-Z]+\\s+)*-aG\\s+\\S*sudo\\s+sara"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sudo": "the word sudo",
+        "usermod": "the word usermod",
+        "-aG": "the word -aG",
+        "sara": "the word sara",
+        "usermod\\s+(-[a-zA-Z]+\\s+)*-aG\\s+\\S*sudo\\s+sara": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-34-sudo-list",
+      "language": "bash",
+      "chapter": "Linux · Users and groups",
+      "title": "See what you may run as root",
+      "xp": 25,
+      "brief": "The sudo -l command lists the commands you are allowed to run as root. Show that list.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# See what you may run as root\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "-l"
+      ],
+      "mustMatch": [
+        "sudo\\s+-l"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sudo": "the word sudo",
+        "-l": "the word -l",
+        "sudo\\s+-l": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-35-apt-update",
+      "language": "bash",
+      "chapter": "Linux · Packages",
+      "title": "Refresh the package lists",
+      "xp": 20,
+      "brief": "Before apt can install anything it needs an up to date list of the packages that are available. Refresh the lists with apt update.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Refresh the package lists\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "apt",
+        "update"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+update"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sudo": "the word sudo",
+        "apt": "the word apt",
+        "update": "the word update",
+        "sudo\\s+apt\\s+update": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-36-apt-install",
+      "language": "bash",
+      "chapter": "Linux · Packages",
+      "title": "Apt installs",
+      "xp": 25,
+      "brief": "The apt install command installs a package and everything it needs. Install the package htop.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Install a package\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "apt",
+        "install",
+        "htop"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+install\\s+htop"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sudo": "the word sudo",
+        "apt": "the word apt",
+        "install": "the word install",
+        "htop": "the word htop",
+        "sudo\\s+apt\\s+install\\s+htop": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-37-apt-remove",
+      "language": "bash",
+      "chapter": "Linux · Packages",
+      "title": "Apt remove",
+      "xp": 25,
+      "brief": "The apt remove command takes a package off the machine but leaves its configuration files in place. Remove the package htop.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Remove a package\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "apt",
+        "remove",
+        "htop"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+remove\\s+htop"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sudo": "the word sudo",
+        "apt": "the word apt",
+        "remove": "the word remove",
+        "htop": "the word htop",
+        "sudo\\s+apt\\s+remove\\s+htop": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-38-apt-search",
+      "language": "bash",
+      "chapter": "Linux · Packages",
+      "title": "Apt search",
+      "xp": 25,
+      "brief": "The apt search command looks through the package lists. Search for a package whose name is nginx.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Search for a package\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "apt",
+        "search",
+        "nginx"
+      ],
+      "mustMatch": [
+        "apt\\s+search\\s+nginx"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "apt": "the word apt",
+        "search": "the word search",
+        "nginx": "the word nginx",
+        "apt\\s+search\\s+nginx": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-39-dpkg-list",
+      "language": "bash",
+      "chapter": "Linux · Packages",
+      "title": "Dpkg lists",
+      "xp": 25,
+      "brief": "The dpkg -l command lists everything that is installed. Show the list.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# List the installed packages\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "dpkg",
+        "-l"
+      ],
+      "mustMatch": [
+        "dpkg\\s+-l"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "dpkg": "the word dpkg",
+        "-l": "the word -l",
+        "dpkg\\s+-l": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-40-dpkg-files",
+      "language": "bash",
+      "chapter": "Linux · Packages",
+      "title": "Dpkg files",
+      "xp": 25,
+      "brief": "The dpkg -L command lists every file a package owns. Show the files that the package bash owns.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Find the files of a package\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "dpkg",
+        "-L",
+        "bash"
+      ],
+      "mustMatch": [
+        "dpkg\\s+-L\\s+bash"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "dpkg": "the word dpkg",
+        "-L": "the word -L",
+        "bash": "the word bash",
+        "dpkg\\s+-L\\s+bash": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-41-ps-list",
+      "language": "bash",
+      "chapter": "Linux · Processes and services",
+      "title": "Ps lists",
+      "xp": 20,
+      "brief": "The ps aux command lists every process on the machine with the user that owns it. Show the list.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# List the running processes\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ps",
+        "aux"
+      ],
+      "mustMatch": [
+        "ps\\s+aux"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ps": "the word ps",
+        "aux": "the word aux",
+        "ps\\s+aux": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-42-top",
+      "language": "bash",
+      "chapter": "Linux · Processes and services",
+      "title": "Watch the processes live",
+      "xp": 20,
+      "brief": "The top command shows the processes live, updating as you watch. Run it and show the output.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Watch the processes live\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "top"
+      ],
+      "mustMatch": [
+        "top"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "top": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-43-systemctl-status",
+      "language": "bash",
+      "chapter": "Linux · Processes and services",
+      "title": "Check a Service",
+      "xp": 25,
+      "brief": "The systemctl status command says whether a service is running and shows the last few lines of its log. Check the status of ssh.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Check a service\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "systemctl",
+        "status",
+        "ssh"
+      ],
+      "mustMatch": [
+        "systemctl\\s+status\\s+(\\S+\\s+)?ssh"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sudo": "the word sudo",
+        "systemctl": "the word systemctl",
+        "status": "the word status",
+        "ssh": "the word ssh",
+        "systemctl\\s+status\\s+(\\S+\\s+)?ssh": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-44-systemctl-restart",
+      "language": "bash",
+      "chapter": "Linux · Processes and services",
+      "title": "Systemctl restarted",
+      "xp": 25,
+      "brief": "A service picks up a change to its configuration when it is restarted. Restart the ssh service.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Restart a service\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "systemctl",
+        "restart",
+        "ssh"
+      ],
+      "mustMatch": [
+        "systemctl\\s+restart\\s+(\\S+\\s+)?ssh"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sudo": "the word sudo",
+        "systemctl": "the word systemctl",
+        "restart": "the word restart",
+        "ssh": "the word ssh",
+        "systemctl\\s+restart\\s+(\\S+\\s+)?ssh": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-45-systemctl-enable",
+      "language": "bash",
+      "chapter": "Linux · Processes and services",
+      "title": "Start a Service at boot",
+      "xp": 25,
+      "brief": "A service that is enabled starts when the machine boots. Enable the ssh service so it starts on its own.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Start a service at boot\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "systemctl",
+        "enable",
+        "ssh"
+      ],
+      "mustMatch": [
+        "systemctl\\s+enable\\s+(\\S+\\s+)?ssh"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sudo": "the word sudo",
+        "systemctl": "the word systemctl",
+        "enable": "the word enable",
+        "ssh": "the word ssh",
+        "systemctl\\s+enable\\s+(\\S+\\s+)?ssh": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-46-daemon-reload",
+      "language": "bash",
+      "chapter": "Linux · Processes and services",
+      "title": "Reread the unit files",
+      "xp": 25,
+      "brief": "systemd reads the unit files at boot, so a change to one needs telling. Reload the unit files and then restart ssh.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Reread the unit files\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "systemctl",
+        "daemon-reload"
+      ],
+      "mustMatch": [
+        "systemctl\\s+daemon-reload"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sudo": "the word sudo",
+        "systemctl": "the word systemctl",
+        "daemon-reload": "the word daemon-reload",
+        "systemctl\\s+daemon-reload": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-47-journalctl",
+      "language": "bash",
+      "chapter": "Linux · Processes and services",
+      "title": "Read the Service log",
+      "xp": 25,
+      "brief": "The journalctl command reads what a service has written. Show the log of the ssh service with the -u flag.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read the service log\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "journalctl",
+        "-u",
+        "ssh"
+      ],
+      "mustMatch": [
+        "journalctl\\s+(-[a-zA-Z]+\\s+)*-u\\s+ssh"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sudo": "the word sudo",
+        "journalctl": "the word journalctl",
+        "-u": "the word -u",
+        "ssh": "the word ssh",
+        "journalctl\\s+(-[a-zA-Z]+\\s+)*-u\\s+ssh": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-48-journalctl-follow",
+      "language": "bash",
+      "chapter": "Linux · Processes and services",
+      "title": "Journalctl follow",
+      "xp": 25,
+      "brief": "The -f flag of journalctl keeps showing new lines as they arrive. Follow the log of the ssh service.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Follow a log as it grows\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "journalctl",
+        "-u",
+        "ssh",
+        "-f"
+      ],
+      "mustMatch": [
+        "journalctl\\s+.*-u\\s+ssh.*-f|journalctl\\s+.*-f.*-u\\s+ssh"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "journalctl": "the word journalctl",
+        "-u": "the word -u",
+        "ssh": "the word ssh",
+        "-f": "the word -f",
+        "journalctl\\s+.*-u\\s+ssh.*-f|journalctl\\s+.*-f.*-u\\s+ssh": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-49-ip-addresses",
+      "language": "bash",
+      "chapter": "Linux · Networking",
+      "title": "IP addresses",
+      "xp": 25,
+      "brief": "The ip -br addr command shows every interface and its address on one line each. Show the addresses.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Show the addresses of this machine\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ip",
+        "-br",
+        "addr"
+      ],
+      "mustMatch": [
+        "ip\\s+-br\\s+addr"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ip": "the word ip",
+        "-br": "the word -br",
+        "addr": "the word addr",
+        "ip\\s+-br\\s+addr": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-50-ip-route",
+      "language": "bash",
+      "chapter": "Linux · Networking",
+      "title": "Show the routing table",
+      "xp": 25,
+      "brief": "The ip route command shows where the traffic goes, and the first line is the default route. Show the table.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Show the routing table\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ip",
+        "route"
+      ],
+      "mustMatch": [
+        "ip\\s+route"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ip": "the word ip",
+        "route": "the word route",
+        "ip\\s+route": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-51-ping",
+      "language": "bash",
+      "chapter": "Linux · Networking",
+      "title": "Check that a host answers",
+      "xp": 20,
+      "brief": "The ping command sends a packet and waits for the answer. Ping the gateway 192.168.1.1 four times.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Check that a host answers\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ping",
+        "-c",
+        "4",
+        "192.168.1.1"
+      ],
+      "mustMatch": [
+        "ping\\s+(-c\\s+4\\s+)?192\\.168\\.1\\.1"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "4": "the word 4",
+        "ping": "the word ping",
+        "-c": "the word -c",
+        "192.168.1.1": "the word 192.168.1.1",
+        "ping\\s+(-c\\s+4\\s+)?192\\.168\\.1\\.1": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-52-traceroute",
+      "language": "bash",
+      "chapter": "Linux · Networking",
+      "title": "See the path a Packet takes",
+      "xp": 25,
+      "brief": "The traceroute command shows every hop a packet goes through. Trace the path to example.com.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# See the path a packet takes\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "traceroute",
+        "example.com"
+      ],
+      "mustMatch": [
+        "traceroute\\s+example\\.com"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "traceroute": "the word traceroute",
+        "example.com": "the word example.com",
+        "traceroute\\s+example\\.com": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-53-listening-ports",
+      "language": "bash",
+      "chapter": "Linux · Networking",
+      "title": "Listening ports",
+      "xp": 25,
+      "brief": "The ss -tulpn command shows every port something is listening on and which process owns it. Show the list.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Find the listening ports\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ss",
+        "-tulpn"
+      ],
+      "mustMatch": [
+        "ss\\s+(-[a-zA-Z]+\\s+)*-tulpn|ss\\s+-[a-zA-Z]*t[a-zA-Z]*p[a-zA-Z]*n"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ss": "the word ss",
+        "-tulpn": "the word -tulpn",
+        "ss\\s+(-[a-zA-Z]+\\s+)*-tulpn|ss\\s+-[a-zA-Z]*t[a-zA-Z]*p[a-zA-Z]*n": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-54-dns-lookup",
+      "language": "bash",
+      "chapter": "Linux · Networking",
+      "title": "Resolve a name",
+      "xp": 25,
+      "brief": "The dig command asks a nameserver a question and shows the answer. Look up the address of example.com with the +short flag.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Resolve a name\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "dig",
+        "example.com",
+        "+short"
+      ],
+      "mustMatch": [
+        "dig\\s+(\\+\\w+\\s+)?example\\.com|dig\\s+example\\.com\\s+\\+short"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "dig": "the word dig",
+        "example.com": "the word example.com",
+        "+short": "the word +short",
+        "dig\\s+(\\+\\w+\\s+)?example\\.com|dig\\s+example\\.com\\s+\\+short": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-55-hosts-file",
+      "language": "bash",
+      "chapter": "Linux · Networking",
+      "title": "Hosts file",
+      "xp": 20,
+      "brief": "The /etc/hosts file maps names to addresses for this machine only, and it wins over the resolver. Show its contents.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read the local name file\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "cat",
+        "/etc/hosts"
+      ],
+      "mustMatch": [
+        "cat\\s+/etc/hosts"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "cat": "the word cat",
+        "/etc/hosts": "the word /etc/hosts",
+        "cat\\s+/etc/hosts": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-56-ufw-status",
+      "language": "bash",
+      "chapter": "Linux · Networking",
+      "title": "Check the firewall",
+      "xp": 25,
+      "brief": "The ufw status command shows the rules and the default policy of the firewall. Show the status.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Check the firewall\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "ufw",
+        "status"
+      ],
+      "mustMatch": [
+        "ufw\\s+status"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sudo": "the word sudo",
+        "ufw": "the word ufw",
+        "status": "the word status",
+        "ufw\\s+status": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-57-ufw-allow",
+      "language": "bash",
+      "chapter": "Linux · Networking",
+      "title": "Open a port in the firewall",
+      "xp": 25,
+      "brief": "A port has to be allowed before the firewall will pass the traffic. Allow port 80 over TCP.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Open a port in the firewall\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "ufw",
+        "allow",
+        "80/tcp"
+      ],
+      "mustMatch": [
+        "ufw\\s+allow\\s+80/tcp"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sudo": "the word sudo",
+        "ufw": "the word ufw",
+        "allow": "the word allow",
+        "80/tcp": "the word 80/tcp",
+        "ufw\\s+allow\\s+80/tcp": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-58-lsblk",
+      "language": "bash",
+      "chapter": "Linux · Storage",
+      "title": "List the disks and partitions",
+      "xp": 25,
+      "brief": "The lsblk command shows the block devices, their partitions and what is on them. Show the list.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# List the disks and partitions\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "lsblk"
+      ],
+      "mustMatch": [
+        "lsblk"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "lsblk": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-59-df-h",
+      "language": "bash",
+      "chapter": "Linux · Storage",
+      "title": "Show the space on each filesystem",
+      "xp": 20,
+      "brief": "The df -h command shows how much space is used on each filesystem in a form a human can read. Show it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Show the space on each filesystem\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "df",
+        "-h"
+      ],
+      "mustMatch": [
+        "df\\s+-h"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "df": "the word df",
+        "-h": "the word -h",
+        "df\\s+-h": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-60-df-inodes",
+      "language": "bash",
+      "chapter": "Linux · Storage",
+      "title": "Df inodes",
+      "xp": 25,
+      "brief": "A filesystem can run out of inodes before it runs out of bytes. The df -i command shows the inodes. Show it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Check the free inodes\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "df",
+        "-i"
+      ],
+      "mustMatch": [
+        "df\\s+-i"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "df": "the word df",
+        "-i": "the word -i",
+        "df\\s+-i": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-61-du-largest",
+      "language": "bash",
+      "chapter": "Linux · Storage",
+      "title": "Find where the space went",
+      "xp": 25,
+      "brief": "The du command adds up the size of everything under a directory. Show the size of each thing under /var with du -sh.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Find where the space went\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "du",
+        "-sh",
+        "/var"
+      ],
+      "mustMatch": [
+        "du\\s+-sh\\s+/var"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "du": "the word du",
+        "-sh": "the word -sh",
+        "/var": "the word /var",
+        "du\\s+-sh\\s+/var": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-62-mkfs",
+      "language": "bash",
+      "chapter": "Linux · Storage",
+      "title": "Make a filesystem",
+      "xp": 30,
+      "brief": "The mkfs.ext4 command makes an ext4 filesystem on a partition. Make one on /dev/sdb1.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make a filesystem\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "mkfs.ext4",
+        "/dev/sdb1"
+      ],
+      "mustMatch": [
+        "mkfs\\.ext4\\s+/dev/sdb1"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sudo": "the word sudo",
+        "mkfs.ext4": "the word mkfs.ext4",
+        "/dev/sdb1": "the word /dev/sdb1",
+        "mkfs\\.ext4\\s+/dev/sdb1": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-63-fsck",
+      "language": "bash",
+      "chapter": "Linux · Storage",
+      "title": "Check a filesystem",
+      "xp": 30,
+      "brief": "The fsck.ext4 command checks a filesystem and repairs what it can. Check /dev/sdb1.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Check a filesystem\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "fsck.ext4",
+        "/dev/sdb1"
+      ],
+      "mustMatch": [
+        "fsck\\.ext4\\s+/dev/sdb1"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sudo": "the word sudo",
+        "fsck.ext4": "the word fsck.ext4",
+        "/dev/sdb1": "the word /dev/sdb1",
+        "fsck\\.ext4\\s+/dev/sdb1": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-64-fstab",
+      "language": "bash",
+      "chapter": "Linux · Storage",
+      "title": "Read the mount table",
+      "xp": 25,
+      "brief": "The /etc/fstab file says which filesystem is mounted where at boot. Show its contents.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read the mount table\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "cat",
+        "/etc/fstab"
+      ],
+      "mustMatch": [
+        "cat\\s+/etc/fstab"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "cat": "the word cat",
+        "/etc/fstab": "the word /etc/fstab",
+        "cat\\s+/etc/fstab": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-65-pipe-grep-wc",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "title": "Join three commands together",
+      "xp": 30,
+      "brief": "A pipe sends the output of one command into the next. Count the lines of /var/log/syslog that contain the word error by piping cat into grep into wc -l.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Join three commands together\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "cat",
+        "grep",
+        "wc",
+        "-l"
+      ],
+      "mustMatch": [
+        "cat\\s+/var/log/syslog\\s*\\|\\s*grep[^|]*\\|\\s*wc\\s+-l"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "cat": "the word cat",
+        "grep": "the word grep",
+        "wc": "the word wc",
+        "-l": "the word -l",
+        "cat\\s+/var/log/syslog\\s*\\|\\s*grep[^|]*\\|\\s*wc\\s+-l": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-66-redirect-output",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "title": "Redirect output",
+      "xp": 25,
+      "brief": "The > operator sends the output of a command into a file instead of the screen. Write the output of ls /etc into a file called etc-listing.txt.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Send the output to a file\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ls",
+        "/etc",
+        ">",
+        "etc-listing.txt"
+      ],
+      "mustMatch": [
+        "ls\\s+/etc\\s*>\\s*etc-listing\\.txt"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ls": "the word ls",
+        "/etc": "the word /etc",
+        ">": "the word >",
+        "etc-listing.txt": "the word etc-listing.txt",
+        "ls\\s+/etc\\s*>\\s*etc-listing\\.txt": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-67-append-output",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "title": "Add to a file",
+      "xp": 25,
+      "brief": "The >> operator adds to the end of a file rather than replacing it. Append the output of date to a file called log.txt.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Add to a file\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "date",
+        ">>",
+        "log.txt"
+      ],
+      "mustMatch": [
+        "date\\s*>>\\s*log\\.txt"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "date": "the word date",
+        ">>": "the word >>",
+        "log.txt": "the word log.txt",
+        "date\\s*>>\\s*log\\.txt": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-68-cut-and-sort",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "title": "Take columns and order them",
+      "xp": 30,
+      "brief": "The cut command takes columns apart and sort orders the lines. Take the first field of each line of /etc/passwd with cut -d: -f1 and sort the result.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Take columns and order them\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "cut",
+        "-d:",
+        "-f1",
+        "sort"
+      ],
+      "mustMatch": [
+        "cut\\s+-d:\\s+-f1[^|]*\\|\\s*sort|cut\\s+-d:\\s+-f1"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "cut": "the word cut",
+        "-d:": "the word -d:",
+        "-f1": "the word -f1",
+        "sort": "the word sort",
+        "cut\\s+-d:\\s+-f1[^|]*\\|\\s*sort|cut\\s+-d:\\s+-f1": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-69-uniq-count",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "title": "Uniq counts",
+      "xp": 30,
+      "brief": "The uniq -c command counts how many times each line appears, but it only sees lines that are next to each other. Sort the shells from /etc/passwd and count each one with uniq -c.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Count the repeated lines\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "cut",
+        "sort",
+        "uniq",
+        "-c"
+      ],
+      "mustMatch": [
+        "uniq\\s+-c"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "cut": "the word cut",
+        "sort": "the word sort",
+        "uniq": "the word uniq",
+        "-c": "the word -c",
+        "uniq\\s+-c": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-70-awk-field",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "title": "awk field",
+      "xp": 30,
+      "brief": "The awk command reads a line at a time and can print one field of it. Print the first field of every line of /etc/passwd with awk -F: '{print $1}'.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Pull a field out with awk\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "awk",
+        "-F:",
+        "$1"
+      ],
+      "mustMatch": [
+        "awk\\s+-F:\\s*['\"]\\{print\\s+\\$1\\}"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "awk": "the word awk",
+        "-F:": "the word -F:",
+        "$1": "the word $1",
+        "awk\\s+-F:\\s*['\"]\\{print\\s+\\$1\\}": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-71-write-a-script",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "title": "Write a script",
+      "xp": 30,
+      "brief": "A script is a file of commands with a shebang line at the top. Write a script called hello.sh that starts with #!/bin/bash and prints \"Hello from a script\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write your first script\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "#!/bin/bash",
+        "echo",
+        "Hello from a script"
+      ],
+      "mustMatch": [
+        "#!\\s*/bin/bash",
+        "echo\\s+[\"']Hello from a script"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "#!/bin/bash": "the word #!/bin/bash",
+        "echo": "the word echo",
+        "Hello from a script": "the word Hello from a script",
+        "#!\\s*/bin/bash": "the code that does the task",
+        "echo\\s+[\"']Hello from a script": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-72-make-executable",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "title": "Make executable",
+      "xp": 25,
+      "brief": "A script needs the execute bit before it can be run directly. Give hello.sh the mode 755.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make the script runnable\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "chmod",
+        "755",
+        "hello.sh"
+      ],
+      "mustMatch": [
+        "chmod\\s+755\\s+hello\\.sh"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "755": "the word 755",
+        "chmod": "the word chmod",
+        "hello.sh": "the word hello.sh",
+        "chmod\\s+755\\s+hello\\.sh": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-73-run-the-script",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "title": "Run the script",
+      "xp": 25,
+      "brief": "A script in the current directory is run with./ in front of its name. Run hello.sh and show the output.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Run the script\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "./hello.sh"
+      ],
+      "mustMatch": [
+        "\\./hello\\.sh"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "./hello.sh": "the word ./hello.sh",
+        "\\./hello\\.sh": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-74-script-arguments",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "title": "Script arguments",
+      "xp": 30,
+      "brief": "A script reads its arguments as $1 and $2. Write a script called greet.sh that prints the first argument it was given.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Take an argument in a script\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "#!/bin/bash",
+        "$1",
+        "echo"
+      ],
+      "mustMatch": [
+        "#!\\s*/bin/bash",
+        "\\$1"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "#!/bin/bash": "the word #!/bin/bash",
+        "$1": "the word $1",
+        "echo": "the word echo",
+        "#!\\s*/bin/bash": "the code that does the task",
+        "\\$1": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-75-script-if",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "title": "Script if",
+      "xp": 30,
+      "brief": "A script can make a decision with if and a test in square brackets. Write a script called check.sh that tests whether the first argument is \"yes\" and prints \"confirmed\" when it is.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Branch inside a script\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "#!/bin/bash",
+        "if",
+        "[",
+        "\"$1\"",
+        "confirmed"
+      ],
+      "mustMatch": [
+        "#!\\s*/bin/bash",
+        "if\\s+\\[",
+        "confirmed"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "#!/bin/bash": "the word #!/bin/bash",
+        "if": "the word if",
+        "[": "the word [",
+        "\"$1\"": "the word \"$1\"",
+        "confirmed": "the code that does the task",
+        "#!\\s*/bin/bash": "the code that does the task",
+        "if\\s+\\[": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-76-script-loop",
+      "language": "bash",
+      "chapter": "Linux · The shell in earnest",
+      "title": "Script loops",
+      "xp": 30,
+      "brief": "A for loop walks through a list. Write a script called count.sh that loops over range style numbers 1 2 3 4 5 and prints each one.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Loop inside a script\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "#!/bin/bash",
+        "for",
+        "in",
+        "echo"
+      ],
+      "mustMatch": [
+        "#!\\s*/bin/bash",
+        "for\\s+\\w+\\s+in\\s+"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "#!/bin/bash": "the word #!/bin/bash",
+        "for": "the word for",
+        "in": "the word in",
+        "echo": "the word echo",
+        "#!\\s*/bin/bash": "the code that does the task",
+        "for\\s+\\w+\\s+in\\s+": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-77-ssh-keygen",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "title": "Make a key pair",
+      "xp": 30,
+      "brief": "The ssh-keygen command makes the key pair that is the way into a server. Make an ed25519 key pair with a comment saying it belongs to sara.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make a key pair\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ssh-keygen",
+        "-t",
+        "ed25519",
+        "-C",
+        "sara"
+      ],
+      "mustMatch": [
+        "ssh-keygen\\s+(-[a-zA-Z]+\\s+)*-t\\s+ed25519"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ssh-keygen": "the word ssh-keygen",
+        "-t": "the word -t",
+        "ed25519": "the word ed25519",
+        "-C": "the word -C",
+        "sara": "the word sara",
+        "ssh-keygen\\s+(-[a-zA-Z]+\\s+)*-t\\s+ed25519": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-78-ssh-copy-id",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "title": "Put the public key on the server",
+      "xp": 30,
+      "brief": "The ssh-copy-id command puts your public key into the authorized keys file on the server. Copy your key to the account sara on the host server.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Put the public key on the server\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ssh-copy-id",
+        "sara@server"
+      ],
+      "mustMatch": [
+        "ssh-copy-id\\s+sara@server"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ssh-copy-id": "the word ssh-copy-id",
+        "sara@server": "the word sara@server",
+        "ssh-copy-id\\s+sara@server": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-79-sshd-config",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "title": "Sshd configured",
+      "xp": 30,
+      "brief": "The ssh daemon is configured in /etc/ssh/sshd_config. Show the current settings and change PermitRootLogin to no.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Change the ssh configuration\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "/etc/ssh/sshd_config",
+        "PermitRootLogin",
+        "no"
+      ],
+      "mustMatch": [
+        "/etc/ssh/sshd_config",
+        "PermitRootLogin\\s+no"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "/etc/ssh/sshd_config": "the code that does the task",
+        "PermitRootLogin": "the word PermitRootLogin",
+        "no": "the word no",
+        "PermitRootLogin\\s+no": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-80-sshd-test",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "title": "Sshd test",
+      "xp": 30,
+      "brief": "A broken ssh configuration locks you out of the machine. The sshd -t command checks the file without applying it. Test the configuration and show that it is good.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Test the configuration before reloading\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "sshd",
+        "-t"
+      ],
+      "mustMatch": [
+        "sshd\\s+-t"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sudo": "the word sudo",
+        "sshd": "the word sshd",
+        "-t": "the word -t",
+        "sshd\\s+-t": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-81-disable-passwords",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "title": "Turn off password login",
+      "xp": 30,
+      "brief": "Once the keys work, the passwords can be turned off so they cannot be guessed. Set PasswordAuthentication to no in /etc/ssh/sshd_config and reload the service.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Turn off password login\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "PasswordAuthentication",
+        "no",
+        "systemctl",
+        "reload"
+      ],
+      "mustMatch": [
+        "PasswordAuthentication\\s+no",
+        "systemctl\\s+reload\\s+ssh"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "PasswordAuthentication": "the word PasswordAuthentication",
+        "no": "the word no",
+        "systemctl": "the word systemctl",
+        "reload": "the word reload",
+        "PasswordAuthentication\\s+no": "the code that does the task",
+        "systemctl\\s+reload\\s+ssh": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-82-unattended-upgrades",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "title": "Let the updates install themselves",
+      "xp": 30,
+      "brief": "The unattended-upgrades package installs the security updates without being asked. Install it and then reconfigure it with dpkg-reconfigure.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Let the updates install themselves\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sudo",
+        "apt",
+        "install",
+        "unattended-upgrades",
+        "dpkg-reconfigure"
+      ],
+      "mustMatch": [
+        "apt\\s+install\\s+unattended-upgrades",
+        "dpkg-reconfigure"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sudo": "the word sudo",
+        "apt": "the word apt",
+        "install": "the word install",
+        "unattended-upgrades": "the word unattended-upgrades",
+        "dpkg-reconfigure": "the code that does the task",
+        "apt\\s+install\\s+unattended-upgrades": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-83-backup-with-rsync",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "title": "Back a tree up",
+      "xp": 30,
+      "brief": "The rsync command copies a tree and only moves what changed. Back up /home/sara into /backup/sara with rsync -avz.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Back a tree up\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "rsync",
+        "-avz",
+        "/home/sara",
+        "/backup/sara"
+      ],
+      "mustMatch": [
+        "rsync\\s+(-[a-zA-Z]+\\s+)*-avz\\s+/home/sara\\s+/backup/sara"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "rsync": "the word rsync",
+        "-avz": "the word -avz",
+        "/home/sara": "the word /home/sara",
+        "/backup/sara": "the word /backup/sara",
+        "rsync\\s+(-[a-zA-Z]+\\s+)*-avz\\s+/home/sara\\s+/backup/sara": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-84-verify-backup",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "title": "Verify backup",
+      "xp": 30,
+      "brief": "A backup that has never been restored is only a hope. List the contents of the archive backup-2026-01-12.tar.gz with tar -tzf and show the first few entries.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Prove the backup works\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "tar",
+        "-tzf",
+        "backup-2026-01-12.tar.gz"
+      ],
+      "mustMatch": [
+        "tar\\s+-tzf\\s+backup-2026-01-12\\.tar\\.gz"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "tar": "the word tar",
+        "-tzf": "the word -tzf",
+        "backup-2026-01-12.tar.gz": "the word backup-2026-01-12.tar.gz",
+        "tar\\s+-tzf\\s+backup-2026-01-12\\.tar\\.gz": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-85-journal-auth",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "title": "Read the login history",
+      "xp": 25,
+      "brief": "The last command shows who logged in and when. Show the login history.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read the login history\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "last"
+      ],
+      "mustMatch": [
+        "last"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "last": "the code that does the task"
+      }
+    },
+    {
+      "id": "linux-86-failed-logins",
+      "language": "bash",
+      "chapter": "Linux · Staying safe",
+      "title": "Failed logins",
+      "xp": 25,
+      "brief": "The lastb command shows the logins that failed. Show the failed login history, which is where a brute force attempt shows up.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Look for the failed logins\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "lastb"
+      ],
+      "mustMatch": [
+        "lastb"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "lastb": "the code that does the task"
+      }
+    }
+  ]
+}

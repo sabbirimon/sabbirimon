@@ -15,6 +15,11 @@
  * below are pure so they can be tested under node.
  */
 
+import { ADDED_CHAPTERS, JS_COURSE } from './lab-chapters-js.js';
+import { renderChart } from './course-charts.js';
+
+export { JS_COURSE };
+
 /** The HTML course as advertised on the Codédex course page. */
 export const HTML_COURSE = {
   name: 'The Origins I: HTML',
@@ -52,6 +57,7 @@ export const CSS_COURSE = {
  * The chapter keys are matched against the `chapter` field of an exercise.
  */
 export const CHAPTERS = {
+  ...ADDED_CHAPTERS,
   'HTML · Form engineering': {
     goal:'Make data-entry constraints executable in the browser and keep controls labeled and submittable.',
     material:[
@@ -225,7 +231,17 @@ export const CHAPTERS = {
       {
         title: 'The last rule wins',
         body: 'When two rules pick the same element and the same property, the one written later takes effect, unless the other is more specific.',
-        code: 'p { color: red; }\np { color: blue; }  /* blue */'
+        code: 'p { color: red; }\np { color: blue; }  /* blue */',
+        chart: {
+          kind: 'bar',
+          title: 'The order of the cascade',
+          caption: 'Later rules win, but only when they are equally specific. That is where the !important habit starts.',
+          data: [
+            { label: 'Origin and importance', value: 1, color: '#f92672' },
+            { label: 'Specificity', value: 1, color: '#ffb86c' },
+            { label: 'Source order', value: 1, color: '#95ffa4' }
+          ]
+        }
       }
     ],
     exam: 'The checker looks for the property the exercise names, anywhere in the stylesheet, and for the selector it should sit on.',
@@ -253,7 +269,18 @@ export const CHAPTERS = {
       {
         title: 'The box model can be changed',
         body: 'By default padding and border sit outside the width you set. border-box makes the width include them, which is what you usually want.',
-        code: '* { box-sizing: border-box; }'
+        code: '* { box-sizing: border-box; }',
+        chart: {
+          kind: 'meters',
+          title: 'What goes into the box',
+          caption: 'The width you set is the content box unless you change the box sizing, which is why padding makes the element grow.',
+          data: [
+            { label: 'Content', value: 200, max: 400, color: '#65b2ff' },
+            { label: 'Padding', value: 40, max: 400, color: '#95ffa4' },
+            { label: 'Border', value: 4, max: 400, color: '#ffb86c' },
+            { label: 'Margin', value: 40, max: 400, color: '#b9a6ff' }
+          ]
+        }
       }
     ],
     exam: 'The checker looks for the box property the exercise asks for — padding, margin, border — on the selector it names.',
@@ -266,7 +293,20 @@ export const CHAPTERS = {
       {
         title: 'Display decides how a box behaves',
         body: 'block takes a whole line and stacks. inline flows inside a sentence. inline-block does both. flex and grid arrange their children.',
-        code: '.card { display: block; }\n.label { display: inline; }\n.tile { display: inline-block; }'
+        code: '.card { display: block; }\n.label { display: inline; }\n.tile { display: inline-block; }',
+        chart: {
+          kind: 'bar',
+          title: 'The display values you will use',
+          caption: 'The value decides how the box is laid out and whether the children can sit beside it.',
+          data: [
+            { label: 'block', value: 1, color: '#65b2ff' },
+            { label: 'inline', value: 1, color: '#95ffa4' },
+            { label: 'inline-block', value: 1, color: '#ffb86c' },
+            { label: 'flex', value: 1, color: '#b9a6ff' },
+            { label: 'grid', value: 1, color: '#63f2f1' },
+            { label: 'none', value: 1, color: '#f92672' }
+          ]
+        }
       },
       {
         title: 'The normal flow is the default',
@@ -294,7 +334,19 @@ export const CHAPTERS = {
       {
         title: 'The parent is the flex container',
         body: 'Setting display: flex on an element makes it the container, and its direct children become the flex items.',
-        code: '.row {\n  display: flex;\n  gap: 16px;\n}'
+        code: '.row {\n  display: flex;\n  gap: 16px;\n}',
+        chart: {
+          kind: 'bar',
+          title: 'The flexbox properties',
+          caption: 'The direction decides the main axis; the two distribution properties place the children on the two axes.',
+          data: [
+            { label: 'flex-direction', value: 1, color: '#65b2ff' },
+            { label: 'justify-content', value: 1, color: '#95ffa4' },
+            { label: 'align-items', value: 1, color: '#ffb86c' },
+            { label: 'flex', value: 1, color: '#b9a6ff' },
+            { label: 'gap', value: 1, color: '#63f2f1' }
+          ]
+        }
       },
       {
         title: 'Direction decides which way it flows',
@@ -309,7 +361,19 @@ export const CHAPTERS = {
       {
         title: 'Grow, shrink and basis share one line',
         body: 'flex: 1 1 0 means every item gets an equal share and can grow and shrink. It is the shorthand for the three separate properties.',
-        code: '.item { flex: 1 1 0; }'
+        code: '.item { flex: 1 1 0; }',
+        chart: {
+          kind: 'bar',
+          title: 'The flexbox properties',
+          caption: 'The direction decides the main axis; the two distribution properties place the children on the two axes.',
+          data: [
+            { label: 'flex-direction', value: 1, color: '#65b2ff' },
+            { label: 'justify-content', value: 1, color: '#95ffa4' },
+            { label: 'align-items', value: 1, color: '#ffb86c' },
+            { label: 'flex', value: 1, color: '#b9a6ff' },
+            { label: 'gap', value: 1, color: '#63f2f1' }
+          ]
+        }
       }
     ],
     exam: 'The checker looks for display: flex on the container the exercise names, and for the direction or spacing property it asks for.',
@@ -469,19 +533,65 @@ export function chapterMaterial(chapterName) {
   if (CHAPTERS[chapterName]) return CHAPTERS[chapterName];
   const wanted = String(chapterName).trim().toLowerCase();
   const key = Object.keys(CHAPTERS).find(name => name.trim().toLowerCase() === wanted);
-  return key ? CHAPTERS[key] : null;
+  if (key) return CHAPTERS[key];
+  // A track registers its own chapter bank, so the same lookup serves
+  // every course on the site.
+  for (const bank of EXTRA_CHAPTER_BANKS) {
+    if (bank[chapterName]) return bank[chapterName];
+    const name = Object.keys(bank).find(entry => entry.trim().toLowerCase() === wanted);
+    if (name) return bank[name];
+  }
+  return null;
 }
+
+/**
+ * The chapter banks registered by the other tracks.
+ *
+ * A track adds its own with `registerChapters`, so `chapterMaterial` and
+ * `courseFor` find the material without every track having to be known
+ * here.
+ */
+const EXTRA_CHAPTER_BANKS = [];
+
+/**
+ * Register a chapter bank and its course card.
+ *
+ * The bank is a map of chapter name to the material, the same shape the
+ * Code Lab uses, and the card is the course summary shown above the
+ * material.
+ */
+export function registerChapters(bank, card = null) {
+  if (bank && typeof bank === 'object') EXTRA_CHAPTER_BANKS.push(bank);
+  if (card) EXTRA_COURSE_CARDS.push(card);
+  return { bank, card };
+}
+
+const EXTRA_COURSE_CARDS = [];
 
 /**
  * The material for the course a chapter belongs to.
  *
- * A chapter in the HTML course gets the HTML course card, and so on.
+ * A chapter in the HTML course gets the HTML course card, a chapter in
+ * the CSS course gets the CSS course card, and a chapter from the
+ * JavaScript course gets the JavaScript course card. The JavaScript
+ * course is matched by the chapter bank rather than by the name, so the
+ * chapters that came with the original HTML and CSS course keep the
+ * card they always had.
  */
 export function courseFor(chapterName) {
   const name = String(chapterName || '').toLowerCase();
+  // A track's own card wins, because the track knows its chapters best.
+  for (const card of EXTRA_COURSE_CARDS) {
+    if (!card) continue;
+    const chapters = Array.isArray(card.chapters) ? card.chapters : [];
+    if (chapters.some(chapter => chapter.trim().toLowerCase() === name)) return card;
+  }
+  if (Object.keys(ADDED_CHAPTERS).some(chapter => chapter.toLowerCase() === name) && name.includes('javascript')) {
+    return JS_COURSE;
+  }
   if (name.includes('css')) return CSS_COURSE;
-  if (name.includes('html')) return HTML_COURSE;
   if (name.includes('javascript') || name.includes('js')) return HTML_COURSE;
+  if (name.includes('html')) return HTML_COURSE;
   return null;
 }
 
@@ -514,6 +624,64 @@ export function initLabLearn(root = document) {
       });
     }
 
+    // A course can carry a notice that sits above everything else: a
+    // warning about a change that matters to every lesson, such as a new
+    // exam blueprint taking effect on a set date.
+    if (course?.notice) {
+      sections.push({
+        kind: 'notice',
+        title: course.noticeTitle || 'Before you start',
+        body: course.notice
+      });
+    }
+
+    // A chapter can carry its own notice, for the things that are true
+    // of that chapter only. The AWS chapter uses it to say that the
+    // labs are for learning and do not touch a real account.
+    if (material.notice) {
+      sections.push({
+        kind: 'notice',
+        title: material.noticeTitle || 'Before you start',
+        body: material.notice
+      });
+    }
+
+    // A course can name the tools the learner will be using. The block
+    // is separate from the topics because a tool carries a download
+    // link and a short tutorial, which the topic list has no room for.
+    if (course?.tools?.length) {
+      sections.push({
+        kind: 'tools',
+        title: 'Tools you will use',
+        body: '',
+        tools: course.tools
+      });
+    }
+
+    // A chapter can name its own tools as well. The AWS chapter uses
+    // this for the simulator and for the two local emulators, because
+    // those belong to that chapter and not to the whole course.
+    if (material.tools?.length) {
+      sections.push({
+        kind: 'tools',
+        title: material.toolsTitle || 'Tools for this chapter',
+        body: '',
+        tools: material.tools
+      });
+    }
+
+    // A course can show the terminal it is taught in. The Linux course
+    // is taught in Ghostty, and its logo is drawn in ASCII the way
+    // Ghostty draws it.
+    if (course?.terminal) {
+      sections.push({
+        kind: 'terminal',
+        title: course.terminal.title || 'The terminal',
+        body: course.terminal.body || '',
+        terminal: course.terminal
+      });
+    }
+
     sections.push({ kind: 'goal', title: 'The goal', body: material.goal });
     sections.push({ kind: 'material', title: 'Study material', body: '', material: material.material });
     sections.push({ kind: 'exam', title: 'How this is checked', body: material.exam });
@@ -530,7 +698,9 @@ export function initLabLearn(root = document) {
 
       if (section.body) {
         const body = document.createElement('p');
-        body.className = 'lab-learn-block-body';
+        body.className = section.kind === 'notice'
+          ? 'lab-learn-block-body lab-learn-block-notice'
+          : 'lab-learn-block-body';
         body.textContent = section.body;
         block.append(body);
       }
@@ -553,6 +723,95 @@ export function initLabLearn(root = document) {
         block.append(outcome);
       }
 
+      // Each tool gets its own card: the name, what it is for, a link
+      // to the download and the first steps, so a learner who has never
+      // opened the program can get going without leaving the page.
+      if (section.tools) {
+        const list = document.createElement('div');
+        list.className = 'lab-learn-tools';
+        for (const tool of section.tools) {
+          const card = document.createElement('article');
+          card.className = 'lab-learn-tool';
+
+          const heading = document.createElement('h4');
+          heading.className = 'lab-learn-tool-title';
+          heading.textContent = tool.name || '';
+          card.append(heading);
+
+          if (tool.purpose) {
+            const purpose = document.createElement('p');
+            purpose.className = 'lab-learn-tool-purpose';
+            purpose.textContent = tool.purpose;
+            card.append(purpose);
+          }
+
+          if (tool.download) {
+            const link = document.createElement('a');
+            link.className = 'lab-learn-tool-link';
+            link.href = tool.download;
+            link.textContent = tool.linkText || 'Download and install';
+            link.rel = 'noopener';
+            card.append(link);
+          }
+
+          if (tool.tutorial?.length) {
+            const steps = document.createElement('ol');
+            steps.className = 'lab-learn-tool-steps';
+            for (const step of tool.tutorial) {
+              const item = document.createElement('li');
+              item.textContent = step;
+              steps.append(item);
+            }
+            card.append(steps);
+          }
+
+          if (tool.code) {
+            const pre = document.createElement('pre');
+            pre.className = 'lab-learn-code';
+            const code = document.createElement('code');
+            code.textContent = tool.code;
+            pre.append(code);
+            card.append(pre);
+          }
+
+          list.append(card);
+        }
+        block.append(list);
+      }
+
+      if (section.terminal) {
+        const wrap = document.createElement('div');
+        wrap.className = 'lab-learn-terminal';
+
+        const art = document.createElement('pre');
+        art.className = 'lab-learn-terminal-art';
+        art.setAttribute('aria-label', section.terminal.alt || 'The Ghostty logo, drawn in ASCII');
+        art.setAttribute('role', 'img');
+        wrap.append(art);
+
+        const caption = document.createElement('p');
+        caption.className = 'lab-learn-terminal-caption';
+        caption.textContent = section.terminal.caption || '';
+        if (section.terminal.link) {
+          const link = document.createElement('a');
+          link.className = 'lab-learn-terminal-link';
+          link.href = section.terminal.link;
+          link.textContent = section.terminal.linkText || 'Read more';
+          link.rel = 'noopener';
+          caption.append(' ', link);
+        }
+        wrap.append(caption);
+        block.append(wrap);
+
+        // The animation is only drawn once the panel is on screen, so
+        // the frames are not paid for on a page nobody opens.
+        if (section.terminal.animation === 'ghostty') {
+          import('./ghostty-logo.js')
+            .then(({ playGhosttyLogo }) => playGhosttyLogo(art))
+            .catch(() => {});
+        }
+      }
+
       if (section.material) {
         const list = document.createElement('div');
         list.className = 'lab-learn-material';
@@ -573,6 +832,12 @@ export function initLabLearn(root = document) {
             code.textContent = entry.code;
             pre.append(code);
             card.append(pre);
+          }
+          // A block can carry a chart, so the numbers in the lesson are
+          // drawn as well as written.
+          if (entry.chart) {
+            const figure = renderChart(entry.chart);
+            if (figure) card.append(figure);
           }
           list.append(card);
         }

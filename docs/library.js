@@ -1,7 +1,18 @@
 import {siteRequest} from './site-services.js';
 import {playSound} from './audio.js';
+import {attachSearch} from './course-search.js';
 const list=document.querySelector('#collection'),intro=document.querySelector('#description');
 const slug=new URLSearchParams(location.search).get('item');
+
+// The search over the course material is added to the library as well,
+// because the library holds the published articles while the search
+// reaches the chapters of every course. A reader who came here for one
+// of them should not have to go somewhere else to find it.
+attachSearch('[data-library-search]',{
+  placeholder:'Search the course material',
+  label:'Search',
+  limit:12
+});
 function node(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;}
 function showLesson(lesson){
   const section=node('section');section.className='library-lesson';

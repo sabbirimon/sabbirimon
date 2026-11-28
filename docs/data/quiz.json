@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-22",
-  "updated": "2026-11-22T13:03:17.538601+00:00",
+  "date": "2026-11-28",
+  "updated": "2026-11-28T23:31:11.334344+00:00",
   "source": {
     "name": "Open Trivia DB",
     "url": "https://opentdb.com/",
@@ -9,145 +9,288 @@
   },
   "questions": [
     {
-      "question": "What did the name of the Tor Anonymity Network orignially stand for?",
+      "question": "What does the term GPU stand for?",
       "options": [
-        "The Ominous Router",
-        "The Orange Router",
-        "The Onion Router",
-        "The Only Router"
-      ],
-      "answer": 2,
-      "explanation": "The correct answer is The Onion Router.",
-      "category": "Computers",
-      "difficulty": "medium"
-    },
-    {
-      "question": "What was the first commerically available computer processor?",
-      "options": [
-        "TMS 1000",
-        "Intel 4004",
-        "Intel 486SX",
-        "AMD AM386"
-      ],
-      "answer": 1,
-      "explanation": "The correct answer is Intel 4004.",
-      "category": "Computers",
-      "difficulty": "medium"
-    },
-    {
-      "question": "How fast is USB 3.1 Gen 2 theoretically?",
-      "options": [
-        "8 Gb/s",
-        "5 Gb/s",
-        "1 Gb/s",
-        "10 Gb/s"
-      ],
-      "answer": 3,
-      "explanation": "The correct answer is 10 Gb/s.",
-      "category": "Computers",
-      "difficulty": "medium"
-    },
-    {
-      "question": "The name of technology company HP stands for what?",
-      "options": [
-        "Hellman-Pohl",
-        "Howard Packmann",
-        "Hewlett-Packard",
-        "Husker-Pollosk"
-      ],
-      "answer": 2,
-      "explanation": "The correct answer is Hewlett-Packard.",
-      "category": "Computers",
-      "difficulty": "medium"
-    },
-    {
-      "question": "How many values can a single byte represent?",
-      "options": [
-        "256",
-        "1024",
-        "8",
-        "1"
+        "Graphics Processing Unit",
+        "Graphical Proprietary Unit",
+        "Gaming Processor Unit",
+        "Graphite Producing Unit"
       ],
       "answer": 0,
-      "explanation": "The correct answer is 256.",
+      "explanation": "The correct answer is Graphics Processing Unit.",
+      "category": "Computers",
+      "difficulty": "medium"
+    },
+    {
+      "question": "Whistler was the codename of this Microsoft Operating System.",
+      "options": [
+        "Windows 2000",
+        "Windows XP",
+        "Windows 95",
+        "Windows 7"
+      ],
+      "answer": 1,
+      "explanation": "The correct answer is Windows XP.",
+      "category": "Computers",
+      "difficulty": "medium"
+    },
+    {
+      "question": ".at is the top-level domain for what country?",
+      "options": [
+        "Austria",
+        "Argentina",
+        "Australia",
+        "Angola"
+      ],
+      "answer": 0,
+      "explanation": "The correct answer is Austria.",
+      "category": "Computers",
+      "difficulty": "medium"
+    },
+    {
+      "question": "Color model CMYK stands for?",
+      "options": [
+        "Cream, Maroon, Yellow, and Black",
+        "Cream, Maroon, Yellow, and Khaki",
+        "Cyan, Magenta, Yellow, and Khaki",
+        "Cyan, Magenta, Yellow, and Black"
+      ],
+      "answer": 3,
+      "explanation": "The correct answer is Cyan, Magenta, Yellow, and Black.",
+      "category": "Computers",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What does \"LCD\" stand for?",
+      "options": [
+        "Liquid Crystal Display",
+        "Language Control Design",
+        "Last Common Difference",
+        "Long Continuous Design"
+      ],
+      "answer": 0,
+      "explanation": "The correct answer is Liquid Crystal Display.",
+      "category": "Computers",
+      "difficulty": "medium"
+    },
+    {
+      "question": "What was the name of the security vulnerability found in Bash in 2014?",
+      "options": [
+        "Bashbug",
+        "Shellshock",
+        "Stagefright",
+        "Heartbleed"
+      ],
+      "answer": 1,
+      "explanation": "The correct answer is Shellshock.",
+      "category": "Computers",
+      "difficulty": "hard"
+    },
+    {
+      "question": "What five letter word is the motto of the IBM Computer company?",
+      "options": [
+        "Click",
+        "Pixel",
+        "Think",
+        "Logic"
+      ],
+      "answer": 2,
+      "explanation": "The correct answer is Think.",
+      "category": "Computers",
+      "difficulty": "medium"
+    },
+    {
+      "question": "HTML is what type of language?",
+      "options": [
+        "Programming Language",
+        "Macro Language",
+        "Scripting Language",
+        "Markup Language"
+      ],
+      "answer": 3,
+      "explanation": "The correct answer is Markup Language.",
+      "category": "Computers",
+      "difficulty": "easy"
+    },
+    {
+      "question": "In programming, the ternary operator is mostly defined with what symbol(s)?",
+      "options": [
+        "??",
+        "?",
+        "if then",
+        "?:"
+      ],
+      "answer": 3,
+      "explanation": "The correct answer is ?:.",
+      "category": "Computers",
+      "difficulty": "medium"
+    },
+    {
+      "question": "CMOS is tech used for constructing integrated circuits. What does CMOS stand for?",
+      "options": [
+        "Computer-made operating system",
+        "Computer-made oscillating static",
+        "Complementary magnetic-ohms-semiconductor",
+        "Complementary metal–oxide–semiconductor"
+      ],
+      "answer": 3,
+      "explanation": "The correct answer is Complementary metal–oxide–semiconductor.",
+      "category": "Computers",
+      "difficulty": "hard"
+    },
+    {
+      "question": "The programming language 'Swift' was created to replace what other programming language?",
+      "options": [
+        "C++",
+        "C#",
+        "Objective-C",
+        "Ruby"
+      ],
+      "answer": 2,
+      "explanation": "The correct answer is Objective-C.",
+      "category": "Computers",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What does the \"MP\" stand for in MP3?",
+      "options": [
+        "Music Player",
+        "Micro Point",
+        "Moving Picture",
+        "Multi Pass"
+      ],
+      "answer": 2,
+      "explanation": "The correct answer is Moving Picture.",
       "category": "Computers",
       "difficulty": "easy"
     },
     {
       "question": "Which RAID array type is associated with data mirroring?",
       "options": [
+        "RAID 10",
         "RAID 5",
         "RAID 1",
-        "RAID 0",
-        "RAID 10"
+        "RAID 0"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The correct answer is RAID 1.",
       "category": "Computers",
       "difficulty": "hard"
     },
     {
-      "question": "The numbering system with a radix of 16 is more commonly referred to as ",
+      "question": "Which of these was the name of a bug found in April 2014 in the publicly available OpenSSL cryptography library?",
       "options": [
-        "Duodecimal",
-        "Binary",
-        "Octal",
-        "Hexidecimal"
+        "Corrupted Blood",
+        "Shellscript",
+        "Shellshock",
+        "Heartbleed"
       ],
       "answer": 3,
-      "explanation": "The correct answer is Hexidecimal.",
-      "category": "Computers",
-      "difficulty": "easy"
-    },
-    {
-      "question": "How many cores does the Intel i7-6950X have?",
-      "options": [
-        "12",
-        "8",
-        "4",
-        "10"
-      ],
-      "answer": 3,
-      "explanation": "The correct answer is 10.",
-      "category": "Computers",
-      "difficulty": "medium"
-    },
-    {
-      "question": "What kind of memory is used on memory cache?",
-      "options": [
-        "DRAM",
-        "SRAM",
-        "Flash",
-        "ROM"
-      ],
-      "answer": 1,
-      "explanation": "The correct answer is SRAM.",
-      "category": "Computers",
-      "difficulty": "easy"
-    },
-    {
-      "question": "CMOS is tech used for constructing integrated circuits. What does CMOS stand for?",
-      "options": [
-        "Computer-made operating system",
-        "Complementary magnetic-ohms-semiconductor",
-        "Complementary metal–oxide–semiconductor",
-        "Computer-made oscillating static"
-      ],
-      "answer": 2,
-      "explanation": "The correct answer is Complementary metal–oxide–semiconductor.",
+      "explanation": "The correct answer is Heartbleed.",
       "category": "Computers",
       "difficulty": "hard"
     },
     {
-      "question": "All of the following programs are classified as raster graphics editors EXCEPT:",
+      "question": "What amount of bits commonly equals one byte?",
       "options": [
-        "GIMP",
-        "Paint.NET",
-        "Adobe Photoshop",
-        "Inkscape"
+        "2",
+        "8",
+        "64",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "The correct answer is 8.",
+      "category": "Computers",
+      "difficulty": "easy"
+    },
+    {
+      "question": "Which of these is not a layer in the OSI model for data communications?",
+      "options": [
+        "Physical Layer",
+        "Connection Layer",
+        "Application Layer",
+        "Transport Layer"
+      ],
+      "answer": 1,
+      "explanation": "The correct answer is Connection Layer.",
+      "category": "Computers",
+      "difficulty": "hard"
+    },
+    {
+      "question": "If you were to code software in this language you'd only be able to type 0's and 1's.",
+      "options": [
+        "Python",
+        "JavaScript",
+        "C++",
+        "Binary"
       ],
       "answer": 3,
-      "explanation": "The correct answer is Inkscape.",
+      "explanation": "The correct answer is Binary.",
+      "category": "Computers",
+      "difficulty": "easy"
+    },
+    {
+      "question": "When was the programming language \"C#\" released?",
+      "options": [
+        "2000",
+        "1999",
+        "1998",
+        "2001"
+      ],
+      "answer": 0,
+      "explanation": "The correct answer is 2000.",
+      "category": "Computers",
+      "difficulty": "medium"
+    },
+    {
+      "question": "In computing, how many bits are in a nibble?",
+      "options": [
+        "16",
+        "32",
+        "4",
+        "2"
+      ],
+      "answer": 2,
+      "explanation": "The correct answer is 4.",
+      "category": "Computers",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What does the DOS in Microsoft's first operating system \"MS-DOS\" stand for?",
+      "options": [
+        "Disk Operating System",
+        "Dumb Operating System",
+        "Diskless Operating System",
+        "Driver Oriented System"
+      ],
+      "answer": 0,
+      "explanation": "The correct answer is Disk Operating System.",
+      "category": "Computers",
+      "difficulty": "medium"
+    },
+    {
+      "question": "Lenovo acquired IBM's personal computer division, including the ThinkPad line of laptops and tablets, in what year?",
+      "options": [
+        "2002",
+        "2008",
+        "1999",
+        "2005"
+      ],
+      "answer": 3,
+      "explanation": "The correct answer is 2005.",
+      "category": "Computers",
+      "difficulty": "hard"
+    },
+    {
+      "question": "What is the correct term for the metal object in between the CPU and the CPU fan within a computer system?",
+      "options": [
+        "CPU Vent",
+        "Heat Sink",
+        "Heat Vent",
+        "Temperature Decipator"
+      ],
+      "answer": 1,
+      "explanation": "The correct answer is Heat Sink.",
       "category": "Computers",
       "difficulty": "medium"
     },
@@ -155,90 +298,90 @@
       "question": "The computer OEM manufacturer Clevo, known for its Sager notebook line, is based in which country?",
       "options": [
         "China (People's Republic of)",
+        "United States",
         "Taiwan",
-        "Germany",
-        "United States"
+        "Germany"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "The correct answer is Taiwan.",
       "category": "Computers",
       "difficulty": "medium"
     },
     {
-      "question": "Laserjet and inkjet printers are both examples of what type of printer?",
+      "question": "Who is the original author of the realtime physics engine called PhysX?",
       "options": [
-        "Dot matrix printer",
-        "Impact printer",
-        "Non-impact printer",
-        "Daisywheel printer"
+        "Ageia",
+        "Nvidia",
+        "NovodeX",
+        "AMD"
       ],
       "answer": 2,
-      "explanation": "The correct answer is Non-impact printer.",
-      "category": "Computers",
-      "difficulty": "medium"
-    },
-    {
-      "question": "Which coding language was the #1 programming language in terms of usage on GitHub in 2015?",
-      "options": [
-        "C#",
-        "Python",
-        "PHP",
-        "JavaScript"
-      ],
-      "answer": 3,
-      "explanation": "The correct answer is JavaScript.",
-      "category": "Computers",
-      "difficulty": "medium"
-    },
-    {
-      "question": "What vulnerability ranked #1 on the OWASP Top 10 in 2013?",
-      "options": [
-        "Insecure Direct Object References",
-        "Broken Authentication",
-        "Cross-Site Scripting",
-        "Injection "
-      ],
-      "answer": 3,
-      "explanation": "The correct answer is Injection .",
+      "explanation": "The correct answer is NovodeX.",
       "category": "Computers",
       "difficulty": "hard"
     },
     {
-      "question": "Who invented the \"Spanning Tree Protocol\"?",
+      "question": "What does AD stand for in relation to Windows Operating Systems? ",
       "options": [
-        "Vint Cerf",
-        "Michael Roberts",
-        "Paul Vixie",
-        "Radia Perlman"
-      ],
-      "answer": 3,
-      "explanation": "The correct answer is Radia Perlman.",
-      "category": "Computers",
-      "difficulty": "hard"
-    },
-    {
-      "question": "What was the name given to Android 4.3?",
-      "options": [
-        "Froyo",
-        "Jelly Bean",
-        "Nutella",
-        "Lollipop"
+        "Automated Database",
+        "Active Directory",
+        "Alternative Drive",
+        "Active Department"
       ],
       "answer": 1,
-      "explanation": "The correct answer is Jelly Bean.",
+      "explanation": "The correct answer is Active Directory.",
       "category": "Computers",
       "difficulty": "medium"
     },
     {
-      "question": "What is the main CPU is the Sega Mega Drive / Sega Genesis?",
+      "question": "In the programming language Java, which of these keywords would you put on a variable to make sure it doesn't get modified?",
       "options": [
-        "Intel 8088",
-        "Yamaha YM2612",
-        "Zilog Z80",
-        "Motorola 68000"
+        "Private",
+        "Public",
+        "Final",
+        "Static"
       ],
-      "answer": 3,
-      "explanation": "The correct answer is Motorola 68000.",
+      "answer": 2,
+      "explanation": "The correct answer is Final.",
+      "category": "Computers",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What does CPU stand for?",
+      "options": [
+        "Central Processing Unit",
+        "Central Processor Unit",
+        "Computer Personal Unit",
+        "Central Process Unit"
+      ],
+      "answer": 0,
+      "explanation": "The correct answer is Central Processing Unit.",
+      "category": "Computers",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What does the computer software acronym JVM stand for?",
+      "options": [
+        "Java Vendor Machine",
+        "Java Virtual Machine",
+        "Java Visual Machine",
+        "Just Virtual Machine"
+      ],
+      "answer": 1,
+      "explanation": "The correct answer is Java Virtual Machine.",
+      "category": "Computers",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What does the term MIME stand for, in regards to computing?",
+      "options": [
+        "Mail Interleave Method Exchange",
+        "Multipurpose Internet Mail Extensions",
+        "Mail Internet Mail Exchange",
+        "Multipurpose Interleave Mail Exchange"
+      ],
+      "answer": 1,
+      "explanation": "The correct answer is Multipurpose Internet Mail Extensions.",
       "category": "Computers",
       "difficulty": "medium"
     },
@@ -252,149 +395,6 @@
       ],
       "answer": 3,
       "explanation": "The correct answer is Command Line Interface.",
-      "category": "Computers",
-      "difficulty": "medium"
-    },
-    {
-      "question": "Which of these was the name of a bug found in April 2014 in the publicly available OpenSSL cryptography library?",
-      "options": [
-        "Heartbleed",
-        "Shellshock",
-        "Shellscript",
-        "Corrupted Blood"
-      ],
-      "answer": 0,
-      "explanation": "The correct answer is Heartbleed.",
-      "category": "Computers",
-      "difficulty": "hard"
-    },
-    {
-      "question": "What language does Node.js use?",
-      "options": [
-        "Java Source",
-        "Java",
-        "Joomla Source Code",
-        "JavaScript"
-      ],
-      "answer": 3,
-      "explanation": "The correct answer is JavaScript.",
-      "category": "Computers",
-      "difficulty": "easy"
-    },
-    {
-      "question": "Australia, Japan, and Southeast Asia are in which ITU Region?",
-      "options": [
-        "Region 3",
-        "Region 4",
-        "Region 2",
-        "Region 1"
-      ],
-      "answer": 0,
-      "explanation": "The correct answer is Region 3.",
-      "category": "Computers",
-      "difficulty": "hard"
-    },
-    {
-      "question": "Unix Time is defined as the number of seconds that have elapsed since when?",
-      "options": [
-        "Midnight, July 4, 1976",
-        "Midnight, July 4, 1980",
-        "Midnight on the creator of Unix's birthday",
-        "Midnight, January 1, 1970"
-      ],
-      "answer": 3,
-      "explanation": "The correct answer is Midnight, January 1, 1970.",
-      "category": "Computers",
-      "difficulty": "medium"
-    },
-    {
-      "question": "What does the computer software acronym JVM stand for?",
-      "options": [
-        "Java Virtual Machine",
-        "Java Visual Machine",
-        "Just Virtual Machine",
-        "Java Vendor Machine"
-      ],
-      "answer": 0,
-      "explanation": "The correct answer is Java Virtual Machine.",
-      "category": "Computers",
-      "difficulty": "easy"
-    },
-    {
-      "question": "What does the Prt Sc button do?",
-      "options": [
-        "Saves a .png file of what's on the screen in your screenshots folder in photos",
-        "Nothing",
-        "Closes all windows",
-        "Captures what's on the screen and copies it to your clipboard"
-      ],
-      "answer": 3,
-      "explanation": "The correct answer is Captures what's on the screen and copies it to your clipboard.",
-      "category": "Computers",
-      "difficulty": "easy"
-    },
-    {
-      "question": "Which company was established on April 1st, 1976 by Steve Jobs, Steve Wozniak and Ronald Wayne?",
-      "options": [
-        "Microsoft",
-        "Apple",
-        "Commodore",
-        "Atari"
-      ],
-      "answer": 1,
-      "explanation": "The correct answer is Apple.",
-      "category": "Computers",
-      "difficulty": "easy"
-    },
-    {
-      "question": "What was the name of the image that features as the default background wallpaper for Windows XP?",
-      "options": [
-        "Tulips",
-        "Red moon desert",
-        "Bliss",
-        "Azul"
-      ],
-      "answer": 2,
-      "explanation": "The correct answer is Bliss.",
-      "category": "Computers",
-      "difficulty": "medium"
-    },
-    {
-      "question": "Approximately how many Apple I personal computers were created?",
-      "options": [
-        "1000",
-        "500",
-        "100",
-        "200"
-      ],
-      "answer": 3,
-      "explanation": "The correct answer is 200.",
-      "category": "Computers",
-      "difficulty": "medium"
-    },
-    {
-      "question": "On which day did the World Wide Web go online?",
-      "options": [
-        "December 20, 1990",
-        "November 12, 1990",
-        "December 17, 1996",
-        "November 24, 1995"
-      ],
-      "answer": 0,
-      "explanation": "The correct answer is December 20, 1990.",
-      "category": "Computers",
-      "difficulty": "medium"
-    },
-    {
-      "question": "In HTML, which non-standard tag used to be be used to make elements scroll across the viewport?",
-      "options": [
-        "<move></move>",
-        "<slide></slide>",
-        "<scroll></scroll>",
-        "<marquee></marquee>"
-      ],
-      "answer": 3,
-      "explanation": "The correct answer is <marquee></marquee>.",
       "category": "Computers",
       "difficulty": "medium"
     }

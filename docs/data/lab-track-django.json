@@ -1,0 +1,1246 @@
+{
+  "track": "django",
+  "source": "Original for this site, topic list from the w3schools reference",
+  "exercises": [
+    {
+      "id": "django-01-create-a-project",
+      "language": "python",
+      "chapter": "Django · Setup",
+      "title": "Create a startproject",
+      "xp": 15,
+      "brief": "A Django project starts with the django-admin startproject command. Write the command that creates a project named mysite in the current directory, using the django-admin program and the startproject subcommand.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Create a Django project\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "django-admin",
+        "startproject",
+        "mysite"
+      ],
+      "mustMatch": [
+        "django-admin\\s+startproject\\s+mysite"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "django-admin": "the word django-admin",
+        "startproject": "the word startproject",
+        "mysite": "the word mysite",
+        "django-admin\\s+startproject\\s+mysite": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-02-list-the-installed-apps",
+      "language": "python",
+      "chapter": "Django · Setup",
+      "title": "List the installed apps",
+      "xp": 20,
+      "brief": "Django only knows about the apps named in INSTALLED_APPS. Add an entry called blog to the INSTALLED_APPS list in settings.py, so the blog application is loaded when the project starts.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# List the installed apps\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "INSTALLED_APPS",
+        "blog"
+      ],
+      "mustMatch": [
+        "INSTALLED_APPS\\s*="
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "INSTALLED_APPS": "the word INSTALLED_APPS",
+        "blog": "the word blog",
+        "INSTALLED_APPS\\s*=": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-03-set-the-database",
+      "language": "python",
+      "chapter": "Django · Setup",
+      "title": "Set the DATABASES",
+      "xp": 20,
+      "brief": "The database a project uses is named in the DATABASES setting. Write the DATABASES dictionary in settings.py with an ENGINE of django.db.backends.sqlite3 and a NAME of db.sqlite3.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Point the project at a database\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "DATABASES",
+        "ENGINE",
+        "sqlite3",
+        "NAME"
+      ],
+      "mustMatch": [
+        "DATABASES\\s*=\\s*\\{",
+        "db\\.sqlite3"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "DATABASES": "the word DATABASES",
+        "ENGINE": "the word ENGINE",
+        "sqlite3": "the word sqlite3",
+        "NAME": "the word NAME",
+        "DATABASES\\s*=\\s*\\{": "the code that does the task",
+        "db\\.sqlite3": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-04-create-an-app",
+      "language": "python",
+      "chapter": "Django · Apps",
+      "title": "Create an startapp",
+      "xp": 20,
+      "brief": "Every piece of a Django project lives in an app. Write the command that uses manage.py to create an app named blog, using the startapp management command.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Create an app\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "manage",
+        "startapp",
+        "blog"
+      ],
+      "mustMatch": [
+        "manage\\.py\\s+startapp\\s+blog"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "manage": "the word manage",
+        "startapp": "the word startapp",
+        "blog": "the word blog",
+        "manage\\.py\\s+startapp\\s+blog": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-05-write-the-app-config",
+      "language": "python",
+      "chapter": "Django · Apps",
+      "title": "Write the app AppConfig",
+      "xp": 20,
+      "brief": "Every app has an AppConfig class that gives it a readable name. Write a class called BlogConfig in apps.py that inherits from AppConfig, and set its name to blog.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Name the app in its config\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "BlogConfig",
+        "AppConfig",
+        "name",
+        "blog"
+      ],
+      "mustMatch": [
+        "class\\s+BlogConfig\\s*\\(AppConfig\\)",
+        "name\\s*=\\s*['\"]blog['\"]"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "BlogConfig": "the word BlogConfig",
+        "AppConfig": "the word AppConfig",
+        "name": "the word name",
+        "blog": "the word blog",
+        "class\\s+BlogConfig\\s*\\(AppConfig\\)": "the code that does the task",
+        "name\\s*=\\s*['\"]blog['\"]": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-06-create-a-model",
+      "language": "python",
+      "chapter": "Django · Models",
+      "title": "Create a models",
+      "xp": 20,
+      "brief": "A model is a class that inherits from models.Model. Write a class called Post in models.py that inherits from models.Model and gives it a title field made with CharField of length 200.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Create a model\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Post",
+        "Model",
+        "CharField",
+        "title"
+      ],
+      "mustMatch": [
+        "class\\s+Post\\s*\\(models\\.Model\\)",
+        "title\\s*=\\s*models\\.CharField\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Post": "the word Post",
+        "Model": "the word Model",
+        "CharField": "the word CharField",
+        "title": "the word title",
+        "class\\s+Post\\s*\\(models\\.Model\\)": "the code that does the task",
+        "title\\s*=\\s*models\\.CharField\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-07-add-a-foreign-key",
+      "language": "python",
+      "chapter": "Django · Models",
+      "title": "Add a foreign ForeignKey",
+      "xp": 25,
+      "brief": "A comment belongs to a post, so it holds a ForeignKey to it. Write a class called Comment in models.py that inherits from models.Model and has a post field made with models.ForeignKey pointing at Post.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Add a foreign key\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Comment",
+        "ForeignKey",
+        "Post",
+        "post"
+      ],
+      "mustMatch": [
+        "class\\s+Comment\\s*\\(models\\.Model\\)",
+        "post\\s*=\\s*models\\.ForeignKey\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Comment": "the word Comment",
+        "ForeignKey": "the word ForeignKey",
+        "Post": "the word Post",
+        "post": "the word post",
+        "class\\s+Comment\\s*\\(models\\.Model\\)": "the code that does the task",
+        "post\\s*=\\s*models\\.ForeignKey\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-08-add-a-many-to-many-field",
+      "language": "python",
+      "chapter": "Django · Models",
+      "title": "Add a many to many ManyToManyField",
+      "xp": 25,
+      "brief": "Many posts can carry many tags, which is a many to many relation. Add a tags field to the Post model, built with models.ManyToManyField and pointing at the Tag model.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Add a many to many field\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Post",
+        "tags",
+        "ManyToManyField",
+        "Tag"
+      ],
+      "mustMatch": [
+        "tags\\s*=\\s*models\\.ManyToManyField\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Post": "the word Post",
+        "tags": "the word tags",
+        "ManyToManyField": "the word ManyToManyField",
+        "Tag": "the word Tag",
+        "tags\\s*=\\s*models\\.ManyToManyField\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-09-set-the-string-representation",
+      "language": "python",
+      "chapter": "Django · Models",
+      "title": "Set the string representation",
+      "xp": 20,
+      "brief": "The str method decides what a model looks like in the shell and the admin. Add a str method to the Post model that returns the title attribute of the post.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Set the string representation\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Post",
+        "__str__",
+        "return",
+        "title"
+      ],
+      "mustMatch": [
+        "def\\s+__str__\\s*\\(self\\)\\s*:"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Post": "the word Post",
+        "__str__": "the word __str__",
+        "return": "the word return",
+        "title": "the word title",
+        "def\\s+__str__\\s*\\(self\\)\\s*:": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-10-get-every-row",
+      "language": "python",
+      "chapter": "Django · ORM",
+      "title": "Get every rows",
+      "xp": 15,
+      "brief": "Every model has a manager called objects. Write the queryset expression that asks the Post model for all of its rows, using Post.objects.all() and assigning it to a variable named posts.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Get every row\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Post",
+        "objects",
+        "all",
+        "posts"
+      ],
+      "mustMatch": [
+        "Post\\.objects\\.all\\(\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Post": "the word Post",
+        "objects": "the word objects",
+        "all": "the word all",
+        "posts": "the word posts",
+        "Post\\.objects\\.all\\(\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-11-filter-rows",
+      "language": "python",
+      "chapter": "Django · ORM",
+      "title": "Filter rows",
+      "xp": 20,
+      "brief": "filter keeps only the rows that match. Write the queryset that returns the Post rows whose is_published field is True, using Post.objects.filter and assigning it to published.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Filter rows\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Post",
+        "objects",
+        "filter",
+        "published"
+      ],
+      "mustMatch": [
+        "Post\\.objects\\.filter\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Post": "the word Post",
+        "objects": "the word objects",
+        "filter": "the word filter",
+        "published": "the word published",
+        "Post\\.objects\\.filter\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-12-get-one-row",
+      "language": "python",
+      "chapter": "Django · ORM",
+      "title": "Get one row",
+      "xp": 20,
+      "brief": "get returns exactly one row and raises an error when there is more than one. Write the expression that fetches the Post row with the primary key pk=1, using Post.objects.get.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Get one row\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Post",
+        "objects",
+        "get",
+        "pk"
+      ],
+      "mustMatch": [
+        "Post\\.objects\\.get\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Post": "the word Post",
+        "objects": "the word objects",
+        "get": "the word get",
+        "pk": "the word pk",
+        "Post\\.objects\\.get\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-13-create-a-row",
+      "language": "python",
+      "chapter": "Django · ORM",
+      "title": "Create a row",
+      "xp": 20,
+      "brief": "The manager can create a row and save it in one step. Write the expression that creates a Post whose title is Hello Django, using Post.objects.create and assigning it to post.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Create a row\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Post",
+        "objects",
+        "create",
+        "post"
+      ],
+      "mustMatch": [
+        "Post\\.objects\\.create\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Post": "the word Post",
+        "objects": "the word objects",
+        "create": "the word create",
+        "post": "the word post",
+        "Post\\.objects\\.create\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-14-update-a-row",
+      "language": "python",
+      "chapter": "Django · ORM",
+      "title": "Update a row",
+      "xp": 25,
+      "brief": "Changing a field and calling save writes the change. Write the code that fetches the Post row with pk=1, sets its title to Updated title, and calls save on it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Update a row\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Post",
+        "title",
+        "save"
+      ],
+      "mustMatch": [
+        "objects\\.get\\s*\\(",
+        "\\.save\\s*\\(\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Post": "the word Post",
+        "title": "the word title",
+        "save": "the word save",
+        "objects\\.get\\s*\\(": "the code that does the task",
+        "\\.save\\s*\\(\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-15-delete-a-row",
+      "language": "python",
+      "chapter": "Django · ORM",
+      "title": "Delete a row",
+      "xp": 20,
+      "brief": "A row goes away with the delete method on its instance. Write the code that fetches the Post row with pk=1 and calls the delete method on it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Delete a row\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Post",
+        "delete"
+      ],
+      "mustMatch": [
+        "objects\\.get\\s*\\(",
+        "\\.delete\\s*\\(\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Post": "the word Post",
+        "delete": "the word delete",
+        "objects\\.get\\s*\\(": "the code that does the task",
+        "\\.delete\\s*\\(\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-16-order-the-rows",
+      "language": "python",
+      "chapter": "Django · ORM",
+      "title": "Order the rows",
+      "xp": 20,
+      "brief": "order_by sorts the rows of a queryset. Write the queryset that returns the Post rows ordered by title in reverse, using Post.objects.order_by and assigning it to posts.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Order the rows\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Post",
+        "objects",
+        "order_by",
+        "posts"
+      ],
+      "mustMatch": [
+        "Post\\.objects\\.order_by\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Post": "the word Post",
+        "objects": "the word objects",
+        "order_by": "the word order_by",
+        "posts": "the word posts",
+        "Post\\.objects\\.order_by\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-17-count-the-rows",
+      "language": "python",
+      "chapter": "Django · ORM",
+      "title": "Count the rows",
+      "xp": 20,
+      "brief": "The manager counts rows without fetching them. Write the expression that counts the Post rows with Post.objects.count() and assigns the number to total.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Count the rows\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Post",
+        "objects",
+        "count",
+        "total"
+      ],
+      "mustMatch": [
+        "Post\\.objects\\.count\\s*\\(\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Post": "the word Post",
+        "objects": "the word objects",
+        "count": "the word count",
+        "total": "the word total",
+        "Post\\.objects\\.count\\s*\\(\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-18-aggregate-a-field",
+      "language": "python",
+      "chapter": "Django · ORM",
+      "title": "Aggregate a field",
+      "xp": 25,
+      "brief": "aggregate rolls a column up with Sum, Avg, Min or Max. Write the expression that works out the average comment_count of the Post rows, using Post.objects.aggregate and Avg from django.db.models.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Aggregate a field\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Post",
+        "objects",
+        "aggregate",
+        "Avg",
+        "django"
+      ],
+      "mustMatch": [
+        "from\\s+django\\.db\\.models\\s+import\\s+.*Avg",
+        "aggregate\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Post": "the word Post",
+        "objects": "the word objects",
+        "aggregate": "the word aggregate",
+        "Avg": "the word Avg",
+        "django": "the word django",
+        "from\\s+django\\.db\\.models\\s+import\\s+.*Avg": "the code that does the task",
+        "aggregate\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-19-look-up-a-value",
+      "language": "python",
+      "chapter": "Django · ORM",
+      "title": "Look up a value",
+      "xp": 25,
+      "brief": "A queryset can be looked up with __. Write the queryset that returns the Comment rows whose related post has a title equal to Hello Django, using Comment.objects.filter and the double underscore lookup.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Look up a value\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Comment",
+        "objects",
+        "filter"
+      ],
+      "mustMatch": [
+        "post__title"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Comment": "the word Comment",
+        "objects": "the word objects",
+        "filter": "the word filter",
+        "post__title": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-20-write-a-raw-query",
+      "language": "python",
+      "chapter": "Django · ORM",
+      "title": "Write a raw query",
+      "xp": 25,
+      "brief": "When the ORM cannot say it, Django can run the SQL itself. Write the call that runs the raw query SELECT * FROM blog_post with Post.objects.raw and assigns the rows to rows.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write a raw query\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Post",
+        "objects",
+        "raw",
+        "rows"
+      ],
+      "mustMatch": [
+        "Post\\.objects\\.raw\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Post": "the word Post",
+        "objects": "the word objects",
+        "raw": "the word raw",
+        "rows": "the word rows",
+        "Post\\.objects\\.raw\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-21-register-a-model",
+      "language": "python",
+      "chapter": "Django · Admin",
+      "title": "Register a model",
+      "xp": 20,
+      "brief": "A model appears in the admin site once it is registered. Write the line that registers the Post model with the admin module, calling admin.site.register on the Post class.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Register a model\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Post",
+        "admin",
+        "register",
+        "site"
+      ],
+      "mustMatch": [
+        "admin\\.site\\.register\\s*\\(\\s*Post\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Post": "the word Post",
+        "admin": "the word admin",
+        "register": "the word register",
+        "site": "the word site",
+        "admin\\.site\\.register\\s*\\(\\s*Post\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-22-write-a-form",
+      "language": "python",
+      "chapter": "Django · Forms",
+      "title": "Write a forms",
+      "xp": 20,
+      "brief": "A plain Django form is a class that inherits from forms.Form. Write a class called ContactForm in forms.py that inherits from forms.Form and holds a name field made with forms.CharField.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write a form\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ContactForm",
+        "forms",
+        "Form",
+        "name",
+        "CharField"
+      ],
+      "mustMatch": [
+        "class\\s+ContactForm\\s*\\(forms\\.Form\\)",
+        "name\\s*=\\s*forms\\.CharField\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ContactForm": "the word ContactForm",
+        "forms": "the word forms",
+        "Form": "the word Form",
+        "name": "the word name",
+        "CharField": "the word CharField",
+        "class\\s+ContactForm\\s*\\(forms\\.Form\\)": "the code that does the task",
+        "name\\s*=\\s*forms\\.CharField\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-23-write-a-model-form",
+      "language": "python",
+      "chapter": "Django · Forms",
+      "title": "Write a model forms",
+      "xp": 25,
+      "brief": "A ModelForm builds the fields from a model. Write a class called PostForm that inherits from forms.ModelForm, names Post in its Meta model attribute and sets fields to all.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write a model form\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "PostForm",
+        "forms",
+        "ModelForm",
+        "Meta",
+        "Post",
+        "fields"
+      ],
+      "mustMatch": [
+        "class\\s+PostForm\\s*\\(forms\\.ModelForm\\)",
+        "class\\s+Meta\\s*:"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "PostForm": "the word PostForm",
+        "forms": "the word forms",
+        "ModelForm": "the word ModelForm",
+        "Meta": "the word Meta",
+        "Post": "the word Post",
+        "fields": "the word fields",
+        "class\\s+PostForm\\s*\\(forms\\.ModelForm\\)": "the code that does the task",
+        "class\\s+Meta\\s*:": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-24-validate-a-form",
+      "language": "python",
+      "chapter": "Django · Forms",
+      "title": "Validate a ContactForm",
+      "xp": 25,
+      "brief": "A form is only trusted once is_valid says so. Write a view function called contact that builds a ContactForm from the POST data of request, checks the is_valid method on it, and returns an HttpResponse.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Validate a form\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "contact",
+        "ContactForm",
+        "request",
+        "POST",
+        "is_valid",
+        "HttpResponse"
+      ],
+      "mustMatch": [
+        "def\\s+contact\\s*\\(",
+        "is_valid\\s*\\(\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "contact": "the word contact",
+        "ContactForm": "the word ContactForm",
+        "request": "the word request",
+        "POST": "the word POST",
+        "is_valid": "the word is_valid",
+        "HttpResponse": "the word HttpResponse",
+        "def\\s+contact\\s*\\(": "the code that does the task",
+        "is_valid\\s*\\(\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-25-write-a-function-view",
+      "language": "python",
+      "chapter": "Django · Views",
+      "title": "Write a function views",
+      "xp": 20,
+      "brief": "A function view takes a request and returns a response. Write a function called home in views.py that takes a request and returns an HttpResponse with the text Hello Django.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write a function view\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "home",
+        "request",
+        "HttpResponse",
+        "django"
+      ],
+      "mustMatch": [
+        "def\\s+home\\s*\\(\\s*request\\s*\\)",
+        "HttpResponse\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "home": "the word home",
+        "request": "the word request",
+        "HttpResponse": "the word HttpResponse",
+        "django": "the word django",
+        "def\\s+home\\s*\\(\\s*request\\s*\\)": "the code that does the task",
+        "HttpResponse\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-26-write-a-class-based-view",
+      "language": "python",
+      "chapter": "Django · Views",
+      "title": "Write a class based PostListView",
+      "xp": 25,
+      "brief": "A class based view inherits from View and names the template in template_name. Write a class called PostListView that inherits from View and sets template_name to blog/post_list.html.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write a class based view\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "PostListView",
+        "View",
+        "template_name",
+        "blog"
+      ],
+      "mustMatch": [
+        "class\\s+PostListView\\s*\\(View\\)",
+        "template_name\\s*="
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "PostListView": "the word PostListView",
+        "View": "the word View",
+        "template_name": "the word template_name",
+        "blog": "the word blog",
+        "class\\s+PostListView\\s*\\(View\\)": "the code that does the task",
+        "template_name\\s*=": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-27-use-a-template-view",
+      "language": "python",
+      "chapter": "Django · Views",
+      "title": "Use a template TemplateView",
+      "xp": 25,
+      "brief": "TemplateView is the class based view for a page that only renders a template. Write a class called AboutView that inherits from TemplateView and sets template_name to blog/about.html.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Use a template view\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "AboutView",
+        "TemplateView",
+        "template_name",
+        "blog"
+      ],
+      "mustMatch": [
+        "class\\s+AboutView\\s*\\(TemplateView\\)",
+        "template_name\\s*="
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "AboutView": "the word AboutView",
+        "TemplateView": "the word TemplateView",
+        "template_name": "the word template_name",
+        "blog": "the word blog",
+        "class\\s+AboutView\\s*\\(TemplateView\\)": "the code that does the task",
+        "template_name\\s*=": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-28-redirect-after-a-post",
+      "language": "python",
+      "chapter": "Django · Views",
+      "title": "Redirect after a POST",
+      "xp": 25,
+      "brief": "After a successful form post the browser should be sent somewhere else. Write a view called submit that takes a request and returns the result of redirect pointing at the URL name post_list.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Redirect after a post\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "submit",
+        "request",
+        "redirect",
+        "post_list"
+      ],
+      "mustMatch": [
+        "def\\s+submit\\s*\\(",
+        "redirect\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "submit": "the word submit",
+        "request": "the word request",
+        "redirect": "the word redirect",
+        "post_list": "the word post_list",
+        "def\\s+submit\\s*\\(": "the code that does the task",
+        "redirect\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-29-loop-over-a-list",
+      "language": "python",
+      "chapter": "Django · Templates",
+      "title": "Loop over a list",
+      "xp": 25,
+      "brief": "The for tag walks a list in a template. Write the template block that loops over posts and prints the title of each one, using {% for post in posts %} and {% endfor %}.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Loop over a list\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "posts",
+        "for",
+        "endfor",
+        "title"
+      ],
+      "mustMatch": [
+        "\\{%\\s*for\\s+post\\s+in\\s+posts\\s*%\\}",
+        "\\{%\\s*endfor\\s*%\\}"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "posts": "the word posts",
+        "for": "the word for",
+        "endfor": "the word endfor",
+        "title": "the word title",
+        "\\{%\\s*for\\s+post\\s+in\\s+posts\\s*%\\}": "the code that does the task",
+        "\\{%\\s*endfor\\s*%\\}": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-30-inherit-a-base-template",
+      "language": "python",
+      "chapter": "Django · Templates",
+      "title": "Inherit a base template",
+      "xp": 25,
+      "brief": "A child template extends a base one and fills its blocks. Write the template line that extends base.html and opens a content block, using the {% extends %} tag and the {% block content %} tag.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Inherit a base template\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "base",
+        "block",
+        "content",
+        "extends"
+      ],
+      "mustMatch": [
+        "\\{%\\s*extends\\s+['\"]base\\.html['\"]\\s*%\\}",
+        "\\{%\\s*block\\s+content\\s*%\\}"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "base": "the word base",
+        "block": "the word block",
+        "content": "the word content",
+        "extends": "the word extends",
+        "\\{%\\s*extends\\s+['\"]base\\.html['\"]\\s*%\\}": "the code that does the task",
+        "\\{%\\s*block\\s+content\\s*%\\}": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-31-map-a-url",
+      "language": "python",
+      "chapter": "Django · URLs",
+      "title": "Map a urls",
+      "xp": 20,
+      "brief": "A URL pattern is built with path in urls.py. Write the urlpatterns list that maps the path posts/ to the view named post_list, importing path from django.urls and the view from the blog module.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Map a URL\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "urlpatterns",
+        "path",
+        "posts",
+        "post_list",
+        "django"
+      ],
+      "mustMatch": [
+        "from\\s+django\\.urls\\s+import\\s+path",
+        "path\\s*\\(\\s*['\"]posts/['\"]"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "urlpatterns": "the word urlpatterns",
+        "path": "the word path",
+        "posts": "the word posts",
+        "post_list": "the word post_list",
+        "django": "the word django",
+        "from\\s+django\\.urls\\s+import\\s+path": "the code that does the task",
+        "path\\s*\\(\\s*['\"]posts/['\"]": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-32-add-middleware",
+      "language": "python",
+      "chapter": "Django · Middleware",
+      "title": "Add SecurityMiddleware",
+      "xp": 25,
+      "brief": "Middleware wraps every request and response. Write the MIDDLEWARE list in settings.py with the django.middleware.security.SecurityMiddleware entry as the first item.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Add middleware\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "MIDDLEWARE",
+        "django"
+      ],
+      "mustMatch": [
+        "MIDDLEWARE\\s*=\\s*\\[",
+        "django\\.middleware\\.security\\.SecurityMiddleware"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "MIDDLEWARE": "the word MIDDLEWARE",
+        "django": "the word django",
+        "MIDDLEWARE\\s*=\\s*\\[": "the code that does the task",
+        "django\\.middleware\\.security\\.SecurityMiddleware": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-33-write-a-test",
+      "language": "python",
+      "chapter": "Django · Testing",
+      "title": "Write a TestCase",
+      "xp": 25,
+      "brief": "A TestCase checks that the code keeps working. Write a class called PostModelTests that inherits from django.test.TestCase, with a test method that creates a Post and saves it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write a test\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "PostModelTests",
+        "TestCase",
+        "django",
+        "test",
+        "Post",
+        "save"
+      ],
+      "mustMatch": [
+        "class\\s+PostModelTests\\s*\\(TestCase\\)",
+        "def\\s+test\\w*\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "PostModelTests": "the word PostModelTests",
+        "TestCase": "the word TestCase",
+        "django": "the word django",
+        "test": "the word test",
+        "Post": "the word Post",
+        "save": "the word save",
+        "class\\s+PostModelTests\\s*\\(TestCase\\)": "the code that does the task",
+        "def\\s+test\\w*\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-34-write-a-serializer",
+      "language": "python",
+      "chapter": "Django · REST framework",
+      "title": "Write a serializers",
+      "xp": 25,
+      "brief": "A serializer turns a model into JSON. Write a class called PostSerializer that inherits from serializers.ModelSerializer, names Post in its Meta model attribute and sets fields to all.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write a serializer\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "PostSerializer",
+        "serializers",
+        "ModelSerializer",
+        "Meta",
+        "Post",
+        "fields"
+      ],
+      "mustMatch": [
+        "class\\s+PostSerializer\\s*\\(serializers\\.ModelSerializer\\)",
+        "class\\s+Meta\\s*:"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "PostSerializer": "the word PostSerializer",
+        "serializers": "the word serializers",
+        "ModelSerializer": "the word ModelSerializer",
+        "Meta": "the word Meta",
+        "Post": "the word Post",
+        "fields": "the word fields",
+        "class\\s+PostSerializer\\s*\\(serializers\\.ModelSerializer\\)": "the code that does the task",
+        "class\\s+Meta\\s*:": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-35-write-an-api-view",
+      "language": "python",
+      "chapter": "Django · REST framework",
+      "title": "Write an API ListAPIView",
+      "xp": 25,
+      "brief": "A ListAPIView returns a list of objects as JSON. Write a class called PostListView that inherits from generics.ListAPIView and points at the PostSerializer in its serializer_class attribute.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write an API view\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "PostListView",
+        "generics",
+        "ListAPIView",
+        "serializer_class",
+        "PostSerializer"
+      ],
+      "mustMatch": [
+        "class\\s+PostListView\\s*\\(generics\\.ListAPIView\\)",
+        "serializer_class\\s*="
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "PostListView": "the word PostListView",
+        "generics": "the word generics",
+        "ListAPIView": "the word ListAPIView",
+        "serializer_class": "the word serializer_class",
+        "PostSerializer": "the word PostSerializer",
+        "class\\s+PostListView\\s*\\(generics\\.ListAPIView\\)": "the code that does the task",
+        "serializer_class\\s*=": "the code that does the task"
+      }
+    },
+    {
+      "id": "django-36-route-the-api",
+      "language": "python",
+      "chapter": "Django · REST framework",
+      "title": "Route the API",
+      "xp": 25,
+      "brief": "The API gets its own router in urls.py. Write the urlpatterns list that builds a router with DefaultRouter from rest_framework and registers the Post viewset under the prefix posts.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Route the API\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "urlpatterns",
+        "router",
+        "DefaultRouter",
+        "rest_framework",
+        "register",
+        "posts"
+      ],
+      "mustMatch": [
+        "from\\s+rest_framework\\.routers\\s+import\\s+DefaultRouter",
+        "router\\.register\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "urlpatterns": "the word urlpatterns",
+        "router": "the word router",
+        "DefaultRouter": "the word DefaultRouter",
+        "rest_framework": "the word rest_framework",
+        "register": "the word register",
+        "posts": "the word posts",
+        "from\\s+rest_framework\\.routers\\s+import\\s+DefaultRouter": "the code that does the task",
+        "router\\.register\\s*\\(": "the code that does the task"
+      }
+    }
+  ]
+}
