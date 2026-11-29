@@ -18,6 +18,8 @@
  * tested under node exactly like the hand-written checkers.
  */
 
+import { describePattern, describeRequirement } from './lab-environment.js';
+
 /**
  * The comment syntax and the string quotes for each language.
  *
@@ -222,75 +224,20 @@ export function matchesPattern(source, pattern) {
  * The rule may carry its own `says` text; otherwise the pattern is
  * turned into something readable, with the regular-expression noise
  * removed.
+ *
+ * The description itself lives in `lab-environment.js`, because the
+ * task list and the console have to describe a requirement the same
+ * way. A learner who reads one thing on the task list and hears another
+ * in the console has no way to know which one to trust.
  */
-export function describeRule(pattern) {
+export function describeRule(pattern, says = {}) {
   const text = String(pattern || '').trim();
   if (!text) return 'the required code';
-  // A pattern written as plain words is used as it stands.
-  if (!/[\\\[\](){}|*+?^$\\]/.test(text)) return text;
+  // The exercise's own description wins when it is a real one.
+  const described = String(says[pattern] || '').trim();
+  if (described && described !== text) return described;
+  return describePattern(pattern, 'match');
 
-  // A named definition reads best as a sentence naming the thing.
-  const definition = text.match(/^(def|function|fn|func|class|interface|struct|enum|type)\s+([A-Za-z_]\w*)/i);
-  if (definition) {
-    const keyword = definition[1];
-    const name = definition[2];
-    const isType = /^(class|interface|struct|enum|type)$/i.test(keyword);
-    return isType ? `a ${keyword} called ${name}` : `a function called ${name}`;
-  }
-
-  // The common shapes get a sentence of their own.
-  const named = {
-    'SELECT\\s+.*FROM': 'a SELECT ... FROM query',
-    'INSERT\\s+INTO': 'an INSERT INTO statement',
-    'UPDATE\\s+\\w+\\s+SET': 'an UPDATE ... SET statement',
-    'DELETE\\s+FROM': 'a DELETE FROM statement',
-    'JOIN': 'a join',
-    'GROUP\\s+BY': 'a GROUP BY clause',
-    'ORDER\\s+BY': 'an ORDER BY clause',
-    'const\\s+\\w+': 'a constant',
-    'let\\s+\\w+': 'a variable',
-    'return\\s+': 'a return statement',
-    'if\\s*\\(': 'an if statement',
-    'for\\s*\\(': 'a for loop',
-    'while\\s*\\(': 'a while loop',
-    'try\\s*\\{': 'a try block',
-    'import\\s+': 'an import',
-    'from\\s+\\w+\\s+import': 'an import',
-    'export\\s+(default\\s+)?': 'an export',
-    'async\\s+function': 'an async function',
-    'await\\s+': 'an await',
-    'public\\s+': 'a public member',
-    'private\\s+': 'a private member',
-    'static\\s+': 'a static member',
-    'extends\\s+': 'an extends clause',
-    'implements\\s+': 'an implements clause',
-    'docker\\s+run': 'a docker run command',
-    'kubectl\\s+apply': 'a kubectl apply command',
-    'FROM\\s+\\w+\\s+AS\\s+': 'a table alias',
-    'JOIN\\s+\\w+\\s+ON': 'a join with an ON condition',
-    'GROUP\\s+BY\\s+.*HAVING': 'a GROUP BY with a HAVING clause',
-    'git\\s+commit': 'a git commit',
-    'git\\s+add': 'a git add',
-    'git\\s+branch': 'a git branch command',
-    'npm\\s+(install|run)': 'an npm command',
-    'pip\\s+install': 'a pip install',
-    'useState': 'a useState hook',
-    'useEffect': 'a useEffect hook',
-    '=>': 'an arrow function'
-  };
-  for (const [shape, description] of Object.entries(named)) {
-    if (text === shape) return description;
-  }
-  // A pattern that is mostly literal text is shown as that text, with
-  // the regular-expression noise removed.
-  const literal = text
-    .replace(/\\s\*/g, '')
-    .replace(/\\s\+/g, ' ')
-    .replace(/\\d/g, 'a digit')
-    .replace(/\\w/g, 'a word');
-  if (!/[\\\[\](){}|*+?^$]/.test(literal)) return literal;
-  // Anything left over is shown as the shape it looks for.
-  return literal.replace(/\\\\/g, '\\');
 }
 
 /**
@@ -319,9 +266,6 @@ export function makeLanguageChecker(entry) {
   const calls = Array.isArray(entry?.calls) ? entry.calls : [];
   const jsIncludes = Array.isArray(entry?.jsIncludes) ? entry.jsIncludes : [];
   const buffer = entry?.buffer || 'js';
-  // An exercise may name each of its rules in plain English, so the
-  // feedback says what is missing rather than showing the rule.
-  const says = entry?.says && typeof entry.says === 'object' ? entry.says : {};
 
   return ({ html = '', css = '', js = '', ...rest } = {}) => {
     const source = String(rest[buffer] ?? (buffer === 'html' ? html : buffer === 'css' ? css : js));
@@ -341,9 +285,9 @@ export function makeLanguageChecker(entry) {
     const missingCalls = calls.filter(call => !hasCallIn(stripped, call?.name, call?.args));
 
     const problems = [];
-    for (const word of missingWords) problems.push({ what: says[word] || word, kind: 'word' });
-    for (const pattern of missingPatterns) problems.push({ what: says[pattern] || describeRule(pattern), kind: 'pattern' });
-    for (const pattern of badPatterns) problems.push({ what: 'no ' + (says[pattern] || describeRule(pattern)), kind: 'pattern' });
+    for (const word of missingWords) problems.push({ what: describeRequirement(entry, word, 'contain'), kind: 'word' });
+    for (const pattern of missingPatterns) problems.push({ what: describeRequirement(entry, pattern, 'match'), kind: 'pattern' });
+    for (const pattern of badPatterns) problems.push({ what: 'no ' + describeRequirement(entry, pattern, 'match'), kind: 'pattern' });
     for (const call of missingCalls) problems.push({ what: call.name + '(' + (call.args || []).join(', ') + ')', kind: 'call' });
 
     if (problems.length) {
@@ -358,8 +302,8 @@ export function makeLanguageChecker(entry) {
     }
 
     const confirmed = [
-      ...mustContain.map(word => says[word] || word),
-      ...mustMatch.map(pattern => says[pattern] || describeRule(pattern))
+      ...mustContain.map(word => describeRequirement(entry, word, 'contain')),
+      ...mustMatch.map(pattern => describeRequirement(entry, pattern, 'match'))
     ];
     return {
       ok: true,

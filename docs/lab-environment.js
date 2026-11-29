@@ -36,14 +36,22 @@ const PLACEHOLDER_LABELS = [
 ];
 
 /**
- * The requirement one line of the checklist represents.
+ * Describe one requirement in words.
  *
- * `match` is the pattern the answer has to satisfy, and `says` is the
- * plain-English description of it. The exercise's own `says` map gives
- * the description when the exercise has a real one; otherwise a
- * sensible one is written from the pattern.
+ * The exercise's own `says` map gives the description when the exercise
+ * has a real one; otherwise a sensible one is written from the pattern.
+ *
+ * The checker asks the same question when it says what is still
+ * missing, so both go through here. If the two described a requirement
+ * differently, the learner would read one thing on the task list and
+ * hear another in the console, and would not know which one to trust.
+ *
+ * @param {object} exercise the exercise, with its `says` map
+ * @param {string} pattern the pattern the answer has to satisfy
+ * @param {string} kind 'contain' or 'match'
+ * @returns {string} the description to show the learner
  */
-function requirementFor(exercise, kind, pattern, index) {
+export function describeRequirement(exercise, pattern, kind = 'match') {
   const says = exercise?.says || {};
   const described = String(says[pattern] || '').trim();
   // A description that is just the pattern again says nothing, so it
@@ -55,14 +63,78 @@ function requirementFor(exercise, kind, pattern, index) {
   const leaks = /\\[dwsbDWSB]|\(\?:|\[[^\]]*[\^\]]|\{\d+,|\*/.test(described);
   const usable = described && !echoes && !leaks
     && !PLACEHOLDER_LABELS.some(shape => shape.test(described));
+  return usable ? described : describePattern(pattern, kind);
+}
+
+/**
+ * The requirement one line of the checklist represents.
+ *
+ * `match` is the pattern the answer has to satisfy, and `says` is the
+ * plain-English description of it.
+ */
+function requirementFor(exercise, kind, pattern, index) {
   return {
     id: `${kind}-${index}`,
     kind,
     pattern,
-    label: usable ? described : describePattern(pattern, kind),
+    label: describeRequirement(exercise, pattern, kind),
     done: false
   };
 }
+
+/**
+ * The shapes that read best as a sentence of their own.
+ *
+ * These are the patterns that recur across the tracks and that mean
+ * something specific: a SELECT with a FROM, an npm command, a try
+ * block. Naming them properly is better than showing the words that
+ * happen to be inside them.
+ *
+ * The table has no prototype, because a pattern can be an ordinary
+ * word that happens to be a property of `Object` — `constructor` and
+ * `toString` both are. A plain object would answer for those with the
+ * built-in function rather than with a description, and the label
+ * would come back as something that is not a sentence.
+ */
+const NAMED_SHAPES = Object.assign(Object.create(null), {
+  'SELECT\\s+.*FROM': 'a SELECT ... FROM query',
+  'INSERT\\s+INTO': 'an INSERT INTO statement',
+  'UPDATE\\s+\\w+\\s+SET': 'an UPDATE ... SET statement',
+  'DELETE\\s+FROM': 'a DELETE FROM statement',
+  'JOIN': 'a join',
+  'GROUP\\s+BY': 'a GROUP BY clause',
+  'ORDER\\s+BY': 'an ORDER BY clause',
+  'const\\s+\\w+': 'a constant',
+  'let\\s+\\w+': 'a variable',
+  'return\\s+': 'a return statement',
+  'if\\s*\\(': 'an if statement',
+  'for\\s*\\(': 'a for loop',
+  'while\\s*\\(': 'a while loop',
+  'try\\s*\\{': 'a try block',
+  'import\\s+': 'an import',
+  'from\\s+\\w+\\s+import': 'an import',
+  'export\\s+(default\\s+)?': 'an export',
+  'async\\s+function': 'an async function',
+  'await\\s+': 'an await',
+  'public\\s+': 'a public member',
+  'private\\s+': 'a private member',
+  'static\\s+': 'a static member',
+  'extends\\s+': 'an extends clause',
+  'implements\\s+': 'an implements clause',
+  'docker\\s+run': 'a docker run command',
+  'kubectl\\s+apply': 'a kubectl apply command',
+  'FROM\\s+\\w+\\s+AS\\s+': 'a table alias',
+  'JOIN\\s+\\w+\\s+ON': 'a join with an ON condition',
+  'GROUP\\s+BY\\s+.*HAVING': 'a GROUP BY with a HAVING clause',
+  'git\\s+commit': 'a git commit',
+  'git\\s+add': 'a git add',
+  'git\\s+branch': 'a git branch command',
+  'npm\\s+(install|run)': 'an npm command',
+  'pip\\s+install': 'a pip install',
+  'useState': 'a useState hook',
+  'useEffect': 'a useEffect hook',
+  '=>': 'an arrow function'
+});
 
 /**
  * Describe a pattern in words, when the exercise does not.
@@ -81,6 +153,9 @@ function requirementFor(exercise, kind, pattern, index) {
 export function describePattern(pattern, kind = 'match') {
   const text = String(pattern || '');
   if (!text) return kind === 'contain' ? 'the required text' : 'the required shape';
+
+  // A shape that has a name of its own is described by that name.
+  if (NAMED_SHAPES[text]) return NAMED_SHAPES[text];
 
   // A literal word with no regex metacharacters is almost always a
   // keyword the answer has to use.

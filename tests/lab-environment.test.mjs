@@ -35,6 +35,7 @@ const {
 } = await import(new URL('docs/lab-environment.js', root));
 
 const { TRACKS } = await import(new URL('docs/lab-tracks.js', root));
+const { makeLanguageChecker } = await import(new URL('docs/lab-checker.js', root));
 
 /** Every track's own data file, read from disk. */
 function trackExercises(track) {
@@ -138,6 +139,53 @@ test('a flag is described as a flag', () => {
 test('a command is described without its regular expression noise', () => {
   const label = describePattern('sudo\\s+apt\\s+install\\s+npm');
   assert.equal(label, 'the command `sudo apt install npm`');
+});
+
+test('a pattern that is also a JavaScript property is still described', () => {
+  // `constructor` and `toString` are properties of every object, so a
+  // lookup table with a prototype answers for them with the built-in
+  // function rather than with a description. The label then comes back
+  // as something that is not a sentence at all.
+  assert.equal(describePattern('constructor'), 'the `constructor` keyword');
+  assert.equal(describePattern('toString'), 'the `toString` keyword');
+  assert.equal(describePattern('valueOf'), 'the `valueOf` keyword');
+});
+
+test('every requirement on every track has a label that is a sentence', () => {
+  // The label is written into the page, so it has to be a string. A
+  // lookup that answers with something else puts that something else in
+  // front of the learner.
+  let offenders = 0;
+  for (const track of TRACKS) {
+    for (const exercise of trackExercises(track)) {
+      for (const requirement of buildChecklist(exercise)) {
+        if (typeof requirement.label !== 'string' || !requirement.label.trim()) offenders++;
+      }
+    }
+  }
+  assert.equal(offenders, 0, `${offenders} requirements have no usable label`);
+});
+
+test('the checker and the task list describe a requirement the same way', () => {
+  // The task list and the console both tell the learner what is
+  // required. If they describe it differently, the learner reads one
+  // thing on the panel and hears another in the console, and has no
+  // way to know which one to trust.
+  const exercise = {
+    mustContain: ['return'],
+    mustMatch: ['def\\s+capture_filter\\s*\\([^)]*\\)'],
+    says: {
+      'return': 'the word that does the task',
+      'def\\s+capture_filter\\s*\\([^)]*\\)': 'the code that does the task'
+    }
+  };
+  const checker = makeLanguageChecker({ ...exercise, language: 'python', buffer: 'js' });
+  const result = checker({ js: 'def capture_filter(host):\n    return host\n' });
+  assert.equal(result.ok, true, result.message);
+  const labels = buildChecklist(exercise).map(requirement => requirement.label);
+  for (const label of labels) {
+    assert.ok(result.message.includes(label), `the console message does not mention "${label}"`);
+  }
 });
 
 test('a requirement is met when the answer satisfies it', () => {
