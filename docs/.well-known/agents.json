@@ -42,8 +42,8 @@
     "textSummary": "https://imon.com.bd/llms.txt",
     "sitemap": "https://imon.com.bd/sitemap.xml",
     "robots": "https://imon.com.bd/robots.txt",
-    "courseCount": 22,
-    "exerciseCount": 2279
+    "courseCount": 26,
+    "exerciseCount": 2492
   },
   "entryPoints": [
     {
@@ -60,6 +60,26 @@
       "path": "/courses.html",
       "title": "Course catalog",
       "summary": "Crawlable lesson links grouped by course and chapter, with links to the three built-in quizzes. All lessons can be opened without an account."
+    },
+    {
+      "path": "/data-engineering.html",
+      "title": "Data Engineering Lab",
+      "summary": "Learn warehouses, pipelines, dbt, streaming, lakehouse and data quality through 45 exercises in 5 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/cloud.html",
+      "title": "Cloud Lab",
+      "summary": "Learn aws, azure and gcp: networking, identity, compute, storage, data and the bill through 58 exercises in 6 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/kubernetes.html",
+      "title": "Kubernetes & Containers Lab",
+      "summary": "Learn containers, workloads, configuration, storage, scheduling and operations through 54 exercises in 6 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/security.html",
+      "title": "Cybersecurity Lab",
+      "summary": "Learn threats, cryptography, access control, network defence, endpoints and response through 56 exercises in 7 chapters, with a practical exam paper."
     },
     {
       "path": "/cloudflare.html",
@@ -253,7 +273,7 @@
     {
       "path": "/data/course-index.json",
       "format": "application/json",
-      "description": "All 22 courses with exercise IDs, titles, chapters, briefs and stable absolute exercise URLs, plus the quiz URL for each course."
+      "description": "All 26 courses with exercise IDs, titles, chapters, briefs and stable absolute exercise URLs, plus the quiz URL for each course."
     },
     {
       "path": "/data/credits.json",
@@ -359,6 +379,46 @@
       "path": "/data/lab-track-linux.json",
       "format": "application/json",
       "description": "The Linux Lab course: 128 exercises across 10 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-data-engineering.json",
+      "format": "application/json",
+      "description": "The Data Engineering Lab course: 45 exercises across 5 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-cloud.json",
+      "format": "application/json",
+      "description": "The Cloud Lab course: 58 exercises across 6 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-kubernetes.json",
+      "format": "application/json",
+      "description": "The Kubernetes & Containers Lab course: 54 exercises across 6 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-security.json",
+      "format": "application/json",
+      "description": "The Cybersecurity Lab course: 56 exercises across 7 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/credits.json",
+      "format": "application/json",
+      "description": "The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers."
+    },
+    {
+      "path": "/data/credits.json",
+      "format": "application/json",
+      "description": "The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers."
+    },
+    {
+      "path": "/data/credits.json",
+      "format": "application/json",
+      "description": "The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers."
+    },
+    {
+      "path": "/data/credits.json",
+      "format": "application/json",
+      "description": "The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers."
     },
     {
       "path": "/data/credits.json",

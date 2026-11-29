@@ -42,15 +42,29 @@ jobs:
 
           day = datetime.datetime.now(ZoneInfo('Asia/Dhaka')).strftime('%Y%m%d')
           version = f"imon-world-{day}-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}"
-          path = Path('docs/sw.js')
+
+          # The offline cache is named after the version, and the workbench
+          # writes the version into the address of every module it imports.
+          # The two have to agree, so the same string is written into both.
+          sw = Path('docs/sw.js')
           text, count = re.subn(
               r"^const VERSION\s*=\s*['\"][^'\"]+['\"];?",
               lambda _: f"const VERSION = '{version}';",
-              path.read_text(), count=1, flags=re.MULTILINE,
+              sw.read_text(), count=1, flags=re.MULTILINE,
           )
           if count != 1:
               raise SystemExit('Could not find the service-worker VERSION declaration.')
-          path.write_text(text)
+          sw.write_text(text)
+
+          build = Path('docs/build-version.js')
+          text, count = re.subn(
+              r"^export const BUILD_VERSION\s*=\s*['\"][^'\"]+['\"];?",
+              lambda _: f"export const BUILD_VERSION = '{version}';",
+              build.read_text(), count=1, flags=re.MULTILINE,
+          )
+          if count != 1:
+              raise SystemExit('Could not find the BUILD_VERSION declaration.')
+          build.write_text(text)
           print(f'Offline cache: {version}')
           PY
       - name: Build the search index over the course material

@@ -1,0 +1,261 @@
+/**
+ * The Data Engineering track.
+ *
+ * The course follows the path the data actually takes: it arrives in a
+ * source system, is landed as raw files, is shaped and checked, is
+ * modelled, is served, and is kept fresh and watched.
+ *
+ * The exercises are SQL, Python and Bash, because those are the three
+ * languages the work is written in. The facts come from the published
+ * documentation of the tools the course uses — DuckDB, dbt, Airflow,
+ * Spark, Kafka and the lakehouse formats — and from the shape of the
+ * problems themselves: idempotency, partitioning, late arrivals,
+ * backfills and the cost of a full refresh.
+ */
+
+import { exercise, writeTrack } from './language-track-lib.mjs';
+
+const SQL = 'sql';
+const PY = 'python';
+const SH = 'bash';
+
+const C = 'Data Engineering · ';
+
+const exercises = [
+  /* -- The warehouse ------------------------------------------------ */
+  exercise({
+    id: 'de-01-create-table', title: 'Create the events table', chapter: C + 'Warehousing', language: SQL, xp: 20,
+    brief: 'A warehouse table holds one row per event. Write a `CREATE TABLE` statement for a table named `events` with the columns `event_id` as a `TEXT` primary key, `user_id` as a `TEXT` column and `occurred_at` as a `TIMESTAMP` column.',
+    words: ['CREATE', 'TABLE', 'events', 'event_id', 'user_id', 'occurred_at'], shapes: ['CREATE\\s+TABLE', 'event_id\\s+TEXT', 'occurred_at\\s+TIMESTAMP']
+  }),
+  exercise({
+    id: 'de-02-partition-by-date', title: 'Partition by the event date', chapter: C + 'Warehousing', language: SQL, xp: 30,
+    brief: 'A large events table is split into partitions so a query only reads the ones it needs. Write a `CREATE TABLE` statement for `events_partitioned` with the same three columns and a `PARTITION BY` clause on `occurred_at`.',
+    words: ['PARTITION BY', 'occurred_at'], shapes: ['PARTITION\\s+BY\\s*\\(?\\s*occurred_at']
+  }),
+  exercise({
+    id: 'de-03-star-schema', title: 'Write the fact and dimension tables', chapter: C + 'Warehousing', language: SQL, xp: 30,
+    brief: 'A star schema has one fact table and several dimension tables. Write the `CREATE TABLE` statement for the fact table `fact_orders` with the columns `order_id`, `customer_key`, `product_key` and `order_date_key`.',
+    words: ['CREATE', 'TABLE', 'fact_orders', 'order_id', 'customer_key', 'product_key'], shapes: ['fact_orders']
+  }),
+  exercise({
+    id: 'de-04-slowly-changing-dimension', title: 'Keep the history of a dimension', chapter: C + 'Warehousing', language: SQL, xp: 35,
+    brief: 'A customer changes address and the old address must still be reported. Write a `CREATE TABLE` statement for `dim_customer` with `customer_key`, `customer_id`, `address` and a `valid_from` column, and make `valid_to` nullable.',
+    words: ['dim_customer', 'customer_key', 'valid_from', 'valid_to'], shapes: ['valid_to[^,]*NULL|NULL[^,]*valid_to']
+  }),
+  exercise({
+    id: 'de-05-aggregate-measure', title: 'Sum the revenue measure', chapter: C + 'Warehousing', language: SQL, xp: 25,
+    brief: 'Revenue is a measure that is summed over time. Write a query that returns the total revenue per month from the `fact_orders` table, with the month in a column called `month` and the sum in a column called `revenue`.',
+    words: ['SELECT', 'FROM', 'fact_orders', 'SUM', 'GROUP BY'], shapes: ['SUM\\s*\\(', 'GROUP\\s+BY']
+  }),
+  exercise({
+    id: 'de-06-window-function', title: 'Rank the products in a month', chapter: C + 'Warehousing', language: SQL, xp: 35,
+    brief: 'The top three products by revenue in each month are needed. Write a query that computes the revenue per product per month and uses a window function to number the rows within each month, naming the number `revenue_rank`.',
+    words: ['OVER', 'PARTITION BY', 'ROW_NUMBER'], shapes: ['ROW_NUMBER\\s*\\(\\)', 'OVER\\s*\\(']
+  }),
+  exercise({
+    id: 'de-07-join-dimension', title: 'Join the fact to its dimension', chapter: C + 'Warehousing', language: SQL, xp: 30,
+    brief: 'The report needs the customer name, which lives in the dimension table. Write a query that selects the `customer_name` from `dim_customer` together with the `revenue` from `fact_orders`, joining them on `customer_key`.',
+    words: ['JOIN', 'dim_customer', 'fact_orders', 'customer_key'], shapes: ['JOIN', 'ON\\s+\\w+\\.?customer_key']
+  }),
+  exercise({
+    id: 'de-08-incremental-load', title: 'Load only the new rows', chapter: C + 'Warehousing', language: SQL, xp: 35,
+    brief: 'A daily load must not re-read the whole table. Write an `INSERT INTO` statement that selects the rows from `stg_events` where `occurred_at` is later than the maximum `occurred_at` already in `events`, using a subquery with `MAX`.',
+    words: ['INSERT INTO', 'events', 'stg_events', 'MAX'], shapes: ['MAX\\s*\\(', 'WHERE']
+  }),
+  exercise({
+    id: 'de-09-merge-upsert', title: 'Merge new and changed rows', chapter: C + 'Warehousing', language: SQL, xp: 40,
+    brief: 'A row can arrive late and change an existing fact. Write a `MERGE INTO` statement for the target `fact_orders` using the source `stg_orders`, matching on `order_id`, and updating `revenue` when a match is found.',
+    words: ['MERGE INTO', 'fact_orders', 'stg_orders', 'order_id', 'WHEN MATCHED'], shapes: ['WHEN\\s+MATCHED', 'ON\\b']
+  }),
+  exercise({
+    id: 'de-10-constraint-uniqueness', title: 'Stop the duplicates', chapter: C + 'Warehousing', language: SQL, xp: 30,
+    brief: 'A rerun of the load must not create a second copy of an event. Write an `ALTER TABLE` statement for `events` that adds a unique constraint on `event_id`.',
+    words: ['ALTER TABLE', 'events', 'UNIQUE', 'event_id'], shapes: ['UNIQUE\\s*\\(']
+  }),
+
+  /* -- The pipeline -------------------------------------------------- */
+  exercise({
+    id: 'de-11-dag-task', title: 'Write the pipeline task', chapter: C + 'Pipelines', language: PY, xp: 25,
+    brief: 'A pipeline task is a Python function that takes a context and does one unit of work. Write a function called `extract` that takes a parameter named `context` and returns the string "ok".',
+    words: ['def', 'extract', 'context', 'return'], shapes: ['def\\s+extract\\s*\\(\\s*context']
+  }),
+  exercise({
+    id: 'de-12-task-dependency', title: 'Declare the dependency', chapter: C + 'Pipelines', language: PY, xp: 30,
+    brief: 'The transform task runs only after the extract task has finished. Write the code that sets `transform` to depend on `extract`, using the `>>` operator between the two task objects.',
+    words: ['>>'], shapes: ['>>']
+  }),
+  exercise({
+    id: 'de-13-retry-policy', title: 'Retry a flaky task', chapter: C + 'Pipelines', language: PY, xp: 35,
+    brief: 'A task that calls a network service needs to be retried. Write a task called `call_api` decorated with the Airflow retry decorator, giving it `retries=3` and a `retry_delay` of five minutes.',
+    words: ['retries', 'retry_delay', 'call_api'], shapes: ['retries\\s*=\\s*3', 'retry_delay']
+  }),
+  exercise({
+    id: 'de-14-idempotent-task', title: 'Make the task safe to rerun', chapter: C + 'Pipelines', language: PY, xp: 40,
+    brief: 'A task that writes rows must be safe to run twice. Write a task called `load_rows` that writes into a table using a merge on the `id` column, so a second run updates rather than duplicates.',
+    words: ['load_rows', 'id'], shapes: ['def\\s+load_rows']
+  }),
+  exercise({
+    id: 'de-15-backfill-window', title: 'Backfill the missed window', chapter: C + 'Pipelines', language: PY, xp: 35,
+    brief: 'A run failed for two days and the data has to be filled in. Write a function called `backfill` that takes `start` and `end` parameters and returns the string "backfilled".',
+    words: ['def', 'backfill', 'start', 'end'], shapes: ['def\\s+backfill\\s*\\(\\s*start\\s*,\\s*end']
+  }),
+  exercise({
+    id: 'de-16-schedule-interval', title: 'Run it on a schedule', chapter: C + 'Pipelines', language: PY, xp: 30,
+    brief: 'The pipeline runs every hour. Write the Airflow schedule argument as a string holding `0 * * * *`, which is the cron expression for every hour on the hour.',
+    words: ['0 * * * *'], shapes: ['schedule']
+  }),
+  exercise({
+    id: 'de-17-data-quality-check', title: 'Fail the run on a bad row', chapter: C + 'Pipelines', language: PY, xp: 35,
+    brief: 'A load must stop when a required column is empty. Write a function called `check_not_null` that takes `rows` and a `column`, and raises a `ValueError` when any row has a null value in that column.',
+    words: ['def', 'check_not_null', 'rows', 'column', 'raise', 'ValueError'], shapes: ['raise\\s+ValueError']
+  }),
+  exercise({
+    id: 'de-18-schema-contract', title: 'Check the schema contract', chapter: C + 'Pipelines', language: PY, xp: 40,
+    brief: 'An upstream change that drops a column must not pass silently. Write a function called `check_schema` that takes `actual` and `expected` as dictionaries and returns a list of the column names that are missing from `actual`.',
+    words: ['def', 'check_schema', 'actual', 'expected', 'missing'], shapes: ['def\\s+check_schema']
+  }),
+
+  /* -- The transformation -------------------------------------------- */
+  exercise({
+    id: 'de-19-staging-model', title: 'Write the staging model', chapter: C + 'Transformation', language: SQL, xp: 30,
+    brief: 'A dbt model renames and cleans the raw columns. Write a dbt model named `stg_customers.sql` that selects `id`, `full_name` and `created_at` from the raw table `raw_customers`, renaming `id` to `customer_id`.',
+    words: ['stg_customers', 'raw_customers', 'customer_id', 'full_name'], shapes: ['AS\\s+customer_id']
+  }),
+  exercise({
+    id: 'de-20-dbt-model-config', title: 'Configure the model', chapter: C + 'Transformation', language: SQL, xp: 35,
+    brief: 'The model is materialised as a table and given a description. Write the dbt configuration block for a model named `stg_customers` with `materialized` set to `table` and a `description` for it.',
+    words: ['materialized', 'table', 'description'], shapes: ['materialized\\s*:\\s*[\'"]table']
+  }),
+  exercise({
+    id: 'de-21-dbt-test', title: 'Write the uniqueness test', chapter: C + 'Transformation', language: SQL, xp: 35,
+    brief: 'The primary key must be unique. Write a dbt schema test for the model `stg_customers` that asserts the `customer_id` column is unique, using the `unique` test and the `not_null` test.',
+    words: ['unique', 'not_null', 'customer_id'], shapes: ['unique', 'not_null']
+  }),
+  exercise({
+    id: 'de-22-dbt-macro', title: 'Write the macro', chapter: C + 'Transformation', language: SQL, xp: 40,
+    brief: 'A macro is a reusable block of SQL. Write a dbt macro called `cents_to_dollars` that takes an argument `column_name` and returns the column divided by one hundred.',
+    words: ['macro', 'cents_to_dollars', 'column_name'], shapes: ['macro\\s+\\w+\\s*\\(']
+  }),
+  exercise({
+    id: 'de-23-window-revenue', title: 'Add the running revenue column', chapter: C + 'Transformation', language: SQL, xp: 35,
+    brief: 'The revenue to date is needed on every row. Write a query that selects `order_date`, `revenue` and a running total named `revenue_running`, using a window function ordered by `order_date`.',
+    words: ['OVER', 'ORDER BY', 'revenue_running', 'SUM'], shapes: ['SUM\\s*\\([^)]*\\)\\s+OVER']
+  }),
+  exercise({
+    id: 'de-24-dedupe-latest', title: 'Keep the latest row per key', chapter: C + 'Transformation', language: SQL, xp: 40,
+    brief: 'A table holds several versions of the same customer. Write a query that keeps only the most recent row per `customer_id`, using a window function partitioned by `customer_id` and ordered by `updated_at` descending.',
+    words: ['ROW_NUMBER', 'PARTITION BY', 'customer_id', 'DESC'], shapes: ['ROW_NUMBER\\s*\\(\\)', 'ORDER\\s+BY[\\s\\S]*updated_at[\\s\\S]*DESC']
+  }),
+  exercise({
+    id: 'de-25-type-cast', title: 'Cast the string column', chapter: C + 'Transformation', language: SQL, xp: 25,
+    brief: 'The amount arrives as text. Write a query that selects the `order_id` and the `amount` cast to a numeric type using `CAST`, with the result named `amount_num`.',
+    words: ['CAST', 'amount', 'amount_num'], shapes: ['CAST\\s*\\(']
+  }),
+  exercise({
+    id: 'de-26-pivot-agg', title: 'Pivot the category measure', chapter: C + 'Transformation', language: SQL, xp: 40,
+    brief: 'The report wants one row per month and one column per category. Write a query that groups by `order_month` and uses `SUM` with `CASE` expressions to produce a `books` column and a `toys` column.',
+    words: ['SUM', 'CASE', 'WHEN', 'THEN', 'ELSE', 'END', 'GROUP BY'], shapes: ['CASE[\\s\\S]*WHEN[\\s\\S]*THEN[\\s\\S]*END']
+  }),
+
+  /* -- Streaming and scale ------------------------------------------- */
+  exercise({
+    id: 'de-27-kafka-producer', title: 'Publish an event', chapter: C + 'Streaming', language: PY, xp: 30,
+    brief: 'A producer sends a message to a topic. Write the code that sends the record `{"id": 1}` to the topic `orders` using the `send` method of the producer object.',
+    words: ['send', 'orders'], shapes: ['\\.send\\s*\\(']
+  }),
+  exercise({
+    id: 'de-28-kafka-consumer-group', title: 'Join a consumer group', chapter: C + 'Streaming', language: PY, xp: 35,
+    brief: 'Several consumers share the partitions of a topic. Write the code that subscribes to the topic `orders` with a consumer group id of `processors`.',
+    words: ['subscribe', 'orders', 'group_id'], shapes: ['subscribe\\s*\\(']
+  }),
+  exercise({
+    id: 'de-29-partition-key', title: 'Choose the partition key', chapter: C + 'Streaming', language: PY, xp: 35,
+    brief: 'Events for the same customer must land in the same partition and stay in order. Write the code that sends a record with the key set to the customer id, using the `key` argument of `send`.',
+    words: ['key', 'send'], shapes: ['key\\s*=']
+  }),
+  exercise({
+    id: 'de-30-late-arrival-window', title: 'Handle a late arrival', chapter: C + 'Streaming', language: PY, xp: 40,
+    brief: 'An event can arrive after the window has closed. Write a function called `within_window` that takes `event_time`, `window_end` and `allowed_late_seconds` and returns a boolean saying whether the event is still inside the allowed window.',
+    words: ['def', 'within_window', 'event_time', 'window_end', 'allowed_late_seconds'], shapes: ['def\\s+within_window']
+  }),
+  exercise({
+    id: 'de-31-parquet-partition', title: 'Write the partitioned dataset', chapter: C + 'Streaming', language: PY, xp: 40,
+    brief: 'The lakehouse stores columnar Parquet files partitioned by date. Write the code that writes the `events` DataFrame to the path `s3://lake/events`, with `partition_col` set to `occurred_date` and the format set to `parquet`.',
+    words: ['partition_col', 'parquet', 'events'], shapes: ['partition_col']
+  }),
+  exercise({
+    id: 'de-32-bucket-by-key', title: 'Bucket the hot key', chapter: C + 'Streaming', language: PY, xp: 40,
+    brief: 'One customer sends a third of the traffic and skews every partition. Write the code that writes the `events` DataFrame to `s3://lake/bucketed` using `bucket_by` with the field `customer_id`.',
+    words: ['bucket_by', 'customer_id'], shapes: ['bucket_by']
+  }),
+  exercise({
+    id: 'de-33-spark-window', title: 'Aggregate in a sliding window', chapter: C + 'Streaming', language: PY, xp: 45,
+    brief: 'A sliding window counts the events in the last ten minutes. Write the code that applies `window` with a ten minute duration and slides every minute, then sums the count as `event_count`.',
+    words: ['window', 'event_count', 'count'], shapes: ['window\\s*\\(']
+  }),
+  exercise({
+    id: 'de-34-batch-vs-stream', title: 'Pick the right trigger', chapter: C + 'Streaming', language: PY, xp: 40,
+    brief: 'A report must run every minute and include the last minute of data. Write the trigger definition with a processing time of one minute and a sliding window of one minute, using the `SlidingTrigger` constructor.',
+    words: ['SlidingTrigger', 'processing_time', 'slide'], shapes: ['SlidingTrigger']
+  }),
+  exercise({
+    id: 'de-35-schema-registry', title: 'Register the schema', chapter: C + 'Streaming', language: PY, xp: 35,
+    brief: 'The contract for the topic is registered so a change is caught. Write the code that registers a schema named `orders-value` with a compatibility of `BACKWARD` using the `register_schema` call.',
+    words: ['register_schema', 'orders-value', 'BACKWARD'], shapes: ['BACKWARD']
+  }),
+
+  /* -- Operations ---------------------------------------------------- */
+  exercise({
+    id: 'de-36-lineage', title: 'Record the lineage', chapter: C + 'Operations', language: PY, xp: 35,
+    brief: 'A row has to be traced back to where it came from. Write the code that writes the lineage for a model named `stg_customers` with a source of `raw_customers` using the `add_lineage` call.',
+    words: ['add_lineage', 'stg_customers', 'raw_customers'], shapes: ['add_lineage']
+  }),
+  exercise({
+    id: 'de-37-freshness', title: 'Check the freshness', chapter: C + 'Operations', language: PY, xp: 35,
+    brief: 'A dashboard is stale when the newest data is older than it should be. Write a function called `check_freshness` that takes `max_timestamp` and `threshold_minutes` and returns a boolean saying whether the data is fresh enough.',
+    words: ['def', 'check_freshness', 'max_timestamp', 'threshold_minutes'], shapes: ['def\\s+check_freshness']
+  }),
+  exercise({
+    id: 'de-38-cost-of-full-refresh', title: 'Price the full refresh', chapter: C + 'Operations', language: PY, xp: 40,
+    brief: 'A full refresh rewrites the whole table every night and the bill is rising. Write a function called `refresh_cost` that takes `rows`, `bytes_per_row` and `price_per_gb` and returns the cost of writing the whole table in gigabytes.',
+    words: ['def', 'refresh_cost', 'rows', 'bytes_per_row', 'price_per_gb'], shapes: ['def\\s+refresh_cost']
+  }),
+  exercise({
+    id: 'de-39-run-the-dag', title: 'Run the pipeline from the command line', chapter: C + 'Operations', language: SH, xp: 30,
+    brief: 'Airflow triggers a backfill from the command line. Write the command that triggers the DAG named `daily_load` for the logical date `2026-01-01`, using `airflow dags trigger`.',
+    words: ['airflow', 'dags', 'trigger', 'daily_load'], shapes: ['airflow\\s+dags\\s+trigger', 'daily_load']
+  }),
+  exercise({
+    id: 'de-40-list-the-failures', title: 'Find the failed runs', chapter: C + 'Operations', language: SH, xp: 30,
+    brief: 'The morning check finds out which runs failed overnight. Write the Airflow command that lists the failed task runs for the DAG `daily_load` in the last day, using `airflow tasks states-for-dag-run`.',
+    words: ['airflow', 'tasks', 'daily_load'], shapes: ['airflow\\s+tasks']
+  }),
+  exercise({
+    id: 'de-41-run-the-tests', title: 'Run the model tests', chapter: C + 'Operations', language: SH, xp: 30,
+    brief: 'The models are tested before they are deployed. Write the dbt command that runs the tests for the `staging` models only, using `dbt test` with the `--select` flag.',
+    words: ['dbt', 'test', '--select', 'staging'], shapes: ['dbt\\s+test', '--select']
+  }),
+  exercise({
+    id: 'de-42-check-the-cost', title: 'Read the query cost', chapter: C + 'Operations', language: SQL, xp: 35,
+    brief: 'A report reads a whole table because it has no partition filter. Write the query that checks the estimated cost of scanning `events`, using the `EXPLAIN` keyword in front of the select.',
+    words: ['EXPLAIN', 'events'], shapes: ['EXPLAIN']
+  }),
+  exercise({
+    id: 'de-43-log-the-run', title: 'Log the run details', chapter: C + 'Operations', language: PY, xp: 30,
+    brief: 'A run has to be reproducible, so the row count and the date are logged. Write the code that logs the message `rows=1200` for the table `events` using the logging module.',
+    words: ['import logging', 'logging'], shapes: ['logging']
+  }),
+  exercise({
+    id: 'de-44-alert-on-failure', title: 'Alert when the load fails', chapter: C + 'Operations', language: PY, xp: 40,
+    brief: 'A failed load has to page someone. Write a function called `alert_on_failure` that takes `task` and `error` and sends a message that contains both, using the `send_alert` function.',
+    words: ['def', 'alert_on_failure', 'task', 'error', 'send_alert'], shapes: ['def\\s+alert_on_failure']
+  }),
+  exercise({
+    id: 'de-45-dlq-handling', title: 'Handle the dead letter queue', chapter: C + 'Operations', language: PY, xp: 45,
+    brief: 'A record that fails validation goes to a dead letter queue rather than blocking the stream. Write a function called `route_invalid` that takes `record` and `errors` and returns either the record or a dictionary with the record and the errors when the errors list is not empty.',
+    words: ['def', 'route_invalid', 'record', 'errors'], shapes: ['def\\s+route_invalid']
+  })
+];
+
+writeTrack('data-engineering', exercises);

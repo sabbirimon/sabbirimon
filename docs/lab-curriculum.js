@@ -48,7 +48,11 @@ export const TRACK_CURRICULUM = {
   frontend: './data/lab-track-frontend.json',
   tooling: './data/lab-track-tooling.json',
   linux: './data/lab-track-linux.json',
-  cloudflare: './data/lab-track-cloudflare.json'
+  cloudflare: './data/lab-track-cloudflare.json',
+  'data-engineering': './data/lab-track-data-engineering.json',
+  cloud: './data/lab-track-cloud.json',
+  kubernetes: './data/lab-track-kubernetes.json',
+  security: './data/lab-track-security.json'
 };
 
 /** The key used to remember which imported courses have been loaded. */

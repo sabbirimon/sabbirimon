@@ -102,7 +102,18 @@ export const SQL_CHAPTERS = {
       {
         title: 'The server and the client are two things',
         body: 'PostgreSQL ships as a server that runs in the background and a client that talks to it. The server holds the data and enforces the rules; the client is the program you type into. This split is why you can have several clients and one server, and why a server can be moved to another machine without touching your work.',
-        code: 'sudo systemctl status postgresql   is the server running?\nsudo systemctl start postgresql    start it\nsudo systemctl restart postgresql  apply a config change\npsql --version                    is the client installed?'
+        code: 'sudo systemctl status postgresql   is the server running?\nsudo systemctl start postgresql    start it\nsudo systemctl restart postgresql  apply a config change\npsql --version                    is the client installed?',
+        chart: {
+          kind: 'bar',
+          title: 'Where the pieces live',
+          caption: 'The server is the database itself. The client is the program that talks to it, and it may be on a different machine entirely.',
+          data: [
+            { label: 'Server', value: 1, color: '#95ffa4' },
+            { label: 'Client library', value: 1, color: '#65b2ff' },
+            { label: 'Client program', value: 1, color: '#ffb86c' },
+            { label: 'psql', value: 1, color: '#b9a6ff' }
+          ]
+        }
       },
       {
         title: 'The client authentication file',
@@ -149,12 +160,36 @@ export const SQL_CHAPTERS = {
       {
         title: 'The statement you use to see everything',
         body: '`SHOW CREATE TABLE` prints the full definition of a table, exactly as the server holds it. It is the quickest way to check a column type or a foreign key without guessing, and it is the answer to most "what does this table look like" questions.',
-        code: 'SHOW CREATE TABLE customers\\G\n\nDESCRIBE customers;\nSHOW COLUMNS FROM orders;'
+        code: 'SHOW CREATE TABLE customers\\G\n\nDESCRIBE customers;\nSHOW COLUMNS FROM orders;',
+        chart: {
+          kind: 'bar',
+          title: 'The statements that show you the state',
+          caption: 'These three answer most of the questions asked of a database that is misbehaving.',
+          data: [
+            { label: 'SHOW DATABASES', value: 1, color: '#65b2ff' },
+            { label: 'SHOW TABLES', value: 1, color: '#95ffa4' },
+            { label: 'SHOW CREATE TABLE', value: 1, color: '#ffb86c' },
+            { label: 'EXPLAIN', value: 1, color: '#b9a6ff' }
+          ]
+        }
       },
       {
         title: 'The MySQL types worth knowing',
         body: 'MySQL has types for numbers, strings, dates and JSON. `VARCHAR` is a string with a length limit, `TEXT` is a long string, `INT` and `DECIMAL` are numbers, and `JSON` stores a document and lets you query inside it with `->` and `->>`. `AUTO_INCREMENT` is the MySQL way of numbering rows automatically.',
-        code: 'CREATE TABLE products (\n  id         INT AUTO_INCREMENT PRIMARY KEY,\n  name       VARCHAR(180) NOT NULL,\n  price      DECIMAL(10, 2) NOT NULL,\n  attrs      JSON,\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP\n);'
+        code: 'CREATE TABLE products (\n  id         INT AUTO_INCREMENT PRIMARY KEY,\n  name       VARCHAR(180) NOT NULL,\n  price      DECIMAL(10, 2) NOT NULL,\n  attrs      JSON,\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP\n);',
+        chart: {
+          kind: 'bar',
+          title: 'The types worth knowing',
+          caption: 'The size of the type decides the storage and the index, so the smallest type that holds the data is the right one.',
+          data: [
+            { label: 'TINYINT', value: 1, color: '#65b2ff' },
+            { label: 'INT', value: 4, color: '#95ffa4' },
+            { label: 'BIGINT', value: 8, color: '#ffb86c' },
+            { label: 'DECIMAL(10,2)', value: 10, color: '#b9a6ff' },
+            { label: 'VARCHAR(255)', value: 255, color: '#63f2f1' },
+            { label: 'DATETIME', value: 8, color: '#f92672' }
+          ]
+        }
       },
       {
         title: 'Reading rows, MySQL style',
@@ -371,7 +406,17 @@ export const SQL_CHAPTERS = {
       {
         title: 'The three levels of replication',
         body: 'Asynchronous is the default: the primary commits and answers the client without waiting for the standby, so the standby can fall behind. Synchronous waits for the standby to acknowledge before committing, at the cost of latency. Logical replication sends the row changes as events and lets you filter them, which is how you replicate a subset of a table to a different server.',
-        code: 'Postgres levels:\n  asynchronous     the default, no wait\n  synchronous      commit waits for the standby\n  logical         row events, filterable\n\nMySQL:  asynchronous, semi-synchronous, group replication'
+        code: 'Postgres levels:\n  asynchronous     the default, no wait\n  synchronous      commit waits for the standby\n  logical         row events, filterable\n\nMySQL:  asynchronous, semi-synchronous, group replication',
+        chart: {
+          kind: 'bar',
+          title: 'The three levels of replication',
+          caption: 'Asynchronous does not wait, synchronous waits for one standby, and quorum waits for a majority. The trade is speed against the guarantee.',
+          data: [
+            { label: 'Asynchronous — speed', value: 100, max: 100, color: '#95ffa4' },
+            { label: 'Synchronous — guarantee', value: 50, max: 100, color: '#ffb86c' },
+            { label: 'Quorum — guarantee', value: 90, max: 100, color: '#65b2ff' }
+          ]
+        }
       },
       {
         title: 'The connection and the user',

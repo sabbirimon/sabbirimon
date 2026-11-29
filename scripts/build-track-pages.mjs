@@ -86,6 +86,7 @@ const page = (track, name) => `<!doctype html>
         <h1 class="lab-title" id="lab-title" data-lab-title>Loading…</h1>
         <p class="lab-lead" data-lab-brief></p>
         <p class="lab-source" data-track-source hidden></p>
+        <p class="lab-credit" data-track-credit hidden></p>
         ${switcher(track)}
         <div class="course-lock-host" data-lab-lock hidden></div>
         <details class="study-chapter">
@@ -163,7 +164,7 @@ const page = (track, name) => `<!doctype html>
     var track = '${track.id}';
     document.documentElement.setAttribute('data-track', track);
     var exam = document.querySelector('[data-track-exam]');
-    if (exam) exam.href = 'exams/?track=' + exam.dataset.trackExam;
+    if (exam) exam.href = 'exams/?track=' + exam.dataset.trackExamKey;
   })();
 </script>
 </body>

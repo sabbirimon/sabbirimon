@@ -36,6 +36,7 @@ const COMMENTS = {
   go: { open: '// ', close: '' },
   rust: { open: '// ', close: '' },
   bash: { open: '# ', close: '' },
+  yaml: { open: '# ', close: '' },
   dart: { open: '// ', close: '' }
 };
 

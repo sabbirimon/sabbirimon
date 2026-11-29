@@ -1,6 +1,6 @@
 {
   "language": "en",
-  "exerciseCount": 2279,
+  "exerciseCount": 2492,
   "courses": [
     {
       "id": "code",
@@ -20730,6 +20730,1963 @@
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/cloudflare.html?exercise=cf-112-healthcheck"
+        }
+      ]
+    },
+    {
+      "id": "data-engineering",
+      "title": "Data Engineering Lab",
+      "subject": "Warehouses, pipelines, dbt, streaming, lakehouse and data quality",
+      "exam": "data-engineering",
+      "url": "https://imon.com.bd/data-engineering.html",
+      "quizUrl": "https://imon.com.bd/data-engineering.html#course-quiz",
+      "exercises": [
+        {
+          "id": "de-01-create-table",
+          "title": "Create the events table",
+          "chapter": "Data Engineering · Warehousing",
+          "brief": "A warehouse table holds one row per event. Write a `CREATE TABLE` statement for a table named `events` with the columns `event_id` as a `TEXT` primary key, `user_id` as a `TEXT` column and `occurred_at` as a `TIMESTAMP` column.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-01-create-table"
+        },
+        {
+          "id": "de-02-partition-by-date",
+          "title": "Partition by the event date",
+          "chapter": "Data Engineering · Warehousing",
+          "brief": "A large events table is split into partitions so a query only reads the ones it needs. Write a `CREATE TABLE` statement for `events_partitioned` with the same three columns and a `PARTITION BY` clause on `occurred_at`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-02-partition-by-date"
+        },
+        {
+          "id": "de-03-star-schema",
+          "title": "Write the fact and dimension tables",
+          "chapter": "Data Engineering · Warehousing",
+          "brief": "A star schema has one fact table and several dimension tables. Write the `CREATE TABLE` statement for the fact table `fact_orders` with the columns `order_id`, `customer_key`, `product_key` and `order_date_key`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-03-star-schema"
+        },
+        {
+          "id": "de-04-slowly-changing-dimension",
+          "title": "Keep the history of a dimension",
+          "chapter": "Data Engineering · Warehousing",
+          "brief": "A customer changes address and the old address must still be reported. Write a `CREATE TABLE` statement for `dim_customer` with `customer_key`, `customer_id`, `address` and a `valid_from` column, and make `valid_to` nullable.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-04-slowly-changing-dimension"
+        },
+        {
+          "id": "de-05-aggregate-measure",
+          "title": "Sum the revenue measure",
+          "chapter": "Data Engineering · Warehousing",
+          "brief": "Revenue is a measure that is summed over time. Write a query that returns the total revenue per month from the `fact_orders` table, with the month in a column called `month` and the sum in a column called `revenue`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-05-aggregate-measure"
+        },
+        {
+          "id": "de-06-window-function",
+          "title": "Rank the products in a month",
+          "chapter": "Data Engineering · Warehousing",
+          "brief": "The top three products by revenue in each month are needed. Write a query that computes the revenue per product per month and uses a window function to number the rows within each month, naming the number `revenue_rank`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-06-window-function"
+        },
+        {
+          "id": "de-07-join-dimension",
+          "title": "Join the fact to its dimension",
+          "chapter": "Data Engineering · Warehousing",
+          "brief": "The report needs the customer name, which lives in the dimension table. Write a query that selects the `customer_name` from `dim_customer` together with the `revenue` from `fact_orders`, joining them on `customer_key`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-07-join-dimension"
+        },
+        {
+          "id": "de-08-incremental-load",
+          "title": "Load only the new rows",
+          "chapter": "Data Engineering · Warehousing",
+          "brief": "A daily load must not re-read the whole table. Write an `INSERT INTO` statement that selects the rows from `stg_events` where `occurred_at` is later than the maximum `occurred_at` already in `events`, using a subquery with `MAX`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-08-incremental-load"
+        },
+        {
+          "id": "de-09-merge-upsert",
+          "title": "Merge new and changed rows",
+          "chapter": "Data Engineering · Warehousing",
+          "brief": "A row can arrive late and change an existing fact. Write a `MERGE INTO` statement for the target `fact_orders` using the source `stg_orders`, matching on `order_id`, and updating `revenue` when a match is found.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-09-merge-upsert"
+        },
+        {
+          "id": "de-10-constraint-uniqueness",
+          "title": "Stop the duplicates",
+          "chapter": "Data Engineering · Warehousing",
+          "brief": "A rerun of the load must not create a second copy of an event. Write an `ALTER TABLE` statement for `events` that adds a unique constraint on `event_id`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-10-constraint-uniqueness"
+        },
+        {
+          "id": "de-11-dag-task",
+          "title": "Write the pipeline task",
+          "chapter": "Data Engineering · Pipelines",
+          "brief": "A pipeline task is a Python function that takes a context and does one unit of work. Write a function called `extract` that takes a parameter named `context` and returns the string \"ok\".",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-11-dag-task"
+        },
+        {
+          "id": "de-12-task-dependency",
+          "title": "Declare the dependency",
+          "chapter": "Data Engineering · Pipelines",
+          "brief": "The transform task runs only after the extract task has finished. Write the code that sets `transform` to depend on `extract`, using the `>>` operator between the two task objects.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-12-task-dependency"
+        },
+        {
+          "id": "de-13-retry-policy",
+          "title": "Retry a flaky task",
+          "chapter": "Data Engineering · Pipelines",
+          "brief": "A task that calls a network service needs to be retried. Write a task called `call_api` decorated with the Airflow retry decorator, giving it `retries=3` and a `retry_delay` of five minutes.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-13-retry-policy"
+        },
+        {
+          "id": "de-14-idempotent-task",
+          "title": "Make the task safe to rerun",
+          "chapter": "Data Engineering · Pipelines",
+          "brief": "A task that writes rows must be safe to run twice. Write a task called `load_rows` that writes into a table using a merge on the `id` column, so a second run updates rather than duplicates.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-14-idempotent-task"
+        },
+        {
+          "id": "de-15-backfill-window",
+          "title": "Backfill the missed window",
+          "chapter": "Data Engineering · Pipelines",
+          "brief": "A run failed for two days and the data has to be filled in. Write a function called `backfill` that takes `start` and `end` parameters and returns the string \"backfilled\".",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-15-backfill-window"
+        },
+        {
+          "id": "de-16-schedule-interval",
+          "title": "Run it on a schedule",
+          "chapter": "Data Engineering · Pipelines",
+          "brief": "The pipeline runs every hour. Write the Airflow schedule argument as a string holding `0 * * * *`, which is the cron expression for every hour on the hour.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-16-schedule-interval"
+        },
+        {
+          "id": "de-17-data-quality-check",
+          "title": "Fail the run on a bad row",
+          "chapter": "Data Engineering · Pipelines",
+          "brief": "A load must stop when a required column is empty. Write a function called `check_not_null` that takes `rows` and a `column`, and raises a `ValueError` when any row has a null value in that column.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-17-data-quality-check"
+        },
+        {
+          "id": "de-18-schema-contract",
+          "title": "Check the schema contract",
+          "chapter": "Data Engineering · Pipelines",
+          "brief": "An upstream change that drops a column must not pass silently. Write a function called `check_schema` that takes `actual` and `expected` as dictionaries and returns a list of the column names that are missing from `actual`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-18-schema-contract"
+        },
+        {
+          "id": "de-19-staging-model",
+          "title": "Write the staging model",
+          "chapter": "Data Engineering · Transformation",
+          "brief": "A dbt model renames and cleans the raw columns. Write a dbt model named `stg_customers.sql` that selects `id`, `full_name` and `created_at` from the raw table `raw_customers`, renaming `id` to `customer_id`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-19-staging-model"
+        },
+        {
+          "id": "de-20-dbt-model-config",
+          "title": "Configure the model",
+          "chapter": "Data Engineering · Transformation",
+          "brief": "The model is materialised as a table and given a description. Write the dbt configuration block for a model named `stg_customers` with `materialized` set to `table` and a `description` for it.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-20-dbt-model-config"
+        },
+        {
+          "id": "de-21-dbt-test",
+          "title": "Write the uniqueness test",
+          "chapter": "Data Engineering · Transformation",
+          "brief": "The primary key must be unique. Write a dbt schema test for the model `stg_customers` that asserts the `customer_id` column is unique, using the `unique` test and the `not_null` test.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-21-dbt-test"
+        },
+        {
+          "id": "de-22-dbt-macro",
+          "title": "Write the macro",
+          "chapter": "Data Engineering · Transformation",
+          "brief": "A macro is a reusable block of SQL. Write a dbt macro called `cents_to_dollars` that takes an argument `column_name` and returns the column divided by one hundred.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-22-dbt-macro"
+        },
+        {
+          "id": "de-23-window-revenue",
+          "title": "Add the running revenue column",
+          "chapter": "Data Engineering · Transformation",
+          "brief": "The revenue to date is needed on every row. Write a query that selects `order_date`, `revenue` and a running total named `revenue_running`, using a window function ordered by `order_date`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-23-window-revenue"
+        },
+        {
+          "id": "de-24-dedupe-latest",
+          "title": "Keep the latest row per key",
+          "chapter": "Data Engineering · Transformation",
+          "brief": "A table holds several versions of the same customer. Write a query that keeps only the most recent row per `customer_id`, using a window function partitioned by `customer_id` and ordered by `updated_at` descending.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-24-dedupe-latest"
+        },
+        {
+          "id": "de-25-type-cast",
+          "title": "Cast the string column",
+          "chapter": "Data Engineering · Transformation",
+          "brief": "The amount arrives as text. Write a query that selects the `order_id` and the `amount` cast to a numeric type using `CAST`, with the result named `amount_num`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-25-type-cast"
+        },
+        {
+          "id": "de-26-pivot-agg",
+          "title": "Pivot the category measure",
+          "chapter": "Data Engineering · Transformation",
+          "brief": "The report wants one row per month and one column per category. Write a query that groups by `order_month` and uses `SUM` with `CASE` expressions to produce a `books` column and a `toys` column.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-26-pivot-agg"
+        },
+        {
+          "id": "de-27-kafka-producer",
+          "title": "Publish an event",
+          "chapter": "Data Engineering · Streaming",
+          "brief": "A producer sends a message to a topic. Write the code that sends the record `{\"id\": 1}` to the topic `orders` using the `send` method of the producer object.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-27-kafka-producer"
+        },
+        {
+          "id": "de-28-kafka-consumer-group",
+          "title": "Join a consumer group",
+          "chapter": "Data Engineering · Streaming",
+          "brief": "Several consumers share the partitions of a topic. Write the code that subscribes to the topic `orders` with a consumer group id of `processors`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-28-kafka-consumer-group"
+        },
+        {
+          "id": "de-29-partition-key",
+          "title": "Choose the partition key",
+          "chapter": "Data Engineering · Streaming",
+          "brief": "Events for the same customer must land in the same partition and stay in order. Write the code that sends a record with the key set to the customer id, using the `key` argument of `send`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-29-partition-key"
+        },
+        {
+          "id": "de-30-late-arrival-window",
+          "title": "Handle a late arrival",
+          "chapter": "Data Engineering · Streaming",
+          "brief": "An event can arrive after the window has closed. Write a function called `within_window` that takes `event_time`, `window_end` and `allowed_late_seconds` and returns a boolean saying whether the event is still inside the allowed window.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-30-late-arrival-window"
+        },
+        {
+          "id": "de-31-parquet-partition",
+          "title": "Write the partitioned dataset",
+          "chapter": "Data Engineering · Streaming",
+          "brief": "The lakehouse stores columnar Parquet files partitioned by date. Write the code that writes the `events` DataFrame to the path `s3://lake/events`, with `partition_col` set to `occurred_date` and the format set to `parquet`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-31-parquet-partition"
+        },
+        {
+          "id": "de-32-bucket-by-key",
+          "title": "Bucket the hot key",
+          "chapter": "Data Engineering · Streaming",
+          "brief": "One customer sends a third of the traffic and skews every partition. Write the code that writes the `events` DataFrame to `s3://lake/bucketed` using `bucket_by` with the field `customer_id`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-32-bucket-by-key"
+        },
+        {
+          "id": "de-33-spark-window",
+          "title": "Aggregate in a sliding window",
+          "chapter": "Data Engineering · Streaming",
+          "brief": "A sliding window counts the events in the last ten minutes. Write the code that applies `window` with a ten minute duration and slides every minute, then sums the count as `event_count`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-33-spark-window"
+        },
+        {
+          "id": "de-34-batch-vs-stream",
+          "title": "Pick the right trigger",
+          "chapter": "Data Engineering · Streaming",
+          "brief": "A report must run every minute and include the last minute of data. Write the trigger definition with a processing time of one minute and a sliding window of one minute, using the `SlidingTrigger` constructor.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-34-batch-vs-stream"
+        },
+        {
+          "id": "de-35-schema-registry",
+          "title": "Register the schema",
+          "chapter": "Data Engineering · Streaming",
+          "brief": "The contract for the topic is registered so a change is caught. Write the code that registers a schema named `orders-value` with a compatibility of `BACKWARD` using the `register_schema` call.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-35-schema-registry"
+        },
+        {
+          "id": "de-36-lineage",
+          "title": "Record the lineage",
+          "chapter": "Data Engineering · Operations",
+          "brief": "A row has to be traced back to where it came from. Write the code that writes the lineage for a model named `stg_customers` with a source of `raw_customers` using the `add_lineage` call.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-36-lineage"
+        },
+        {
+          "id": "de-37-freshness",
+          "title": "Check the freshness",
+          "chapter": "Data Engineering · Operations",
+          "brief": "A dashboard is stale when the newest data is older than it should be. Write a function called `check_freshness` that takes `max_timestamp` and `threshold_minutes` and returns a boolean saying whether the data is fresh enough.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-37-freshness"
+        },
+        {
+          "id": "de-38-cost-of-full-refresh",
+          "title": "Price the full refresh",
+          "chapter": "Data Engineering · Operations",
+          "brief": "A full refresh rewrites the whole table every night and the bill is rising. Write a function called `refresh_cost` that takes `rows`, `bytes_per_row` and `price_per_gb` and returns the cost of writing the whole table in gigabytes.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-38-cost-of-full-refresh"
+        },
+        {
+          "id": "de-39-run-the-dag",
+          "title": "Run the pipeline from the command line",
+          "chapter": "Data Engineering · Operations",
+          "brief": "Airflow triggers a backfill from the command line. Write the command that triggers the DAG named `daily_load` for the logical date `2026-01-01`, using `airflow dags trigger`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-39-run-the-dag"
+        },
+        {
+          "id": "de-40-list-the-failures",
+          "title": "Find the failed runs",
+          "chapter": "Data Engineering · Operations",
+          "brief": "The morning check finds out which runs failed overnight. Write the Airflow command that lists the failed task runs for the DAG `daily_load` in the last day, using `airflow tasks states-for-dag-run`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-40-list-the-failures"
+        },
+        {
+          "id": "de-41-run-the-tests",
+          "title": "Run the model tests",
+          "chapter": "Data Engineering · Operations",
+          "brief": "The models are tested before they are deployed. Write the dbt command that runs the tests for the `staging` models only, using `dbt test` with the `--select` flag.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-41-run-the-tests"
+        },
+        {
+          "id": "de-42-check-the-cost",
+          "title": "Read the query cost",
+          "chapter": "Data Engineering · Operations",
+          "brief": "A report reads a whole table because it has no partition filter. Write the query that checks the estimated cost of scanning `events`, using the `EXPLAIN` keyword in front of the select.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-42-check-the-cost"
+        },
+        {
+          "id": "de-43-log-the-run",
+          "title": "Log the run details",
+          "chapter": "Data Engineering · Operations",
+          "brief": "A run has to be reproducible, so the row count and the date are logged. Write the code that logs the message `rows=1200` for the table `events` using the logging module.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-43-log-the-run"
+        },
+        {
+          "id": "de-44-alert-on-failure",
+          "title": "Alert when the load fails",
+          "chapter": "Data Engineering · Operations",
+          "brief": "A failed load has to page someone. Write a function called `alert_on_failure` that takes `task` and `error` and sends a message that contains both, using the `send_alert` function.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-44-alert-on-failure"
+        },
+        {
+          "id": "de-45-dlq-handling",
+          "title": "Handle the dead letter queue",
+          "chapter": "Data Engineering · Operations",
+          "brief": "A record that fails validation goes to a dead letter queue rather than blocking the stream. Write a function called `route_invalid` that takes `record` and `errors` and returns either the record or a dictionary with the record and the errors when the errors list is not empty.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/data-engineering.html?exercise=de-45-dlq-handling"
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "Cloud Lab",
+      "subject": "AWS, Azure and GCP: networking, identity, compute, storage, data and the bill",
+      "exam": "cloud",
+      "url": "https://imon.com.bd/cloud.html",
+      "quizUrl": "https://imon.com.bd/cloud.html#course-quiz",
+      "exercises": [
+        {
+          "id": "cl-01-vpc-cidr",
+          "title": "Plan the address space",
+          "chapter": "Cloud · Networking",
+          "brief": "A network needs addresses before it needs machines. Write a function called `subnet_sizes` that takes the prefix length and returns the number of usable addresses in a subnet of that size.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-01-vpc-cidr"
+        },
+        {
+          "id": "cl-02-vpc-create",
+          "title": "Create the network",
+          "chapter": "Cloud · Networking",
+          "brief": "A virtual private cloud is the private network everything else sits in. Write the AWS CLI command that creates a VPC named `analytics` with the CIDR block `10.0.0.0/16`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-02-vpc-create"
+        },
+        {
+          "id": "cl-03-subnet-public",
+          "title": "Split out the public subnet",
+          "chapter": "Cloud · Networking",
+          "brief": "A public subnet holds the load balancer and the gateway. Write the AWS CLI command that creates a subnet in the VPC `vpc-12345678` with the CIDR `10.0.1.0/24` and the tag `Name=public`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-03-subnet-public"
+        },
+        {
+          "id": "cl-04-route-table",
+          "title": "Send the outbound traffic out",
+          "chapter": "Cloud · Networking",
+          "brief": "A public subnet needs a route to the internet gateway. Write a route table resource with a route whose `gateway_id` is `igw-12345678` and whose `destination_cidr_block` is `0.0.0.0/0`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-04-route-table"
+        },
+        {
+          "id": "cl-05-security-group",
+          "title": "Open only the port you need",
+          "chapter": "Cloud · Networking",
+          "brief": "A security group is a firewall on the instance. Write a security group resource named `web-sg` with an ingress rule that allows TCP on port 443 from the CIDR `0.0.0.0/0`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-05-security-group"
+        },
+        {
+          "id": "cl-06-private-subnet-nat",
+          "title": "Give the private subnet a way out",
+          "chapter": "Cloud · Networking",
+          "brief": "Private instances must reach the internet without being reachable themselves. Write a NAT gateway resource with the subnet id `subnet-abc123` and the allocation id `eipalloc-123`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-06-private-subnet-nat"
+        },
+        {
+          "id": "cl-07-load-balancer",
+          "title": "Put a load balancer in front",
+          "chapter": "Cloud · Networking",
+          "brief": "Traffic is spread over several instances by a load balancer. Write an `aws_lb` resource named `public-lb` that is `internet-facing` and has the type `application`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-07-load-balancer"
+        },
+        {
+          "id": "cl-08-dns-record",
+          "title": "Point the name at the load balancer",
+          "chapter": "Cloud · Networking",
+          "brief": "A route record points a name at a load balancer. Write a function called `alias_record` that takes `name` and `target` and returns a DNS record dictionary with the type `A` and the alias enabled.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-08-dns-record"
+        },
+        {
+          "id": "cl-09-vpn-connection",
+          "title": "Connect the office to the cloud",
+          "chapter": "Cloud · Networking",
+          "brief": "An office network reaches the cloud over a VPN. Write the AWS CLI command that creates a VPN connection named `office-link` with the type `ipsec.1`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-09-vpn-connection"
+        },
+        {
+          "id": "cl-10-peering",
+          "title": "Join two networks",
+          "chapter": "Cloud · Networking",
+          "brief": "Two VPCs share traffic through a peering connection. Write the AWS CLI command that creates a VPC peering connection between `vpc-11111111` and `vpc-22222222`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-10-peering"
+        },
+        {
+          "id": "cl-11-hybrid-dns",
+          "title": "Resolve the on-premise names",
+          "chapter": "Cloud · Networking",
+          "brief": "A hybrid network needs the cloud resolver to ask the office resolver for private names. Write a function called `hybrid_resolver` that takes `vpc_id` and `office_resolver` and returns the resolver configuration for them.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-11-hybrid-dns"
+        },
+        {
+          "id": "cl-12-iam-user",
+          "title": "Create a user, not a key",
+          "chapter": "Cloud · Identity",
+          "brief": "People get an identity, not a permanent key. Write the AWS CLI command that creates an IAM user named `reporter` with the permissions boundary `arn:aws:iam::aws:policy/ReadOnlyAccess`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-12-iam-user"
+        },
+        {
+          "id": "cl-13-iam-policy",
+          "title": "Write a least-privilege policy",
+          "chapter": "Cloud · Identity",
+          "brief": "A policy says what a role may do. Write a policy document with the `Effect` set to `Allow`, the action `s3:GetObject` and the resource `arn:aws:s3:::reports/*`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-13-iam-policy"
+        },
+        {
+          "id": "cl-14-iam-role",
+          "title": "Let the service act for itself",
+          "chapter": "Cloud · Identity",
+          "brief": "An EC2 instance needs a role rather than a stored key. Write an `aws_iam_role` resource named `app-role` with the assume role policy document that trusts `ec2.amazonaws.com`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-14-iam-role"
+        },
+        {
+          "id": "cl-15-oidc-federation",
+          "title": "Federate the CI identity",
+          "chapter": "Cloud · Identity",
+          "brief": "A CI system signs in with OIDC rather than with a long-lived key. Write an `aws_iam_openid_connect_provider` resource named `ci` with the URL `https://token.actions.githubusercontent.com`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-15-oidc-federation"
+        },
+        {
+          "id": "cl-16-mfa-enforce",
+          "title": "Require the second factor",
+          "chapter": "Cloud · Identity",
+          "brief": "A password alone is not enough for an administrator. Write a function called `requires_mfa` that takes `user` and `mfa_enabled` and returns a boolean saying whether the account is protected.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-16-mfa-enforce"
+        },
+        {
+          "id": "cl-17-azure-identity",
+          "title": "Make the Azure identity",
+          "chapter": "Cloud · Identity",
+          "brief": "Azure calls a managed identity a system-assigned identity. Write the Azure CLI command that creates a resource group named `analytics-rg` in the location `eastus`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-17-azure-identity"
+        },
+        {
+          "id": "cl-18-gcp-service-account",
+          "title": "Name the service account",
+          "chapter": "Cloud · Identity",
+          "brief": "GCP gives workloads their own service account. Write the gcloud command that creates a service account named `pipeline@analytics.iam.gserviceaccount.com` with the display name `pipeline`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-18-gcp-service-account"
+        },
+        {
+          "id": "cl-19-secret-rotation",
+          "title": "Rotate the secret",
+          "chapter": "Cloud · Identity",
+          "brief": "A database password has to change without downtime. Write a function called `rotate_secret` that takes `secret_name` and `generate` and returns the new version after writing it to the secret store.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-19-secret-rotation"
+        },
+        {
+          "id": "cl-20-least-privilege-review",
+          "title": "Find the permissions nobody uses",
+          "chapter": "Cloud · Identity",
+          "brief": "Unused permissions are risk with no benefit. Write a function called `unused_permissions` that takes `policies` and `usage` and returns the list of actions that appear in a policy but never in the usage data.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-20-least-privilege-review"
+        },
+        {
+          "id": "cl-21-launch-instance",
+          "title": "Launch the instance",
+          "chapter": "Cloud · Compute",
+          "brief": "The web server runs on a small instance. Write the AWS CLI command that launches an instance of type `t3.micro` in the subnet `subnet-abc123` with the key pair `deploy`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-21-launch-instance"
+        },
+        {
+          "id": "cl-22-autoscaling-group",
+          "title": "Scale with the load",
+          "chapter": "Cloud · Compute",
+          "brief": "An autoscaling group keeps the service up and sizes it to the load. Write an `aws_autoscaling_group` resource named `web-asg` with a desired capacity of two and a minimum size of two.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-22-autoscaling-group"
+        },
+        {
+          "id": "cl-23-spot-instances",
+          "title": "Use the spare capacity",
+          "chapter": "Cloud · Compute",
+          "brief": "Batch work can run on spot instances that are far cheaper but may be reclaimed. Write the AWS CLI command that requests a spot fleet for the fleet type `request-fleet` with the target capacity of ten.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-23-spot-instances"
+        },
+        {
+          "id": "cl-24-lambda-handler",
+          "title": "Write the function handler",
+          "chapter": "Cloud · Compute",
+          "brief": "A serverless function is a Python handler. Write a function called `lambda_handler` that takes `event` and `context` and returns a dictionary with the key `statusCode` set to `200`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-24-lambda-handler"
+        },
+        {
+          "id": "cl-25-container-image",
+          "title": "Build the container image",
+          "chapter": "Cloud · Compute",
+          "brief": "The application ships as a container. Write the `docker build` command that builds the image `analytics/api` with the tag `1.4.0` from the current directory.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-25-container-image"
+        },
+        {
+          "id": "cl-26-push-to-registry",
+          "title": "Push it to the registry",
+          "chapter": "Cloud · Compute",
+          "brief": "The image has to reach the registry before it can be deployed. Write the `docker push` command for the image `analytics/api:1.4.0`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-26-push-to-registry"
+        },
+        {
+          "id": "cl-27-eks-cluster",
+          "title": "Create the managed Kubernetes cluster",
+          "chapter": "Cloud · Compute",
+          "brief": "EKS runs Kubernetes without managing the control plane. Write the AWS CLI command that creates an EKS cluster named `analytics` for Kubernetes version `1.31`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-27-eks-cluster"
+        },
+        {
+          "id": "cl-28-ecs-task",
+          "title": "Define the task",
+          "chapter": "Cloud · Compute",
+          "brief": "A task definition says what a container needs. Write a `taskDefinition` family named `api` with a container definition whose image is `analytics/api:1.4.0` and whose `cpu` is `256`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-28-ecs-task"
+        },
+        {
+          "id": "cl-29-serverless-compose",
+          "title": "Write the serverless service",
+          "chapter": "Cloud · Compute",
+          "brief": "A serverless service file names the functions and their events. Write a `service` block named `analytics-api` with a `provider` block whose runtime is `python3.12`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-29-serverless-compose"
+        },
+        {
+          "id": "cl-30-instance-profile",
+          "title": "Attach the role to the instance",
+          "chapter": "Cloud · Compute",
+          "brief": "An instance profile is how an instance is given its role. Write the AWS CLI command that adds the role `app-role` to the instance profile `app-profile`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-30-instance-profile"
+        },
+        {
+          "id": "cl-31-cost-estimate",
+          "title": "Estimate before you build",
+          "chapter": "Cloud · Compute",
+          "brief": "A month of running costs more than it looks. Write the AWS CLI command that creates a cost estimate for the instance type `t3.micro` with the length `1month`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-31-cost-estimate"
+        },
+        {
+          "id": "cl-32-s3-bucket",
+          "title": "Create the bucket",
+          "chapter": "Cloud · Storage",
+          "brief": "Object storage holds the raw files. Write the AWS CLI command that creates an S3 bucket named `analytics-raw` in the region `ap-south-1`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-32-s3-bucket"
+        },
+        {
+          "id": "cl-33-block-public-access",
+          "title": "Keep the bucket private",
+          "chapter": "Cloud · Storage",
+          "brief": "A bucket that is public by accident leaks everything in it. Write the AWS CLI command that turns on the public access block for the bucket `analytics-raw`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-33-block-public-access"
+        },
+        {
+          "id": "cl-34-bucket-policy",
+          "title": "Grant one service access",
+          "chapter": "Cloud · Storage",
+          "brief": "Only the pipeline may write to the bucket. Write a bucket policy that allows the `s3:PutObject` action for the principal `arn:aws:iam::123456789012:role/pipeline-role` on the resource `arn:aws:s3:::analytics-raw/*`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-34-bucket-policy"
+        },
+        {
+          "id": "cl-35-lifecycle-rule",
+          "title": "Expire the old files",
+          "chapter": "Cloud · Storage",
+          "brief": "Raw files are not kept forever. Write the AWS CLI command that puts a lifecycle configuration on the bucket `analytics-raw` from the file `lifecycle.json`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-35-lifecycle-rule"
+        },
+        {
+          "id": "cl-36-versioning",
+          "title": "Turn on versioning",
+          "chapter": "Cloud · Storage",
+          "brief": "Versioning keeps the old copy of an object when it is replaced. Write the AWS CLI command that enables versioning on the bucket `analytics-raw`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-36-versioning"
+        },
+        {
+          "id": "cl-37-efs-mount",
+          "title": "Mount the shared filesystem",
+          "chapter": "Cloud · Storage",
+          "brief": "Several instances share one filesystem. Write an `aws_efs_file_system` resource named `shared` with the encrypted setting turned on.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-37-efs-mount"
+        },
+        {
+          "id": "cl-38-glacier-tier",
+          "title": "Move the cold data down",
+          "chapter": "Cloud · Storage",
+          "brief": "The oldest files belong in the archive tier. Write the AWS CLI command that changes the storage class of the object `archive/2024.zip` in the bucket `analytics-raw` to `GLACIER`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-38-glacier-tier"
+        },
+        {
+          "id": "cl-39-azure-blob",
+          "title": "Make the Azure storage account",
+          "chapter": "Cloud · Storage",
+          "brief": "Azure calls the bucket a storage account. Write the Azure CLI command that creates a storage account named `analyticsraw` in the resource group `analytics-rg`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-39-azure-blob"
+        },
+        {
+          "id": "cl-40-gcs-bucket",
+          "title": "Make the GCS bucket",
+          "chapter": "Cloud · Storage",
+          "brief": "GCS calls the bucket a bucket too. Write the gcloud command that creates a bucket named `analytics-raw` in the location `asia-south1`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-40-gcs-bucket"
+        },
+        {
+          "id": "cl-41-rds-instance",
+          "title": "Create the managed database",
+          "chapter": "Cloud · Data",
+          "brief": "A managed database is patched and backed up by the cloud. Write the AWS CLI command that creates an RDS PostgreSQL instance named `analytics-db` with the class `db.t3.micro`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-41-rds-instance"
+        },
+        {
+          "id": "cl-42-rds-read-replica",
+          "title": "Add a read replica",
+          "chapter": "Cloud · Data",
+          "brief": "Reporting queries must not slow the application down. Write the AWS CLI command that creates a read replica named `analytics-db-replica` from the instance `analytics-db`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-42-rds-read-replica"
+        },
+        {
+          "id": "cl-43-dynamodb-table",
+          "title": "Create the key-value table",
+          "chapter": "Cloud · Data",
+          "brief": "A key-value table needs a partition key. Write the AWS CLI command that creates a DynamoDB table named `sessions` with the hash key `user_id` of type `S`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-43-dynamodb-table"
+        },
+        {
+          "id": "cl-44-sqs-queue",
+          "title": "Create the queue",
+          "chapter": "Cloud · Data",
+          "brief": "A queue decouples the producer from the consumer. Write the AWS CLI command that creates an SQS queue named `orders-queue`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-44-sqs-queue"
+        },
+        {
+          "id": "cl-45-sns-topic",
+          "title": "Create the topic",
+          "chapter": "Cloud · Data",
+          "brief": "A topic fans a message out to several subscribers. Write the AWS CLI command that creates an SNS topic named `order-events`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-45-sns-topic"
+        },
+        {
+          "id": "cl-46-s3-event-notification",
+          "title": "Fire the queue on a new file",
+          "chapter": "Cloud · Data",
+          "brief": "A file landing in the bucket should start the pipeline. Write a function called `notify_on_upload` that takes `bucket` and `key` and returns the notification configuration that sends the event to the queue `orders-queue`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-46-s3-event-notification"
+        },
+        {
+          "id": "cl-47-redis-cache",
+          "title": "Add the cache tier",
+          "chapter": "Cloud · Data",
+          "brief": "The cache sits between the application and the database. Write the AWS CLI command that creates an ElastiCache replication group named `analytics-cache` with the engine `redis`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-47-redis-cache"
+        },
+        {
+          "id": "cl-48-aurora-global",
+          "title": "Spread the database across regions",
+          "chapter": "Cloud · Data",
+          "brief": "Aurora spreads a cluster across three availability zones. Write the AWS CLI command that creates an Aurora PostgreSQL cluster named `analytics-aurora`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-48-aurora-global"
+        },
+        {
+          "id": "cl-49-bigquery-dataset",
+          "title": "Make the analytics dataset",
+          "chapter": "Cloud · Data",
+          "brief": "A dataset holds the tables the queries read. Write the gcloud command that creates a BigQuery dataset named `analytics` in the project `my-project`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-49-bigquery-dataset"
+        },
+        {
+          "id": "cl-50-synapse-workspace",
+          "title": "Make the Synapse workspace",
+          "chapter": "Cloud · Data",
+          "brief": "A workspace holds the SQL endpoints. Write the Azure CLI command that creates a Synapse workspace named `analytics-ws` in the resource group `analytics-rg`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-50-synapse-workspace"
+        },
+        {
+          "id": "cl-51-budget-alert",
+          "title": "Set a budget alarm",
+          "chapter": "Cloud · Operations",
+          "brief": "A bill that surprises you is a bill you did not watch. Write the AWS CLI command that creates a cost budget named `monthly` with the amount `500` and the currency `USD`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-51-budget-alert"
+        },
+        {
+          "id": "cl-52-tag-policy",
+          "title": "Tag what you spend on",
+          "chapter": "Cloud · Operations",
+          "brief": "A cost report that cannot be grouped is a cost report nobody reads. Write a function called `cost_by_tag` that takes `line_items` and `tag` and returns a dictionary of the total cost for each value of that tag.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-52-tag-policy"
+        },
+        {
+          "id": "cl-53-cloudwatch-alarm",
+          "title": "Alarm on the error rate",
+          "chapter": "Cloud · Operations",
+          "brief": "An alarm pages you when the service breaks. Write a `aws_cloudwatch_metric_alarm` resource named `api-errors` with the metric `5XXError`, the namespace `AWS/ApplicationELB` and a threshold of `5`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-53-cloudwatch-alarm"
+        },
+        {
+          "id": "cl-54-health-check",
+          "title": "Point the health check at the right path",
+          "chapter": "Cloud · Operations",
+          "brief": "A health check on the wrong path takes the healthy service out of service. Write a `health_check` block with the `path` set to `/healthz`, the `protocol` set to `HTTP` and the `port` set to `80`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-54-health-check"
+        },
+        {
+          "id": "cl-55-backup-plan",
+          "title": "Write the backup plan",
+          "chapter": "Cloud · Operations",
+          "brief": "The recovery objective is what the backup has to achieve. Write a function called `backup_plan` that takes `rpo_minutes` and `retention_days` and returns the plan that satisfies both.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-55-backup-plan"
+        },
+        {
+          "id": "cl-56-drift-detection",
+          "title": "Catch the drift",
+          "chapter": "Cloud · Operations",
+          "brief": "Someone changed a resource by hand and the code no longer matches. Write the Terraform command that shows the difference between the code and what is actually deployed, using `terraform plan` with the refresh-only mode.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-56-drift-detection"
+        },
+        {
+          "id": "cl-57-multicloud-abstraction",
+          "title": "Compare the three clouds",
+          "chapter": "Cloud · Operations",
+          "brief": "A team uses more than one cloud. Write a function called `service_map` that takes a list of service names and returns the equivalent service in each of the three clouds.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-57-multicloud-abstraction"
+        },
+        {
+          "id": "cl-58-exit-strategy",
+          "title": "Write the exit plan",
+          "chapter": "Cloud · Operations",
+          "brief": "Leaving a cloud takes longer than joining one. Write a function called `exit_plan` that takes `service` and `dependencies` and returns the ordered steps to move that service elsewhere.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/cloud.html?exercise=cl-58-exit-strategy"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "title": "Kubernetes & Containers Lab",
+      "subject": "Containers, workloads, configuration, storage, scheduling and operations",
+      "exam": "kubernetes",
+      "url": "https://imon.com.bd/kubernetes.html",
+      "quizUrl": "https://imon.com.bd/kubernetes.html#course-quiz",
+      "exercises": [
+        {
+          "id": "k8s-01-dockerfile",
+          "title": "Write the Dockerfile",
+          "chapter": "Kubernetes · Containers",
+          "brief": "An image is built from a Dockerfile. Write a Dockerfile that starts `FROM node:22-alpine`, sets the working directory to `/app`, copies the package manifest and runs `npm ci --omit=dev`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-01-dockerfile"
+        },
+        {
+          "id": "k8s-02-multistage-build",
+          "title": "Build in stages",
+          "chapter": "Kubernetes · Containers",
+          "brief": "The build tools do not belong in the running image. Write a Dockerfile with two `FROM` stages: the first `node:22` builds and the second `node:22-alpine` runs, copying the built output from the first stage.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-02-multistage-build"
+        },
+        {
+          "id": "k8s-03-nonroot-user",
+          "title": "Run as a normal user",
+          "chapter": "Kubernetes · Containers",
+          "brief": "A container that runs as root can do anything inside the container. Write a Dockerfile that creates a user named `app` and switches to it with `USER app` before the `CMD`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-03-nonroot-user"
+        },
+        {
+          "id": "k8s-04-readonly-root",
+          "title": "Make the root filesystem read only",
+          "chapter": "Kubernetes · Containers",
+          "brief": "A read-only root filesystem turns a writable path bug into a crash rather than a compromise. Write a security context block with `readOnlyRootFilesystem` set to `true` and `runAsNonRoot` set to `true`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-04-readonly-root"
+        },
+        {
+          "id": "k8s-05-image-digest",
+          "title": "Pin the image by digest",
+          "chapter": "Kubernetes · Containers",
+          "brief": "A tag can be moved, so a production deployment pins the digest. Write the `kubectl` command that sets the image of the deployment `api` to the digest `registry.example.com/api@sha256:abc123`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-05-image-digest"
+        },
+        {
+          "id": "k8s-06-image-scan",
+          "title": "Scan before you ship",
+          "chapter": "Kubernetes · Containers",
+          "brief": "A known vulnerability in a base image is a known vulnerability in production. Write the `trivy` command that scans the image `analytics/api:1.4.0` for high and critical severity vulnerabilities.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-06-image-scan"
+        },
+        {
+          "id": "k8s-07-sign-the-image",
+          "title": "Sign what you built",
+          "chapter": "Kubernetes · Containers",
+          "brief": "A signature says the image came from your pipeline. Write the `cosign` command that signs the image `analytics/api:1.4.0` with the key reference `keys/cosign.key`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-07-sign-the-image"
+        },
+        {
+          "id": "k8s-08-resource-limits",
+          "title": "Set the limits",
+          "chapter": "Kubernetes · Containers",
+          "brief": "A container with no limits can use the whole node. Write a container `resources` block with `requests` of `250m` CPU and `512Mi` memory, and `limits` of `1` CPU and `1Gi` memory.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-08-resource-limits"
+        },
+        {
+          "id": "k8s-09-probe-difference",
+          "title": "Tell the two probes apart",
+          "chapter": "Kubernetes · Containers",
+          "brief": "The liveness probe restarts a wedged container and the readiness probe takes it out of the load balancer. Write both probe blocks with the path `/healthz`, the liveness `initialDelaySeconds` of `10` and the readiness `periodSeconds` of `5`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-09-probe-difference"
+        },
+        {
+          "id": "k8s-10-context",
+          "title": "Point the CLI at the right cluster",
+          "chapter": "Kubernetes · Containers",
+          "brief": "Several clusters share one workstation. Write the `kubectl` command that shows the available contexts and the one that is currently selected.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-10-context"
+        },
+        {
+          "id": "k8s-11-image-pull-secret",
+          "title": "Pull from a private registry",
+          "chapter": "Kubernetes · Containers",
+          "brief": "A private registry needs credentials in the cluster. Write the `kubectl` command that creates a secret named `regcred` of type `docker-registry` from the file `.dockerconfigjson`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-11-image-pull-secret"
+        },
+        {
+          "id": "k8s-12-layers",
+          "title": "Order the layers",
+          "chapter": "Kubernetes · Containers",
+          "brief": "A layer is cached until the line above it changes. Write a Dockerfile that copies the package manifest and runs `npm ci` before it copies the source, so the dependency layer is reused.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-12-layers"
+        },
+        {
+          "id": "k8s-13-deployment",
+          "title": "Write the deployment",
+          "chapter": "Kubernetes · Workloads",
+          "brief": "A deployment says how many replicas to run and which image to run. Write a Deployment named `api` with `replicas: 3` and a container named `api` using the image `analytics/api:1.4.0`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-13-deployment"
+        },
+        {
+          "id": "k8s-14-service",
+          "title": "Expose it with a service",
+          "chapter": "Kubernetes · Workloads",
+          "brief": "A service gives a stable name to the changing pods behind it. Write a Service named `api` with `type: ClusterIP`, the selector `app: api` and the port `80` targeting `8080`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-14-service"
+        },
+        {
+          "id": "k8s-15-ingress",
+          "title": "Route the traffic in",
+          "chapter": "Kubernetes · Workloads",
+          "brief": "An ingress routes a host to a service. Write an Ingress named `api-ingress` with the host `api.example.com`, a path of `/` with `pathType: Prefix`, and the backend service `api` on port `80`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-15-ingress"
+        },
+        {
+          "id": "k8s-16-statefulset",
+          "title": "Keep the identity of the pod",
+          "chapter": "Kubernetes · Workloads",
+          "brief": "A stateful workload needs a stable identity and its own storage. Write a StatefulSet named `db` with `serviceName: db`, `replicas: 3` and a `volumeClaimTemplates` entry named `data`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-16-statefulset"
+        },
+        {
+          "id": "k8s-17-daemonset",
+          "title": "Run it on every node",
+          "chapter": "Kubernetes · Workloads",
+          "brief": "A daemonset runs one pod per node. Write a DaemonSet named `log-agent` with a container named `agent` using the image `fluent/fluent-bit:3.1` and no `replicas` field.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-17-daemonset"
+        },
+        {
+          "id": "k8s-18-job",
+          "title": "Run it once",
+          "chapter": "Kubernetes · Workloads",
+          "brief": "A job runs to completion and then stops. Write a Job named `migrate` with `backoffLimit: 3` and a container named `migrate` using the image `analytics/migrate:1.0`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-18-job"
+        },
+        {
+          "id": "k8s-19-cronjob",
+          "title": "Run it on a schedule",
+          "chapter": "Kubernetes · Workloads",
+          "brief": "A scheduled job needs a cron expression and a policy for the runs it overlaps with. Write a CronJob named `nightly-rollup` with the schedule `0 2 * * *` and `concurrencyPolicy: Forbid`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-19-cronjob"
+        },
+        {
+          "id": "k8s-20-rollout",
+          "title": "Roll it out without dropping traffic",
+          "chapter": "Kubernetes · Workloads",
+          "brief": "A rolling update replaces the pods a few at a time. Write the `kubectl` command that restarts the deployment `api` with the rollout strategy set to `rollingUpdate` and a `maxSurge` of `25%`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-20-rollout"
+        },
+        {
+          "id": "k8s-21-rollback",
+          "title": "Roll it back",
+          "chapter": "Kubernetes · Workloads",
+          "brief": "The new version is worse. Write the `kubectl` command that rolls the deployment `api` back to its previous revision.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-21-rollback"
+        },
+        {
+          "id": "k8s-22-hpa",
+          "title": "Scale it on the load",
+          "chapter": "Kubernetes · Workloads",
+          "brief": "A horizontal pod autoscaler scales on a metric. Write a HorizontalPodAutoscaler named `api` with `minReplicas: 2`, `maxReplicas: 10` and a CPU target of `70`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-22-hpa"
+        },
+        {
+          "id": "k8s-23-pdb",
+          "title": "Keep the service up during maintenance",
+          "chapter": "Kubernetes · Workloads",
+          "brief": "A node drain takes pods away. Write a PodDisruptionBudget named `api-pdb` with `minAvailable: 2` and a selector matching `app: api`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-23-pdb"
+        },
+        {
+          "id": "k8s-24-configmap",
+          "title": "Hold the settings",
+          "chapter": "Kubernetes · Configuration",
+          "brief": "A configmap holds settings that are not secret. Write a ConfigMap named `api-config` with the data key `LOG_LEVEL` set to `info` and `TIMEOUT_SECONDS` set to `30`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-24-configmap"
+        },
+        {
+          "id": "k8s-25-secret",
+          "title": "Hold the password",
+          "chapter": "Kubernetes · Configuration",
+          "brief": "A secret holds the values that must not be in the repository. Write a Secret of type `Opaque` named `api-secret` with the key `DB_PASSWORD` set from the base64 value `c2VjcmV0`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-25-secret"
+        },
+        {
+          "id": "k8s-26-env-from",
+          "title": "Read the whole configmap as environment",
+          "chapter": "Kubernetes · Configuration",
+          "brief": "Every key in a configmap can become an environment variable. Write the `envFrom` block that reads the ConfigMap `api-config` and the Secret `api-secret`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-26-env-from"
+        },
+        {
+          "id": "k8s-27-sealed-secret",
+          "title": "Keep the secret in git",
+          "chapter": "Kubernetes · Configuration",
+          "brief": "A sealed secret is encrypted for one cluster and safe to commit. Write the command that seals the file `secret.yaml` with the controller certificate in `cert.pem`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-27-sealed-secret"
+        },
+        {
+          "id": "k8s-28-external-secrets",
+          "title": "Pull the secret from the vault",
+          "chapter": "Kubernetes · Configuration",
+          "brief": "The secret should come from the vault rather than from a file. Write an `ExternalSecret` named `api-secret` with a `secretStoreRef` named `vault` and a `target` name of `api-secret`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-28-external-secrets"
+        },
+        {
+          "id": "k8s-29-mount-config",
+          "title": "Mount the settings as a file",
+          "chapter": "Kubernetes · Configuration",
+          "brief": "Some applications read a file rather than an environment variable. Write the `volumeMounts` block that mounts the ConfigMap `api-config` at `/etc/api` and the `volumes` block that names it.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-29-mount-config"
+        },
+        {
+          "id": "k8s-30-quota",
+          "title": "Cap what the namespace may use",
+          "chapter": "Kubernetes · Configuration",
+          "brief": "A namespace quota stops one team taking the whole cluster. Write a ResourceQuota named `team-quota` with `hard` limits of `pods: 50` and `requests.cpu: 20`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-30-quota"
+        },
+        {
+          "id": "k8s-31-network-policy",
+          "title": "Restrict who may talk to whom",
+          "chapter": "Kubernetes · Configuration",
+          "brief": "A network policy is a firewall for pods. Write a NetworkPolicy named `api-allow` that allows ingress to pods labelled `app: api` only from pods labelled `app: web` on port `8080`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-31-network-policy"
+        },
+        {
+          "id": "k8s-32-pvc",
+          "title": "Claim the volume",
+          "chapter": "Kubernetes · Storage",
+          "brief": "A persistent volume claim asks for storage. Write a PVC named `api-data` with `accessModes` of `ReadWriteOnce`, a `storageClassName` of `gp3` and a request of `10Gi`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-32-pvc"
+        },
+        {
+          "id": "k8s-33-storage-class",
+          "title": "Define the storage class",
+          "chapter": "Kubernetes · Storage",
+          "brief": "A storage class says what a claim gets. Write a StorageClass named `gp3` with the provisioner `ebs.csi.aws.com` and `volumeBindingMode: WaitForFirstConsumer`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-33-storage-class"
+        },
+        {
+          "id": "k8s-34-efs-static",
+          "title": "Mount a shared filesystem",
+          "chapter": "Kubernetes · Storage",
+          "brief": "An EFS filesystem is mounted by several pods at once. Write the `volumes` block that names the volume `shared` and uses the `efs` type with the filesystem id `fs-12345678`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-34-efs-static"
+        },
+        {
+          "id": "k8s-35-backup-pvc",
+          "title": "Back up the volume",
+          "chapter": "Kubernetes · Storage",
+          "brief": "A volume with data on it has to be backed up. Write the `kubectl` command that takes a backup of the volume claim `api-data` in the namespace `production` using Velero.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-35-backup-pvc"
+        },
+        {
+          "id": "k8s-36-pv-reclaim",
+          "title": "Decide what happens on delete",
+          "chapter": "Kubernetes · Storage",
+          "brief": "A deleted claim either keeps or destroys its volume. Write a PersistentVolume named `pv-legacy` with the reclaim policy `Retain` and a capacity of `5Gi`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-36-pv-reclaim"
+        },
+        {
+          "id": "k8s-37-node-selector",
+          "title": "Send the pod to the right node",
+          "chapter": "Kubernetes · Scheduling",
+          "brief": "Some workloads need a special machine. Write the `nodeSelector` block that puts the pod on nodes labelled `disktype: ssd`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-37-node-selector"
+        },
+        {
+          "id": "k8s-38-affinity",
+          "title": "Ask for a node, do not demand one",
+          "chapter": "Kubernetes · Scheduling",
+          "brief": "A preferred affinity asks for a node and lets the scheduler decide. Write the `affinity` block with a `podAntiAffinity` `preferredDuringSchedulingIgnoredDuringExecution` term that prefers a different node from `app: api`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-38-affinity"
+        },
+        {
+          "id": "k8s-39-toleration",
+          "title": "Let the pod use the tainted node",
+          "chapter": "Kubernetes · Scheduling",
+          "brief": "A tainted node refuses pods that do not tolerate the taint. Write the `tolerations` block that tolerates the taint `dedicated: gpu` with the effect `NoSchedule`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-39-toleration"
+        },
+        {
+          "id": "k8s-40-resource-requests",
+          "title": "Ask for what the pod needs",
+          "chapter": "Kubernetes · Scheduling",
+          "brief": "The scheduler places a pod using its requests, not its limits. Write the `resources` block with a CPU request of `500m` and a memory request of `1Gi`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-40-resource-requests"
+        },
+        {
+          "id": "k8s-41-describe-pod",
+          "title": "Read why a pod will not start",
+          "chapter": "Kubernetes · Scheduling",
+          "brief": "A pod stuck in `Pending` has a reason. Write the `kubectl` command that describes the pod `api-7d9f` in the namespace `production`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-41-describe-pod"
+        },
+        {
+          "id": "k8s-42-top-pods",
+          "title": "Find what is using the node",
+          "chapter": "Kubernetes · Scheduling",
+          "brief": "The node is full and the scheduler cannot place anything. Write the `kubectl` command that sorts the pods by their CPU usage on the node, using `top pods`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-42-top-pods"
+        },
+        {
+          "id": "k8s-43-debug-pod",
+          "title": "Get a shell in the failed pod",
+          "chapter": "Kubernetes · Operations",
+          "brief": "The container will not start and the logs are empty. Write the `kubectl` command that gets a shell in the pod `api-7d9f` in the namespace `production`, overriding the command with `/bin/sh`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-43-debug-pod"
+        },
+        {
+          "id": "k8s-44-logs-previous",
+          "title": "Read the logs of the crashed container",
+          "chapter": "Kubernetes · Operations",
+          "brief": "The container restarted and the current logs are not the ones that failed. Write the `kubectl` command that reads the logs of the previous container of the pod `api-7d9f`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-44-logs-previous"
+        },
+        {
+          "id": "k8s-45-port-forward",
+          "title": "Reach the pod from your laptop",
+          "chapter": "Kubernetes · Operations",
+          "brief": "The service is inside the cluster and you need it on port 8080 locally. Write the `kubectl` command that forwards local port `8080` to the pod `api-7d9f` on port `8080`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-45-port-forward"
+        },
+        {
+          "id": "k8s-46-helm-release",
+          "title": "Install the chart",
+          "chapter": "Kubernetes · Operations",
+          "brief": "The application ships as a Helm chart. Write the `helm` command that installs the chart `analytics/` into the namespace `production` with the release name `analytics`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-46-helm-release"
+        },
+        {
+          "id": "k8s-47-helm-upgrade",
+          "title": "Upgrade the release",
+          "chapter": "Kubernetes · Operations",
+          "brief": "A new chart version carries the fix. Write the `helm` command that upgrades the release `analytics` in the namespace `production` with the chart `analytics/`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-47-helm-upgrade"
+        },
+        {
+          "id": "k8s-48-apply-manifest",
+          "title": "Apply the manifest",
+          "chapter": "Kubernetes · Operations",
+          "brief": "The whole application is one file. Write the `kubectl` command that applies the file `manifests/` to the namespace `production`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-48-apply-manifest"
+        },
+        {
+          "id": "k8s-49-diff-before-apply",
+          "title": "See what would change",
+          "chapter": "Kubernetes · Operations",
+          "brief": "Applying straight to production is how an outage happens. Write the `kubectl` command that shows the difference between the manifest and what is running, using `diff` with the `-f` flag.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-49-diff-before-apply"
+        },
+        {
+          "id": "k8s-50-drain-node",
+          "title": "Take the node out of service",
+          "chapter": "Kubernetes · Operations",
+          "brief": "A node needs maintenance and its pods have to move. Write the `kubectl` command that drains the node `worker-2` so the workloads are moved elsewhere.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-50-drain-node"
+        },
+        {
+          "id": "k8s-51-taint-node",
+          "title": "Mark the node as unavailable",
+          "chapter": "Kubernetes · Operations",
+          "brief": "A failing node must not receive new work. Write the `kubectl` command that taints the node `worker-2` with the taint `unhealthy=true:NoSchedule`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-51-taint-node"
+        },
+        {
+          "id": "k8s-52-resource-usage",
+          "title": "Measure what the cluster uses",
+          "chapter": "Kubernetes · Operations",
+          "brief": "The bill has to be explained. Write the `kubectl` command that shows the CPU and memory usage of the nodes, using `top nodes`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-52-resource-usage"
+        },
+        {
+          "id": "k8s-53-cost-aware-scheduling",
+          "title": "Ask for the cheaper node",
+          "chapter": "Kubernetes · Operations",
+          "brief": "Spot nodes cost a fraction of on-demand nodes. Write a function called `choose_nodes` that takes a list of node labels and returns the nodes that carry the label `capacity=spot`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-53-cost-aware-scheduling"
+        },
+        {
+          "id": "k8s-54-backup-restore",
+          "title": "Write the restore procedure",
+          "chapter": "Kubernetes · Operations",
+          "brief": "A backup nobody has restored is a hope. Write a function called `restore_plan` that takes `namespace`, `backup_name` and `pvcs` and returns the commands that restore the namespace and its claims.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-54-backup-restore"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Cybersecurity Lab",
+      "subject": "Threats, cryptography, access control, network defence, endpoints and response",
+      "exam": "security",
+      "url": "https://imon.com.bd/security.html",
+      "quizUrl": "https://imon.com.bd/security.html#course-quiz",
+      "exercises": [
+        {
+          "id": "sec-01-phishing-inspect",
+          "title": "Read the phishing message",
+          "chapter": "Security · Threats",
+          "brief": "A message arrives claiming to be from the payroll team and asking for the password to be re-entered on a link. Write a function called `inspect_message` that takes `sender`, `subject` and `body` and returns a list of the warning signs it found.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-01-phishing-inspect"
+        },
+        {
+          "id": "sec-02-password-strength",
+          "title": "Score the password",
+          "chapter": "Security · Threats",
+          "brief": "A weak password is the first door left open. Write a function called `score_password` that takes a password and returns a score from 0 to 4 based on its length and the number of character classes it uses.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-02-password-strength"
+        },
+        {
+          "id": "sec-03-brute-force-detect",
+          "title": "Spot the brute force",
+          "chapter": "Security · Threats",
+          "brief": "One address tried two hundred passwords in a minute. Write a function called `detect_brute_force` that takes a list of events and returns the addresses that exceeded the threshold of ten failed attempts.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-03-brute-force-detect"
+        },
+        {
+          "id": "sec-04-log-parse",
+          "title": "Parse the authentication log",
+          "chapter": "Security · Threats",
+          "brief": "The authentication log is one line per attempt. Write a function called `parse_log` that takes the text of the log and returns a list of the failed user names.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-04-log-parse"
+        },
+        {
+          "id": "sec-05-malware-signature",
+          "title": "Match the signature",
+          "chapter": "Security · Threats",
+          "brief": "A scanner matches a known pattern of bytes. Write a function called `matches_signature` that takes `sample` and `signature` and returns a boolean saying whether the signature appears in the sample.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-05-malware-signature"
+        },
+        {
+          "id": "sec-06-sql-injection-test",
+          "title": "Test the input for injection",
+          "chapter": "Security · Threats",
+          "brief": "A value that reaches the query unescaped is a value an attacker controls. Write a function called `is_injection` that takes `value` and returns a boolean saying whether it contains a SQL metacharacter.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-06-sql-injection-test"
+        },
+        {
+          "id": "sec-07-xss-check",
+          "title": "Look for the script tag",
+          "chapter": "Security · Threats",
+          "brief": "A stored value that comes back inside a page must not carry markup. Write a function called `has_script` that takes `value` and returns a boolean saying whether it contains a script tag or an event handler.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-07-xss-check"
+        },
+        {
+          "id": "sec-08-ddos-signal",
+          "title": "Tell a flood from a bug",
+          "chapter": "Security · Threats",
+          "brief": "Traffic spikes are not always attacks. Write a function called `is_ddos` that takes `requests_per_second`, `unique_ips` and `baseline` and returns a boolean saying whether the traffic looks like a flood.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-08-ddos-signal"
+        },
+        {
+          "id": "sec-09-insider-risk",
+          "title": "Flag the unusual access",
+          "chapter": "Security · Threats",
+          "brief": "An account reading far more than it normally does is worth a look. Write a function called `anomalous_access` that takes `baseline` and `current` and returns a boolean saying whether the current figure is over three times the baseline.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-09-insider-risk"
+        },
+        {
+          "id": "sec-10-threat-model",
+          "title": "Write the threat model",
+          "chapter": "Security · Threats",
+          "brief": "A threat model names the asset, the actor and the way in. Write a function called `threat_model` that takes `asset`, `actor` and `entry_point` and returns the entry describing the threat.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-10-threat-model"
+        },
+        {
+          "id": "sec-11-hash-password",
+          "title": "Hash the password properly",
+          "chapter": "Security · Cryptography",
+          "brief": "A password is stored as a slow salted hash, never as a plain digest. Write the code that hashes the password with `bcrypt` using a generated salt and a cost of twelve rounds.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-11-hash-password"
+        },
+        {
+          "id": "sec-12-verify-password",
+          "title": "Verify the password",
+          "chapter": "Security · Cryptography",
+          "brief": "The stored hash and the entered password are compared without ever revealing the hash. Write the code that checks a password against a stored bcrypt hash using `checkpw`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-12-verify-password"
+        },
+        {
+          "id": "sec-13-symmetric-key",
+          "title": "Encrypt with a symmetric key",
+          "chapter": "Security · Cryptography",
+          "brief": "The same key encrypts and decrypts. Write a function called `encrypt` that takes `plaintext` and `key` and returns the encrypted bytes, using the Fernet cipher from `cryptography`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-13-symmetric-key"
+        },
+        {
+          "id": "sec-14-asymmetric-key",
+          "title": "Sign with the private key",
+          "chapter": "Security · Cryptography",
+          "brief": "A signature proves the message came from the holder of the private key. Write a function called `sign_data` that takes `data` and `private_key` and returns the signature bytes.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-14-asymmetric-key"
+        },
+        {
+          "id": "sec-15-verify-signature",
+          "title": "Verify the signature",
+          "chapter": "Security · Cryptography",
+          "brief": "A signature is checked with the public key. Write a function called `verify_signature` that takes `data`, `signature` and `public_key` and returns a boolean saying whether the signature is genuine.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-15-verify-signature"
+        },
+        {
+          "id": "sec-16-tls-cert",
+          "title": "Read the certificate",
+          "chapter": "Security · Cryptography",
+          "brief": "A certificate says who the host is and when it expires. Write the `openssl` command that reads the certificate from the host `example.com` on port 443 and prints it.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-16-tls-cert"
+        },
+        {
+          "id": "sec-17-key-rotation",
+          "title": "Rotate the key",
+          "chapter": "Security · Cryptography",
+          "brief": "A key that has been in use for a year should be replaced. Write a function called `rotate_key` that takes `key_id` and `generate` and returns the new key version that was stored.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-17-key-rotation"
+        },
+        {
+          "id": "sec-18-pbkdf2",
+          "title": "Derive the key from the passphrase",
+          "chapter": "Security · Cryptography",
+          "brief": "A passphrase becomes a key through a key derivation function. Write a function called `derive_key` that takes `passphrase` and `salt` and returns the derived key using PBKDF2 with HMAC-SHA256.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-18-pbkdf2"
+        },
+        {
+          "id": "sec-19-password-vault",
+          "title": "Keep the secret out of the code",
+          "chapter": "Security · Cryptography",
+          "brief": "A secret in the repository is a secret in every clone. Write a function called `read_secret` that takes `name` and `vault` and returns the secret value read from the vault rather than from the code.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-19-password-vault"
+        },
+        {
+          "id": "sec-20-random-password",
+          "title": "Generate the random password",
+          "chapter": "Security · Cryptography",
+          "brief": "A generated password must not come from a predictable source. Write a function called `generate_password` that takes a `length` and returns a password built with the `secrets` module.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-20-random-password"
+        },
+        {
+          "id": "sec-21-least-privilege",
+          "title": "Cut the permissions down",
+          "chapter": "Security · Access",
+          "brief": "A user should hold only the permissions the job needs. Write a function called `least_privilege` that takes `assigned` and `required` and returns the permissions that can be removed.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-21-least-privilege"
+        },
+        {
+          "id": "sec-22-sso-policy",
+          "title": "Write the conditional access policy",
+          "chapter": "Security · Access",
+          "brief": "A conditional policy decides when a sign-in is allowed. Write the policy with a `state` of `enabled`, a condition on `location` that is not `allowed` and the action `blockSignIn`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-22-sso-policy"
+        },
+        {
+          "id": "sec-23-mfa-policy",
+          "title": "Require the second factor",
+          "chapter": "Security · Access",
+          "brief": "Some accounts must carry a second factor. Write the policy that includes the administrator role and sets `requireMfa` to `true`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-23-mfa-policy"
+        },
+        {
+          "id": "sec-24-privileged-account",
+          "title": "Separate the administrator",
+          "chapter": "Security · Access",
+          "brief": "The administrator account is not used for the day job. Write a function called `admin_separation` that takes `accounts` and `daily_role` and returns the accounts that hold the administrator role and are used as the daily account.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-24-privileged-account"
+        },
+        {
+          "id": "sec-25-session-timeout",
+          "title": "Close the idle session",
+          "chapter": "Security · Access",
+          "brief": "An unattended session is an open door. Write the policy with the `maximumInteractiveSessionMinutes` set to `30` and the `isSingleSession` setting turned on.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-25-session-timeout"
+        },
+        {
+          "id": "sec-26-service-account",
+          "title": "Give the service its own identity",
+          "chapter": "Security · Access",
+          "brief": "A service that runs on a schedule uses a managed identity rather than a stored key. Write the resource that names the identity `pipeline-runner` and gives it the role `Storage Blob Data Contributor`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-26-service-account"
+        },
+        {
+          "id": "sec-27-review-access",
+          "title": "Review who has access",
+          "chapter": "Security · Access",
+          "brief": "Access that nobody needs is still access. Write a function called `stale_access` that takes `assignments` and `last_used` and returns the assignments that have not been used in ninety days.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-27-review-access"
+        },
+        {
+          "id": "sec-28-password-policy",
+          "title": "Write the password policy",
+          "chapter": "Security · Access",
+          "brief": "The policy sets the floor. Write the password policy with `minLength` of `14`, `requireNumbers` turned on and `passwordHistoryCount` of `24`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-28-password-policy"
+        },
+        {
+          "id": "sec-29-firewall-rule",
+          "title": "Open only what is needed",
+          "chapter": "Security · Network",
+          "brief": "A firewall rule that allows everything is no rule at all. Write the security group rule with the port range `443` and the source `10.0.0.0/8`, with no wide-open source.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-29-firewall-rule"
+        },
+        {
+          "id": "sec-30-segments",
+          "title": "Split the network into segments",
+          "chapter": "Security · Network",
+          "brief": "A workstation in the guest network must not reach the database. Write a function called `segment_allowed` that takes `source_segment`, `target_segment` and `rules` and returns a boolean saying whether the traffic is allowed.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-30-segments"
+        },
+        {
+          "id": "sec-31-vpn-tunnel",
+          "title": "Check the tunnel is up",
+          "chapter": "Security · Network",
+          "brief": "A site-to-site tunnel has to be verified. Write the command that shows the tunnel interface and its status, using `ipsec status`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-31-vpn-tunnel"
+        },
+        {
+          "id": "sec-32-ids-rule",
+          "title": "Write the intrusion rule",
+          "chapter": "Security · Network",
+          "brief": "An intrusion rule matches a traffic pattern. Write the `suricata` command that lists the rules loaded from the file `ids.rules`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-32-ids-rule"
+        },
+        {
+          "id": "sec-33-dns-blocklist",
+          "title": "Block the known bad names",
+          "chapter": "Security · Network",
+          "brief": "A resolver that refuses to answer for known malicious domains stops a lot of traffic. Write the command that points the resolver at the blocklist file `malware.lists` using `dnsmasq`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-33-dns-blocklist"
+        },
+        {
+          "id": "sec-34-tls-policy",
+          "title": "Require the modern protocols",
+          "chapter": "Security · Network",
+          "brief": "Old protocols are the ones with the known breaks. Write the TLS policy that allows TLS 1.2 and TLS 1.3 only, with `minVersion` set to `1.2`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-34-tls-policy"
+        },
+        {
+          "id": "sec-35-bastion-host",
+          "title": "Reach the servers through the bastion",
+          "chapter": "Security · Network",
+          "brief": "The servers have no public address. Write the command that opens an interactive shell on `app-01` by going through the bastion host `bastion.example.com`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-35-bastion-host"
+        },
+        {
+          "id": "sec-36-netflow",
+          "title": "Read the flow record",
+          "chapter": "Security · Network",
+          "brief": "Flow records say who talked to whom and how much. Write a function called `top_talkers` that takes a list of flow records and returns the ten addresses with the most bytes sent.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-36-netflow"
+        },
+        {
+          "id": "sec-37-firewall-host",
+          "title": "Turn on the host firewall",
+          "chapter": "Security · Endpoint",
+          "brief": "The host firewall is the last line. Write the `ufw` command that allows inbound SSH and then enables the firewall.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-37-firewall-host"
+        },
+        {
+          "id": "sec-38-disk-encryption",
+          "title": "Check the disk encryption",
+          "chapter": "Security · Endpoint",
+          "brief": "A stolen laptop with an unencrypted disk hands over everything. Write the `lsblk` command that shows the block devices and their encryption type, using the `--output` flag.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-38-disk-encryption"
+        },
+        {
+          "id": "sec-39-file-permissions",
+          "title": "Fix the permissions",
+          "chapter": "Security · Endpoint",
+          "brief": "A world-readable private key is a leaked private key. Write the `chmod` command that gives the owner read and write only on `id_rsa`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-39-file-permissions"
+        },
+        {
+          "id": "sec-40-patch-check",
+          "title": "Find the missing patches",
+          "chapter": "Security · Endpoint",
+          "brief": "An unpatched host is the usual way in. Write the `apt` command that lists the packages that have an upgrade available.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-40-patch-check"
+        },
+        {
+          "id": "sec-41-edr-heartbeat",
+          "title": "Spot the agent that stopped",
+          "chapter": "Security · Endpoint",
+          "brief": "An endpoint agent that stops reporting is usually an agent that was stopped. Write a function called `stale_agents` that takes `heartbeats` and `threshold_minutes` and returns the hosts that have not reported within the threshold.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-41-edr-heartbeat"
+        },
+        {
+          "id": "sec-42-data-classify",
+          "title": "Classify the data",
+          "chapter": "Security · Data",
+          "brief": "Different data gets different protection. Write a function called `classify` that takes `data` and returns the classification, which is `restricted` when it holds a national id number and `internal` otherwise.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-42-data-classify"
+        },
+        {
+          "id": "sec-43-dlp-rule",
+          "title": "Write the loss prevention rule",
+          "chapter": "Security · Data",
+          "brief": "A card number must never leave the organisation. Write the DLP rule that matches the pattern `credit_card` with the action `block` and the severity `high`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-43-dlp-rule"
+        },
+        {
+          "id": "sec-44-backup-restore-test",
+          "title": "Prove the restore works",
+          "chapter": "Security · Data",
+          "brief": "A backup that has never been restored is not a backup. Write the `pg_restore` command that restores the dump `nightly.dump` into the database `analytics` with verbose output.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-44-backup-restore-test"
+        },
+        {
+          "id": "sec-45-secure-delete",
+          "title": "Destroy the key material",
+          "chapter": "Security · Endpoint",
+          "brief": "A key on a retired disk has to be unrecoverable. Write the `shred` command that overwrites the file `disk.key` three times and then removes it.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-45-secure-delete"
+        },
+        {
+          "id": "sec-46-isolate-host",
+          "title": "Isolate the host",
+          "chapter": "Security · Response",
+          "brief": "A compromised host has to be cut off before it is examined. Write the `iptables` command that drops all the inbound traffic to the host.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-46-isolate-host"
+        },
+        {
+          "id": "sec-47-collect-evidence",
+          "title": "Collect the evidence",
+          "chapter": "Security · Response",
+          "brief": "The order of the evidence matters. Write the command that captures the memory of the host into the file `memory.dmp` using `avml`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-47-collect-evidence"
+        },
+        {
+          "id": "sec-48-hash-evidence",
+          "title": "Hash the evidence",
+          "chapter": "Security · Response",
+          "brief": "The hash proves the file has not changed. Write the `sha256sum` command that writes the hash of `disk.img` into the file `disk.sha256`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-48-hash-evidence"
+        },
+        {
+          "id": "sec-49-incident-timeline",
+          "title": "Build the timeline",
+          "chapter": "Security · Response",
+          "brief": "An incident is read from a timeline, not from a single log. Write a function called `build_timeline` that takes a list of events and returns them sorted by their timestamp.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-49-incident-timeline"
+        },
+        {
+          "id": "sec-50-containment",
+          "title": "Contain the incident",
+          "chapter": "Security · Response",
+          "brief": "Containment stops the spread while the investigation continues. Write a function called `contain` that takes `affected_hosts` and `actions` and returns the containment steps for each host.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-50-containment"
+        },
+        {
+          "id": "sec-51-eradication",
+          "title": "Eradicate the cause",
+          "chapter": "Security · Response",
+          "brief": "Eradication removes the route in, not just the intruder. Write a function called `eradicate` that takes `root_cause` and `remediation` and returns the list of actions that close the root cause.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-51-eradication"
+        },
+        {
+          "id": "sec-52-recovery",
+          "title": "Restore and watch",
+          "chapter": "Security · Response",
+          "brief": "A recovery that is not watched is a repeat waiting to happen. Write a function called `recovery_plan` that takes `services` and `monitoring_days` and returns the recovery steps with the monitoring period attached.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-52-recovery"
+        },
+        {
+          "id": "sec-53-log-retention",
+          "title": "Keep the logs long enough",
+          "chapter": "Security · Response",
+          "brief": "The logs have to outlive the investigation. Write the retention policy with a `retentionInDays` of `365` and the storage class set to `archive`.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-53-log-retention"
+        },
+        {
+          "id": "sec-54-compliance-evidence",
+          "title": "Prove the control works",
+          "chapter": "Security · Response",
+          "brief": "An audit asks for evidence, not an assurance. Write a function called `control_evidence` that takes `control`, `period` and `records` and returns the evidence bundle for that period.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-54-compliance-evidence"
+        },
+        {
+          "id": "sec-55-vulnerability-scan",
+          "title": "Read the scan report",
+          "chapter": "Security · Response",
+          "brief": "A scanner reports thousands of findings and the team can fix three. Write a function called `prioritise` that takes `findings` and returns them ordered by severity and by whether the asset is exposed.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-55-vulnerability-scan"
+        },
+        {
+          "id": "sec-56-secure-baseline",
+          "title": "Check the baseline",
+          "chapter": "Security · Response",
+          "brief": "A baseline is the list of settings that must hold. Write a function called `check_baseline` that takes `settings` and `baseline` and returns the settings that do not match.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/security.html?exercise=sec-56-secure-baseline"
         }
       ]
     }

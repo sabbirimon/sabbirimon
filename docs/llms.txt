@@ -113,6 +113,18 @@ Learn ubuntu, the shell, permissions, packages, services and the open source wor
 ### [Cloudflare Lab](https://imon.com.bd/cloudflare.html)
 Learn workers, wrangler, kv, d1, r2, durable objects, caching, zero trust and dns through 112 exercises in 12 chapters: Cloudflare · Workers; Cloudflare · Configuration; Cloudflare · Wrangler; Cloudflare · Workers KV; Cloudflare · D1; Cloudflare · R2; Cloudflare · Durable Objects; Cloudflare · CDN & caching; Cloudflare · Edge security; Cloudflare · Zero Trust; Cloudflare · DNS & the zone; Cloudflare · Shipping it. A practical exam paper for the track is at https://imon.com.bd/exams/?track=cloudflare. The course quiz is at https://imon.com.bd/cloudflare.html#course-quiz.
 
+### [Data Engineering Lab](https://imon.com.bd/data-engineering.html)
+Learn warehouses, pipelines, dbt, streaming, lakehouse and data quality through 45 exercises in 5 chapters: Data Engineering · Warehousing; Data Engineering · Pipelines; Data Engineering · Transformation; Data Engineering · Streaming; Data Engineering · Operations. The course data lives in `docs/data/lab-track-data-engineering.json` and the study material in `docs/data-engineering-chapters.js`. A practical exam paper for the track is at https://imon.com.bd/exams/?track=data-engineering. The course quiz is at https://imon.com.bd/data-engineering.html#course-quiz.
+
+### [Cloud Lab](https://imon.com.bd/cloud.html)
+Learn aws, azure and gcp: networking, identity, compute, storage, data and the bill through 58 exercises in 6 chapters: Cloud · Networking; Cloud · Identity; Cloud · Compute; Cloud · Storage; Cloud · Data; Cloud · Operations. The course data lives in `docs/data/lab-track-cloud.json` and the study material in `docs/cloud-chapters.js`. A practical exam paper for the track is at https://imon.com.bd/exams/?track=cloud. The course quiz is at https://imon.com.bd/cloud.html#course-quiz.
+
+### [Kubernetes & Containers Lab](https://imon.com.bd/kubernetes.html)
+Learn containers, workloads, configuration, storage, scheduling and operations through 54 exercises in 6 chapters: Kubernetes · Containers; Kubernetes · Workloads; Kubernetes · Configuration; Kubernetes · Storage; Kubernetes · Scheduling; Kubernetes · Operations. The course data lives in `docs/data/lab-track-kubernetes.json` and the study material in `docs/kubernetes-chapters.js`. A practical exam paper for the track is at https://imon.com.bd/exams/?track=kubernetes. The course quiz is at https://imon.com.bd/kubernetes.html#course-quiz.
+
+### [Cybersecurity Lab](https://imon.com.bd/security.html)
+Learn threats, cryptography, access control, network defence, endpoints and response through 56 exercises in 7 chapters: Security · Threats; Security · Cryptography; Security · Access; Security · Network; Security · Endpoint; Security · Data; Security · Response. The course data lives in `docs/data/lab-track-security.json` and the study material in `docs/security-chapters.js`. A practical exam paper for the track is at https://imon.com.bd/exams/?track=security. The course quiz is at https://imon.com.bd/security.html#course-quiz.
+
 <!-- TRACKS:END -->
 
 ### [Gridworks](https://imon.com.bd/gridworks/)

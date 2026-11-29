@@ -1,0 +1,1464 @@
+{
+  "track": "data-engineering",
+  "source": "Original for this site, topic list from the w3schools reference",
+  "exercises": [
+    {
+      "id": "de-01-create-table",
+      "language": "sql",
+      "chapter": "Data Engineering · Warehousing",
+      "title": "Create the events table",
+      "xp": 20,
+      "brief": "A warehouse table holds one row per event. Write a `CREATE TABLE` statement for a table named `events` with the columns `event_id` as a `TEXT` primary key, `user_id` as a `TEXT` column and `occurred_at` as a `TIMESTAMP` column.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Create the events table\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "CREATE",
+        "TABLE",
+        "events",
+        "event_id",
+        "user_id",
+        "occurred_at"
+      ],
+      "mustMatch": [
+        "CREATE\\s+TABLE",
+        "event_id\\s+TEXT",
+        "occurred_at\\s+TIMESTAMP"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "CREATE": "the word CREATE",
+        "TABLE": "the word TABLE",
+        "events": "the word events",
+        "event_id": "the word event_id",
+        "user_id": "the word user_id",
+        "occurred_at": "the word occurred_at",
+        "CREATE\\s+TABLE": "the code that does the task",
+        "event_id\\s+TEXT": "the code that does the task",
+        "occurred_at\\s+TIMESTAMP": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-02-partition-by-date",
+      "language": "sql",
+      "chapter": "Data Engineering · Warehousing",
+      "title": "Partition by the event date",
+      "xp": 30,
+      "brief": "A large events table is split into partitions so a query only reads the ones it needs. Write a `CREATE TABLE` statement for `events_partitioned` with the same three columns and a `PARTITION BY` clause on `occurred_at`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Partition by the event date\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "PARTITION BY",
+        "occurred_at"
+      ],
+      "mustMatch": [
+        "PARTITION\\s+BY\\s*\\(?\\s*occurred_at"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "PARTITION BY": "the word PARTITION BY",
+        "occurred_at": "the word occurred_at",
+        "PARTITION\\s+BY\\s*\\(?\\s*occurred_at": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-03-star-schema",
+      "language": "sql",
+      "chapter": "Data Engineering · Warehousing",
+      "title": "Write the fact and dimension tables",
+      "xp": 30,
+      "brief": "A star schema has one fact table and several dimension tables. Write the `CREATE TABLE` statement for the fact table `fact_orders` with the columns `order_id`, `customer_key`, `product_key` and `order_date_key`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Write the fact and dimension tables\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "CREATE",
+        "TABLE",
+        "fact_orders",
+        "order_id",
+        "customer_key",
+        "product_key"
+      ],
+      "mustMatch": [
+        "fact_orders"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "CREATE": "the word CREATE",
+        "TABLE": "the word TABLE",
+        "fact_orders": "the code that does the task",
+        "order_id": "the word order_id",
+        "customer_key": "the word customer_key",
+        "product_key": "the word product_key"
+      }
+    },
+    {
+      "id": "de-04-slowly-changing-dimension",
+      "language": "sql",
+      "chapter": "Data Engineering · Warehousing",
+      "title": "Keep the history of a dimension",
+      "xp": 35,
+      "brief": "A customer changes address and the old address must still be reported. Write a `CREATE TABLE` statement for `dim_customer` with `customer_key`, `customer_id`, `address` and a `valid_from` column, and make `valid_to` nullable.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Keep the history of a dimension\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "dim_customer",
+        "customer_key",
+        "valid_from",
+        "valid_to"
+      ],
+      "mustMatch": [
+        "valid_to[^,]*NULL|NULL[^,]*valid_to"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "dim_customer": "the word dim_customer",
+        "customer_key": "the word customer_key",
+        "valid_from": "the word valid_from",
+        "valid_to": "the word valid_to",
+        "valid_to[^,]*NULL|NULL[^,]*valid_to": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-05-aggregate-measure",
+      "language": "sql",
+      "chapter": "Data Engineering · Warehousing",
+      "title": "Sum the revenue measure",
+      "xp": 25,
+      "brief": "Revenue is a measure that is summed over time. Write a query that returns the total revenue per month from the `fact_orders` table, with the month in a column called `month` and the sum in a column called `revenue`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Sum the revenue measure\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "SELECT",
+        "FROM",
+        "fact_orders",
+        "SUM",
+        "GROUP BY"
+      ],
+      "mustMatch": [
+        "SUM\\s*\\(",
+        "GROUP\\s+BY"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "SELECT": "the word SELECT",
+        "FROM": "the word FROM",
+        "fact_orders": "the word fact_orders",
+        "SUM": "the word SUM",
+        "GROUP BY": "the word GROUP BY",
+        "SUM\\s*\\(": "the code that does the task",
+        "GROUP\\s+BY": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-06-window-function",
+      "language": "sql",
+      "chapter": "Data Engineering · Warehousing",
+      "title": "Rank the products in a month",
+      "xp": 35,
+      "brief": "The top three products by revenue in each month are needed. Write a query that computes the revenue per product per month and uses a window function to number the rows within each month, naming the number `revenue_rank`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Rank the products in a month\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "OVER",
+        "PARTITION BY",
+        "ROW_NUMBER"
+      ],
+      "mustMatch": [
+        "ROW_NUMBER\\s*\\(\\)",
+        "OVER\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "OVER": "the word OVER",
+        "PARTITION BY": "the word PARTITION BY",
+        "ROW_NUMBER": "the word ROW_NUMBER",
+        "ROW_NUMBER\\s*\\(\\)": "the code that does the task",
+        "OVER\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-07-join-dimension",
+      "language": "sql",
+      "chapter": "Data Engineering · Warehousing",
+      "title": "Join the fact to its dimension",
+      "xp": 30,
+      "brief": "The report needs the customer name, which lives in the dimension table. Write a query that selects the `customer_name` from `dim_customer` together with the `revenue` from `fact_orders`, joining them on `customer_key`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Join the fact to its dimension\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "JOIN",
+        "dim_customer",
+        "fact_orders",
+        "customer_key"
+      ],
+      "mustMatch": [
+        "JOIN",
+        "ON\\s+\\w+\\.?customer_key"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "JOIN": "the code that does the task",
+        "dim_customer": "the word dim_customer",
+        "fact_orders": "the word fact_orders",
+        "customer_key": "the word customer_key",
+        "ON\\s+\\w+\\.?customer_key": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-08-incremental-load",
+      "language": "sql",
+      "chapter": "Data Engineering · Warehousing",
+      "title": "Load only the new rows",
+      "xp": 35,
+      "brief": "A daily load must not re-read the whole table. Write an `INSERT INTO` statement that selects the rows from `stg_events` where `occurred_at` is later than the maximum `occurred_at` already in `events`, using a subquery with `MAX`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Load only the new rows\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "INSERT INTO",
+        "events",
+        "stg_events",
+        "MAX"
+      ],
+      "mustMatch": [
+        "MAX\\s*\\(",
+        "WHERE"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "INSERT INTO": "the word INSERT INTO",
+        "events": "the word events",
+        "stg_events": "the word stg_events",
+        "MAX": "the word MAX",
+        "MAX\\s*\\(": "the code that does the task",
+        "WHERE": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-09-merge-upsert",
+      "language": "sql",
+      "chapter": "Data Engineering · Warehousing",
+      "title": "Merge new and changed rows",
+      "xp": 40,
+      "brief": "A row can arrive late and change an existing fact. Write a `MERGE INTO` statement for the target `fact_orders` using the source `stg_orders`, matching on `order_id`, and updating `revenue` when a match is found.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Merge new and changed rows\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "MERGE INTO",
+        "fact_orders",
+        "stg_orders",
+        "order_id",
+        "WHEN MATCHED"
+      ],
+      "mustMatch": [
+        "WHEN\\s+MATCHED",
+        "ON\\b"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "MERGE INTO": "the word MERGE INTO",
+        "fact_orders": "the word fact_orders",
+        "stg_orders": "the word stg_orders",
+        "order_id": "the word order_id",
+        "WHEN MATCHED": "the word WHEN MATCHED",
+        "WHEN\\s+MATCHED": "the code that does the task",
+        "ON\\b": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-10-constraint-uniqueness",
+      "language": "sql",
+      "chapter": "Data Engineering · Warehousing",
+      "title": "Stop the duplicates",
+      "xp": 30,
+      "brief": "A rerun of the load must not create a second copy of an event. Write an `ALTER TABLE` statement for `events` that adds a unique constraint on `event_id`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Stop the duplicates\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ALTER TABLE",
+        "events",
+        "UNIQUE",
+        "event_id"
+      ],
+      "mustMatch": [
+        "UNIQUE\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ALTER TABLE": "the word ALTER TABLE",
+        "events": "the word events",
+        "UNIQUE": "the word UNIQUE",
+        "event_id": "the word event_id",
+        "UNIQUE\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-11-dag-task",
+      "language": "python",
+      "chapter": "Data Engineering · Pipelines",
+      "title": "Write the pipeline task",
+      "xp": 25,
+      "brief": "A pipeline task is a Python function that takes a context and does one unit of work. Write a function called `extract` that takes a parameter named `context` and returns the string \"ok\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write the pipeline task\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "extract",
+        "context",
+        "return"
+      ],
+      "mustMatch": [
+        "def\\s+extract\\s*\\(\\s*context"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "extract": "the word extract",
+        "context": "the word context",
+        "return": "the word return",
+        "def\\s+extract\\s*\\(\\s*context": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-12-task-dependency",
+      "language": "python",
+      "chapter": "Data Engineering · Pipelines",
+      "title": "Declare the dependency",
+      "xp": 30,
+      "brief": "The transform task runs only after the extract task has finished. Write the code that sets `transform` to depend on `extract`, using the `>>` operator between the two task objects.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Declare the dependency\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        ">>"
+      ],
+      "mustMatch": [
+        ">>"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        ">>": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-13-retry-policy",
+      "language": "python",
+      "chapter": "Data Engineering · Pipelines",
+      "title": "Retry a flaky task",
+      "xp": 35,
+      "brief": "A task that calls a network service needs to be retried. Write a task called `call_api` decorated with the Airflow retry decorator, giving it `retries=3` and a `retry_delay` of five minutes.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Retry a flaky task\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "retries",
+        "retry_delay",
+        "call_api"
+      ],
+      "mustMatch": [
+        "retries\\s*=\\s*3",
+        "retry_delay"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "retries": "the word retries",
+        "retry_delay": "the code that does the task",
+        "call_api": "the word call_api",
+        "retries\\s*=\\s*3": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-14-idempotent-task",
+      "language": "python",
+      "chapter": "Data Engineering · Pipelines",
+      "title": "Make the task safe to rerun",
+      "xp": 40,
+      "brief": "A task that writes rows must be safe to run twice. Write a task called `load_rows` that writes into a table using a merge on the `id` column, so a second run updates rather than duplicates.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make the task safe to rerun\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "load_rows",
+        "id"
+      ],
+      "mustMatch": [
+        "def\\s+load_rows"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "load_rows": "the word load_rows",
+        "id": "the word id",
+        "def\\s+load_rows": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-15-backfill-window",
+      "language": "python",
+      "chapter": "Data Engineering · Pipelines",
+      "title": "Backfill the missed window",
+      "xp": 35,
+      "brief": "A run failed for two days and the data has to be filled in. Write a function called `backfill` that takes `start` and `end` parameters and returns the string \"backfilled\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Backfill the missed window\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "backfill",
+        "start",
+        "end"
+      ],
+      "mustMatch": [
+        "def\\s+backfill\\s*\\(\\s*start\\s*,\\s*end"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "backfill": "the word backfill",
+        "start": "the word start",
+        "end": "the word end",
+        "def\\s+backfill\\s*\\(\\s*start\\s*,\\s*end": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-16-schedule-interval",
+      "language": "python",
+      "chapter": "Data Engineering · Pipelines",
+      "title": "Run it on a schedule",
+      "xp": 30,
+      "brief": "The pipeline runs every hour. Write the Airflow schedule argument as a string holding `0 * * * *`, which is the cron expression for every hour on the hour.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Run it on a schedule\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "0 * * * *"
+      ],
+      "mustMatch": [
+        "schedule"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "0 * * * *": "the word 0 * * * *",
+        "schedule": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-17-data-quality-check",
+      "language": "python",
+      "chapter": "Data Engineering · Pipelines",
+      "title": "Fail the run on a bad row",
+      "xp": 35,
+      "brief": "A load must stop when a required column is empty. Write a function called `check_not_null` that takes `rows` and a `column`, and raises a `ValueError` when any row has a null value in that column.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Fail the run on a bad row\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "check_not_null",
+        "rows",
+        "column",
+        "raise",
+        "ValueError"
+      ],
+      "mustMatch": [
+        "raise\\s+ValueError"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "check_not_null": "the word check_not_null",
+        "rows": "the word rows",
+        "column": "the word column",
+        "raise": "the word raise",
+        "ValueError": "the word ValueError",
+        "raise\\s+ValueError": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-18-schema-contract",
+      "language": "python",
+      "chapter": "Data Engineering · Pipelines",
+      "title": "Check the schema contract",
+      "xp": 40,
+      "brief": "An upstream change that drops a column must not pass silently. Write a function called `check_schema` that takes `actual` and `expected` as dictionaries and returns a list of the column names that are missing from `actual`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Check the schema contract\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "check_schema",
+        "actual",
+        "expected",
+        "missing"
+      ],
+      "mustMatch": [
+        "def\\s+check_schema"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "check_schema": "the word check_schema",
+        "actual": "the word actual",
+        "expected": "the word expected",
+        "missing": "the word missing",
+        "def\\s+check_schema": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-19-staging-model",
+      "language": "sql",
+      "chapter": "Data Engineering · Transformation",
+      "title": "Write the staging model",
+      "xp": 30,
+      "brief": "A dbt model renames and cleans the raw columns. Write a dbt model named `stg_customers.sql` that selects `id`, `full_name` and `created_at` from the raw table `raw_customers`, renaming `id` to `customer_id`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Write the staging model\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "stg_customers",
+        "raw_customers",
+        "customer_id",
+        "full_name"
+      ],
+      "mustMatch": [
+        "AS\\s+customer_id"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "stg_customers": "the word stg_customers",
+        "raw_customers": "the word raw_customers",
+        "customer_id": "the word customer_id",
+        "full_name": "the word full_name",
+        "AS\\s+customer_id": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-20-dbt-model-config",
+      "language": "sql",
+      "chapter": "Data Engineering · Transformation",
+      "title": "Configure the model",
+      "xp": 35,
+      "brief": "The model is materialised as a table and given a description. Write the dbt configuration block for a model named `stg_customers` with `materialized` set to `table` and a `description` for it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Configure the model\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "materialized",
+        "table",
+        "description"
+      ],
+      "mustMatch": [
+        "materialized\\s*:\\s*['\"]table"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "materialized": "the word materialized",
+        "table": "the word table",
+        "description": "the word description",
+        "materialized\\s*:\\s*['\"]table": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-21-dbt-test",
+      "language": "sql",
+      "chapter": "Data Engineering · Transformation",
+      "title": "Write the uniqueness test",
+      "xp": 35,
+      "brief": "The primary key must be unique. Write a dbt schema test for the model `stg_customers` that asserts the `customer_id` column is unique, using the `unique` test and the `not_null` test.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Write the uniqueness test\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "unique",
+        "not_null",
+        "customer_id"
+      ],
+      "mustMatch": [
+        "unique",
+        "not_null"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "unique": "the code that does the task",
+        "not_null": "the code that does the task",
+        "customer_id": "the word customer_id"
+      }
+    },
+    {
+      "id": "de-22-dbt-macro",
+      "language": "sql",
+      "chapter": "Data Engineering · Transformation",
+      "title": "Write the macro",
+      "xp": 40,
+      "brief": "A macro is a reusable block of SQL. Write a dbt macro called `cents_to_dollars` that takes an argument `column_name` and returns the column divided by one hundred.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Write the macro\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "macro",
+        "cents_to_dollars",
+        "column_name"
+      ],
+      "mustMatch": [
+        "macro\\s+\\w+\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "macro": "the word macro",
+        "cents_to_dollars": "the word cents_to_dollars",
+        "column_name": "the word column_name",
+        "macro\\s+\\w+\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-23-window-revenue",
+      "language": "sql",
+      "chapter": "Data Engineering · Transformation",
+      "title": "Add the running revenue column",
+      "xp": 35,
+      "brief": "The revenue to date is needed on every row. Write a query that selects `order_date`, `revenue` and a running total named `revenue_running`, using a window function ordered by `order_date`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Add the running revenue column\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "OVER",
+        "ORDER BY",
+        "revenue_running",
+        "SUM"
+      ],
+      "mustMatch": [
+        "SUM\\s*\\([^)]*\\)\\s+OVER"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "OVER": "the word OVER",
+        "ORDER BY": "the word ORDER BY",
+        "revenue_running": "the word revenue_running",
+        "SUM": "the word SUM",
+        "SUM\\s*\\([^)]*\\)\\s+OVER": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-24-dedupe-latest",
+      "language": "sql",
+      "chapter": "Data Engineering · Transformation",
+      "title": "Keep the latest row per key",
+      "xp": 40,
+      "brief": "A table holds several versions of the same customer. Write a query that keeps only the most recent row per `customer_id`, using a window function partitioned by `customer_id` and ordered by `updated_at` descending.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Keep the latest row per key\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ROW_NUMBER",
+        "PARTITION BY",
+        "customer_id",
+        "DESC"
+      ],
+      "mustMatch": [
+        "ROW_NUMBER\\s*\\(\\)",
+        "ORDER\\s+BY[\\s\\S]*updated_at[\\s\\S]*DESC"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ROW_NUMBER": "the word ROW_NUMBER",
+        "PARTITION BY": "the word PARTITION BY",
+        "customer_id": "the word customer_id",
+        "DESC": "the word DESC",
+        "ROW_NUMBER\\s*\\(\\)": "the code that does the task",
+        "ORDER\\s+BY[\\s\\S]*updated_at[\\s\\S]*DESC": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-25-type-cast",
+      "language": "sql",
+      "chapter": "Data Engineering · Transformation",
+      "title": "Cast the string column",
+      "xp": 25,
+      "brief": "The amount arrives as text. Write a query that selects the `order_id` and the `amount` cast to a numeric type using `CAST`, with the result named `amount_num`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Cast the string column\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "CAST",
+        "amount",
+        "amount_num"
+      ],
+      "mustMatch": [
+        "CAST\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "CAST": "the word CAST",
+        "amount": "the word amount",
+        "amount_num": "the word amount_num",
+        "CAST\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-26-pivot-agg",
+      "language": "sql",
+      "chapter": "Data Engineering · Transformation",
+      "title": "Pivot the category measure",
+      "xp": 40,
+      "brief": "The report wants one row per month and one column per category. Write a query that groups by `order_month` and uses `SUM` with `CASE` expressions to produce a `books` column and a `toys` column.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Pivot the category measure\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "SUM",
+        "CASE",
+        "WHEN",
+        "THEN",
+        "ELSE",
+        "END",
+        "GROUP BY"
+      ],
+      "mustMatch": [
+        "CASE[\\s\\S]*WHEN[\\s\\S]*THEN[\\s\\S]*END"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "SUM": "the word SUM",
+        "CASE": "the word CASE",
+        "WHEN": "the word WHEN",
+        "THEN": "the word THEN",
+        "ELSE": "the word ELSE",
+        "END": "the word END",
+        "GROUP BY": "the word GROUP BY",
+        "CASE[\\s\\S]*WHEN[\\s\\S]*THEN[\\s\\S]*END": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-27-kafka-producer",
+      "language": "python",
+      "chapter": "Data Engineering · Streaming",
+      "title": "Publish an event",
+      "xp": 30,
+      "brief": "A producer sends a message to a topic. Write the code that sends the record `{\"id\": 1}` to the topic `orders` using the `send` method of the producer object.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Publish an event\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "send",
+        "orders"
+      ],
+      "mustMatch": [
+        "\\.send\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "send": "the word send",
+        "orders": "the word orders",
+        "\\.send\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-28-kafka-consumer-group",
+      "language": "python",
+      "chapter": "Data Engineering · Streaming",
+      "title": "Join a consumer group",
+      "xp": 35,
+      "brief": "Several consumers share the partitions of a topic. Write the code that subscribes to the topic `orders` with a consumer group id of `processors`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Join a consumer group\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "subscribe",
+        "orders",
+        "group_id"
+      ],
+      "mustMatch": [
+        "subscribe\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "subscribe": "the word subscribe",
+        "orders": "the word orders",
+        "group_id": "the word group_id",
+        "subscribe\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-29-partition-key",
+      "language": "python",
+      "chapter": "Data Engineering · Streaming",
+      "title": "Choose the partition key",
+      "xp": 35,
+      "brief": "Events for the same customer must land in the same partition and stay in order. Write the code that sends a record with the key set to the customer id, using the `key` argument of `send`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Choose the partition key\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "key",
+        "send"
+      ],
+      "mustMatch": [
+        "key\\s*="
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "key": "the word key",
+        "send": "the word send",
+        "key\\s*=": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-30-late-arrival-window",
+      "language": "python",
+      "chapter": "Data Engineering · Streaming",
+      "title": "Handle a late arrival",
+      "xp": 40,
+      "brief": "An event can arrive after the window has closed. Write a function called `within_window` that takes `event_time`, `window_end` and `allowed_late_seconds` and returns a boolean saying whether the event is still inside the allowed window.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Handle a late arrival\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "within_window",
+        "event_time",
+        "window_end",
+        "allowed_late_seconds"
+      ],
+      "mustMatch": [
+        "def\\s+within_window"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "within_window": "the word within_window",
+        "event_time": "the word event_time",
+        "window_end": "the word window_end",
+        "allowed_late_seconds": "the word allowed_late_seconds",
+        "def\\s+within_window": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-31-parquet-partition",
+      "language": "python",
+      "chapter": "Data Engineering · Streaming",
+      "title": "Write the partitioned dataset",
+      "xp": 40,
+      "brief": "The lakehouse stores columnar Parquet files partitioned by date. Write the code that writes the `events` DataFrame to the path `s3://lake/events`, with `partition_col` set to `occurred_date` and the format set to `parquet`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write the partitioned dataset\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "partition_col",
+        "parquet",
+        "events"
+      ],
+      "mustMatch": [
+        "partition_col"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "partition_col": "the code that does the task",
+        "parquet": "the word parquet",
+        "events": "the word events"
+      }
+    },
+    {
+      "id": "de-32-bucket-by-key",
+      "language": "python",
+      "chapter": "Data Engineering · Streaming",
+      "title": "Bucket the hot key",
+      "xp": 40,
+      "brief": "One customer sends a third of the traffic and skews every partition. Write the code that writes the `events` DataFrame to `s3://lake/bucketed` using `bucket_by` with the field `customer_id`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Bucket the hot key\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "bucket_by",
+        "customer_id"
+      ],
+      "mustMatch": [
+        "bucket_by"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "bucket_by": "the code that does the task",
+        "customer_id": "the word customer_id"
+      }
+    },
+    {
+      "id": "de-33-spark-window",
+      "language": "python",
+      "chapter": "Data Engineering · Streaming",
+      "title": "Aggregate in a sliding window",
+      "xp": 45,
+      "brief": "A sliding window counts the events in the last ten minutes. Write the code that applies `window` with a ten minute duration and slides every minute, then sums the count as `event_count`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Aggregate in a sliding window\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "window",
+        "event_count",
+        "count"
+      ],
+      "mustMatch": [
+        "window\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "window": "the word window",
+        "event_count": "the word event_count",
+        "count": "the word count",
+        "window\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-34-batch-vs-stream",
+      "language": "python",
+      "chapter": "Data Engineering · Streaming",
+      "title": "Pick the right trigger",
+      "xp": 40,
+      "brief": "A report must run every minute and include the last minute of data. Write the trigger definition with a processing time of one minute and a sliding window of one minute, using the `SlidingTrigger` constructor.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Pick the right trigger\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "SlidingTrigger",
+        "processing_time",
+        "slide"
+      ],
+      "mustMatch": [
+        "SlidingTrigger"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "SlidingTrigger": "the code that does the task",
+        "processing_time": "the word processing_time",
+        "slide": "the word slide"
+      }
+    },
+    {
+      "id": "de-35-schema-registry",
+      "language": "python",
+      "chapter": "Data Engineering · Streaming",
+      "title": "Register the schema",
+      "xp": 35,
+      "brief": "The contract for the topic is registered so a change is caught. Write the code that registers a schema named `orders-value` with a compatibility of `BACKWARD` using the `register_schema` call.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Register the schema\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "register_schema",
+        "orders-value",
+        "BACKWARD"
+      ],
+      "mustMatch": [
+        "BACKWARD"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "register_schema": "the word register_schema",
+        "orders-value": "the word orders-value",
+        "BACKWARD": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-36-lineage",
+      "language": "python",
+      "chapter": "Data Engineering · Operations",
+      "title": "Record the lineage",
+      "xp": 35,
+      "brief": "A row has to be traced back to where it came from. Write the code that writes the lineage for a model named `stg_customers` with a source of `raw_customers` using the `add_lineage` call.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Record the lineage\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "add_lineage",
+        "stg_customers",
+        "raw_customers"
+      ],
+      "mustMatch": [
+        "add_lineage"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "add_lineage": "the code that does the task",
+        "stg_customers": "the word stg_customers",
+        "raw_customers": "the word raw_customers"
+      }
+    },
+    {
+      "id": "de-37-freshness",
+      "language": "python",
+      "chapter": "Data Engineering · Operations",
+      "title": "Check the freshness",
+      "xp": 35,
+      "brief": "A dashboard is stale when the newest data is older than it should be. Write a function called `check_freshness` that takes `max_timestamp` and `threshold_minutes` and returns a boolean saying whether the data is fresh enough.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Check the freshness\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "check_freshness",
+        "max_timestamp",
+        "threshold_minutes"
+      ],
+      "mustMatch": [
+        "def\\s+check_freshness"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "check_freshness": "the word check_freshness",
+        "max_timestamp": "the word max_timestamp",
+        "threshold_minutes": "the word threshold_minutes",
+        "def\\s+check_freshness": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-38-cost-of-full-refresh",
+      "language": "python",
+      "chapter": "Data Engineering · Operations",
+      "title": "Price the full refresh",
+      "xp": 40,
+      "brief": "A full refresh rewrites the whole table every night and the bill is rising. Write a function called `refresh_cost` that takes `rows`, `bytes_per_row` and `price_per_gb` and returns the cost of writing the whole table in gigabytes.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Price the full refresh\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "refresh_cost",
+        "rows",
+        "bytes_per_row",
+        "price_per_gb"
+      ],
+      "mustMatch": [
+        "def\\s+refresh_cost"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "refresh_cost": "the word refresh_cost",
+        "rows": "the word rows",
+        "bytes_per_row": "the word bytes_per_row",
+        "price_per_gb": "the word price_per_gb",
+        "def\\s+refresh_cost": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-39-run-the-dag",
+      "language": "bash",
+      "chapter": "Data Engineering · Operations",
+      "title": "Run the pipeline from the command line",
+      "xp": 30,
+      "brief": "Airflow triggers a backfill from the command line. Write the command that triggers the DAG named `daily_load` for the logical date `2026-01-01`, using `airflow dags trigger`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Run the pipeline from the command line\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "airflow",
+        "dags",
+        "trigger",
+        "daily_load"
+      ],
+      "mustMatch": [
+        "airflow\\s+dags\\s+trigger",
+        "daily_load"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "airflow": "the word airflow",
+        "dags": "the word dags",
+        "trigger": "the word trigger",
+        "daily_load": "the code that does the task",
+        "airflow\\s+dags\\s+trigger": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-40-list-the-failures",
+      "language": "bash",
+      "chapter": "Data Engineering · Operations",
+      "title": "Find the failed runs",
+      "xp": 30,
+      "brief": "The morning check finds out which runs failed overnight. Write the Airflow command that lists the failed task runs for the DAG `daily_load` in the last day, using `airflow tasks states-for-dag-run`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Find the failed runs\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "airflow",
+        "tasks",
+        "daily_load"
+      ],
+      "mustMatch": [
+        "airflow\\s+tasks"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "airflow": "the word airflow",
+        "tasks": "the word tasks",
+        "daily_load": "the word daily_load",
+        "airflow\\s+tasks": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-41-run-the-tests",
+      "language": "bash",
+      "chapter": "Data Engineering · Operations",
+      "title": "Run the model tests",
+      "xp": 30,
+      "brief": "The models are tested before they are deployed. Write the dbt command that runs the tests for the `staging` models only, using `dbt test` with the `--select` flag.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Run the model tests\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "dbt",
+        "test",
+        "--select",
+        "staging"
+      ],
+      "mustMatch": [
+        "dbt\\s+test",
+        "--select"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "dbt": "the word dbt",
+        "test": "the word test",
+        "--select": "the code that does the task",
+        "staging": "the word staging",
+        "dbt\\s+test": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-42-check-the-cost",
+      "language": "sql",
+      "chapter": "Data Engineering · Operations",
+      "title": "Read the query cost",
+      "xp": 35,
+      "brief": "A report reads a whole table because it has no partition filter. Write the query that checks the estimated cost of scanning `events`, using the `EXPLAIN` keyword in front of the select.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "-- Read the query cost\n-- Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "EXPLAIN",
+        "events"
+      ],
+      "mustMatch": [
+        "EXPLAIN"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "EXPLAIN": "the code that does the task",
+        "events": "the word events"
+      }
+    },
+    {
+      "id": "de-43-log-the-run",
+      "language": "python",
+      "chapter": "Data Engineering · Operations",
+      "title": "Log the run details",
+      "xp": 30,
+      "brief": "A run has to be reproducible, so the row count and the date are logged. Write the code that logs the message `rows=1200` for the table `events` using the logging module.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Log the run details\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "import logging",
+        "logging"
+      ],
+      "mustMatch": [
+        "logging"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "import logging": "the word import logging",
+        "logging": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-44-alert-on-failure",
+      "language": "python",
+      "chapter": "Data Engineering · Operations",
+      "title": "Alert when the load fails",
+      "xp": 40,
+      "brief": "A failed load has to page someone. Write a function called `alert_on_failure` that takes `task` and `error` and sends a message that contains both, using the `send_alert` function.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Alert when the load fails\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "alert_on_failure",
+        "task",
+        "error",
+        "send_alert"
+      ],
+      "mustMatch": [
+        "def\\s+alert_on_failure"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "alert_on_failure": "the word alert_on_failure",
+        "task": "the word task",
+        "error": "the word error",
+        "send_alert": "the word send_alert",
+        "def\\s+alert_on_failure": "the code that does the task"
+      }
+    },
+    {
+      "id": "de-45-dlq-handling",
+      "language": "python",
+      "chapter": "Data Engineering · Operations",
+      "title": "Handle the dead letter queue",
+      "xp": 45,
+      "brief": "A record that fails validation goes to a dead letter queue rather than blocking the stream. Write a function called `route_invalid` that takes `record` and `errors` and returns either the record or a dictionary with the record and the errors when the errors list is not empty.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Handle the dead letter queue\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "route_invalid",
+        "record",
+        "errors"
+      ],
+      "mustMatch": [
+        "def\\s+route_invalid"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "route_invalid": "the word route_invalid",
+        "record": "the word record",
+        "errors": "the word errors",
+        "def\\s+route_invalid": "the code that does the task"
+      }
+    }
+  ]
+}

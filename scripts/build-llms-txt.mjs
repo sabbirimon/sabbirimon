@@ -56,7 +56,11 @@ const DATA_FILE = {
   'systems-c': 'docs/data/lab-track-systems-c.json',
   frontend: 'docs/data/lab-track-frontend.json',
   tooling: 'docs/data/lab-track-tooling.json',
-  linux: 'docs/data/lab-track-linux.json'
+  linux: 'docs/data/lab-track-linux.json',
+  'data-engineering': 'docs/data/lab-track-data-engineering.json',
+  cloud: 'docs/data/lab-track-cloud.json',
+  kubernetes: 'docs/data/lab-track-kubernetes.json',
+  security: 'docs/data/lab-track-security.json'
 };
 
 /** The chapter module a track keeps its study material in, when it has one. */
@@ -81,7 +85,11 @@ const CHAPTER_FILE = {
   'systems-c': 'docs/c-chapters.js',
   frontend: 'docs/frontend-chapters.js',
   tooling: 'docs/tooling-chapters.js',
-  linux: 'docs/linux-chapters.js'
+  linux: 'docs/linux-chapters.js',
+  'data-engineering': 'docs/data-engineering-chapters.js',
+  cloud: 'docs/cloud-chapters.js',
+  kubernetes: 'docs/kubernetes-chapters.js',
+  security: 'docs/security-chapters.js'
 };
 
 /** The chapter names, in the order the track lists them. */

@@ -22,8 +22,56 @@ import { trackById } from './lab-tracks.js';
 import { TRACK_PROGRESS_KEY, draftKey } from './progress-store.js';
 import { blueprintLabel, chapterBlueprintFor } from './networking-blueprint.js';
 import * as edgeApi from './edge-api.js';
+import { registerServiceWorker } from './service-worker.js';
+import { versioned } from './build-version.js';
 
 export { TRACK_PROGRESS_KEY };
+
+/*
+ * The file name an exercise is written in.
+ *
+ * A track can teach more than one language — the Cloud track has Python,
+ * shell and YAML exercises in the same lab — so the name of the file the
+ * learner is editing follows the exercise rather than the track. Without
+ * this a learner writing Python in a track called `main.tf` is told the
+ * wrong thing twice: in the tab and in the terminal title.
+ */
+const EXERCISE_FILES = {
+  python: 'solution.py',
+  typescript: 'solution.ts',
+  ts: 'solution.ts',
+  js: 'solution.js',
+  node: 'solution.js',
+  php: 'solution.php',
+  java: 'Solution.java',
+  kotlin: 'Solution.kt',
+  swift: 'Solution.swift',
+  c: 'solution.c',
+  cpp: 'solution.cpp',
+  sql: 'query.sql',
+  html: 'index.html',
+  css: 'styles.css',
+  ruby: 'solution.rb',
+  go: 'main.go',
+  rust: 'main.rs',
+  bash: 'script.sh',
+  shell: 'script.sh',
+  yaml: 'manifest.yaml',
+  dart: 'main.dart'
+};
+
+/**
+ * The file name for an exercise.
+ *
+ * @param {object} exercise the exercise
+ * @param {object} track the track it belongs to
+ * @returns {string} the file name
+ */
+function fileFor(exercise, track) {
+  const language = exercise?.language;
+  if (language && EXERCISE_FILES[language]) return EXERCISE_FILES[language];
+  return track?.editor || 'solution.js';
+}
 
 // The edge client is put on the global so that the workbench can find
 // it without carrying it through every call. There is nothing to
@@ -255,7 +303,7 @@ export async function initTrackLab(root = document, options = {}) {
   // material is there before the first exercise is drawn.
   if (track?.chapters) {
     try {
-      const module = await import('./' + track.chapters);
+      const module = await import(versioned('./' + track.chapters));
       // A chapter module names its exports after the track, so the
       // workbench looks for the conventional names and then for any
       // export that is shaped like a chapter bank.
@@ -285,7 +333,7 @@ export async function initTrackLab(root = document, options = {}) {
    * their own. The credits module decides which family an exercise
    * belongs to, and the workbench shows that family in one line.
    */
-  const { creditFor } = await import('./credits-data.js');
+  const { creditFor } = await import(versioned('./credits-data.js'));
   const fileSource = loaded.source || '';
   const fileLicense = loaded.license || '';
 
@@ -307,7 +355,7 @@ export async function initTrackLab(root = document, options = {}) {
   if (exportButton && track && exercises.length) {
     exportButton.hidden = false;
     exportButton.addEventListener('click', async () => {
-      const {buildConfig, downloadFile, exportName} = await import('./learning-export.js');
+      const {buildConfig, downloadFile, exportName} = await import(versioned('./learning-export.js'));
       const config = buildConfig(track, exercises);
       downloadFile(exportName('imon-' + track.id + '-work', 'json'), JSON.stringify(config, null, 2), 'application/json');
       const current = state.exercise;
@@ -345,11 +393,34 @@ export async function initTrackLab(root = document, options = {}) {
     return null;
   }
 
+  /*
+   * The exercise to open.
+   *
+   * A link can name an exercise or a chapter. The search links to a
+   * chapter, because the reader is looking for a passage and not for a
+   * particular task, and a chapter link has to land on the first
+   * exercise of that chapter so the study material beside it is the
+   * material the reader was sent to.
+   *
+   * This is worked out before the terminal is drawn, because the
+   * terminal opens on the chapter the reader was sent to.
+   */
+  const params = new URLSearchParams(location.search);
+  const wanted = params.get('exercise');
+  const wantedChapter = params.get('chapter');
+  let current = findTrackExercise(exercises, wanted);
+  if (!current && wantedChapter) {
+    const inChapter = exercisesInChapter(exercises, wantedChapter);
+    current = inChapter[0] || null;
+  }
+  current = current || exercises[0];
+  let state = { exercise: current, xp: progress.xp };
+
   // Now the course is known, the terminal can be drawn with the sections
   // of the track down its left side.
   if (editor) {
     try {
-      const { buildGhosttyWindow } = await import('./ghostty-ui.js');
+      const { buildGhosttyWindow } = await import(versioned('./ghostty-ui.js'));
       const pane = editor.closest('.lab-editor-pane');
       const counts = new Map();
       for (const exercise of exercises) {
@@ -363,7 +434,14 @@ export async function initTrackLab(root = document, options = {}) {
         title: 'Ghostty',
         fileName: track?.editor || 'solution.js',
         files: sections.length ? sections : [track?.editor || 'solution.js'],
-        prompt: ''
+        currentSection: current?.chapter || '',
+        prompt: '',
+        // The sidebar is the chapter list, so a click opens the first
+        // exercise of that chapter.
+        onSelectSection: (name) => {
+          const first = exercisesInChapter(exercises, name)[0];
+          if (first) show(first);
+        }
       });
       // The window takes the place of the textarea in the pane, and the
       // textarea goes inside the window so the learner still types into it.
@@ -385,26 +463,6 @@ export async function initTrackLab(root = document, options = {}) {
   }
 
   /*
-   * The exercise to open.
-   *
-   * A link can name an exercise or a chapter. The search links to a
-   * chapter, because the reader is looking for a passage and not for a
-   * particular task, and a chapter link has to land on the first
-   * exercise of that chapter so the study material beside it is the
-   * material the reader was sent to.
-   */
-  const params = new URLSearchParams(location.search);
-  const wanted = params.get('exercise');
-  const wantedChapter = params.get('chapter');
-  let current = findTrackExercise(exercises, wanted);
-  if (!current && wantedChapter) {
-    const inChapter = exercisesInChapter(exercises, wantedChapter);
-    current = inChapter[0] || null;
-  }
-  current = current || exercises[0];
-  let state = { exercise: current, xp: progress.xp };
-
-  /*
    * The first module of the course is open to everyone. The rest is for
    * members, so the lessons are locked and the study material of a locked
    * module is not shown.
@@ -412,11 +470,11 @@ export async function initTrackLab(root = document, options = {}) {
    * The modules are the ones the curriculum names, so the workbench and
    * the catalog always agree about which lessons are free.
    */
-  const { chapterPlacement, moduleOrder } = await import('./learning-modules.js');
+  const { chapterPlacement, moduleOrder } = await import(versioned('./learning-modules.js'));
   const modules = moduleOrder(trackId);
   let access = null;
   try {
-    const { moduleAccess, isModuleOpen, lockPanel, onAccessChange } = await import('./course-access.js');
+    const { moduleAccess, isModuleOpen, lockPanel, onAccessChange } = await import(versioned('./course-access.js'));
     access = { moduleAccess, isModuleOpen, lockPanel, onAccessChange };
   } catch {
     // Without the access module the course stays open, so a track page
@@ -589,6 +647,42 @@ export async function initTrackLab(root = document, options = {}) {
     }
 
     showLock(null);
+    // The tab and the editor label name the file the learner is
+    // writing, which follows the language of the exercise.
+    const file = fileFor(exercise, track);
+    const tab = root$.querySelector('[data-lab-tab]');
+    if (tab) tab.textContent = file;
+    if (editorLabel) editorLabel.textContent = file;
+    terminal?.setFile?.(file);
+    terminal?.setSection?.(exercise.chapter);
+    // The terminal title is also written here, in the page, so the
+    // window still names the file when the browser is holding an older
+    // copy of the terminal module. The two can disagree for a moment
+    // during a deploy, and the page is the one that is always right.
+    const ghosttyTitle = root$.querySelector('.ghostty-title');
+    if (ghosttyTitle) {
+      // Only the text after the ghost is replaced, so the mark stays.
+      const ghost = ghosttyTitle.querySelector('.ghostty-ghost');
+      const text = ' Ghostty ' + file;
+      if (ghost && ghost.nextSibling && ghost.nextSibling.nodeType === 3) {
+        ghost.nextSibling.textContent = text;
+      } else {
+        ghosttyTitle.textContent = (ghost ? ghost.textContent : '') + text;
+      }
+    }
+    const ghosttyFile = root$.querySelector('.ghostty-file');
+    if (ghosttyFile) {
+      ghosttyFile.textContent = 'File: ';
+      const strong = document.createElement('strong');
+      strong.textContent = file;
+      ghosttyFile.appendChild(strong);
+    }
+    // The sidebar is the chapter list, so the chapter the learner is in
+    // is the one that is marked.
+    for (const item of root$.querySelectorAll('.ghostty-sidebar-item')) {
+      const name = item.dataset.section || item.textContent.replace(/❯/, '').replace(/\d+$/, '').trim();
+      item.setAttribute('aria-current', name === exercise.chapter ? 'true' : 'false');
+    }
     if (editor) {
       const draft = readTrackDraft(trackId, exercise.id);
       editor.value = draft === null ? (exercise.starter?.js || exercise.starter?.html || '') : draft;
@@ -767,5 +861,9 @@ export async function initTrackLab(root = document, options = {}) {
 
 // The page starts itself when the module runs in a browser.
 if (typeof document !== 'undefined' && document.querySelector('[data-lab-editor]')) {
+  // The offline cache is registered here as well as on the homepage, so
+  // a reader who lands straight on a course page gets the same current
+  // files as one who came through the front door.
+  registerServiceWorker();
   initTrackLab(document);
 }

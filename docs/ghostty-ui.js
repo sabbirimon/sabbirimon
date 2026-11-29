@@ -207,10 +207,12 @@ function escapeHtml(text) {
  *
  * A file in the sidebar is either a string (the name) or an object with a
  * `name` and a `count`, which is how a chapter shows how many labs it
- * holds.
+ * holds. `options.currentSection` names the one that is open, and
+ * `options.onSelectSection` is called when another one is clicked.
  */
 export function buildGhosttyWindow(editor, options = {}) {
-  const fileName = options.fileName || 'script.sh';
+  let fileName = options.fileName || 'script.sh';
+  let currentSection = options.currentSection || fileName;
   const language = languageOf(fileName);
   const files = options.files && options.files.length
     ? options.files
@@ -239,7 +241,12 @@ export function buildGhosttyWindow(editor, options = {}) {
     item.type = 'button';
     item.className = 'ghostty-sidebar-item';
     item.setAttribute('role', 'listitem');
-    const current = name === fileName;
+    // The name is kept on the element so the marker can find the right
+    // chapter without reading the text back out of the button.
+    item.dataset.section = name;
+    // The sidebar holds the chapters of the track, so the one that is
+    // current is the chapter the learner is in.
+    const current = name === currentSection;
     item.setAttribute('aria-current', current ? 'true' : 'false');
     item.innerHTML = current
       ? `<span class="ghostty-arrow" aria-hidden="true">❯</span>${escapeHtml(name)}`
@@ -251,8 +258,8 @@ export function buildGhosttyWindow(editor, options = {}) {
       item.appendChild(badge);
     }
     item.addEventListener('click', () => {
-      if (name === fileName) return;
-      options.onSelectFile?.(name);
+      if (name === currentSection) return;
+      options.onSelectSection?.(name);
     });
     sidebar.appendChild(item);
   }
@@ -337,6 +344,50 @@ export function buildGhosttyWindow(editor, options = {}) {
     setTitle(text) {
       titlebar.querySelector('.ghostty-title').innerHTML =
         `<span class="ghostty-ghost" aria-hidden="true">👻</span> ${escapeHtml(text)}`;
+    },
+    /**
+     * Rename the file the window is showing.
+     *
+     * A track can teach more than one language, so the name of the file
+     * changes as the learner moves between exercises. The title bar and
+     * the file line follow it. The sidebar is left alone: it holds the
+     * chapters of the track, not the files, and overwriting it would
+     * replace the lesson list with one name.
+     *
+     * @param {string} name the new file name
+     */
+    setFile(name) {
+      if (!name || name === fileName) return;
+      fileName = name;
+      titlebar.querySelector('.ghostty-title').innerHTML =
+        `<span class="ghostty-ghost" aria-hidden="true">👻</span> ${escapeHtml(options.title || 'Ghostty')} ${escapeHtml(name)}`;
+      file.innerHTML = `File: <strong>${escapeHtml(name)}</strong>`;
+    },
+    /**
+     * Move the sidebar to another chapter.
+     *
+     * The sidebar is the chapter list of the track, so it follows the
+     * learner rather than the file.
+     *
+     * @param {string} name the chapter that is open
+     */
+    setSection(name) {
+      if (!name || name === currentSection) return;
+      currentSection = name;
+      for (const item of sidebar.querySelectorAll('.ghostty-sidebar-item')) {
+        const isCurrent = item.dataset.section === name;
+        item.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+        const arrow = item.querySelector('.ghostty-arrow');
+        if (isCurrent && !arrow) {
+          const mark = document.createElement('span');
+          mark.className = 'ghostty-arrow';
+          mark.setAttribute('aria-hidden', 'true');
+          mark.textContent = '❯';
+          item.insertBefore(mark, item.firstChild);
+        } else if (!isCurrent && arrow) {
+          arrow.remove();
+        }
+      }
     }
   };
 }

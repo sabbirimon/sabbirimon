@@ -424,6 +424,10 @@ GENERIC_COVERS = {
     "systems-c": PALETTE["teal"],
     "frontend": PALETTE["amber"],
     "tooling": PALETTE["sky"],
+    "data-engineering": PALETTE["sky"],
+    "cloud": PALETTE["amber"],
+    "kubernetes": PALETTE["teal"],
+    "security": PALETTE["rose"],
 }
 
 

@@ -1,0 +1,1967 @@
+{
+  "track": "cloud",
+  "source": "Original for this site, topic list from the w3schools reference",
+  "exercises": [
+    {
+      "id": "cl-01-vpc-cidr",
+      "language": "python",
+      "chapter": "Cloud · Networking",
+      "title": "Plan the address space",
+      "xp": 25,
+      "brief": "A network needs addresses before it needs machines. Write a function called `subnet_sizes` that takes the prefix length and returns the number of usable addresses in a subnet of that size.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Plan the address space\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "subnet_sizes",
+        "prefix"
+      ],
+      "mustMatch": [
+        "def\\s+subnet_sizes"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "subnet_sizes": "the word subnet_sizes",
+        "prefix": "the word prefix",
+        "def\\s+subnet_sizes": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-02-vpc-create",
+      "language": "bash",
+      "chapter": "Cloud · Networking",
+      "title": "Create the network",
+      "xp": 30,
+      "brief": "A virtual private cloud is the private network everything else sits in. Write the AWS CLI command that creates a VPC named `analytics` with the CIDR block `10.0.0.0/16`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Create the network\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "ec2",
+        "create-vpc",
+        "analytics",
+        "10.0.0.0/16"
+      ],
+      "mustMatch": [
+        "create-vpc",
+        "10\\.0\\.0\\.0/16"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "ec2": "the word ec2",
+        "create-vpc": "the code that does the task",
+        "analytics": "the word analytics",
+        "10.0.0.0/16": "the word 10.0.0.0/16",
+        "10\\.0\\.0\\.0/16": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-03-subnet-public",
+      "language": "bash",
+      "chapter": "Cloud · Networking",
+      "title": "Split out the public subnet",
+      "xp": 30,
+      "brief": "A public subnet holds the load balancer and the gateway. Write the AWS CLI command that creates a subnet in the VPC `vpc-12345678` with the CIDR `10.0.1.0/24` and the tag `Name=public`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Split out the public subnet\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "ec2",
+        "create-subnet",
+        "10.0.1.0/24",
+        "Name=public"
+      ],
+      "mustMatch": [
+        "create-subnet",
+        "10\\.0\\.1\\.0/24"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "ec2": "the word ec2",
+        "create-subnet": "the code that does the task",
+        "10.0.1.0/24": "the word 10.0.1.0/24",
+        "Name=public": "the word Name=public",
+        "10\\.0\\.1\\.0/24": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-04-route-table",
+      "language": "yaml",
+      "chapter": "Cloud · Networking",
+      "title": "Send the outbound traffic out",
+      "xp": 35,
+      "brief": "A public subnet needs a route to the internet gateway. Write a route table resource with a route whose `gateway_id` is `igw-12345678` and whose `destination_cidr_block` is `0.0.0.0/0`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Send the outbound traffic out\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "gateway_id",
+        "0.0.0.0/0",
+        "destination_cidr_block"
+      ],
+      "mustMatch": [
+        "gateway_id",
+        "0\\.0\\.0\\.0/0"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "gateway_id": "the code that does the task",
+        "0.0.0.0/0": "the word 0.0.0.0/0",
+        "destination_cidr_block": "the word destination_cidr_block",
+        "0\\.0\\.0\\.0/0": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-05-security-group",
+      "language": "yaml",
+      "chapter": "Cloud · Networking",
+      "title": "Open only the port you need",
+      "xp": 35,
+      "brief": "A security group is a firewall on the instance. Write a security group resource named `web-sg` with an ingress rule that allows TCP on port 443 from the CIDR `0.0.0.0/0`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Open only the port you need\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "security_group",
+        "ingress",
+        "443",
+        "from_port"
+      ],
+      "mustMatch": [
+        "from_port\\s*:\\s*443",
+        "ingress"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "443": "the word 443",
+        "security_group": "the word security_group",
+        "ingress": "the code that does the task",
+        "from_port": "the word from_port",
+        "from_port\\s*:\\s*443": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-06-private-subnet-nat",
+      "language": "yaml",
+      "chapter": "Cloud · Networking",
+      "title": "Give the private subnet a way out",
+      "xp": 40,
+      "brief": "Private instances must reach the internet without being reachable themselves. Write a NAT gateway resource with the subnet id `subnet-abc123` and the allocation id `eipalloc-123`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Give the private subnet a way out\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "nat_gateway",
+        "subnet_id",
+        "allocation_id"
+      ],
+      "mustMatch": [
+        "nat_gateway",
+        "allocation_id"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "nat_gateway": "the code that does the task",
+        "subnet_id": "the word subnet_id",
+        "allocation_id": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-07-load-balancer",
+      "language": "yaml",
+      "chapter": "Cloud · Networking",
+      "title": "Put a load balancer in front",
+      "xp": 40,
+      "brief": "Traffic is spread over several instances by a load balancer. Write an `aws_lb` resource named `public-lb` that is `internet-facing` and has the type `application`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Put a load balancer in front\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws_lb",
+        "internet-facing",
+        "application"
+      ],
+      "mustMatch": [
+        "aws_lb",
+        "internet-facing"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws_lb": "the code that does the task",
+        "internet-facing": "the code that does the task",
+        "application": "the word application"
+      }
+    },
+    {
+      "id": "cl-08-dns-record",
+      "language": "python",
+      "chapter": "Cloud · Networking",
+      "title": "Point the name at the load balancer",
+      "xp": 35,
+      "brief": "A route record points a name at a load balancer. Write a function called `alias_record` that takes `name` and `target` and returns a DNS record dictionary with the type `A` and the alias enabled.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Point the name at the load balancer\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "alias_record",
+        "name",
+        "target"
+      ],
+      "mustMatch": [
+        "def\\s+alias_record"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "alias_record": "the word alias_record",
+        "name": "the word name",
+        "target": "the word target",
+        "def\\s+alias_record": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-09-vpn-connection",
+      "language": "bash",
+      "chapter": "Cloud · Networking",
+      "title": "Connect the office to the cloud",
+      "xp": 40,
+      "brief": "An office network reaches the cloud over a VPN. Write the AWS CLI command that creates a VPN connection named `office-link` with the type `ipsec.1`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Connect the office to the cloud\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "ec2",
+        "create-vpn-connection",
+        "ipsec.1"
+      ],
+      "mustMatch": [
+        "create-vpn-connection",
+        "ipsec\\.1"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "ec2": "the word ec2",
+        "create-vpn-connection": "the code that does the task",
+        "ipsec.1": "the word ipsec.1",
+        "ipsec\\.1": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-10-peering",
+      "language": "bash",
+      "chapter": "Cloud · Networking",
+      "title": "Join two networks",
+      "xp": 40,
+      "brief": "Two VPCs share traffic through a peering connection. Write the AWS CLI command that creates a VPC peering connection between `vpc-11111111` and `vpc-22222222`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Join two networks\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "ec2",
+        "create-vpc-peering-connection",
+        "vpc-11111111",
+        "vpc-22222222"
+      ],
+      "mustMatch": [
+        "create-vpc-peering-connection"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "ec2": "the word ec2",
+        "create-vpc-peering-connection": "the code that does the task",
+        "vpc-11111111": "the word vpc-11111111",
+        "vpc-22222222": "the word vpc-22222222"
+      }
+    },
+    {
+      "id": "cl-11-hybrid-dns",
+      "language": "python",
+      "chapter": "Cloud · Networking",
+      "title": "Resolve the on-premise names",
+      "xp": 40,
+      "brief": "A hybrid network needs the cloud resolver to ask the office resolver for private names. Write a function called `hybrid_resolver` that takes `vpc_id` and `office_resolver` and returns the resolver configuration for them.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Resolve the on-premise names\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "hybrid_resolver",
+        "vpc_id",
+        "office_resolver"
+      ],
+      "mustMatch": [
+        "def\\s+hybrid_resolver"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "hybrid_resolver": "the word hybrid_resolver",
+        "vpc_id": "the word vpc_id",
+        "office_resolver": "the word office_resolver",
+        "def\\s+hybrid_resolver": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-12-iam-user",
+      "language": "bash",
+      "chapter": "Cloud · Identity",
+      "title": "Create a user, not a key",
+      "xp": 30,
+      "brief": "People get an identity, not a permanent key. Write the AWS CLI command that creates an IAM user named `reporter` with the permissions boundary `arn:aws:iam::aws:policy/ReadOnlyAccess`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Create a user, not a key\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "iam",
+        "create-user",
+        "reporter",
+        "permissions-boundary"
+      ],
+      "mustMatch": [
+        "iam\\s+create-user",
+        "permissions-boundary"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "iam": "the word iam",
+        "create-user": "the word create-user",
+        "reporter": "the word reporter",
+        "permissions-boundary": "the code that does the task",
+        "iam\\s+create-user": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-13-iam-policy",
+      "language": "yaml",
+      "chapter": "Cloud · Identity",
+      "title": "Write a least-privilege policy",
+      "xp": 40,
+      "brief": "A policy says what a role may do. Write a policy document with the `Effect` set to `Allow`, the action `s3:GetObject` and the resource `arn:aws:s3:::reports/*`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write a least-privilege policy\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Effect",
+        "Allow",
+        "s3:GetObject",
+        "arn:aws:s3:::reports"
+      ],
+      "mustMatch": [
+        "s3:GetObject",
+        "Effect"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Effect": "the code that does the task",
+        "Allow": "the word Allow",
+        "s3:GetObject": "the code that does the task",
+        "arn:aws:s3:::reports": "the word arn:aws:s3:::reports"
+      }
+    },
+    {
+      "id": "cl-14-iam-role",
+      "language": "yaml",
+      "chapter": "Cloud · Identity",
+      "title": "Let the service act for itself",
+      "xp": 40,
+      "brief": "An EC2 instance needs a role rather than a stored key. Write an `aws_iam_role` resource named `app-role` with the assume role policy document that trusts `ec2.amazonaws.com`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Let the service act for itself\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws_iam_role",
+        "assume_role_policy",
+        "ec2.amazonaws.com"
+      ],
+      "mustMatch": [
+        "assume_role_policy",
+        "ec2\\.amazonaws\\.com"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws_iam_role": "the word aws_iam_role",
+        "assume_role_policy": "the code that does the task",
+        "ec2.amazonaws.com": "the word ec2.amazonaws.com",
+        "ec2\\.amazonaws\\.com": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-15-oidc-federation",
+      "language": "yaml",
+      "chapter": "Cloud · Identity",
+      "title": "Federate the CI identity",
+      "xp": 45,
+      "brief": "A CI system signs in with OIDC rather than with a long-lived key. Write an `aws_iam_openid_connect_provider` resource named `ci` with the URL `https://token.actions.githubusercontent.com`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Federate the CI identity\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws_iam_openid_connect_provider",
+        "token.actions.githubusercontent.com"
+      ],
+      "mustMatch": [
+        "openid_connect_provider",
+        "token\\.actions\\.githubusercontent\\.com"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws_iam_openid_connect_provider": "the word aws_iam_openid_connect_provider",
+        "token.actions.githubusercontent.com": "the word token.actions.githubusercontent.com",
+        "openid_connect_provider": "the code that does the task",
+        "token\\.actions\\.githubusercontent\\.com": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-16-mfa-enforce",
+      "language": "python",
+      "chapter": "Cloud · Identity",
+      "title": "Require the second factor",
+      "xp": 35,
+      "brief": "A password alone is not enough for an administrator. Write a function called `requires_mfa` that takes `user` and `mfa_enabled` and returns a boolean saying whether the account is protected.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Require the second factor\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "requires_mfa",
+        "user",
+        "mfa_enabled"
+      ],
+      "mustMatch": [
+        "def\\s+requires_mfa"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "requires_mfa": "the word requires_mfa",
+        "user": "the word user",
+        "mfa_enabled": "the word mfa_enabled",
+        "def\\s+requires_mfa": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-17-azure-identity",
+      "language": "bash",
+      "chapter": "Cloud · Identity",
+      "title": "Make the Azure identity",
+      "xp": 30,
+      "brief": "Azure calls a managed identity a system-assigned identity. Write the Azure CLI command that creates a resource group named `analytics-rg` in the location `eastus`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make the Azure identity\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "az",
+        "group",
+        "create",
+        "analytics-rg",
+        "eastus"
+      ],
+      "mustMatch": [
+        "az\\s+group\\s+create",
+        "analytics-rg"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "az": "the word az",
+        "group": "the word group",
+        "create": "the word create",
+        "analytics-rg": "the code that does the task",
+        "eastus": "the word eastus",
+        "az\\s+group\\s+create": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-18-gcp-service-account",
+      "language": "bash",
+      "chapter": "Cloud · Identity",
+      "title": "Name the service account",
+      "xp": 30,
+      "brief": "GCP gives workloads their own service account. Write the gcloud command that creates a service account named `pipeline@analytics.iam.gserviceaccount.com` with the display name `pipeline`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Name the service account\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "gcloud",
+        "iam",
+        "service-accounts",
+        "create",
+        "pipeline"
+      ],
+      "mustMatch": [
+        "gcloud\\s+iam\\s+service-accounts\\s+create"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "gcloud": "the word gcloud",
+        "iam": "the word iam",
+        "service-accounts": "the word service-accounts",
+        "create": "the word create",
+        "pipeline": "the word pipeline",
+        "gcloud\\s+iam\\s+service-accounts\\s+create": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-19-secret-rotation",
+      "language": "python",
+      "chapter": "Cloud · Identity",
+      "title": "Rotate the secret",
+      "xp": 40,
+      "brief": "A database password has to change without downtime. Write a function called `rotate_secret` that takes `secret_name` and `generate` and returns the new version after writing it to the secret store.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Rotate the secret\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "rotate_secret",
+        "secret_name",
+        "generate"
+      ],
+      "mustMatch": [
+        "def\\s+rotate_secret"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "rotate_secret": "the word rotate_secret",
+        "secret_name": "the word secret_name",
+        "generate": "the word generate",
+        "def\\s+rotate_secret": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-20-least-privilege-review",
+      "language": "python",
+      "chapter": "Cloud · Identity",
+      "title": "Find the permissions nobody uses",
+      "xp": 45,
+      "brief": "Unused permissions are risk with no benefit. Write a function called `unused_permissions` that takes `policies` and `usage` and returns the list of actions that appear in a policy but never in the usage data.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Find the permissions nobody uses\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "unused_permissions",
+        "policies",
+        "usage"
+      ],
+      "mustMatch": [
+        "def\\s+unused_permissions"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "unused_permissions": "the word unused_permissions",
+        "policies": "the word policies",
+        "usage": "the word usage",
+        "def\\s+unused_permissions": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-21-launch-instance",
+      "language": "bash",
+      "chapter": "Cloud · Compute",
+      "title": "Launch the instance",
+      "xp": 30,
+      "brief": "The web server runs on a small instance. Write the AWS CLI command that launches an instance of type `t3.micro` in the subnet `subnet-abc123` with the key pair `deploy`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Launch the instance\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "ec2",
+        "run-instances",
+        "t3.micro",
+        "subnet-abc123",
+        "deploy"
+      ],
+      "mustMatch": [
+        "run-instances",
+        "t3\\.micro"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "ec2": "the word ec2",
+        "run-instances": "the code that does the task",
+        "t3.micro": "the word t3.micro",
+        "subnet-abc123": "the word subnet-abc123",
+        "deploy": "the word deploy",
+        "t3\\.micro": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-22-autoscaling-group",
+      "language": "yaml",
+      "chapter": "Cloud · Compute",
+      "title": "Scale with the load",
+      "xp": 40,
+      "brief": "An autoscaling group keeps the service up and sizes it to the load. Write an `aws_autoscaling_group` resource named `web-asg` with a desired capacity of two and a minimum size of two.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Scale with the load\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws_autoscaling_group",
+        "desired_capacity",
+        "min_size"
+      ],
+      "mustMatch": [
+        "desired_capacity",
+        "min_size"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws_autoscaling_group": "the word aws_autoscaling_group",
+        "desired_capacity": "the code that does the task",
+        "min_size": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-23-spot-instances",
+      "language": "bash",
+      "chapter": "Cloud · Compute",
+      "title": "Use the spare capacity",
+      "xp": 40,
+      "brief": "Batch work can run on spot instances that are far cheaper but may be reclaimed. Write the AWS CLI command that requests a spot fleet for the fleet type `request-fleet` with the target capacity of ten.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Use the spare capacity\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "ec2",
+        "request-spot-fleet",
+        "10"
+      ],
+      "mustMatch": [
+        "request-spot-fleet"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "10": "the word 10",
+        "aws": "the word aws",
+        "ec2": "the word ec2",
+        "request-spot-fleet": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-24-lambda-handler",
+      "language": "python",
+      "chapter": "Cloud · Compute",
+      "title": "Write the function handler",
+      "xp": 30,
+      "brief": "A serverless function is a Python handler. Write a function called `lambda_handler` that takes `event` and `context` and returns a dictionary with the key `statusCode` set to `200`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write the function handler\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "lambda_handler",
+        "event",
+        "context",
+        "statusCode",
+        "200"
+      ],
+      "mustMatch": [
+        "def\\s+lambda_handler"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "200": "the word 200",
+        "def": "the word def",
+        "lambda_handler": "the word lambda_handler",
+        "event": "the word event",
+        "context": "the word context",
+        "statusCode": "the word statusCode",
+        "def\\s+lambda_handler": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-25-container-image",
+      "language": "bash",
+      "chapter": "Cloud · Compute",
+      "title": "Build the container image",
+      "xp": 30,
+      "brief": "The application ships as a container. Write the `docker build` command that builds the image `analytics/api` with the tag `1.4.0` from the current directory.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Build the container image\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "docker",
+        "build",
+        "analytics/api",
+        "1.4.0"
+      ],
+      "mustMatch": [
+        "docker\\s+build"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "docker": "the word docker",
+        "build": "the word build",
+        "analytics/api": "the word analytics/api",
+        "1.4.0": "the word 1.4.0",
+        "docker\\s+build": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-26-push-to-registry",
+      "language": "bash",
+      "chapter": "Cloud · Compute",
+      "title": "Push it to the registry",
+      "xp": 25,
+      "brief": "The image has to reach the registry before it can be deployed. Write the `docker push` command for the image `analytics/api:1.4.0`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Push it to the registry\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "docker",
+        "push",
+        "analytics/api:1.4.0"
+      ],
+      "mustMatch": [
+        "docker\\s+push"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "docker": "the word docker",
+        "push": "the word push",
+        "analytics/api:1.4.0": "the word analytics/api:1.4.0",
+        "docker\\s+push": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-27-eks-cluster",
+      "language": "bash",
+      "chapter": "Cloud · Compute",
+      "title": "Create the managed Kubernetes cluster",
+      "xp": 35,
+      "brief": "EKS runs Kubernetes without managing the control plane. Write the AWS CLI command that creates an EKS cluster named `analytics` for Kubernetes version `1.31`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Create the managed Kubernetes cluster\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "eks",
+        "create-cluster",
+        "analytics",
+        "1.31"
+      ],
+      "mustMatch": [
+        "eks\\s+create-cluster"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "eks": "the word eks",
+        "create-cluster": "the word create-cluster",
+        "analytics": "the word analytics",
+        "1.31": "the word 1.31",
+        "eks\\s+create-cluster": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-28-ecs-task",
+      "language": "yaml",
+      "chapter": "Cloud · Compute",
+      "title": "Define the task",
+      "xp": 40,
+      "brief": "A task definition says what a container needs. Write a `taskDefinition` family named `api` with a container definition whose image is `analytics/api:1.4.0` and whose `cpu` is `256`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Define the task\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "taskDefinition",
+        "family",
+        "api",
+        "image",
+        "cpu",
+        "256"
+      ],
+      "mustMatch": [
+        "taskDefinition",
+        "analytics/api:1\\.4\\.0"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "256": "the word 256",
+        "taskDefinition": "the code that does the task",
+        "family": "the word family",
+        "api": "the word api",
+        "image": "the word image",
+        "cpu": "the word cpu",
+        "analytics/api:1\\.4\\.0": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-29-serverless-compose",
+      "language": "yaml",
+      "chapter": "Cloud · Compute",
+      "title": "Write the serverless service",
+      "xp": 40,
+      "brief": "A serverless service file names the functions and their events. Write a `service` block named `analytics-api` with a `provider` block whose runtime is `python3.12`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write the serverless service\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "service",
+        "provider",
+        "runtime",
+        "python3.12",
+        "analytics-api"
+      ],
+      "mustMatch": [
+        "runtime",
+        "python3\\.12"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "service": "the word service",
+        "provider": "the word provider",
+        "runtime": "the code that does the task",
+        "python3.12": "the word python3.12",
+        "analytics-api": "the word analytics-api",
+        "python3\\.12": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-30-instance-profile",
+      "language": "bash",
+      "chapter": "Cloud · Compute",
+      "title": "Attach the role to the instance",
+      "xp": 35,
+      "brief": "An instance profile is how an instance is given its role. Write the AWS CLI command that adds the role `app-role` to the instance profile `app-profile`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Attach the role to the instance\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "iam",
+        "add-role-to-instance-profile",
+        "app-role",
+        "app-profile"
+      ],
+      "mustMatch": [
+        "add-role-to-instance-profile"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "iam": "the word iam",
+        "add-role-to-instance-profile": "the code that does the task",
+        "app-role": "the word app-role",
+        "app-profile": "the word app-profile"
+      }
+    },
+    {
+      "id": "cl-31-cost-estimate",
+      "language": "bash",
+      "chapter": "Cloud · Compute",
+      "title": "Estimate before you build",
+      "xp": 35,
+      "brief": "A month of running costs more than it looks. Write the AWS CLI command that creates a cost estimate for the instance type `t3.micro` with the length `1month`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Estimate before you build\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "ce",
+        "create-cost-estimate",
+        "t3.micro",
+        "1month"
+      ],
+      "mustMatch": [
+        "create-cost-estimate"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "ce": "the word ce",
+        "create-cost-estimate": "the code that does the task",
+        "t3.micro": "the word t3.micro",
+        "1month": "the word 1month"
+      }
+    },
+    {
+      "id": "cl-32-s3-bucket",
+      "language": "bash",
+      "chapter": "Cloud · Storage",
+      "title": "Create the bucket",
+      "xp": 30,
+      "brief": "Object storage holds the raw files. Write the AWS CLI command that creates an S3 bucket named `analytics-raw` in the region `ap-south-1`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Create the bucket\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "s3api",
+        "create-bucket",
+        "analytics-raw",
+        "ap-south-1"
+      ],
+      "mustMatch": [
+        "s3api\\s+create-bucket",
+        "analytics-raw"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "s3api": "the word s3api",
+        "create-bucket": "the word create-bucket",
+        "analytics-raw": "the code that does the task",
+        "ap-south-1": "the word ap-south-1",
+        "s3api\\s+create-bucket": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-33-block-public-access",
+      "language": "bash",
+      "chapter": "Cloud · Storage",
+      "title": "Keep the bucket private",
+      "xp": 30,
+      "brief": "A bucket that is public by accident leaks everything in it. Write the AWS CLI command that turns on the public access block for the bucket `analytics-raw`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Keep the bucket private\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "s3api",
+        "put-public-access-block",
+        "analytics-raw"
+      ],
+      "mustMatch": [
+        "put-public-access-block"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "s3api": "the word s3api",
+        "put-public-access-block": "the code that does the task",
+        "analytics-raw": "the word analytics-raw"
+      }
+    },
+    {
+      "id": "cl-34-bucket-policy",
+      "language": "yaml",
+      "chapter": "Cloud · Storage",
+      "title": "Grant one service access",
+      "xp": 40,
+      "brief": "Only the pipeline may write to the bucket. Write a bucket policy that allows the `s3:PutObject` action for the principal `arn:aws:iam::123456789012:role/pipeline-role` on the resource `arn:aws:s3:::analytics-raw/*`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Grant one service access\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "s3:PutObject",
+        "arn:aws:iam::123456789012:role/pipeline-role",
+        "analytics-raw"
+      ],
+      "mustMatch": [
+        "s3:PutObject",
+        "principaly?"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "s3:PutObject": "the code that does the task",
+        "arn:aws:iam::123456789012:role/pipeline-role": "the word arn:aws:iam::123456789012:role/pipeline-role",
+        "analytics-raw": "the word analytics-raw",
+        "principaly?": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-35-lifecycle-rule",
+      "language": "bash",
+      "chapter": "Cloud · Storage",
+      "title": "Expire the old files",
+      "xp": 35,
+      "brief": "Raw files are not kept forever. Write the AWS CLI command that puts a lifecycle configuration on the bucket `analytics-raw` from the file `lifecycle.json`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Expire the old files\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "s3api",
+        "put-bucket-lifecycle-configuration",
+        "lifecycle.json"
+      ],
+      "mustMatch": [
+        "put-bucket-lifecycle-configuration"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "s3api": "the word s3api",
+        "put-bucket-lifecycle-configuration": "the code that does the task",
+        "lifecycle.json": "the word lifecycle.json"
+      }
+    },
+    {
+      "id": "cl-36-versioning",
+      "language": "bash",
+      "chapter": "Cloud · Storage",
+      "title": "Turn on versioning",
+      "xp": 30,
+      "brief": "Versioning keeps the old copy of an object when it is replaced. Write the AWS CLI command that enables versioning on the bucket `analytics-raw`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Turn on versioning\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "s3api",
+        "put-bucket-versioning",
+        "analytics-raw",
+        "Enabled"
+      ],
+      "mustMatch": [
+        "put-bucket-versioning",
+        "Enabled"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "s3api": "the word s3api",
+        "put-bucket-versioning": "the code that does the task",
+        "analytics-raw": "the word analytics-raw",
+        "Enabled": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-37-efs-mount",
+      "language": "yaml",
+      "chapter": "Cloud · Storage",
+      "title": "Mount the shared filesystem",
+      "xp": 35,
+      "brief": "Several instances share one filesystem. Write an `aws_efs_file_system` resource named `shared` with the encrypted setting turned on.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Mount the shared filesystem\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws_efs_file_system",
+        "encrypted",
+        "shared"
+      ],
+      "mustMatch": [
+        "aws_efs_file_system",
+        "encrypted"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws_efs_file_system": "the code that does the task",
+        "encrypted": "the code that does the task",
+        "shared": "the word shared"
+      }
+    },
+    {
+      "id": "cl-38-glacier-tier",
+      "language": "bash",
+      "chapter": "Cloud · Storage",
+      "title": "Move the cold data down",
+      "xp": 35,
+      "brief": "The oldest files belong in the archive tier. Write the AWS CLI command that changes the storage class of the object `archive/2024.zip` in the bucket `analytics-raw` to `GLACIER`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Move the cold data down\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "s3api",
+        "copy-object",
+        "GLACIER"
+      ],
+      "mustMatch": [
+        "copy-object",
+        "GLACIER"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "s3api": "the word s3api",
+        "copy-object": "the code that does the task",
+        "GLACIER": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-39-azure-blob",
+      "language": "bash",
+      "chapter": "Cloud · Storage",
+      "title": "Make the Azure storage account",
+      "xp": 30,
+      "brief": "Azure calls the bucket a storage account. Write the Azure CLI command that creates a storage account named `analyticsraw` in the resource group `analytics-rg`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make the Azure storage account\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "az",
+        "storage",
+        "account",
+        "create",
+        "analyticsraw",
+        "analytics-rg"
+      ],
+      "mustMatch": [
+        "az\\s+storage\\s+account\\s+create"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "az": "the word az",
+        "storage": "the word storage",
+        "account": "the word account",
+        "create": "the word create",
+        "analyticsraw": "the word analyticsraw",
+        "analytics-rg": "the word analytics-rg",
+        "az\\s+storage\\s+account\\s+create": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-40-gcs-bucket",
+      "language": "bash",
+      "chapter": "Cloud · Storage",
+      "title": "Make the GCS bucket",
+      "xp": 30,
+      "brief": "GCS calls the bucket a bucket too. Write the gcloud command that creates a bucket named `analytics-raw` in the location `asia-south1`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make the GCS bucket\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "gcloud",
+        "storage",
+        "buckets",
+        "create",
+        "analytics-raw",
+        "asia-south1"
+      ],
+      "mustMatch": [
+        "gcloud\\s+storage\\s+buckets\\s+create"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "gcloud": "the word gcloud",
+        "storage": "the word storage",
+        "buckets": "the word buckets",
+        "create": "the word create",
+        "analytics-raw": "the word analytics-raw",
+        "asia-south1": "the word asia-south1",
+        "gcloud\\s+storage\\s+buckets\\s+create": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-41-rds-instance",
+      "language": "bash",
+      "chapter": "Cloud · Data",
+      "title": "Create the managed database",
+      "xp": 35,
+      "brief": "A managed database is patched and backed up by the cloud. Write the AWS CLI command that creates an RDS PostgreSQL instance named `analytics-db` with the class `db.t3.micro`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Create the managed database\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "rds",
+        "create-db-instance",
+        "postgres",
+        "db.t3.micro",
+        "analytics-db"
+      ],
+      "mustMatch": [
+        "create-db-instance",
+        "analytics-db"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "rds": "the word rds",
+        "create-db-instance": "the code that does the task",
+        "postgres": "the word postgres",
+        "db.t3.micro": "the word db.t3.micro",
+        "analytics-db": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-42-rds-read-replica",
+      "language": "bash",
+      "chapter": "Cloud · Data",
+      "title": "Add a read replica",
+      "xp": 35,
+      "brief": "Reporting queries must not slow the application down. Write the AWS CLI command that creates a read replica named `analytics-db-replica` from the instance `analytics-db`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Add a read replica\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "rds",
+        "create-db-read-replica",
+        "analytics-db-replica"
+      ],
+      "mustMatch": [
+        "create-db-read-replica"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "rds": "the word rds",
+        "create-db-read-replica": "the code that does the task",
+        "analytics-db-replica": "the word analytics-db-replica"
+      }
+    },
+    {
+      "id": "cl-43-dynamodb-table",
+      "language": "bash",
+      "chapter": "Cloud · Data",
+      "title": "Create the key-value table",
+      "xp": 35,
+      "brief": "A key-value table needs a partition key. Write the AWS CLI command that creates a DynamoDB table named `sessions` with the hash key `user_id` of type `S`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Create the key-value table\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "dynamodb",
+        "create-table",
+        "sessions",
+        "user_id"
+      ],
+      "mustMatch": [
+        "create-table",
+        "user_id"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "dynamodb": "the word dynamodb",
+        "create-table": "the code that does the task",
+        "sessions": "the word sessions",
+        "user_id": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-44-sqs-queue",
+      "language": "bash",
+      "chapter": "Cloud · Data",
+      "title": "Create the queue",
+      "xp": 30,
+      "brief": "A queue decouples the producer from the consumer. Write the AWS CLI command that creates an SQS queue named `orders-queue`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Create the queue\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "sqs",
+        "create-queue",
+        "orders-queue"
+      ],
+      "mustMatch": [
+        "sqs\\s+create-queue"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "sqs": "the word sqs",
+        "create-queue": "the word create-queue",
+        "orders-queue": "the word orders-queue",
+        "sqs\\s+create-queue": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-45-sns-topic",
+      "language": "bash",
+      "chapter": "Cloud · Data",
+      "title": "Create the topic",
+      "xp": 30,
+      "brief": "A topic fans a message out to several subscribers. Write the AWS CLI command that creates an SNS topic named `order-events`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Create the topic\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "sns",
+        "create-topic",
+        "order-events"
+      ],
+      "mustMatch": [
+        "sns\\s+create-topic"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "sns": "the word sns",
+        "create-topic": "the word create-topic",
+        "order-events": "the word order-events",
+        "sns\\s+create-topic": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-46-s3-event-notification",
+      "language": "python",
+      "chapter": "Cloud · Data",
+      "title": "Fire the queue on a new file",
+      "xp": 40,
+      "brief": "A file landing in the bucket should start the pipeline. Write a function called `notify_on_upload` that takes `bucket` and `key` and returns the notification configuration that sends the event to the queue `orders-queue`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Fire the queue on a new file\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "notify_on_upload",
+        "bucket",
+        "key",
+        "orders-queue"
+      ],
+      "mustMatch": [
+        "def\\s+notify_on_upload"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "notify_on_upload": "the word notify_on_upload",
+        "bucket": "the word bucket",
+        "key": "the word key",
+        "orders-queue": "the word orders-queue",
+        "def\\s+notify_on_upload": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-47-redis-cache",
+      "language": "bash",
+      "chapter": "Cloud · Data",
+      "title": "Add the cache tier",
+      "xp": 35,
+      "brief": "The cache sits between the application and the database. Write the AWS CLI command that creates an ElastiCache replication group named `analytics-cache` with the engine `redis`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Add the cache tier\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "elasticache",
+        "create-replication-group",
+        "redis",
+        "analytics-cache"
+      ],
+      "mustMatch": [
+        "create-replication-group",
+        "redis"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "elasticache": "the word elasticache",
+        "create-replication-group": "the code that does the task",
+        "redis": "the code that does the task",
+        "analytics-cache": "the word analytics-cache"
+      }
+    },
+    {
+      "id": "cl-48-aurora-global",
+      "language": "bash",
+      "chapter": "Cloud · Data",
+      "title": "Spread the database across regions",
+      "xp": 40,
+      "brief": "Aurora spreads a cluster across three availability zones. Write the AWS CLI command that creates an Aurora PostgreSQL cluster named `analytics-aurora`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Spread the database across regions\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "rds",
+        "create-db-cluster",
+        "aurora-postgresql",
+        "analytics-aurora"
+      ],
+      "mustMatch": [
+        "create-db-cluster",
+        "aurora"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws": "the word aws",
+        "rds": "the word rds",
+        "create-db-cluster": "the code that does the task",
+        "aurora-postgresql": "the word aurora-postgresql",
+        "analytics-aurora": "the word analytics-aurora",
+        "aurora": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-49-bigquery-dataset",
+      "language": "bash",
+      "chapter": "Cloud · Data",
+      "title": "Make the analytics dataset",
+      "xp": 35,
+      "brief": "A dataset holds the tables the queries read. Write the gcloud command that creates a BigQuery dataset named `analytics` in the project `my-project`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make the analytics dataset\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "gcloud",
+        "bq",
+        "mk",
+        "--dataset",
+        "analytics"
+      ],
+      "mustMatch": [
+        "gcloud\\s+bq\\s+mk"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "gcloud": "the word gcloud",
+        "bq": "the word bq",
+        "mk": "the word mk",
+        "--dataset": "the word --dataset",
+        "analytics": "the word analytics",
+        "gcloud\\s+bq\\s+mk": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-50-synapse-workspace",
+      "language": "bash",
+      "chapter": "Cloud · Data",
+      "title": "Make the Synapse workspace",
+      "xp": 35,
+      "brief": "A workspace holds the SQL endpoints. Write the Azure CLI command that creates a Synapse workspace named `analytics-ws` in the resource group `analytics-rg`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make the Synapse workspace\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "az",
+        "synapse",
+        "workspace",
+        "create",
+        "analytics-ws"
+      ],
+      "mustMatch": [
+        "az\\s+synapse\\s+workspace\\s+create"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "az": "the word az",
+        "synapse": "the word synapse",
+        "workspace": "the word workspace",
+        "create": "the word create",
+        "analytics-ws": "the word analytics-ws",
+        "az\\s+synapse\\s+workspace\\s+create": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-51-budget-alert",
+      "language": "bash",
+      "chapter": "Cloud · Operations",
+      "title": "Set a budget alarm",
+      "xp": 35,
+      "brief": "A bill that surprises you is a bill you did not watch. Write the AWS CLI command that creates a cost budget named `monthly` with the amount `500` and the currency `USD`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Set a budget alarm\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws",
+        "budgets",
+        "create-budget",
+        "500",
+        "USD"
+      ],
+      "mustMatch": [
+        "create-budget"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "500": "the word 500",
+        "aws": "the word aws",
+        "budgets": "the word budgets",
+        "create-budget": "the code that does the task",
+        "USD": "the word USD"
+      }
+    },
+    {
+      "id": "cl-52-tag-policy",
+      "language": "python",
+      "chapter": "Cloud · Operations",
+      "title": "Tag what you spend on",
+      "xp": 40,
+      "brief": "A cost report that cannot be grouped is a cost report nobody reads. Write a function called `cost_by_tag` that takes `line_items` and `tag` and returns a dictionary of the total cost for each value of that tag.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Tag what you spend on\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "cost_by_tag",
+        "line_items",
+        "tag"
+      ],
+      "mustMatch": [
+        "def\\s+cost_by_tag"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "cost_by_tag": "the word cost_by_tag",
+        "line_items": "the word line_items",
+        "tag": "the word tag",
+        "def\\s+cost_by_tag": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-53-cloudwatch-alarm",
+      "language": "yaml",
+      "chapter": "Cloud · Operations",
+      "title": "Alarm on the error rate",
+      "xp": 40,
+      "brief": "An alarm pages you when the service breaks. Write a `aws_cloudwatch_metric_alarm` resource named `api-errors` with the metric `5XXError`, the namespace `AWS/ApplicationELB` and a threshold of `5`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Alarm on the error rate\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "aws_cloudwatch_metric_alarm",
+        "5XXError",
+        "AWS/ApplicationELB",
+        "threshold"
+      ],
+      "mustMatch": [
+        "5XXError",
+        "threshold"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "aws_cloudwatch_metric_alarm": "the word aws_cloudwatch_metric_alarm",
+        "5XXError": "the code that does the task",
+        "AWS/ApplicationELB": "the word AWS/ApplicationELB",
+        "threshold": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-54-health-check",
+      "language": "yaml",
+      "chapter": "Cloud · Operations",
+      "title": "Point the health check at the right path",
+      "xp": 35,
+      "brief": "A health check on the wrong path takes the healthy service out of service. Write a `health_check` block with the `path` set to `/healthz`, the `protocol` set to `HTTP` and the `port` set to `80`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Point the health check at the right path\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "health_check",
+        "path",
+        "/healthz",
+        "protocol",
+        "HTTP",
+        "port"
+      ],
+      "mustMatch": [
+        "/healthz",
+        "health_check"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "health_check": "the code that does the task",
+        "path": "the word path",
+        "/healthz": "the code that does the task",
+        "protocol": "the word protocol",
+        "HTTP": "the word HTTP",
+        "port": "the word port"
+      }
+    },
+    {
+      "id": "cl-55-backup-plan",
+      "language": "python",
+      "chapter": "Cloud · Operations",
+      "title": "Write the backup plan",
+      "xp": 40,
+      "brief": "The recovery objective is what the backup has to achieve. Write a function called `backup_plan` that takes `rpo_minutes` and `retention_days` and returns the plan that satisfies both.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write the backup plan\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "backup_plan",
+        "rpo_minutes",
+        "retention_days"
+      ],
+      "mustMatch": [
+        "def\\s+backup_plan"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "backup_plan": "the word backup_plan",
+        "rpo_minutes": "the word rpo_minutes",
+        "retention_days": "the word retention_days",
+        "def\\s+backup_plan": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-56-drift-detection",
+      "language": "bash",
+      "chapter": "Cloud · Operations",
+      "title": "Catch the drift",
+      "xp": 40,
+      "brief": "Someone changed a resource by hand and the code no longer matches. Write the Terraform command that shows the difference between the code and what is actually deployed, using `terraform plan` with the refresh-only mode.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Catch the drift\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "terraform",
+        "plan",
+        "-refresh-only"
+      ],
+      "mustMatch": [
+        "terraform\\s+plan",
+        "-refresh-only"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "terraform": "the word terraform",
+        "plan": "the word plan",
+        "-refresh-only": "the code that does the task",
+        "terraform\\s+plan": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-57-multicloud-abstraction",
+      "language": "python",
+      "chapter": "Cloud · Operations",
+      "title": "Compare the three clouds",
+      "xp": 40,
+      "brief": "A team uses more than one cloud. Write a function called `service_map` that takes a list of service names and returns the equivalent service in each of the three clouds.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Compare the three clouds\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "service_map"
+      ],
+      "mustMatch": [
+        "def\\s+service_map"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "service_map": "the word service_map",
+        "def\\s+service_map": "the code that does the task"
+      }
+    },
+    {
+      "id": "cl-58-exit-strategy",
+      "language": "python",
+      "chapter": "Cloud · Operations",
+      "title": "Write the exit plan",
+      "xp": 40,
+      "brief": "Leaving a cloud takes longer than joining one. Write a function called `exit_plan` that takes `service` and `dependencies` and returns the ordered steps to move that service elsewhere.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write the exit plan\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "exit_plan",
+        "service",
+        "dependencies"
+      ],
+      "mustMatch": [
+        "def\\s+exit_plan"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "exit_plan": "the word exit_plan",
+        "service": "the word service",
+        "dependencies": "the word dependencies",
+        "def\\s+exit_plan": "the code that does the task"
+      }
+    }
+  ]
+}

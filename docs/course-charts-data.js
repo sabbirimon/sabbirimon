@@ -358,6 +358,190 @@ export const COURSE_CHARTS = {
       ]
     }
   },
+  'cloud-chapters.js': {
+    'The three clouds, the same seven things': {
+      kind: 'bar',
+      title: 'The same idea under three names',
+      caption: 'One course covers the concept; the three clouds only change the words you look up.',
+      data: [
+        { label: 'AWS', value: 1, color: '#ffb86c' },
+        { label: 'Azure', value: 1, color: '#65b2ff' },
+        { label: 'GCP', value: 1, color: '#95ffa4' }
+      ]
+    },
+    'Public and private, and the NAT gateway': {
+      kind: 'bar',
+      title: 'Who can reach whom',
+      caption: 'A public instance is reachable from the internet; a private one reaches it only through the NAT gateway.',
+      data: [
+        { label: 'Public instance — inbound from the internet', value: 1, color: '#f92672' },
+        { label: 'Private instance — inbound from the internet', value: 0, color: '#95ffa4' },
+        { label: 'Private instance — outbound through the NAT', value: 1, color: '#95ffa4' }
+      ]
+    },
+    'The route table decides the path': {
+      kind: 'bar',
+      title: 'How the most specific route wins',
+      caption: 'A /24 route beats the default route, and that is how traffic is kept inside the network.',
+      data: [
+        { label: '10.0.2.0/24 — prefix length', value: 24, color: '#65b2ff' },
+        { label: '0.0.0.0/0 — prefix length', value: 0, color: '#ffb86c' }
+      ]
+    },
+    'The security group is the stateful firewall': {
+      kind: 'bar',
+      title: 'What a stateful rule saves you',
+      caption: 'An allowed reply comes back automatically, so you never write the return rule.',
+      data: [
+        { label: 'Rules you write for a request', value: 1, color: '#65b2ff' },
+        { label: 'Rules you would write without state', value: 2, color: '#ffb86c' }
+      ]
+    },
+    'The load balancer and the health check': {
+      kind: 'bar',
+      title: 'A health check that returns 404',
+      caption: 'The load balancer believes every instance is broken and takes all of them out of service.',
+      data: [
+        { label: 'Instances in rotation', value: 0, color: '#f92672' },
+        { label: 'Instances out of service', value: 3, color: '#ffb86c' }
+      ]
+    },
+    'Users, roles and the difference between them': {
+      kind: 'bar',
+      title: 'What each identity carries',
+      caption: 'A person has credentials; a role has permissions and borrows a credential for a limited time.',
+      data: [
+        { label: 'User — stored credentials', value: 1, color: '#f92672' },
+        { label: 'Role — stored credentials', value: 0, color: '#95ffa4' },
+        { label: 'Role — short-lived credentials', value: 1, color: '#95ffa4' }
+      ]
+    },
+    'The least-privilege policy': {
+      kind: 'bar',
+      title: 'A wildcard policy against a scoped one',
+      caption: 'The wildcard is the same as having no policy, and it is the commonest thing to find in a review.',
+      data: [
+        { label: 'Wildcard — actions granted', value: 100, color: '#f92672' },
+        { label: 'Scoped — actions granted', value: 3, color: '#95ffa4' }
+      ]
+    },
+    'The instance and what it costs': {
+      kind: 'bar',
+      title: 'What you pay for in each state',
+      caption: 'You pay for the hours it runs, not the hours you use it; a stopped instance keeps its disk.',
+      data: [
+        { label: 'Running — billed hours', value: 1, color: '#f92672' },
+        { label: 'Stopped — billed hours', value: 0, color: '#95ffa4' },
+        { label: 'Running — disk retained', value: 1, color: '#ffb86c' },
+        { label: 'Stopped — disk retained', value: 1, color: '#ffb86c' }
+      ]
+    },
+    'The instance types and the burst credit': {
+      kind: 'bar',
+      title: 'The three instance families',
+      caption: 'The burstable family runs at its baseline once the credits are gone, which is the surprise.',
+      data: [
+        { label: 'General purpose', value: 2, color: '#65b2ff' },
+        { label: 'Compute optimised', value: 3, color: '#ffb86c' },
+        { label: 'Memory optimised', value: 2, color: '#b9a6ff' },
+        { label: 'Burstable — baseline', value: 1, color: '#f92672' }
+      ]
+    },
+    'The autoscaling group': {
+      kind: 'bar',
+      title: 'The floor and the ceiling',
+      caption: 'The minimum matters as much as the target: two instances survive the first one failing.',
+      data: [
+        { label: 'Minimum instances', value: 2, color: '#95ffa4' },
+        { label: 'Target CPU per cent', value: 50, color: '#ffb86c' }
+      ]
+    },
+    'Spot instances': {
+      kind: 'bar',
+      title: 'What the notice gives you',
+      caption: 'Two minutes is enough to checkpoint and move on, and a system that ignores it loses work.',
+      data: [
+        { label: 'Notice in minutes', value: 2, color: '#f92672' },
+        { label: 'Price against on-demand per cent', value: 70, color: '#95ffa4' }
+      ]
+    },
+    'The serverless function': {
+      kind: 'bar',
+      title: 'What a function is billed on',
+      caption: 'Requests and running time are billed; the time it exists is not.',
+      data: [
+        { label: 'Requests', value: 1, color: '#65b2ff' },
+        { label: 'Running time', value: 1, color: '#ffb86c' },
+        { label: 'Idle time', value: 0, color: '#95ffa4' }
+      ]
+    },
+    'The bucket and its two halves': {
+      kind: 'bar',
+      title: 'What an object store has and has not',
+      caption: 'There is no directory and no rename, so a rename is a copy and a delete.',
+      data: [
+        { label: 'Flat key namespace', value: 1, color: '#65b2ff' },
+        { label: 'Directories', value: 0, color: '#f92672' },
+        { label: 'Rename', value: 0, color: '#f92672' }
+      ]
+    },
+    'Private by default, and how it stops being': {
+      kind: 'bar',
+      title: 'The three things that can open a bucket',
+      caption: 'The public access block is the safety net, and it should be on before the bucket is used.',
+      data: [
+        { label: 'Public access block', value: 1, color: '#95ffa4' },
+        { label: 'Bucket policy', value: 1, color: '#ffb86c' },
+        { label: 'Object ACL', value: 1, color: '#f92672' }
+      ]
+    },
+    'Versioning and the deleted object': {
+      kind: 'bar',
+      title: 'What a delete does with versioning on',
+      caption: 'The delete writes a marker and the old version is still there.',
+      data: [
+        { label: 'Versions kept after a delete', value: 1, color: '#95ffa4' },
+        { label: 'Versions kept without versioning', value: 0, color: '#f92672' }
+      ]
+    },
+    'The managed database': {
+      kind: 'bar',
+      title: 'Why memory is the thing that runs out first',
+      caption: 'A query that spills to disk is a query that is a hundred times slower.',
+      data: [
+        { label: 'Query in memory', value: 1, color: '#95ffa4' },
+        { label: 'Query spilling to disk', value: 100, color: '#f92672' }
+      ]
+    },
+    'The read replica': {
+      kind: 'bar',
+      title: 'What the replica does and does not give you',
+      caption: 'It takes the read load off the primary, and it lags, so a write-then-read can miss its own write.',
+      data: [
+        { label: 'Reads served by the replica', value: 1, color: '#95ffa4' },
+        { label: 'Read-your-write guaranteed', value: 0, color: '#f92672' }
+      ]
+    },
+    'The budget is the first control': {
+      kind: 'bar',
+      title: 'What a budget alert does',
+      caption: 'It notifies you when the spend crosses the threshold; it does not stop anything by itself.',
+      data: [
+        { label: 'Notifies', value: 1, color: '#95ffa4' },
+        { label: 'Caps the spend', value: 0, color: '#f92672' },
+        { label: 'Blocks new resources', value: 0, color: '#f92672' }
+      ]
+    },
+    'The instance-hour': {
+      kind: 'bar',
+      title: 'The instance-hours you pay for',
+      caption: 'The hours it runs, not the hours it is used.',
+      data: [
+        { label: 'Hours billed while running', value: 24, color: '#f92672' },
+        { label: 'Hours actually used', value: 6, color: '#95ffa4' }
+      ]
+    }
+  },
   'cloudflare-chapters.js': {
     'The limits on the free plan': {
       kind: 'meters',
@@ -569,6 +753,125 @@ export const COURSE_CHARTS = {
         { label: 'Canary', value: 90, group: 'Old version', color: '#ffb86c' },
         { label: 'Half', value: 50, group: 'Old version', color: '#ffb86c' },
         { label: 'All', value: 0, group: 'Old version', color: '#ffb86c' }
+      ]
+    }
+  },
+  'data-engineering-chapters.js': {
+    'Why the partition matters': {
+      kind: 'meters',
+      title: 'How much of a table a one-week query reads',
+      caption: 'A table partitioned by date and queried over the last week reads one partition, not the whole table.',
+      data: [
+        { label: 'Read by the query', value: 1, max: 100, color: '#95ffa4' },
+        { label: 'Skipped by the query', value: 99, max: 100, color: '#65b2ff' }
+      ]
+    },
+    'The star schema': {
+      kind: 'bar',
+      title: 'The tables in a star schema',
+      caption: 'One fact table holds the measures and each dimension holds one descriptive attribute.',
+      data: [
+        { label: 'Fact table', value: 1, color: '#ffb86c' },
+        { label: 'Dimension tables', value: 4, color: '#65b2ff' }
+      ]
+    },
+    'Slowly changing dimensions': {
+      kind: 'bar',
+      title: 'What each type does to the old row',
+      caption: 'Type 1 loses the history and type 2 keeps it, which is why a report can still be right about last year.',
+      data: [
+        { label: 'Type 1 — rows kept', value: 1, color: '#f92672' },
+        { label: 'Type 2 — rows kept', value: 2, color: '#95ffa4' }
+      ]
+    },
+    'The DAG': {
+      kind: 'bar',
+      title: 'How a task failure spreads',
+      caption: 'A failed task stops everything downstream of it and leaves everything else running.',
+      data: [
+        { label: 'Tasks stopped', value: 1, color: '#f92672' },
+        { label: 'Tasks unaffected', value: 1, color: '#95ffa4' }
+      ]
+    },
+    'Staging, intermediate and mart': {
+      kind: 'bar',
+      title: 'The three layers and what each one does',
+      caption: 'The mart is the only layer a consumer may depend on, and that is what keeps a source change contained.',
+      data: [
+        { label: 'Staging', value: 1, color: '#65b2ff' },
+        { label: 'Intermediate', value: 2, color: '#b9a6ff' },
+        { label: 'Mart', value: 3, color: '#ffb86c' }
+      ]
+    },
+    'Materialisation': {
+      kind: 'bar',
+      title: 'What each materialisation costs',
+      caption: 'A view is cheap to write and expensive to read; a table is the other way round.',
+      data: [
+        { label: 'View — write cost', value: 1, color: '#95ffa4' },
+        { label: 'View — read cost', value: 3, color: '#f92672' },
+        { label: 'Table — write cost', value: 3, color: '#f92672' },
+        { label: 'Table — read cost', value: 1, color: '#95ffa4' }
+      ]
+    },
+    'Tests': {
+      kind: 'bar',
+      title: 'The two tests that belong on every key',
+      caption: 'Unique and not-null catch the mistakes that break every join downstream.',
+      data: [
+        { label: 'unique', value: 1, color: '#65b2ff' },
+        { label: 'not_null', value: 1, color: '#65b2ff' },
+        { label: 'Business rules', value: 3, color: '#ffb86c' }
+      ]
+    },
+    'The producer and the consumer': {
+      kind: 'bar',
+      title: 'How the parallelism scales',
+      caption: 'Every partition in a consumer group is read by exactly one consumer, so the ceiling is the partition count.',
+      data: [
+        { label: 'Partitions', value: 6, color: '#b9a6ff' },
+        { label: 'Consumers', value: 3, color: '#63f2f1' },
+        { label: 'Partitions per consumer', value: 2, color: '#ffb86c' }
+      ]
+    },
+    'Late data and the watermark': {
+      kind: 'bar',
+      title: 'What the allowed lateness buys',
+      caption: 'A five-minute allowance keeps almost everything and costs five minutes of waiting.',
+      data: [
+        { label: 'No allowance — records kept', value: 90, color: '#f92672' },
+        { label: 'Five minutes — records kept', value: 99, color: '#95ffa4' },
+        { label: 'No allowance — wait', value: 0, color: '#f92672' },
+        { label: 'Five minutes — wait', value: 5, color: '#ffb86c' }
+      ]
+    },
+    'The small-file problem': {
+      kind: 'bar',
+      title: 'Ten thousand tiny files against one large one',
+      caption: 'The listing and metadata cost dominates the read, which is why compaction exists.',
+      data: [
+        { label: 'Ten thousand small files', value: 10000, color: '#f92672' },
+        { label: 'One compacted file', value: 1, color: '#95ffa4' }
+      ]
+    },
+    'What a full refresh costs': {
+      kind: 'bar',
+      title: 'What each nightly load writes',
+      caption: 'A full refresh writes every row every night; an incremental load writes only what changed.',
+      data: [
+        { label: 'Full refresh — rows written', value: 100, color: '#f92672' },
+        { label: 'Incremental — rows written', value: 2, color: '#95ffa4' }
+      ]
+    },
+    'When a run fails': {
+      kind: 'bar',
+      title: 'The order of the recovery',
+      caption: 'Find the cause, fix it, run the missing window, and only then carry on.',
+      data: [
+        { label: 'Diagnose', value: 1, color: '#65b2ff' },
+        { label: 'Fix the cause', value: 2, color: '#ffb86c' },
+        { label: 'Run the missing window', value: 3, color: '#b9a6ff' },
+        { label: 'Carry on', value: 4, color: '#95ffa4' }
       ]
     }
   },
@@ -866,6 +1169,180 @@ export const COURSE_CHARTS = {
         { label: 'Set — no duplicates', value: 100, max: 100, color: '#95ffa4' },
         { label: 'Map — lookup by key', value: 100, max: 100, color: '#ffb86c' },
         { label: 'Queue — first in first out', value: 100, max: 100, color: '#b9a6ff' }
+      ]
+    }
+  },
+  'kubernetes-chapters.js': {
+    'The image and the layer': {
+      kind: 'bar',
+      title: 'How a change moves through the layers',
+      caption: 'Each layer is cached, so only the layers that changed are rebuilt and pushed.',
+      data: [
+        { label: 'Base layers rebuilt', value: 0, color: '#95ffa4' },
+        { label: 'Application layer rebuilt', value: 1, color: '#ffb86c' }
+      ]
+    },
+    'The order that makes the build fast': {
+      kind: 'bar',
+      title: 'Copy order in a Dockerfile',
+      caption: 'The dependency layer is copied before the source, so a source change does not invalidate the install.',
+      data: [
+        { label: 'Dependency layer', value: 1, color: '#65b2ff' },
+        { label: 'Source layer', value: 2, color: '#ffb86c' }
+      ]
+    },
+    'The multi-stage build': {
+      kind: 'bar',
+      title: 'What ends up in the final image',
+      caption: 'The builder stage is left behind, so the compiler never ships.',
+      data: [
+        { label: 'Stages in the build', value: 2, color: '#b9a6ff' },
+        { label: 'Stages in the final image', value: 1, color: '#95ffa4' }
+      ]
+    },
+    'Running as a normal user': {
+      kind: 'bar',
+      title: 'Who the process runs as',
+      caption: 'A container that runs as root is a container where a shell is one escalation away from the host.',
+      data: [
+        { label: 'Non-root user', value: 1, color: '#95ffa4' },
+        { label: 'Root user', value: 1, color: '#f92672' }
+      ]
+    },
+    'The tag and the digest': {
+      kind: 'bar',
+      title: 'What a deployment actually pins',
+      caption: 'A tag is a name that can be moved; a digest is the content itself.',
+      data: [
+        { label: 'Tag — mutable', value: 1, color: '#f92672' },
+        { label: 'Digest — immutable', value: 1, color: '#95ffa4' }
+      ]
+    },
+    'The deployment and the label': {
+      kind: 'bar',
+      title: 'The objects a Deployment owns',
+      caption: 'The Deployment owns a ReplicaSet, and the ReplicaSet owns the pods.',
+      data: [
+        { label: 'Deployment', value: 1, color: '#b9a6ff' },
+        { label: 'ReplicaSet', value: 1, color: '#65b2ff' },
+        { label: 'Pods', value: 3, color: '#ffb86c' }
+      ]
+    },
+    'The service and the stable name': {
+      kind: 'bar',
+      title: 'The three ways a service can be reached',
+      caption: 'Only the LoadBalancer type gets a public address, and the NodePort type opens a port on every node.',
+      data: [
+        { label: 'ClusterIP — inside the cluster', value: 1, color: '#65b2ff' },
+        { label: 'NodePort — on every node', value: 1, color: '#ffb86c' },
+        { label: 'LoadBalancer — public address', value: 1, color: '#95ffa4' }
+      ]
+    },
+    'The rolling update': {
+      kind: 'bar',
+      title: 'The default rolling-update settings',
+      caption: 'A quarter may be unavailable at once and a quarter may run above the desired count.',
+      data: [
+        { label: 'maxUnavailable per cent', value: 25, color: '#ffb86c' },
+        { label: 'maxSurge per cent', value: 25, color: '#65b2ff' }
+      ]
+    },
+    'The ConfigMap': {
+      kind: 'bar',
+      title: 'The two ways a ConfigMap reaches a pod',
+      caption: 'A mounted volume updates in place; an environment variable does not.',
+      data: [
+        { label: 'Volume — updates in place', value: 1, color: '#95ffa4' },
+        { label: 'Environment — updates in place', value: 0, color: '#f92672' }
+      ]
+    },
+    'The Secret': {
+      kind: 'bar',
+      title: 'What a Secret is, and is not',
+      caption: 'Base64 is not encryption, so the value needs encryption at rest and tight RBAC.',
+      data: [
+        { label: 'Encoded in base64', value: 1, color: '#ffb86c' },
+        { label: 'Encrypted at rest by default', value: 0, color: '#f92672' }
+      ]
+    },
+    'The quota and the limit range': {
+      kind: 'bar',
+      title: 'What each one does',
+      caption: 'A LimitRange sets the defaults; a ResourceQuota caps the total the namespace may use.',
+      data: [
+        { label: 'LimitRange — sets defaults', value: 1, color: '#65b2ff' },
+        { label: 'ResourceQuota — sets a ceiling', value: 1, color: '#f92672' }
+      ]
+    },
+    'The claim and the class': {
+      kind: 'bar',
+      title: 'How a claim gets its storage',
+      caption: 'The class names the provisioner and the tier, and the binder matches the claim to a volume.',
+      data: [
+        { label: 'Claim', value: 1, color: '#65b2ff' },
+        { label: 'Storage class', value: 1, color: '#b9a6ff' },
+        { label: 'Bound volume', value: 1, color: '#95ffa4' }
+      ]
+    },
+    'The access mode': {
+      kind: 'bar',
+      title: 'The three access modes',
+      caption: 'ReadWriteOnce is a node-level restriction, which is why a database pod needs to stay on one node.',
+      data: [
+        { label: 'ReadWriteOnce — one node', value: 1, color: '#ffb86c' },
+        { label: 'ReadWriteMany — many nodes', value: 1, color: '#95ffa4' },
+        { label: 'ReadOnlyMany — many nodes, read only', value: 1, color: '#65b2ff' }
+      ]
+    },
+    'The scheduler and the requests': {
+      kind: 'bar',
+      title: 'What the scheduler reads',
+      caption: 'The requests are the reserved amount; the limits are the cap the eviction acts on.',
+      data: [
+        { label: 'CPU request', value: 1, color: '#65b2ff' },
+        { label: 'Memory request', value: 1, color: '#b9a6ff' },
+        { label: 'CPU limit', value: 1, color: '#ffb86c' },
+        { label: 'Memory limit', value: 1, color: '#f92672' }
+      ]
+    },
+    'The taint and the toleration': {
+      kind: 'bar',
+      title: 'How a taint keeps pods off a node',
+      caption: 'The taint is the refusal and the toleration is the pass for the pods that belong there.',
+      data: [
+        { label: 'Ordinary pods on the tainted node', value: 0, color: '#f92672' },
+        { label: 'Tolerating pods on the tainted node', value: 1, color: '#95ffa4' }
+      ]
+    },
+    'Reading why a pod will not start': {
+      kind: 'bar',
+      title: 'The common reasons a pod is pending',
+      caption: 'The events at the bottom of the describe output name the reason.',
+      data: [
+        { label: 'Not enough CPU on any node', value: 1, color: '#ffb86c' },
+        { label: 'Not enough memory on any node', value: 1, color: '#ffb86c' },
+        { label: 'Node selector matches nothing', value: 1, color: '#f92672' },
+        { label: 'Image could not be pulled', value: 1, color: '#65b2ff' }
+      ]
+    },
+    'The drain': {
+      kind: 'bar',
+      title: 'What a drain does in order',
+      caption: 'It cordons the node, evicts the pods and honours the disruption budgets on the way.',
+      data: [
+        { label: 'Cordon', value: 1, color: '#65b2ff' },
+        { label: 'Evict the pods', value: 2, color: '#ffb86c' },
+        { label: 'Check the budgets', value: 3, color: '#f92672' }
+      ]
+    },
+    'The upgrade': {
+      kind: 'bar',
+      title: 'The order of a cluster upgrade',
+      caption: 'The control plane goes first, then the nodes, one at a time, so the API stays available.',
+      data: [
+        { label: 'Control plane', value: 1, color: '#b9a6ff' },
+        { label: 'First node', value: 2, color: '#65b2ff' },
+        { label: 'Remaining nodes', value: 3, color: '#ffb86c' }
       ]
     }
   },
@@ -1754,6 +2231,175 @@ export const COURSE_CHARTS = {
         { label: 'Local state', value: 60, color: '#95ffa4' },
         { label: 'Context', value: 25, color: '#65b2ff' },
         { label: 'A store', value: 15, color: '#ffb86c' }
+      ]
+    }
+  },
+  'security-chapters.js': {
+    'The vocabulary': {
+      kind: 'bar',
+      title: 'The five words and how they relate',
+      caption: 'An asset has a vulnerability, a threat exploits it, and a control reduces the resulting risk.',
+      data: [
+        { label: 'Asset — what you protect', value: 1, color: '#65b2ff' },
+        { label: 'Vulnerability — the weakness', value: 1, color: '#ffb86c' },
+        { label: 'Threat — the cause of harm', value: 1, color: '#f92672' },
+        { label: 'Control — the measure', value: 1, color: '#95ffa4' },
+        { label: 'Risk — what you measure', value: 1, color: '#b9a6ff' }
+      ]
+    },
+    'The scoring and the policy': {
+      kind: 'bar',
+      title: 'What drives the score',
+      caption: 'Severity alone is an input; the asset value and the exploitability decide the order.',
+      data: [
+        { label: 'Severity', value: 1, color: '#ffb86c' },
+        { label: 'Exploitability', value: 1, color: '#f92672' },
+        { label: 'Asset value', value: 1, color: '#65b2ff' }
+      ]
+    },
+    'The three primitives': {
+      kind: 'bar',
+      title: 'The three primitives and what each one gives',
+      caption: 'Hashing checks equality, symmetric encryption hides data, asymmetric encryption signs and agrees.',
+      data: [
+        { label: 'Hashing — integrity', value: 1, color: '#65b2ff' },
+        { label: 'Symmetric — confidentiality', value: 1, color: '#b9a6ff' },
+        { label: 'Asymmetric — authenticity', value: 1, color: '#95ffa4' }
+      ]
+    },
+    'The symmetric cipher and the nonce': {
+      kind: 'bar',
+      title: 'Why the nonce is never reused',
+      caption: 'The same key and the same nonce give the same ciphertext, and that is what breaks it.',
+      data: [
+        { label: 'Unique nonce — safe', value: 1, color: '#95ffa4' },
+        { label: 'Reused nonce — safe', value: 0, color: '#f92672' }
+      ]
+    },
+    'The key derivation function': {
+      kind: 'bar',
+      title: 'Why the work factor exists',
+      caption: 'The factor is set so that each guess costs the attacker far more than it costs the server.',
+      data: [
+        { label: 'Server cost per login', value: 1, color: '#95ffa4' },
+        { label: 'Attacker cost per guess', value: 100000, color: '#f92672' }
+      ]
+    },
+    'The rotation': {
+      kind: 'bar',
+      title: 'What rotating the key bounds',
+      caption: 'How much data one key ever protects, and therefore how much a leak costs.',
+      data: [
+        { label: 'Days one key protects', value: 90, color: '#65b2ff' },
+        { label: 'Days one key protects without rotation', value: 3650, color: '#f92672' }
+      ]
+    },
+    'Least privilege': {
+      kind: 'bar',
+      title: 'The permissions a role actually needs',
+      caption: 'Every extra permission is risk with no benefit until somebody uses it.',
+      data: [
+        { label: 'Permissions needed', value: 3, color: '#95ffa4' },
+        { label: 'Permissions granted', value: 12, color: '#f92672' }
+      ]
+    },
+    'The roles and the policy': {
+      kind: 'bar',
+      title: 'The three parts of a policy',
+      caption: 'Effect, actions and resources — and the wildcard stands in for all three at once.',
+      data: [
+        { label: 'Effect', value: 1, color: '#65b2ff' },
+        { label: 'Actions', value: 1, color: '#b9a6ff' },
+        { label: 'Resources', value: 1, color: '#ffb86c' },
+        { label: 'Wildcards', value: 1, color: '#f92672' }
+      ]
+    },
+    'The boundary': {
+      kind: 'bar',
+      title: 'The boundary against what is granted',
+      caption: 'A permission boundary is the ceiling on what a delegate can hand on.',
+      data: [
+        { label: 'Granted by the policy', value: 20, color: '#ffb86c' },
+        { label: 'Allowed by the boundary', value: 5, color: '#95ffa4' }
+      ]
+    },
+    'The firewall rule': {
+      kind: 'bar',
+      title: 'What a default-deny rule leaves open',
+      caption: 'Nothing, which is the point: the rules that follow are the only traffic that passes.',
+      data: [
+        { label: 'Traffic allowed by default', value: 0, color: '#95ffa4' },
+        { label: 'Rules you write explicitly', value: 4, color: '#65b2ff' }
+      ]
+    },
+    'The segmentation': {
+      kind: 'bar',
+      title: 'The zones and the paths between them',
+      caption: 'Segmentation limits the blast radius of a compromised host and makes lateral movement hard.',
+      data: [
+        { label: 'Zones', value: 3, color: '#b9a6ff' },
+        { label: 'Paths allowed between them', value: 2, color: '#ffb86c' },
+        { label: 'Paths blocked', value: 4, color: '#95ffa4' }
+      ]
+    },
+    'The host firewall': {
+      kind: 'bar',
+      title: 'Where the host firewall sits',
+      caption: 'It is the last control before a host that has already been reached.',
+      data: [
+        { label: 'Network firewall', value: 1, color: '#65b2ff' },
+        { label: 'Host firewall', value: 1, color: '#b9a6ff' },
+        { label: 'Application control', value: 1, color: '#ffb86c' }
+      ]
+    },
+    'The disk encryption': {
+      kind: 'bar',
+      title: 'What encryption at rest does and does not cover',
+      caption: 'It protects a stolen disk; it does nothing once the machine is running and unlocked.',
+      data: [
+        { label: 'A stolen disk — protected', value: 1, color: '#95ffa4' },
+        { label: 'A running unlocked machine — protected', value: 0, color: '#f92672' }
+      ]
+    },
+    'The patch': {
+      kind: 'bar',
+      title: 'Why the deadline is set by risk',
+      caption: 'An internet-facing flaw with a known exploit does not wait for the monthly window.',
+      data: [
+        { label: 'Days to patch an internet-facing flaw', value: 7, color: '#f92672' },
+        { label: 'Days to patch an internal flaw', value: 90, color: '#65b2ff' }
+      ]
+    },
+    'The shape of an incident': {
+      kind: 'bar',
+      title: 'The phases in order',
+      caption: 'Preparation comes first, because it is what makes the rest possible.',
+      data: [
+        { label: 'Preparation', value: 1, color: '#65b2ff' },
+        { label: 'Detection and analysis', value: 2, color: '#b9a6ff' },
+        { label: 'Containment', value: 3, color: '#ffb86c' },
+        { label: 'Eradication', value: 4, color: '#f92672' },
+        { label: 'Recovery', value: 5, color: '#95ffa4' },
+        { label: 'Lessons learned', value: 6, color: '#63f2f1' }
+      ]
+    },
+    'The evidence': {
+      kind: 'bar',
+      title: 'What is destroyed by a reboot',
+      caption: 'A power-off takes the process list, the connections and the memory with it.',
+      data: [
+        { label: 'Survives a reboot', value: 1, color: '#95ffa4' },
+        { label: 'Lost on a reboot', value: 3, color: '#f92672' }
+      ]
+    },
+    'The baseline': {
+      kind: 'bar',
+      title: 'How much of the traffic is normal',
+      caption: 'A baseline of ordinary behaviour is what makes an unusual use of an ordinary tool visible.',
+      data: [
+        { label: 'Baseline events per day', value: 100, color: '#65b2ff' },
+        { label: 'Events on a quiet day', value: 20, color: '#95ffa4' },
+        { label: 'Events on the day of the incident', value: 100, color: '#f92672' }
       ]
     }
   },

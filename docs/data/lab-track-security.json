@@ -1,0 +1,1839 @@
+{
+  "track": "security",
+  "source": "Original for this site, topic list from the w3schools reference",
+  "exercises": [
+    {
+      "id": "sec-01-phishing-inspect",
+      "language": "python",
+      "chapter": "Security · Threats",
+      "title": "Read the phishing message",
+      "xp": 25,
+      "brief": "A message arrives claiming to be from the payroll team and asking for the password to be re-entered on a link. Write a function called `inspect_message` that takes `sender`, `subject` and `body` and returns a list of the warning signs it found.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read the phishing message\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "inspect_message",
+        "sender",
+        "subject",
+        "body"
+      ],
+      "mustMatch": [
+        "def\\s+inspect_message"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "inspect_message": "the word inspect_message",
+        "sender": "the word sender",
+        "subject": "the word subject",
+        "body": "the word body",
+        "def\\s+inspect_message": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-02-password-strength",
+      "language": "python",
+      "chapter": "Security · Threats",
+      "title": "Score the password",
+      "xp": 30,
+      "brief": "A weak password is the first door left open. Write a function called `score_password` that takes a password and returns a score from 0 to 4 based on its length and the number of character classes it uses.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Score the password\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "score_password"
+      ],
+      "mustMatch": [
+        "def\\s+score_password"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "score_password": "the word score_password",
+        "def\\s+score_password": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-03-brute-force-detect",
+      "language": "python",
+      "chapter": "Security · Threats",
+      "title": "Spot the brute force",
+      "xp": 35,
+      "brief": "One address tried two hundred passwords in a minute. Write a function called `detect_brute_force` that takes a list of events and returns the addresses that exceeded the threshold of ten failed attempts.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Spot the brute force\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "detect_brute_force"
+      ],
+      "mustMatch": [
+        "def\\s+detect_brute_force"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "detect_brute_force": "the word detect_brute_force",
+        "def\\s+detect_brute_force": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-04-log-parse",
+      "language": "python",
+      "chapter": "Security · Threats",
+      "title": "Parse the authentication log",
+      "xp": 35,
+      "brief": "The authentication log is one line per attempt. Write a function called `parse_log` that takes the text of the log and returns a list of the failed user names.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Parse the authentication log\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "parse_log",
+        "failed"
+      ],
+      "mustMatch": [
+        "def\\s+parse_log"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "parse_log": "the word parse_log",
+        "failed": "the word failed",
+        "def\\s+parse_log": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-05-malware-signature",
+      "language": "python",
+      "chapter": "Security · Threats",
+      "title": "Match the signature",
+      "xp": 35,
+      "brief": "A scanner matches a known pattern of bytes. Write a function called `matches_signature` that takes `sample` and `signature` and returns a boolean saying whether the signature appears in the sample.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Match the signature\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "matches_signature",
+        "sample",
+        "signature"
+      ],
+      "mustMatch": [
+        "def\\s+matches_signature"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "matches_signature": "the word matches_signature",
+        "sample": "the word sample",
+        "signature": "the word signature",
+        "def\\s+matches_signature": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-06-sql-injection-test",
+      "language": "python",
+      "chapter": "Security · Threats",
+      "title": "Test the input for injection",
+      "xp": 40,
+      "brief": "A value that reaches the query unescaped is a value an attacker controls. Write a function called `is_injection` that takes `value` and returns a boolean saying whether it contains a SQL metacharacter.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Test the input for injection\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "is_injection",
+        "value"
+      ],
+      "mustMatch": [
+        "def\\s+is_injection"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "is_injection": "the word is_injection",
+        "value": "the word value",
+        "def\\s+is_injection": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-07-xss-check",
+      "language": "python",
+      "chapter": "Security · Threats",
+      "title": "Look for the script tag",
+      "xp": 35,
+      "brief": "A stored value that comes back inside a page must not carry markup. Write a function called `has_script` that takes `value` and returns a boolean saying whether it contains a script tag or an event handler.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Look for the script tag\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "has_script",
+        "value"
+      ],
+      "mustMatch": [
+        "def\\s+has_script"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "has_script": "the word has_script",
+        "value": "the word value",
+        "def\\s+has_script": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-08-ddos-signal",
+      "language": "python",
+      "chapter": "Security · Threats",
+      "title": "Tell a flood from a bug",
+      "xp": 40,
+      "brief": "Traffic spikes are not always attacks. Write a function called `is_ddos` that takes `requests_per_second`, `unique_ips` and `baseline` and returns a boolean saying whether the traffic looks like a flood.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Tell a flood from a bug\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "is_ddos",
+        "requests_per_second",
+        "unique_ips",
+        "baseline"
+      ],
+      "mustMatch": [
+        "def\\s+is_ddos"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "is_ddos": "the word is_ddos",
+        "requests_per_second": "the word requests_per_second",
+        "unique_ips": "the word unique_ips",
+        "baseline": "the word baseline",
+        "def\\s+is_ddos": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-09-insider-risk",
+      "language": "python",
+      "chapter": "Security · Threats",
+      "title": "Flag the unusual access",
+      "xp": 40,
+      "brief": "An account reading far more than it normally does is worth a look. Write a function called `anomalous_access` that takes `baseline` and `current` and returns a boolean saying whether the current figure is over three times the baseline.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Flag the unusual access\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "anomalous_access",
+        "baseline",
+        "current"
+      ],
+      "mustMatch": [
+        "def\\s+anomalous_access"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "anomalous_access": "the word anomalous_access",
+        "baseline": "the word baseline",
+        "current": "the word current",
+        "def\\s+anomalous_access": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-10-threat-model",
+      "language": "python",
+      "chapter": "Security · Threats",
+      "title": "Write the threat model",
+      "xp": 45,
+      "brief": "A threat model names the asset, the actor and the way in. Write a function called `threat_model` that takes `asset`, `actor` and `entry_point` and returns the entry describing the threat.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write the threat model\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "threat_model",
+        "asset",
+        "actor",
+        "entry_point"
+      ],
+      "mustMatch": [
+        "def\\s+threat_model"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "threat_model": "the word threat_model",
+        "asset": "the word asset",
+        "actor": "the word actor",
+        "entry_point": "the word entry_point",
+        "def\\s+threat_model": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-11-hash-password",
+      "language": "python",
+      "chapter": "Security · Cryptography",
+      "title": "Hash the password properly",
+      "xp": 30,
+      "brief": "A password is stored as a slow salted hash, never as a plain digest. Write the code that hashes the password with `bcrypt` using a generated salt and a cost of twelve rounds.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Hash the password properly\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "bcrypt",
+        "gensalt",
+        "hashpw",
+        "12"
+      ],
+      "mustMatch": [
+        "bcrypt\\.gensalt[\\s\\S]*12",
+        "hashpw"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "12": "the word 12",
+        "bcrypt": "the word bcrypt",
+        "gensalt": "the word gensalt",
+        "hashpw": "the code that does the task",
+        "bcrypt\\.gensalt[\\s\\S]*12": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-12-verify-password",
+      "language": "python",
+      "chapter": "Security · Cryptography",
+      "title": "Verify the password",
+      "xp": 30,
+      "brief": "The stored hash and the entered password are compared without ever revealing the hash. Write the code that checks a password against a stored bcrypt hash using `checkpw`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Verify the password\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "bcrypt",
+        "checkpw"
+      ],
+      "mustMatch": [
+        "checkpw"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "bcrypt": "the word bcrypt",
+        "checkpw": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-13-symmetric-key",
+      "language": "python",
+      "chapter": "Security · Cryptography",
+      "title": "Encrypt with a symmetric key",
+      "xp": 40,
+      "brief": "The same key encrypts and decrypts. Write a function called `encrypt` that takes `plaintext` and `key` and returns the encrypted bytes, using the Fernet cipher from `cryptography`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Encrypt with a symmetric key\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "encrypt",
+        "plaintext",
+        "key",
+        "Fernet"
+      ],
+      "mustMatch": [
+        "Fernet",
+        "def\\s+encrypt"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "encrypt": "the word encrypt",
+        "plaintext": "the word plaintext",
+        "key": "the word key",
+        "Fernet": "the code that does the task",
+        "def\\s+encrypt": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-14-asymmetric-key",
+      "language": "python",
+      "chapter": "Security · Cryptography",
+      "title": "Sign with the private key",
+      "xp": 40,
+      "brief": "A signature proves the message came from the holder of the private key. Write a function called `sign_data` that takes `data` and `private_key` and returns the signature bytes.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Sign with the private key\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "sign_data",
+        "data",
+        "private_key",
+        "sign"
+      ],
+      "mustMatch": [
+        "def\\s+sign_data"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "sign_data": "the word sign_data",
+        "data": "the word data",
+        "private_key": "the word private_key",
+        "sign": "the word sign",
+        "def\\s+sign_data": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-15-verify-signature",
+      "language": "python",
+      "chapter": "Security · Cryptography",
+      "title": "Verify the signature",
+      "xp": 40,
+      "brief": "A signature is checked with the public key. Write a function called `verify_signature` that takes `data`, `signature` and `public_key` and returns a boolean saying whether the signature is genuine.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Verify the signature\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "verify_signature",
+        "data",
+        "signature",
+        "public_key",
+        "verify"
+      ],
+      "mustMatch": [
+        "def\\s+verify_signature"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "verify_signature": "the word verify_signature",
+        "data": "the word data",
+        "signature": "the word signature",
+        "public_key": "the word public_key",
+        "verify": "the word verify",
+        "def\\s+verify_signature": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-16-tls-cert",
+      "language": "bash",
+      "chapter": "Security · Cryptography",
+      "title": "Read the certificate",
+      "xp": 35,
+      "brief": "A certificate says who the host is and when it expires. Write the `openssl` command that reads the certificate from the host `example.com` on port 443 and prints it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read the certificate\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "openssl",
+        "s_client",
+        "example.com",
+        "443"
+      ],
+      "mustMatch": [
+        "openssl\\s+s_client"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "443": "the word 443",
+        "openssl": "the word openssl",
+        "s_client": "the word s_client",
+        "example.com": "the word example.com",
+        "openssl\\s+s_client": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-17-key-rotation",
+      "language": "python",
+      "chapter": "Security · Cryptography",
+      "title": "Rotate the key",
+      "xp": 40,
+      "brief": "A key that has been in use for a year should be replaced. Write a function called `rotate_key` that takes `key_id` and `generate` and returns the new key version that was stored.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Rotate the key\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "rotate_key",
+        "key_id",
+        "generate"
+      ],
+      "mustMatch": [
+        "def\\s+rotate_key"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "rotate_key": "the word rotate_key",
+        "key_id": "the word key_id",
+        "generate": "the word generate",
+        "def\\s+rotate_key": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-18-pbkdf2",
+      "language": "python",
+      "chapter": "Security · Cryptography",
+      "title": "Derive the key from the passphrase",
+      "xp": 40,
+      "brief": "A passphrase becomes a key through a key derivation function. Write a function called `derive_key` that takes `passphrase` and `salt` and returns the derived key using PBKDF2 with HMAC-SHA256.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Derive the key from the passphrase\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "derive_key",
+        "passphrase",
+        "salt",
+        "PBKDF2",
+        "sha256"
+      ],
+      "mustMatch": [
+        "PBKDF2",
+        "def\\s+derive_key"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "derive_key": "the word derive_key",
+        "passphrase": "the word passphrase",
+        "salt": "the word salt",
+        "PBKDF2": "the code that does the task",
+        "sha256": "the word sha256",
+        "def\\s+derive_key": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-19-password-vault",
+      "language": "python",
+      "chapter": "Security · Cryptography",
+      "title": "Keep the secret out of the code",
+      "xp": 40,
+      "brief": "A secret in the repository is a secret in every clone. Write a function called `read_secret` that takes `name` and `vault` and returns the secret value read from the vault rather than from the code.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Keep the secret out of the code\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "read_secret",
+        "name",
+        "vault"
+      ],
+      "mustMatch": [
+        "def\\s+read_secret"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "read_secret": "the word read_secret",
+        "name": "the word name",
+        "vault": "the word vault",
+        "def\\s+read_secret": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-20-random-password",
+      "language": "python",
+      "chapter": "Security · Cryptography",
+      "title": "Generate the random password",
+      "xp": 30,
+      "brief": "A generated password must not come from a predictable source. Write a function called `generate_password` that takes a `length` and returns a password built with the `secrets` module.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Generate the random password\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "generate_password",
+        "length",
+        "secrets"
+      ],
+      "mustMatch": [
+        "import\\s+secrets|secrets\\.",
+        "def\\s+generate_password"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "generate_password": "the word generate_password",
+        "length": "the word length",
+        "secrets": "the word secrets",
+        "import\\s+secrets|secrets\\.": "the code that does the task",
+        "def\\s+generate_password": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-21-least-privilege",
+      "language": "python",
+      "chapter": "Security · Access",
+      "title": "Cut the permissions down",
+      "xp": 40,
+      "brief": "A user should hold only the permissions the job needs. Write a function called `least_privilege` that takes `assigned` and `required` and returns the permissions that can be removed.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Cut the permissions down\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "least_privilege",
+        "assigned",
+        "required"
+      ],
+      "mustMatch": [
+        "def\\s+least_privilege"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "least_privilege": "the word least_privilege",
+        "assigned": "the word assigned",
+        "required": "the word required",
+        "def\\s+least_privilege": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-22-sso-policy",
+      "language": "yaml",
+      "chapter": "Security · Access",
+      "title": "Write the conditional access policy",
+      "xp": 40,
+      "brief": "A conditional policy decides when a sign-in is allowed. Write the policy with a `state` of `enabled`, a condition on `location` that is not `allowed` and the action `blockSignIn`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write the conditional access policy\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "state",
+        "enabled",
+        "location",
+        "blockSignIn",
+        "conditions"
+      ],
+      "mustMatch": [
+        "blockSignIn",
+        "state\\s*:\\s*enabled"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "state": "the word state",
+        "enabled": "the word enabled",
+        "location": "the word location",
+        "blockSignIn": "the code that does the task",
+        "conditions": "the word conditions",
+        "state\\s*:\\s*enabled": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-23-mfa-policy",
+      "language": "yaml",
+      "chapter": "Security · Access",
+      "title": "Require the second factor",
+      "xp": 35,
+      "brief": "Some accounts must carry a second factor. Write the policy that includes the administrator role and sets `requireMfa` to `true`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Require the second factor\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "include",
+        "requireMfa",
+        "true",
+        "roles"
+      ],
+      "mustMatch": [
+        "requireMfa\\s*:\\s*true"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "include": "the word include",
+        "requireMfa": "the word requireMfa",
+        "true": "the word true",
+        "roles": "the word roles",
+        "requireMfa\\s*:\\s*true": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-24-privileged-account",
+      "language": "python",
+      "chapter": "Security · Access",
+      "title": "Separate the administrator",
+      "xp": 40,
+      "brief": "The administrator account is not used for the day job. Write a function called `admin_separation` that takes `accounts` and `daily_role` and returns the accounts that hold the administrator role and are used as the daily account.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Separate the administrator\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "admin_separation",
+        "accounts",
+        "daily_role"
+      ],
+      "mustMatch": [
+        "def\\s+admin_separation"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "admin_separation": "the word admin_separation",
+        "accounts": "the word accounts",
+        "daily_role": "the word daily_role",
+        "def\\s+admin_separation": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-25-session-timeout",
+      "language": "yaml",
+      "chapter": "Security · Access",
+      "title": "Close the idle session",
+      "xp": 35,
+      "brief": "An unattended session is an open door. Write the policy with the `maximumInteractiveSessionMinutes` set to `30` and the `isSingleSession` setting turned on.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Close the idle session\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "maximumInteractiveSessionMinutes",
+        "30",
+        "isSingleSession"
+      ],
+      "mustMatch": [
+        "maximumInteractiveSessionMinutes\\s*:\\s*30"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "30": "the word 30",
+        "maximumInteractiveSessionMinutes": "the word maximumInteractiveSessionMinutes",
+        "isSingleSession": "the word isSingleSession",
+        "maximumInteractiveSessionMinutes\\s*:\\s*30": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-26-service-account",
+      "language": "yaml",
+      "chapter": "Security · Access",
+      "title": "Give the service its own identity",
+      "xp": 40,
+      "brief": "A service that runs on a schedule uses a managed identity rather than a stored key. Write the resource that names the identity `pipeline-runner` and gives it the role `Storage Blob Data Contributor`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Give the service its own identity\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "pipeline-runner",
+        "role",
+        "Storage Blob Data Contributor"
+      ],
+      "mustMatch": [
+        "Storage Blob Data Contributor",
+        "role"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "pipeline-runner": "the word pipeline-runner",
+        "role": "the code that does the task",
+        "Storage Blob Data Contributor": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-27-review-access",
+      "language": "python",
+      "chapter": "Security · Access",
+      "title": "Review who has access",
+      "xp": 40,
+      "brief": "Access that nobody needs is still access. Write a function called `stale_access` that takes `assignments` and `last_used` and returns the assignments that have not been used in ninety days.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Review who has access\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "stale_access",
+        "assignments",
+        "last_used"
+      ],
+      "mustMatch": [
+        "def\\s+stale_access"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "stale_access": "the word stale_access",
+        "assignments": "the word assignments",
+        "last_used": "the word last_used",
+        "def\\s+stale_access": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-28-password-policy",
+      "language": "yaml",
+      "chapter": "Security · Access",
+      "title": "Write the password policy",
+      "xp": 35,
+      "brief": "The policy sets the floor. Write the password policy with `minLength` of `14`, `requireNumbers` turned on and `passwordHistoryCount` of `24`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write the password policy\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "minLength",
+        "14",
+        "requireNumbers",
+        "passwordHistoryCount"
+      ],
+      "mustMatch": [
+        "minLength\\s*:\\s*14",
+        "requireNumbers"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "14": "the word 14",
+        "minLength": "the word minLength",
+        "requireNumbers": "the code that does the task",
+        "passwordHistoryCount": "the word passwordHistoryCount",
+        "minLength\\s*:\\s*14": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-29-firewall-rule",
+      "language": "yaml",
+      "chapter": "Security · Network",
+      "title": "Open only what is needed",
+      "xp": 35,
+      "brief": "A firewall rule that allows everything is no rule at all. Write the security group rule with the port range `443` and the source `10.0.0.0/8`, with no wide-open source.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Open only what is needed\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "443",
+        "10.0.0.0/8",
+        "from_port",
+        "to_port"
+      ],
+      "mustMatch": [
+        "10\\.0\\.0\\.0/8",
+        "443"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "443": "the code that does the task",
+        "10.0.0.0/8": "the word 10.0.0.0/8",
+        "from_port": "the word from_port",
+        "to_port": "the word to_port",
+        "10\\.0\\.0\\.0/8": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-30-segments",
+      "language": "python",
+      "chapter": "Security · Network",
+      "title": "Split the network into segments",
+      "xp": 40,
+      "brief": "A workstation in the guest network must not reach the database. Write a function called `segment_allowed` that takes `source_segment`, `target_segment` and `rules` and returns a boolean saying whether the traffic is allowed.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Split the network into segments\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "segment_allowed",
+        "source_segment",
+        "target_segment",
+        "rules"
+      ],
+      "mustMatch": [
+        "def\\s+segment_allowed"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "segment_allowed": "the word segment_allowed",
+        "source_segment": "the word source_segment",
+        "target_segment": "the word target_segment",
+        "rules": "the word rules",
+        "def\\s+segment_allowed": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-31-vpn-tunnel",
+      "language": "bash",
+      "chapter": "Security · Network",
+      "title": "Check the tunnel is up",
+      "xp": 35,
+      "brief": "A site-to-site tunnel has to be verified. Write the command that shows the tunnel interface and its status, using `ipsec status`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Check the tunnel is up\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ipsec",
+        "status"
+      ],
+      "mustMatch": [
+        "ipsec\\s+status"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ipsec": "the word ipsec",
+        "status": "the word status",
+        "ipsec\\s+status": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-32-ids-rule",
+      "language": "bash",
+      "chapter": "Security · Network",
+      "title": "Write the intrusion rule",
+      "xp": 40,
+      "brief": "An intrusion rule matches a traffic pattern. Write the `suricata` command that lists the rules loaded from the file `ids.rules`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write the intrusion rule\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "suricata",
+        "-S",
+        "ids.rules"
+      ],
+      "mustMatch": [
+        "suricata",
+        "-S"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "suricata": "the code that does the task",
+        "-S": "the code that does the task",
+        "ids.rules": "the word ids.rules"
+      }
+    },
+    {
+      "id": "sec-33-dns-blocklist",
+      "language": "bash",
+      "chapter": "Security · Network",
+      "title": "Block the known bad names",
+      "xp": 35,
+      "brief": "A resolver that refuses to answer for known malicious domains stops a lot of traffic. Write the command that points the resolver at the blocklist file `malware.lists` using `dnsmasq`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Block the known bad names\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "dnsmasq",
+        "addn-hosts",
+        "malware.lists"
+      ],
+      "mustMatch": [
+        "addn-hosts"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "dnsmasq": "the word dnsmasq",
+        "addn-hosts": "the code that does the task",
+        "malware.lists": "the word malware.lists"
+      }
+    },
+    {
+      "id": "sec-34-tls-policy",
+      "language": "yaml",
+      "chapter": "Security · Network",
+      "title": "Require the modern protocols",
+      "xp": 40,
+      "brief": "Old protocols are the ones with the known breaks. Write the TLS policy that allows TLS 1.2 and TLS 1.3 only, with `minVersion` set to `1.2`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Require the modern protocols\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "minVersion",
+        "1.2",
+        "1.3",
+        "tls"
+      ],
+      "mustMatch": [
+        "minVersion\\s*:\\s*['\"]?1\\.2"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "minVersion": "the word minVersion",
+        "1.2": "the word 1.2",
+        "1.3": "the word 1.3",
+        "tls": "the word tls",
+        "minVersion\\s*:\\s*['\"]?1\\.2": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-35-bastion-host",
+      "language": "bash",
+      "chapter": "Security · Network",
+      "title": "Reach the servers through the bastion",
+      "xp": 35,
+      "brief": "The servers have no public address. Write the command that opens an interactive shell on `app-01` by going through the bastion host `bastion.example.com`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Reach the servers through the bastion\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ssh",
+        "-J",
+        "bastion.example.com",
+        "app-01"
+      ],
+      "mustMatch": [
+        "ssh[\\s\\S]*-J[\\s\\S]*bastion"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ssh": "the word ssh",
+        "-J": "the word -J",
+        "bastion.example.com": "the word bastion.example.com",
+        "app-01": "the word app-01",
+        "ssh[\\s\\S]*-J[\\s\\S]*bastion": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-36-netflow",
+      "language": "python",
+      "chapter": "Security · Network",
+      "title": "Read the flow record",
+      "xp": 40,
+      "brief": "Flow records say who talked to whom and how much. Write a function called `top_talkers` that takes a list of flow records and returns the ten addresses with the most bytes sent.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read the flow record\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "top_talkers"
+      ],
+      "mustMatch": [
+        "def\\s+top_talkers"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "top_talkers": "the word top_talkers",
+        "def\\s+top_talkers": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-37-firewall-host",
+      "language": "bash",
+      "chapter": "Security · Endpoint",
+      "title": "Turn on the host firewall",
+      "xp": 30,
+      "brief": "The host firewall is the last line. Write the `ufw` command that allows inbound SSH and then enables the firewall.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Turn on the host firewall\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ufw",
+        "allow",
+        "22",
+        "enable"
+      ],
+      "mustMatch": [
+        "ufw[\\s\\S]*allow[\\s\\S]*enable"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "22": "the word 22",
+        "ufw": "the word ufw",
+        "allow": "the word allow",
+        "enable": "the word enable",
+        "ufw[\\s\\S]*allow[\\s\\S]*enable": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-38-disk-encryption",
+      "language": "bash",
+      "chapter": "Security · Endpoint",
+      "title": "Check the disk encryption",
+      "xp": 30,
+      "brief": "A stolen laptop with an unencrypted disk hands over everything. Write the `lsblk` command that shows the block devices and their encryption type, using the `--output` flag.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Check the disk encryption\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "lsblk",
+        "--output",
+        "NAME,TYPE,FSTYPE"
+      ],
+      "mustMatch": [
+        "lsblk",
+        "--output"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "lsblk": "the code that does the task",
+        "--output": "the code that does the task",
+        "NAME,TYPE,FSTYPE": "the word NAME,TYPE,FSTYPE"
+      }
+    },
+    {
+      "id": "sec-39-file-permissions",
+      "language": "bash",
+      "chapter": "Security · Endpoint",
+      "title": "Fix the permissions",
+      "xp": 30,
+      "brief": "A world-readable private key is a leaked private key. Write the `chmod` command that gives the owner read and write only on `id_rsa`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Fix the permissions\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "chmod",
+        "600",
+        "id_rsa"
+      ],
+      "mustMatch": [
+        "chmod\\s+600\\s+id_rsa"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "600": "the word 600",
+        "chmod": "the word chmod",
+        "id_rsa": "the word id_rsa",
+        "chmod\\s+600\\s+id_rsa": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-40-patch-check",
+      "language": "bash",
+      "chapter": "Security · Endpoint",
+      "title": "Find the missing patches",
+      "xp": 35,
+      "brief": "An unpatched host is the usual way in. Write the `apt` command that lists the packages that have an upgrade available.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Find the missing patches\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "apt",
+        "list",
+        "--upgradable"
+      ],
+      "mustMatch": [
+        "apt[\\s\\S]*--upgradable"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "apt": "the word apt",
+        "list": "the word list",
+        "--upgradable": "the word --upgradable",
+        "apt[\\s\\S]*--upgradable": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-41-edr-heartbeat",
+      "language": "python",
+      "chapter": "Security · Endpoint",
+      "title": "Spot the agent that stopped",
+      "xp": 40,
+      "brief": "An endpoint agent that stops reporting is usually an agent that was stopped. Write a function called `stale_agents` that takes `heartbeats` and `threshold_minutes` and returns the hosts that have not reported within the threshold.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Spot the agent that stopped\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "stale_agents",
+        "heartbeats",
+        "threshold_minutes"
+      ],
+      "mustMatch": [
+        "def\\s+stale_agents"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "stale_agents": "the word stale_agents",
+        "heartbeats": "the word heartbeats",
+        "threshold_minutes": "the word threshold_minutes",
+        "def\\s+stale_agents": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-42-data-classify",
+      "language": "python",
+      "chapter": "Security · Data",
+      "title": "Classify the data",
+      "xp": 40,
+      "brief": "Different data gets different protection. Write a function called `classify` that takes `data` and returns the classification, which is `restricted` when it holds a national id number and `internal` otherwise.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Classify the data\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "classify",
+        "data",
+        "restricted",
+        "internal"
+      ],
+      "mustMatch": [
+        "def\\s+classify"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "classify": "the word classify",
+        "data": "the word data",
+        "restricted": "the word restricted",
+        "internal": "the word internal",
+        "def\\s+classify": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-43-dlp-rule",
+      "language": "yaml",
+      "chapter": "Security · Data",
+      "title": "Write the loss prevention rule",
+      "xp": 45,
+      "brief": "A card number must never leave the organisation. Write the DLP rule that matches the pattern `credit_card` with the action `block` and the severity `high`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write the loss prevention rule\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "credit_card",
+        "block",
+        "high",
+        "severity"
+      ],
+      "mustMatch": [
+        "credit_card",
+        "block"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "credit_card": "the code that does the task",
+        "block": "the code that does the task",
+        "high": "the word high",
+        "severity": "the word severity"
+      }
+    },
+    {
+      "id": "sec-44-backup-restore-test",
+      "language": "bash",
+      "chapter": "Security · Data",
+      "title": "Prove the restore works",
+      "xp": 35,
+      "brief": "A backup that has never been restored is not a backup. Write the `pg_restore` command that restores the dump `nightly.dump` into the database `analytics` with verbose output.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Prove the restore works\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "pg_restore",
+        "nightly.dump",
+        "analytics",
+        "-v"
+      ],
+      "mustMatch": [
+        "pg_restore[\\s\\S]*nightly\\.dump"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "pg_restore": "the word pg_restore",
+        "nightly.dump": "the word nightly.dump",
+        "analytics": "the word analytics",
+        "-v": "the word -v",
+        "pg_restore[\\s\\S]*nightly\\.dump": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-45-secure-delete",
+      "language": "bash",
+      "chapter": "Security · Endpoint",
+      "title": "Destroy the key material",
+      "xp": 35,
+      "brief": "A key on a retired disk has to be unrecoverable. Write the `shred` command that overwrites the file `disk.key` three times and then removes it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Destroy the key material\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "shred",
+        "disk.key",
+        "-n",
+        "3",
+        "-z"
+      ],
+      "mustMatch": [
+        "shred[\\s\\S]*disk\\.key"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "3": "the word 3",
+        "shred": "the word shred",
+        "disk.key": "the word disk.key",
+        "-n": "the word -n",
+        "-z": "the word -z",
+        "shred[\\s\\S]*disk\\.key": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-46-isolate-host",
+      "language": "bash",
+      "chapter": "Security · Response",
+      "title": "Isolate the host",
+      "xp": 35,
+      "brief": "A compromised host has to be cut off before it is examined. Write the `iptables` command that drops all the inbound traffic to the host.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Isolate the host\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "iptables",
+        "-I",
+        "INPUT",
+        "-j",
+        "DROP"
+      ],
+      "mustMatch": [
+        "iptables[\\s\\S]*INPUT[\\s\\S]*DROP"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "iptables": "the word iptables",
+        "-I": "the word -I",
+        "INPUT": "the word INPUT",
+        "-j": "the word -j",
+        "DROP": "the word DROP",
+        "iptables[\\s\\S]*INPUT[\\s\\S]*DROP": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-47-collect-evidence",
+      "language": "bash",
+      "chapter": "Security · Response",
+      "title": "Collect the evidence",
+      "xp": 40,
+      "brief": "The order of the evidence matters. Write the command that captures the memory of the host into the file `memory.dmp` using `avml`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Collect the evidence\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "avml",
+        "memory.dmp"
+      ],
+      "mustMatch": [
+        "avml"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "avml": "the code that does the task",
+        "memory.dmp": "the word memory.dmp"
+      }
+    },
+    {
+      "id": "sec-48-hash-evidence",
+      "language": "bash",
+      "chapter": "Security · Response",
+      "title": "Hash the evidence",
+      "xp": 30,
+      "brief": "The hash proves the file has not changed. Write the `sha256sum` command that writes the hash of `disk.img` into the file `disk.sha256`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Hash the evidence\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "sha256sum",
+        "disk.img",
+        "disk.sha256"
+      ],
+      "mustMatch": [
+        "sha256sum[\\s\\S]*disk\\.img"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "sha256sum": "the word sha256sum",
+        "disk.img": "the word disk.img",
+        "disk.sha256": "the word disk.sha256",
+        "sha256sum[\\s\\S]*disk\\.img": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-49-incident-timeline",
+      "language": "python",
+      "chapter": "Security · Response",
+      "title": "Build the timeline",
+      "xp": 40,
+      "brief": "An incident is read from a timeline, not from a single log. Write a function called `build_timeline` that takes a list of events and returns them sorted by their timestamp.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Build the timeline\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "build_timeline"
+      ],
+      "mustMatch": [
+        "def\\s+build_timeline",
+        "sort"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "build_timeline": "the word build_timeline",
+        "def\\s+build_timeline": "the code that does the task",
+        "sort": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-50-containment",
+      "language": "python",
+      "chapter": "Security · Response",
+      "title": "Contain the incident",
+      "xp": 45,
+      "brief": "Containment stops the spread while the investigation continues. Write a function called `contain` that takes `affected_hosts` and `actions` and returns the containment steps for each host.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Contain the incident\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "contain",
+        "affected_hosts",
+        "actions"
+      ],
+      "mustMatch": [
+        "def\\s+contain"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "contain": "the word contain",
+        "affected_hosts": "the word affected_hosts",
+        "actions": "the word actions",
+        "def\\s+contain": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-51-eradication",
+      "language": "python",
+      "chapter": "Security · Response",
+      "title": "Eradicate the cause",
+      "xp": 45,
+      "brief": "Eradication removes the route in, not just the intruder. Write a function called `eradicate` that takes `root_cause` and `remediation` and returns the list of actions that close the root cause.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Eradicate the cause\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "eradicate",
+        "root_cause",
+        "remediation"
+      ],
+      "mustMatch": [
+        "def\\s+eradicate"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "eradicate": "the word eradicate",
+        "root_cause": "the word root_cause",
+        "remediation": "the word remediation",
+        "def\\s+eradicate": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-52-recovery",
+      "language": "python",
+      "chapter": "Security · Response",
+      "title": "Restore and watch",
+      "xp": 45,
+      "brief": "A recovery that is not watched is a repeat waiting to happen. Write a function called `recovery_plan` that takes `services` and `monitoring_days` and returns the recovery steps with the monitoring period attached.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Restore and watch\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "recovery_plan",
+        "services",
+        "monitoring_days"
+      ],
+      "mustMatch": [
+        "def\\s+recovery_plan"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "recovery_plan": "the word recovery_plan",
+        "services": "the word services",
+        "monitoring_days": "the word monitoring_days",
+        "def\\s+recovery_plan": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-53-log-retention",
+      "language": "yaml",
+      "chapter": "Security · Response",
+      "title": "Keep the logs long enough",
+      "xp": 35,
+      "brief": "The logs have to outlive the investigation. Write the retention policy with a `retentionInDays` of `365` and the storage class set to `archive`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Keep the logs long enough\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "retentionInDays",
+        "365",
+        "archive"
+      ],
+      "mustMatch": [
+        "retentionInDays\\s*:\\s*365"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "365": "the word 365",
+        "retentionInDays": "the word retentionInDays",
+        "archive": "the word archive",
+        "retentionInDays\\s*:\\s*365": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-54-compliance-evidence",
+      "language": "python",
+      "chapter": "Security · Response",
+      "title": "Prove the control works",
+      "xp": 40,
+      "brief": "An audit asks for evidence, not an assurance. Write a function called `control_evidence` that takes `control`, `period` and `records` and returns the evidence bundle for that period.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Prove the control works\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "control_evidence",
+        "control",
+        "period",
+        "records"
+      ],
+      "mustMatch": [
+        "def\\s+control_evidence"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "control_evidence": "the word control_evidence",
+        "control": "the word control",
+        "period": "the word period",
+        "records": "the word records",
+        "def\\s+control_evidence": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-55-vulnerability-scan",
+      "language": "python",
+      "chapter": "Security · Response",
+      "title": "Read the scan report",
+      "xp": 40,
+      "brief": "A scanner reports thousands of findings and the team can fix three. Write a function called `prioritise` that takes `findings` and returns them ordered by severity and by whether the asset is exposed.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Read the scan report\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "prioritise",
+        "findings"
+      ],
+      "mustMatch": [
+        "def\\s+prioritise",
+        "sort"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "prioritise": "the word prioritise",
+        "findings": "the word findings",
+        "def\\s+prioritise": "the code that does the task",
+        "sort": "the code that does the task"
+      }
+    },
+    {
+      "id": "sec-56-secure-baseline",
+      "language": "python",
+      "chapter": "Security · Response",
+      "title": "Check the baseline",
+      "xp": 40,
+      "brief": "A baseline is the list of settings that must hold. Write a function called `check_baseline` that takes `settings` and `baseline` and returns the settings that do not match.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Check the baseline\n# Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "def",
+        "check_baseline",
+        "settings",
+        "baseline"
+      ],
+      "mustMatch": [
+        "def\\s+check_baseline"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "def": "the word def",
+        "check_baseline": "the word check_baseline",
+        "settings": "the word settings",
+        "baseline": "the word baseline",
+        "def\\s+check_baseline": "the code that does the task"
+      }
+    }
+  ]
+}

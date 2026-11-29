@@ -111,12 +111,36 @@ export const MOBILE_CHAPTERS = {
       {
         title: 'The types you will meet first',
         body: 'Swift is strongly typed and the type is usually written out. `Int` is a whole number, `Double` is a decimal, `String` is text, `Bool` is true or false, and `Char` is one character. The compiler infers the type from the value, so `let count = 3` is an Int without you saying so, and the type is fixed once it is set.',
-        code: 'let count = 3           // Int\nlet price = 19.99       // Double\nlet title = "Notes"     // String\nlet isDone = false      // Bool\nlet letter: Character = "S"\n\nlet total = 1 + 2       // Int\nlet sum = 1 + 2.5      // Double, because 2.5 is'
+        code: 'let count = 3           // Int\nlet price = 19.99       // Double\nlet title = "Notes"     // String\nlet isDone = false      // Bool\nlet letter: Character = "S"\n\nlet total = 1 + 2       // Int\nlet sum = 1 + 2.5      // Double, because 2.5 is',
+        chart: {
+          kind: 'bar',
+          title: 'The Swift types you will meet first',
+          caption: 'Swift has no implicit conversion, so the type on the right of the assignment is always checked.',
+          data: [
+            { label: 'Int', value: 1, color: '#65b2ff' },
+            { label: 'Double', value: 1, color: '#95ffa4' },
+            { label: 'String', value: 1, color: '#ffb86c' },
+            { label: 'Bool', value: 1, color: '#b9a6ff' },
+            { label: 'Array', value: 1, color: '#63f2f1' },
+            { label: 'Dictionary', value: 1, color: '#f92672' }
+          ]
+        }
       },
       {
         title: 'Optionals: the value or nothing',
         body: 'An optional is a value that may or may not be there. It is written with a question mark, and reading it always needs the unwrapping, which is the compiler insisting you say what happens when there is nothing. `if let` unwraps and only runs the block when the value is there, and `guard let` does the same but leaves the function when there is not.',
-        code: 'let maybeName: String? = "Sabbir"\n\nif let name = maybeName {\n    print("Hello \\(name)")\n}\n\nfunc greet(from value: String?) {\n    guard let value = value else { return }\n    print("Hello \\(value)")\n}'
+        code: 'let maybeName: String? = "Sabbir"\n\nif let name = maybeName {\n    print("Hello \\(name)")\n}\n\nfunc greet(from value: String?) {\n    guard let value = value else { return }\n    print("Hello \\(value)")\n}',
+        chart: {
+          kind: 'bar',
+          title: 'The ways to unwrap an optional',
+          caption: 'Each of these asks the same question in a different way: is there a value here?',
+          data: [
+            { label: 'if let', value: 1, color: '#95ffa4' },
+            { label: 'guard let', value: 1, color: '#65b2ff' },
+            { label: '?? — default', value: 1, color: '#ffb86c' },
+            { label: '! — force', value: 1, color: '#f92672' }
+          ]
+        }
       },
       {
         title: 'String interpolation',
@@ -257,7 +281,18 @@ export const MOBILE_CHAPTERS = {
       {
         title: 'The activity and the composable screen',
         body: 'An activity is the entry point the system starts and owns. The modern way to draw the screen is a composable: a function that takes state and returns UI, and can be previewed without running the app. The activity sets the content and the composable does the drawing.',
-        code: 'class MainActivity : ComponentActivity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContent {\n            NotesScreen()\n        }\n    }\n}\n\n@Composable\nfun NotesScreen() {\n    Column(modifier = Modifier.padding(24.dp)) {\n        Text("Notes", style = MaterialTheme.typography.headlineMedium)\n        Button(onClick = { /* tap */ }) {\n            Text("Add")\n        }\n    }\n}'
+        code: 'class MainActivity : ComponentActivity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContent {\n            NotesScreen()\n        }\n    }\n}\n\n@Composable\nfun NotesScreen() {\n    Column(modifier = Modifier.padding(24.dp)) {\n        Text("Notes", style = MaterialTheme.typography.headlineMedium)\n        Button(onClick = { /* tap */ }) {\n            Text("Add")\n        }\n    }\n}',
+        chart: {
+          kind: 'bar',
+          title: 'The parts of an Android screen',
+          caption: 'The activity hosts the screen and the composable draws it. The state lives above both.',
+          data: [
+            { label: 'Activity', value: 1, color: '#65b2ff' },
+            { label: 'Composable', value: 1, color: '#95ffa4' },
+            { label: 'State', value: 1, color: '#ffb86c' },
+            { label: 'ViewModel', value: 1, color: '#b9a6ff' }
+          ]
+        }
       },
       {
         title: 'Data classes, objects and companions',
@@ -405,7 +440,19 @@ export const MOBILE_CHAPTERS = {
       {
         title: 'Flexbox is the layout model',
         body: 'React Native uses flexbox, and the default direction is a column, unlike the web. The flex property says how a child shares the leftover space along the main axis, which is how a row of buttons divides a screen.',
-        code: '<View style={{ flexDirection: \'row\', gap: 12 }}>\n  <View style={{ flex: 1 }}><Button title="One" /></View>\n  <View style={{ flex: 2 }}><Button title="Two" /></View>\n</View>'
+        code: '<View style={{ flexDirection: \'row\', gap: 12 }}>\n  <View style={{ flex: 1 }}><Button title="One" /></View>\n  <View style={{ flex: 2 }}><Button title="Two" /></View>\n</View>',
+        chart: {
+          kind: 'bar',
+          title: 'The flexbox properties',
+          caption: 'The direction decides the main axis, and the justify and align properties place things on the two axes.',
+          data: [
+            { label: 'flexDirection', value: 1, color: '#65b2ff' },
+            { label: 'justifyContent', value: 1, color: '#95ffa4' },
+            { label: 'alignItems', value: 1, color: '#ffb86c' },
+            { label: 'flex', value: 1, color: '#b9a6ff' },
+            { label: 'gap', value: 1, color: '#63f2f1' }
+          ]
+        }
       },
       {
         title: 'State is a hook',

@@ -116,7 +116,11 @@ const DATA_FILE = {
   'systems-c': '/data/lab-track-systems-c.json',
   frontend: '/data/lab-track-frontend.json',
   tooling: '/data/lab-track-tooling.json',
-  linux: '/data/lab-track-linux.json'
+  linux: '/data/lab-track-linux.json',
+  'data-engineering': '/data/lab-track-data-engineering.json',
+  cloud: '/data/lab-track-cloud.json',
+  kubernetes: '/data/lab-track-kubernetes.json',
+  security: '/data/lab-track-security.json'
 };
 
 const knownData = new Set(Object.values(DATA_FILE));

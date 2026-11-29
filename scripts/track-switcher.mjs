@@ -30,7 +30,12 @@ const SHORT = {
   'systems-c': 'C & C++',
   frontend: 'Frontend',
   tooling: 'Tooling',
-  linux: 'Linux'
+  linux: 'Linux',
+  cloudflare: 'Cloudflare',
+  'data-engineering': 'Data Engineering',
+  cloud: 'Cloud',
+  kubernetes: 'Kubernetes',
+  security: 'Security'
 };
 
 /**

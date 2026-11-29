@@ -54,6 +54,17 @@ const trackFiles = () => {
   // offline and the whole workbench stops.
   files.add('edge-api.js');
 
+  // The module that registers the offline cache. The homepage and every
+  // track page import it, so without it a reader who lands on a course
+  // page directly never gets the cache and keeps running against an old
+  // copy of the site.
+  files.add('service-worker.js');
+
+  // The build version. The workbench writes it into the address of every
+  // module it imports, so a new build is a new module and a browser
+  // that kept the old copy cannot serve it again.
+  files.add('build-version.js');
+
   // The chart renderer, its styles and the data every track draws from.
   files.add('course-charts.js');
   files.add('course-charts.css');
@@ -125,6 +136,33 @@ const trackFiles = () => {
 
 const docs = new URL('docs/', root);
 const NEW = trackFiles();
+
+/*
+ * The version is written in two places: the offline cache is named after
+ * it, and the workbench writes it into the address of every module it
+ * imports. When the two disagree the workbench asks for modules under one
+ * version and the cache keeps them under another, so a reader gets the
+ * old file back after a deploy. The deployment writes both at once; this
+ * keeps them in step locally too.
+ */
+const versionOf = (file, pattern) => {
+  const match = fs.readFileSync(new URL(file, docs), 'utf8').match(pattern);
+  return match ? match[1] : null;
+};
+
+const swVersion = versionOf('sw.js', /const VERSION\s*=\s*['"]([^'"]+)['"]/);
+const buildVersion = versionOf('build-version.js', /export const BUILD_VERSION\s*=\s*['"]([^'"]+)['"]/);
+
+if (swVersion && buildVersion && swVersion !== buildVersion) {
+  console.log('the offline cache is named ' + swVersion + ' but the workbench asks for ' + buildVersion + '; the cache was renamed to match');
+  fs.writeFileSync(
+    new URL('sw.js', docs),
+    fs.readFileSync(new URL('sw.js', docs), 'utf8').replace(
+      /const VERSION\s*=\s*['"][^'"]+['"]/,
+      "const VERSION = '" + buildVersion + "'"
+    )
+  );
+}
 
 // A file that is listed but not on disk makes the whole precache fail,
 // so a name that does not exist is never added.

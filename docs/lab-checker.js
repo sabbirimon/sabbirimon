@@ -109,6 +109,17 @@ export const LANGUAGE_RULES = {
   bash: {
     line: '#', block: null, quotes: ["'", '"'], indent: '  ',
     keywords: ['echo', 'cd', 'ls', 'pwd', 'mkdir', 'rm', 'cp', 'mv', 'cat', 'grep', 'sed', 'awk', 'find', 'xargs', 'sort', 'uniq', 'head', 'tail', 'wc', 'chmod', 'chown', 'sudo', 'export', 'source', 'alias', 'if', 'then', 'else', 'elif', 'fi', 'for', 'do', 'done', 'while', 'case', 'esac', 'function', 'return', 'exit', 'set', 'unset', 'trap', 'test', 'git', 'npm', 'node', 'pip', 'apt', 'apt-get', 'dpkg', 'snap', 'systemctl', 'journalctl', 'ip', 'ping', 'dig', 'curl', 'wget', 'tar', 'ssh', 'scp', 'containerlab']
+  },
+  /*
+   * The YAML tracks (the Cloud and the Kubernetes labs) write
+   * configuration, not code. The comment marker is the same as the
+   * shell's, and without an entry here the checker would find no rules
+   * and a word in the starter's own comment would satisfy the rule that
+   * is meant to check the learner's answer.
+   */
+  yaml: {
+    line: '#', block: null, quotes: ["'", '"'], indent: '  ',
+    keywords: ['apiVersion', 'kind', 'metadata', 'spec', 'data', 'rules', 'items', 'status', 'name', 'namespace', 'labels', 'selector', 'matchLabels', 'template', 'containers', 'image', 'ports', 'env', 'envFrom', 'resources', 'requests', 'limits', 'volumeMounts', 'volumes', 'configMap', 'secret', 'serviceAccountName', 'replicas', 'strategy', 'type', 'value', 'path', 'pathType', 'backend', 'host', 'ingress', 'egress', 'source', 'destination', 'cidr_blocks', 'from_port', 'to_port', 'protocol', 'availability_zone', 'access', 'block_public_access', 'versioning', 'bucket', 'provider', 'terraform', 'required_providers', 'variable', 'output', 'module', 'provisioner', 'parameters', 'lifecycle', 'schedule', 'suspend', 'concurrencyPolicy']
   }
 };
 

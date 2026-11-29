@@ -17,6 +17,7 @@ import { initAchievements } from './achievements-ui.js';
 import { initSiteNav } from './site-nav.js';
 import { initGitHubStats } from './github-stats.js';
 import { initPixelDisplay } from './pixel-display.js';
+import { registerServiceWorker } from './service-worker.js';
 const $ = s => document.querySelector(s);
 const read = (key, fallback) => { try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; } };
 let toastTimer;
@@ -64,11 +65,6 @@ document.querySelectorAll('.project-card,.game-card,.about-card,.gridworks-featu
 const SNAKE_BEST_KEYS = ['easy','normal','hard'].flatMap(level => [level, `walls-${level}`, `night-${level}`, `timed-${level}`]);
 function syncScores() { const best = Math.max(...SNAKE_BEST_KEYS.map(d => Number(read(`sabbir-arcade-v1-snake-${d}`, '0')) || 0)); $('[data-best-preview="snake"]').textContent = String(best).padStart(3,'0'); }
 syncScores(); document.addEventListener('arcade:score', syncScores);
-if ('serviceWorker' in navigator) {
-  let refreshing = false;
-  const hadController = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !refreshing) { refreshing = true; location.reload(); } });
-  navigator.serviceWorker.register('./sw.js'+new URL(import.meta.url).search, { updateViaCache: 'none' }).then(async registration => { registration.update().catch(() => {}); await navigator.serviceWorker.ready; $('#offline-status').textContent = '✓ Games ready for offline adventures'; }).catch(() => { $('#offline-status').textContent = 'Online arcade ready'; });
-}
+registerServiceWorker({ status: '#offline-status', ready: '✓ Games ready for offline adventures', offline: 'Online arcade ready' });
 
 document.getElementById('copy-whatsapp')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('@imons');toast('WhatsApp username copied: @imons');}catch{toast('WhatsApp: @imons');}});

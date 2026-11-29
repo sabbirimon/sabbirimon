@@ -287,6 +287,54 @@ export const TRACKS = [
     exam: 'cloudflare',
     accent: 'amber',
     summary: 'The edge bench. Run code on the edge, keep state in the products that own it, cache properly, secure the zone and ship it from a pipeline.'
+  },
+  {
+    id: 'data-engineering',
+    editor: 'pipeline.py',
+    title: 'Data Engineering Lab',
+    subject: 'Warehouses, pipelines, dbt, streaming, lakehouse and data quality',
+    lab: 'data-engineering.html',
+    chapters: 'data-engineering-chapters.js',
+    quiz: 'data-engineering',
+    exam: 'data-engineering',
+    accent: 'sky',
+    summary: 'The data bench. Land the raw files, model them, keep them fresh and prove the numbers are right.'
+  },
+  {
+    id: 'cloud',
+    editor: 'main.tf',
+    title: 'Cloud Lab',
+    subject: 'AWS, Azure and GCP: networking, identity, compute, storage, data and the bill',
+    lab: 'cloud.html',
+    chapters: 'cloud-chapters.js',
+    quiz: 'cloud',
+    exam: 'cloud',
+    accent: 'amber',
+    summary: 'The three clouds as one course. The network, the identity, the compute, the storage, the data and the bill, side by side.'
+  },
+  {
+    id: 'kubernetes',
+    editor: 'deployment.yaml',
+    title: 'Kubernetes & Containers Lab',
+    subject: 'Containers, workloads, configuration, storage, scheduling and operations',
+    lab: 'kubernetes.html',
+    chapters: 'kubernetes-chapters.js',
+    quiz: 'kubernetes',
+    exam: 'kubernetes',
+    accent: 'teal',
+    summary: 'The cluster bench. Build the image, describe the workload, schedule it, configure it and run it day to day.'
+  },
+  {
+    id: 'security',
+    editor: 'response.py',
+    title: 'Cybersecurity Lab',
+    subject: 'Threats, cryptography, access control, network defence, endpoints and response',
+    lab: 'security.html',
+    chapters: 'security-chapters.js',
+    quiz: 'security',
+    exam: 'security',
+    accent: 'rose',
+    summary: 'The defensive bench. Know the attack, know the control, and know what to do when it happens anyway.'
   }
 ];
 

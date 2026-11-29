@@ -1,6 +1,6 @@
 {
   "totals": {
-    "exercises": 2279,
+    "exercises": 2492,
     "families": 10
   },
   "families": [
@@ -250,7 +250,7 @@
       "license": "MIT",
       "licenseUrl": "https://github.com/w3schools/module/blob/master/LICENSE",
       "trademark": false,
-      "count": 635,
+      "count": 848,
       "courses": [
         {
           "id": "cloudflare",
@@ -268,9 +268,29 @@
           "count": 63
         },
         {
+          "id": "cloud",
+          "title": "Cloud Lab",
+          "count": 58
+        },
+        {
+          "id": "security",
+          "title": "Cybersecurity Lab",
+          "count": 56
+        },
+        {
+          "id": "kubernetes",
+          "title": "Kubernetes & Containers Lab",
+          "count": 54
+        },
+        {
           "id": "python",
           "title": "Python & Data Lab",
           "count": 50
+        },
+        {
+          "id": "data-engineering",
+          "title": "Data Engineering Lab",
+          "count": 45
         },
         {
           "id": "typescript",
