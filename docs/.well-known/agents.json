@@ -43,7 +43,7 @@
     "sitemap": "https://imon.com.bd/sitemap.xml",
     "robots": "https://imon.com.bd/robots.txt",
     "courseCount": 22,
-    "exerciseCount": 2260
+    "exerciseCount": 2279
   },
   "entryPoints": [
     {
@@ -283,7 +283,7 @@
     {
       "path": "/data/lab-track-sql.json",
       "format": "application/json",
-      "description": "The SQL Lab course: 42 exercises across 10 chapters, with briefs, requirements and reference answers."
+      "description": "The SQL Lab course: 48 exercises across 16 chapters, with briefs, requirements and reference answers."
     },
     {
       "path": "/data/lab-track-typescript.json",
@@ -308,7 +308,7 @@
     {
       "path": "/data/lab-track-devops.json",
       "format": "application/json",
-      "description": "The DevOps Lab course: 543 exercises across 37 chapters, with briefs, requirements and reference answers."
+      "description": "The DevOps Lab course: 556 exercises across 46 chapters, with briefs, requirements and reference answers."
     },
     {
       "path": "/data/lab-track-python.json",

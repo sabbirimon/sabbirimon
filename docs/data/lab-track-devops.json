@@ -17750,6 +17750,450 @@
         "psql[\\s\\S]*count": "the command that proves the restore worked"
       },
       "title": "Back it up and prove the restore"
+    },
+    {
+      "id": "awsnet-001-launch-an-ec2-instance-in-a-vpc",
+      "title": "Launch an EC2 instance inside a VPC",
+      "language": "bash",
+      "chapter": "Cloud · A VPC from scratch",
+      "xp": 20,
+      "brief": "A VPC with a public subnet, an internet gateway and a route table is in place. The last step is to launch an instance into the public subnet and reach it over SSH.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Launch an EC2 instance inside a VPC\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "create-vpc",
+        "create-subnet",
+        "create-route",
+        "run-instances",
+        "create-route-table"
+      ],
+      "commands": [
+        "aws ec2 create-vpc --cidr-block 10.0.0.0/16",
+        "aws ec2 create-subnet --vpc-id vpc-0abc123 --cidr-block 10.0.1.0/24 --availability-zone ap-southeast-1a",
+        "aws ec2 create-route-table --vpc-id vpc-0abc123",
+        "aws ec2 create-route --route-table-id rtb-0def456 --destination-cidr-block 0.0.0.0/0 --gateway-id igw-0aaa111",
+        "aws ec2 run-instances --image-id ami-0abcdef1234567890 --instance-type t2.micro --subnet-id subnet-0123456789abcdef0 --key-name MyKeyPair"
+      ],
+      "origin": "Adapted from the IMON Labs collection, AWS networking lab",
+      "source": "imon-labs#aws-networking-lab",
+      "says": {
+        "create-vpc": "a VPC with the 10.0.0.0/16 range",
+        "create-subnet": "a public subnet inside it",
+        "create-route": "a default route to the internet gateway",
+        "run-instances": "the instance itself, launched into the subnet"
+      }
+    },
+    {
+      "id": "awsnet-002-deploy-a-bastion-server-in-a-public-subnet",
+      "title": "Deploy a bastion server in a public subnet",
+      "language": "bash",
+      "chapter": "Cloud · A bastion server",
+      "xp": 20,
+      "brief": "A private subnet holds the instances that must not be reached from the internet. A bastion host in the public subnet is the way in, and it is the only machine that gets a public address.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Deploy a bastion server in a public subnet\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "create-security-group",
+        "authorize-security-group-ingress",
+        "run-instances",
+        "create-vpc",
+        "create-subnet"
+      ],
+      "commands": [
+        "aws ec2 create-vpc --cidr-block 10.0.0.0/16",
+        "aws ec2 create-subnet --vpc-id vpc-0abc123 --cidr-block 10.0.1.0/24 --availability-zone ap-southeast-1a",
+        "aws ec2 create-security-group --group-name bastion-sg --description \"Allow SSH and all outbound\" --vpc-id vpc-0abc123",
+        "aws ec2 authorize-security-group-ingress --group-id sg-0aaa111 --protocol tcp --port 22 --cidr 0.0.0.0/0",
+        "aws ec2 run-instances --image-id ami-0abcdef1234567890 --instance-type t2.micro --subnet-id subnet-0123456789abcdef0 --security-group-ids sg-0aaa111 --key-name MyKeyPair"
+      ],
+      "origin": "Adapted from the IMON Labs collection, AWS networking lab",
+      "source": "imon-labs#aws-networking-lab",
+      "says": {
+        "create-security-group": "a security group for the bastion",
+        "authorize-security-group-ingress": "the rule that opens port 22",
+        "run-instances": "the bastion itself, in the public subnet"
+      }
+    },
+    {
+      "id": "awsnet-003-build-a-vpc-with-public-and-private-subnets",
+      "title": "Build a VPC with public and private subnets",
+      "language": "bash",
+      "chapter": "Cloud · Public and private subnets",
+      "xp": 20,
+      "brief": "A secure VPC has two subnets. The public one has a route to the internet gateway, and the private one has no such route, so nothing in it can be reached from outside.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Build a VPC with public and private subnets\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "create-subnet",
+        "create-route-table",
+        "associate-route-table",
+        "create-vpc"
+      ],
+      "commands": [
+        "aws ec2 create-vpc --cidr-block 10.0.0.0/16",
+        "aws ec2 create-subnet --vpc-id vpc-0abc123 --cidr-block 10.0.1.0/24 --availability-zone ap-southeast-1a --map-public-ip-on-launch",
+        "aws ec2 create-subnet --vpc-id vpc-0abc123 --cidr-block 10.0.2.0/24 --availability-zone ap-southeast-1b",
+        "aws ec2 create-route-table --vpc-id vpc-0abc123",
+        "aws ec2 associate-route-table --route-table-id rtb-0def456 --subnet-id subnet-0123456789abcdef0"
+      ],
+      "origin": "Adapted from the IMON Labs collection, AWS networking lab",
+      "source": "imon-labs#aws-networking-lab",
+      "says": {
+        "create-subnet": "both subnets, one public and one private",
+        "create-route-table": "the route table that separates them",
+        "associate-route-table": "the public subnet bound to the internet route"
+      }
+    },
+    {
+      "id": "awsnet-004-reach-a-private-instance-through-the-bastion",
+      "title": "Reach a private instance through the bastion",
+      "language": "bash",
+      "chapter": "Cloud · Reaching a private instance",
+      "xp": 20,
+      "brief": "The private instance has no public address, so the only way in is through the bastion. The key is copied across, and the connection is made from the bastion to the private address.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Reach a private instance through the bastion\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "chmod",
+        "modify-instance-attribute"
+      ],
+      "commands": [
+        "scp -i MyKeyPair.pem MyKeyPair.pem ubuntu@<bastion-public-ip>:/home/ubuntu/",
+        "ssh -i MyKeyPair.pem ubuntu@<bastion-public-ip>",
+        "chmod 400 MyKeyPair.pem",
+        "ssh -i MyKeyPair.pem ubuntu@<private-instance-ip>",
+        "aws ec2 modify-instance-attribute --instance-id i-0abc1234567890abc --no-source-dest-check"
+      ],
+      "origin": "Adapted from the IMON Labs collection, AWS networking lab",
+      "source": "imon-labs#aws-networking-lab",
+      "says": {
+        "chmod": "the permission that stops the key being read by others",
+        "modify-instance-attribute": "the setting that lets the bastion forward the traffic"
+      }
+    },
+    {
+      "id": "awsnet-005-run-mysql-in-a-private-subnet",
+      "title": "Run MySQL in a private subnet with Docker Compose",
+      "language": "bash",
+      "chapter": "Cloud · A database in a private subnet",
+      "xp": 20,
+      "brief": "A database belongs in the private subnet, where it is reachable only from the application. The compose file describes the database, and systemd keeps it running.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Run MySQL in a private subnet with Docker Compose\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "docker-compose up",
+        "docker-compose ps",
+        "systemctl enable",
+        "mysql",
+        "ufw allow"
+      ],
+      "commands": [
+        "docker-compose up -d",
+        "docker-compose ps",
+        "sudo systemctl enable docker",
+        "mysql -h 127.0.0.1 -u root -p",
+        "sudo ufw allow from 10.0.1.0/24 to any port 3306 proto tcp"
+      ],
+      "origin": "Adapted from the IMON Labs collection, AWS networking lab",
+      "source": "imon-labs#aws-networking-lab",
+      "says": {
+        "docker-compose up": "the database brought up from the compose file",
+        "docker-compose ps": "the check that the container is running",
+        "systemctl enable": "the setting that starts docker after a reboot",
+        "mysql": "the client connecting to the database",
+        "ufw allow": "the firewall rule that opens the database port to the subnet"
+      }
+    },
+    {
+      "id": "awsnet-006-run-mysql-on-ec2-with-systemd",
+      "title": "Run MySQL on EC2 under systemd",
+      "language": "bash",
+      "chapter": "Cloud · Running a service under systemd",
+      "xp": 20,
+      "brief": "A unit file describes the database as a service, so systemd starts it at boot, restarts it when it fails and stops it cleanly. The unit is the whole point of this lab.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Run MySQL on EC2 under systemd\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "apt install",
+        "systemctl enable",
+        "systemctl status",
+        "systemctl restart",
+        "apt update"
+      ],
+      "commands": [
+        "sudo apt update",
+        "sudo apt install mysql-server -y",
+        "sudo systemctl start mysql",
+        "sudo systemctl enable mysql",
+        "sudo systemctl status mysql",
+        "sudo systemctl restart mysql"
+      ],
+      "origin": "Adapted from the IMON Labs collection, AWS networking lab",
+      "source": "imon-labs#aws-networking-lab",
+      "says": {
+        "apt install": "the database package itself",
+        "systemctl enable": "the setting that starts the service after a reboot",
+        "systemctl status": "the check that shows whether the service is running",
+        "systemctl restart": "the restart after the configuration changed"
+      }
+    },
+    {
+      "id": "awsnet-007-run-mongodb-on-ec2-under-systemd",
+      "title": "Run MongoDB on EC2 under systemd",
+      "language": "bash",
+      "chapter": "Cloud · Running a service under systemd",
+      "xp": 20,
+      "brief": "MongoDB is installed and then handed to systemd, the same way MySQL was. The service file is what makes the database survive a reboot instead of stopping for good.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Run MongoDB on EC2 under systemd\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "apt install",
+        "systemctl enable",
+        "systemctl status",
+        "apt update",
+        "systemctl start"
+      ],
+      "commands": [
+        "sudo apt update",
+        "sudo apt install mongodb-org -y",
+        "sudo systemctl start mongod",
+        "sudo systemctl enable mongod",
+        "sudo systemctl status mongod",
+        "mongosh --eval \"db.runCommand({ ping: 1 })\""
+      ],
+      "origin": "Adapted from the IMON Labs collection, AWS networking lab",
+      "source": "imon-labs#aws-networking-lab",
+      "says": {
+        "apt install": "the database package itself",
+        "systemctl enable": "the setting that starts the service after a reboot",
+        "systemctl status": "the check that shows whether the service is running"
+      }
+    },
+    {
+      "id": "awsnet-008-serve-a-website-with-nginx-under-systemd",
+      "title": "Serve a website with nginx under systemd",
+      "language": "bash",
+      "chapter": "Cloud · Running a service under systemd",
+      "xp": 20,
+      "brief": "Nginx serves the site and systemd keeps it running. The document root and the server block decide what a visitor sees, and the service file decides that nginx is there at all.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Serve a website with nginx under systemd\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "apt install",
+        "systemctl enable",
+        "apt update",
+        "systemctl start",
+        "systemctl status"
+      ],
+      "commands": [
+        "sudo apt update",
+        "sudo apt install nginx -y",
+        "sudo systemctl start nginx",
+        "sudo systemctl enable nginx",
+        "sudo systemctl status nginx",
+        "sudo nginx -t"
+      ],
+      "origin": "Adapted from the IMON Labs collection, AWS networking lab",
+      "source": "imon-labs#aws-networking-lab",
+      "says": {
+        "apt install": "the web server package itself",
+        "systemctl enable": "the setting that starts the server after a reboot"
+      }
+    },
+    {
+      "id": "awsnet-009-serve-a-flask-app-under-systemd",
+      "title": "Serve a Flask app under systemd",
+      "language": "bash",
+      "chapter": "Cloud · Running an application under systemd",
+      "xp": 20,
+      "brief": "A Flask application is a Python process, so systemd runs it as a service. The unit points at the virtual environment and the application module, and that is what makes the app survive a reboot.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Serve a Flask app under systemd\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "pip install",
+        "gunicorn",
+        "systemctl enable",
+        "python3",
+        "systemctl start"
+      ],
+      "commands": [
+        "python3 -m venv venv",
+        "source venv/bin/activate",
+        "pip install flask gunicorn",
+        "gunicorn --bind 0.0.0.0:8000 app:app",
+        "sudo systemctl start flask-app",
+        "sudo systemctl enable flask-app"
+      ],
+      "origin": "Adapted from the IMON Labs collection, AWS networking lab",
+      "source": "imon-labs#aws-networking-lab",
+      "says": {
+        "pip install": "the packages the application needs",
+        "gunicorn": "the server that runs the application in production",
+        "systemctl enable": "the setting that starts the app after a reboot"
+      }
+    },
+    {
+      "id": "awsnet-010-serve-a-fastapi-app-under-systemd",
+      "title": "Serve a FastAPI app under systemd",
+      "language": "bash",
+      "chapter": "Cloud · Running an application under systemd",
+      "xp": 20,
+      "brief": "FastAPI is an ASGI application, so it needs an ASGI server rather than gunicorn on its own. The unit runs uvicorn against the app, and the app module is named in the command.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Serve a FastAPI app under systemd\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "uvicorn",
+        "systemctl start",
+        "systemctl status",
+        "python3",
+        "pip install"
+      ],
+      "commands": [
+        "python3 -m venv venv",
+        "source venv/bin/activate",
+        "pip install fastapi uvicorn",
+        "uvicorn main:app --host 0.0.0.0 --port 8000",
+        "sudo systemctl start fastapi-app",
+        "sudo systemctl status fastapi-app"
+      ],
+      "origin": "Adapted from the IMON Labs collection, AWS networking lab",
+      "source": "imon-labs#aws-networking-lab",
+      "says": {
+        "uvicorn": "the ASGI server that runs the application",
+        "systemctl start": "the service that starts it now",
+        "systemctl status": "the check that shows whether it is running"
+      }
+    },
+    {
+      "id": "awsnet-011-run-redis-on-ec2-under-systemd",
+      "title": "Run Redis on EC2 under systemd",
+      "language": "bash",
+      "chapter": "Cloud · Running a service under systemd",
+      "xp": 20,
+      "brief": "Redis is a cache, and a cache that is not running is a cache that is not there. The service file starts it at boot, and the configuration decides where it listens.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Run Redis on EC2 under systemd\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "apt install",
+        "systemctl enable",
+        "redis-cli ping",
+        "apt update",
+        "systemctl start"
+      ],
+      "commands": [
+        "sudo apt update",
+        "sudo apt install redis-server -y",
+        "sudo systemctl start redis-server",
+        "sudo systemctl enable redis-server",
+        "sudo systemctl status redis-server",
+        "redis-cli ping"
+      ],
+      "origin": "Adapted from the IMON Labs collection, AWS networking lab",
+      "source": "imon-labs#aws-networking-lab",
+      "says": {
+        "apt install": "the cache package itself",
+        "systemctl enable": "the setting that starts the cache after a reboot",
+        "redis-cli ping": "the command that confirms the cache answers"
+      }
+    },
+    {
+      "id": "awsnet-012-build-a-three-tier-vpc",
+      "title": "Build a three-tier VPC from scratch",
+      "language": "bash",
+      "chapter": "Cloud · A three-tier network",
+      "xp": 20,
+      "brief": "A three-tier network has an internet tier, an application tier and a data tier. Each tier is a subnet with its own route table, and only the top one has a route to the internet.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Build a three-tier VPC from scratch\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "create-vpc",
+        "create-subnet",
+        "create-route-table",
+        "modify-vpc-attribute"
+      ],
+      "commands": [
+        "aws ec2 create-vpc --cidr-block 10.0.0.0/16",
+        "aws ec2 modify-vpc-attribute --vpc-id vpc-0abc123 --enable-dns-hostnames",
+        "aws ec2 create-subnet --vpc-id vpc-0abc123 --cidr-block 10.0.1.0/24 --availability-zone ap-southeast-1a --map-public-ip-on-launch",
+        "aws ec2 create-subnet --vpc-id vpc-0abc123 --cidr-block 10.0.2.0/24 --availability-zone ap-southeast-1b",
+        "aws ec2 create-route-table --vpc-id vpc-0abc123"
+      ],
+      "origin": "Adapted from the IMON Labs collection, AWS networking lab",
+      "source": "imon-labs#aws-networking-lab",
+      "says": {
+        "create-vpc": "the network the tiers live in",
+        "create-subnet": "the tiers, each in its own subnet",
+        "create-route-table": "the route table that keeps the tiers apart"
+      }
+    },
+    {
+      "id": "awsnet-013-peer-two-vpcs",
+      "title": "Peer two VPCs together",
+      "language": "bash",
+      "chapter": "Cloud · Peering two networks",
+      "xp": 20,
+      "brief": "Two VPCs cannot talk to each other by default. A peering connection joins them, and the route tables on both sides have to be told about the other network before anything flows.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Peer two VPCs together\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "create-vpc-peering-connection",
+        "accept-vpc-peering-connection",
+        "create-route",
+        "create-vpc"
+      ],
+      "commands": [
+        "aws ec2 create-vpc --cidr-block 10.0.0.0/16",
+        "aws ec2 create-vpc --cidr-block 10.1.0.0/16",
+        "aws ec2 create-vpc-peering-connection --vpc-id vpc-0abc123 --peer-vpc-id vpc-0def456",
+        "aws ec2 accept-vpc-peering-connection --vpc-peering-connection-id pcx-0aaa111",
+        "aws ec2 create-route --route-table-id rtb-0def456 --destination-cidr-block 10.0.0.0/16 --vpc-peering-connection-id pcx-0aaa111"
+      ],
+      "origin": "Adapted from the IMON Labs collection, AWS networking lab",
+      "source": "imon-labs#aws-networking-lab",
+      "says": {
+        "create-vpc-peering-connection": "the request that joins the two networks",
+        "accept-vpc-peering-connection": "the other side accepting it, which is what makes it live",
+        "create-route": "the route that points at the other network"
+      }
     }
   ]
 }

@@ -1328,6 +1328,208 @@
       },
       "title": "Store a query as a view",
       "solution": "CREATE VIEW active_customers AS\nSELECT id, name, email FROM customers WHERE deleted_at IS NULL;\n\nCREATE MATERIALIZED VIEW monthly_revenue AS\nSELECT date_trunc('month', placed_at) AS month, SUM(total) AS revenue\nFROM orders GROUP BY 1;\n\nREFRESH MATERIALIZED VIEW monthly_revenue;"
+    },
+    {
+      "id": "metadatasync-001-track-file-state-with-a-merkle-tree",
+      "title": "Track the file state with a Merkle tree",
+      "language": "bash",
+      "chapter": "Data services · Merkle tree state",
+      "xp": 20,
+      "brief": "The sync system keeps a Merkle tree of the watched directory. Every file is a leaf that holds its hash, and every parent holds the hash of its children, so the root stands for the whole directory.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Track the file state with a Merkle tree\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "createHash",
+        "rootHash",
+        "buildTree",
+        "crypto",
+        "update"
+      ],
+      "commands": [
+        "const crypto = require(\"crypto\");",
+        "const hash = crypto.createHash(\"sha256\").update(fileContent).digest(\"hex\");",
+        "const rootHash = crypto.createHash(\"sha256\").update(leftHash + rightHash).digest(\"hex\");",
+        "function buildTree(files) {",
+        "return tree.root.hash;"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Metadata Service For File Sync",
+      "source": "imon-labs#metadata-service-for-file-sync",
+      "says": {
+        "createHash": "the hash that gives a file its identity",
+        "rootHash": "the hash that stands for the whole directory",
+        "buildTree": "the function that builds the tree from the files"
+      }
+    },
+    {
+      "id": "metadatasync-002-store-the-metadata-in-postgres",
+      "title": "Store the file metadata in Postgres",
+      "language": "bash",
+      "chapter": "Data services · Metadata storage",
+      "xp": 20,
+      "brief": "The tree says what changed, but the server needs to know where the file is and what it is. The metadata rows hold the path, the size, the hash and the permanent key in the object store.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Store the file metadata in Postgres\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "s3_key",
+        "sync_state",
+        "ON CONFLICT",
+        "files",
+        "mime_type"
+      ],
+      "commands": [
+        "CREATE TABLE files (id SERIAL PRIMARY KEY, path TEXT UNIQUE NOT NULL, size BIGINT NOT NULL, mime_type TEXT, hash TEXT NOT NULL, s3_key TEXT NOT NULL, created_at TIMESTAMPTZ DEFAULT NOW());",
+        "CREATE TABLE sync_state (device_id INTEGER REFERENCES devices(id), root_hash TEXT NOT NULL, synced_at TIMESTAMPTZ DEFAULT NOW());",
+        "INSERT INTO files (path, size, mime_type, hash, s3_key) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (path) DO UPDATE SET hash = EXCLUDED.hash, s3_key = EXCLUDED.s3_key;",
+        "SELECT path, hash, s3_key FROM files WHERE hash = $1;"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Metadata Service For File Sync",
+      "source": "imon-labs#metadata-service-for-file-sync",
+      "says": {
+        "s3_key": "the permanent key of the object in the store",
+        "sync_state": "the table that remembers each device’s tree",
+        "ON CONFLICT": "the upsert that keeps one row per path"
+      }
+    },
+    {
+      "id": "metadatasync-003-serve-permanent-keys-not-presigned-urls",
+      "title": "Serve permanent keys, not presigned URLs",
+      "language": "bash",
+      "chapter": "Data services · Permanent object keys",
+      "xp": 20,
+      "brief": "A presigned URL expires, and a file that cannot be reached is a file that is lost. The system stores the permanent key and mints a fresh URL on demand, so the link is always short lived but the key never is.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Serve permanent keys, not presigned URLs\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "s3_key",
+        "presignedGetObject",
+        "async",
+        "json"
+      ],
+      "commands": [
+        "const key = file.s3_key;",
+        "const url = await storage.presignedGetObject(key, 15 * 60);",
+        "router.get(\"/files/:id/url\", async (req, res) => {",
+        "return res.json({ url, expiresIn: 900 });"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Metadata Service For File Sync",
+      "source": "imon-labs#metadata-service-for-file-sync",
+      "says": {
+        "s3_key": "the permanent key that is stored",
+        "presignedGetObject": "the fresh URL that is minted on request"
+      }
+    },
+    {
+      "id": "metadatasync-004-watch-the-directory-and-hash-what-changed",
+      "title": "Watch the directory and hash what changed",
+      "language": "bash",
+      "chapter": "Data services · Watching for changes",
+      "xp": 20,
+      "brief": "A file watcher reports the change, and the client hashes the file and collects its metadata. Only the changed files are ever sent, which is the whole point of keeping the tree.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Watch the directory and hash what changed\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "watch",
+        "enqueue",
+        "remove",
+        "readFile",
+        "watcher"
+      ],
+      "commands": [
+        "const watcher = chokidar.watch(WATCH_DIR, { ignoreInitial: true });",
+        "watcher.on(\"add\", path => enqueue(path));",
+        "watcher.on(\"change\", path => enqueue(path));",
+        "watcher.on(\"unlink\", path => remove(path));",
+        "const buffer = await fs.readFile(path);"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Metadata Service For File Sync",
+      "source": "imon-labs#metadata-service-for-file-sync",
+      "says": {
+        "watch": "the watcher that reports the change",
+        "enqueue": "the handler that queues a file that appeared or changed",
+        "remove": "the handler that forgets a file that was removed",
+        "readFile": "the read that gets the bytes to hash"
+      }
+    },
+    {
+      "id": "metadatasync-005-sync-two-devices-by-comparing-root-hashes",
+      "title": "Sync two devices by comparing root hashes",
+      "language": "bash",
+      "chapter": "Data services · Comparing two trees",
+      "xp": 20,
+      "brief": "Two devices are in step when their root hashes match. When they do not, the client walks down the tree to find the leaves that differ, and only those files are transferred.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Sync two devices by comparing root hashes\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "localRoot",
+        "getState",
+        "diffTrees",
+        "upload",
+        "remoteRoot"
+      ],
+      "commands": [
+        "const localRoot = localTree.root.hash;",
+        "const remoteRoot = await api.getState(deviceId);",
+        "if (localRoot === remoteRoot) return;",
+        "const diff = diffTrees(localTree, remoteTree);",
+        "await upload(diff.added, diff.modified);"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Metadata Service For File Sync",
+      "source": "imon-labs#metadata-service-for-file-sync",
+      "says": {
+        "localRoot": "the hash of the tree on this device",
+        "getState": "the call that asks the server for the other tree",
+        "diffTrees": "the walk that finds the leaves that differ",
+        "upload": "the transfer of only the changed files"
+      }
+    },
+    {
+      "id": "metadatasync-006-protect-the-api-with-jwt-and-bcrypt",
+      "title": "Protect the API with JWT and bcrypt",
+      "language": "bash",
+      "chapter": "Data services · Authentication",
+      "xp": 20,
+      "brief": "The API is reached over HTTP, so it needs to know who is calling. The password is stored as a bcrypt hash and never as plain text, and the token carries the identity for the requests that follow.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Protect the API with JWT and bcrypt\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustMatch": [
+        "hash",
+        "compare",
+        "sign",
+        "token",
+        "match"
+      ],
+      "commands": [
+        "const hash = await bcrypt.hash(password, 12);",
+        "const match = await bcrypt.compare(password, hash);",
+        "const token = jwt.sign({ sub: user.id }, SECRET, { expiresIn: \"1h\" });",
+        "const payload = jwt.verify(req.headers.authorization.split(\" \")[1], SECRET);"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Metadata Service For File Sync",
+      "source": "imon-labs#metadata-service-for-file-sync",
+      "says": {
+        "hash": "the one-way hash of the password",
+        "compare": "the check of a password against its hash",
+        "sign": "the token that carries the identity",
+        "token": "the token that is handed to the client"
+      }
     }
   ]
 }
