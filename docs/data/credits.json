@@ -1,6 +1,6 @@
 {
   "totals": {
-    "exercises": 2492,
+    "exercises": 2511,
     "families": 10
   },
   "families": [
@@ -371,7 +371,7 @@
       "license": "",
       "licenseUrl": "",
       "trademark": false,
-      "count": 165,
+      "count": 184,
       "courses": [
         {
           "id": "ai",
@@ -391,7 +391,7 @@
         {
           "id": "systems",
           "title": "Systems Lab",
-          "count": 17
+          "count": 36
         },
         {
           "id": "devops",

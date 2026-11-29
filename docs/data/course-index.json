@@ -1,6 +1,6 @@
 {
   "language": "en",
-  "exerciseCount": 2492,
+  "exerciseCount": 2511,
   "courses": [
     {
       "id": "code",
@@ -4648,6 +4648,177 @@
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/systems.html?exercise=capacity-tail"
+        },
+        {
+          "id": "network-gateway",
+          "title": "Reserve an address for the gateway",
+          "chapter": "Networking · CCNA foundations",
+          "brief": "A router interface takes one address from the subnet it serves. Predict how many addresses are left for hosts once the network address, the broadcast address and the gateway are taken out.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=network-gateway"
+        },
+        {
+          "id": "network-mask",
+          "title": "Read a mask as a prefix",
+          "chapter": "Networking · CCNA foundations",
+          "brief": "A subnet mask is the prefix written as a full number. A final octet of 192 has two trailing set bits and six trailing clear ones. Predict how many addresses the mask takes out of the block.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=network-mask"
+        },
+        {
+          "id": "support-bandwidth",
+          "title": "Read memory channels against bandwidth",
+          "chapter": "Device support · A+ foundations",
+          "brief": "Two matched 8 GiB modules in two channels hold the same sixteen gigabytes as one 16 GiB module, and the two-channel arrangement moves twice as much data per clock. Predict how much capacity a machine with a given number of matched modules holds.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=support-bandwidth"
+        },
+        {
+          "id": "support-restore",
+          "title": "Count the questions a restore test answers",
+          "chapter": "Device support · A+ foundations",
+          "brief": "A backup job reports that a copy was written. A restore test can answer five separate questions about that copy. Predict how many questions are still unanswered when the test covers a given number of them.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=support-restore"
+        },
+        {
+          "id": "system-population",
+          "title": "Turn a rate and a latency into a population",
+          "chapter": "System design",
+          "brief": "A service takes 200 requests a second and each request spends 50 milliseconds in the system. Predict the average number of requests in flight when the time in system doubles.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=system-population"
+        },
+        {
+          "id": "system-breakdown",
+          "title": "Split a request into compute and wait",
+          "chapter": "System design",
+          "brief": "A request takes 120 milliseconds in total. Predict how much of it is waiting on the database once the compute time is known.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=system-breakdown"
+        },
+        {
+          "id": "system-retries",
+          "title": "See what retries do to a failing service",
+          "chapter": "System design",
+          "brief": "A service takes 100 requests a second and half of them are failing. Predict the load the service receives when each failed request is retried.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=system-retries"
+        },
+        {
+          "id": "cloud-storage-cost",
+          "title": "Split a bucket bill into its parts",
+          "chapter": "Cloud usage",
+          "brief": "A bucket stores 500 GB, makes ten million reads and moves a hundred gigabytes out each month. Predict the egress charge when the movement doubles.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=cloud-storage-cost"
+        },
+        {
+          "id": "cloud-reserved",
+          "title": "Compare a commitment against on demand",
+          "chapter": "Cloud usage",
+          "brief": "An instance costs 0.0464 dollars an hour on demand and 0.0308 dollars an hour on a one-year commitment. Predict the monthly saving when the reserved rate applies for a year.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=cloud-reserved"
+        },
+        {
+          "id": "defense-least-privilege",
+          "title": "Trim an account to what it needs",
+          "chapter": "Defensive cybersecurity",
+          "brief": "A web application account holds nine permissions and needs three. Predict how many permissions are held that the application never uses.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=defense-least-privilege"
+        },
+        {
+          "id": "defense-dwell",
+          "title": "Measure the dwell time",
+          "chapter": "Defensive cybersecurity",
+          "brief": "An attacker needs four hours to reach their objective and an alert takes a certain time to reach a person. Predict how long the attacker was inside before anyone noticed.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=defense-dwell"
+        },
+        {
+          "id": "capacity-peak",
+          "title": "Read the peak, not the average",
+          "chapter": "Capacity engineering",
+          "brief": "A service averages forty per cent utilisation but touches ninety-five per cent in the busiest minute of the hour. Predict the peak utilisation when the busiest minute is known.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=capacity-peak"
+        },
+        {
+          "id": "capacity-queue",
+          "title": "See the latency cliff",
+          "chapter": "Capacity engineering",
+          "brief": "A service has a fifty millisecond service time. Predict the latency when it runs at a given fraction of its capacity, where the queue is negligible below eighty per cent and grows sharply above it.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=capacity-queue"
+        },
+        {
+          "id": "signals-quantise",
+          "title": "Bound the quantisation error",
+          "chapter": "Digital signals",
+          "brief": "A 3.3 volt analogue signal is converted to a number. Predict the worst-case rounding error for a given bit depth.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=signals-quantise"
+        },
+        {
+          "id": "signals-nyquist",
+          "title": "Set the sampling rate above the floor",
+          "chapter": "Digital signals",
+          "brief": "A signal has content up to ten kilohertz. Predict the sampling rate the anti-alias filter needs, which is two and a half times the highest frequency so the filter has room to roll off.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=signals-nyquist"
+        },
+        {
+          "id": "electronics-power",
+          "title": "Check the power a resistor has to survive",
+          "chapter": "Electronics",
+          "brief": "A 12 volt source drives two resistors in series, with a 1 kΩ upper leg. Predict the power dissipated in that upper resistor for a given lower leg.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=electronics-power"
+        },
+        {
+          "id": "electronics-thevenin",
+          "title": "Collapse a divider into one source and one resistance",
+          "chapter": "Electronics",
+          "brief": "A divider with a 1 kΩ upper leg and a given lower leg behaves, at its output, like one source and one resistance. Predict that output resistance.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=electronics-thevenin"
+        },
+        {
+          "id": "model-precision",
+          "title": "Read precision off the confusion matrix",
+          "chapter": "Model evaluation",
+          "brief": "A model calls eighty of the positives correctly out of the hundred it predicted. Predict its precision when the number of predictions changes.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=model-precision"
+        },
+        {
+          "id": "model-threshold",
+          "title": "Move the threshold and watch both numbers",
+          "chapter": "Model evaluation",
+          "brief": "A model scores every case. Lowering the threshold catches more of what is there and raises the number of false alarms. Predict recall for a given threshold.",
+          "origin": "",
+          "source": "",
+          "url": "https://imon.com.bd/systems.html?exercise=model-threshold"
         }
       ]
     },
