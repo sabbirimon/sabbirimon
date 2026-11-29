@@ -233,6 +233,7 @@ export async function initTrackLab(root = document, options = {}) {
   const openButton = root$.querySelector('[data-lab-open]');
   const exportButton = root$.querySelector('[data-lab-export]');
   const sourceLabel = root$.querySelector('[data-track-source]');
+  const creditLabel = root$.querySelector('[data-track-credit]');
 
   const learn = initLabLearn(root$);
   const feedback = initLabFeedback(root$);
@@ -275,6 +276,26 @@ export async function initTrackLab(root = document, options = {}) {
   const exercises = loaded.exercises || [];
   const progress = readTrackProgress(trackId);
   const solved = new Set(Object.keys(progress.solved));
+
+  /*
+   * Where the material came from.
+   *
+   * `loadTrackCurriculum` already returns the file's own attribution,
+   * which is the only attribution for the exercises that carry none of
+   * their own. The credits module decides which family an exercise
+   * belongs to, and the workbench shows that family in one line.
+   */
+  const { creditFor } = await import('./credits-data.js');
+  const fileSource = loaded.source || '';
+  const fileLicense = loaded.license || '';
+
+  /** The credit line for the exercise on screen. */
+  function setCredit(exercise) {
+    if (!creditLabel) return;
+    const credit = creditFor(exercise, fileSource, fileLicense);
+    creditLabel.textContent = credit;
+    creditLabel.hidden = !credit;
+  }
 
   /*
    * The export button saves the learner's work for this track.
@@ -543,6 +564,7 @@ export async function initTrackLab(root = document, options = {}) {
     }
     if (title) title.textContent = exercise.title;
     if (brief) brief.textContent = exercise.brief;
+    setCredit(exercise);
 
     // A module the reader has not unlocked is not shown at all. The
     // panel says what a membership is for and where to sign in.

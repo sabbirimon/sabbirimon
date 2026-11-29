@@ -124,6 +124,9 @@ Offline-first developer utilities: JSON formatter and validator, YAML, Terraform
 ### [Privacy & data notice](https://imon.com.bd/privacy.html)
 A hand-written notice listing every third-party service the browser contacts, every key written to local storage, what reaches the optional Supabase table when a visitor signs in, and what is never stored anywhere. It names MDN's search API as the first choice for the Code Lab lookup and explains that it was replaced because it sends no CORS header, so a static host cannot call it.
 
+### [Source credits](https://imon.com.bd/credits.html)
+Where the course material came from. Every exercise is either adapted from someone else's work, written from published exam objectives, or written for this site, and the page says which is which, with the licence that comes with it. The counts are generated from the same course data the site serves, so they cannot drift away from what is published. The machine-readable form of the same list is [`/data/credits.json`](https://imon.com.bd/data/credits.json).
+
 ### [Log in](https://imon.com.bd/login.html)
 Optional Google account registration and sign-in for private cloud progress. Signed-in players can also set an account password. Nothing is written for visitors who never sign in.
 

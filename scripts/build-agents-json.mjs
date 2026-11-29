@@ -72,6 +72,28 @@ const head = existing.slice(0, catalogAt + 1);
 const tail = existing.slice(catalogAt + 1);
 agents.entryPoints = [...head, ...added, ...tail];
 
+/*
+ * The source credits page.
+ *
+ * It is not a course, so the loop above does not add it, but an agent
+ * that wants to know where the material came from needs to find it.
+ * It sits next to the privacy notice, which is the other page about
+ * what the site does and does not do.
+ */
+if (!agents.entryPoints.some(e => e.path === '/credits.html')) {
+  const privacyAt = agents.entryPoints.findIndex(e => e.path === '/privacy.html');
+  const entry = {
+    path: '/credits.html',
+    title: 'Source credits',
+    summary: 'Where the course material came from: every source family, the licence that comes with it, and how many exercises each one covers. The counts are generated from the published course data.'
+  };
+  if (privacyAt === -1) {
+    agents.entryPoints.push(entry);
+  } else {
+    agents.entryPoints.splice(privacyAt + 1, 0, entry);
+  }
+}
+
 // The machine-readable list names the course data file of every track
 // that keeps one.
 const DATA_FILE = {
@@ -120,6 +142,11 @@ agents.machineReadable = [
     path: '/data/course-index.json',
     format: 'application/json',
     description: 'All ' + courseCount + ' courses with exercise IDs, titles, chapters, briefs and stable absolute exercise URLs, plus the quiz URL for each course.'
+  },
+  {
+    path: '/data/credits.json',
+    format: 'application/json',
+    description: 'The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers.'
   },
   ...dataEntries,
   ...otherData

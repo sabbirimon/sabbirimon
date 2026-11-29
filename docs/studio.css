@@ -232,6 +232,8 @@ body[data-weather="heavy-snow"] { --weather-glaze:#c5d5ee2e; }
 .lab-page { --reading:system-ui,-apple-system,sans-serif; }
 .lab-page :is(.lab-lesson,.lab-work,.lab-coursebar,.lesson-dialog) { font-family:var(--reading); }
 .lab-page :is(.lab-lead,.lab-help-note,.lab-steps li,.lab-example p,.lab-learn-block p,.lab-quiz-option-text,.ai-python-list li) { font:400 1rem/1.6 var(--reading); color:#dfebf5; }
+.lab-page .lab-credit { font:400 .8125rem/1.5 var(--reading); color:#8fa3bd; margin:0 0 20px; }
+.lab-page .lab-credit a { color:#b6a1ff; }
 .lab-page :is(.lab-learn-block-title,.lab-notes-title,.lab-lookup-title,.lab-feedback-title,.circuits-probe-title,.ai-python-note-title) { font:750 1rem/1.4 var(--reading); letter-spacing:normal; }
 .lab-page :is(.lab-kicker,.lab-coursebar-counter,.lab-track-summary,.lab-track-name,.lab-track-count,.lab-notes-sub,.lab-note-lookup,.lab-terminal-clear,.circuits-label,.circuits-part-value,.lab-quiz-progress,.lab-rail-link span,.lab-feedback-where) { font:650 .875rem/1.45 var(--reading); letter-spacing:normal; }
 .lab-page :is(.circuits-part-name,.circuits-pane-note,.ai-expected) { font-size:.95rem; }

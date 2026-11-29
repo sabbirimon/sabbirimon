@@ -29,6 +29,7 @@ import { initLabReward } from './lab-reward.js';
 import { initLabProgress } from './lab-progress.js';
 import { initLabLookup } from './lab-lookup.js';
 import { formatLine, initTerminalPanel } from './lab-output.js';
+import { creditFor } from './credits-data.js';
 import { quizExercises, QUIZ_CHAPTER } from './lab-quiz.js';
 import { initLabQuiz } from './lab-quiz-ui.js';
 import {
@@ -550,6 +551,10 @@ export function initLab(root = document) {
   const nextButton = root?.querySelector?.('[data-lab-next]');
   const doneButton = root?.querySelector?.('[data-lab-done]');
   const credit = root?.querySelector?.('[data-lab-credit]');
+  // The imported course file's own attribution, which is the fallback
+  // for the exercises that carry none of their own.
+  let curriculumSource = '';
+  let curriculumLicense = '';
   const clearButton = root?.querySelector?.('[data-lab-clear]');
   const kicker = root?.querySelector?.('[data-lab-brief-kicker]');
   // The preferred filter above the rail, and the count beside it.
@@ -886,6 +891,21 @@ export function initLab(root = document) {
     }
   }
 
+  /**
+   * Where the material of the exercise on screen came from.
+   *
+   * The Code Lab holds material from three upstreams — the site's own
+   * taster course, the Codédex repositories and the w3schools lesson
+   * set — and each exercise says which one it is. The line under the
+   * title names it, in the same wording every other lab uses.
+   */
+  function setCredit(exercise) {
+    if (!credit) return;
+    const line = creditFor(exercise, curriculumSource, curriculumLicense);
+    credit.textContent = line ? 'Source: ' + line : '';
+    credit.hidden = !line;
+  }
+
   function loadExercise(id) {
     const next = findExercise(id);
     if (!next) return null;
@@ -905,6 +925,7 @@ export function initLab(root = document) {
 
     }
     if (brief) brief.textContent = next.brief;
+    setCredit(next);
     if (status) { status.textContent = ''; status.removeAttribute('data-state'); }
     feedback?.hide();
     reward?.hide();
@@ -1094,10 +1115,13 @@ export function initLab(root = document) {
    * read the lab simply keeps what it had.
    */
   async function importCourse() {
-    const { exercises, source } = await loadCurriculum();
+    const { exercises, source, license } = await loadCurriculum();
     if (!exercises.length) return 0;
     const added = addImportedExercises(exercises);
-    if (credit) credit.textContent = source ? `Exercises imported from ${source}` : '';
+    // The file-level attribution is the fallback for the exercises that
+    // carry none of their own.
+    curriculumSource = source;
+    curriculumLicense = license;
     renderRail();
     updateCounter();
     return added;

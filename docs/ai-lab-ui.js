@@ -596,7 +596,15 @@ export function initAiLab(root = document) {
   async function importCourse() {
     const course = await loadAiCourse();
     state.exercises = course.exercises;
-    if (credit) credit.textContent = course.source ? `Exercises: ${course.source}` : '';
+    if (credit) {
+      // The same one-line credit the shared workbench shows, so the
+      // site reads the same way whichever lab a learner is in. The AI
+      // Lab holds the site's own exercises beside twelve Exercism
+      // cases, so the line names both.
+      const { courseCredit } = await import('./credits-data.js');
+      const line = courseCredit(course.exercises, course.source, course.license);
+      credit.textContent = line ? 'Source: ' + line : '';
+    }
     if (empty) empty.hidden = state.exercises.length > 0;
     renderRail();
     const first = state.exercises[0] || null;

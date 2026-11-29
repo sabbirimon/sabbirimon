@@ -1006,7 +1006,11 @@ export function initCircuits(root) {
     const course = await loadCircuitsCourse();
     state.exercises = course.exercises;
     if (credit) {
-      credit.textContent = course.source ? `Exercises: ${course.source}` : '';
+      // The same one-line credit the shared workbench shows, so the
+      // site reads the same way whichever lab a learner is in.
+      const { courseCredit } = await import('./credits-data.js');
+      const line = courseCredit(course.exercises, course.source, course.license);
+      credit.textContent = line ? 'Source: ' + line : '';
     }
     if (empty) empty.hidden = state.exercises.length > 0;
     renderRail();

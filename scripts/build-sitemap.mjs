@@ -43,6 +43,7 @@ const PAGES = [
   { path: 'hyperl/', title: 'HyperL' },
   { path: 'login.html', title: 'Sign in' },
   { path: 'privacy.html', title: 'Privacy policy' },
+  { path: 'credits.html', title: 'Source credits' },
   { path: 'sitemap.html', title: 'Site map' },
   { path: 'admin/', title: 'Administration' }
 ];
@@ -149,7 +150,7 @@ ${PAGES.map(item).join('\n')}
 ${trackPages.map(item).join('\n')}
 ${item(WORKBENCH)}
 ${TEXT_FILES.map(item).join('\n')}
-</ul></main><nav class="site-utilities" aria-label="Site information"><a href="sitemap.html">Site map</a><a href="quests.html">Quest journal</a><a href="privacy.html">Privacy policy</a><button type="button" data-open-privacy>Cookie settings</button></nav></body></html>
+</ul></main><nav class="site-utilities" aria-label="Site information"><a href="sitemap.html">Site map</a><a href="quests.html">Quest journal</a><a href="privacy.html">Privacy policy</a><a href="credits.html">Source credits</a><button type="button" data-open-privacy>Cookie settings</button></nav></body></html>
 `;
 
 fs.writeFileSync(new URL('sitemap.html', docs), html);

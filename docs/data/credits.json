@@ -1,0 +1,407 @@
+{
+  "totals": {
+    "exercises": 2279,
+    "families": 10
+  },
+  "families": [
+    {
+      "id": "imon-labs",
+      "name": "The IMON Labs collection",
+      "detail": "Labs adapted from the IMON Labs collection, across sixty-odd topics: Kubernetes, Docker, Terraform, AWS, MLOps, LLMOps, Postgres, Redis, Ansible, Helm and more. Each was rewritten as a browser exercise with a brief, a starter file and a checker.",
+      "url": "",
+      "license": "",
+      "licenseUrl": "",
+      "trademark": false,
+      "count": 1153,
+      "courses": [
+        {
+          "id": "devops",
+          "title": "DevOps Lab",
+          "count": 545
+        },
+        {
+          "id": "node",
+          "title": "Node.js Lab",
+          "count": 266
+        },
+        {
+          "id": "ai-engineering",
+          "title": "AI Engineering Lab",
+          "count": 211
+        },
+        {
+          "id": "networking",
+          "title": "Networking Lab",
+          "count": 55
+        },
+        {
+          "id": "linux",
+          "title": "Linux Lab",
+          "count": 42
+        },
+        {
+          "id": "sql",
+          "title": "SQL Lab",
+          "count": 29
+        },
+        {
+          "id": "python",
+          "title": "Python & Data Lab",
+          "count": 5
+        }
+      ],
+      "subtopics": [
+        "AI-Engineering",
+        "AWS Client VPN",
+        "AWS EKS Labs",
+        "AWS IAM Labs",
+        "AWS Lambda Labs",
+        "AWS Lambda function",
+        "AWS LoadBalancer Labs",
+        "AWS Transit Gateway Labs",
+        "AWS networking lab",
+        "Ansible Labs",
+        "ArgoCD Labs",
+        "Bash Script Labs",
+        "Building an ORM",
+        "Building an Web Framework",
+        "CN Fundamentals",
+        "CRIU-Checkpoint-restoring-labs",
+        "Claude Certified Architect Labs",
+        "Claude Code Labs",
+        "Claude Labs",
+        "Containerd Labs",
+        "Custom Labs",
+        "DB Replication",
+        "Docker Labs",
+        "Docker Labs (New)",
+        "Dockyard Project Labs",
+        "Dynamic BGP VPN with IPsec",
+        "E-commerce Microservices Docs",
+        "Field_Nation_mlops_embedding_Labs",
+        "Full-stack-app",
+        "Github Action Labs",
+        "Go Temporal Labs",
+        "Golang Labs",
+        "Hackathon Docs",
+        "Harness Agent Labs",
+        "Helm Labs",
+        "Jenkins Labs",
+        "K3S in AWS Labs",
+        "K3s Ray Cluster on AWS",
+        "K8s Ingress & Gateway Labs",
+        "Kafka Labs",
+        "Kubernetes Kustomize Labs",
+        "Kubernetes Labs",
+        "Kubernetes Microservices",
+        "Kubernetes Tasks",
+        "LLMOps Labs",
+        "Lab Instruction",
+        "Link3 Puku-CLI Labs",
+        "Linux Labs",
+        "MLOps Lab",
+        "MLOps-e2e",
+        "Merkle Tree labs",
+        "Metadata Service For File Sync",
+        "MiniNet",
+        "MySQL-Lab",
+        "NodeJS Labs",
+        "Nomad Labs",
+        "Observability and Monitoring",
+        "PostgreSQL labs",
+        "Puku-CLI Labs",
+        "Pulumi Labs",
+        "RabbitMQ Labs",
+        "Rate Limiting Labs",
+        "Redis Distributed Cache",
+        "Redis From Scratch",
+        "Redis Labs",
+        "SSH Labs",
+        "SSH Tunnel Labs",
+        "Security Labs",
+        "Socket Labs",
+        "Spark Labs",
+        "Strapi",
+        "System Design Labs",
+        "System Design Labs Using AWS",
+        "Systemd Labs",
+        "Temporal Labs",
+        "Tensorcode Labs",
+        "Terraform Labs",
+        "Vault Labs",
+        "VxLAN Labs",
+        "gRPC Labs (Python)",
+        "kubernetes with new cloud"
+      ]
+    },
+    {
+      "id": "original-plus",
+      "name": "CompTIA A+ objectives",
+      "detail": "Written for this site from the published CompTIA A+ 220-1201 and 220-1202 objectives. The objectives are the basis of the material, not licensed content.",
+      "url": "",
+      "license": "",
+      "licenseUrl": "",
+      "trademark": true,
+      "count": 79,
+      "courses": [
+        {
+          "id": "support",
+          "title": "Device Support Lab",
+          "count": 79
+        }
+      ],
+      "subtopics": []
+    },
+    {
+      "id": "original-ccna",
+      "name": "Cisco CCNA 200-301 objectives",
+      "detail": "Written for this site from the published Cisco CCNA 200-301 exam objectives and blueprint. The objectives are the basis of the material, not licensed content.",
+      "url": "",
+      "license": "",
+      "licenseUrl": "",
+      "trademark": true,
+      "count": 104,
+      "courses": [
+        {
+          "id": "networking",
+          "title": "Networking Lab",
+          "count": 104
+        }
+      ],
+      "subtopics": []
+    },
+    {
+      "id": "original-containerlab",
+      "name": "containerlab.dev documentation",
+      "detail": "Written for this site, following the containerlab.dev documentation for the topology and the command shape.",
+      "url": "",
+      "license": "",
+      "licenseUrl": "",
+      "trademark": false,
+      "count": 22,
+      "courses": [
+        {
+          "id": "networking",
+          "title": "Networking Lab",
+          "count": 22
+        }
+      ],
+      "subtopics": []
+    },
+    {
+      "id": "codedex",
+      "name": "Codédex courses",
+      "detail": "Adapted from the Codédex html-101, css-101 and challenge-packs course repositories.",
+      "url": "https://codedex.io/",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/codedex-io/html-101/blob/main/LICENSE",
+      "trademark": false,
+      "count": 68,
+      "courses": [
+        {
+          "id": "code",
+          "title": "Code Lab",
+          "count": 68
+        }
+      ],
+      "subtopics": []
+    },
+    {
+      "id": "exercism",
+      "name": "Exercism practice cases",
+      "detail": "Adapted from the Exercism problem specifications.",
+      "url": "https://exercism.org/",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/exercism/problem-specifications/blob/main/LICENSE",
+      "trademark": false,
+      "count": 12,
+      "courses": [
+        {
+          "id": "ai",
+          "title": "AI Lab",
+          "count": 12
+        }
+      ],
+      "subtopics": []
+    },
+    {
+      "id": "mdn",
+      "name": "MDN Learning Area",
+      "detail": "Adapted from the MDN Learning Area examples.",
+      "url": "https://developer.mozilla.org/",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "trademark": false,
+      "count": 3,
+      "courses": [
+        {
+          "id": "code",
+          "title": "Code Lab",
+          "count": 3
+        }
+      ],
+      "subtopics": []
+    },
+    {
+      "id": "w3schools",
+      "name": "w3schools reference and lesson set",
+      "detail": "Written for this site, following the topic lists and the module lesson set published by w3schools.",
+      "url": "https://www.w3schools.com/",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/w3schools/module/blob/master/LICENSE",
+      "trademark": false,
+      "count": 635,
+      "courses": [
+        {
+          "id": "cloudflare",
+          "title": "Cloudflare Lab",
+          "count": 112
+        },
+        {
+          "id": "linux",
+          "title": "Linux Lab",
+          "count": 86
+        },
+        {
+          "id": "code",
+          "title": "Code Lab",
+          "count": 63
+        },
+        {
+          "id": "python",
+          "title": "Python & Data Lab",
+          "count": 50
+        },
+        {
+          "id": "typescript",
+          "title": "TypeScript Lab",
+          "count": 36
+        },
+        {
+          "id": "react",
+          "title": "React Lab",
+          "count": 36
+        },
+        {
+          "id": "django",
+          "title": "Django Lab",
+          "count": 36
+        },
+        {
+          "id": "mobile",
+          "title": "Mobile Lab",
+          "count": 36
+        },
+        {
+          "id": "php",
+          "title": "PHP Lab",
+          "count": 36
+        },
+        {
+          "id": "java",
+          "title": "Java & Kotlin Lab",
+          "count": 36
+        },
+        {
+          "id": "systems-c",
+          "title": "C & C++ Lab",
+          "count": 36
+        },
+        {
+          "id": "frontend",
+          "title": "Frontend Lab",
+          "count": 36
+        },
+        {
+          "id": "tooling",
+          "title": "Tooling Lab",
+          "count": 36
+        }
+      ],
+      "subtopics": []
+    },
+    {
+      "id": "bench",
+      "name": "The Phone Bench and SQL Bench courses",
+      "detail": "Written for the in-house bench courses. The material is original to this site.",
+      "url": "",
+      "license": "",
+      "licenseUrl": "",
+      "trademark": false,
+      "count": 38,
+      "courses": [
+        {
+          "id": "sql",
+          "title": "SQL Lab",
+          "count": 19
+        },
+        {
+          "id": "mobile",
+          "title": "Mobile Lab",
+          "count": 19
+        }
+      ],
+      "subtopics": []
+    },
+    {
+      "id": "original-site",
+      "name": "Original for this site",
+      "detail": "Written for this site. The exercises are original work and carry no third-party licence.",
+      "url": "",
+      "license": "",
+      "licenseUrl": "",
+      "trademark": false,
+      "count": 165,
+      "courses": [
+        {
+          "id": "ai",
+          "title": "AI Lab",
+          "count": 57
+        },
+        {
+          "id": "circuits",
+          "title": "Circuits & Signals",
+          "count": 42
+        },
+        {
+          "id": "code",
+          "title": "Code Lab",
+          "count": 38
+        },
+        {
+          "id": "systems",
+          "title": "Systems Lab",
+          "count": 17
+        },
+        {
+          "id": "devops",
+          "title": "DevOps Lab",
+          "count": 11
+        }
+      ],
+      "subtopics": []
+    }
+  ],
+  "other": [
+    {
+      "id": "opentdb",
+      "name": "Open Trivia DB",
+      "detail": "The general-knowledge questions in the course quizzes come from Open Trivia DB, which is released under CC BY-SA 4.0.",
+      "url": "https://opentdb.com/",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ],
+  "licenseTexts": [
+    {
+      "id": "exercism",
+      "label": "The Exercism licence (MIT)",
+      "path": "data/exercism-license.txt"
+    },
+    {
+      "id": "mdn",
+      "label": "The MDN Learning Area licence (CC0 1.0)",
+      "path": "data/mdn-license.txt"
+    }
+  ]
+}

@@ -42,7 +42,7 @@ const courses=TRACKS.map(track=>{
     // and `c` on the exam paper.
     exam:track.exam,
     url:origin+track.lab,quizUrl:origin+track.lab+'#course-quiz',
-    exercises:exercises.map(({id,title,chapter,brief})=>({id,title:title||firstSentence(brief),chapter,brief,url:origin+track.lab+'?exercise='+encodeURIComponent(id)}))
+    exercises:exercises.map(({id,title,chapter,brief,origin:attribution,source})=>({id,title:title||firstSentence(brief),chapter,brief,origin:attribution||'',source:source||'',url:origin+track.lab+'?exercise='+encodeURIComponent(id)}))
   };
 }).filter(course=>course.exercises.length);
 const count=courses.reduce((total,c)=>total+c.exercises.length,0);
@@ -84,7 +84,7 @@ const html=`<!doctype html>
 <div class="catalog-heading" id="catalog" tabindex="-1"><h2>Course catalog</h2><p>${courses.length} learning tracks · ${count} hands-on exercises</p></div>
 <nav class="course-track-links" aria-label="Courses">${courses.map(c=>`<a href="#${c.id}">${escape(c.title)}</a>`).join('')}</nav>
 <form role="search" class="course-find"><label>Search lessons <input type="search" id="find-lesson" placeholder="Topic, lesson or chapter"></label><output id="find-count" aria-live="polite"></output></form>
-<div class="catalog-list">${courses.map(courseSection).join('\n')}</div><section class="catalog-resources"><h2>Open practice materials</h2><p>Try the <a href="ai-lab.html?exercise=exercism-leapyear-leap">Python practice studio</a> or <a href="lab.html?exercise=mdn-spending-caption">HTML table workshop</a>. Each includes worked answers and checks in your browser. See how your results compare on the <a href="leaderboard.html">practice leaderboard</a>.</p><p>Python cases adapted from Exercism (<a href="data/exercism-license.txt">MIT license</a>). Table examples adapted from MDN Learning Area (<a href="data/mdn-license.txt">CC0</a>).</p></section></main><nav class="site-utilities" aria-label="Site information"><a href="sitemap.html">Site map</a><a href="quests.html">Quest journal</a><a href="privacy.html">Privacy policy</a><button type="button" data-open-privacy>Cookie settings</button></nav></body></html>
+<div class="catalog-list">${courses.map(courseSection).join('\n')}</div><section class="catalog-resources"><h2>Open practice materials</h2><p>Try the <a href="ai-lab.html?exercise=exercism-leapyear-leap">Python practice studio</a> or <a href="lab.html?exercise=mdn-spending-caption">HTML table workshop</a>. Each includes worked answers and checks in your browser. See how your results compare on the <a href="leaderboard.html">practice leaderboard</a>.</p><p>Python cases adapted from Exercism (<a href="data/exercism-license.txt">MIT license</a>). Table examples adapted from MDN Learning Area (<a href="data/mdn-license.txt">CC0</a>).</p></section></main><nav class="site-utilities" aria-label="Site information"><a href="sitemap.html">Site map</a><a href="quests.html">Quest journal</a><a href="privacy.html">Privacy policy</a><a href="credits.html">Source credits</a><button type="button" data-open-privacy>Cookie settings</button></nav></body></html>
 `;
 for(const [path,content] of [['courses.html',html],['data/course-index.json',JSON.stringify({language:'en',exerciseCount:count,courses},null,2)+'\n']]){
   const url=new URL(path,docs);
