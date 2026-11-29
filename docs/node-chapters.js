@@ -176,6 +176,296 @@ export const NODE_CHAPTERS = {
         title: 'The global packages and the versions',
         body: 'A global package is installed on the machine rather than in the project, and it is the wrong place for anything a project depends on, because every project then shares one version. Tools such as the TypeScript compiler are often installed globally for convenience, but the project should have its own copy so the build is the same everywhere.',
         code: 'npm install -g typescript     on the machine\nnpm list -g --depth=0          what is installed globally\nnpm outdated                   what is behind in the project\nnpm audit                     what has a known problem\nnpm audit fix                 update what can be updated'
+      },
+      {
+        title: 'What the 138 exercises are actually about',
+        body: 'Almost every exercise in this chapter is one npm package. They are not random: they are the dependency tree of Express, and each one is a small package with one job. Learning the shape of these packages teaches you how the whole npm ecosystem is built.',
+        code: 'express depends on:\n  accepts        content negotiation\n  body-parser    reads the request body\n  cookie         parses and sets cookies\n  debug          namespaced logging\n  etag           the cache validator header\n  finalhandler   the last error handler\n  type-is        "what kind of request is this?"\n  ...and about forty more'
+      },
+      {
+        title: 'The shape of an npm package',
+        body: 'A package is a directory with a package.json, a main file and a licence. The package.json says what it is called, which version it is and what it depends on. Nothing else about it is special — a package with one function in it is exactly as legitimate as a framework.',
+        code: 'my-package/\n  package.json\n  index.js\n  LICENSE\n  README.md\n\n# package.json\n{\n  "name": "my-package",\n  "version": "1.0.0",\n  "main": "index.js",\n  "license": "MIT"\n}'
+      },
+      {
+        title: 'The dependency tree',
+        body: 'Installing one package installs everything it needs, recursively. That is why a project with three direct dependencies can have four hundred in node_modules, and why the tree is worth looking at before you add anything.',
+        code: 'npm ls --depth=0        the direct ones\nnpm ls express           one package and what it needs\nnpm ls --all             everything, which is a lot\n\nnpm explain express     who pulled it in'
+      },
+      {
+        title: 'The transitive dependency',
+        body: 'A dependency of a dependency is transitive. It arrives without being asked for and it is the reason a small project ends up with a large tree — and the reason a vulnerability in a package you never chose still affects you.',
+        code: 'npm ls --all | grep "deduped"\n\n# dedupe means two packages wanted the same version and npm shared it'
+      },
+      {
+        title: 'The peer dependency',
+        body: 'A peer dependency is a package the consumer is expected to provide. It is how a plugin says "put this next to me" without forcing a version on the consumer, and it is the usual reason npm warns about a conflicting peer.',
+        code: '"peerDependencies": {\n  "react": "^18.0.0 || ^19.0.0"\n}\n\nnpm install      # the peer is not installed for you\nnpm ls react    # it has to be there'
+      },
+      {
+        title: 'The optional dependency',
+        body: 'An optional dependency is installed when it can be and skipped when the install fails. It is how a package supports several platforms without the install breaking on one of them.',
+        code: '"optionalDependencies": {\n  "fsevents": "^2.3.3"\n}\n\n# macOS gets the fast watcher, Linux does not'
+      },
+      {
+        title: 'Installing with a flag',
+        body: 'The flags on install decide whether the package is a dependency, a development dependency, or only installed for one command. The rule of thumb is that a package the production server needs is a dependency, and everything else is a development dependency.',
+        code: 'npm install express          a dependency\nnpm install -D vitest         a development dependency\nnpm install -g typescript    global\nnpm install --no-save x      install it now, do not record it\nnpm install --omit=dev       production only, for the image'
+      },
+      {
+        title: 'npm ci versus npm install',
+        body: '`npm install` may change the lock file; `npm ci` refuses to and installs exactly what the lock file says. A build should use `npm ci`, because it fails when the lock file and the package.json disagree rather than quietly resolving the difference.',
+        code: 'npm ci\n#   installs exactly the lock file\n#   deletes node_modules first\n#   fails if package.json and the lock file disagree\n\n# the pipeline step\nnpm ci && npm test && npm run build'
+      },
+      {
+        title: 'The lock file',
+        body: 'The lock file records the exact version and the integrity hash of every package in the tree. It is committed, and it is the difference between a build that is repeatable and one that changes under you.',
+        code: '{\n  "name": "imon-api",\n  "lockfileVersion": 3,\n  "packages": {\n    "node_modules/express": {\n      "version": "5.0.1",\n      "resolved": "https://registry.npmjs.org/express/-/express-5.0.1.tgz",\n      "integrity": "sha512-..."\n    }\n  }\n}'
+      },
+      {
+        title: 'Reading a package before you install it',
+        body: 'The registry page for a package shows the version, the weekly downloads, the licence and the dependencies. Checking those four things before adding a package takes a minute and saves a dependency you did not need.',
+        code: 'npm view express version license dependencies\nnpm view express time.modified\nnpm view express maintainers\n\nnpm search --json "http server" | head'
+      },
+      {
+        title: 'The registry',
+        body: 'The registry is the database of packages, and npm is the client for it. A private registry works the same way and is what a company uses when a package must not leave the organisation.',
+        code: 'npm config get registry\nnpm config set registry https://registry.example.com/\n\n# a scope points at a registry of its own\n"@imon": {\n  "notes-api": "^1.0.0"\n}'
+      },
+      {
+        title: 'Publishing',
+        body: 'Publishing makes a package available to everybody. The name has to be unique, the version has to be new, and the package should be marked private until it is ready — an accidental publish is public and hard to undo.',
+        code: '"name": "@imon/notes-api",\n"private": false,\n"version": "1.0.0",\n"files": ["dist"],\n"publishConfig": { "access": "public" }\n\nnpm publish --dry-run\nnpm dist-tag add notes-api@1.0.0 latest'
+      },
+      {
+        title: 'The version and the tag',
+        body: 'The version is what the package.json says. The tag is the name people install by, and `latest` is the default one. A dist-tag is how a `next` release is published without touching what `npm install` gives everybody.',
+        code: 'npm version patch     # 1.0.0 -> 1.0.1\nnpm version minor     # 1.0.0 -> 1.1.0\nnpm version major     # 1.0.0 -> 2.0.0\n\nnpm dist-tag ls\nnpm dist-tag add notes-api@2.0.0 next'
+      },
+      {
+        title: 'workspaces',
+        body: 'A workspace is a package inside a monorepo. One install at the root sets up all of them, and a package can depend on a sibling by name rather than by a published version.',
+        code: '{\n  "name": "imon",\n  "private": true,\n  "workspaces": ["packages/*"]\n}\n\npackages/api/package.json:\n{ "name": "@imon/api", "dependencies": { "@imon/shared": "^1.0.0" } }'
+      },
+      {
+        title: 'npm scripts and the lifecycle',
+        body: 'npm runs a script before install, after install, before publish and after publish. The lifecycle scripts let a package compile itself when it is installed, which is how a package with TypeScript source works.',
+        code: '"scripts": {\n  "preinstall": "node scripts/check.js",\n  "install": "node scripts/build.js",\n  "postinstall": "node scripts/after.js",\n  "prepare": "npm run build"\n}\n\n# postinstall also runs for a dependency that declares it'
+      },
+      {
+        title: 'The bin field',
+        body: 'A package that ships a command-line program declares it in `bin`, and npm links it into node_modules/.bin. That is why a locally installed tool can be run by name without a global install.',
+        code: '"bin": {\n  "imon": "./bin/imon.js"\n}\n\n# then it is in node_modules/.bin and npm run puts it on the PATH\nnpx imon --help'
+      },
+      {
+        title: 'A dependency you did not choose',
+        body: 'The supply chain problem is that installing a package runs its install scripts, and that script has the same rights as your build. The mitigations are the audit, the lock file and the review of what the package does.',
+        code: 'npm audit\nnpm audit fix\n\n# and check what a package would do\nnpm view <pkg> scripts\ncat node_modules/<pkg>/package.json | head -40'
+      },
+      {
+        title: 'Buffer handling',
+        body: 'Several of these packages deal with Buffers, and the modern API is the safe one. `Buffer.from` and `Buffer.alloc` take an explicit encoding; the old `new Buffer()` call is deprecated and has surprising behaviour.',
+        code: '// old and deprecated\nnew Buffer("hello")\n\n// the current API\nBuffer.from("hello", "utf8")\nBuffer.alloc(1024)\nBuffer.from(arrayBuffer)\n\nbuf.toString("base64")'
+      },
+      {
+        title: 'The packages that deal with HTTP',
+        body: 'A cluster of these packages handles the details of the HTTP protocol: the content type, the content disposition, the range, the type check, the etag. Each one is small, and Express is a thin layer over them.',
+        code: 'content-type    parse and set Content-Type\ncontent-disposition  the filename in an attachment\ntype-is         "is this JSON?"\nrange-parser    the bytes= range header\netag           the cache validator\nvary           the Vary header\nstatuses        404 -> "Not Found"'
+      },
+      {
+        title: 'The packages that deal with the request',
+        body: 'Another cluster reads the incoming request: the body, the cookies, the query string, the URL, the raw body before it is parsed. They are the layer between the socket and the route handler.',
+        code: 'body-parser    the JSON and the form bodies\nraw-body       the body before parsing\ncookie         parse and serialise cookies\nqs             the query string, nested\nparseurl       the URL of the request\nforwarded      the X-Forwarded-For chain'
+      },
+      {
+        title: 'The packages that deal with the response',
+        body: 'A third cluster writes the outgoing response: sending a file, serving a static directory, sending an error, and the final handler that produces the response when nothing else did.',
+        code: 'send           stream a file with the right headers\nserve-static   serve a directory\nhttp-errors    make an error with a status\nfinalhandler   the last resort, writes the response'
+      },
+      {
+        title: 'The utility packages',
+        body: 'The rest are small helpers with no HTTP in them at all: escaping, encoding, debug namespaces, promise helpers and the deprecation warning. They are the reason a dependency tree has four hundred packages.',
+        code: 'escape-html    escape the five characters\nencodeurl      encode a URL component\ndebug          namespaced logging, off by default\ndepd           mark deprecated calls\neventemitter3 a faster EventEmitter\nms             parse "2 days" into milliseconds'
+      },
+      {
+        title: 'The database packages',
+        body: 'The database drivers follow the same shape as the HTTP packages: a pool, a query method and a way to escape the values. The SQL string helper is the one that stops the injection.',
+        code: 'const pool = new Pool({ connectionString: process.env.DATABASE_URL });\n\nconst { rows } = await pool.query("SELECT * FROM topics WHERE id = $1", [id]);\n\n// never build the SQL by joining strings'
+      },
+      {
+        title: 'The cache',
+        body: 'The LRU cache keeps the most recently used items and drops the least recently used when it is full. It is a bounded map, and the bound is what makes it safe to put in front of a database.',
+        code: 'import LRU from "lru-cache";\n\nconst cache = new LRU({ max: 500, ttl: 60_000 });\n\ncache.set("topic:1", topic);\ncache.get("topic:1");\ncache.get("topic:missing")   // undefined'
+      },
+      {
+        title: 'The named placeholders',
+        body: 'A named-placeholder helper writes SQL that reads like the object it comes from. The helper escapes the values itself, so it is safer than string concatenation as long as the identifiers are not user-supplied.',
+        code: 'const sql = sql.format("SELECT * FROM ?? WHERE ?? = ?", ["topics", "id", id]);\n\n// the ? are values and are escaped\n// the ?? are identifiers and are quoted'
+      },
+      {
+        title: 'The character encoding',
+        body: 'The iconv package converts text between character encodings, which matters when a client sends Latin-1 or a file arrives in a different encoding. Node has UTF-8 built in, so the package is for the cases where that is not enough.',
+        code: 'import iconv from "iconv-lite";\n\nconst buf = iconv.encode("caf\\u00e9", "latin1");\nconst text = iconv.decode(buf, "latin1");\n\n// Node itself\nBuffer.from("caf\\u00e9", "utf8")'
+      },
+      {
+        title: 'The queue',
+        body: 'A sequential queue runs the tasks one after another, in order. It is what you want when the tasks must not overlap — a batch of writes to a file, or a series of API calls that must not be parallel.',
+        code: 'import { Seq } from "seq";\n\nconst queue = Seq();\nqueue.push(task1).push(task2);\n\n// each task starts when the one before it has finished'
+      },
+      {
+        title: 'The CDN usage',
+        body: 'Some of these packages ship a browser build as well as the Node one, so the same code can run on the server and in the browser. The package.json points at the two files with `browser` and `exports`, and the bundler picks the right one.',
+        code: '"main": "index.js",\n"browser": "browser.js",\n"exports": {\n  ".": {\n    "browser": "./browser.js",\n    "default": "./index.js"\n  }\n}'
+      },
+      {
+        title: 'Debugging the tree',
+        body: 'When something breaks, the version in the tree is often not the version you expected. The three commands that answer that are `npm ls`, `npm explain` and `npm outdated`.',
+        code: 'npm ls <package>\nnpm explain <package>\nnpm outdated\n\n# and when the tree is a mess\nrm -rf node_modules package-lock.json && npm install'
+      },
+      {
+        title: 'The installation and the usage',
+        body: 'Two exercises in this chapter are the same pair: how to install a package and how to use it. The pattern is the same for every one of them — install, import, call — and it is worth doing once properly rather than thirty times from memory.',
+        code: 'npm install accepts\n\nimport accepts from "accepts";\n\nconst accept = accepts(req);\naccept.type("json");   // true or false\naccepts.negotiate(["json", "html"]);'
+      },
+      {
+        title: 'The examples',
+        body: 'Four exercises in this chapter are the examples in the package READMEs. Reading the examples of a small package is often the fastest way to understand it, because they are the smallest complete thing that works.',
+        code: '# the four examples exercises are four READMEs:\n#   accepts, array-flatten, body-parser, bytes\n\n# read them the way you would read the code:\n#   what does it take in, what does it return, what does it throw'
+      },
+      {
+        title: 'The methods',
+        body: 'Two exercises are about the methods of a package rather than its usage. The distinction is worth making: the methods are the surface the package offers, and the usage is one way of calling them.',
+        code: '# the methods exercises:\n#   which methods does the package expose?\n#   which are the ones you will actually call?\n#   which are there for compatibility?'
+      },
+      {
+        title: 'The authentication plugins',
+        body: 'The auth exercises are about how a middleware framework plugs authentication into a request. The shape is the same as any other middleware: it runs before the handler, it sets something on the request or refuses it.',
+        code: 'function requireAuth(req, res, next) {\n\tconst header = req.headers.authorization;\n\tif (!header) return res.status(401).json({error: "no token"});\n\n\treq.user = verify(header);\n\tnext();\n}'
+      },
+      {
+        title: 'The SQL string helper',
+        body: 'The SQL helper escapes the values so they cannot be injected. It has two placeholder styles: a question mark for a value and a double question mark for an identifier, and the difference is what stops the injection.',
+        code: 'import sqlString from "sqlstring";\n\nsqlString.escape("O\'Brien")   // \'O\\\'Brien\'\nsqlString.escapeId("my table")  // `my table`\n\n// build the SQL with the escaped values, never with the raw ones'
+      },
+      {
+        title: 'The MySQL driver',
+        body: 'The MySQL driver follows the same pattern as the Postgres one: a pool, a query method and placeholders. The difference is the placeholder character and the way the connection string is built.',
+        code: 'import mysql from "mysql2/promise";\n\nconst pool = mysql.createPool({\n  host: process.env.DB_HOST,\n  user: process.env.DB_USER,\n  password: process.env.DB_PASSWORD,\n  database: "notes",\n  connectionLimit: 10,\n});\n\nconst [rows] = await pool.query("SELECT * FROM topics WHERE id = ?", [id]);'
+      },
+      {
+        title: 'The proxy address',
+        body: 'The proxy address package decides which address a request came from, and it is how an application behind a load balancer learns the client\'s address rather than the load balancer\'s.',
+        code: 'import proxyAddr from "proxy-addr";\n\nconst forwarded = proxyAddr(req, trustFn);\nconst clientIp = proxyAddr(req, trustLoopback);\n\n// the trust function decides which hops to believe'
+      },
+      {
+        title: 'The forwarded header',
+        body: 'The forwarded header package parses the X-Forwarded-For chain and the other forwarding headers. The chain is only as trustworthy as the proxies in front of you, which is why the trust decision is separate.',
+        code: 'import forwarded from "forwarded";\n\nconst addr = forwarded(req);\naddr.forEach((a) => console.log(a.host, a.proto, a.port));'
+      },
+      {
+        title: 'The final handler',
+        body: 'The final handler is the last thing that runs when nothing else handled the request. It turns an error into a response and it is the piece that makes an unhandled error a 500 rather than a hang.',
+        code: 'import finalhandler from "finalhandler";\n\nconst handler = finalhandler(req, res, {\n  onerror: (err) => log.error(err),\n});\n\n// it writes the status and the body and ends the response'
+      },
+      {
+        title: 'The error package',
+        body: 'The http-errors package creates an error with a status attached, so the error carries the HTTP meaning and the final handler can read it.',
+        code: 'import createError from "http-errors";\n\nthrow createError(404, "track not found");\nthrow createError(400, "bad slug", { properties: { field: "slug" } });\n\n// err.status is 404, err.expose is true'
+      },
+      {
+        title: 'The status package',
+        body: 'The statuses package is the mapping from a number to the phrase. It is trivial and it is in the tree because something always needs the phrase.',
+        code: 'import statuses from "statuses";\n\nstatuses.message(404)   // "Not Found"\nstatuses.code("not found")   // 404\nstatuses[503]           // "Service Unavailable"'
+      },
+      {
+        title: 'The vary package',
+        body: 'The vary header says which request headers the response depends on, so a cache knows when to store a second copy. Getting it wrong is how a cache serves the wrong content to the wrong client.',
+        code: 'import vary from "vary";\n\nvary(res, "Accept-Encoding");\nvary(res, "User-Agent");\n\n// the header becomes: Vary: Accept-Encoding, User-Agent'
+      },
+      {
+        title: 'The path-to-regexp',
+        body: 'The path-to-regexp package turns a path pattern into a matcher, and it is what the routers use underneath. The pattern syntax supports the parameters, the wildcards and the optional parts.',
+        code: 'const { match } = require("path-to-regexp");\n\nmatch("/tracks/:id")({ path: "/tracks/42" });\n//   { path: "/tracks/42", params: { id: "42" } }'
+      },
+      {
+        title: 'The media types',
+        body: 'Three packages deal with the content type: the database of the types, the lookup, and the parsing of the header. They are layered, and the one on top is the one you call.',
+        code: 'import mimeTypes from "mime-types";\n\nmimeTypes.lookup("application/json")   // "json"\nmimeTypes.contentType("file.json")     // "application/json; charset=utf-8"\nmimeTypes.extension("application/json")  // "json"'
+      },
+      {
+        title: 'The negotiation',
+        body: 'The negotiator package chooses between the types the client offered and the ones the server has. It handles the quality values, so a client that prefers JSON gets JSON.',
+        code: 'import Negotiator from "negotiator";\n\nconst n = new Negotiator(req);\nconst type = n.mediaTypes(["json", "html"]);\n//   "json"    if the client prefers it\n//   false     if the client accepts none of them'
+      },
+      {
+        title: 'The raw body and the body parser',
+        body: 'The body parser is the middleware that reads the request body. The raw body package is the piece underneath it that reads the bytes off the socket with the limit and the encoding checks.',
+        code: 'import express from "express";\n\napp.use(express.json({ limit: "1mb" }));\napp.use(express.urlencoded({ extended: false }));\n\n// the limit is what stops a body that never ends'
+      },
+      {
+        title: 'The debug namespace',
+        body: 'The debug package logs only when the namespace is switched on, and it is off by default. The namespace is the package name plus whatever you add, so you can switch on exactly the part you are looking at.',
+        code: 'import createDebug from "debug";\n\nconst log = createDebug("notes:db");\n\nlog("querying topics");\n\n# DEBUG=notes:* node server.js\n# DEBUG=notes:db node server.js'
+      },
+      {
+        title: 'The deprecation warning',
+        body: 'The deprecation package marks a call as deprecated so the user of the package finds out at the call site rather than in the documentation.',
+        code: 'import depd from "depd";\n\nconst deprecate = depd("notes");\ndeprecate("oldFunction()", "use newFunction() instead");'
+      },
+      {
+        title: 'The array flatten',
+        body: 'The array flatten package flattens a nested array. It is trivial and it is in the tree because it is used by the body parser, and reading it is a good two-minute lesson in how small these packages are.',
+        code: 'import flatten from "array-flatten";\n\nflatten([1, [2, [3, [4]]]]);   // [1, 2, 3, 4]\nflatten([1, 2], [3, 4]);        // [1, 2, 3, 4]'
+      },
+      {
+        title: 'The bytes utility',
+        body: 'The bytes package works with buffers and strings without encoding them. The important distinction is between the byte count and the character count, which are different for anything that is not ASCII.',
+        code: 'import bytes from "bytes";\n\nBuffer.byteLength("caf\\u00e9");   // 5\n"caf\\u00e9".length;            // 4\n\nbytes.compare(a, b)\nbytes.concat(list)'
+      },
+      {
+        title: 'The function utilities',
+        body: 'A cluster of packages exist to make JavaScript behave the way it was specified before the engine caught up: define a property, bind a function, get the intrinsic, check the prototype. They are polyfills that are now mostly built in.',
+        code: 'import defineProperty from "define-properties";\nimport getIntrinsic from "get-intrinsic";\nimport hasSymbols from "has-symbols";\n\nhasSymbols()   // true on any modern engine\n\n# these are the polyfill era; the modern engine has them natively'
+      },
+      {
+        title: 'The event helpers',
+        body: 'Two packages exist for the same reason: to run a function once the first of several events happens. The callback gets called with whichever event fired first and the rest are removed.',
+        code: 'import eeFirst from "ee-first";\n\nconst obj = { on: (e, cb) => emitter.on(e, cb) };\n\nawait eeFirst(obj, ["finish", "error"], callback);\n\n// the same pattern in Node:\nimport { once } from "events";\nawait once(emitter, "finish")'
+      },
+      {
+        title: 'The destroy and unpipe',
+        body: 'Two packages clean up after a stream that is not being read any more. Destroy closes the stream and the socket, and unpipe takes a source off a destination, and both are what stop a leak.',
+        code: 'import destroy from "destroy";\nimport unpipe from "unpipe";\n\ndestroy(socket);\nunpipe(source, destination);\n\n// and on-finished knows when a response is done\nimport onFinished from "on-finished";\nonFinished(res, () => cleanup())'
+      },
+      {
+        title: 'The range parser',
+        body: 'The range parser reads the Range header of a request, which is how a video player asks for the second half of a file. A server that supports it can send a 206 instead of the whole thing.',
+        code: 'import parseRange from "range-parser";\n\nconst range = parseRange(1000, "bytes=0-499");\n//   [{ start: 0, end: 499 }]\n\n// and the server answers:\nres.writeHead(206, { "Content-Range": "bytes 0-499/1000" });'
+      },
+      {
+        title: 'The etag',
+        body: 'The etag package generates a hash of the entity so the client can ask "do I still have this?". It is the validator behind the cache, and it saves sending the whole body again.',
+        code: 'import etag from "etag";\n\nconst tag = etag(body);   // \'"1a2b3c"\'\n\n// and the server answers:\nif (req.headers["if-none-match"] === tag) {\n  res.writeHead(304).end();\n}'
+      },
+      {
+        title: 'The freshness',
+        body: 'The fresh package answers whether a cached response is still fresh, using the cache-control header and the last-modified date. It is the logic behind "does the browser need to ask again?".',
+        code: 'import fresh from "fresh";\n\nfresh(req.headers, { "last-modified": lastMod, "etag": tag });\n//   true   the cache is still good\n//   false  it has to be asked again'
+      },
+      {
+        title: 'The send and the static files',
+        body: 'Two packages write a file to the response. The send package handles the single file with the right headers, and serve-static handles a directory with the caching and the range support.',
+        code: 'import send from "send";\nimport serveStatic from "serve-static";\n\napp.use("/static", serveStatic("public", {\n  maxAge: "1d",\n  index: ["index.html"],\n}))'
+      },
+      {
+        title: 'The template engines',
+        body: 'The template engines are a separate group: they take a template and a context and produce the HTML. They are not part of Express itself, but they are the packages most applications add.',
+        code: 'app.set("view engine", "ejs");\napp.set("views", "views");\n\napp.get("/", (req, res) => {\n  res.render("index", { title: "Notes" });\n});\n\n# and the data passed to the template is escaped by default,\n# which is what stops an injection'
+      },
+      {
+        title: 'The test runners',
+        body: 'The test runners are the packages a project depends on to check itself. Node has one built in now, and the popular third-party ones add watch mode, coverage and a nicer report.',
+        code: 'node --test                    # built in\nnpx vitest                     # the popular third-party one\n\n# and the assertion library, if you want one:\nimport { describe, it, expect } from "vitest";'
       }
     ],
     exam: 'Say what node_modules holds, what the lock file is for, and what the caret in a version range allows.',
@@ -224,6 +514,216 @@ export const NODE_CHAPTERS = {
         title: 'The modules and the build',
         body: 'A Go project is a module, and `go.mod` names it and its dependencies. `go mod init` creates the file, `go get` adds a dependency and `go mod tidy` removes the ones that are not used. The build produces a single static binary with no runtime to install, which is why Go deploys so cleanly.',
         code: 'go mod init github.com/imon/api\ngo get github.com/go-chi/chi/v5\ngo mod tidy\n\ngo build -o bin/api ./cmd/api\n./bin/api\n\ngo test ./...\ngo vet ./...'
+      },
+      {
+        title: 'The slices',
+        body: 'A slice is a view into an array: a pointer, a length and a capacity. Appending past the capacity copies the whole thing, which is why appending to a slice you did not mean to grow is a subtle bug.',
+        code: 's := []int{1, 2, 3}\ns = append(s, 4)          // may or may not copy\n\nb := make([]int, 0, 100)   // room for 100, length 0\nb = append(b, x)\n\ns2 := s[1:3]   // a view, shares the same array'
+      },
+      {
+        title: 'The maps',
+        body: 'A map is a hash table, and reading a missing key gives the zero value rather than an error — which is why the comma-ok form exists. The comma-ok form is the only way to tell "not there" from "there and it is empty".',
+        code: 'm := map[string]int{"a": 1}\n\nv := m["missing"]   // 0, and no error\nv, ok := m["missing"]  // 0, false\n\ndelete(m, "a")\nfor k, v := range m { ... }'
+      },
+      {
+        title: 'The pointers',
+        body: 'A pointer is an address. Go passes copies, so a function that has to change the caller\'s value takes a pointer to it. The exception is a slice, a map, a channel and a function, which are already reference types.',
+        code: 'func setName(p *Product) {\n	p.Name = "new"\n}\n\np := &Product{}\nsetName(p)\n\n// the pointer is not needed for a slice\nfunc add(s []int) { s[0] = 99 }   // this changes the caller\'s slice'
+      },
+      {
+        title: 'The interfaces',
+        body: 'An interface is a set of methods, and any type with those methods satisfies it implicitly. The interface is defined by the consumer, not the producer, which is why the standard library interfaces are small.',
+        code: 'type Reader interface {\n	Read(p []byte) (int, error)\n}\n\n// os.File, strings.Reader and bytes.Buffer all satisfy it\n\nfunc readAll(r Reader) { ... }'
+      },
+      {
+        title: 'The defer',
+        body: 'A deferred call runs when the function returns, not when the statement is reached. The arguments are evaluated at the moment of the defer, so `defer f(x)` captures the value of x now, while `defer f()` evaluates it later.',
+        code: 'defer file.Close()          // runs at the end\ndefer fmt.Println(i)        // prints the value of i now\ndefer fmt.Println()          // prints at the end\n\n// and the order is LIFO\ndefer fmt.Println("first")\ndefer fmt.Println("second")\n// second, then first'
+      },
+      {
+        title: 'The goroutine',
+        body: 'A goroutine is a function that runs concurrently with the one that started it. It is cheap — a few kilobytes of stack — so the idiom is to start one per connection rather than to pool them.',
+        code: 'go handle(conn)\n\n// it starts and the caller carries on\n// and it is not waited for unless something waits for it'
+      },
+      {
+        title: 'How the scheduler runs them',
+        body: 'The runtime has a small number of OS threads and many goroutines. A goroutine that blocks on a channel or a syscall hands its thread to another goroutine, so the thread count stays small while the goroutine count is large.',
+        code: 'GOMAXPROCS   the OS threads to use\nGOMAXPROCS=1  a single thread, still many goroutines\n\nruntime.NumGoroutine()   how many are running\nruntime.Gosched()        yield'
+      },
+      {
+        title: 'The unbuffered channel',
+        body: 'An unbuffered channel has no space, so a send blocks until a receiver takes the value. That makes the handoff itself the synchronisation point, and it is why an unbuffered channel is a way to pass work without a lock.',
+        code: 'ch := make(chan int)\n\ngo func() { ch <- 42 }()   // blocks until someone reads\n\nv := <-ch   // the handoff happens here'
+      },
+      {
+        title: 'The buffered channel',
+        body: 'A buffered channel has room, so the sender does not block until the buffer is full. The buffer size is the number of items that can be in flight, and it is the knob that controls how much work is outstanding.',
+        code: 'ch := make(chan int, 100)\n\nch <- 1   // does not block\n\n// the buffer decouples the producer from the consumer'
+      },
+      {
+        title: 'The channel directions',
+        body: 'A channel can be declared as send-only or receive-only, and the compiler enforces it. A function that only sends is given a send-only channel, so it cannot accidentally drain the queue.',
+        code: 'func produce(out chan<- int) { out <- 1 }\nfunc consume(in <-chan int) { v := <-in }\n\nch := make(chan int)\ngo produce(ch)\nconsume(ch)'
+      },
+      {
+        title: 'Closing a channel',
+        body: 'The sender closes the channel and the receiver notices. A closed channel returns the zero value immediately, which is why a `for range` over it ends rather than blocking forever. Closing a channel twice panics.',
+        code: 'ch := make(chan int)\ngo func() {\n	defer close(ch)\n	for i := 0; i < 10; i++ {\n		ch <- i\n	}\n}()\n\nfor v := range ch { fmt.Println(v) }   // ends when closed'
+      },
+      {
+        title: 'The select',
+        body: 'A select waits on several channel operations at once and takes the first that becomes ready. It is how a goroutine handles a timeout, a cancellation and a result in one place, and the default case makes it non-blocking.',
+        code: 'select {\ncase v := <-results:\n	return v\ncase <-ctx.Done():\n	return ctx.Err()\ncase <-time.After(2 * time.Second):\n	return errors.New("timeout")\ndefault:\n	return nil   // nothing was ready\n}'
+      },
+      {
+        title: 'The WaitGroup',
+        body: 'A WaitGroup counts the goroutines that are running and waits for the count to reach zero. Add before you start the goroutine and Done at the end of it, and the count going negative is a panic.',
+        code: 'var wg sync.WaitGroup\n\nfor _, item := range items {\n	wg.Add(1)\n	go func(i Item) {\n		defer wg.Done()\n		process(i)\n	}(item)\n}\n\nwg.Wait()'
+      },
+      {
+        title: 'The mutex',
+        body: 'A mutex protects a shared variable. The `sync.Mutex` is not reentrant, so a function that locks must not call another that locks, and the `defer Unlock` is what makes the unlock happen on every path out.',
+        code: 'var mu sync.Mutex\n\nmu.Lock()\nvalue++\nmu.Unlock()\n\n// in a function:\nmu.Lock()\ndefer mu.Unlock()'
+      },
+      {
+        title: 'The RWMutex',
+        body: 'A RWMutex allows many readers or one writer, and it is only worth it when the reads are frequent and the writes are rare. Holding the read lock for a long time starves the writer.',
+        code: 'var mu sync.RWMutex\n\nmu.RLock()\nvalue := m[k]\nmu.RUnlock()\n\nmu.Lock()\nm[k] = value\nmu.Unlock()'
+      },
+      {
+        title: 'sync.Once',
+        body: 'A Once runs its function exactly once, however many goroutines call it. It is how a lazily initialised value is set up safely without a lock around every read.',
+        code: 'var once sync.Once\n\nfunc setup() {\n\tonce.Do(func() {\n\t\tpool = NewPool()\n\t})\n}\n\n// safe to call from many goroutines'
+      },
+      {
+        title: 'sync.Cond',
+        body: 'A condition variable lets goroutines wait for something to become true. It is used with a mutex, and the `Wait` call releases the lock and takes it back, which is the part that is easy to get wrong.',
+        code: 'mu.Lock()\nfor !ready {\n\tcond.Wait()   // releases mu, waits, takes mu back\n}\nmu.Unlock()\n\n// the writer:\nmu.Lock()\nready = true\ncond.Broadcast()\nmu.Unlock()'
+      },
+      {
+        title: 'sync.Pool',
+        body: 'A pool holds objects that can be reused, and it is emptied at every garbage collection. It is for the short-lived objects in a hot path — buffers, encoders — and not for anything that has to stay alive.',
+        code: 'var bufPool = sync.Pool{\n\tNew: func() any { return new(bytes.Buffer) },\n}\n\nbuf := bufPool.Get().(*bytes.Buffer)\nbuf.Reset()\n// use it\nbufPool.Put(buf)'
+      },
+      {
+        title: 'The context',
+        body: 'A context carries a deadline, a cancellation signal and values across the call chain. It is passed as the first argument to every function that does I/O, and the rule is that the callee never creates the context — it only receives and forwards one.',
+        code: 'ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)\ndefer cancel()\n\nfunc handler(w http.ResponseWriter, r *http.Request) {\n	ctx := r.Context()\n\t// the request is cancelled when the client goes away\n}'
+      },
+      {
+        title: 'The deadline and the values',
+        body: 'A context can carry a deadline and a value, and both are read through methods. The value key has to be a type of its own, which is how two packages avoid colliding on the same key.',
+        code: 'ctx, cancel := context.WithTimeout(ctx, time.Second)\ndefer cancel()\n\ndeadline, ok := ctx.Deadline()\n\ntype ctxKey string\nctx = context.WithValue(ctx, ctxKey("user"), userID)\nid := ctx.Value(ctxKey("user"))'
+      },
+      {
+        title: 'context.AfterFunc',
+        body: 'AfterFunc runs a function when the context is cancelled, and it returns a stop function so the caller can cancel it. It is the way to clean up a resource when the work it belongs to is abandoned.',
+        code: 'stop := context.AfterFunc(ctx, func() {\n\tconn.Close()\n})\ndefer stop()\n\n// stop() returns true if it prevented the function from running'
+      },
+      {
+        title: 'The pipeline pattern',
+        body: 'A pipeline is a chain of stages connected by channels. Each stage reads from its input channel and writes to its output one, and the stages run concurrently, so the slow one sets the throughput.',
+        code: 'gen := func() <-chan int { ... }(out chan int)\n\nsquare := func(in <-chan int, out chan int) { ... }\n\nout := make(chan int)\ngo square(in, out)\ngo square(out, out2)'
+      },
+      {
+        title: 'Fan-out and fan-in',
+        body: 'Fan-out sends the same work to several goroutines and fan-in collects the results back into one channel. Together they are how one slow input is turned into many parallel operations without the caller managing any of it.',
+        code: '// fan-out\nfor i := 0; i < 5; i++ {\n\tgo func() { results <- work() }()\n}\n\n// fan-in\nfor i := 0; i < 5; i++ {\n\tgo func() { results <- work() }()\n}\n// results is one channel, five writers'
+      },
+      {
+        title: 'The bounded worker pool',
+        body: 'A worker pool is a fixed number of workers reading from one channel. The bound is the point: it caps the concurrency, so the downstream service sees a steady rate rather than a spike.',
+        code: 'jobs := make(chan Job, 100)\nresults := make(chan Result, 100)\n\nfor w := 1; w <= 10; w++ {\n\tgo func() {\n\t\tfor job := range jobs {\n\t\t\tresults <- process(job)\n\t\t}\n\t}()\n}\n\nfor _, j := range items { jobs <- j }\nclose(jobs)'
+      },
+      {
+        title: 'The race detector',
+        body: 'The race detector finds the data races that the compiler cannot. It is a build flag rather than a setting, and it is the only way to be sure that two goroutines are not touching the same variable.',
+        code: 'go test -race ./...\ngo run -race ./cmd/api\n\n# it reports both goroutines and the line each one was on'
+      },
+      {
+        title: 'The atomic operations',
+        body: 'The atomic operations do a read or a write without a lock. A counter incremented from many goroutines needs one, and it is much cheaper than a mutex for a single value.',
+        code: 'var count atomic.Int64\n\ncount.Add(1)\nv := count.Load()\ncount.Store(0)\ncount.CompareAndSwap(1, 2)'
+      },
+      {
+        title: 'The graceful shutdown',
+        body: 'A server that is killed mid-request drops the connection. The graceful shutdown listens for the interrupt signal, stops accepting new work, waits for the in-flight requests and then closes — and that is what the `http.Server` methods are for.',
+        code: 'srv := &http.Server{Addr: ":8080", Handler: mux}\n\ngo srv.ListenAndServe()\n\n<-sigChan\nctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)\ndefer cancel()\nsrv.Shutdown(ctx)'
+      },
+      {
+        title: 'The containers are processes',
+        body: 'The first seven exercises are about what a container actually is: a process, with the kernel features used to isolate it. Everything else in the chapter builds on that idea.',
+        code: 'a container is a normal process\nthe isolation comes from the kernel:\n  namespaces   what it can see\n  cgroups      how much it can use\n  chroot       which filesystem it sees'
+      },
+      {
+        title: 'The namespaces',
+        body: 'A namespace gives a process its own view of a kernel resource. The pid namespace gives it its own process list starting at one, the mount namespace its own filesystem view, and the network namespace its own interfaces.',
+        code: 'unshare --pid --fork --mount-proc sleep 100\nunshare --net ip link\nunshare --uts hostname\n\nlsns --target $$'
+      },
+      {
+        title: 'The filesystem isolation',
+        body: 'Chroot changes the root of the filesystem view, and pivot_root replaces it properly so the old root is gone. Chroot is enough to confuse a program that uses absolute paths, and pivot_root is enough to actually contain it.',
+        code: 'chroot /var/lib/notes chroot\npivot_root new_root put_old\n\nunshare --mount chroot /var/lib/notes /bin/sh'
+      },
+      {
+        title: 'Mounting proc, sys and dev',
+        body: 'A container needs `/proc` for the process list, `/sys` for the kernel state and `/dev` for the devices. Mounting them into the new root is a required step in building a container by hand, and getting the flags wrong is what causes the classic "no such file or directory" on `/proc`.',
+        code: 'mount -t proc proc $ROOT/proc\nmount -t sysfs sys $ROOT/sys\nmount --bind /dev $ROOT/dev\nmount -t tmpfs tmpfs $ROOT/dev/shm'
+      },
+      {
+        title: 'The cgroups',
+        body: 'A cgroup limits what a group of processes may use. The memory limit is a hard cap and the CPU limit is a share of the time, and the accounting is what the container runtime reads to decide whether to kill a container.',
+        code: 'mkdir /sys/fs/cgroup/notes\n\n# the memory limit\necho $((128 * 1024 * 1024)) > /sys/fs/cgroup/notes/memory.max\n\n# the cpu share\necho 50000 > /sys/fs/cgroup/notes/cpu.weight\n\ncat /sys/fs/cgroup/notes/memory.current'
+      },
+      {
+        title: 'The pid limit and the cleanup',
+        body: 'A cgroup has to be cleaned up or the limits stay applied to everything that starts afterwards. The reliable pattern is to kill everything in the group first and then remove it, and to make sure the cleanup happens even when the process fails.',
+        code: 'echo 100 > /sys/fs/cgroup/notes/pids.max\n\n# the cleanup, and it has to happen on every path\nkill $(cat /sys/fs/cgroup/notes/cgroup.procs) 2>/dev/null\nrmdir /sys/fs/cgroup/notes'
+      },
+      {
+        title: 'The user namespace',
+        body: 'A user namespace maps the users inside the container onto the users outside it. It is what lets a process inside appear as root without being root on the host, and it is the last of the isolation pieces.',
+        code: 'unshare --user --map-root-user id\n#   uid=0(root) gid=0(root)\n\ncat /proc/self/uid_map\n#   0 1000 1'
+      },
+      {
+        title: 'The CNI plugin',
+        body: 'The CNI is the plugin that puts a container on a network. The runtime calls it with four arguments — the container id, the namespace, the network name and the configuration — and the plugin sets up the interface and returns the result.',
+        code: 'CNI_COMMAND=ADD\nCNI_CONTAINERID=abc123\nCNI_NETNS=/var/run/netns/cni-abc123\nCNI_IFNAME=eth0\nCNI_PATH=/opt/cni/bin\n\n./cnictl add eth0 net1'
+      },
+      {
+        title: 'The IPAM',
+        body: 'IPAM is the part that hands out the addresses. A file-based one keeps a small JSON file of the allocations, which is enough for a lab and shows exactly what the real ones do with a database instead.',
+        code: '{\n  "cni.dev/allocations": [\n    {\n      "containerID": "abc123",\n      "ip": "10.244.1.7/24",\n      "gateway": "10.244.1.1"\n    }\n  ]\n}'
+      },
+      {
+        title: 'The network namespace and the veth pair',
+        body: 'A veth pair is two ends of a virtual cable. One end goes in the container namespace and the other on the bridge, and the pair is how a container reaches the network.',
+        code: 'ip netns add cni-abc123\n\nip link add veth0 type veth peer name veth1\nip link set veth1 netns cni-abc123\n\nip addr add 10.244.1.7/24 dev veth1\nip netns exec cni-abc123 ip link set veth1 up'
+      },
+      {
+        title: 'The bridge',
+        body: 'A Linux bridge is a software switch. The veth ends and the physical interface are all ports on it, and the bridge is what makes the containers on it able to reach each other.',
+        code: 'ip link add name br0 type bridge\nip link set br0 up\n\nip link set veth0 master br0\nip addr add 10.244.1.0/24 dev br0'
+      },
+      {
+        title: 'The routing and the NAT',
+        body: 'To leave the bridge the traffic has to be routed, so IP forwarding is switched on and a masquerade rule rewrites the source address on the way out. Without the rule the outside world cannot answer the container.',
+        code: 'sysctl -w net.ipv4.ip_forward=1\n\niptables -t nat -A POSTROUTING -s 10.244.1.0/24 ! -o br0 -j MASQUERADE\niptables -A FORWARD -i br0 -o eth0 -j ACCEPT'
+      },
+      {
+        title: 'The DNS',
+        body: 'The DNS inside the container is a resolver that points at the cluster DNS, and the resolver is configured with the cluster domain and the service domain. It is the last piece that makes the container a first-class member of the cluster network.',
+        code: 'cat /etc/resolv.conf\n#   nameserver 10.96.0.10\n#   search default.svc.cluster.local svc.cluster.local cluster.local\n\nip netns exec cni-abc123 ping notes.default.svc.cluster.local'
+      },
+      {
+        title: 'The VXLAN overlay',
+        body: 'VXLAN carries the pod traffic over the physical network in an encapsulated packet. It is what lets pods on different machines reach each other while the machines stay on one flat layer-2 network.',
+        code: 'ip link add vxlan0 type vxlan id 100 \\\n  dstport 4789 \\\n  local 192.168.1.10 \\\n  remote 192.168.1.11 \\\n  dev eth0\n\nip addr add 10.244.2.0/24 dev vxlan0'
+      },
+      {
+        title: 'The CNI in Kubernetes',
+        body: 'The plugin that runs in Kubernetes is the same contract: the runtime calls it and it returns the interfaces and the routes. The difference is the configuration, which comes from the cluster network and the pod spec rather than from a file.',
+        code: 'cniVersion: 0.4.0\nname: "mycni"\ntype: "mycni"\n\nipam:\n  type: "host-local"\n  subnet: "10.244.1.0/24"\n  dataDir: "/run/cni/ipam"'
       }
     ],
     exam: 'Write a Go program that reads a file, handles the error and serves it over HTTP, and say how a goroutine and a channel work together.',
