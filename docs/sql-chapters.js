@@ -515,5 +515,167 @@ export const SQL_CHAPTERS = {
     ],
     exam: 'Read an EXPLAIN ANALYZE plan for a slow query, say which step is the expensive one, and give the index that would fix it.',
     outcome: 'You can read a query plan, find the expensive step, and choose the index that removes it.'
+  },
+  'Data services · Merkle tree state': {
+    goal: 'Represent a whole directory of files with a single hash, so two devices can be compared without reading every file.',
+    material: [
+      {
+        title: 'What a Merkle tree is for',
+        body: 'A Merkle tree is a way of summarising a lot of data with one small value. Every file becomes a leaf that holds its hash. Every parent holds the hash of its children. The root holds the hash of its children, and so on to the top. Two directories are identical exactly when their root hashes are identical, and comparing two root hashes is one string comparison no matter how many gigabytes sit underneath.',
+        code: 'leaf(file)   = sha256(file contents)\nparent(a, b) = sha256(a || b)\nroot         = the hash at the top of the tree'
+      },
+      {
+        title: 'Why the shape matters',
+        body: 'The value of the tree is that the hash of a parent depends only on its children. Change one leaf and only the path from that leaf to the root changes — a tree of a million files has a depth of about twenty, so a single changed file rewrites twenty hashes, not a million. That is what makes the comparison cheap: when two roots differ, the paths that differ point at the files that differ.',
+        code: '// The root changed, so walk down to find what changed\ncompare(rootA, rootB):\n  if rootA == rootB: return "identical"\n  for each child pair:\n    if childA.hash != childB.hash:\n      compare(childA, childB)'
+      },
+      {
+        title: 'Storing the tree',
+        body: 'The tree is usually kept in a table with one row per node: the node id, its parent, its hash, and for the leaves the path and the hash of the file. The parent column is what makes it a tree rather than a list, and an index on it makes the walk down the tree cheap. The root is found by asking for the node that has no parent.',
+        code: 'CREATE TABLE sync_nodes (\n  id        BIGSERIAL PRIMARY KEY,\n  parent_id BIGINT REFERENCES sync_nodes(id),\n  path      TEXT,\n  hash      TEXT NOT NULL,\n  is_leaf   BOOLEAN NOT NULL DEFAULT FALSE\n);\n\nCREATE INDEX sync_nodes_parent_idx ON sync_nodes (parent_id);\n\n-- The root is the only node with no parent\nSELECT id, hash FROM sync_nodes WHERE parent_id IS NULL;'
+      },
+      {
+        title: 'The root hash is the sync state',
+        body: 'A client holds a root hash. It sends that hash to the server and asks for the files the server has that the client does not. The server compares hashes and answers with a list of paths. The client stores the new root, and the next request is cheap again. The hash is a fingerprint of the whole tree, so it stands for the state of the directory without standing for the directory itself.',
+        code: '// The client sends its root, the server answers with what is missing\nPOST /sync { "root": "9f2b..." }\n\n// The server walks its own tree against that root\n// and answers:\n{ "missing": ["docs/notes.md", "src/app.js"], "root": "4c71..." }'
+      }
+    ],
+    exam: 'Explain what a Merkle root hash stands for, say why changing one file changes only a small part of the tree, and describe how two devices find the files that differ by comparing their roots.',
+    outcome: 'You can represent a directory of files with one hash, and you can explain how two devices compare that hash to find the files that differ.'
+  },
+  'Data services · Metadata storage': {
+    goal: 'Keep the facts about a file — where it is, how big it is, what it hashes to — in the database, so the server never has to guess.',
+    material: [
+      {
+        title: 'What a metadata row holds',
+        body: 'The tree says what changed; the metadata says what the file is. A metadata row carries the path the user knows the file by, the size and the modification time the client reported, the hash that puts the file in the tree, and the permanent key that names it in the object store. The object itself is not in the database. The database holds the pointer, and the pointer is the cheap thing to query.',
+        code: 'CREATE TABLE files (\n  id          BIGSERIAL PRIMARY KEY,\n  path        TEXT NOT NULL UNIQUE,\n  size        BIGINT NOT NULL,\n  hash        TEXT NOT NULL,\n  object_key  TEXT NOT NULL,\n  updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()\n);'
+      },
+      {
+        title: 'The path is the identity',
+        body: 'A file is identified by its path, so the path is unique. That uniqueness is what lets the client ask "have I got this file?" with one lookup, and it is what stops the same path being stored twice with different contents. The object key is separate, because the path is the user-facing name and the key is the server-side name; the two are allowed to drift apart when a file moves.',
+        code: '-- Is this file already known?\nSELECT id, object_key FROM files WHERE path = $1;\n\n-- The path is unique, so this can never happen\nINSERT INTO files (path, size, hash, object_key)\nVALUES ($1, $2, $3, $4)\nON CONFLICT (path) DO UPDATE\n  SET size = EXCLUDED.size, hash = EXCLUDED.hash, updated_at = now();'
+      },
+      {
+        title: 'Storing a hash',
+        body: 'A hash is not text to be searched, it is a fingerprint to be compared. Postgres has a `bytea` type for binary and a `text` type for the hex form. The choice matters less than the discipline: store the hash the same way every time, and index it if you will look rows up by it. A `text` column with a fixed length is fine and is much easier to read in a query.',
+        code: 'CREATE TABLE files (\n  id   BIGSERIAL PRIMARY KEY,\n  hash TEXT NOT NULL          -- 64 hex characters for sha256\n);\n\nCREATE INDEX files_hash_idx ON files (hash);'
+      },
+      {
+        title: 'When a file changes',
+        body: 'A changed file is not a new row. It is the same path with a new hash and a new modification time, so the update is an upsert on the unique path. The old hash leaves the tree and the new one enters it, which is exactly the change the Merkle comparison will find. Keeping the history in a separate table is optional; most sync systems keep only the current state, because the tree already tells you what changed.',
+        code: '-- The client reports the same path with a new hash\nINSERT INTO files (path, size, hash, object_key, updated_at)\nVALUES ($1, $2, $3, $4, now())\nON CONFLICT (path) DO UPDATE SET\n  size       = EXCLUDED.size,\n  hash       = EXCLUDED.hash,\n  object_key = EXCLUDED.object_key,\n  updated_at = EXCLUDED.updated_at;'
+      }
+    ],
+    exam: 'Design the metadata table for a sync service, say which column identifies a file, and write the query that records a file that has changed.',
+    outcome: 'You can keep the facts about a file in the database and update them without creating a second row for the same path.'
+  },
+  'Data services · Permanent object keys': {
+    goal: 'Store the permanent name of an object and mint a short-lived link on demand, so a file is never lost because a URL expired.',
+    material: [
+      {
+        title: 'Why not a presigned URL in the database',
+        body: 'A presigned URL carries its own permission and its own expiry, baked in when it was signed. Store one and it works until it expires, and then it stops working forever. That is fine for a download link you hand to a browser once, and wrong for a file you expect to be able to fetch again in a year. So the database keeps the permanent key, and the URL is minted when someone asks for it.',
+        code: '-- Stored: the permanent name of the object\nINSERT INTO files (path, object_key) VALUES ($1, $2);\n\n-- NOT stored: a URL that will expire\nINSERT INTO files (path, object_key, url) VALUES ($1, $2, $3);  -- wrong'
+      },
+      {
+        title: 'The permanent key',
+        body: 'The key is the object\'s name inside the store. It is chosen by the server, and it never changes for the life of the object. A common shape is to derive it from the user and the path, so two users cannot collide and a file keeps its key when it is renamed. The key is what the store authenticates against, so it is part of the security boundary and not just an address.',
+        code: '// Derived, so it is unique per user and stable per file\nkey = "users/" + userId + "/" + sha256(path).slice(0, 32)\n\n// The path may change; the key does not\npath: "notes/todo.md"   key: "users/42/a1b2c3..."'
+      },
+      {
+        title: 'Minting a link on demand',
+        body: 'When a client asks for a file, the server looks up the permanent key, signs a URL that is valid for a short time, and returns it. The window should be as short as the work needs and no longer. Five minutes is typical. The link then dies on its own, and nothing stored in the database ever does.',
+        code: '// The server mints a link each time one is asked for\nconst key = await lookupKey(path);\nconst url = await store.sign(key, { expiresIn: 300 });\nres.json({ path, url });'
+      },
+      {
+        title: 'Checking the request before minting',
+        body: 'The permanent key never leaves the server, and it is never given to a client. The client sends a path; the server decides whether that client may have that path; only then does the server mint a link. Doing it in that order is what keeps the key from becoming the thing that leaks.',
+        code: '// 1. Who is asking?\nconst user = authenticate(req);\n\n// 2. May they have it?\nconst file = await lookupByPath(user.id, req.path);\nif (!file) return res.status(404).end();\n\n// 3. Only now mint a link\nres.json({ url: await store.sign(file.object_key, { expiresIn: 300 }) });'
+      }
+    ],
+    exam: 'Explain why a presigned URL is the wrong thing to store in a database, say what the permanent key should be, and write the order of checks a server goes through before minting a link.',
+    outcome: 'You can store a permanent object key and hand out short-lived links, and you know why the key itself never reaches a client.'
+  },
+  'Data services · Watching for changes': {
+    goal: 'Notice that a file changed without reading the whole directory, and send only what changed.',
+    material: [
+      {
+        title: 'The watcher',
+        body: 'A file watcher asks the operating system to tell it when something under a directory changes. Linux has inotify, macOS and Windows have their own equivalent, and Node exposes all of them behind one interface. The watcher reports the path and the kind of change, and nothing more: it does not read the file and it does not know what the change means.',
+        code: 'import { watch } from "node:fs";\n\nwatch("./sync", { recursive: true }, (event, filename) => {\n  console.log(event, filename);   // "change" "notes.md"\n});'
+      },
+      {
+        title: 'The events are not enough',
+        body: 'An editor saves by writing a temporary file and renaming it over the original, which fires a rename and a change for a file the user never touched. Several writes in a row fire several events for one save. So a watcher is a hint, not an answer. The rule that makes it usable: when the watcher fires, re-read the file and hash it, and let the hash decide whether anything really changed.',
+        code: 'watch(dir, { recursive: true }, async (event, filename) => {\n  await debounce(filename, 200);      // wait for the writes to settle\n  const hash = await hashFile(filename);\n  if (hash === knownHash(filename)) return;   // nothing really changed\n  await send(filename, hash);\n});'
+      },
+      {
+        title: 'Hashing and collecting the metadata',
+        body: 'When a file really has changed, the client hashes it and builds its metadata: the path, the size, the modification time and the hash. The hash is computed over the contents, so it is the same on every machine that has the same file. The size and the time are hints for the server; the hash is the fact.',
+        code: 'const buffer = await readFile(path);\nconst hash = sha256(buffer);\n\nconst metadata = {\n  path,\n  size: buffer.length,\n  modified: (await stat(path)).mtime,\n  hash\n};'
+      },
+      {
+        title: 'Only the changed files are sent',
+        body: 'This is the point of keeping the tree. The client does not upload the directory; it uploads the files whose hash has changed. On a first sync that is everything, and after that it is the handful of files the user edited this morning. The unchanged files cost nothing, because their hashes already matched and the server never had to look at their contents.',
+        code: '// After the watcher fires and the hash really changed\nconst changed = client.files.filter(f => f.hash !== serverHash(f.path));\n\n// Only these are uploaded\nfor (const file of changed) await upload(file);'
+      }
+    ],
+    exam: 'Explain why a watcher event on its own cannot be trusted, and describe what the client does after the watcher fires that makes the change real.',
+    outcome: 'You can watch a directory for changes and send only the files whose contents actually changed.'
+  },
+  'Data services · Comparing two trees': {
+    goal: 'Find the files that differ between two devices by walking down from the root, instead of comparing every file.',
+    material: [
+      {
+        title: 'The comparison, from the top',
+        body: 'Two devices are in step when their root hashes are equal, and that is the only case where nothing has to be transferred. When the roots differ, the client asks the server for the children of the root, compares those hashes, and descends only into the pairs that differ. Each level costs a round trip, and the tree is shallow, so the number of round trips is small no matter how many files there are.',
+        code: '// The client holds rootA, the server holds rootB\nif (rootA === rootB) return [];      // identical, nothing to do\n\nconst missing = [];\nwalk(clientNode, serverNode):\n  if (clientNode.hash === serverNode.hash) return;\n  if (clientNode.isLeaf) { missing.push(clientNode.path); return; }\n  for (const child of clientNode.children)\n    walk(child, serverChild(child.path));'
+      },
+      {
+        title: 'Only the differing files are transferred',
+        body: 'The walk stops as soon as a pair matches, so a branch that is identical is never expanded. What is left at the end is exactly the set of files that are on one device and not the other, or that differ between them. Those are the only files transferred, which is what makes the sync proportional to the change rather than to the size of the directory.',
+        code: '// The walk produced exactly the differing files\n[\n  "notes/todo.md",      // changed on the client\n  "photos/new.jpg"       // exists only on the client\n]'
+      },
+      {
+        title: 'A file that exists on one side only',
+        body: 'A missing node is a difference in itself, and it is not hashed against anything. If the client has a file the server has never seen, the whole branch is missing, and the client sends those files without asking about them one at a time. If the server has a file the client has never seen, the server sends it down instead. The comparison decides who has what; the transfer moves it.',
+        code: '// The client asks about a path it does not know\nGET /sync/file?path=photos/new.jpg\n\n// 404 means the server has never seen it, so the client uploads\n// 200 means the server has it, so the client downloads'
+      },
+      {
+        title: 'When the roots match but the files do not',
+        body: 'This should not happen: the root is a hash of everything under it. If the roots match and a file differs, then the hash function has collided or something has corrupted the tree. The practical response is to trust the tree and re-upload the odd file, and the useful lesson is that the tree is only as good as the hash function under it — which is why the hash function is part of the design and not an implementation detail.',
+        code: '// Roots match: the trees agree\nif (rootA === rootB) {\n  // A file that still differs is a collision or a corrupt node.\n  // Re-hash it and, if it really changed, force it through.\n  const fresh = await hashFile(path);\n  if (fresh !== knownHash(path)) await upload(path, fresh);\n}'
+      }
+    ],
+    exam: 'Describe how two devices find the files that differ by comparing their roots, and explain what happens when one device has a file the other has never seen.',
+    outcome: 'You can compare two trees from the root and transfer only the files that actually differ.'
+  },
+  'Data services · Authentication': {
+    goal: 'Know who is calling the API, and keep the password out of the database in a form that cannot be reversed.',
+    material: [
+      {
+        title: 'Why the API needs to know',
+        body: 'The API is reached over HTTP, and an HTTP request carries no proof of who sent it. Every rule in the system — which files you may read, which keys you may see, whose directory you may sync — needs an identity to apply to. So the first thing the server does is turn the request into a user, or refuse the request. Authentication is that step; authorisation is what it does with the answer.',
+        code: '// The token says who. The rules say what they may do.\nconst user = verifyToken(req.headers.authorization);\nif (!user) return res.status(401).end();\n\nconst file = await lookupByPath(user.id, req.path);\nif (!file) return res.status(404).end();'
+      },
+      {
+        title: 'The password is stored as a hash',
+        body: 'A password hash is a one-way function with a salt built in. bcrypt, Argon2 and scrypt are all deliberately slow, because a slow hash is what makes guessing a stolen hash expensive. The salt is stored with the hash and is different for every user, so two users with the same password do not have the same hash and one rainbow table does not cover both. The point is that the database never holds the password.',
+        code: 'import bcrypt from "bcryptjs";\n\nconst hash = await bcrypt.hash(password, 12);   // 12 rounds of work\n\n// The check is built into the comparison, so it is timing-safe\nconst ok = await bcrypt.compare(password, hash);'
+      },
+      {
+        title: 'What a token carries',
+        body: 'A JSON Web Token is a small JSON document, signed with a secret or a key. It carries the identity — who the user is, when the token was issued and when it expires — and nothing that should not be readable by the user who holds it. The signature is what makes it trustworthy: the server verifies it and knows nobody has edited the contents. A JWT is signed, not encrypted, so it must never carry a secret.',
+        code: 'const token = jwt.sign(\n  { sub: user.id, email: user.email },\n  process.env.JWT_SECRET,\n  { expiresIn: "1h" }\n);\n\n// The server verifies the signature and the expiry\nconst payload = jwt.verify(token, process.env.JWT_SECRET);'
+      },
+      {
+        title: 'The order of the checks',
+        body: 'Verify the token first, because everything after it depends on who is calling. Then check what that user may do — the authorisation step — and only then touch any data. The password check belongs at the point of login, not on every request: after the first successful check the client holds a token and sends that instead of the password.',
+        code: '// Login: the password is checked once\nPOST /login { email, password }\n  -> verify with bcrypt.compare\n  -> issue a token\n\n// Every later request: the token is checked, the password is not\nGET /sync\nAuthorization: Bearer <token>'
+      }
+    ],
+    exam: 'Say how a password is stored so it cannot be reversed, what a JWT carries, and why the password is checked at login and not on every request.',
+    outcome: 'You can authenticate an API call, keep passwords in a form that cannot be reversed, and know what a token carries.'
   }
 };

@@ -139,6 +139,9 @@ A hand-written notice listing every third-party service the browser contacts, ev
 ### [Source credits](https://imon.com.bd/credits.html)
 Where the course material came from. Every exercise is either adapted from someone else's work, written from published exam objectives, or written for this site, and the page says which is which, with the licence that comes with it. The counts are generated from the same course data the site serves, so they cannot drift away from what is published. The machine-readable form of the same list is [`/data/credits.json`](https://imon.com.bd/data/credits.json).
 
+### [Course syllabi](https://imon.com.bd/syllabus.html)
+The plan for every course on the site: the modules in the order they are taught, the chapters in each module, the hours each one takes, what you need before you start, and what you will be able to do at the end of the course. The module and chapter lists are read from the same chapter banks the workbenches use, and the machine-readable form is [`/data/syllabus.json`](https://imon.com.bd/data/syllabus.json).
+
 ### [Log in](https://imon.com.bd/login.html)
 Optional Google account registration and sign-in for private cloud progress. Signed-in players can also set an account password. Nothing is written for visitors who never sign in.
 

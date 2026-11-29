@@ -94,6 +94,27 @@ if (!agents.entryPoints.some(e => e.path === '/credits.html')) {
   }
 }
 
+/*
+ * The syllabus page.
+ *
+ * It is what an agent reads to learn the shape of a course before it
+ * starts: the modules in order, the chapters in each one, and the
+ * hours each module takes. It sits beside the course catalog.
+ */
+if (!agents.entryPoints.some(e => e.path === '/syllabus.html')) {
+  const catalogAt = agents.entryPoints.findIndex(e => e.path === '/courses.html');
+  const entry = {
+    path: '/syllabus.html',
+    title: 'Course syllabi',
+    summary: 'The plan for every course on the site: the modules in teaching order, the chapters in each module, the hours each one takes, and what you will be able to do at the end of the course.'
+  };
+  if (catalogAt === -1) {
+    agents.entryPoints.push(entry);
+  } else {
+    agents.entryPoints.splice(catalogAt + 1, 0, entry);
+  }
+}
+
 // The machine-readable list names the course data file of every track
 // that keeps one.
 const DATA_FILE = {

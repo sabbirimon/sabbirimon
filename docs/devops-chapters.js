@@ -1100,6 +1100,264 @@ export const DEVOPS_CHAPTERS = {
     exam: 'Say what boosting does, train an XGBoost model with two named parameters and explain why the feature order matters when serving.',
     outcome: 'You can train a gradient boosted model and serve it without the training and serving paths disagreeing.'
   },
+  'Cloud · A VPC from scratch': {
+    goal: 'Build a VPC with a public subnet, an internet gateway and a route table, then launch an instance you can reach.',
+    material: [
+      {
+        title: 'The pieces, in the order you build them',
+        body: 'A VPC is the private network. A subnet is a slice of it. An internet gateway is the door to the public internet, and a route table is what tells traffic where to go next. A security group says what is allowed. The order matters: the gateway cannot attach to a subnet before the VPC exists, and the instance cannot have an address before the subnet has a route to the gateway.',
+        code: 'vpc               the private network\nsubnet            a slice, in one availability zone\ninternet gateway  the door out to the internet\nroute table       where traffic goes next\nsecurity group    what is allowed at the instance'
+      },
+      {
+        title: 'The CIDR and the subnets',
+        body: 'A VPC is given a range of addresses, written as a CIDR block. Subnets divide that range. The convention that makes the design readable: carve the range into /24 subnets, and reserve the first few addresses of each for the network itself, the router and the DNS resolver. Those reservations are why a subnet of 10.0.1.0/24 has usable addresses from 10.0.1.10 onwards.',
+        code: 'vpc   10.0.0.0/16\nsubnet-a  10.0.1.0/24   public\nsubnet-b  10.0.2.0/24   private\n\nreserved in every subnet:\n  .0        the network\n  .1        the router\n  .2        the DNS resolver\n  .255      the broadcast address'
+      },
+      {
+        title: 'The route table is the part that is actually the design',
+        body: 'A route table is a list of destinations and where to send them. The route that makes a subnet public is the default route to the internet gateway. Without it, the instances in the subnet have no way out, however the gateway is configured. A subnet is public or private because of its route table, not because of any setting named "public".',
+        code: '0.0.0.0/0        -> igw-xxxx     the default route\n\n// this makes the subnet public\n// remove it and the subnet is private, whatever else is true'
+      },
+      {
+        title: 'Launching the instance',
+        body: 'The instance needs an AMI, an instance type, a key pair and a security group. The key pair is what lets you in: it holds the private key, and the public key goes on the instance. The security group is the list of what may reach it, and until it allows port 22 nothing can connect at all — not even with the right key.',
+        code: 'aws ec2 run-instances \\\n  --image-id ami-xxxx \\\n  --instance-type t3.micro \\\n  --subnet-id subnet-a \\\n  --key-name my-key \\\n  --security-group-ids sg-xxxx'
+      },
+      {
+        title: 'Reaching it',
+        body: 'Three things have to be true at once: the instance has a public address, the security group allows SSH from your address, and the route table sends the reply back out. When a connection hangs rather than being refused, the usual cause is a security group that allows the port from nowhere, because a dropped packet and a closed port look the same from the outside.',
+        code: 'ssh -i my-key.pem ec2-user@54.32.1.10\n\n# check all three:\naws ec2 describe-instances --instance-ids i-xxxx \\\n  --query "Reservations[].Instances[].PublicIpAddress"\n\naws ec2 describe-security-groups --group-ids sg-xxxx \\\n  --query "SecurityGroups[].IpPermissions"'
+      }
+    ],
+    exam: 'Build a VPC with a public subnet and an internet gateway, launch an instance into it, and say which three things must be true for SSH to work.',
+    outcome: 'You can build a VPC from scratch and reach an instance you launched inside it.'
+  },
+  'Cloud · Public and private subnets': {
+    goal: 'Split a VPC into a subnet the internet can reach and one it cannot, and put the right things in each.',
+    material: [
+      {
+        title: 'Two subnets, two route tables',
+        body: 'The public subnet has a route to the internet gateway. The private subnet has a route to a NAT gateway instead, so its instances can reach out to the internet but nothing can reach in. The instances in the private subnet have no public address at all. That one difference is the whole of the design: the direction of the route decides who can start a conversation.',
+        code: 'public subnet   -> internet gateway   (in and out)\nprivate subnet  -> nat gateway        (out only)'
+      },
+      {
+        title: 'The NAT gateway is the one-way door',
+        body: 'A NAT gateway lives in a public subnet, because it needs to reach the internet, and it is used by the instances in the private subnet. It translates the private address to the public one and keeps a map, so the reply comes back to the right instance. Traffic that arrives at the NAT gateway from the internet is not forwarded anywhere, so the private instances are unreachable. There is a cost per hour and per gigabyte, and it is the price of the arrangement.',
+        code: 'private instance  -> nat gateway  -> internet\ninternet          -> nat gateway  -> nothing'
+      },
+      {
+        title: 'What goes where',
+        body: 'The public subnet holds the things that must be reached from outside: a bastion host, a load balancer, a public website. The private subnet holds the things that must not: a database, an internal API, the application\'s workers. The rule of thumb is that anything with a secret in it belongs in the private subnet, and a database in a public subnet is the mistake that shows up in the bill and in the incident report.',
+        code: 'public:   bastion, load balancer, the public web server\nprivate:  the database, the internal API, background workers\n\nnever:    a database with a public address'
+      },
+      {
+        title: 'Availability zones',
+        body: 'A subnet lives in exactly one availability zone, so a VPC that spans two zones has at least two subnets of each kind. The point of the second zone is that a failure in one zone does not take the service down, which only works if the instances are spread across the zones and the load balancer can send to both. Two public subnets and two private subnets is the usual starting shape.',
+        code: 'vpc 10.0.0.0/16\n  public-a   10.0.1.0/24   us-east-1a\n  private-a  10.0.2.0/24   us-east-1a\n  public-b   10.0.3.0/24   us-east-1b\n  private-b  10.0.4.0/24   us-east-1b'
+      }
+    ],
+    exam: 'Build a VPC with a public and a private subnet, say what makes one public and the other private, and name what belongs in each.',
+    outcome: 'You can split a VPC into a public and a private subnet and put the right things in each.'
+  },
+  'Cloud · A bastion server': {
+    goal: 'Put a single controlled entry point in the public subnet and reach the private instances through it.',
+    material: [
+      {
+        title: 'Why one machine is enough',
+        body: 'If every private instance had a public address, the whole private subnet would be unnecessary. The bastion inverts that: it is the only machine with a public address, it is the only thing reachable from the internet, and it is the way in to everything else. The private instances need no public address and no port open to the world, which is the whole point.',
+        code: 'internet  ->  bastion (public)  ->  private instance\n\nthe bastion is the only machine the internet can see'
+      },
+      {
+        title: 'The bastion has to be small and boring',
+        body: 'A bastion is not a server, it is a door. It needs no data disk, no application and nothing worth stealing. A small instance type with a hardened configuration is right: no package manager left running, no unnecessary daemons, and only the one key pair allowed in. Everything else about it should be as small as possible.',
+        code: 't3.micro  is plenty\nno application, no data, no secrets\nonly the SSH key that you control'
+      },
+      {
+        title: 'The security group that permits it',
+        body: 'The bastion\'s security group allows SSH from your address and nothing else. The private instances\' security groups allow SSH from the bastion\'s security group and not from the world. The rule is directional and it is the reason the private instances are safe: their inbound rule names the bastion, and only the bastion is in that rule.',
+        code: 'bastion sg:    22 from 203.0.113.0/24      (you)\nprivate sg:    22 from sg-bastion           (the bastion)'
+      },
+      {
+        title: 'Audit it',
+        body: 'A bastion that is never used is a hole with no reason to exist. CloudTrail records every session, so the log of who logged in when is a real answer to a real question. The other half is keeping the key: with a bastion in place, the private instances need no key of their own, and the bastion key should be the only one in circulation.',
+        code: '# the sessions are recorded\naws cloudtrail lookup-events \\\n  --lookup-attributes AttributeKey=EventName,AttributeValue=RunInstances\n\n# the private instances do not need a key pair at all'
+      }
+    ],
+    exam: 'Deploy a bastion into the public subnet, write the two security group rules that make it the only way in, and say how the sessions are audited.',
+    outcome: 'You can put a single controlled entry point in the public subnet and reach the private instances through it.'
+  },
+  'Cloud · Reaching a private instance': {
+    goal: 'Get from your machine to an instance that has no public address, without opening the private subnet to the internet.',
+    material: [
+      {
+        title: 'The key has to travel',
+        body: 'The private instance holds no key of its own. The key is copied onto the bastion, and the connection is made from the bastion to the private address. The copy is the weak point: the private key now exists in two places, so the bastion\'s own security — its patches, its logs, who may log into it — is what keeps the private instance safe.',
+        code: 'scp -i my-key.pem my-key.pem ec2-user@54.32.1.10:~\n\nssh -i my-key.pem ec2-user@54.32.1.10\nssh -i my-key.pem ec2-user@10.0.2.15      # from the bastion'
+      },
+      {
+        title: 'The agent is easier than the copy',
+        body: 'An SSH agent forwards the key without the key file ever being written to the bastion. The agent runs on your machine, holds the key, and the bastion asks it to sign each authentication. Nothing is copied, so there is no second copy to protect. It costs one line of configuration and it is the better default.',
+        code: '# on your machine\nssh-add my-key.pem\n\n# in ~/.ssh/config on the bastion\nHost private-*\n  ProxyJump bastion-user@54.32.1.10\n  IdentityFile ~/.ssh/id_ed25519'
+      },
+      {
+        title: 'ProxyJump does it in one command',
+        body: 'ProxyJump tells SSH to connect to the bastion first and then run the second connection through it. From your machine it looks like a single SSH command, and the private instance never needs a public address. The alternative is the same thing by hand: log into the bastion, then run the second SSH from there.',
+        code: 'ssh -J bastion-user@54.32.1.10 ec2-user@10.0.2.15\n\n# which is the same as\nssh ec2-user@54.32.1.10\nssh ec2-user@10.0.2.15'
+      },
+      {
+        title: 'When it does not work',
+        body: 'Three checks, in order. Does the private instance have an address in the private subnet, and is it running? Does the bastion\'s security group allow SSH from your address? Does the private instance\'s security group allow SSH from the bastion? A wrong address and a closed port look the same from outside, so check the security groups before you go looking at the network.',
+        code: '# is it running and does it have an address\naws ec2 describe-instances --filters "Name=private-id" \\\n  --query "Reservations[].Instances[].{State:State.Name,IP:PrivateIpAddress}"\n\n# does the bastion allow you in\naws ec2 describe-security-groups --group-ids sg-bastion \\\n  --query "SecurityGroups[].IpPermissions"'
+      }
+    ],
+    exam: 'Reach a private instance from your machine through the bastion, say why the agent is better than copying the key, and list the three checks when the connection fails.',
+    outcome: 'You can reach a private instance through the bastion without giving the private subnet a route to the internet.'
+  },
+  'Cloud · A database in a private subnet': {
+    goal: 'Run a database where nothing outside the private subnet can reach it, and keep it running.',
+    material: [
+      {
+        title: 'Where it goes and who may talk to it',
+        body: 'The database runs in the private subnet. Its security group allows the database port only from the security group of the application that uses it, and nothing from the internet. That single rule is the difference between a database and a database that is on the internet, and it is the rule that is missing when a database gets compromised.',
+        code: 'db sg:  3306 from sg-app    (the application)\n      3306 from 0.0.0.0/0  never\n\nthe database has no public address either'
+      },
+      {
+        title: 'The compose file describes the database',
+        body: 'A compose file is a description of a service: which image, which port, which volume, which environment. It is not a process manager and it does not survive a reboot on its own — but it describes the database well enough that the same description can be handed to systemd.',
+        code: 'services:\n  db:\n    image: mysql:8.4\n    ports:\n      - "3306:3306"\n    volumes:\n      - dbdata:/var/lib/mysql\n    environment:\n      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}\n      MYSQL_DATABASE: app\nvolumes:\n  dbdata:'
+      },
+      {
+        title: 'The environment is not the place for a secret',
+        body: 'The compose file reads the password from the environment, so the password is not written into the file. In production that environment comes from a secret store, and the file on disk holds a reference rather than the value. A password that sits in a compose file on disk is a password that ends up in a git history.',
+        code: 'DB_PASSWORD=$(cat /etc/imon/db.env)\nexport DB_PASSWORD\n\ndocker compose up -d\n\n# the file holds a reference, not the value'
+      },
+      {
+        title: 'The check that proves it worked',
+        body: 'The test is not "did the container start" but "can anything from outside reach it". Connecting from the bastion should fail, and connecting from the application should succeed. If the port is reachable from the internet, the security group is wrong, and no amount of container configuration will fix it.',
+        code: '# from the bastion: should fail\nnc -zv 10.0.2.50 3306\n\n# from the application host: should succeed\nmysql -h 10.0.2.50 -u app -p'
+      }
+    ],
+    exam: 'Run a database in the private subnet with Docker Compose, write the security group rule that protects it, and say how you prove it is not reachable from the internet.',
+    outcome: 'You can run a database in a private subnet where only the application can reach it.'
+  },
+  'Cloud · Running a service under systemd': {
+    goal: 'Hand a long-running program to systemd, so it starts at boot, restarts when it fails and stops cleanly.',
+    material: [
+      {
+        title: 'What a unit file is',
+        body: 'A unit file is a description of a service: what to run, as whom, from where, and what has to happen before and after it. systemd reads it, starts the program, watches it and restarts it if it dies. The description is separate from the program, which is why the same MySQL install can be run by systemd, by Docker, or by hand in a terminal and still be the same database.',
+        code: '[Unit]\nDescription=MySQL database server\nAfter=network-online.target\nWants=network-online.target\n\n[Service]\nType=notify\nExecStart=/usr/sbin/mysqld\nRestart=on-failure\n\n[Install]\nWantedBy=multi-user.target'
+      },
+      {
+        title: 'The sections, and what each one does',
+        body: '`[Unit]` says what it is and what it depends on. `[Service]` says how to run it: the command, the user, the working directory, the restart policy, the limits. `[Install]` says where it should be hooked in when it is enabled. The `After=` line is the important one for a database: systemd has to bring the network up before the database tries to use it.',
+        code: '[Unit]    what it is, what it needs first\n[Service] how to run it, as whom, and what to do when it dies\n[Install] where it is hooked in when enabled'
+      },
+      {
+        title: 'Running as a user, not as root',
+        body: 'A service that runs as root has root for the whole time it is running, and anything that gets into it is root too. Every service should have a `User=` line for an unprivileged account that owns only the files it needs. The database process, the nginx workers and the application are all better off as a named user with no login.',
+        code: '[Service]\nUser=mysql\nGroup=mysql\n\n# no shell, no home, a home directory that is not writable\nNoNewPrivileges=true\nProtectSystem=strict\nPrivateTmp=true'
+      },
+      {
+        title: 'The four commands',
+        body: '`daemon-reload` tells systemd the files changed. `enable` hooks the service into boot. `start` runs it now. `status` shows what is happening, and it is where the last few log lines are. The order that matters: reload before start, or systemd will run the old file and you will be debugging a change that was never loaded.',
+        code: 'systemctl daemon-reload\nsystemctl enable --now mysql\nsystemctl status mysql\nsystemctl restart mysql\n\njournalctl -u mysql -n 50 --no-pager'
+      },
+      {
+        title: 'Logging and troubleshooting',
+        body: 'systemd collects the standard output and standard error of every service into the journal, so there is no log file to find. `journalctl -u` is where you look. The two commands that answer most questions are `systemctl status` for the current state and `journalctl -u <name>` for what it said before it stopped.',
+        code: 'systemctl status mysql\njournalctl -u mysql -f          # follow it live\njournalctl -u mysql --since "10 min ago"\n\n# the exit code tells systemd whether to restart\nRestart=on-failure'
+      }
+    ],
+    exam: 'Write a unit file for a database service, say which section does what, and name the four commands you need after editing the file.',
+    outcome: 'You can hand a program to systemd so it starts at boot and survives a failure.'
+  },
+  'Cloud · Running an application under systemd': {
+    goal: 'Run a web application as a service, with the environment and the virtual environment set up properly.',
+    material: [
+      {
+        title: 'An application is a process like any other',
+        body: 'A Flask or FastAPI application is a Python process that listens on a port. systemd does not care what it is; it starts the command, watches the process and restarts it if it exits. The unit file is where the details live: which interpreter, which virtual environment, which working directory and which environment variables.',
+        code: '[Service]\nUser=app\nWorkingDirectory=/srv/app\nEnvironment="PATH=/srv/app/.venv/bin"\nExecStart=/srv/app/.venv/bin/gunicorn app:wsgi --bind 127.0.0.1:8000\nRestart=always\nRestartSec=5'
+      },
+      {
+        title: 'The virtual environment is part of the command',
+        body: 'The line that goes wrong most often is the interpreter. If the unit runs `python` instead of the virtual environment\'s `python`, the application loads the system packages and fails on an import that looked fine in the terminal. Naming the full path removes the ambiguity, and the environment file can set `PATH` so the shebang of any script also resolves inside the environment.',
+        code: '# the wrong way: the system python\nExecStart=/usr/bin/python3 app.py\n\n# the right way: the environment\'s python\nExecStart=/srv/app/.venv/bin/python /srv/app/app.py\n\nEnvironment="PATH=/srv/app/.venv/bin:/usr/local/bin:/usr/bin:/bin"'
+      },
+      {
+        title: 'The environment file keeps the secrets out',
+        body: 'Configuration and secrets belong in a file with tight permissions, not in the unit and not in the code. systemd reads an environment file, and the unit names it. The file is owned by root and readable only by root, so a compromise of the application does not hand over the database password.',
+        code: '# /etc/imon/app.env, mode 0600\nDATABASE_URL=postgres://app:secret@10.0.2.50/app\nSECRET_KEY=...\n\n[Service]\nEnvironmentFile=/etc/imon/app.env'
+      },
+      {
+        title: 'FastAPI is an ASGI application',
+        body: 'A Flask application is WSGI and runs under gunicorn. A FastAPI application is ASGI and needs an ASGI server, which is uvicorn. Running uvicorn directly is fine, and gunicorn with uvicorn workers is better when there is more than one worker, because each worker is a separate process with its own memory.',
+        code: '# Flask: WSGI\ngunicorn app:wsgi --bind 127.0.0.1:8000 --workers 4\n\n# FastAPI: ASGI\nuvicorn main:app --host 127.0.0.1 --port 8000 --workers 4'
+      },
+      {
+        title: 'Binding to localhost',
+        body: 'The application binds to 127.0.0.1 and nginx binds to the public address. The application is then not reachable from the internet at all — only nginx can reach it, and nginx is the thing that terminates TLS and serves the files that do not need a process. This is the arrangement the chapter before this one set up, and the two together are what make the deployment safe.',
+        code: 'app      -> 127.0.0.1:8000    (private)\nnginx    -> 0.0.0.0:443       (public)\n\nnginx proxies to the application'
+      }
+    ],
+    exam: 'Write a unit file that runs a Flask application under gunicorn from a virtual environment, say why the full path matters, and say why the application binds to localhost.',
+    outcome: 'You can run a web application as a service with its environment, its virtual environment and its secrets set up properly.'
+  },
+  'Cloud · A three-tier network': {
+    goal: 'Split a VPC into an internet tier, an application tier and a data tier, and route between them.',
+    material: [
+      {
+        title: 'Three tiers, three jobs',
+        body: 'The internet tier is reached from outside and holds only what must be: a load balancer or a reverse proxy. The application tier holds the application servers, which are not reachable from the internet but can reach the data tier. The data tier holds the databases, which are reachable from the application tier and from nowhere else. Each tier is a subnet with its own route table and its own security groups.',
+        code: 'internet tier    public    load balancer\napplication tier  private   app servers\ndata tier        private   databases'
+      },
+      {
+        title: 'Which way the traffic flows',
+        body: 'The rules are: the internet may reach the internet tier. The internet tier may reach the application tier. The application tier may reach the data tier. Nothing goes the other way — the data tier cannot initiate a connection to the application tier, and nothing reaches the data tier from the internet. Every one of those rules is a security group rule and a route table entry.',
+        code: 'internet      -> internet tier      allowed\ninternet tier  -> application tier    allowed\napplication tier -> data tier        allowed\n\ndata tier     -> application tier    not allowed\ninternet      -> data tier          not allowed'
+      },
+      {
+        title: 'Each tier has its own route table',
+        body: 'The internet tier has a route to the internet gateway. The application tier routes out through the NAT gateway, so it can fetch packages and call APIs but cannot be reached. The data tier has no route out at all, so nothing in it can reach the internet — which is the right posture for a database, and also means it cannot call home for a licence check.',
+        code: 'internet tier     -> internet gateway\napplication tier   -> nat gateway\ndata tier         -> (no default route)'
+      },
+      {
+        title: 'Why the database tier has no route out',
+        body: 'A database that can reach the internet can be asked to fetch a URL, and that is a way out of the network that looks like a feature. The data tier gets no default route, so its instances are silent unless something inside the VPC talks to them. It is the strictest tier in the design and the one that most often gets an exception added to it, so it is worth knowing what the exception costs.',
+        code: 'no default route in the data tier\n\n# if you add one for an update, add it for the update\n# and remove it again afterwards'
+      }
+    ],
+    exam: 'Describe the three tiers of a VPC network, say which way traffic is allowed to flow between them, and explain why the data tier has no route to the internet.',
+    outcome: 'You can build a three-tier network and explain the traffic rules that hold it together.'
+  },
+  'Cloud · Peering two networks': {
+    goal: 'Join two VPCs so they can talk, and know that the route tables on both sides have to agree.',
+    material: [
+      {
+        title: 'What peering is',
+        body: 'A peering connection joins two VPCs so their instances can talk to each other over private addresses. It is not a transit gateway and it is not a VPN; it is a direct link between two networks, and it is free. The instances keep their own addresses, and the traffic between the networks does not go out to the internet.',
+        code: 'vpc-a  10.0.0.0/16   <--peer-->   vpc-b  10.1.0.0/16\n\nfree, private, and only between these two'
+      },
+      {
+        title: 'Both sides have to be told',
+        body: 'A peering connection on its own does not carry anything. Each VPC needs a route that says "traffic for 10.1.0.0/16 goes to the peering connection", and each needs a security group that allows the traffic. Forget the route on either side and the traffic silently disappears, with no error at either end — which is why a peering that does not work is almost always a routing problem.',
+        code: '# in vpc-a\n10.1.0.0/16  -> pcx-xxxx\n\n# in vpc-b\n10.0.0.0/16  -> pcx-xxxx'
+      },
+      {
+        title: 'The security groups have to allow it too',
+        body: 'The route gets the packet to the right place; the security group decides whether it is allowed in. The instances in vpc-a need an inbound rule from the security group of vpc-b, and the other way round. Naming the peer\'s security group rather than a CIDR range is better practice, because the rule then follows the group even if its addresses change.',
+        code: 'sg in vpc-a:  443 from sg-vpc-b\nsg in vpc-b:  443 from sg-vpc-a'
+      },
+      {
+        title: 'What peering does not do',
+        body: 'Peering is not transitive: if vpc-a peers with vpc-b and vpc-b peers with vpc-c, then vpc-a cannot reach vpc-c. It is also not a route to the internet, and it does not merge the two address ranges — if both VPCs use 10.0.0.0/16 the traffic cannot be told apart, so the ranges must not overlap. For many networks, a transit gateway is the answer; for two, peering is simpler and cheaper.',
+        code: 'not transitive:   a <-> b, b <-> c  does not give  a <-> c\nnot a default route: a peering is not a way to the internet\nranges must not overlap'
+      }
+    ],
+    exam: 'Peer two VPCs, name the route entries that have to exist on both sides, and say why the traffic does not flow until they do.',
+    outcome: 'You can connect two networks with a peering connection and know that routing on both sides is what makes it work.'
+  },
 
   'Data services': {
     goal: 'Store and move the data the service needs.',

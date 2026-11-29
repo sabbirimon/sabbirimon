@@ -62,6 +62,11 @@
       "summary": "Crawlable lesson links grouped by course and chapter, with links to the three built-in quizzes. All lessons can be opened without an account."
     },
     {
+      "path": "/syllabus.html",
+      "title": "Course syllabi",
+      "summary": "The plan for every course on the site: the modules in teaching order, the chapters in each module, the hours each one takes, and what you will be able to do at the end of the course."
+    },
+    {
       "path": "/data-engineering.html",
       "title": "Data Engineering Lab",
       "summary": "Learn warehouses, pipelines, dbt, streaming, lakehouse and data quality through 45 exercises in 5 chapters, with a practical exam paper."
@@ -399,6 +404,21 @@
       "path": "/data/lab-track-security.json",
       "format": "application/json",
       "description": "The Cybersecurity Lab course: 56 exercises across 7 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/credits.json",
+      "format": "application/json",
+      "description": "The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers."
+    },
+    {
+      "path": "/data/credits.json",
+      "format": "application/json",
+      "description": "The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers."
+    },
+    {
+      "path": "/data/credits.json",
+      "format": "application/json",
+      "description": "The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers."
     },
     {
       "path": "/data/credits.json",

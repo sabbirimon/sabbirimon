@@ -282,6 +282,7 @@ export async function initTrackLab(root = document, options = {}) {
   const exportButton = root$.querySelector('[data-lab-export]');
   const sourceLabel = root$.querySelector('[data-track-source]');
   const creditLabel = root$.querySelector('[data-track-credit]');
+  const syllabusPanel = root$.querySelector('[data-lab-syllabus]');
 
   const learn = initLabLearn(root$);
   const feedback = initLabFeedback(root$);
@@ -343,6 +344,35 @@ export async function initTrackLab(root = document, options = {}) {
     const credit = creditFor(exercise, fileSource, fileLicense);
     creditLabel.textContent = credit;
     creditLabel.hidden = !credit;
+  }
+
+  /*
+   * The syllabus panel.
+   *
+   * The panel says where the learner is: the module, the chapters in
+   * it and how far through the course they have got. It comes from the
+   * generated syllabus, so the panel and the syllabus page cannot
+   * disagree. A workbench that cannot reach the file does without the
+   * panel rather than breaking.
+   */
+  let syllabusCourse = null;
+  let drawSyllabus = null;
+  if (syllabusPanel) {
+    try {
+      const [{ syllabusFor, renderSyllabusPanel }, syllabus] = await Promise.all([
+        import(versioned('./syllabus-ui.js')),
+        fetch(versioned('./data/syllabus.json')).then(response => response.ok ? response.json() : null)
+      ]);
+      syllabusCourse = syllabusFor(syllabus, trackId);
+      drawSyllabus = chapter => renderSyllabusPanel({
+        root: syllabusPanel,
+        course: syllabusCourse,
+        solved,
+        chapter
+      });
+    } catch {
+      // The panel is a convenience, not a requirement.
+    }
   }
 
   /*
@@ -623,6 +653,7 @@ export async function initTrackLab(root = document, options = {}) {
     if (title) title.textContent = exercise.title;
     if (brief) brief.textContent = exercise.brief;
     setCredit(exercise);
+    drawSyllabus?.(exercise.chapter);
 
     // A module the reader has not unlocked is not shown at all. The
     // panel says what a membership is for and where to sign in.
@@ -755,6 +786,7 @@ export async function initTrackLab(root = document, options = {}) {
       reward?.show?.(exercise, xp, state.xp);
       drawRail();
       updateXp();
+      drawSyllabus?.(exercise.chapter);
     }
     return result;
   }

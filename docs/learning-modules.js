@@ -47,7 +47,7 @@ const trackModules = {
     ['The protocol stack', ['Networking · The protocol stack', 'Networking · IP addressing']],
     ['Routing and switching', ['Networking · Routing', 'Networking · Switching'], ['Networking · Network services']],
     ['Securing the network', ['Networking · Security', 'Networking · Security · Security'], ['Networking · Wireless', 'Networking · Troubleshooting', 'Networking · IPv6', 'Networking · Packet Tracer and Wireshark', 'Networking · Containerlab']],
-    ['The cloud network', ['Networking · AWS VPC']]
+    ['The cloud network', ['Networking · AWS VPC', 'Networking · The February 2027 blueprint']]
   ],
   support: [
     ['The toolkit', ['Device support · The toolkit', 'Device support · Booting and firmware']],
@@ -56,8 +56,8 @@ const trackModules = {
   ],
   sql: [
     ['Foundations', ['PostgreSQL']],
-    ['Working with data', ['MySQL']],
-    ['Advanced', ['Replication']]
+    ['Working with data', ['MySQL', 'Queries and filters', 'Joins'], ['Aggregation', 'Subqueries, CTEs and views', 'Data services · Metadata storage', 'Data services · Permanent object keys', 'Data services · Authentication', 'Data services · Watching for changes']],
+    ['Advanced', ['Transactions and locking', 'Replication', 'Schema design', 'Performance and the plan', 'Data services · Merkle tree state', 'Data services · Comparing two trees']]
   ],
   typescript: [
     ['Foundations', ['TypeScript · Basics', 'TypeScript · Types']],
@@ -82,7 +82,7 @@ const trackModules = {
   devops: [
     ['Foundations', ['Containers', 'Containers · Docker in Action', 'Containers · Docker Deep Dive']],
     ['Working with delivery', ['CI/CD', 'Automation', 'Secrets', 'Infrastructure as code'], ['Orchestration', 'Kubernetes', 'Custom', 'Custom · Group01']],
-    ['Advanced', ['Kubernetes · old_labs', 'Kubernetes · Old Labs', 'Kubernetes · Configuration, Secrets & Runtime Settings', 'Kubernetes · Labels, Namespaces & Access Boundaries', 'Kubernetes · Scheduling & Workload Placement', 'Kubernetes · kubernetes Workload Fundamentals And Lifecycle', 'Custom · Docker', 'Custom · Kubernetes'], ['Observability', 'Observability · Distributed Log collecting', 'Observability · Grafana Git Sync', 'Observability · K8s-monitoring-grafana', 'Observability · Loki Labs', 'Observability · Prometheus Labs', 'Observability · Tempo for K8s', 'Networking', 'Operations', 'Operations · Container-snapshoot-labs', 'Cloud', 'Cloud · XGBoost', 'System design', 'System design · Design Problems', 'System design · Introduction', 'System design · Merkle tree file sync', 'Data services']]
+    ['Advanced', ['Kubernetes · old_labs', 'Kubernetes · Old Labs', 'Kubernetes · Configuration, Secrets & Runtime Settings', 'Kubernetes · Labels, Namespaces & Access Boundaries', 'Kubernetes · Scheduling & Workload Placement', 'Kubernetes · kubernetes Workload Fundamentals And Lifecycle', 'Custom · Docker', 'Custom · Kubernetes'], ['Observability', 'Observability · Distributed Log collecting', 'Observability · Grafana Git Sync', 'Observability · K8s-monitoring-grafana', 'Observability · Loki Labs', 'Observability · Prometheus Labs', 'Observability · Tempo for K8s', 'Networking', 'AWS and the VPC simulator', 'Operations', 'Operations · Container-snapshoot-labs', 'Cloud', 'Cloud · XGBoost', 'Cloud · A VPC from scratch', 'Cloud · Public and private subnets', 'Cloud · A bastion server', 'Cloud · Reaching a private instance', 'Cloud · A database in a private subnet', 'Cloud · A three-tier network', 'Cloud · Peering two networks', 'Cloud · Running a service under systemd', 'Cloud · Running an application under systemd', 'System design', 'System design · Design Problems', 'System design · Introduction', 'System design · Merkle tree file sync', 'Data services']]
   ],
   python: [
     ['Foundations', ['Python · Basics', 'Python · Strings', 'Python · Booleans']],
@@ -90,9 +90,9 @@ const trackModules = {
     ['Advanced', ['Data · NumPy', 'Data · pandas', 'Data · Matplotlib', 'gRPC']]
   ],
   mobile: [
-    ['Foundations', ['Mobile · Swift basics']],
-    ['Working with apps', ['Mobile · SwiftUI', 'Mobile · Android'], ['Mobile · Flutter']],
-    ['Advanced', ['Mobile · React Native']]
+    ['Foundations', ['Mobile · Swift basics', 'Mobile · Swift concurrency']],
+    ['Working with apps', ['Mobile · SwiftUI', 'Mobile · Android', 'Mobile · Android architecture', 'Mobile · Flutter'], ['Mobile · Flutter in depth', 'Mobile · Layout and devices', 'Mobile · Data and the network']],
+    ['Advanced', ['Mobile · React Native', 'Mobile · React Native in depth', 'Mobile · Testing and release']]
   ],
   php: [
     ['Foundations', ['PHP · Basics', 'PHP · Control flow', 'PHP · Loops']],
@@ -129,6 +129,26 @@ const trackModules = {
     ['The edge runtime', ['Cloudflare · Workers', 'Cloudflare · Configuration'], ['Cloudflare · Wrangler']],
     ['State on the edge', ['Cloudflare · Workers KV', 'Cloudflare · D1'], ['Cloudflare · R2', 'Cloudflare · Durable Objects']],
     ['Serving and securing', ['Cloudflare · CDN & caching', 'Cloudflare · DNS & the zone'], ['Cloudflare · Edge security', 'Cloudflare · Zero Trust', 'Cloudflare · Shipping it']]
+  ],
+  'data-engineering': [
+    ['Storing the data', ['Data Engineering · Warehousing'], ['Data Engineering · Transformation']],
+    ['Moving the data', [], ['Data Engineering · Pipelines', 'Data Engineering · Streaming']],
+    ['Keeping it honest', [], ['Data Engineering · Operations']]
+  ],
+  cloud: [
+    ['The shared ground', [], ['Cloud · Networking']],
+    ['Identity and compute', ['Cloud · Identity'], ['Cloud · Compute']],
+    ['Data and the bill', ['Cloud · Storage', 'Cloud · Data'], ['Cloud · Operations']]
+  ],
+  kubernetes: [
+    ['The container', ['Kubernetes · Containers'], ['Kubernetes · Workloads']],
+    ['Configuration and storage', [], ['Kubernetes · Configuration', 'Kubernetes · Storage']],
+    ['Scheduling and operations', [], ['Kubernetes · Scheduling', 'Kubernetes · Operations']]
+  ],
+  security: [
+    ['Threats and cryptography', [], ['Security · Threats', 'Security · Cryptography', 'Security · Data']],
+    ['Access control', ['Security · Access'], []],
+    ['Defence and response', ['Security · Network'], ['Security · Endpoint', 'Security · Response']]
   ]
 };
 

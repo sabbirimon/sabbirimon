@@ -44,6 +44,7 @@ const PAGES = [
   { path: 'login.html', title: 'Sign in' },
   { path: 'privacy.html', title: 'Privacy policy' },
   { path: 'credits.html', title: 'Source credits' },
+  { path: 'syllabus.html', title: 'Course syllabi' },
   { path: 'sitemap.html', title: 'Site map' },
   { path: 'admin/', title: 'Administration' }
 ];

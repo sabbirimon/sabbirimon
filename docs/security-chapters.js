@@ -258,6 +258,43 @@ export const SECURITY_CHAPTERS = {
     exam: 'Hash a password with bcrypt and a cost of twelve, verify it, encrypt with Fernet, sign and verify a payload, derive a key with PBKDF2 and a high iteration count, read a remote certificate with OpenSSL, and generate a password with the secrets module.',
     outcome: 'You can pick the right primitive for each job, use it with the right parameters, and explain what each one does not give you.'
   },
+  'Security · Data': {
+    goal: 'Know what data you hold, what it is allowed to do, and prove that the copy you would fall back on actually works.',
+    material: [
+      {
+        title: 'Classification is what the protection follows',
+        body: 'Different data gets different protection, and the classification is what decides which. The usual four levels run from public through internal and confidential to restricted. The label is not decoration: it is the input to every control that follows — whether the data is encrypted at rest, whether it may leave the network, how long it is kept and who may read it. Data that is never classified gets the default protection, and the default is rarely the right one.',
+        code: 'public      published on purpose\ninternal    the organisation only\nconfidential sensitive, limited to a named group\nrestricted  the highest: national ids, card data, credentials'
+      },
+      {
+        title: 'Writing the classification',
+        body: 'A classifier takes the data and returns the label. It looks for the things that make a field restricted rather than internal, and a national id number is the clearest case: it identifies a person, it cannot be changed, and it cannot be reset when the person asks. That combination — permanent, identifying, and not reissuable — is what puts it at the top of the scale, along with card data and credentials.',
+        code: 'def classify(data):\n    """Return the classification of a piece of data."""\n    if contains_national_id(data):\n        return "restricted"\n    return "internal"'
+      },
+      {
+        title: 'The rule that stops it leaving',
+        body: 'Data loss prevention is a set of rules that watch what is being sent, sent or uploaded, and act when a pattern matches. A rule has a pattern, an action and a severity. For a card number the action is to block, because there is no acceptable version of sending one out, and the severity is high so it is escalated rather than merely logged. The rule is the control; the policy document is not.',
+        code: '{\n  "pattern": "credit_card",\n  "action": "block",\n  "severity": "high"\n}'
+      },
+      {
+        title: 'Classification has to reach the data, not just a spreadsheet',
+        body: 'A label in a document is a label in a document. For the classification to do any work it has to be attached to the data itself — a column marked as restricted, a field that is masked by default, a bucket that cannot be read by the wrong service. This is the difference between classifying data and classifying a list of data, and the second is what most organisations actually have.',
+        code: 'classified at the column:\n  national_id   restricted   masked, encrypted, audited\n  email        internal     visible\n\nclassified in a spreadsheet:\n  a document saying which is which'
+      },
+      {
+        title: 'A backup that has never been restored is not a backup',
+        body: 'The backup is only worth what the restore is worth, and the restore is the thing that is never tested. A dump that cannot be restored is a file, and the failure it causes arrives at the worst possible moment. So the restore is part of the backup: run it on a schedule, into a scratch database, and check that the data is there. The check is a command and an assertion, and it belongs on a schedule like any other.',
+        code: '# take the dump\npg_dump -Fc -d analytics -f nightly.dump\n\n# restore it into a scratch database, verbosely\npg_restore -d analytics -v nightly.dump\n\n# and then prove the data is actually there\npsql -d analytics -c "SELECT count(*) FROM events;"'
+      },
+      {
+        title: 'The restore has to be into somewhere else',
+        body: 'Restoring over the live database proves nothing, and it is the reason some teams believe their backups work. The restore belongs into a separate database on a separate machine, and the check is that the row counts and the latest timestamps match what the production system had at the time of the dump. A restore that goes to the same place cannot be trusted, because the source may be the thing that is broken.',
+        code: '# a scratch database, not the live one\ncreatedb analytics_restore_test\npg_restore -d analytics_restore_test -v nightly.dump\n\n# compare the two\npsql -d analytics           -c "SELECT count(*) FROM events;"\npsql -d analytics_restore_test -c "SELECT count(*) FROM events;"'
+      }
+    ],
+    exam: 'Write a function that classifies data as restricted when it holds a national id number, write the DLP rule that blocks a card number leaving the organisation, and give the pg_restore command that proves a nightly dump can be restored.',
+    outcome: 'You can classify data, write the rule that stops it leaving, and prove that your backups can actually be restored.'
+  },
   'Security · Access': {
     goal: 'Control who may do what, and make the machine identities as disciplined as the human ones.',
     material: [
