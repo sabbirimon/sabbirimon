@@ -59,6 +59,13 @@ const trackFiles = () => {
   files.add('course-charts.css');
   files.add('course-charts-data.js');
 
+  // The video renderer and its styles. A chapter can carry a video, and
+  // the module that draws it is imported at runtime rather than named in
+  // the page, so without it a chapter that carries a video loses it
+  // offline.
+  files.add('course-video.js');
+  files.add('course-video.css');
+
   // The Systems Lab draws its chapter material through a module of its
   // own, because the workbench is a simulation rather than an editor.
   files.add('systems-chapters-ui.js');

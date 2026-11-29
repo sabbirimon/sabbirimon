@@ -86,7 +86,13 @@ export const REACT_CHAPTERS = {
       {
         title: 'A component is a function that returns markup',
         body: 'A React component is an ordinary JavaScript function whose name starts with a capital letter and which returns something React can render. The capital matters: a lowercase name is treated as an HTML tag, so `<user />` would look for a `user` element in the document.',
-        code: 'function Welcome() {\n  return <h1>Hello, world</h1>;\n}\n\nexport default function App() {\n  return (\n    <main>\n      <Welcome />\n    </main>\n  );\n}'
+        code: 'function Welcome() {\n  return <h1>Hello, world</h1>;\n}\n\nexport default function App() {\n  return (\n    <main>\n      <Welcome />\n    </main>\n  );\n}',
+        video: {
+          url: 'https://www.youtube.com/watch?v=Ke90Tje7VS0',
+          title: 'React tutorial for beginners',
+          author: 'Programming with Mosh',
+          caption: 'The whole of React in one sitting: a function, markup returned from it, and the pieces composed together.'
+        }
       },
       {
         title: 'The name decides how it is used',
@@ -207,7 +213,13 @@ export const REACT_CHAPTERS = {
       {
         title: 'State is a snapshot',
         body: 'A state value does not change inside the handler that set it. The variable holds the value from the render the handler was created in, which is why reading it later in the same handler gives the old number. If you need the new value now, compute it yourself.',
-        code: 'function handle() {\n  setCount(count + 1);\n  console.log(count);   // still the old number\n  console.log(count + 1);   // the new one, computed by hand\n}'
+        code: 'function handle() {\n  setCount(count + 1);\n  console.log(count);   // still the old number\n  console.log(count + 1);   // the new one, computed by hand\n}',
+        video: {
+          url: 'https://www.youtube.com/watch?v=WeBwQNPhEOE',
+          title: 'React rendering and the lifecycle',
+          author: 'iNeedTech',
+          caption: 'Why the value of a state variable is fixed for the whole of one render, which is the thing that surprises people first.'
+        }
       },
       {
         title: 'What counts as the same state',
@@ -463,7 +475,13 @@ export const REACT_CHAPTERS = {
       {
         title: 'useState',
         body: '`useState` returns the current value and a setter. A value that is an object must be replaced, not edited, so the setter takes the next value. The functional form is what you use when the next value depends on the current one, especially in a chain of updates.',
-        code: 'const [count, setCount] = useState(0);\nsetCount(c => c + 1);\n\nconst [form, setForm] = useState({ name: "" });\nsetForm(f => ({ ...f, name: "Sabbir" }));'
+        code: 'const [count, setCount] = useState(0);\nsetCount(c => c + 1);\n\nconst [form, setForm] = useState({ name: "" });\nsetForm(f => ({ ...f, name: "Sabbir" }));',
+        video: {
+          url: 'https://www.youtube.com/watch?v=TNhaISOUy6Q',
+          title: '10 React hooks explained',
+          author: 'Fireship',
+          caption: 'The hooks you will actually reach for, and the rule that governs all of them.'
+        }
       },
       {
         title: 'useEffect',

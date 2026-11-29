@@ -189,6 +189,12 @@ export const C_CHAPTERS = {
             { label: 'Address of an int', value: 4, max: 8, color: '#65b2ff' },
             { label: 'Address of a pointer', value: 8, max: 8, color: '#ffb86c' }
           ]
+        },
+        video: {
+          url: 'https://www.youtube.com/watch?v=2ybLD6_2gKM',
+          title: 'You will never ask about pointers again',
+          author: 'Low Level',
+          caption: 'The one idea that makes the rest of the pointer chapter obvious: a pointer is an address, and an address is a number.'
         }
       },
       {

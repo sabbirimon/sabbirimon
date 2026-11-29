@@ -229,7 +229,13 @@ export const MOBILE_CHAPTERS = {
       {
         title: 'A widget describes a piece of the screen',
         body: 'Everything in Flutter is a widget, including the things that lay out other widgets. A screen is normally a tree of them, and the tree is rebuilt rather than mutated.',
-        code: "import 'package:flutter/material.dart';\n\nvoid main() => runApp(const NotesApp());\n\nclass NotesApp extends StatelessWidget {\n  const NotesApp({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      home: Scaffold(\n        appBar: AppBar(title: const Text('Notes')),\n        body: const Center(child: Text('Nothing here yet')),\n      ),\n    );\n  }\n}"
+        code: "import 'package:flutter/material.dart';\n\nvoid main() => runApp(const NotesApp());\n\nclass NotesApp extends StatelessWidget {\n  const NotesApp({super.key});\n\n  @override\n  Widget build(BuildContext context) {\n    return MaterialApp(\n      home: Scaffold(\n        appBar: AppBar(title: const Text('Notes')),\n        body: const Center(child: Text('Nothing here yet')),\n      ),\n    );\n  }\n}",
+        video: {
+          url: 'https://www.youtube.com/watch?v=0-S5a0eXPoc',
+          title: 'React Native tutorial for beginners',
+          author: 'Programming with Mosh',
+          caption: 'The same component model in a different toolkit, which makes the difference between the two obvious.'
+        }
       },
       {
         title: 'Column, Row and Stack',
@@ -262,7 +268,13 @@ export const MOBILE_CHAPTERS = {
       {
         title: 'A screen is a component',
         body: 'React Native uses the same component model as the web, but the components are phone widgets rather than HTML elements. A view is the box, a text is the label and an image is the picture.',
-        code: "import React from 'react';\nimport { View, Text, StyleSheet } from 'react-native';\n\nexport default function NotesScreen() {\n  return (\n    <View style={styles.screen}>\n      <Text style={styles.title}>Notes</Text>\n      <Text style={styles.body}>Three things to write down</Text>\n    </View>\n  );\n}"
+        code: "import React from 'react';\nimport { View, Text, StyleSheet } from 'react-native';\n\nexport default function NotesScreen() {\n  return (\n    <View style={styles.screen}>\n      <Text style={styles.title}>Notes</Text>\n      <Text style={styles.body}>Three things to write down</Text>\n    </View>\n  );\n}",
+        video: {
+          url: 'https://www.youtube.com/watch?v=0-S5a0eXPoc',
+          title: 'React Native tutorial for beginners',
+          author: 'Programming with Mosh',
+          caption: 'A whole app built from components, with the same component model the chapter describes.'
+        }
       },
       {
         title: 'Styles are objects, not stylesheets',

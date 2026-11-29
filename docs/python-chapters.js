@@ -87,7 +87,13 @@ export const PYTHON_CHAPTERS = {
       {
         title: 'Names and values',
         body: 'A name is bound to a value with `=`. A name that does not change is written `const` in some languages and `uppercase` here by convention, but Python has no keyword for it — the convention is the rule.',
-        code: 'score = 42\nname = "Imon"\nready = True\n\nprint(score, name, ready)\n\n# PEP 8 says constants are written in capitals:\nMAX_SCORES = 100'
+        code: 'score = 42\nname = "Imon"\nready = True\n\nprint(score, name, ready)\n\n# PEP 8 says constants are written in capitals:\nMAX_SCORES = 100',
+        video: {
+          url: 'https://www.youtube.com/watch?v=rfscVS0vtbw',
+          title: 'Learn Python — full course for beginners',
+          author: 'freeCodeCamp.org',
+          caption: 'The whole language in one course, which is worth watching once before you start the exercises.'
+        }
       },
       {
         title: 'The types you will meet',

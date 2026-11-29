@@ -227,7 +227,13 @@ export const LINUX_CHAPTERS = {
       {
         title: 'Read, write and execute',
         body: 'The three letters are read, write and execute. On a directory the same three letters mean something different: read lists the names inside, write allows files to be created and removed, and execute allows the directory to be entered. This is why a directory you cannot enter shows nothing, even when its permissions look generous.',
-        code: 'r  read the file, or list the names in a directory\nw  write to the file, or create and remove names in a directory\nx  run the file, or enter and traverse the directory\n\nOn a directory, w without x is useless: you can\ncreate names but you cannot reach them afterwards.'
+        code: 'r  read the file, or list the names in a directory\nw  write to the file, or create and remove names in a directory\nx  run the file, or enter and traverse the directory\n\nOn a directory, w without x is useless: you can\ncreate names but you cannot reach them afterwards.',
+        video: {
+          url: 'https://www.youtube.com/watch?v=o_2aXxEqtao',
+          title: 'Linux file permissions: chmod, umask and ACLs',
+          author: 'WhiteboardDoodles',
+          caption: 'The three bits on each of three groups, and what each combination actually lets you do.'
+        }
       },
       {
         title: 'Setting the permissions',

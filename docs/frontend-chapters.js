@@ -366,12 +366,24 @@ export const FRONTEND_CHAPTERS = {
       {
         title: 'Grid',
         body: 'CSS Grid lays out in two dimensions at once. The columns are named with `grid-template-columns`, and the rows with `grid-template-rows`. The `fr` unit is a share of the free space, `repeat()` writes a repeating pattern, and `minmax()` sets a floor and a ceiling. `auto-fit` with `minmax` is the responsive card grid without a single media query.',
-        code: '.grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 1rem;\n}\n\n/* named areas */\n.layout {\n  display: grid;\n  grid-template-areas:\n    "header header"\n    "sidebar main";\n  grid-template-columns: 240px 1fr;\n}\n.header { grid-area: header; }'
+        code: '.grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 1rem;\n}\n\n/* named areas */\n.layout {\n  display: grid;\n  grid-template-areas:\n    "header header"\n    "sidebar main";\n  grid-template-columns: 240px 1fr;\n}\n.header { grid-area: header; }',
+        video: {
+          url: 'https://www.youtube.com/watch?v=EiNiSFIPIQE',
+          title: 'Learn CSS grid — a 13 minute deep dive',
+          author: 'Slaying The Dragon',
+          caption: 'The two-axis layout that grid gives you, which flexbox cannot do.'
+        }
       },
       {
         title: 'Flexbox',
         body: 'Flexbox lays out along one axis. The `flex-direction` picks the axis, `justify-content` places the items along it and `align-items` places them across it. The `flex` shorthand sets how much a child grows, shrinks and how big its base size is, and `gap` sets the space between the items.',
-        code: '.row {\n  display: flex;\n  gap: 1rem;\n  align-items: center;\n  justify-content: space-between;\n}\n\n.child { flex: 1 1 0; }   /* grow 1, shrink 1, base 0 */\n.child-fixed { flex: 0 0 200px; }   /* do not grow or shrink */'
+        code: '.row {\n  display: flex;\n  gap: 1rem;\n  align-items: center;\n  justify-content: space-between;\n}\n\n.child { flex: 1 1 0; }   /* grow 1, shrink 1, base 0 */\n.child-fixed { flex: 0 0 200px; }   /* do not grow or shrink */',
+        video: {
+          url: 'https://www.youtube.com/watch?v=phWxA89Dy94',
+          title: 'Learn flexbox in 8 minutes',
+          author: 'Slaying The Dragon',
+          caption: 'The three properties that do most of the work, and the picture of the main and cross axes that makes them make sense.'
+        }
       },
       {
         title: 'Nesting and the selector functions',

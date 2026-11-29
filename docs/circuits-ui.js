@@ -1,6 +1,7 @@
 import {showTopicCheck} from './topic-check.js';
 import { scheduleProgressSync } from './auth.js';
 import { playSound } from './audio.js';
+import { renderVideo } from './course-video.js';
 /**
  * The Circuits & Signals page controller — the bench for the electronics
  * course.
@@ -849,6 +850,12 @@ export function initCircuits(root) {
         code.textContent = piece.code;
         pre.append(code);
         block.append(pre);
+      }
+      // A piece can carry a video, so the thing the lesson is about can
+      // be watched as well as read.
+      if (piece.video) {
+        const figure = renderVideo(piece.video);
+        if (figure) block.append(figure);
       }
       wrap.append(block);
     }

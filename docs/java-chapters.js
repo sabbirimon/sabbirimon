@@ -251,7 +251,13 @@ export const JAVA_CHAPTERS = {
       {
         title: 'Fields, constructors and this',
         body: 'A class holds the state of a thing in fields and its behaviour in methods. A constructor sets the fields up when the object is made, and `this` is the object being worked on.',
-        code: 'public class Topic {\n    private final String title;\n    private int exercises;\n\n    public Topic(String title) {\n        this.title = title;          // this.title is the field\n        this.exercises = 0;\n    }\n\n    public void addExercise() {\n        this.exercises++;\n    }\n\n    public int getExercises() {\n        return this.exercises;\n    }\n}'
+        code: 'public class Topic {\n    private final String title;\n    private int exercises;\n\n    public Topic(String title) {\n        this.title = title;          // this.title is the field\n        this.exercises = 0;\n    }\n\n    public void addExercise() {\n        this.exercises++;\n    }\n\n    public int getExercises() {\n        return this.exercises;\n    }\n}',
+        video: {
+          url: 'https://www.youtube.com/watch?v=pTB0EiLXUC8',
+          title: 'Object-oriented programming, simplified',
+          author: 'Programming with Mosh',
+          caption: 'Classes and objects without the ceremony — what a field, a constructor and `this` are for.'
+        }
       },
       {
         title: 'Private fields and accessors',
@@ -291,6 +297,12 @@ export const JAVA_CHAPTERS = {
             { label: 'RuntimeException', value: 1, color: '#65b2ff' },
             { label: 'IOException', value: 1, color: '#95ffa4' }
           ]
+        },
+        video: {
+          url: 'https://www.youtube.com/watch?v=GAe5oB742dw',
+          title: 'ACID properties in databases',
+          author: 'ByteByteGo',
+          caption: 'Not about exceptions at all, but the same idea in a different place: a failure has to be a value you can pass around, not a jump out of the function.'
         }
       },
       {

@@ -160,7 +160,13 @@ export const DJANGO_CHAPTERS = {
       {
         title: 'A model is a table',
         body: 'A model class describes a table: its name, its columns and the relations between it and the other tables. Django derives the table name from the class name, so `Product` becomes `shop_product`. Each field on the class becomes a column, with a type that Django maps to the database.',
-        code: 'from django.db import models\n\nclass Product(models.Model):\n    name = models.CharField(max_length=200)\n    price = models.DecimalField(max_digits=10, decimal_places=2)\n    in_stock = models.BooleanField(default=True)\n    created_at = models.DateTimeField(auto_now_add=True)\n\n    class Meta:\n        ordering = ["name"]\n        verbose_name = "product"'
+        code: 'from django.db import models\n\nclass Product(models.Model):\n    name = models.CharField(max_length=200)\n    price = models.DecimalField(max_digits=10, decimal_places=2)\n    in_stock = models.BooleanField(default=True)\n    created_at = models.DateTimeField(auto_now_add=True)\n\n    class Meta:\n        ordering = ["name"]\n        verbose_name = "product"',
+        video: {
+          url: 'https://www.youtube.com/watch?v=rHux0gMZ3Eg',
+          title: 'Django tutorial for beginners',
+          author: 'Programming with Mosh',
+          caption: 'The whole framework in one sitting, which is worth watching once before the chapters that go deeper.'
+        }
       },
       {
         title: 'The field types',

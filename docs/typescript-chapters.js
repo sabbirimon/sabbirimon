@@ -151,7 +151,13 @@ export const TYPESCRIPT_CHAPTERS = {
       {
         title: 'Interfaces describe objects',
         body: 'An interface describes the shape an object must have. It can be extended, it can be implemented by a class, and it can be declared in a declaration file for a library that has no types of its own. An object literal that matches the interface is accepted; one with a missing property is not.',
-        code: 'interface User {\n  id: number;\n  name: string;\n  email?: string;      // optional\n  readonly createdAt: Date;   // cannot be reassigned\n}\n\nconst user: User = { id: 1, name: "Sabbir", createdAt: new Date() };'
+        code: 'interface User {\n  id: number;\n  name: string;\n  email?: string;      // optional\n  readonly createdAt: Date;   // cannot be reassigned\n}\n\nconst user: User = { id: 1, name: "Sabbir", createdAt: new Date() };',
+        video: {
+          url: 'https://www.youtube.com/watch?v=zQnBQ4tB3ZA',
+          title: 'TypeScript in 100 seconds',
+          author: 'Fireship',
+          caption: 'What the compiler is actually checking, in a page and a half.'
+        }
       },
       {
         title: 'Type aliases are more flexible',

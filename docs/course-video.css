@@ -1,0 +1,162 @@
+/* The videos in the study material.
+   ---------------------------------------------------------------------------
+   A video is a figure: a heading, the player, a caption and a source link.
+   It sits inside a study card, so it takes the card's colours and the
+   card's spacing.
+
+   The poster is drawn with the site's own colours rather than fetched as
+   an image, so a chapter that carries a video costs the reader no request
+   until they press the poster. */
+
+.course-video {
+  margin: 14px 0 2px;
+  padding: 12px 12px 10px;
+  background: #0a1128;
+  border: 1px solid var(--lab-rim, #2a3049);
+  border-radius: 10px;
+}
+
+.course-video-title {
+  margin: 0 0 8px;
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #9fb3d1;
+}
+
+/* The box the poster and the player share, so the player does not move
+   the text below it when it arrives. */
+.course-video-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #060b1c;
+}
+
+.course-video-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* The poster. It is a button, so it is reachable by keyboard and it is
+   announced as a button. */
+.course-video-button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 1px solid var(--lab-rim, #2a3049);
+  border-radius: 8px;
+  background: linear-gradient(140deg, #0d1430 0%, #060b1c 100%);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.course-video-button:hover {
+  border-color: var(--lab-blue, #65b2ff);
+}
+
+.course-video-button:focus-visible {
+  outline: 2px solid var(--lab-blue, #65b2ff);
+  outline-offset: 2px;
+}
+
+.course-video-poster {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  padding: 16px;
+}
+
+.course-video-play {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--lab-blue, #65b2ff);
+  color: #060b1c;
+  font-size: 20px;
+  line-height: 1;
+  padding-left: 3px;
+}
+
+.course-video-poster-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.course-video-poster-text strong {
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.4;
+  color: #f8fafc;
+}
+
+.course-video-author {
+  font-family: var(--body);
+  font-size: 12px;
+  color: #8b9ab4;
+}
+
+/* The visible label under the poster. It is what a screen reader reads
+   in place of the drawn triangle, so the button says what it does. */
+.course-video-button-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.course-video-caption {
+  margin: 8px 0 0;
+  font-family: var(--body);
+  font-size: 12px;
+  line-height: 1.55;
+  color: #8b9ab4;
+}
+
+.course-video-source {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lab-blue, #65b2ff);
+  text-decoration: none;
+}
+
+.course-video-source:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .course-video-poster {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .course-video-play {
+    width: 42px;
+    height: 42px;
+    font-size: 16px;
+  }
+
+  .course-video-poster-text strong {
+    font-size: 13px;
+  }
+}

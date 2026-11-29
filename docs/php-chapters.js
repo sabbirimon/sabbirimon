@@ -481,7 +481,13 @@ export const PHP_CHAPTERS = {
       {
         title: 'The prepared statement',
         body: 'A prepared statement sends the SQL and the values separately, so the values are never parsed as SQL. That is what makes it safe from SQL injection. The values go in as parameters with a colon in the SQL and no colon in the array.',
-        code: '$stmt = $pdo->prepare(\n    "SELECT id, name, price FROM products WHERE category = :cat AND price < :max"\n);\n$stmt->execute([\n    ":cat" => "outerwear",\n    ":max" => 5000,\n]);\n\n$products = $stmt->fetchAll();'
+        code: '$stmt = $pdo->prepare(\n    "SELECT id, name, price FROM products WHERE category = :cat AND price < :max"\n);\n$stmt->execute([\n    ":cat" => "outerwear",\n    ":max" => 5000,\n]);\n\n$products = $stmt->fetchAll();',
+        video: {
+          url: 'https://www.youtube.com/watch?v=KliovApjIDs',
+          title: 'PHP and MySQL tutorial for beginners',
+          author: 'MD FullStack Developer Hub',
+          caption: 'Connecting PHP to a database and running the first query, which is what the prepared statement replaces.'
+        }
       },
       {
         title: 'Reading the rows',

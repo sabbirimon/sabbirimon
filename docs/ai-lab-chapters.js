@@ -11,6 +11,8 @@
  * can be tested without a browser.
  */
 
+import { renderVideo } from './course-video.js';
+
 /** The course the AI Lab is one part of. */
 export const AI_COURSE = {
   id: 'ai-systems',
@@ -434,6 +436,12 @@ export function initAiLearn(root = document) {
             code.textContent = entry.code;
             pre.append(code);
             card.append(pre);
+          }
+          // A block can carry a video, so the thing the lesson is about
+          // can be watched as well as read.
+          if (entry.video) {
+            const figure = renderVideo(entry.video);
+            if (figure) card.append(figure);
           }
           list.append(card);
         }

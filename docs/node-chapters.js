@@ -101,6 +101,12 @@ export const NODE_CHAPTERS = {
             { label: 'Check', value: 1, color: '#b9a6ff' },
             { label: 'Close callbacks', value: 1, color: '#63f2f1' }
           ]
+        },
+        video: {
+          url: 'https://www.youtube.com/watch?v=eiC58R16hb8',
+          title: 'JavaScript visualized: event loop, web APIs and the task queues',
+          author: 'Lydia Hallie',
+          caption: 'The single clearest picture of why the order of the output is what it is, with every step drawn as it happens.'
         }
       },
       {
@@ -238,6 +244,12 @@ export const NODE_CHAPTERS = {
             { label: 'Builder image', value: 800, max: 800, color: '#f92672' },
             { label: 'Final image', value: 100, max: 800, color: '#95ffa4' }
           ]
+        },
+        video: {
+          url: 'https://www.youtube.com/watch?v=Gjnup-PuquQ',
+          title: 'Docker in 100 seconds',
+          author: 'Fireship',
+          caption: 'What an image and a container actually are, which is the vocabulary the multi-stage build is written in.'
         }
       },
       {

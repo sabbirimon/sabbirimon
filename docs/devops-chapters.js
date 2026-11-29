@@ -139,6 +139,12 @@ export const DEVOPS_CHAPTERS = {
             { label: 'Container', value: 1, color: '#95ffa4' },
             { label: 'Volume', value: 1, color: '#ffb86c' }
           ]
+        },
+        video: {
+          url: 'https://www.youtube.com/watch?v=Gjnup-PuquQ',
+          title: 'Docker in 100 seconds',
+          author: 'Fireship',
+          caption: 'The difference between the image on disk and the container that runs it, shown with one command each.'
         }
       },
       {
@@ -265,7 +271,13 @@ export const DEVOPS_CHAPTERS = {
       {
         title: 'The declarative idea',
         body: 'You do not tell Kubernetes what to do; you tell it what you want and it works out the steps. The state you declare is the state you get, and the controller keeps making it true.',
-        code: 'kubectl apply -f deployment.yaml\nkubectl apply -f service.yaml\n\nkubectl get all\nkubectl describe deployment notes'
+        code: 'kubectl apply -f deployment.yaml\nkubectl apply -f service.yaml\n\nkubectl get all\nkubectl describe deployment notes',
+        video: {
+          url: 'https://www.youtube.com/watch?v=PziYflu8cB8',
+          title: 'Kubernetes explained in 100 seconds',
+          author: 'Fireship',
+          caption: 'The control plane and the node, in the order the pieces talk to each other.'
+        }
       },
       {
         title: 'A deployment and a pod',
@@ -603,7 +615,13 @@ export const DEVOPS_CHAPTERS = {
       {
         title: 'The pipeline',
         body: 'A pipeline is a chain of stages: build, test, package, deploy. Each stage takes the output of the one before it, and a failure stops the chain. The definition lives in the repository, so it is reviewed like code.',
-        code: 'build  ->  test  ->  package  ->  deploy\n\n# every commit goes through the same chain'
+        code: 'build  ->  test  ->  package  ->  deploy\n\n# every commit goes through the same chain',
+        video: {
+          url: 'https://www.youtube.com/watch?v=scEDHsr3APg',
+          title: 'CI/CD explained in 100 seconds',
+          author: 'Fireship',
+          caption: 'What a pipeline actually runs, and what each stage is for.'
+        }
       },
       {
         title: 'The stages',

@@ -17,6 +17,7 @@
 
 import { ADDED_CHAPTERS, JS_COURSE } from './lab-chapters-js.js';
 import { renderChart } from './course-charts.js';
+import { renderVideo } from './course-video.js';
 
 export { JS_COURSE };
 
@@ -837,6 +838,13 @@ export function initLabLearn(root = document) {
           // drawn as well as written.
           if (entry.chart) {
             const figure = renderChart(entry.chart);
+            if (figure) card.append(figure);
+          }
+          // A block can carry a video, so the thing the lesson is about
+          // can be watched as well as read. The player is only made when
+          // the reader presses the poster.
+          if (entry.video) {
+            const figure = renderVideo(entry.video);
             if (figure) card.append(figure);
           }
           list.append(card);

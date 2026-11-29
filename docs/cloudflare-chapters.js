@@ -84,7 +84,13 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'Isolates, not containers',
         body: 'A Worker does not run in a container. It runs in an isolate, which is a lightweight context inside V8. The memory of one isolate is completely separate from every other one, and a single runtime instance can hold hundreds or thousands of them. An isolate starts about a hundred times faster than a Node process on a virtual machine, which is why a Worker has no cold start to speak of.',
-        code: '// This is the whole Worker.\nexport default {\n  async fetch(request, env, ctx) {\n    return new Response("Hello");\n  }\n};\n\n// workerd is the runtime. It is V8 with a small set of\n// Web-standard APIs on top, and it runs at the edge.'
+        code: '// This is the whole Worker.\nexport default {\n  async fetch(request, env, ctx) {\n    return new Response("Hello");\n  }\n};\n\n// workerd is the runtime. It is V8 with a small set of\n// Web-standard APIs on top, and it runs at the edge.',
+        video: {
+          url: 'https://www.youtube.com/watch?v=WDhruDqb5nM',
+          title: 'Cloudflare Workers Explained',
+          author: 'Cloudflare Developers',
+          caption: 'Cloudflare\'s own walk through the runtime: what an isolate is, why there is no cold start, and where the Worker sits between the visitor and the origin.'
+        }
       },
       {
         title: 'The three arguments',
@@ -258,7 +264,13 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'Reads are cached at the edge',
         body: 'A read takes an optional `cacheTtl`, which is how long the value is held at the edge before the next read goes to the store. The smallest value allowed is 30 seconds and the default is 60. A read can also ask for the value as JSON, as an ArrayBuffer or as a stream, and `getWithMetadata` returns the value together with the metadata that was stored with it.',
-        code: '// The edge holds it for ten minutes.\nconst value = await env.SESSIONS.get("session-123", {\n  cacheTtl: 600,\n  type: "json"\n});\n\n// The value and its metadata together.\nconst { value, metadata } = await env.SESSIONS.getWithMetadata("session-123");'
+        code: '// The edge holds it for ten minutes.\nconst value = await env.SESSIONS.get("session-123", {\n  cacheTtl: 600,\n  type: "json"\n});\n\n// The value and its metadata together.\nconst { value, metadata } = await env.SESSIONS.getWithMetadata("session-123");',
+        video: {
+          url: 'https://www.youtube.com/watch?v=FH5-m0aiO5g',
+          title: 'The Cloudflare Stack',
+          author: 'Cloudflare Developers',
+          caption: 'The shape of the platform in one sitting: Workers at the edge, KV for the reads, R2 for the files and D1 for the rows.'
+        }
       },
       {
         title: 'Writes take an expiry and a metadata',
@@ -318,7 +330,13 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'A SQLite database with a binding',
         body: 'D1 is a SQLite database that lives with the Worker. You create it once, bind it by name, and from then on `env.DB` is the database. The queries are ordinary SQLite, and the binding API is a thin wrapper around a prepared statement rather than a string you interpolate into SQL.',
-        code: 'const stmt = env.DB.prepare("SELECT * FROM customers WHERE id = ?");\nconst customer = await stmt.bind(7).first();'
+        code: 'const stmt = env.DB.prepare("SELECT * FROM customers WHERE id = ?");\nconst customer = await stmt.bind(7).first();',
+        video: {
+          url: 'https://www.youtube.com/watch?v=egBdW6vBIhM',
+          title: 'Build a Comments API with Cloudflare D1',
+          author: 'Cloudflare Developers',
+          caption: 'A working API built on D1, from the binding in the config to the query and the response.'
+        }
       },
       {
         title: 'The four ways to run a statement',
@@ -403,6 +421,12 @@ export const CLOUDFLARE_CHAPTERS = {
             { label: 'Class A operations a month', value: 1000000, max: 1000000, color: '#95ffa4' },
             { label: 'Class B operations a month', value: 10000000, max: 10000000, color: '#ffb86c' }
           ]
+        },
+        video: {
+          url: 'https://www.youtube.com/watch?v=TIp5sUZO4Uo',
+          title: 'Getting started with R2',
+          author: 'Cloudflare Developers',
+          caption: 'Creating a bucket, binding it to a Worker and putting a file in it — the whole path from an empty account to a stored object.'
         }
       },
       {
@@ -477,7 +501,13 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'One name, one instance',
         body: 'A Durable Object is a Worker with persistent storage attached, and it has a globally unique name. Every request for that name goes to the same instance, wherever it is running, and an instance handles its events one at a time. That is the whole idea: state that has to be strongly consistent and belongs to one thing, a room, a tenant, a user, a booking.',
-        code: 'import { DurableObject } from "cloudflare:workers";\n\nexport class Counter extends DurableObject {\n  constructor(ctx, env) {\n    super(ctx, env);   // required when you extend the base class\n  }\n\n  async fetch(request) {\n    return new Response("ok");\n  }\n}\n\nexport default {\n  async fetch(request, env) {\n    const stub = env.COUNTER.getByName("room-1");\n    return new Response(await stub.increment());\n  }\n};'
+        code: 'import { DurableObject } from "cloudflare:workers";\n\nexport class Counter extends DurableObject {\n  constructor(ctx, env) {\n    super(ctx, env);   // required when you extend the base class\n  }\n\n  async fetch(request) {\n    return new Response("ok");\n  }\n}\n\nexport default {\n  async fetch(request, env) {\n    const stub = env.COUNTER.getByName("room-1");\n    return new Response(await stub.increment());\n  }\n};',
+        video: {
+          url: 'https://www.youtube.com/watch?v=k4UXEfZf3sc',
+          title: 'Durable Objects Finally Make Sense',
+          author: 'Cloudflare Developers',
+          caption: 'Why a Durable Object is not a database row and not a cache: it is one name, one instance, and everything that name owns.'
+        }
       },
       {
         title: 'Calling it over RPC',
@@ -683,7 +713,13 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'What the suite is',
         body: 'Cloudflare One is the SASE platform: one control plane for the network and the security, with the authorisation decided by who the user is and what the device looks like rather than by where the packet came from. Access is the identity-aware proxy. The Secure Web Gateway filters DNS, network and HTTP traffic. The One Client is WARP, which routes device traffic privately. Browser Isolation runs the risky browsing in the cloud.',
-        code: 'Access            identity-aware proxy, app access\nSecure Web Gateway  DNS, network and HTTP filtering\nOne Client (WARP) private routing for devices\nBrowser Isolation   risky browsing runs in the cloud\nTunnel             outbound-only connections to your origin\nCASB               SaaS and cloud data\nDevices            posture management\n\n# The model: assume the attacker is already inside.'
+        code: 'Access            identity-aware proxy, app access\nSecure Web Gateway  DNS, network and HTTP filtering\nOne Client (WARP) private routing for devices\nBrowser Isolation   risky browsing runs in the cloud\nTunnel             outbound-only connections to your origin\nCASB               SaaS and cloud data\nDevices            posture management\n\n# The model: assume the attacker is already inside.',
+        video: {
+          url: 'https://www.youtube.com/watch?v=RT5lXJvpjqQ',
+          title: 'How Cloudflare secures remote workforces with Zero Trust',
+          author: 'Cloudflare',
+          caption: 'The suite in one demonstration: a request leaving the office, the Gateway checking it and the Access application deciding who gets in.'
+        }
       },
       {
         title: 'The Gateway policy types',
@@ -756,6 +792,12 @@ export const CLOUDFLARE_CHAPTERS = {
             { label: 'Proxied', value: 2, color: '#95ffa4' },
             { label: 'DNS only', value: 1, color: '#ffb86c' }
           ]
+        },
+        video: {
+          url: 'https://www.youtube.com/watch?v=p6XyztwXbr4',
+          title: 'What is DNS and how does it work?',
+          author: 'Cloudflare',
+          caption: 'The resolver walking the hierarchy one step at a time, which is what a proxied record hides from the visitor.'
         }
       },
       {
