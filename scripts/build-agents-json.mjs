@@ -26,7 +26,8 @@ const exerciseCount = index.exerciseCount;
 const KNOWN = {
   '/lab.html': 'A browser practice lab for HTML, CSS and JavaScript: lesson panel, file rail, editor, live preview and terminal. Exercises carry a goal, study material, exam instructions and an outcome; correct answers pay XP, wrong answers explain what is wrong, where and how to fix it.',
   '/ai-lab.html': 'Learn Python, machine learning and system design. Python runs in the browser through a small teaching interpreter, with a fake HTTP client and an in-memory SQL engine.',
-  '/ai-engineering.html': 'The engineering bench for machine learning: training, MLOps, LLMOps, retrieval, the Claude API and agents, each with the material behind the exercises.',
+  '/ml-engineering.html': 'The training bench for machine learning: fine-tuning, the tensor and autodiff machinery, the MLOps pipeline and model deployment, each with the material behind the exercises.',
+  '/llm-engineering.html': 'The application bench for language models: the Claude API, embeddings, retrieval and agent loops, each with the material behind the exercises.',
   '/circuits.html': 'Build virtual circuits, change their connections, and inspect signals on a scope.'
 };
 
@@ -70,7 +71,21 @@ const added = index.courses
 const catalogAt = existing.findIndex(e => e.path === '/courses.html');
 const head = existing.slice(0, catalogAt + 1);
 const tail = existing.slice(catalogAt + 1);
-agents.entryPoints = [...head, ...added, ...tail];
+
+/**
+ * Whether a page the file already names is still on disk.
+ *
+ * A course that is renamed or split leaves an entry behind, and an entry
+ * that points at a page which is not there is worse than no entry: an
+ * agent that follows it gets a 404. So anything that no longer exists is
+ * dropped rather than kept.
+ */
+const stillThere = path => {
+  const file = new URL(path.replace(/^\//, ''), docs);
+  return fs.existsSync(file);
+};
+
+agents.entryPoints = [...head, ...added, ...tail].filter(entry => stillThere(entry.path));
 
 /*
  * The source credits page.
@@ -121,7 +136,8 @@ const DATA_FILE = {
   code: '/data/lab-curriculum.json',
   ai: '/data/ai-course.json',
   circuits: '/data/circuits-course.json',
-  'ai-engineering': '/data/lab-track-ai-engineering.json',
+  'ml-engineering': '/data/lab-track-ml-engineering.json',
+  'llm-engineering': '/data/lab-track-llm-engineering.json',
   networking: '/data/lab-track-networking.json',
   support: '/data/lab-track-support.json',
   sql: '/data/lab-track-sql.json',
@@ -160,7 +176,8 @@ const otherData = agents.machineReadable
   .map(e => e.path === '/data/circuits-course.json'
     // The circuits file is already in the generated list.
     ? null : e)
-  .filter(Boolean);
+  .filter(Boolean)
+  .filter(e => stillThere(e.path));
 
 agents.machineReadable = [
   {

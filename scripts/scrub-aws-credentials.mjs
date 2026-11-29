@@ -48,7 +48,8 @@ const PLACEHOLDERS = [
 const TARGETS = [
  'docs/data/lab-track-devops.json',
  'docs/data/lab-track-networking.json',
- 'docs/data/lab-track-ai-engineering.json',
+ 'docs/data/lab-track-ml-engineering.json',
+ 'docs/data/lab-track-llm-engineering.json',
  'docs/data/lab-track-node.json',
  'docs/data/lab-track-python.json',
  'docs/data/lab-track-sql.json',

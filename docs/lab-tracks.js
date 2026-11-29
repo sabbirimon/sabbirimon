@@ -49,16 +49,28 @@ export const TRACKS = [
     summary: 'Train, evaluate and ship a model. Python for the work, system design for the service around it.'
   },
   {
-    id: 'ai-engineering',
+    id: 'ml-engineering',
     editor: 'train.py',
-    title: 'AI Engineering Lab',
-    subject: 'MLOps, LLMOps, fine-tuning, agents and the Claude API',
-    lab: 'ai-engineering.html',
-    chapters: 'ai-chapters.js',
-    quiz: 'ai-engineering',
-    exam: 'ai-engineering',
+    title: 'ML Engineering Lab',
+    subject: 'Fine-tuning, the MLOps pipeline and model deployment',
+    lab: 'ml-engineering.html',
+    chapters: 'ml-chapters.js',
+    quiz: 'ml-engineering',
+    exam: 'ml-engineering',
     accent: 'violet',
-    summary: 'The engineering bench. Fine-tune a model, orchestrate the pipeline, serve it behind an API and put an agent loop on top.'
+    summary: 'The training bench. Build the tensor machinery, fine-tune a model, orchestrate the pipeline and put it behind a service.'
+  },
+  {
+    id: 'llm-engineering',
+    editor: 'agent.py',
+    title: 'LLM Engineering Lab',
+    subject: 'The Claude API, embeddings, retrieval and agent loops',
+    lab: 'llm-engineering.html',
+    chapters: 'llm-chapters.js',
+    quiz: 'llm-engineering',
+    exam: 'llm-engineering',
+    accent: 'violet',
+    summary: 'The application bench. Call the Claude API, build the retrieval layer and write an agent loop that terminates.'
   },
   {
     id: 'circuits',

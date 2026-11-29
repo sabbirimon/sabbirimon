@@ -24,7 +24,8 @@ import { courseModules as placedModules } from './learning-modules.js';
 const COURSE_FILES = {
   code: ['./data/lab-course-w3.json'],
   ai: ['./data/ai-course.json'],
-  'ai-engineering': ['./data/lab-track-ai-engineering.json'],
+  'ml-engineering': ['./data/lab-track-ml-engineering.json'],
+  'llm-engineering': ['./data/lab-track-llm-engineering.json'],
   circuits: ['./data/circuits-course.json'],
   linux: ['./data/lab-track-linux.json'],
   networking: ['./data/lab-track-networking.json'],

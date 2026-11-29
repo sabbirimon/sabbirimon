@@ -437,9 +437,9 @@ function systemsC(g,t){
     if(on)box(g,296+ (i%2)*38,44+Math.floor(i/2)*24,12,3,'#4aa98e');
   }
 }
-// An AI engineering bench: a training pipeline on the left, a shelf of
-// model versions in the middle, and a vector space on the right.
-function aiEngineering(g,t){
+// The machine learning bench: a training pipeline on the left and a
+// shelf of model versions in the middle.
+function mlEngineering(g,t){
   // The pipeline: four stages, and an artifact moving along it.
   const stages=4;
   for(let i=0;i<stages;i++){
@@ -470,6 +470,20 @@ function aiEngineering(g,t){
     if(live)box(g,240,y+2,4,4,'#ffb86c');
   }
 
+  // A training curve at the right, rising towards the top.
+  const base=92, top=38;
+  for(let i=0;i<26;i++){
+    const p=i/25;
+    const x=280+Math.round(p*76);
+    const v=1-Math.exp(-p*3.1)*Math.cos(p*9);
+    const y=Math.round(base-(base-top)*v);
+    box(g,x,y,3,3,'#bb89f5');
+  }
+}
+
+// The LLM bench: a vector space on the left and an agent loop on the
+// right, with the model answering from what it retrieved.
+function llmEngineering(g,t){
   // The vector space: dots that drift, and a query that finds its neighbour.
   const qx=336+Math.round(Math.sin(t*.8)*4), qy=74+Math.round(Math.cos(t*.8)*3);
   for(let i=0;i<11;i++){
@@ -480,14 +494,41 @@ function aiEngineering(g,t){
     box(g,x-1,y-1,3,3,near?'#a7ff80':'#bb89f5');
   }
   box(g,qx-2,qy-2,5,5,'#ffb86c');
+
+  // The retrieved chunks: three bars that light up as the query lands.
+  box(g,24,38,86,58,'#0d1626');
+  box(g,24,38,86,3,'#6b4fd0');
+  for(let i=0;i<4;i++){
+    const y=48+i*12;
+    const live=(i===Math.floor(t*1.2)%4);
+    box(g,30,y,74,8,live?'#2b6cb0':'#1a2536');
+    box(g,33,y+2,live?30:14,4,live?'#a7ff80':'#5c6b8a');
+    if(live)box(g,96,y+2,5,4,'#ffb86c');
+  }
+
+  // The agent loop: model, tool, result, and back again.
+  const nodes=[
+    [142,44,'#2b6cb0'],
+    [142,80,'#4aa98e'],
+    [196,62,'#1b1240']
+  ];
+  for(const [x,y,fill] of nodes){
+    box(g,x,y,32,26,fill);
+    box(g,x+3,y+3,26,3,'#6b4fd0');
+  }
+  // The turn arrow: the loop closes on the model.
+  const pulse=(t*.6)%1;
+  const ax=Math.round(158+Math.sin(pulse*Math.PI*2)*22);
+  box(g,ax,72,4,4,'#ffb86c');
 }
 const draw={
   code,ai,circuits,valley,systems,
   linux,networking,react,python,php,mobile,sql,java,django,devops,typescript,frontend,tooling,support,node,
   // The C track is called systems-c in the catalogue.
   'systems-c':systemsC,
-  // The AI engineering bench is its own track.
-  'ai-engineering':aiEngineering
+  // The two engineering benches are tracks of their own.
+  'ml-engineering':mlEngineering,
+  'llm-engineering':llmEngineering
 };
 const scenes=new Map();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');

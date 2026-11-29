@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>AI Engineering Lab · IMON.world</title>
-  <meta name="description" content="The engineering bench. Fine-tune a model, orchestrate the pipeline, serve it behind an API and put an agent loop on top.">
-  <link rel="canonical" href="https://imon.com.bd/ai-engineering.html">
+  <title>LLM Engineering Lab · IMON.world</title>
+  <meta name="description" content="The application bench. Call the Claude API, build the retrieval layer and write an agent loop that terminates.">
+  <link rel="canonical" href="https://imon.com.bd/llm-engineering.html">
   <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="studio.css">
@@ -18,7 +18,7 @@
   <script type="module" src="mastery.js"></script>
   <script type="module" src="course-quiz.js"></script>
 </head>
-<body class="lab-page track-page" data-track="ai-engineering">
+<body class="lab-page track-page" data-track="llm-engineering">
 <a class="lab-skip" href="#lab-work">Skip to the workbench</a>
 
 <header class="lab-topbar">
@@ -27,11 +27,11 @@
     <span class="lab-brand-text" data-wordmark>IMON.WORLD</span>
   </a>
   <nav class="lab-topnav" aria-label="Learning">
-    <a href="syllabus.html">Syllabus</a>
     <a href="./#learn">All labs</a>
     <a href="courses.html">Course catalog</a>
+    <a href="syllabus.html#llm-engineering">Syllabus</a>
     <a href="progress.html">My progress</a>
-    <a data-track-exam data-track-exam-key="ai-engineering" href="exams/?track=ai-engineering">Practical exam</a>
+    <a data-track-exam data-track-exam-key="llm-engineering" href="exams/?track=llm-engineering">Practical exam</a>
   </nav>
   <button class="studio-control" type="button" data-lab-sound aria-pressed="false">Sound off</button>
   <p class="lab-xp nes-pixel-badge"><span aria-hidden="true">★</span> <span data-lab-xp>0 XP</span></p>
@@ -58,8 +58,7 @@
         <p class="lab-lead" data-lab-brief></p>
         <p class="lab-source" data-track-source hidden></p>
         <p class="lab-credit" data-track-credit hidden></p>
-        <details class="lab-syllabus"><summary>Course syllabus</summary><div class="lab-syllabus-panel" data-lab-syllabus></div></details>
-        <nav class="track-switch" aria-label="Learning tracks" data-track-switch="ai-engineering"><a href="lab.html">Code</a><a href="ai-lab.html">AI</a><a href="ai-engineering.html" aria-current="page">AI Engineering</a><a href="circuits.html">Circuits</a><a href="systems.html">Systems</a><a href="networking.html">Networking</a><a href="support.html">Device Support</a><a href="sql.html">SQL</a><a href="typescript.html">TypeScript</a><a href="node.html">Node.js</a><a href="react.html">React</a><a href="django.html">Django</a><a href="devops.html">DevOps</a><a href="python.html">Python</a><a href="mobile.html">Mobile</a><a href="php.html">PHP</a><a href="java.html">Java</a><a href="c.html">C & C++</a><a href="frontend.html">Frontend</a><a href="tooling.html">Tooling</a><a href="linux.html">Linux</a><a href="cloudflare.html">Cloudflare</a><a href="data-engineering.html">Data Engineering</a><a href="cloud.html">Cloud</a><a href="kubernetes.html">Kubernetes</a><a href="security.html">Security</a><a href="exams/?track=ai-engineering">Practical exam →</a></nav>
+        <nav class="track-switch" aria-label="Learning tracks" data-track-switch="llm-engineering"><a href="lab.html">Code</a><a href="ai-lab.html">AI</a><a href="ml-engineering.html">ML Engineering</a><a href="llm-engineering.html" aria-current="page">LLM Engineering</a><a href="circuits.html">Circuits</a><a href="systems.html">Systems</a><a href="networking.html">Networking</a><a href="support.html">Device Support</a><a href="sql.html">SQL</a><a href="typescript.html">TypeScript</a><a href="node.html">Node.js</a><a href="react.html">React</a><a href="django.html">Django</a><a href="devops.html">DevOps</a><a href="python.html">Python</a><a href="mobile.html">Mobile</a><a href="php.html">PHP</a><a href="java.html">Java</a><a href="c.html">C & C++</a><a href="frontend.html">Frontend</a><a href="tooling.html">Tooling</a><a href="linux.html">Linux</a><a href="cloudflare.html">Cloudflare</a><a href="data-engineering.html">Data Engineering</a><a href="cloud.html">Cloud</a><a href="kubernetes.html">Kubernetes</a><a href="security.html">Security</a><a href="exams/?track=llm-engineering">Practical exam →</a></nav>
         <div class="course-lock-host" data-lab-lock hidden></div>
         <details class="study-chapter">
           <summary>Study this chapter</summary>
@@ -86,7 +85,7 @@
   <section class="lab-work" id="lab-work" aria-label="Workbench">
     <div class="lab-work-top">
       <div class="lab-tabs" role="tablist" aria-label="File" data-lab-tabs>
-        <button type="button" role="tab" class="lab-tab" data-lab-tab="js" aria-selected="true" tabindex="0">train.py</button>
+        <button type="button" role="tab" class="lab-tab" data-lab-tab="js" aria-selected="true" tabindex="0">agent.py</button>
       </div>
       <div class="lab-actions">
         <button type="button" class="nes-button nes-button-blue lab-run" data-lab-run><span>Run</span></button>
@@ -97,7 +96,7 @@
       </div>
     </div>
     <div class="lab-editor-pane">
-      <label class="lab-editor-label" for="lab-editor" data-lab-editor-label>train.py</label>
+      <label class="lab-editor-label" for="lab-editor" data-lab-editor-label>agent.py</label>
       <textarea id="lab-editor" class="lab-editor" data-lab-editor spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off"></textarea>
     </div>
 
@@ -122,7 +121,7 @@
   </section>
 </main>
 
-<dialog class="lesson-dialog quiz-dialog" id="course-quiz" data-course-quiz="ai-engineering" aria-labelledby="quiz-heading">
+<dialog class="lesson-dialog quiz-dialog" id="course-quiz" data-course-quiz="llm-engineering" aria-labelledby="quiz-heading">
   <div class="quiz-top"><h2 id="quiz-heading">Course quiz</h2><button class="studio-control" type="button" data-close-quiz>Close</button></div>
   <p data-score></p><fieldset><legend tabindex="-1"></legend><div data-choices></div></fieldset>
   <p role="status" aria-live="polite" class="quiz-feedback"></p>
@@ -133,7 +132,7 @@
   // The page is one template for every language track. The URL says which
   // track it is, and the script fills in the rest.
   (function () {
-    var track = 'ai-engineering';
+    var track = 'llm-engineering';
     document.documentElement.setAttribute('data-track', track);
     var exam = document.querySelector('[data-track-exam]');
     if (exam) exam.href = 'exams/?track=' + exam.dataset.trackExamKey;

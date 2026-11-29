@@ -119,11 +119,14 @@ const trackModules = {
     ['Working with code', ['Tooling · Regular expressions'], ['Tooling · Testing', 'bashTesting']],
     ['Advanced', ['Tooling · Pipelines']]
   ],
-  'ai-engineering': [
+  'ml-engineering': [
     ['Training a model', ['AI engineering', 'AI engineering · Minitorch Labs']],
-    ['The MLOps pipeline', ['MLOps', 'MLOps · Airflow Labs', 'MLOps · Data Engineering'], ['MLOps · Docker For MlOps', 'MLOps · Docker and Containerization'], ['MLOps · MLOps Deployment Strategies', 'MLOps · MLflow Labs', 'LLMOps']],
-    ['Retrieval and the Claude API', ['Embeddings', 'Claude'], ['Claude Code', 'Claude architecture']],
-    ['Agents', ['Agents']]
+    ['The MLOps pipeline', ['MLOps', 'MLOps · Airflow Labs', 'MLOps · Data Engineering'], ['MLOps · Docker For MlOps', 'MLOps · Docker and Containerization'], ['MLOps · MLOps Deployment Strategies', 'MLOps · MLflow Labs']]
+  ],
+  'llm-engineering': [
+    ['The Claude API', ['LLMOps', 'Claude']],
+    ['Retrieval and the Claude API', ['Embeddings'], ['Claude architecture']],
+    ['Agents', ['Claude Code', 'Agents']]
   ],
   cloudflare: [
     ['The edge runtime', ['Cloudflare · Workers', 'Cloudflare · Configuration'], ['Cloudflare · Wrangler']],

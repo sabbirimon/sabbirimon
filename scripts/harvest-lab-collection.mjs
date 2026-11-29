@@ -115,17 +115,18 @@ const CATEGORIES = {
   'CN Fundamentals': { track: 'networking', prefix: 'cnetwork', course: 'Networking · The protocol stack' },
   'Dynamic BGP VPN with IPsec': { track: 'networking', prefix: 'bgpipsec', course: 'Networking · Routing' },
 
-  // AI and machine learning
-  'AI-Engineering': { track: 'ai', prefix: 'aieng', course: 'AI engineering' },
-  'MLOps Lab': { track: 'ai', prefix: 'mlops', course: 'MLOps' },
-  'MLOps-e2e': { track: 'ai', prefix: 'mlopse2e', course: 'MLOps' },
-  'LLMOps Labs': { track: 'ai', prefix: 'llmops', course: 'LLMOps' },
-  'Field_Nation_mlops_embedding_Labs': { track: 'ai', prefix: 'embeddings', course: 'Embeddings' },
-  'Claude Labs': { track: 'ai', prefix: 'claude', course: 'Claude' },
-  'Claude Code Labs': { track: 'ai', prefix: 'claudecode', course: 'Claude Code' },
-  'Claude Certified Architect Labs': { track: 'ai', prefix: 'claudearch', course: 'Claude architecture' },
-  'Harness Agent Labs': { track: 'ai', prefix: 'harnessagent', course: 'Agents' },
-  'Tensorcode Labs': { track: 'ai', prefix: 'tensorcode', course: 'Agents' },
+  // AI and machine learning. The training half belongs to the ML bench
+  // and the application half to the LLM bench.
+  'AI-Engineering': { track: 'ml-engineering', prefix: 'aieng', course: 'AI engineering' },
+  'MLOps Lab': { track: 'ml-engineering', prefix: 'mlops', course: 'MLOps' },
+  'MLOps-e2e': { track: 'ml-engineering', prefix: 'mlopse2e', course: 'MLOps' },
+  'LLMOps Labs': { track: 'llm-engineering', prefix: 'llmops', course: 'LLMOps' },
+  'Field_Nation_mlops_embedding_Labs': { track: 'llm-engineering', prefix: 'embeddings', course: 'Embeddings' },
+  'Claude Labs': { track: 'llm-engineering', prefix: 'claude', course: 'Claude' },
+  'Claude Code Labs': { track: 'llm-engineering', prefix: 'claudecode', course: 'Claude Code' },
+  'Claude Certified Architect Labs': { track: 'llm-engineering', prefix: 'claudearch', course: 'Claude architecture' },
+  'Harness Agent Labs': { track: 'llm-engineering', prefix: 'harnessagent', course: 'Agents' },
+  'Tensorcode Labs': { track: 'llm-engineering', prefix: 'tensorcode', course: 'Agents' },
 
   // System design
   'System Design Labs': { track: 'devops', prefix: 'sysdesign', course: 'System design' },

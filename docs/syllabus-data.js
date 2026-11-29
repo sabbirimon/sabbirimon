@@ -64,20 +64,36 @@ export const SYLLABUS_NOTES = {
     ]
   },
 
-  'ai-engineering': {
+  'ml-engineering': {
     level: 'Intermediate',
-    hours: { 'Training a model': 14, 'The MLOps pipeline': 30, 'Retrieval and the Claude API': 20, 'Agents': 8 },
+    hours: { 'Training a model': 18, 'The MLOps pipeline': 22 },
     prerequisites: [
       'Python, and enough of it to write a class and read a traceback.',
       'Some machine learning — you should know what a training loop and a gradient are.',
       'Docker basics help, but the container labs teach what they need.'
     ],
-    outcome: 'You can train a model, put it behind an API, watch it in production, and know when to reach for retrieval, an agent, or neither.',
-    assessment: 'Each lab is checked in the browser against the shape of the code the task needs. The module quizzes close each part, and the practical exam asks you to take a model to production and say what you would monitor.',
+    outcome: 'You can train a model, orchestrate the pipeline that trains it, put it behind a service, and keep track of every run you have ever done.',
+    assessment: 'Each lab is checked in the browser against the shape of the code the task needs. The module quizzes close each part, and the practical exam asks you to take a tuned model to production and say what you would monitor.',
     materials: [
       { name: 'PyTorch tutorials', note: 'The tensor and autograd labs are written against these.' },
-      { name: 'MLflow and Airflow documentation', note: 'The two tools the pipeline modules use most.' },
-      { name: 'Anthropic documentation', note: 'The Claude API, the SDK and the tool-use reference.' }
+      { name: 'MLflow and Airflow documentation', note: 'The two tools the pipeline modules use most.' }
+    ]
+  },
+
+  'llm-engineering': {
+    level: 'Intermediate',
+    hours: { 'The Claude API': 14, 'Retrieval and the Claude API': 14, 'Agents': 10 },
+    prerequisites: [
+      'Python, and enough of it to write a class and read a traceback.',
+      'An API key for the Anthropic API. The labs that call Claude need one; the rest do not.',
+      'No machine learning background. The course starts from a single API call and builds up.'
+    ],
+    outcome: 'You can build applications on top of a large language model — retrieval, tool use and agent loops — and know when a prompt, a retrieval step or an agent is the right answer.',
+    assessment: 'Each lab is checked in the browser against the shape of the code the task needs. The module quizzes close each part, and the practical exam asks you to ground an answer in retrieved documents and bound an agent loop.',
+    materials: [
+      { name: 'Anthropic documentation', note: 'The Claude API, the SDK, the tool-use reference and the prompting guide.' },
+      { name: 'Chroma documentation', note: 'The vector store the retrieval labs use.' },
+      { name: 'Claude Code documentation', note: 'The coding agent whose anatomy the agent labs rebuild by hand.' }
     ]
   },
 

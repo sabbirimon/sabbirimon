@@ -25,9 +25,14 @@
           "count": 266
         },
         {
-          "id": "ai-engineering",
-          "title": "AI Engineering Lab",
-          "count": 211
+          "id": "ml-engineering",
+          "title": "ML Engineering Lab",
+          "count": 115
+        },
+        {
+          "id": "llm-engineering",
+          "title": "LLM Engineering Lab",
+          "count": 96
         },
         {
           "id": "networking",

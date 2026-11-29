@@ -1,0 +1,3110 @@
+{
+  "track": "llm-engineering",
+  "exercises": [
+    {
+      "id": "llmops-001-introduction-to-llm-observability-with-l",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "This hands on lab introduces you to the world of observability of LLM Applications with Langfuse, where an engineer can continuously monitor, trace, and debug problems not only while building but also using it in real time.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction to LLM Observability with Langfuse\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "--version",
+        "venv/bin/activate",
+        "langfuse.openai",
+        "openai.chat.completions.create",
+        "trace.py",
+        "trace-stream.py"
+      ],
+      "mustMatch": [
+        "docker\\s+--version",
+        "docker\\s+compose\\s+version",
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+-y\\s+python3-venv"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "docker\\s+--version": "the command that does the task",
+        "docker\\s+compose\\s+version": "the command that does the task",
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+-y\\s+python3-venv": "the command that does the task"
+      },
+      "title": "Introduction to LLM observability with l"
+    },
+    {
+      "id": "llmops-002-langfuse-prompt-management-and-cost-hand",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "This lab teaches prompt management for Large Language Models (LLMs) using Langfuse. You will learn how to create, version, test, and optimize prompts in production systems.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Langfuse Prompt Management and Cost Handling\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "venv/bin/activate",
+        "prompt_creation.py",
+        "label=\"production\"",
+        "langfuse.trace.generation",
+        "client.chat.completions.create",
+        "link_traces.py"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+update",
+        "sudo\\s+apt\\s+install\\s+-y\\s+python3-venv",
+        "python3\\s+-m\\s+venv\\s+venv"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "sudo\\s+apt\\s+update": "the command that does the task",
+        "sudo\\s+apt\\s+install\\s+-y\\s+python3-venv": "the command that does the task",
+        "python3\\s+-m\\s+venv\\s+venv": "the command that does the task"
+      },
+      "title": "Langfuse prompt management and cost hand"
+    },
+    {
+      "id": "llmops-003-llm-evaluation-methods-with-langfuse",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "This lab teaches the fundamentals of LLM evaluation using Langfuse, an open-source observability platform. You will learn three distinct evaluation methods: basic response tracking, LLM-as-a-judge scoring, and full evaluation pipelines with routing logic.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# LLM Evaluation Methods with Langfuse\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "venv/bin/activate",
+        "langfuse.start_as_current_observation",
+        "client.chat.completions.create",
+        "response.choices0.message.content",
+        "judge.py",
+        "LANGFUSE_HOST"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+python3-venv",
+        "cd\\s+llm-evaluation",
+        "python3\\s+-m\\s+venv\\s+venv"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+python3-venv": "the command that does the task",
+        "cd\\s+llm-evaluation": "the command that does the task",
+        "python3\\s+-m\\s+venv\\s+venv": "the command that does the task"
+      },
+      "title": "LLM evaluation methods with langfuse"
+    },
+    {
+      "id": "llmops-004-langfuse-experiments-building-and-evalua",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "This lab teaches how to use Langfuse's experiment framework to systematically test and evaluate LLM applications. You will create datasets, run controlled experiments with scoring, and version your evaluation data for reproducible testing.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Langfuse Experiments: Building and Evaluating LLM Applications\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "venv/bin/activate",
+        "langfuse.create_dataset",
+        "create_dataset.py",
+        "items-adding.py",
+        "langfuse.create_dataset_item",
+        "add_items.py"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+python3-venv",
+        "cd\\s+llm-evaluation",
+        "python3\\s+-m\\s+venv\\s+venv"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+python3-venv": "the command that does the task",
+        "cd\\s+llm-evaluation": "the command that does the task",
+        "python3\\s+-m\\s+venv\\s+venv": "the command that does the task"
+      },
+      "title": "Langfuse Experiments: Building and Evaluating"
+    },
+    {
+      "id": "llmops-005-introduction-to-rag-and-document-loaders",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "This lab introduces Retrieval-Augmented Generation (RAG), a powerful architecture that combines large language models with external knowledge bases. You will learn the fundamental concepts of RAG and implement document loaders to ingest various data sources into your application.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction to RAG and Document Loaders\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "langchain_core.documents",
+        "langchain_community.document_loaders",
+        "loader.load",
+        "loader.lazy_load",
+        "CSVLoaderfile_path=\"path-to-your-csv\"",
+        "encoding=\"utf-8\""
+      ],
+      "mustMatch": [
+        "pip\\s+install\\s+langchain\\s+langchain-community\\s+langchain-huggingface\\s+beautifulsoup4\\s+python-dotenv\\s+pypdf",
+        "mkdir\\s+-p\\s+document_loaders",
+        "cd\\s+document_loaders"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "pip\\s+install\\s+langchain\\s+langchain-community\\s+langchain-huggingface\\s+beautifulsoup4\\s+python-dotenv\\s+pypdf": "the command that does the task",
+        "mkdir\\s+-p\\s+document_loaders": "the command that does the task",
+        "cd\\s+document_loaders": "the command that does the task"
+      },
+      "title": "Introduction to RAG and document loaders"
+    },
+    {
+      "id": "llmops-006-text-splitting",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "This lab covers text splitting, the second critical stage of the RAG pipeline. After loading documents, you must divide them into smaller chunks that can be embedded and searched effectively. The way you split text directly impacts retrieval quality and downstream application performance.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Text Splitting\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "splitter.split_texttext",
+        "default_splitter.split_texttext",
+        "custom_splitter.split_texttext",
+        "langchain_community.document_loaders",
+        "encoding=\"utf-8\"",
+        "loader.load"
+      ],
+      "mustMatch": [
+        "pip\\s+install\\s+langchain-text-splitters\\s+langchain-experimental\\s+langchain-huggingface",
+        "from\\s+langchain_text_splitters\\s+import\\s+CharacterTextSplitter",
+        "text\\s+=\\s+\"\"\"Climate\\s+change\\s+refers\\s+to\\s+long-term\\s+shifts\\s+in\\s+temperatures\\s+and\\s+weather\\s+patterns\\."
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "pip\\s+install\\s+langchain-text-splitters\\s+langchain-experimental\\s+langchain-huggingface": "the command that does the task",
+        "from\\s+langchain_text_splitters\\s+import\\s+CharacterTextSplitter": "the command that does the task",
+        "text\\s+=\\s+\"\"\"Climate\\s+change\\s+refers\\s+to\\s+long-term\\s+shifts\\s+in\\s+temperatures\\s+and\\s+weather\\s+patterns\\.": "the command that does the task"
+      },
+      "title": "Text splitting"
+    },
+    {
+      "id": "llmops-007-lab-3-vector-stores",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "This lab covers vector stores, the third critical stage of the RAG pipeline. After splitting text into chunks, you must convert those chunks into vector embeddings and store them in a database optimized for similarity search. Vector stores enable fast, semantic retrieval of relevant documents based on query similarity.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Lab 3: Vector Stores\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "OllamaEmbeddingsmodel=\"nomic-embed-text\"",
+        "embeddings.embed_documentstexts",
+        "embeddings.embed_queryquery",
+        "np.linalg.norma",
+        "np.linalg.normb",
+        "key=lambda"
+      ],
+      "mustMatch": [
+        "pip\\s+install\\s+langchain-chroma\\s+langchain-community\\s+faiss-cpu\\s+langchain-chroma\\s+chromadb",
+        "from\\s+langchain_ollama\\s+import\\s+OllamaEmbeddings",
+        "embeddings\\s+=\\s+OllamaEmbeddings\\(model=\"nomic-embed-text\"\\)"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "pip\\s+install\\s+langchain-chroma\\s+langchain-community\\s+faiss-cpu\\s+langchain-chroma\\s+chromadb": "the command that does the task",
+        "from\\s+langchain_ollama\\s+import\\s+OllamaEmbeddings": "the command that does the task",
+        "embeddings\\s+=\\s+OllamaEmbeddings\\(model=\"nomic-embed-text\"\\)": "the command that does the task"
+      },
+      "title": "Lab vector stores"
+    },
+    {
+      "id": "llmops-008-retrieval-the-heart-of-a-rag-system",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "Build the retrieval stage of a RAG system, the step that decides what the model sees. Move in with cd /Users/nakibahmed/workspace/RAG_Techniques/rag-labs, create the environment with python3 -m venv.venv and source.venv/bin/activate, and check python --version reports 3.10 or newer. Install requirements.txt and load documents with langchain_community.document_loaders.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Retrieval — The Heart of a RAG System\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "/Users/nakibahmed/workspace/RAG_Techniques/rag-labs",
+        ".venv/bin/activate",
+        "--version",
+        "requirements.txt",
+        "langchain_community.document_loaders",
+        "langchain_core.documents"
+      ],
+      "mustMatch": [
+        "cd\\s+/Users/nakibahmed/workspace/RAG_Techniques/rag-labs",
+        "source\\s+\\.venv/bin/activate",
+        "python\\s+--version\\s+#\\s+should\\s+report\\s+3\\.10\\+\\s+\\(or\\s+whatever\\s+your\\s+venv\\s+is\\)"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "cd\\s+/Users/nakibahmed/workspace/RAG_Techniques/rag-labs": "the command that does the task",
+        "source\\s+\\.venv/bin/activate": "the command that does the task",
+        "python\\s+--version\\s+#\\s+should\\s+report\\s+3\\.10\\+\\s+\\(or\\s+whatever\\s+your\\s+venv\\s+is\\)": "the command that does the task"
+      },
+      "title": "Retrieval the heart of a RAG system"
+    },
+    {
+      "id": "llmops-009-building-a-simple-rag-pipeline",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "This lab teaches the core mechanics of a Retrieval-Augmented Generation (RAG) system by constructing it from individual components. Rather than presenting a complete script to copy, the lab integrates each piece — document loaders, text splitters, embeddings, vector stores, retrievers, and language models — one chapter at a time. You will encounter fill-in-the-blank exercises, prediction tasks, and deliberate failure experiments.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Building a Simple RAG Pipeline\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "--version",
+        "venv/bin/activate",
+        "--upgrade",
+        "requirements.txt",
+        "langchain_community.document_loaders",
+        "loader.load"
+      ],
+      "mustMatch": [
+        "python3\\s+--version",
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+upgrade\\s+-y",
+        "sudo\\s+apt\\s+install\\s+-y\\s+python3-venv"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "python3\\s+--version": "the command that does the task",
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+upgrade\\s+-y": "the command that does the task",
+        "sudo\\s+apt\\s+install\\s+-y\\s+python3-venv": "the command that does the task"
+      },
+      "title": "Building a simple RAG pipeline"
+    },
+    {
+      "id": "llmops-010-semantic-chunking-advance-chunking-in-ra",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "Standard text splitters chop documents at fixed character counts. This produces chunks that often begin mid-sentence or split a single idea across two chunks. Semantic chunking fixes this by computing embedding distances between consecutive sentences and splitting only at points where the topic actually shifts.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Semantic Chunking: Advance Chunking in RAG\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "venv/bin/activate",
+        "requirements.txt",
+        "../data/xxxxx.pdf",
+        "semantica-chunk/__init__.py",
+        "fitz.openpath",
+        "page.get_text"
+      ],
+      "mustMatch": [
+        "cd\\s+rag-labs",
+        "source\\s+venv/bin/activate",
+        "pip\\s+install\\s+-r\\s+requirements\\.txt"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "cd\\s+rag-labs": "the command that does the task",
+        "source\\s+venv/bin/activate": "the command that does the task",
+        "pip\\s+install\\s+-r\\s+requirements\\.txt": "the command that does the task"
+      },
+      "title": "Semantic chunking advance chunking in character"
+    },
+    {
+      "id": "llmops-011-proposition-chunking-with-langchain",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "Every retrieval system rests on a single question: what is the atomic unit of knowledge that we index? Most retrieval pipelines index passages of text — arbitrary slices, or semantically coherent slices. This lab uses a different unit: the proposition, a self-contained, atomic fact extracted from the source text by an LLM. By the end of this lab, you will have built a two-stage pipeline that generates, grades, and indexes these propositions, and you will understand why some teams find this design worth the extra cost. Every component you need is defined inside this document; prior labs are not required reading.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Proposition Chunking with LangChain\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "venv/bin/activate",
+        "requirements.txt",
+        "data/sample.txt",
+        "proposition_chunk/__init__.py",
+        "argparse.ArgumentParserdescription=\"Chapter",
+        "parser.parse_args"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+upgrade\\s+-y",
+        "sudo\\s+apt\\s+install\\s+python3-venv\\s+-y",
+        "mkdir\\s+proposition_chunk"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+upgrade\\s+-y": "the command that does the task",
+        "sudo\\s+apt\\s+install\\s+python3-venv\\s+-y": "the command that does the task",
+        "mkdir\\s+proposition_chunk": "the command that does the task"
+      },
+      "title": "Proposition chunking with langchain"
+    },
+    {
+      "id": "llmops-012-contextual-chunk-headers-with-langchain",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "Give every chunk a header saying where it came from, so a retrieved passage carries its own context. Move in with cd rag-labs, activate with source venv/bin/activate, and pip install -U langchain langchain-core langchain-openai langchain-community. Write contextual_chunk_headers/init.py with an argparse.ArgumentParser, read data/sample.txt, stamp each header with time.time.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Contextual Chunk Headers with LangChain\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "venv/bin/activate",
+        "data/sample.txt",
+        "contextual_chunk_headers/__init__.py",
+        "argparse.ArgumentParserdescription=\"Chapter",
+        "parser.parse_args",
+        "time.time"
+      ],
+      "mustMatch": [
+        "cd\\s+rag-labs",
+        "source\\s+venv/bin/activate",
+        "pip\\s+install\\s+-U\\s+langchain\\s+langchain-core\\s+langchain-openai\\s+langchain-community\\s+\\\\"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "cd\\s+rag-labs": "the command that does the task",
+        "source\\s+venv/bin/activate": "the command that does the task",
+        "pip\\s+install\\s+-U\\s+langchain\\s+langchain-core\\s+langchain-openai\\s+langchain-community\\s+\\\\": "the command that does the task"
+      },
+      "title": "Contextual Chunk Headers with LangChain"
+    },
+    {
+      "id": "llmops-013-hierarchical-indices-for-rag-pipeline",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "A flat FAISS index over a long document treats every chunk the same. A query like \"What is the greenhouse effect?\" returns the top-k chunks by cosine similarity — and those chunks can be scattered across the entire document, because the embedding model has no concept of *which page* the chunk came from. When the document is hundreds of pages, a global top-k search is dominated by individual high-similarity chunks from unrelated sections, and the answer the LLM sees is noisy.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Hierarchical Indices for RAG Pipeline\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "venv/bin/activate",
+        "hierarchical_indices/requirements.txt",
+        "hierarchical_indices/data/Roadmap_Gen_AI.pdf",
+        "hierarchical_indices/__init__.py",
+        "langchain_community.document_loaders",
+        "langchain_core.documents"
+      ],
+      "mustMatch": [
+        "cd\\s+rag-labs",
+        "source\\s+venv/bin/activate",
+        "pip\\s+install\\s+-r\\s+hierarchical_indices/requirements\\.txt"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "cd\\s+rag-labs": "the command that does the task",
+        "source\\s+venv/bin/activate": "the command that does the task",
+        "pip\\s+install\\s+-r\\s+hierarchical_indices/requirements\\.txt": "the command that does the task"
+      },
+      "title": "Hierarchical indices for RAG pipeline"
+    },
+    {
+      "id": "llmops-014-query-transformations-for-rag",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "Improve what the retriever looks for by rewriting the query before you search. Activate with source.venv/bin/activate, then pip install -r query_transformations/requirements.txt and write the.env file with cat >.env <<'EOF'. Load the documents with langchain_community.document_loaders and split them with splitter.create_documents(text).",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Query Transformations for RAG\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        ".venv/bin/activate",
+        "query_transformations/requirements.txt",
+        "langchain_community.document_loaders",
+        "langchain_core.documents",
+        "loader.load",
+        "splitter.create_documentstext"
+      ],
+      "mustMatch": [
+        "source\\s+\\.venv/bin/activate",
+        "pip\\s+install\\s+-r\\s+query_transformations/requirements\\.txt",
+        "cat\\s+>\\s+\\.env\\s+<<'EOF'"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "source\\s+\\.venv/bin/activate": "the command that does the task",
+        "pip\\s+install\\s+-r\\s+query_transformations/requirements\\.txt": "the command that does the task",
+        "cat\\s+>\\s+\\.env\\s+<<'EOF'": "the command that does the task"
+      },
+      "title": "Query transformations for RAG"
+    },
+    {
+      "id": "llmops-015-hyde-hypothetical-document-embedding-rag",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "Use HyDE to search with a hypothetical answer rather than the raw question, so the embedding lands near the real text. Prepare the machine with sudo apt update && sudo apt upgrade -y and sudo apt install python3-venv -y, then create the environment with python3 -m venv venv. Copy hyde/requirements.txt and hyde/init.py into place and install.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# HyDE (Hypothetical Document Embedding) RAG\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "venv/bin/activate",
+        "hyde/requirements.txt",
+        "hyde/__init__.py",
+        "langchain_community.document_loaders",
+        "langchain_core.documents",
+        "loader.load"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+upgrade\\s+-y",
+        "sudo\\s+apt\\s+install\\s+python3-venv\\s+-y",
+        "python3\\s+-m\\s+venv\\s+venv"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+upgrade\\s+-y": "the command that does the task",
+        "sudo\\s+apt\\s+install\\s+python3-venv\\s+-y": "the command that does the task",
+        "python3\\s+-m\\s+venv\\s+venv": "the command that does the task"
+      },
+      "title": "Hyde hypothetical document embedding RAG"
+    },
+    {
+      "id": "llmops-016-reranking-in-rag",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "Most RAG pipelines treat retrieval as a one-shot operation: embed the query, find the top-k nearest chunks, hand them to the LLM. That works surprisingly often, and it fails in surprisingly consistent ways. The closest chunk by cosine similarity is not always the chunk that actually answers the question. The embedding model has *flattened* the chunk and the query into the same vector space, and what looked like \"nearest\" turns out to be \"topically similar\" rather than \"answer-bearing.\"",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Reranking in RAG\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        ".venv/bin/activate",
+        "reranking/requirements.txt",
+        "../data/Understanding_Climate_Change.pdf",
+        "reranking/__init__.py",
+        "langchain_community.document_loaders",
+        "langchain_core.documents"
+      ],
+      "mustMatch": [
+        "cd\\s+rag-labs",
+        "source\\s+\\.venv/bin/activate",
+        "pip\\s+install\\s+-r\\s+reranking/requirements\\.txt"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "cd\\s+rag-labs": "the command that does the task",
+        "source\\s+\\.venv/bin/activate": "the command that does the task",
+        "pip\\s+install\\s+-r\\s+reranking/requirements\\.txt": "the command that does the task"
+      },
+      "title": "Reranking in RAG"
+    },
+    {
+      "id": "llmops-017-graph-rag-a-knowledge-graph-on-top-of-yo",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "Layer a knowledge graph over the vector store, so a chunk is retrieved for the concepts it links to and not only its wording. Activate with source.venv/bin/activate and pip install -r graph_rag/requirements.txt. Load documents with langchain_community.document_loaders, set a CHUNK_SIZE, then score each pair with shared, norm_shared and weight.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Graph RAG — A Knowledge Graph on Top of Your Vector Store\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        ".venv/bin/activate",
+        "graph_rag/requirements.txt",
+        "langchain_community.document_loaders",
+        "CHUNK_SIZE",
+        "loader.load",
+        "doc.metadata"
+      ],
+      "mustMatch": [
+        "shared\\s+=\\s+\\|concepts_i\\s+∩\\s+concepts_j\\|\\s+\\(after\\s+lemmatisation\\)",
+        "norm_shared\\s+=\\s+shared\\s+/\\s+max_shared_observed\\s+\\(so\\s+it\\s+lives\\s+in\\s+\\[0,\\s+1\\]\\)",
+        "weight\\s+=\\s+alpha\\s+\\*\\s+cosine_similarity\\(i,\\s+j\\)\\s+\\+\\s+beta\\s+\\*\\s+norm_shared"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "shared\\s+=\\s+\\|concepts_i\\s+∩\\s+concepts_j\\|\\s+\\(after\\s+lemmatisation\\)": "the command that does the task",
+        "norm_shared\\s+=\\s+shared\\s+/\\s+max_shared_observed\\s+\\(so\\s+it\\s+lives\\s+in\\s+\\[0,\\s+1\\]\\)": "the command that does the task",
+        "weight\\s+=\\s+alpha\\s+\\*\\s+cosine_similarity\\(i,\\s+j\\)\\s+\\+\\s+beta\\s+\\*\\s+norm_shared": "the command that does the task"
+      },
+      "title": "Graph RAG a knowledge graph on top of yo"
+    },
+    {
+      "id": "llmops-018-corrective-rag-crag-a-self-grading-retri",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "Build a self-grading retriever that spots a weak retrieval and falls back to the web, instead of quoting a bad passage confidently. Move in with cd rag-labs, create the environment with python3 -m venv.venv and source.venv/bin/activate. Copy crag/requirements.txt and crag/.env.example to crag/.env and set OPENAI_BASE.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Corrective RAG (CRAG) — A Self-Grading Retriever with Web Fallback\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        ".venv/bin/activate",
+        "crag/requirements.txt",
+        "OPENAI_API_KEY=sk-...",
+        "OPENAI_API_KEY=your",
+        "OPENAI_BASE=https://api.minimax.chat/v1",
+        "crag/.env.example"
+      ],
+      "mustMatch": [
+        "cd\\s+rag-labs",
+        "python3\\s+-m\\s+venv\\s+\\.venv",
+        "source\\s+\\.venv/bin/activate"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "cd\\s+rag-labs": "the command that does the task",
+        "python3\\s+-m\\s+venv\\s+\\.venv": "the command that does the task",
+        "source\\s+\\.venv/bin/activate": "the command that does the task"
+      },
+      "title": "Corrective RAG (CRAG): A Self-Grading Retriever"
+    },
+    {
+      "id": "llmops-019-self-rag-self-reflective-rag-five-llm-as",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "Build Self-RAG, where a single LLM acts as five different judges over its own answer. Activate with source.venv/bin/activate and pip install -r self_rag/requirements.txt. Copy self_rag/.env.example to self_rag/.env, set OPENAI_BASE=https://api.minimax.chat/v1, and score the five verdicts so the best one wins with best = max(...).",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Self-RAG (Self-Reflective RAG) — Five LLM-as-Judge Steps\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        ".venv/bin/activate",
+        "self_rag/requirements.txt",
+        "self_rag/.env.example",
+        "OPENAI_API_KEY=sk-...",
+        "OPENAI_API_KEY=your",
+        "OPENAI_BASE=https://api.minimax.chat/v1"
+      ],
+      "mustMatch": [
+        "best\\s+=\\s+max\\(",
+        "source\\s+\\.venv/bin/activate",
+        "pip\\s+install\\s+-r\\s+self_rag/requirements\\.txt"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "best\\s+=\\s+max\\(": "the command that does the task",
+        "source\\s+\\.venv/bin/activate": "the command that does the task",
+        "pip\\s+install\\s+-r\\s+self_rag/requirements\\.txt": "the command that does the task"
+      },
+      "title": "Self RAG self reflective RAG five LLM as"
+    },
+    {
+      "id": "llmops-020-rag-with-a-feedback-loop",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "Close the loop so past user feedback biases what the retriever returns next. Make the directory with mkdir feedback_loop && cd feedback_loop, activate with source.venv/bin/activate, and pip install -r requirements.txt. Copy feedback_loop/.env.example to feedback_loop/.env, and write env_loader.py so the key is read with os.getenv(k).",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# RAG with a Feedback Loop\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        ".venv/bin/activate",
+        "requirements.txt",
+        "feedback_loop/.env.example",
+        "feedback_loop/.env",
+        "os.getenvk",
+        "env_loader.py"
+      ],
+      "mustMatch": [
+        "mkdir\\s+feedback_loop\\s+&&\\s+cd\\s+feedback_loop",
+        "source\\s+\\.venv/bin/activate",
+        "pip\\s+install\\s+-r\\s+requirements\\.txt"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "mkdir\\s+feedback_loop\\s+&&\\s+cd\\s+feedback_loop": "the command that does the task",
+        "source\\s+\\.venv/bin/activate": "the command that does the task",
+        "pip\\s+install\\s+-r\\s+requirements\\.txt": "the command that does the task"
+      },
+      "title": "RAG with a feedback loop"
+    },
+    {
+      "id": "llmops-021-agentic-rag",
+      "language": "bash",
+      "chapter": "LLMOps",
+      "xp": 20,
+      "brief": "Build an agentic RAG system that handles multi-turn context, query expansion and query decomposition, rather than one fixed retrieval per question. Move in with cd /Users/nakibahmed/workspace/RAG_Techniques/rag-labs, create the environment with python3 -m venv.venv and source.venv/bin/activate, then pip install -r agentic_rag/requirements.txt and copy agentic_rag/.env.example to agentic_rag/.env.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Agentic RAG\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "/Users/nakibahmed/workspace/RAG_Techniques/rag-labs",
+        ".venv/bin/activate",
+        "agentic_rag/requirements.txt",
+        "agentic_rag/.env.example",
+        "agentic_rag/.env",
+        "langchain_community.document_loaders"
+      ],
+      "mustMatch": [
+        "cd\\s+/Users/nakibahmed/workspace/RAG_Techniques/rag-labs",
+        "source\\s+\\.venv/bin/activate",
+        "pip\\s+install\\s+-r\\s+agentic_rag/requirements\\.txt"
+      ],
+      "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
+      "source": "imon-labs#llmops-labs",
+      "says": {
+        "cd\\s+/Users/nakibahmed/workspace/RAG_Techniques/rag-labs": "the command that does the task",
+        "source\\s+\\.venv/bin/activate": "the command that does the task",
+        "pip\\s+install\\s+-r\\s+agentic_rag/requirements\\.txt": "the command that does the task"
+      },
+      "title": "Agentic RAG"
+    },
+    {
+      "id": "embeddings-001-deploying-qdrant-server-on-aws",
+      "language": "bash",
+      "chapter": "Embeddings",
+      "xp": 20,
+      "brief": "Qdrant is a vector database that allows you to store and query vectors. It is a distributed system that can be scaled horizontally. In this lab, we will deploy the Qdrant server on AWS EC2 instance using Terraform. We will also use Docker to run the Qdrant server.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Deploying Qdrant Server on AWS\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "main.tf",
+        "setup.sh",
+        "tls_private_key.ssh_key.public_key_openssh",
+        "tls_private_key.ssh_key.private_key_pem",
+        "aws_vpc.my_vpc.id",
+        "aws_internet_gateway.igw.id"
+      ],
+      "mustMatch": [
+        "aws\\s+configure",
+        "mkdir\\s+terraform-infra",
+        "cd\\s+terraform-infra"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Field_Nation_mlops_embedding_Labs",
+      "source": "imon-labs#field-nation-mlops-embedding-labs",
+      "says": {
+        "aws\\s+configure": "the command that does the task",
+        "mkdir\\s+terraform-infra": "the command that does the task",
+        "cd\\s+terraform-infra": "the command that does the task"
+      },
+      "title": "Deploying qdrant server on AWS"
+    },
+    {
+      "id": "embeddings-002-embedding-generation-pipeline",
+      "language": "bash",
+      "chapter": "Embeddings",
+      "xp": 20,
+      "brief": "The goal of the Embedding Generation Pipeline is to automatically transform raw text data into high-quality vector embeddings using a transformer model. These embeddings can then be used for tasks such as semantic search, clustering, recommendation systems, or downstream ML/NLP tasks.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Embedding Generation Pipeline\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "terraform/main.tf",
+        "terraform/variables.tf",
+        "terraform/outputs.tf",
+        "terraform/user_data_embedding.sh",
+        "terraform/user_data_qdrant.sh",
+        "lambda/s3_event_handler_template.py"
+      ],
+      "mustMatch": [
+        "aws\\s+configure",
+        "mkdir\\s+embedding-pipeline-lab",
+        "cd\\s+embedding-pipeline-lab"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Field_Nation_mlops_embedding_Labs",
+      "source": "imon-labs#field-nation-mlops-embedding-labs",
+      "says": {
+        "aws\\s+configure": "the command that does the task",
+        "mkdir\\s+embedding-pipeline-lab": "the command that does the task",
+        "cd\\s+embedding-pipeline-lab": "the command that does the task"
+      },
+      "title": "Embedding generation pipeline"
+    },
+    {
+      "id": "embeddings-003-embedding-generation-pipeline-with-searc",
+      "language": "bash",
+      "chapter": "Embeddings",
+      "xp": 20,
+      "brief": "The goal of the Embedding Generation Pipeline is to automatically transform raw text data into high-quality vector embeddings using a transformer model. These embeddings can then be used for tasks such as semantic search, clustering, recommendation systems, or downstream ML/NLP tasks.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Embedding Generation Pipeline with Search API\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "terraform/main.tf",
+        "terraform/variables.tf",
+        "terraform/outputs.tf",
+        "terraform/user_data_embedding.sh",
+        "terraform/user_data_qdrant.sh",
+        "terraform/nginx_configuration.sh"
+      ],
+      "mustMatch": [
+        "aws\\s+configure",
+        "mkdir\\s+embedding-pipeline-lab",
+        "cd\\s+embedding-pipeline-lab"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Field_Nation_mlops_embedding_Labs",
+      "source": "imon-labs#field-nation-mlops-embedding-labs",
+      "says": {
+        "aws\\s+configure": "the command that does the task",
+        "mkdir\\s+embedding-pipeline-lab": "the command that does the task",
+        "cd\\s+embedding-pipeline-lab": "the command that does the task"
+      },
+      "title": "Embedding generation pipeline with search"
+    },
+    {
+      "id": "embeddings-004-embedding-generation-pipeline-in-k3s",
+      "language": "bash",
+      "chapter": "Embeddings",
+      "xp": 20,
+      "brief": "The goal of the Embedding Generation Pipeline is to automatically transform raw text data into high-quality vector embeddings using a transformer model and store it in a vector database both are deployed on K3s cluster in AWS. These embeddings can then be used for tasks such as semantic search, clustering, recommendation systems, or downstream ML/NLP tasks.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Embedding Generation Pipeline in K3s\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "embedding-k3s-pipeline/terraform/main.tf",
+        "embedding-k3s-pipeline/lambda/s3_event_handler_template.py",
+        "var.aws_region",
+        "local.key_name",
+        "tls_private_key.ssh_key.public_key_openssh",
+        "tls_private_key.ssh_key.private_key_pem"
+      ],
+      "mustMatch": [
+        "aws\\s+configure",
+        "mkdir\\s+-p\\s+embedding-k3s-pipeline/\\{terraform,lambda\\}\\s+&&\\s+\\\\",
+        "touch\\s+embedding-k3s-pipeline/terraform/main\\.tf\\s+\\\\"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Field_Nation_mlops_embedding_Labs",
+      "source": "imon-labs#field-nation-mlops-embedding-labs",
+      "says": {
+        "aws\\s+configure": "the command that does the task",
+        "mkdir\\s+-p\\s+embedding-k3s-pipeline/\\{terraform,lambda\\}\\s+&&\\s+\\\\": "the command that does the task",
+        "touch\\s+embedding-k3s-pipeline/terraform/main\\.tf\\s+\\\\": "the command that does the task"
+      },
+      "title": "Embedding generation pipeline in k3s"
+    },
+    {
+      "id": "embeddings-005-embedding-generation-pipeline-in-k3s-wit",
+      "language": "bash",
+      "chapter": "Embeddings",
+      "xp": 20,
+      "brief": "The goal of the Embedding Generation Pipeline is to automatically transform raw text data into high-quality vector embeddings using a transformer model and store it in a vector database both are deployed on K3s cluster in AWS. These embeddings can then be used for tasks such as semantic search, clustering, recommendation systems, or downstream ML/NLP tasks.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Embedding Generation Pipeline in K3s with Search API\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "embedding-k3s-pipeline/terraform/main.tf",
+        "embedding-k3s-pipeline/lambda/s3_event_handler_template.py",
+        "var.aws_region",
+        "local.key_name",
+        "tls_private_key.ssh_key.public_key_openssh",
+        "tls_private_key.ssh_key.private_key_pem"
+      ],
+      "mustMatch": [
+        "aws\\s+configure",
+        "mkdir\\s+-p\\s+embedding-k3s-pipeline/\\{terraform,lambda\\}\\s+&&\\s+\\\\",
+        "touch\\s+embedding-k3s-pipeline/terraform/main\\.tf\\s+\\\\"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Field_Nation_mlops_embedding_Labs",
+      "source": "imon-labs#field-nation-mlops-embedding-labs",
+      "says": {
+        "aws\\s+configure": "the command that does the task",
+        "mkdir\\s+-p\\s+embedding-k3s-pipeline/\\{terraform,lambda\\}\\s+&&\\s+\\\\": "the command that does the task",
+        "touch\\s+embedding-k3s-pipeline/terraform/main\\.tf\\s+\\\\": "the command that does the task"
+      },
+      "title": "Embedding generation pipeline in k3s wit"
+    },
+    {
+      "id": "embeddings-006-deploying-opensearch-on-an-aws-ec2-insta",
+      "language": "bash",
+      "chapter": "Embeddings",
+      "xp": 20,
+      "brief": "Deploy OpenSearch on an AWS EC2 instance with Terraform and Docker. Declare the terraform {} block with its required_providers { and aws = { entries, then wire the stack together: tls_private_key.ssh_key.public_key_openssh, tls_private_key.ssh_key.private_key_pem, aws_vpc.my_vpc.id, aws_internet_gateway.igw.id and aws_subnet.public_subnet.id.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Deploying OpenSearch on an AWS EC2 Instance with Terraform and Docker\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "tls_private_key.ssh_key.public_key_openssh",
+        "tls_private_key.ssh_key.private_key_pem",
+        "aws_vpc.my_vpc.id",
+        "aws_internet_gateway.igw.id",
+        "aws_subnet.public_subnet.id",
+        "aws_route_table.public_rt.id"
+      ],
+      "mustMatch": [
+        "terraform\\s+\\{",
+        "required_providers\\s+\\{",
+        "aws\\s+=\\s+\\{"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Field_Nation_mlops_embedding_Labs",
+      "source": "imon-labs#field-nation-mlops-embedding-labs",
+      "says": {
+        "terraform\\s+\\{": "the command that does the task",
+        "required_providers\\s+\\{": "the command that does the task",
+        "aws\\s+=\\s+\\{": "the command that does the task"
+      },
+      "title": "Deploying opensearch on an AWS EC2 instance"
+    },
+    {
+      "id": "embeddings-007-embedding-generation-pipeline-pgvector",
+      "language": "bash",
+      "chapter": "Embeddings",
+      "xp": 20,
+      "brief": "The goal of the Embedding Generation Pipeline is to automatically transform raw text data into high-quality vector embeddings using a transformer model. These embeddings can then be used for tasks such as semantic search, clustering, recommendation systems, or downstream ML/NLP tasks.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Embedding Generation Pipeline (PGVector)\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "awscliv2.zip",
+        "./aws/install",
+        "terraform/main.tf",
+        "terraform/variables.tf",
+        "terraform/outputs.tf",
+        "terraform/user_data_embedding.sh"
+      ],
+      "mustMatch": [
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+upgrade\\s+-y",
+        "sudo\\s+apt\\s+install\\s+-y\\s+unzip",
+        "curl\\s+\"https://awscli\\.amazonaws\\.com/awscli-exe-linux-x86_64\\.zip\"\\s+-o\\s+\"awscliv2\\.zip\""
+      ],
+      "origin": "Adapted from the IMON Labs collection, Field_Nation_mlops_embedding_Labs",
+      "source": "imon-labs#field-nation-mlops-embedding-labs",
+      "says": {
+        "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+upgrade\\s+-y": "the command that does the task",
+        "sudo\\s+apt\\s+install\\s+-y\\s+unzip": "the command that does the task",
+        "curl\\s+\"https://awscli\\.amazonaws\\.com/awscli-exe-linux-x86_64\\.zip\"\\s+-o\\s+\"awscliv2\\.zip\"": "the command that does the task"
+      },
+      "title": "Embedding generation pipeline pgvector"
+    },
+    {
+      "id": "embeddings-008-embedding-pipeline-with-search-gateway",
+      "language": "bash",
+      "chapter": "Embeddings",
+      "xp": 20,
+      "brief": "In this lab, we will create an embedding pipeline with a search gateway. We will use AWS Lambda to generate embeddings and Qdrant to store and search the embeddings. We will use K3s to orchestrate the system. Then see how search gateway works with the embedding pipeline.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Embedding Pipeline with Search Gateway\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "var.aws_region",
+        "local.key_name",
+        "tls_private_key.ssh_key.public_key_openssh",
+        "tls_private_key.ssh_key.private_key_pem",
+        "aws_vpc.main_vpc.id",
+        "var.availability_zone"
+      ],
+      "mustMatch": [
+        "aws\\s+configure",
+        "mkdir\\s+-p\\s+embedding-containerized-pipeline/\\{terraform,lambda-container\\}",
+        "touch\\s+embedding-containerized-pipeline/terraform/\\{main\\.tf,variables\\.tf,outputs\\.tf,terraform\\.tfvars\\}"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Field_Nation_mlops_embedding_Labs",
+      "source": "imon-labs#field-nation-mlops-embedding-labs",
+      "says": {
+        "aws\\s+configure": "the command that does the task",
+        "mkdir\\s+-p\\s+embedding-containerized-pipeline/\\{terraform,lambda-container\\}": "the command that does the task",
+        "touch\\s+embedding-containerized-pipeline/terraform/\\{main\\.tf,variables\\.tf,outputs\\.tf,terraform\\.tfvars\\}": "the command that does the task"
+      },
+      "title": "Embedding pipeline with search gateway"
+    },
+    {
+      "id": "embeddings-009-embedding-pipeline-in-k3s-with-pgvector-",
+      "language": "bash",
+      "chapter": "Embeddings",
+      "xp": 20,
+      "brief": "In this lab, we will create an embedding pipeline with a search gateway. We will use AWS Lambda to generate embeddings and PostgreSQL with pgvector to store and search the embeddings. We will use K3s to orchestrate the system. Then see how search gateway works with the embedding pipeline.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Embedding Pipeline in K3S with Pgvector and Search Gateway\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "var.aws_region",
+        "local.key_name",
+        "tls_private_key.ssh_key.public_key_openssh",
+        "tls_private_key.ssh_key.private_key_pem",
+        "aws_vpc.main_vpc.id",
+        "var.availability_zone"
+      ],
+      "mustMatch": [
+        "aws\\s+configure",
+        "mkdir\\s+-p\\s+embedding-containerized-pipeline/\\{terraform,lambda-container\\}",
+        "touch\\s+embedding-containerized-pipeline/terraform/\\{main\\.tf,variables\\.tf,outputs\\.tf,terraform\\.tfvars\\}"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Field_Nation_mlops_embedding_Labs",
+      "source": "imon-labs#field-nation-mlops-embedding-labs",
+      "says": {
+        "aws\\s+configure": "the command that does the task",
+        "mkdir\\s+-p\\s+embedding-containerized-pipeline/\\{terraform,lambda-container\\}": "the command that does the task",
+        "touch\\s+embedding-containerized-pipeline/terraform/\\{main\\.tf,variables\\.tf,outputs\\.tf,terraform\\.tfvars\\}": "the command that does the task"
+      },
+      "title": "Embedding pipeline in k3s with pgvector"
+    },
+    {
+      "id": "claude-001-introduction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "It’s your first week at a fast-growing startup, and the engineering team is shifting fully toward AI-assisted development. Claude Code is becoming a standard tool across the workflow, and you’re asked to set it up and get familiar with it on your own machine.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "--version",
+        "--help"
+      ],
+      "mustMatch": [
+        "node\\s+--version",
+        "npm\\s+--version",
+        "npm\\s+install\\s+-g\\s+@anthropic-ai/claude-code"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "node\\s+--version": "the command that does the task",
+        "npm\\s+--version": "the command that does the task",
+        "npm\\s+install\\s+-g\\s+@anthropic-ai/claude-code": "the command that does the task"
+      },
+      "title": "Introduction"
+    },
+    {
+      "id": "claude-002-introduction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "Yesterday you installed and authenticated Claude Code, and the setup was approved by the senior engineer. Today, you’re asked to actually use it in a real workflow.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "README.md",
+        "--output-format"
+      ],
+      "mustMatch": [
+        "mkdir\\s+claude-lab-02\\s+&&\\s+cd\\s+claude-lab-02",
+        "echo\\s+\"#\\s+Claude\\s+Lab\\s+02\\s+Project\"\\s+>\\s+README\\.md",
+        "claude"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+claude-lab-02\\s+&&\\s+cd\\s+claude-lab-02": "the command that does the task",
+        "echo\\s+\"#\\s+Claude\\s+Lab\\s+02\\s+Project\"\\s+>\\s+README\\.md": "the command that does the task",
+        "claude": "the command that does the task"
+      },
+      "title": "Introduction (Part 2)"
+    },
+    {
+      "id": "claude-003-debugging-a-production-outage-mastering-",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "It's 2:47 AM. You're the on-call engineer for ShopFlow, a mid-sized e-commerce platform. PagerDuty just woke you up: checkout requests are failing intermittently, customer support tickets are piling up, and the CEO is already asking for updates. You have a sprawling Python codebase you didn't write, three suspect services, and a deadline of \"fix it now.\" This is exactly the kind of high-pressure, exploratory work where Claude Code shines — but only if you know how to manage its context deliberately.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Debugging a Production Outage: Mastering Session Control & Context\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "checkout/service.py",
+        "inventory.stock",
+        "payments.gateway",
+        "qty=1",
+        "amount=99.99",
+        "inventory/stock.py"
+      ],
+      "mustMatch": [
+        "mkdir\\s+-p\\s+shopflow/\\{checkout,inventory,payments\\}\\s+&&\\s+cd\\s+shopflow",
+        "cat\\s+>\\s+checkout/service\\.py\\s+<<\\s+'EOF'",
+        "from\\s+inventory\\.stock\\s+import\\s+reserve_item"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+-p\\s+shopflow/\\{checkout,inventory,payments\\}\\s+&&\\s+cd\\s+shopflow": "the command that does the task",
+        "cat\\s+>\\s+checkout/service\\.py\\s+<<\\s+'EOF'": "the command that does the task",
+        "from\\s+inventory\\.stock\\s+import\\s+reserve_item": "the command that does the task"
+      },
+      "title": "Debugging a production outage mastering"
+    },
+    {
+      "id": "claude-004-introduction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "You're a tech lead at Finlytics, a fintech startup that just approved Claude Code for the engineering team. The CTO is excited about the productivity gains, but the security team has concerns — and they're right to. Your codebase contains production database migration scripts, deployment automation, and.env files with API keys to payment processors. Last quarter, a contractor accidentally ran a DROP TABLE against staging because a script wasn't gated properly. Nobody wants a repeat — especially not with an AI agent that can execute commands on its own.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "src/api.py",
+        "scripts/migrate.sh",
+        ".claude/settings.json",
+        "--dangerously-skip-permissions",
+        "2/dev/null"
+      ],
+      "mustMatch": [
+        "mkdir\\s+-p\\s+finlytics/\\{src,scripts,config\\}\\s+&&\\s+cd\\s+finlytics",
+        "cat\\s+>\\s+src/api\\.py\\s+<<\\s+'EOF'",
+        "def\\s+get_balance\\(user_id\\):"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+-p\\s+finlytics/\\{src,scripts,config\\}\\s+&&\\s+cd\\s+finlytics": "the command that does the task",
+        "cat\\s+>\\s+src/api\\.py\\s+<<\\s+'EOF'": "the command that does the task",
+        "def\\s+get_balance\\(user_id\\):": "the command that does the task"
+      },
+      "title": "Introduction (Part 3)"
+    },
+    {
+      "id": "claude-005-introdution",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "It’s been a productive week at DataHive after learning the session fundamentals, and now the team is exploring how to automate their daily data pipeline. The workflow involves pulling a vendor CSV every morning, transforming it, and generating a summary report that currently requires manual supervision.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introdution\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "--version",
+        "data/sales.csv",
+        "scripts/task.md",
+        "output/summary.csv",
+        "ANTHROPIC_BASE_URL=\"https://openrouter.ai/api\"",
+        "ANTHROPIC_API_KEY=\"sk-or-...\""
+      ],
+      "mustMatch": [
+        "docker\\s+--version",
+        "docker\\s+info\\s+\\|\\s+head\\s+-20",
+        "mkdir\\s+-p\\s+datahive/\\{data,scripts,output\\}\\s+&&\\s+cd\\s+datahive"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "docker\\s+--version": "the command that does the task",
+        "docker\\s+info\\s+\\|\\s+head\\s+-20": "the command that does the task",
+        "mkdir\\s+-p\\s+datahive/\\{data,scripts,output\\}\\s+&&\\s+cd\\s+datahive": "the command that does the task"
+      },
+      "title": "Automating a daily data pipeline"
+    },
+    {
+      "id": "claude-006-introduction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "You’re a backend engineer at Stackframe, a fintech startup, and Claude Code has become part of your daily workflow. But during a security review, your security lead raises a concern about something fundamental: what happens when an AI tool can execute commands on a machine that holds sensitive credentials like SSH keys, cloud credentials, and environment files.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "app.py",
+        "json.loadf",
+        "config.json",
+        "--version",
+        ".claude/settings.json"
+      ],
+      "mustMatch": [
+        "mkdir\\s+stackframe-api\\s+&&\\s+cd\\s+stackframe-api",
+        "cat\\s+>\\s+app\\.py\\s+<<\\s+'EOF'",
+        "import\\s+os"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+stackframe-api\\s+&&\\s+cd\\s+stackframe-api": "the command that does the task",
+        "cat\\s+>\\s+app\\.py\\s+<<\\s+'EOF'": "the command that does the task",
+        "import\\s+os": "the command that does the task"
+      },
+      "title": "Introduction (Part 4)"
+    },
+    {
+      "id": "claude-007-introduction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "Three weeks into a FastAPI project at Nexus Labs, the engineering team notices the same problem repeating in every Claude Code session. Developers keep rewriting the same project conventions, response formats, and architectural rules before starting any task.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "app/dependencies/database.py",
+        "sqlalchemy.orm",
+        "app.database",
+        "app/routers/users.py",
+        "app.dependencies.database",
+        "TODO"
+      ],
+      "mustMatch": [
+        "mkdir\\s+nexus-api\\s+&&\\s+cd\\s+nexus-api\\s+&&\\s+git\\s+init",
+        "mkdir\\s+-p\\s+app/\\{routers,schemas,dependencies\\}\\s+tests",
+        "cat\\s+>\\s+app/dependencies/database\\.py\\s+<<\\s+'EOF'"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+nexus-api\\s+&&\\s+cd\\s+nexus-api\\s+&&\\s+git\\s+init": "the command that does the task",
+        "mkdir\\s+-p\\s+app/\\{routers,schemas,dependencies\\}\\s+tests": "the command that does the task",
+        "cat\\s+>\\s+app/dependencies/database\\.py\\s+<<\\s+'EOF'": "the command that does the task"
+      },
+      "title": "Introduction (Part 5)"
+    },
+    {
+      "id": "claude-008-introduction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "Two weeks after the Nexus Labs team adopted CLAUDE.md and auto memory, a new problem surfaces. A junior developer named Rehan joins the team. He runs Claude Code, asks it to refactor a route, walks away for coffee, comes back, and gets confused — Claude is acting like it has no idea what was just discussed.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "state.py",
+        "CLAUDE.md"
+      ],
+      "mustMatch": [
+        "mkdir\\s+session-demo\\s+&&\\s+cd\\s+session-demo\\s+&&\\s+git\\s+init",
+        "echo\\s+\"x\\s+=\\s+42\"\\s+>\\s+state\\.py",
+        "claude"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+session-demo\\s+&&\\s+cd\\s+session-demo\\s+&&\\s+git\\s+init": "the command that does the task",
+        "echo\\s+\"x\\s+=\\s+42\"\\s+>\\s+state\\.py": "the command that does the task",
+        "claude": "the command that does the task"
+      },
+      "title": "Introduction (Part 6)"
+    },
+    {
+      "id": "claude-009-introduction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "Three weeks into using Claude Code at Nexus Labs, the team gets a surprise. The monthly API bill arrives and it is three times what anyone expected. Nobody did anything obviously wrong — they just had no mental model of what costs money and how much.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sample.py",
+        "db.queryUser.filterUser.email",
+        "email.first",
+        "Useremail=email,",
+        "password=hash_passwordpassword",
+        "CLAUDE.md"
+      ],
+      "mustMatch": [
+        "mkdir\\s+token-demo\\s+&&\\s+cd\\s+token-demo",
+        "cat\\s+>\\s+sample\\.py\\s+<<\\s+'EOF'",
+        "def\\s+create_user\\(db,\\s+email,\\s+password\\):"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+token-demo\\s+&&\\s+cd\\s+token-demo": "the command that does the task",
+        "cat\\s+>\\s+sample\\.py\\s+<<\\s+'EOF'": "the command that does the task",
+        "def\\s+create_user\\(db,\\s+email,\\s+password\\):": "the command that does the task"
+      },
+      "title": "Introduction (Part 7)"
+    },
+    {
+      "id": "claude-010-introduction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "A week after the hooks enforcement system went live at Vortex Engineering, Nadia assigned you a new problem. The team's CI pipeline was running Claude Code interactively — a developer would open a session, ask Claude to review a PR, read the output, and copy it into a comment. Manually. Every time.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "src/auth.py",
+        "secrets.token_hex16",
+        "hashlib.sha256salt",
+        "password.encode.hexdigest",
+        "secrets.token_hex32",
+        "CLAUDE.md"
+      ],
+      "mustMatch": [
+        "claude\\s+-p\\s+\"What\\s+is\\s+2\\s+\\+\\s+2\\?\"",
+        "mkdir\\s+-p\\s+~/vortex-headless-lab/src",
+        "cd\\s+~/vortex-headless-lab"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "claude\\s+-p\\s+\"What\\s+is\\s+2\\s+\\+\\s+2\\?\"": "the command that does the task",
+        "mkdir\\s+-p\\s+~/vortex-headless-lab/src": "the command that does the task",
+        "cd\\s+~/vortex-headless-lab": "the command that does the task"
+      },
+      "title": "Introduction (Part 8)"
+    },
+    {
+      "id": "claude-011-introduction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "You’ve joined Vortex Engineering as a backend developer, and your first major task is refactoring the authentication system from session-based authentication to JWT. Since the module is connected to middleware, tests, and several other services, even small mistakes can affect large parts of the project.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "app/main.py",
+        "app.routers",
+        "app.middleware.session",
+        "app/routers/auth.py",
+        "app.utils.session",
+        "app/utils/session.py"
+      ],
+      "mustMatch": [
+        "mkdir\\s+vortex-auth\\s+&&\\s+cd\\s+vortex-auth",
+        "git\\s+init",
+        "mkdir\\s+-p\\s+app/\\{routers,middleware,utils\\}\\s+tests"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+vortex-auth\\s+&&\\s+cd\\s+vortex-auth": "the command that does the task",
+        "git\\s+init": "the command that does the task",
+        "mkdir\\s+-p\\s+app/\\{routers,middleware,utils\\}\\s+tests": "the command that does the task"
+      },
+      "title": "Introduction (Part 9)"
+    },
+    {
+      "id": "claude-012-introduction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "Two weeks into Vortex Engineering, the team introduces a new development rule after a large refactor accidentally modified multiple files with incorrect assumptions. From now on, every feature must begin with a proper specification file before any code is generated.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "app/models/user.py",
+        "app.database",
+        "primary_key=True",
+        "unique=True,",
+        "nullable=False",
+        "default=True"
+      ],
+      "mustMatch": [
+        "mkdir\\s+vortex-notifications\\s+&&\\s+cd\\s+vortex-notifications",
+        "git\\s+init",
+        "mkdir\\s+-p\\s+app/\\{models,routers,services,schemas\\}\\s+specs\\s+tests"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+vortex-notifications\\s+&&\\s+cd\\s+vortex-notifications": "the command that does the task",
+        "git\\s+init": "the command that does the task",
+        "mkdir\\s+-p\\s+app/\\{models,routers,services,schemas\\}\\s+specs\\s+tests": "the command that does the task"
+      },
+      "title": "Introduction (Part 10)"
+    },
+    {
+      "id": "claude-013-introduction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "It’s been two weeks since the notification system shipped at Vortex Engineering, but a new issue starts appearing inside the engineering workflow. The same FastAPI endpoint prompt produces different results across different sessions — sometimes ignoring project conventions, sometimes adding unnecessary logic, and sometimes working perfectly.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "app/schemas/user.py",
+        "CLAUDE.md",
+        "httpx.AsyncClient",
+        "prompts/examples.md",
+        "prompts/endpoint_template.md"
+      ],
+      "mustMatch": [
+        "mkdir\\s+vortex-prompts\\s+&&\\s+cd\\s+vortex-prompts",
+        "git\\s+init",
+        "mkdir\\s+-p\\s+app/\\{routers,schemas,services\\}\\s+tests\\s+prompts"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+vortex-prompts\\s+&&\\s+cd\\s+vortex-prompts": "the command that does the task",
+        "git\\s+init": "the command that does the task",
+        "mkdir\\s+-p\\s+app/\\{routers,schemas,services\\}\\s+tests\\s+prompts": "the command that does the task"
+      },
+      "title": "Introduction (Part 11)"
+    },
+    {
+      "id": "claude-014-introduction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "It’s Monday morning at Vortex Engineering. You open Claude Code and begin the usual workflow - reviewing code, generating endpoints, and writing tests. But every task still starts with rewriting the same prompt structure with context, conventions, and task instructions again and again.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        ".claude/commands",
+        "CLAUDE.md",
+        "app/routers/users.py",
+        "sqlalchemy.orm",
+        "app.dependencies.database",
+        "db.queryUser.offsetskip.limitlimit.all"
+      ],
+      "mustMatch": [
+        "mkdir\\s+vortex-commands\\s+&&\\s+cd\\s+vortex-commands",
+        "git\\s+init",
+        "mkdir\\s+-p\\s+app/\\{routers,schemas,services\\}\\s+tests\\s+\\.claude/commands"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+vortex-commands\\s+&&\\s+cd\\s+vortex-commands": "the command that does the task",
+        "git\\s+init": "the command that does the task",
+        "mkdir\\s+-p\\s+app/\\{routers,schemas,services\\}\\s+tests\\s+\\.claude/commands": "the command that does the task"
+      },
+      "title": "Introduction (Part 12)"
+    },
+    {
+      "id": "claude-015-introduction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "It's Thursday afternoon at Vortex Engineering. You've been deep in a feature for three hours — heads down, flow state, the good kind of productive. Claude Code is running autonomously, writing files, editing routes, running commands.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        ".claude/scripts",
+        "app/config.py",
+        "app/routers/users.py",
+        "sqlalchemy.orm",
+        "app.dependencies.database",
+        ".claude/settings.json"
+      ],
+      "mustMatch": [
+        "mkdir\\s+vortex-hooks\\s+&&\\s+cd\\s+vortex-hooks",
+        "git\\s+init",
+        "mkdir\\s+-p\\s+app/\\{routers,services\\}\\s+\\.claude/scripts"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+vortex-hooks\\s+&&\\s+cd\\s+vortex-hooks": "the command that does the task",
+        "git\\s+init": "the command that does the task",
+        "mkdir\\s+-p\\s+app/\\{routers,services\\}\\s+\\.claude/scripts": "the command that does the task"
+      },
+      "title": "Introduction (Part 13)"
+    },
+    {
+      "id": "claude-016-introduction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "You are three weeks into using Claude Code at your new company. Small tasks, quick fixes, config changes. Nothing too ambitious. Then your tech lead assigns you a large migration: convert an entire Express.js backend to Hono, endpoint by endpoint, across forty-seven files.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "server.js",
+        "utils.js",
+        "Date.toISOString",
+        "module.exports",
+        "--verbose",
+        "--resume"
+      ],
+      "mustMatch": [
+        "mkdir\\s+session-lab\\s+&&\\s+cd\\s+session-lab",
+        "git\\s+init",
+        "cat\\s+>\\s+server\\.js\\s+<<\\s+'EOF'"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+session-lab\\s+&&\\s+cd\\s+session-lab": "the command that does the task",
+        "git\\s+init": "the command that does the task",
+        "cat\\s+>\\s+server\\.js\\s+<<\\s+'EOF'": "the command that does the task"
+      },
+      "title": "Introduction (Part 14)"
+    },
+    {
+      "id": "claude-017-lab-02-visual-prompting-with-screenshots",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "Claude Code accepts images directly in the prompt. You can paste a screenshot, reference an image file, or drop a UI capture into the terminal — and Claude treats it as structured input, not decoration. This lab covers how to use screenshots as precise communication tools: replacing long verbal descriptions, conveying UI state, reporting errors with visual context, and iterating on interface work without leaving the terminal.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Lab 02 — Visual Prompting with Screenshots\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "errorMsg.textContent",
+        "screenshot.png",
+        "HTML"
+      ],
+      "mustMatch": [
+        "mkdir\\s+visual-prompting-lab\\s+&&\\s+cd\\s+visual-prompting-lab",
+        "mkdir\\s+-p\\s+src\\s+css",
+        "body\\s+\\{\\s+font-family:\\s+system-ui,\\s+sans-serif;\\s+background:\\s+#f4f5f7;\\s+\\}"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+visual-prompting-lab\\s+&&\\s+cd\\s+visual-prompting-lab": "the command that does the task",
+        "mkdir\\s+-p\\s+src\\s+css": "the command that does the task",
+        "body\\s+\\{\\s+font-family:\\s+system-ui,\\s+sans-serif;\\s+background:\\s+#f4f5f7;\\s+\\}": "the command that does the task"
+      },
+      "title": "Lab visual prompting with screenshots"
+    },
+    {
+      "id": "claude-018-lab-03-connecting-external-tools-via-mcp",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "Claude Code operates on local files by default. MCP (Model Context Protocol) servers extend that reach: they expose external APIs, databases, and services as structured tools that Claude can call directly within a session. This lab connects Claude Code to GitHub through the official GitHub MCP server, enabling Claude to read repositories, create issues, open pull requests, and inspect workflow runs — without leaving the terminal.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Lab 03 — Connecting External Tools via MCP Servers (GitHub MCP)\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "--global",
+        "user.name",
+        "user.email",
+        "LAB_USER=$hostname",
+        "-c1-8",
+        "-c1-10"
+      ],
+      "mustMatch": [
+        "git\\s+config\\s+--global\\s+user\\.name\\s+\"Your\\s+Name\"",
+        "git\\s+config\\s+--global\\s+user\\.email\\s+\"you@example\\.com\"",
+        "export\\s+LAB_USER=\\$\\(hostname\\s+\\|\\s+cut\\s+-c1-8\\)"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "git\\s+config\\s+--global\\s+user\\.name\\s+\"Your\\s+Name\"": "the command that does the task",
+        "git\\s+config\\s+--global\\s+user\\.email\\s+\"you@example\\.com\"": "the command that does the task",
+        "export\\s+LAB_USER=\\$\\(hostname\\s+\\|\\s+cut\\s+-c1-8\\)": "the command that does the task"
+      },
+      "title": "Lab connecting external tools via mcp"
+    },
+    {
+      "id": "claude-019-lab-04-context-lifecycle-management",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "Every Claude Code session runs inside a context window — a finite buffer that holds everything Claude can currently \"see\": system instructions, file contents, conversation history, tool results, and memory files. As a session grows, that buffer fills. When it approaches capacity, Claude Code compacts the session: older messages are summarized and the detailed history is replaced with a condensed version. This changes what Claude knows.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Lab 04 — Context Lifecycle Management\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "src/__init__.py",
+        "tests/__init__.py",
+        "self.user_id",
+        "self.username",
+        "self.email",
+        "self.order_id"
+      ],
+      "mustMatch": [
+        "mkdir\\s+context-lifecycle-lab\\s+&&\\s+cd\\s+context-lifecycle-lab",
+        "mkdir\\s+-p\\s+src\\s+tests\\s+docs",
+        "touch\\s+src/__init__\\.py\\s+tests/__init__\\.py"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+context-lifecycle-lab\\s+&&\\s+cd\\s+context-lifecycle-lab": "the command that does the task",
+        "mkdir\\s+-p\\s+src\\s+tests\\s+docs": "the command that does the task",
+        "touch\\s+src/__init__\\.py\\s+tests/__init__\\.py": "the command that does the task"
+      },
+      "title": "Lab context lifecycle management"
+    },
+    {
+      "id": "claude-020-lab-05-token-optimization-and-context-bu",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "Every token Claude processes has a cost — in dollars, in latency, and in context space. A session that blindly reads files, runs verbose commands, and accumulates history will exhaust its context window early and degrade in quality before the task is done. This lab teaches you to treat the context window as a finite budget: measure what you spend, identify where waste occurs, and apply targeted strategies to do more work within the same limit.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Lab 05 — Token Optimization and Context Budgeting\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        ".claude/skills",
+        "src/auth.py",
+        "time.time",
+        "SESSION_TIMEOUT",
+        "src/models.py",
+        "self.user_id"
+      ],
+      "mustMatch": [
+        "mkdir\\s+token-budget-lab\\s+&&\\s+cd\\s+token-budget-lab",
+        "mkdir\\s+-p\\s+src\\s+tests\\s+docs\\s+logs\\s+\\.claude/skills",
+        "cat\\s+>\\s+src/auth\\.py\\s+<<\\s+'EOF'"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+token-budget-lab\\s+&&\\s+cd\\s+token-budget-lab": "the command that does the task",
+        "mkdir\\s+-p\\s+src\\s+tests\\s+docs\\s+logs\\s+\\.claude/skills": "the command that does the task",
+        "cat\\s+>\\s+src/auth\\.py\\s+<<\\s+'EOF'": "the command that does the task"
+      },
+      "title": "Lab token optimization and context budget"
+    },
+    {
+      "id": "claude-021-lab-06-multi-session-coordination-observ",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "A single Claude Code session has a finite context window, and its entire conversation history vanishes the moment you close the terminal. Complex projects spanning multiple days, multiple engineers, or parallel workstreams cannot fit inside one session without losing information — and without measurement, you cannot tell whether your sessions are efficient or wasteful. This lab teaches two disciplines together: coordinating work across sessions so nothing is re-investigated unnecessarily, and instrumenting sessions so their behavior is measurable, comparable, and improvable over time.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Lab 06 — Multi Session Coordination & Observability\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "LAB_USER=$hostname",
+        "-c1-8",
+        "--global",
+        "user.name",
+        "user.email",
+        ".claude/skills"
+      ],
+      "mustMatch": [
+        "export\\s+LAB_USER=\\$\\(hostname\\s+\\|\\s+cut\\s+-c1-8\\)",
+        "echo\\s+\"LAB_USER\\s+is:\\s+\\$LAB_USER\"",
+        "echo\\s+\"export\\s+LAB_USER=\\$\\(hostname\\s+\\|\\s+cut\\s+-c1-8\\)\"\\s+>>\\s+~/\\.bashrc"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "export\\s+LAB_USER=\\$\\(hostname\\s+\\|\\s+cut\\s+-c1-8\\)": "the command that does the task",
+        "echo\\s+\"LAB_USER\\s+is:\\s+\\$LAB_USER\"": "the command that does the task",
+        "echo\\s+\"export\\s+LAB_USER=\\$\\(hostname\\s+\\|\\s+cut\\s+-c1-8\\)\"\\s+>>\\s+~/\\.bashrc": "the command that does the task"
+      },
+      "title": "Lab multi session coordination observ"
+    },
+    {
+      "id": "claude-022-lab-07-context-injection-techniques",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "Claude Code's behavior in any session is shaped entirely by what is in the context window at the time of each response. Context injection is the practice of deliberately placing the right information at the right time — through CLAUDE.md, system prompts, skills, hooks, and structured prompt patterns — so Claude operates with accurate, relevant knowledge without requiring repeated explanation. This lab teaches the full toolkit of injection mechanisms and when each one produces the best results.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Lab 07 — Context Injection Techniques\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        ".claude/skills/db-migrate",
+        ".claude/skills/pr-review",
+        ".claude/skills/sendgrid",
+        ".claude/hooks",
+        "src/models.py",
+        "src/db.py"
+      ],
+      "mustMatch": [
+        "mkdir\\s+injection-lab\\s+&&\\s+cd\\s+injection-lab",
+        "git\\s+init",
+        "mkdir\\s+-p\\s+src\\s+tests\\s+docs\\s+\\.claude/skills/db-migrate\\s+\\.claude/skills/pr-review\\s+\\.claude/skills/sendgrid\\s+\\.claude/hooks"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+injection-lab\\s+&&\\s+cd\\s+injection-lab": "the command that does the task",
+        "git\\s+init": "the command that does the task",
+        "mkdir\\s+-p\\s+src\\s+tests\\s+docs\\s+\\.claude/skills/db-migrate\\s+\\.claude/skills/pr-review\\s+\\.claude/skills/sendgrid\\s+\\.claude/hooks": "the command that does the task"
+      },
+      "title": "Lab context injection techniques"
+    },
+    {
+      "id": "claude-023-lab-01-session-and-compaction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "You are three weeks into using puku-cli at your new company. Small tasks, quick fixes, config changes. Nothing too ambitious. Then your tech lead assigns you a large migration: convert an entire Express.js backend to Hono, endpoint by endpoint, across forty-seven files.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Lab 01: Session and Compaction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "server.js",
+        "utils.js",
+        "Date.toISOString",
+        "module.exports",
+        "--verbose",
+        "--resume"
+      ],
+      "mustMatch": [
+        "mkdir\\s+session-lab\\s+&&\\s+cd\\s+session-lab",
+        "git\\s+init",
+        "cat\\s+>\\s+server\\.js\\s+<<\\s+'EOF'"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+session-lab\\s+&&\\s+cd\\s+session-lab": "the command that does the task",
+        "git\\s+init": "the command that does the task",
+        "cat\\s+>\\s+server\\.js\\s+<<\\s+'EOF'": "the command that does the task"
+      },
+      "title": "Lab session and compaction"
+    },
+    {
+      "id": "claude-024-introduction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "Set up the lab for a refactor that migrates the authentication system from session-based auth to JWT. Create the project with mkdir -p ~/vortex-auth-lab/{src,tests,.claude/hooks,logs} and cd ~/vortex-auth-lab, write src/auth.py with cat > src/auth.py << 'EOF', and implement the session store with secrets.token_hex(32), SESSION_STORE.get(token) and time.time.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "src/auth.py",
+        "secrets.token_hex32",
+        "SESSION_STORE.gettoken",
+        "time.time",
+        "src/middleware.py",
+        "tests/test_auth.py"
+      ],
+      "mustMatch": [
+        "mkdir\\s+-p\\s+~/vortex-auth-lab/\\{src,tests,\\.claude/hooks,logs\\}",
+        "cd\\s+~/vortex-auth-lab",
+        "cat\\s+>\\s+src/auth\\.py\\s+<<\\s+'EOF'"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+-p\\s+~/vortex-auth-lab/\\{src,tests,\\.claude/hooks,logs\\}": "the command that does the task",
+        "cd\\s+~/vortex-auth-lab": "the command that does the task",
+        "cat\\s+>\\s+src/auth\\.py\\s+<<\\s+'EOF'": "the command that does the task"
+      },
+      "title": "Introduction (Part 15)"
+    },
+    {
+      "id": "claude-025-introduction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "Start from the state you left the lab in: fourteen files had changed, and the change is not one you can read through by eye. Create the project with mkdir -p ~/vortex-auth-lab/{src,tests,.claude/hooks,logs} and cd ~/vortex-auth-lab, write src/auth.py with cat > src/auth.py << 'EOF', and rebuild the session handling with secrets.token_hex(32).",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "src/auth.py",
+        "secrets.token_hex32",
+        "SESSION_STORE.gettoken",
+        "time.time",
+        "src/middleware.py",
+        "tests/test_auth.py"
+      ],
+      "mustMatch": [
+        "mkdir\\s+-p\\s+~/vortex-auth-lab/\\{src,tests,\\.claude/hooks,logs\\}",
+        "cd\\s+~/vortex-auth-lab",
+        "cat\\s+>\\s+src/auth\\.py\\s+<<\\s+'EOF'"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+-p\\s+~/vortex-auth-lab/\\{src,tests,\\.claude/hooks,logs\\}": "the command that does the task",
+        "cd\\s+~/vortex-auth-lab": "the command that does the task",
+        "cat\\s+>\\s+src/auth\\.py\\s+<<\\s+'EOF'": "the command that does the task"
+      },
+      "title": "Introduction (Part 16)"
+    },
+    {
+      "id": "claude-026-introduction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "Take over a migration that shipped to production with no rollback plan: it succeeded, but it corrupted an index. Create the project with mkdir -p ~/vortex-platform/{.claude/skills,src,db/migrations,scripts,logs} and cd ~/vortex-platform, write src/app.py with cat > src/app.py << 'EOF', and add db/migrations/001_add_users_index.sql and db/migrations/002_add_sessions_table.sql.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Introduction\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "src/app.py",
+        "db/migrations/001_add_users_index.sql",
+        "db/migrations/002_add_sessions_table.sql",
+        "UUID",
+        "PRIMARY",
+        "DEFAULT"
+      ],
+      "mustMatch": [
+        "mkdir\\s+-p\\s+~/vortex-platform/\\{\\.claude/skills,src,db/migrations,scripts,logs\\}",
+        "cd\\s+~/vortex-platform",
+        "cat\\s+>\\s+src/app\\.py\\s+<<\\s+'EOF'"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+-p\\s+~/vortex-platform/\\{\\.claude/skills,src,db/migrations,scripts,logs\\}": "the command that does the task",
+        "cd\\s+~/vortex-platform": "the command that does the task",
+        "cat\\s+>\\s+src/app\\.py\\s+<<\\s+'EOF'": "the command that does the task"
+      },
+      "title": "Introduction (Part 17)"
+    },
+    {
+      "id": "claude-027-how-claude-code-thinks-like-an-agent",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "A production service is in trouble. The engineer opens their terminal, describes what is broken in plain English, and within minutes Claude Code has read the relevant files, traced the failure to a misconfigured environment variable, written a fix, and run the tests to verify it. No ticket. No back-and-forth. The engineer reviewed a diff and pressed enter.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# How Claude Code Thinks Like an Agent\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "main.py",
+        "settings.db_host",
+        "config.py",
+        "requirements.txt",
+        "venv/bin/activate",
+        "--upgrade"
+      ],
+      "mustMatch": [
+        "mkdir\\s+agent-lab\\s+&&\\s+cd\\s+agent-lab",
+        "cat\\s+>\\s+main\\.py\\s+<<\\s+'EOF'",
+        "from\\s+fastapi\\s+import\\s+FastAPI"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+agent-lab\\s+&&\\s+cd\\s+agent-lab": "the command that does the task",
+        "cat\\s+>\\s+main\\.py\\s+<<\\s+'EOF'": "the command that does the task",
+        "from\\s+fastapi\\s+import\\s+FastAPI": "the command that does the task"
+      },
+      "title": "How claude code thinks like an agent"
+    },
+    {
+      "id": "claude-028-delegating-tasks-to-subagents-in-claude-",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "A data pipeline needs to be deployed across three environments simultaneously: development, staging, and production. Each environment requires a different configuration, a health check, and a smoke test. If the engineer does this sequentially it takes an hour. If Claude Code does it sequentially it still takes an hour, because one environment waits for the previous one to finish before work begins. The work is parallelisable, but a single agent running a single loop cannot parallelise anything.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Delegating Tasks to Subagents in Claude Code\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "envs/dev",
+        "envs/staging",
+        "envs/prod",
+        "main.py",
+        "DB_URL",
+        "envs/dev/.env"
+      ],
+      "mustMatch": [
+        "mkdir\\s+subagent-lab\\s+&&\\s+cd\\s+subagent-lab",
+        "mkdir\\s+-p\\s+envs/dev\\s+envs/staging\\s+envs/prod",
+        "cat\\s+>\\s+main\\.py\\s+<<\\s+'EOF'"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+subagent-lab\\s+&&\\s+cd\\s+subagent-lab": "the command that does the task",
+        "mkdir\\s+-p\\s+envs/dev\\s+envs/staging\\s+envs/prod": "the command that does the task",
+        "cat\\s+>\\s+main\\.py\\s+<<\\s+'EOF'": "the command that does the task"
+      },
+      "title": "Delegating tasks to subagents in claude"
+    },
+    {
+      "id": "claude-029-running-agents-in-parallel-with-git-work",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "Three independent features need to land by end of day. Each takes roughly thirty minutes in a single Claude Code session. Run them sequentially and the last feature ships ninety minutes later than it needs to. The bottleneck is not reasoning speed — it is that one agent holds the entire working directory while the other two wait.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Running Agents in Parallel with Git Worktree\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "user.email",
+        "user.name",
+        "main.py",
+        "models.py",
+        "requirements.txt",
+        "../wt-endpoint"
+      ],
+      "mustMatch": [
+        "mkdir\\s+worktree-lab\\s+&&\\s+cd\\s+worktree-lab",
+        "git\\s+init",
+        "git\\s+config\\s+user\\.email\\s+\"engineer@lab\\.local\""
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+worktree-lab\\s+&&\\s+cd\\s+worktree-lab": "the command that does the task",
+        "git\\s+init": "the command that does the task",
+        "git\\s+config\\s+user\\.email\\s+\"engineer@lab\\.local\"": "the command that does the task"
+      },
+      "title": "Running agents in parallel with Git working"
+    },
+    {
+      "id": "claude-030-background-agents-for-long-running-jobs",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "A data pipeline takes forty-five minutes to complete. The engineer kicks it off, waits, and gets interrupted three times before it finishes. The next run fails at minute thirty-two because the terminal session dropped. The team rebuilds the pipeline with retry logic, but the core problem remains: the agent is tied to a foreground process that dies when the connection dies.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Background Agents for Long-Running Jobs\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "processor.py",
+        "math.sqrtvalue",
+        "math.logi",
+        "json.loadf",
+        "argparse.ArgumentParser",
+        "parser.parse_args"
+      ],
+      "mustMatch": [
+        "mkdir\\s+background-agent-lab\\s+&&\\s+cd\\s+background-agent-lab",
+        "cat\\s+>\\s+processor\\.py\\s+<<\\s+'EOF'",
+        "import\\s+time"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+background-agent-lab\\s+&&\\s+cd\\s+background-agent-lab": "the command that does the task",
+        "cat\\s+>\\s+processor\\.py\\s+<<\\s+'EOF'": "the command that does the task",
+        "import\\s+time": "the command that does the task"
+      },
+      "title": "Background agents for long running jobs"
+    },
+    {
+      "id": "claude-031-orchestrating-a-multi-agent-ci-pipeline",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "A pull request lands in a monorepo that serves four independent services. The CI system runs lint, unit tests, integration tests, security scanning, and a build check — all in sequence, all on a single runner. The pipeline takes eighteen minutes. Every pull request blocks on the previous one. The team waits. The feedback loop is slow enough that engineers stop running the full suite locally and push speculative commits hoping the CI catches the problems. It usually does, eighteen minutes later.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Orchestrating a Multi-Agent CI Pipeline\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "src/main.py",
+        "hashlib.md5stritem_id.encode.hexdigest",
+        "HTTPExceptionstatus_code=404,",
+        "detail=\"Item",
+        "tests/test_main.py",
+        "fastapi.testclient"
+      ],
+      "mustMatch": [
+        "mkdir\\s+ci-pipeline-lab\\s+&&\\s+cd\\s+ci-pipeline-lab",
+        "mkdir\\s+-p\\s+src\\s+tests\\s+reports",
+        "cat\\s+>\\s+src/main\\.py\\s+<<\\s+'EOF'"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "mkdir\\s+ci-pipeline-lab\\s+&&\\s+cd\\s+ci-pipeline-lab": "the command that does the task",
+        "mkdir\\s+-p\\s+src\\s+tests\\s+reports": "the command that does the task",
+        "cat\\s+>\\s+src/main\\.py\\s+<<\\s+'EOF'": "the command that does the task"
+      },
+      "title": "Orchestrating a multi agent CI pipeline"
+    },
+    {
+      "id": "claudecode-001-mastering-claude-code-slash-commands-ses",
+      "language": "bash",
+      "chapter": "Claude Code",
+      "xp": 20,
+      "brief": "Learn to use built-in and custom slash commands to automate repetitive prompts, isolate development contexts, optimize AI model usage, and standardize your coding workflow.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Mastering Claude Code Slash Commands & Session Workflows\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "--version",
+        "auth.py",
+        "auth-workflow.md"
+      ],
+      "mustMatch": [
+        "claude\\s+code\\s+--version",
+        "claude",
+        "claude"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Code Labs",
+      "source": "imon-labs#claude-code-labs",
+      "says": {
+        "claude\\s+code\\s+--version": "the command that does the task",
+        "claude": "the command that does the task"
+      },
+      "title": "Mastering claude code slash commands ses"
+    },
+    {
+      "id": "claudecode-002-context-window-management-in-claude-code",
+      "language": "bash",
+      "chapter": "Claude Code",
+      "xp": 20,
+      "brief": "Learn to observe, measure, and control how Claude Code manages its context window. Apply compaction techniques and context isolation strategies to optimize token usage.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Context Window Management in Claude Code\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "--version",
+        "build/output.js",
+        "cache/data.json",
+        "logs/app.log",
+        "node_modules/.package-lock.json",
+        "package-lock.json"
+      ],
+      "mustMatch": [
+        "mkdir\\s+-p\\s+context-lab\\s+&&\\s+cd\\s+context-lab",
+        "claude\\s+code\\s+--version",
+        "claude"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Code Labs",
+      "source": "imon-labs#claude-code-labs",
+      "says": {
+        "mkdir\\s+-p\\s+context-lab\\s+&&\\s+cd\\s+context-lab": "the command that does the task",
+        "claude\\s+code\\s+--version": "the command that does the task",
+        "claude": "the command that does the task"
+      },
+      "title": "Context window management in claude code"
+    },
+    {
+      "id": "claudecode-003-mastering-persistent-context-in-claude-c",
+      "language": "bash",
+      "chapter": "Claude Code",
+      "xp": 20,
+      "brief": "Learn to configure, test, and validate CLAUDE.md,.claude/ folder structures, subdirectory contexts, rules/ lazy-loading, and memory.md auto-memory in a real project workflow.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Mastering Persistent Context in Claude Code\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "requirements.txt",
+        "--version",
+        "app/api",
+        "app/__init__.py",
+        "app/api/__init__.py",
+        "app/main.py"
+      ],
+      "mustMatch": [
+        "mkdir\\s+claude-context-lab",
+        "cd\\s+claude-context-lab",
+        "git\\s+init"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Code Labs",
+      "source": "imon-labs#claude-code-labs",
+      "says": {
+        "mkdir\\s+claude-context-lab": "the command that does the task",
+        "cd\\s+claude-context-lab": "the command that does the task",
+        "git\\s+init": "the command that does the task"
+      },
+      "title": "Mastering persistent context in claude c"
+    },
+    {
+      "id": "claudecode-004-mastering-claude-code-hooks",
+      "language": "bash",
+      "chapter": "Claude Code",
+      "xp": 20,
+      "brief": "This lab translates theoretical concepts into a practical, step-by-step environment. You will build, trigger, and test hooks to enforce security guardrails, automate code quality checks, and integrate external notifications.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Mastering Claude Code Hooks\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        ".claude/settings.json",
+        "2/dev/null",
+        "scripts/log_start.sh",
+        ".claude/session_activity.log",
+        "-qiE",
+        "scripts/block_sensitive_rm.sh"
+      ],
+      "mustMatch": [
+        "mkdir\\s+claude-hooks-lab\\s+&&\\s+cd\\s+claude-hooks-lab",
+        "git\\s+init",
+        "mkdir\\s+-p\\s+\\.claude\\s+scripts"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Code Labs",
+      "source": "imon-labs#claude-code-labs",
+      "says": {
+        "mkdir\\s+claude-hooks-lab\\s+&&\\s+cd\\s+claude-hooks-lab": "the command that does the task",
+        "git\\s+init": "the command that does the task",
+        "mkdir\\s+-p\\s+\\.claude\\s+scripts": "the command that does the task"
+      },
+      "title": "Mastering claude code hooks"
+    },
+    {
+      "id": "claudecode-005-building-packaging-testing-claude-code-p",
+      "language": "bash",
+      "chapter": "Claude Code",
+      "xp": 20,
+      "brief": "This lab teaches the fundamentals of creating, packaging, and distributing Claude Code plugins. Plugins enable teams to share AI workflows consistently across environments. You will build a plugin from scratch, bundle skills and commands into it, embed subagents for specialized tasks, and distribute the plugin through a marketplace.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Building, Packaging & Testing Claude Code Plugins\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "ds-eval-plugin/.claude/commands",
+        "ds-eval-plugin/.claude/hooks",
+        "ds-eval-plugin/skills",
+        "ds-eval-plugin/agents",
+        "plugin.json",
+        "json.tool"
+      ],
+      "mustMatch": [
+        "mkdir\\s+-p\\s+ds-eval-plugin/\\.claude/commands\\s+ds-eval-plugin/\\.claude/hooks\\s+ds-eval-plugin/skills\\s+ds-eval-plugin/agents",
+        "cd\\s+ds-eval-plugin",
+        "cat\\s+plugin\\.json\\s+\\|\\s+python\\s+-m\\s+json\\.tool"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Code Labs",
+      "source": "imon-labs#claude-code-labs",
+      "says": {
+        "mkdir\\s+-p\\s+ds-eval-plugin/\\.claude/commands\\s+ds-eval-plugin/\\.claude/hooks\\s+ds-eval-plugin/skills\\s+ds-eval-plugin/agents": "the command that does the task",
+        "cd\\s+ds-eval-plugin": "the command that does the task",
+        "cat\\s+plugin\\.json\\s+\\|\\s+python\\s+-m\\s+json\\.tool": "the command that does the task"
+      },
+      "title": "Building packaging testing claude code p"
+    },
+    {
+      "id": "claudecode-006-working-with-claude-code-skills",
+      "language": "bash",
+      "chapter": "Claude Code",
+      "xp": 20,
+      "brief": "When you use Claude Code on a real codebase, you quickly discover a frustrating pattern: the same instructions have to be repeated in every prompt. A typical request ends up looking like this:",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Working with Claude Code Skills\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "src/components/Card",
+        "2/dev/null",
+        ".claude/skills/component-scaffold",
+        ".claude/skills/component-scaffold/SKILL.md"
+      ],
+      "mustMatch": [
+        "git\\s+clone\\s+https://github\\.com/imon-labs/claude-skills-component-lab\\.git",
+        "cd\\s+claude-skills-component-lab",
+        "npm\\s+install"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Code Labs",
+      "source": "imon-labs#claude-code-labs",
+      "says": {
+        "git\\s+clone\\s+https://github\\.com/imon-labs/claude-skills-component-lab\\.git": "the command that does the task",
+        "cd\\s+claude-skills-component-lab": "the command that does the task",
+        "npm\\s+install": "the command that does the task"
+      },
+      "title": "Working with claude code skills"
+    },
+    {
+      "id": "claudecode-007-working-with-claude-code-subagents",
+      "language": "bash",
+      "chapter": "Claude Code",
+      "xp": 20,
+      "brief": "When you work on a non-trivial task in Claude Code, the same painful pattern shows up again and again: the main agent has to do everything itself. It searches the codebase, reads dozens of files, plans the change, writes the code, reviews it, runs tests, and drafts the commit message. By the time it gets to the part you actually care about, half its context window is full of grep results and file dumps it will never look at again. A typical session ends up looking like this:",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Working with Claude Code Subagents\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        ".claude/agents",
+        ".claude/agents/code-reviewer.md",
+        ".claude/agents/test-writer.md",
+        ".claude/agents/commit-message-writer.md",
+        "crypto.timingSafeEqual",
+        "src/auth.js"
+      ],
+      "mustMatch": [
+        "git\\s+clone\\s+https://github\\.com/imon-labs/claude-subagents-lab\\.git",
+        "cd\\s+claude-subagents-lab",
+        "npm\\s+install"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Code Labs",
+      "source": "imon-labs#claude-code-labs",
+      "says": {
+        "git\\s+clone\\s+https://github\\.com/imon-labs/claude-subagents-lab\\.git": "the command that does the task",
+        "cd\\s+claude-subagents-lab": "the command that does the task",
+        "npm\\s+install": "the command that does the task"
+      },
+      "title": "Working with claude code subagents"
+    },
+    {
+      "id": "claudecode-008-working-with-mcp-servers-in-claude-code",
+      "language": "bash",
+      "chapter": "Claude Code",
+      "xp": 20,
+      "brief": "Claude Code is excellent at the work that lives inside your repository: reading files, editing code, running tests, drafting commits. But most real work crosses that boundary. The bug you are fixing was filed as a GitHub issue. The PR you want to review lives on GitHub. The triage decision you need to make depends on labels and comments that nobody has open in their editor. The moment a task touches one of these external systems, the agent loses its hands. You go fetch the data yourself, paste it back into the prompt, and hope you copied the right shape.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Working with MCP Servers in Claude Code\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "GITHUB_PERSONAL_ACCESS_TOKEN=ghp_paste_your_token_here"
+      ],
+      "mustMatch": [
+        "claude\\s+mcp\\s+add\\s+github\\s+\\\\",
+        "export\\s+GITHUB_PERSONAL_ACCESS_TOKEN=ghp_paste_your_token_here",
+        "claude\\s+mcp\\s+add\\s+github\\s+--\\s+npx\\s+-y\\s+@modelcontextprotocol/server-github"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Code Labs",
+      "source": "imon-labs#claude-code-labs",
+      "says": {
+        "claude\\s+mcp\\s+add\\s+github\\s+\\\\": "the command that does the task",
+        "export\\s+GITHUB_PERSONAL_ACCESS_TOKEN=ghp_paste_your_token_here": "the command that does the task",
+        "claude\\s+mcp\\s+add\\s+github\\s+--\\s+npx\\s+-y\\s+@modelcontextprotocol/server-github": "the command that does the task"
+      },
+      "title": "Working with mcp servers in claude code"
+    },
+    {
+      "id": "claudearch-001-building-your-first-agent-with-the-claud",
+      "language": "bash",
+      "chapter": "Claude architecture",
+      "xp": 20,
+      "brief": "This lab teaches the foundational mechanics of building autonomous agents using the Anthropic Claude SDK in Python. You will move beyond a single chat request-response cycle and construct an agent that reasons, selects tools, and iterates until a task is complete. The lab uses Claude Haiku 4.5 to keep cost low while you learn the patterns that govern production-grade agents.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Building Your First Agent with the Claude SDK\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "--version",
+        "venv/bin/activate",
+        "anthropic==0.39.0",
+        "ANTHROPIC_API_KEY=\"sk-ant-api03-...\"",
+        "ANTHROPIC_API_KEY=\"sk-ant-api03-...\"'",
+        "anthropic.___api_key=API_KEY"
+      ],
+      "mustMatch": [
+        "flowchart\\s+LR",
+        "subgraph\\s+CALL1\\[\"Call\\s+1\"\\]",
+        "direction\\s+LR"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Certified Architect Labs",
+      "source": "imon-labs#claude-certified-architect-labs",
+      "says": {
+        "flowchart\\s+LR": "the command that does the task",
+        "subgraph\\s+CALL1\\[\"Call\\s+1\"\\]": "the command that does the task",
+        "direction\\s+LR": "the command that does the task"
+      },
+      "title": "Building your first agent with the claude"
+    },
+    {
+      "id": "claudearch-002-multi-agent-systems-and-the-coordinator-",
+      "language": "bash",
+      "chapter": "Claude architecture",
+      "xp": 20,
+      "brief": "This lab extends Lab01's single agent into a multi-agent system (MAS) using the hub-and-spoke coordinator pattern. You will build a small research-and-summarize system with a coordinator agent that decomposes queries and dispatches two specialized sub-agents: a researcher and a writer. The lab uses the Task Tool and parallel sub-agent spawning to demonstrate the operational rules that govern production MAS deployments.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Multi-Agent Systems and the Coordinator Pattern\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "venv/bin/activate",
+        "anthropic==0.39.0",
+        "ANTHROPIC_API_KEY=\"sk-ant-api03-...\"",
+        "src.agents",
+        "concurrent.futures",
+        "response.content0.text"
+      ],
+      "mustMatch": [
+        "source\\s+~/claude-architect/lab01/venv/bin/activate",
+        "python3\\s+-c\\s+\"import\\s+anthropic;\\s+print\\(anthropic\\.__version__\\)\"",
+        "mkdir\\s+-p\\s+~/claude-architect/lab02"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Certified Architect Labs",
+      "source": "imon-labs#claude-certified-architect-labs",
+      "says": {
+        "source\\s+~/claude-architect/lab01/venv/bin/activate": "the command that does the task",
+        "python3\\s+-c\\s+\"import\\s+anthropic;\\s+print\\(anthropic\\.__version__\\)\"": "the command that does the task",
+        "mkdir\\s+-p\\s+~/claude-architect/lab02": "the command that does the task"
+      },
+      "title": "Multi agent systems and the coordinator"
+    },
+    {
+      "id": "claudearch-003-sub-agent-context-passing-and-session-ma",
+      "language": "bash",
+      "chapter": "Claude architecture",
+      "xp": 20,
+      "brief": "This lab teaches the patterns that govern production multi-agent systems and long-running Claude Code sessions. A single-agent loop from Lab01 is enough to answer simple queries, but real systems coordinate multiple specialists, hand off intermediate findings, and survive across many development sessions. Three problems show up immediately when you scale up: sub-agents start with zero memory of what the coordinator already knows, source attribution gets lost the moment you summarize findings into prose, and conflicting data sources get resolved silently with no audit trail.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Sub-agent Context Passing and Session Management\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "--version",
+        "venv/bin/activate",
+        "anthropic==0.39.0",
+        "ANTHROPIC_API_KEY=\"sk-ant-api03-...\"",
+        "ANTHROPIC_API_KEY=\"sk-ant-api03-...\"'",
+        "TASK_KEYS"
+      ],
+      "mustMatch": [
+        "python3\\s+--version",
+        "mkdir\\s+-p\\s+~/claude-architect/lab03",
+        "cd\\s+~/claude-architect/lab03"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Certified Architect Labs",
+      "source": "imon-labs#claude-certified-architect-labs",
+      "says": {
+        "python3\\s+--version": "the command that does the task",
+        "mkdir\\s+-p\\s+~/claude-architect/lab03": "the command that does the task",
+        "cd\\s+~/claude-architect/lab03": "the command that does the task"
+      },
+      "title": "Sub agent context passing and session many"
+    },
+    {
+      "id": "claudearch-004-capstone-project-an-automated-refund-pro",
+      "language": "bash",
+      "chapter": "Claude architecture",
+      "xp": 20,
+      "brief": "This capstone lab integrates the three foundational patterns from earlier episodes — agentic loops, the coordinator / multi-agent pattern, and structured context passing — into a single, runnable Python project. You will build a small but realistic refund-processing pipeline: a coordinator agent receives a refund request, decomposes it into a customer-verification subtask and an order-eligibility subtask, and routes those subtasks to two specialized sub-agents. The sub-agents each run their own complete agentic loop, the coordinator passes typed dictionaries between them, and the system halts cleanly when a prerequisite fails.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Capstone Project: An Automated Refund Processing Multi-Agent System\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "venv/bin/activate",
+        "anthropic==0.39.0",
+        "ANTHROPIC_API_KEY=\"sk-ant-api03-...\"",
+        "src.db",
+        "ORDERS",
+        "src.tools"
+      ],
+      "mustMatch": [
+        "source\\s+~/claude-architect/lab01/venv/bin/activate",
+        "python3\\s+-c\\s+\"import\\s+anthropic;\\s+print\\(anthropic\\.__version__\\)\"",
+        "mkdir\\s+-p\\s+~/claude-architect/lab04"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Certified Architect Labs",
+      "source": "imon-labs#claude-certified-architect-labs",
+      "says": {
+        "source\\s+~/claude-architect/lab01/venv/bin/activate": "the command that does the task",
+        "python3\\s+-c\\s+\"import\\s+anthropic;\\s+print\\(anthropic\\.__version__\\)\"": "the command that does the task",
+        "mkdir\\s+-p\\s+~/claude-architect/lab04": "the command that does the task"
+      },
+      "title": "Capstone project an automated refund project"
+    },
+    {
+      "id": "claudearch-005-hooks-deterministic-enforcement-and-task",
+      "language": "bash",
+      "chapter": "Claude architecture",
+      "xp": 20,
+      "brief": "Put the rules that must never be violated into a hook, not into a system prompt. Activate with source ~/claude-architect/lab01/venv/bin/activate and check python3 -c \"import anthropic; print(anthropic.version)\" against anthropic==0.39.0. Then mkdir -p ~/claude-architect/lab05, set ANTHROPIC_API_KEY=\"sk-ant-api03-...\", and build the hook over src.db and ORDERS_DB.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Hooks, Deterministic Enforcement, and Task Decomposition\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "venv/bin/activate",
+        "anthropic==0.39.0",
+        "ANTHROPIC_API_KEY=\"sk-ant-api03-...\"",
+        "src.db",
+        "ORDERS_DB",
+        "src.tools"
+      ],
+      "mustMatch": [
+        "source\\s+~/claude-architect/lab01/venv/bin/activate",
+        "python3\\s+-c\\s+\"import\\s+anthropic;\\s+print\\(anthropic\\.__version__\\)\"",
+        "mkdir\\s+-p\\s+~/claude-architect/lab05"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Certified Architect Labs",
+      "source": "imon-labs#claude-certified-architect-labs",
+      "says": {
+        "source\\s+~/claude-architect/lab01/venv/bin/activate": "the command that does the task",
+        "python3\\s+-c\\s+\"import\\s+anthropic;\\s+print\\(anthropic\\.__version__\\)\"": "the command that does the task",
+        "mkdir\\s+-p\\s+~/claude-architect/lab05": "the command that does the task"
+      },
+      "title": "Hooks deterministic enforcement and task"
+    },
+    {
+      "id": "claudearch-006-tool-descriptions-naming-conventions-and",
+      "language": "bash",
+      "chapter": "Claude architecture",
+      "xp": 20,
+      "brief": "Give a tool set clear descriptions and naming conventions, then watch misrouting happen on purpose before you fix it. Activate with source ~/claude-architect/lab01/venv/bin/activate and check python3 -c \"import anthropic; print(anthropic.version)\" against anthropic==0.39.0. Then mkdir -p ~/claude-architect/lab06 and inspect the block.type and block.name fields against src.db.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Tool Descriptions, Naming Conventions, and Tool Misrouting\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "venv/bin/activate",
+        "anthropic==0.39.0",
+        "ANTHROPIC_API_KEY=\"sk-ant-api03-...\"",
+        "block.type",
+        "block.name",
+        "src.db"
+      ],
+      "mustMatch": [
+        "source\\s+~/claude-architect/lab01/venv/bin/activate",
+        "python3\\s+-c\\s+\"import\\s+anthropic;\\s+print\\(anthropic\\.__version__\\)\"",
+        "mkdir\\s+-p\\s+~/claude-architect/lab06"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Certified Architect Labs",
+      "source": "imon-labs#claude-certified-architect-labs",
+      "says": {
+        "source\\s+~/claude-architect/lab01/venv/bin/activate": "the command that does the task",
+        "python3\\s+-c\\s+\"import\\s+anthropic;\\s+print\\(anthropic\\.__version__\\)\"": "the command that does the task",
+        "mkdir\\s+-p\\s+~/claude-architect/lab06": "the command that does the task"
+      },
+      "title": "Tool descriptions naming conventions and"
+    },
+    {
+      "id": "claudearch-007-agent-error-handling-and-the-tool-choice",
+      "language": "bash",
+      "chapter": "Claude architecture",
+      "xp": 20,
+      "brief": "The lab builds a small order-lookup agent that issues a tool call against a deliberately flaky mock backend. The backend can return one of four error categories (transient, validation, business logic, permission), and the agent must respond to each correctly: retry the transient errors locally, escalate the rest, and never silently swallow a failure.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Agent Error Handling and the `tool_choice` Mechanism\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "venv/bin/activate",
+        "anthropic==0.39.0",
+        "ANTHROPIC_API_KEY=\"sk-ant-api03-...\"",
+        "alternatives=\"lookup_order_v2\"",
+        "src.errors",
+        "self.call_count"
+      ],
+      "mustMatch": [
+        "source\\s+~/claude-architect/lab01/venv/bin/activate",
+        "python3\\s+-c\\s+\"import\\s+anthropic;\\s+print\\(anthropic\\.__version__\\)\"",
+        "mkdir\\s+-p\\s+~/claude-architect/lab07"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Certified Architect Labs",
+      "source": "imon-labs#claude-certified-architect-labs",
+      "says": {
+        "source\\s+~/claude-architect/lab01/venv/bin/activate": "the command that does the task",
+        "python3\\s+-c\\s+\"import\\s+anthropic;\\s+print\\(anthropic\\.__version__\\)\"": "the command that does the task",
+        "mkdir\\s+-p\\s+~/claude-architect/lab07": "the command that does the task"
+      },
+      "title": "Agent error handling and the tool choice"
+    },
+    {
+      "id": "claudearch-008-model-context-protocol-mcp-architecture-",
+      "language": "bash",
+      "chapter": "Claude architecture",
+      "xp": 20,
+      "brief": "This lab teaches the Model Context Protocol (MCP) end-to-end: the architecture, the six-step communication lifecycle, the configuration files that wire servers into an agent, and the security boundaries you must respect. MCP is often called \"USB-C for AI\" because it standardizes how an agent discovers and invokes external capabilities (tools, resources, prompts) without custom, brittle integrations for every new feature.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Model Context Protocol (MCP): Architecture and Integration\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "--version",
+        "venv/bin/activate",
+        "anthropic==0.39.0",
+        "ANTHROPIC_API_KEY=\"sk-ant-api03-...\"",
+        "mcp.server",
+        "mcp.server.stdio"
+      ],
+      "mustMatch": [
+        "python3\\s+--version",
+        "mkdir\\s+-p\\s+~/claude-architect/lab08",
+        "cd\\s+~/claude-architect/lab08"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Certified Architect Labs",
+      "source": "imon-labs#claude-certified-architect-labs",
+      "says": {
+        "python3\\s+--version": "the command that does the task",
+        "mkdir\\s+-p\\s+~/claude-architect/lab08": "the command that does the task",
+        "cd\\s+~/claude-architect/lab08": "the command that does the task"
+      },
+      "title": "Model context protocol mcp architecture"
+    },
+    {
+      "id": "claudearch-009-claude-s-six-built-in-tools",
+      "language": "bash",
+      "chapter": "Claude architecture",
+      "xp": 20,
+      "brief": "This lab covers Claude's six built-in tools: grep, glob, read, write, edit, and bash. These tools are available out of the box, with no MCP configuration or extra setup. They cover codebase navigation, file manipulation, and developer productivity — the three jobs a code-generator agent performs most often.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Claude's Six Built-in Tools\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sume.amount",
+        "self.entries",
+        "expense_tracker/cli.py",
+        "expense_tracker.cli"
+      ],
+      "mustMatch": [
+        "flowchart\\s+LR",
+        "mkdir\\s+-p\\s+~/claude-architect/lab09/expense_tracker",
+        "cd\\s+~/claude-architect/lab09/expense_tracker"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Certified Architect Labs",
+      "source": "imon-labs#claude-certified-architect-labs",
+      "says": {
+        "flowchart\\s+LR": "the command that does the task",
+        "mkdir\\s+-p\\s+~/claude-architect/lab09/expense_tracker": "the command that does the task",
+        "cd\\s+~/claude-architect/lab09/expense_tracker": "the command that does the task"
+      },
+      "title": "Claude s six built in tools"
+    },
+    {
+      "id": "claudearch-010-persistent-context-with-claude-md-and-co",
+      "language": "bash",
+      "chapter": "Claude architecture",
+      "xp": 20,
+      "brief": "This lab tackles the missing instructions problem — the gap between the time a developer spends teaching Claude a project's conventions and the time a new teammate (or a new session) starts from scratch. You will build a layered configuration system that loads project knowledge automatically, and you will verify exactly what the model sees in any given session.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Persistent Context with CLAUDE.md and Configuration Rules\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "--version",
+        "src/api",
+        ".claude/rules",
+        "src/api/__init__.py",
+        "tests/__init__.py",
+        "CLAUDE.md"
+      ],
+      "mustMatch": [
+        "flowchart\\s+TB",
+        "claude\\s+--version",
+        "claude-code\\s+1\\.0\\.0"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Certified Architect Labs",
+      "source": "imon-labs#claude-certified-architect-labs",
+      "says": {
+        "flowchart\\s+TB": "the command that does the task",
+        "claude\\s+--version": "the command that does the task",
+        "claude-code\\s+1\\.0\\.0": "the command that does the task"
+      },
+      "title": "Persistent context with claude md and conventions"
+    },
+    {
+      "id": "claudearch-011-custom-slash-commands-and-skills-persist",
+      "language": "bash",
+      "chapter": "Claude architecture",
+      "xp": 20,
+      "brief": "This lab teaches two related mechanisms Claude Code uses to extend the agent without writing glue code: custom slash commands for static, on-demand prompts, and skills for self-contained, optionally forked sub-procedures with their own context, tools, and constraints. Both are stored as Markdown files on disk; both turn repetition into a single trigger; both layer on top of the same agent loop you built in Lab01.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Custom Slash Commands and Skills: Persistent Configuration for Claude Code\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "--version",
+        "src.calculator",
+        "venv/bin/activate",
+        ".claude/commands",
+        "/tmp",
+        ".claude/skills/pytest-runner/templates"
+      ],
+      "mustMatch": [
+        "flowchart\\s+LR",
+        "claude\\s+--version",
+        "claude-code\\s+1\\.0\\.x\\s+or\\s+higher"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Certified Architect Labs",
+      "source": "imon-labs#claude-certified-architect-labs",
+      "says": {
+        "flowchart\\s+LR": "the command that does the task",
+        "claude\\s+--version": "the command that does the task",
+        "claude-code\\s+1\\.0\\.x\\s+or\\s+higher": "the command that does the task"
+      },
+      "title": "Custom slash commands and skills persist"
+    },
+    {
+      "id": "claudearch-012-operational-modes-and-refinement-pattern",
+      "language": "bash",
+      "chapter": "Claude architecture",
+      "xp": 20,
+      "brief": "Build the operational modes so that work starts in Plan Mode and finishes in Direct Execution. Activate with source ~/claude-architect/lab01/venv/bin/activate and check python3 -c \"import anthropic; print(anthropic.version)\" against anthropic==0.39.0. Then mkdir -p ~/claude-architect/lab12, lay out sandbox/models and sandbox/utils, draw the flow with flowchart TB, implement the switch in src.modes.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Operational Modes and Refinement Patterns\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "venv/bin/activate",
+        "anthropic==0.39.0",
+        "ANTHROPIC_API_KEY=\"sk-ant-api03-...\"",
+        "sandbox/models",
+        "sandbox/utils",
+        "src.modes"
+      ],
+      "mustMatch": [
+        "flowchart\\s+TB",
+        "source\\s+~/claude-architect/lab01/venv/bin/activate",
+        "python3\\s+-c\\s+\"import\\s+anthropic;\\s+print\\(anthropic\\.__version__\\)\""
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Certified Architect Labs",
+      "source": "imon-labs#claude-certified-architect-labs",
+      "says": {
+        "flowchart\\s+TB": "the command that does the task",
+        "source\\s+~/claude-architect/lab01/venv/bin/activate": "the command that does the task",
+        "python3\\s+-c\\s+\"import\\s+anthropic;\\s+print\\(anthropic\\.__version__\\)\"": "the command that does the task"
+      },
+      "title": "Operational modes and refinement pattern"
+    },
+    {
+      "id": "claudearch-013-prompt-engineering-for-trust-reducing-fa",
+      "language": "bash",
+      "chapter": "Claude architecture",
+      "xp": 20,
+      "brief": "This lab teaches prompt engineering as a trust engineering discipline. The goal is not to make a model \"more careful\"; the goal is to design prompts that produce a stable, predictable, low-noise signal a human (or a downstream pipeline) can actually act on. The lab is grounded in a concrete scenario — a CI/CD code-review bot — and uses it to show how vague instructions cause false positives, how false positives cause trust collapse, and how a categorical, rule-based prompt structure prevents both.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Prompt Engineering for Trust: Reducing False Positives in Agentic Systems\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "--version",
+        "venv/bin/activate",
+        "anthropic==0.39.0",
+        "ANTHROPIC_API_KEY=\"sk-ant-api03-...\"",
+        "fixtures/noise",
+        "fixtures/vuln"
+      ],
+      "mustMatch": [
+        "flowchart\\s+LR",
+        "python3\\s+--version",
+        "mkdir\\s+-p\\s+~/claude-architect/lab14"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Certified Architect Labs",
+      "source": "imon-labs#claude-certified-architect-labs",
+      "says": {
+        "flowchart\\s+LR": "the command that does the task",
+        "python3\\s+--version": "the command that does the task",
+        "mkdir\\s+-p\\s+~/claude-architect/lab14": "the command that does the task"
+      },
+      "title": "Prompt engineering for trust reducing false"
+    },
+    {
+      "id": "claudearch-014-few-shot-prompting-teaching-by-demonstra",
+      "language": "bash",
+      "chapter": "Claude architecture",
+      "xp": 20,
+      "brief": "This lab teaches few-shot prompting as a debugging and design discipline. The core claim is sharp: demonstration beats description. A prompt that describes the desired behavior in prose produces ambiguous output, because the model resolves the ambiguity against its training data, not against your project's standards. A prompt that includes a small number of worked examples — input, reasoning, output — produces output that matches your standards, because the model has a concrete template to generalize from.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Few-Shot Prompting: Teaching by Demonstration\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "--version",
+        "venv/bin/activate",
+        "anthropic==0.39.0",
+        "ANTHROPIC_API_KEY=\"sk-ant-api03-...\"",
+        "anthropic.Anthropic",
+        "client.messages.create"
+      ],
+      "mustMatch": [
+        "flowchart\\s+LR",
+        "python3\\s+--version",
+        "mkdir\\s+-p\\s+~/claude-architect/lab15"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Claude Certified Architect Labs",
+      "source": "imon-labs#claude-certified-architect-labs",
+      "says": {
+        "flowchart\\s+LR": "the command that does the task",
+        "python3\\s+--version": "the command that does the task",
+        "mkdir\\s+-p\\s+~/claude-architect/lab15": "the command that does the task"
+      },
+      "title": "Few shot prompting teaching by demonstration"
+    },
+    {
+      "id": "harnessagent-001-the-harness-loop-build-a-coding-agent-fr",
+      "language": "bash",
+      "chapter": "Agents",
+      "xp": 20,
+      "brief": "Tools like Claude Code, Cursor, and GitHub Copilot feel like magic. You type a request, and the AI reads your files, writes code, runs tests, and fixes bugs all on its own. It looks like the AI is \"thinking\" and \"doing things.\"",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# The Harness Loop: Build a Coding Agent from Scratch\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "venv/bin/activate",
+        "OPENROUTER_API_KEY=\"your-key-here\"",
+        "client.chat.completions.create",
+        "agent.py",
+        "user_input.lower",
+        "response.choices0.message.content"
+      ],
+      "mustMatch": [
+        "mkdir\\s+lab-project",
+        "cd\\s+lab-project",
+        "python3\\s+-m\\s+venv\\s+venv"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Harness Agent Labs",
+      "source": "imon-labs#harness-agent-labs",
+      "says": {
+        "mkdir\\s+lab-project": "the command that does the task",
+        "cd\\s+lab-project": "the command that does the task",
+        "python3\\s+-m\\s+venv\\s+venv": "the command that does the task"
+      },
+      "title": "The harness loop build a coding agent fr"
+    },
+    {
+      "id": "tensorcode-001-hands-on-lab-observing-weight-updates-du",
+      "language": "bash",
+      "chapter": "Agents",
+      "xp": 20,
+      "brief": "This lab teaches how neural network weights, biases, and gradients evolve during training by decomposing the process into nine observable, card-based steps. Unlike traditional tutorials that treat training as a black box, this lab exposes each computational stage for direct inspection.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Hands-On Lab: Observing Weight Updates During Neural Network Training — A Card-by-Card Walkthrough\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "venv/bin/activate",
+        "cards/data",
+        "cards/model",
+        "cards/inference",
+        "cards/evaluation",
+        "cards.base"
+      ],
+      "mustMatch": [
+        "python3\\s+-m\\s+venv\\s+venv",
+        "source\\s+venv/bin/activate",
+        "pip\\s+install\\s+torch\\s+pandas\\s+numpy\\s+scikit-learn"
+      ],
+      "origin": "Adapted from the IMON Labs collection, Tensorcode Labs",
+      "source": "imon-labs#tensorcode-labs",
+      "says": {
+        "python3\\s+-m\\s+venv\\s+venv": "the command that does the task",
+        "source\\s+venv/bin/activate": "the command that does the task",
+        "pip\\s+install\\s+torch\\s+pandas\\s+numpy\\s+scikit-learn": "the command that does the task"
+      },
+      "title": "Hands on lab observing weight updates during"
+    },
+    {
+      "id": "claude-032-sessions-and-compaction",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "A long session eventually fills the context window. When that happens the session is compacted: the older turns are summarised into a single block that keeps the decisions but drops the detail. The commands for reading the session, compacting it and clearing it are written in this lab.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Sessions and compaction in Claude Code\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "/compact",
+        "/clear",
+        "context"
+      ],
+      "mustMatch": [
+        "/compact",
+        "/clear",
+        "(?i)context"
+      ],
+      "mustNotMatch": [],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "/compact": "the command that compacts the session",
+        "/clear": "the command that clears the session"
+      },
+      "title": "Sessions and compaction in Claude Code"
+    },
+    {
+      "id": "claude-033-plan-mode-and-pre-execution-review",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "In plan mode the assistant may not touch the machine; it may only read and write the plan. The plan is reviewed before anything is run, so that the file names, the commands and the blast radius are all agreed before the first edit.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Plan mode and the pre-execution review\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "plan",
+        "approval",
+        "review"
+      ],
+      "mustMatch": [
+        "(?i)plan\\s*mode",
+        "(?i)approv",
+        "(?i)review"
+      ],
+      "mustNotMatch": [],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "(?i)plan\\s*mode": "the mode that forbids execution",
+        "(?i)approv": "the step where the plan is approved"
+      },
+      "title": "Plan mode and the pre-execution review"
+    },
+    {
+      "id": "claude-034-spec-first-development",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "A written specification is the contract between the plan and the code. It states the goal, the constraints and the acceptance criteria, so that both the implementation and the check can be read against the same text.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Spec first development\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "spec",
+        "acceptance",
+        "requirements"
+      ],
+      "mustMatch": [
+        "(?i)spec",
+        "(?i)acceptance",
+        "(?i)requirement"
+      ],
+      "mustNotMatch": [],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "(?i)acceptance": "the part that states what must be true when it is done",
+        "(?i)requirement": "the part that states what the work must satisfy"
+      },
+      "title": "Spec first development"
+    },
+    {
+      "id": "claude-035-custom-slash-commands",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "A slash command is a named prompt stored in the project. It is written as a markdown file in the commands folder, and its body can take arguments that are filled in when the command runs.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Custom slash commands as prompt templates\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        ".claude/commands",
+        "arguments",
+        "markdown"
+      ],
+      "mustMatch": [
+        "\\.claude/commands",
+        "\\$[ARGUMENTS\\]",
+        "(?i)argument"
+      ],
+      "mustNotMatch": [],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "\\.claude/commands": "where the command file lives",
+        "\\$[ARGUMENTS\\]": "the placeholder that takes the arguments"
+      },
+      "title": "Custom slash commands as prompt templates"
+    },
+    {
+      "id": "claude-036-hooks-for-automation",
+      "language": "bash",
+      "chapter": "Claude",
+      "xp": 20,
+      "brief": "A hook runs a command at a named point in the lifecycle, such as before a tool runs or after a tool finishes. The settings file lists the event, the matcher that decides whether the hook applies, and the command that is executed.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Automating workflows with hooks\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "hooks",
+        "matcher",
+        "command"
+      ],
+      "mustMatch": [
+        "(?i)hooks",
+        "(?i)matcher",
+        "(?i)command"
+      ],
+      "mustNotMatch": [],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "(?i)matcher": "the part that decides whether the hook applies",
+        "(?i)command": "the part that says what to run"
+      },
+      "title": "Automating workflows with hooks"
+    },
+    {
+      "id": "claude-037-headless-mode-and-output-parsing",
+      "language": "bash",
+      "chapter": "Claude Code",
+      "xp": 20,
+      "brief": "Headless mode runs the tool without a terminal attached and prints the result for a program to read. The output flags choose the format, and the print mode decides whether the result is shown or only the machine readable part is.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Headless mode and output parsing\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "--print",
+        "--output-format",
+        "json"
+      ],
+      "mustMatch": [
+        "--print",
+        "--output-format\\s+(text|json|stream-json)",
+        "(?i)json"
+      ],
+      "mustNotMatch": [],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "--print": "the flag that runs without a terminal",
+        "--output-format\\s+(text|json|stream-json)": "the flag that chooses the output format"
+      },
+      "title": "Headless mode and output parsing"
+    },
+    {
+      "id": "claude-038-native-sandboxing-and-action-rollback",
+      "language": "bash",
+      "chapter": "Claude Code",
+      "xp": 20,
+      "brief": "The sandbox decides what a command is allowed to touch. A write is confined to the working directory unless it is allowed, a network call needs permission, and the log of what was changed is what a rollback reads.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Native sandboxing and action rollback\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "sandbox",
+        "permission",
+        "rollback"
+      ],
+      "mustMatch": [
+        "(?i)sandbox",
+        "(?i)permission",
+        "(?i)rollback"
+      ],
+      "mustNotMatch": [],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "(?i)sandbox": "the part that confines what a command may touch",
+        "(?i)permission": "the part that grants the extra rights",
+        "(?i)rollback": "the part that undoes a change"
+      },
+      "title": "Native sandboxing and action rollback"
+    },
+    {
+      "id": "claude-039-project-memory-claude-md",
+      "language": "bash",
+      "chapter": "Claude Code",
+      "xp": 20,
+      "brief": "The claude.md file in the root of the project is read at the start of every session in that folder. It holds the house rules: how to run the tests, what the conventions are, and what must never be changed without asking.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Project memory with claude.md\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "claude.md",
+        "project",
+        "memory"
+      ],
+      "mustMatch": [
+        "claude\\.md",
+        "(?i)project",
+        "(?i)memory"
+      ],
+      "mustNotMatch": [],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "claude\\.md": "the file that holds the project memory"
+      },
+      "title": "Project memory with claude.md"
+    },
+    {
+      "id": "claude-040-shared-state-across-subagents",
+      "language": "bash",
+      "chapter": "Agents",
+      "xp": 20,
+      "brief": "When several agents work on one task they need a place to meet. A shared state file under the task directory holds the plan and the findings, and each agent reads it before it starts and writes its own result back when it finishes.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Shared state across subagents\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "subagent",
+        "state",
+        "shared"
+      ],
+      "mustMatch": [
+        "(?i)subagent",
+        "(?i)state",
+        "(?i)shar"
+      ],
+      "mustNotMatch": [],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "(?i)subagent": "the agents that share the state",
+        "(?i)shar": "the part that states what is shared"
+      },
+      "title": "Shared state across subagents"
+    },
+    {
+      "id": "claude-041-provisioning-infrastructure-with-an-agent",
+      "language": "bash",
+      "chapter": "Agents",
+      "xp": 20,
+      "brief": "An agent that provisions infrastructure writes the plan first, then applies it, then proves the result by reading the state back from the cloud. The check at the end is what makes the run trustworthy.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Provisioning infrastructure with an agent\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "terraform",
+        "plan",
+        "apply",
+        "verify"
+      ],
+      "mustMatch": [
+        "terraform\\s+plan",
+        "terraform\\s+apply",
+        "(?i)verif"
+      ],
+      "mustNotMatch": [],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "terraform\\s+plan": "the command that shows what would change",
+        "terraform\\s+apply": "the command that makes the change"
+      },
+      "title": "Provisioning infrastructure with an agent"
+    },
+    {
+      "id": "claude-042-session-control-and-context-management",
+      "language": "bash",
+      "chapter": "Claude Code",
+      "xp": 20,
+      "brief": "A session can be resumed, renamed or branched. The commands that resume a session by name, that show the sessions that exist, and that summarise where the context stands are written in this lab.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Session control and context management\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "resume",
+        "session",
+        "context"
+      ],
+      "mustMatch": [
+        "/resume",
+        "(?i)session",
+        "(?i)context"
+      ],
+      "mustNotMatch": [],
+      "origin": "Adapted from the IMON Labs collection, Claude Labs",
+      "source": "imon-labs#claude-labs",
+      "says": {
+        "/resume": "the command that resumes a session",
+        "(?i)context": "the part that describes the context"
+      },
+      "title": "Session control and context management"
+    }
+  ]
+}

@@ -59,6 +59,7 @@ const page = (track, name) => `<!doctype html>
   <nav class="lab-topnav" aria-label="Learning">
     <a href="./#learn">All labs</a>
     <a href="courses.html">Course catalog</a>
+    <a href="syllabus.html#${track.id}">Syllabus</a>
     <a href="progress.html">My progress</a>
     <a data-track-exam data-track-exam-key="${track.exam}" href="exams/?track=${track.exam}">Practical exam</a>
   </nav>

@@ -12,7 +12,8 @@ import { TRACKS } from '../docs/lab-tracks.js';
 const SHORT = {
   code: 'Code',
   ai: 'AI',
-  'ai-engineering': 'AI Engineering',
+  'ml-engineering': 'ML Engineering',
+  'llm-engineering': 'LLM Engineering',
   circuits: 'Circuits',
   systems: 'Systems',
   networking: 'Networking',

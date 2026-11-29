@@ -155,7 +155,8 @@
 /* Each track keeps the colour its cover artwork is drawn in, so a
    card on this page matches the poster a learner sees in the catalog. */
 #tracks [data-track=ai] { --track-ink: #e0bbff; }
-#tracks [data-track=ai-engineering] { --track-ink: #c9a6ff; }
+#tracks [data-track=ml-engineering] { --track-ink: #c9a6ff; }
+#tracks [data-track=llm-engineering] { --track-ink: #c9a6ff; }
 #tracks [data-track=circuits] { --track-ink: #ffc397; }
 #tracks [data-track=systems] { --track-ink: #a4dcff; }
 #tracks [data-track=networking] { --track-ink: #74d8c4; }

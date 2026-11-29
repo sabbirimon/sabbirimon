@@ -31,7 +31,8 @@ export const CURRICULUM_URLS = ['./data/lab-curriculum.json', './data/lab-course
  * never stops another track from loading.
  */
 export const TRACK_CURRICULUM = {
-  'ai-engineering': './data/lab-track-ai-engineering.json',
+  'ml-engineering': './data/lab-track-ml-engineering.json',
+  'llm-engineering': './data/lab-track-llm-engineering.json',
   networking: './data/lab-track-networking.json',
   support: './data/lab-track-support.json',
   sql: './data/lab-track-sql.json',

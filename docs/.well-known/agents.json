@@ -42,59 +42,14 @@
     "textSummary": "https://imon.com.bd/llms.txt",
     "sitemap": "https://imon.com.bd/sitemap.xml",
     "robots": "https://imon.com.bd/robots.txt",
-    "courseCount": 26,
+    "courseCount": 27,
     "exerciseCount": 2511
   },
   "entryPoints": [
     {
-      "path": "/quests.html",
-      "title": "Mystery quests",
-      "summary": "Six trails, 24 coins, and a local quest journal."
-    },
-    {
-      "path": "/sitemap.html",
-      "title": "Site map",
-      "summary": "Public navigation directory."
-    },
-    {
-      "path": "/courses.html",
-      "title": "Course catalog",
-      "summary": "Crawlable lesson links grouped by course and chapter, with links to the three built-in quizzes. All lessons can be opened without an account."
-    },
-    {
-      "path": "/syllabus.html",
-      "title": "Course syllabi",
-      "summary": "The plan for every course on the site: the modules in teaching order, the chapters in each module, the hours each one takes, and what you will be able to do at the end of the course."
-    },
-    {
-      "path": "/data-engineering.html",
-      "title": "Data Engineering Lab",
-      "summary": "Learn warehouses, pipelines, dbt, streaming, lakehouse and data quality through 45 exercises in 5 chapters, with a practical exam paper."
-    },
-    {
-      "path": "/cloud.html",
-      "title": "Cloud Lab",
-      "summary": "Learn aws, azure and gcp: networking, identity, compute, storage, data and the bill through 58 exercises in 6 chapters, with a practical exam paper."
-    },
-    {
-      "path": "/kubernetes.html",
-      "title": "Kubernetes & Containers Lab",
-      "summary": "Learn containers, workloads, configuration, storage, scheduling and operations through 54 exercises in 6 chapters, with a practical exam paper."
-    },
-    {
-      "path": "/security.html",
-      "title": "Cybersecurity Lab",
-      "summary": "Learn threats, cryptography, access control, network defence, endpoints and response through 56 exercises in 7 chapters, with a practical exam paper."
-    },
-    {
-      "path": "/cloudflare.html",
-      "title": "Cloudflare Lab",
-      "summary": "Learn workers, wrangler, kv, d1, r2, durable objects, caching, zero trust and dns through 112 exercises in 12 chapters, with a practical exam paper."
-    },
-    {
       "path": "/systems.html",
       "title": "Systems Lab",
-      "summary": "Learn networking, cloud usage, device support, defensive security and digital signals through 17 exercises in 9 chapters, with a practical exam paper."
+      "summary": "Learn networking, cloud usage, device support, defensive security and digital signals through 36 exercises in 9 chapters, with a practical exam paper."
     },
     {
       "path": "/networking.html",
@@ -104,12 +59,12 @@
     {
       "path": "/support.html",
       "title": "Device Support Lab",
-      "summary": "Learn a+ hardware, boot, storage, power and troubleshooting through 64 exercises in 9 chapters, with a practical exam paper."
+      "summary": "Learn a+ hardware, boot, storage, power and troubleshooting through 79 exercises in 10 chapters, with a practical exam paper."
     },
     {
       "path": "/sql.html",
       "title": "SQL Lab",
-      "summary": "Learn queries, joins, aggregates and schema design through 23 exercises in 3 chapters, with a practical exam paper."
+      "summary": "Learn queries, joins, aggregates and schema design through 48 exercises in 16 chapters, with a practical exam paper."
     },
     {
       "path": "/typescript.html",
@@ -134,7 +89,7 @@
     {
       "path": "/devops.html",
       "title": "DevOps Lab",
-      "summary": "Learn docker, kubernetes, ci, terraform, ansible and the cloud through 543 exercises in 37 chapters, with a practical exam paper."
+      "summary": "Learn docker, kubernetes, ci, terraform, ansible and the cloud through 556 exercises in 46 chapters, with a practical exam paper."
     },
     {
       "path": "/python.html",
@@ -144,7 +99,7 @@
     {
       "path": "/mobile.html",
       "title": "Mobile Lab",
-      "summary": "Learn swift, kotlin, flutter and react native through 36 exercises in 5 chapters, with a practical exam paper."
+      "summary": "Learn swift, kotlin, flutter and react native through 55 exercises in 12 chapters, with a practical exam paper."
     },
     {
       "path": "/php.html",
@@ -175,6 +130,31 @@
       "path": "/linux.html",
       "title": "Linux Lab",
       "summary": "Learn ubuntu, the shell, permissions, packages, services and the open source workflow through 128 exercises in 10 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/cloudflare.html",
+      "title": "Cloudflare Lab",
+      "summary": "Learn workers, wrangler, kv, d1, r2, durable objects, caching, zero trust and dns through 112 exercises in 12 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/data-engineering.html",
+      "title": "Data Engineering Lab",
+      "summary": "Learn warehouses, pipelines, dbt, streaming, lakehouse and data quality through 45 exercises in 5 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/cloud.html",
+      "title": "Cloud Lab",
+      "summary": "Learn aws, azure and gcp: networking, identity, compute, storage, data and the bill through 58 exercises in 6 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/kubernetes.html",
+      "title": "Kubernetes & Containers Lab",
+      "summary": "Learn containers, workloads, configuration, storage, scheduling and operations through 54 exercises in 6 chapters, with a practical exam paper."
+    },
+    {
+      "path": "/security.html",
+      "title": "Cybersecurity Lab",
+      "summary": "Learn threats, cryptography, access control, network defence, endpoints and response through 56 exercises in 7 chapters, with a practical exam paper."
     },
     {
       "path": "/",
@@ -224,6 +204,16 @@
       ]
     },
     {
+      "path": "/credits.html",
+      "title": "Source credits",
+      "summary": "Where the course material came from: every source family, the licence that comes with it, and how many exercises each one covers. The counts are generated from the published course data."
+    },
+    {
+      "path": "/syllabus.html",
+      "title": "Course syllabi",
+      "summary": "The plan for every course on the site: the modules in teaching order, the chapters in each module, the hours each one takes, and what you will be able to do at the end of the course."
+    },
+    {
       "path": "/lab.html",
       "title": "Code Lab",
       "summary": "A browser practice lab for HTML, CSS and JavaScript: lesson panel, file rail, editor, live preview and terminal. Exercises carry a goal, study material, exam instructions and an outcome; correct answers pay XP, wrong answers explain what is wrong, where and how to fix it."
@@ -234,51 +224,26 @@
       "summary": "Learn Python, machine learning and system design. Python runs in the browser through a small teaching interpreter, with a fake HTTP client and an in-memory SQL engine."
     },
     {
+      "path": "/ml-engineering.html",
+      "title": "ML Engineering Lab",
+      "summary": "The training bench for machine learning: fine-tuning, the tensor and autodiff machinery, the MLOps pipeline and model deployment, each with the material behind the exercises."
+    },
+    {
+      "path": "/llm-engineering.html",
+      "title": "LLM Engineering Lab",
+      "summary": "The application bench for language models: the Claude API, embeddings, retrieval and agent loops, each with the material behind the exercises."
+    },
+    {
       "path": "/circuits.html",
       "title": "Circuits & Signals",
       "summary": "Build virtual circuits, change their connections, and inspect signals on a scope."
-    },
-    {
-      "path": "/arcade/",
-      "title": "Pixel Arcade",
-      "summary": "Signal Runner, Prism Breaker and Star Patrol."
-    },
-    {
-      "path": "/gridworks/",
-      "title": "IMON Gridworks",
-      "summary": "A standalone 18-city infrastructure management game with a pure simulation engine and a canvas UI. Power and data travel through separate layers; later chapters unlock regional links, LEO ground stations and paid automation."
-    },
-    {
-      "path": "/tools/",
-      "title": "Developer Toolbox",
-      "summary": "Offline-first developer utilities: JSON/YAML/Terraform/SQL/XML formatters, Base64, JWT decoder, timestamp converter, regex tester, UUID generator, hash generator, colour contrast checker, DNS lookup."
-    },
-    {
-      "path": "/privacy.html",
-      "title": "Privacy & data notice",
-      "summary": "Every third-party service the browser contacts, every local storage key, what reaches the optional database on sign-in, and what is never stored."
-    },
-    {
-      "path": "/credits.html",
-      "title": "Source credits",
-      "summary": "Where the course material came from: every source family, the licence that comes with it, and how many exercises each one covers. The counts are generated from the published course data."
-    },
-    {
-      "path": "/login.html",
-      "title": "Log in",
-      "summary": "Optional Google registration and sign-in, account passwords and private cloud progress."
-    },
-    {
-      "path": "/ai-engineering.html",
-      "title": "AI Engineering Lab",
-      "summary": "The engineering bench for machine learning: training, MLOps, LLMOps, retrieval, the Claude API and agents, each with the material behind the exercises."
     }
   ],
   "machineReadable": [
     {
       "path": "/data/course-index.json",
       "format": "application/json",
-      "description": "All 26 courses with exercise IDs, titles, chapters, briefs and stable absolute exercise URLs, plus the quiz URL for each course."
+      "description": "All 27 courses with exercise IDs, titles, chapters, briefs and stable absolute exercise URLs, plus the quiz URL for each course."
     },
     {
       "path": "/data/credits.json",
@@ -296,9 +261,14 @@
       "description": "The AI Lab course: 69 exercises across 7 chapters, with briefs, requirements and reference answers."
     },
     {
-      "path": "/data/lab-track-ai-engineering.json",
+      "path": "/data/lab-track-ml-engineering.json",
       "format": "application/json",
-      "description": "The AI Engineering Lab course: 211 exercises across 15 chapters, with briefs, requirements and reference answers."
+      "description": "The ML Engineering Lab course: 115 exercises across 9 chapters, with briefs, requirements and reference answers."
+    },
+    {
+      "path": "/data/lab-track-llm-engineering.json",
+      "format": "application/json",
+      "description": "The LLM Engineering Lab course: 96 exercises across 6 chapters, with briefs, requirements and reference answers."
     },
     {
       "path": "/data/circuits-course.json",
@@ -414,101 +384,6 @@
       "path": "/data/credits.json",
       "format": "application/json",
       "description": "The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers."
-    },
-    {
-      "path": "/data/credits.json",
-      "format": "application/json",
-      "description": "The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers."
-    },
-    {
-      "path": "/data/credits.json",
-      "format": "application/json",
-      "description": "The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers."
-    },
-    {
-      "path": "/data/credits.json",
-      "format": "application/json",
-      "description": "The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers."
-    },
-    {
-      "path": "/data/credits.json",
-      "format": "application/json",
-      "description": "The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers."
-    },
-    {
-      "path": "/data/credits.json",
-      "format": "application/json",
-      "description": "The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers."
-    },
-    {
-      "path": "/data/credits.json",
-      "format": "application/json",
-      "description": "The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers."
-    },
-    {
-      "path": "/data/credits.json",
-      "format": "application/json",
-      "description": "The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers."
-    },
-    {
-      "path": "/data/credits.json",
-      "format": "application/json",
-      "description": "The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers."
-    },
-    {
-      "path": "/llms.txt",
-      "format": "text/plain",
-      "description": "A hand-written plain-text map of the site for language models."
-    },
-    {
-      "path": "/.well-known/agents.json",
-      "format": "application/json",
-      "description": "This file."
-    },
-    {
-      "path": "/sitemap.xml",
-      "format": "application/xml",
-      "description": "Canonical URL list."
-    },
-    {
-      "path": "/robots.txt",
-      "format": "text/plain",
-      "description": "Crawling policy."
-    },
-    {
-      "path": "/manifest.webmanifest",
-      "format": "application/manifest+json",
-      "description": "Installable web app identity for the main site."
-    },
-    {
-      "path": "/ai-lab.webmanifest",
-      "format": "application/manifest+json",
-      "description": "Installable web app identity for the AI Lab, separate from the main site."
-    },
-    {
-      "path": "/data/news.json",
-      "format": "application/json",
-      "description": "The daily headline snapshot."
-    },
-    {
-      "path": "/data/science.json",
-      "format": "application/json",
-      "description": "The daily science and space headline snapshot."
-    },
-    {
-      "path": "/data/quiz.json",
-      "format": "application/json",
-      "description": "The daily 30-question computer-science quiz pack."
-    },
-    {
-      "path": "/data/quiz-bank.json",
-      "format": "application/json",
-      "description": "The original local question bank used when the quiz API is unavailable."
-    },
-    {
-      "path": "/art/world-countries.json",
-      "format": "application/json",
-      "description": "Locally hosted country and territory outlines and flags."
     }
   ],
   "thirdPartyServices": [

@@ -29,7 +29,6 @@ import { c } from './chapters/c.mjs';
 import { tooling } from './chapters/tooling.mjs';
 import { devops } from './chapters/devops.mjs';
 import { python } from './chapters/python.mjs';
-import { ai } from './chapters/ai.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const docs = path.join(root, 'docs');
@@ -41,8 +40,7 @@ const TRACKS = [
   { spec: c, track: 'systems-c' },
   { spec: tooling, track: 'tooling' },
   { spec: devops, track: 'devops' },
-  { spec: python, track: 'python' },
-  { spec: ai, track: 'ai' }
+  { spec: python, track: 'python' }
 ];
 
 /**

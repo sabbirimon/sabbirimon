@@ -533,7 +533,11 @@ const payload = {
     courses: courses.length,
     modules: courses.reduce((sum, course) => sum + course.modules.length, 0),
     chapters: courses.reduce((sum, course) => sum + course.chapterCount, 0),
-    hours: Math.round(courses.reduce((sum, course) => sum + course.hours, 0))
+    // The total is the sum of the courses, kept to one decimal so it
+    // agrees with the per-course figures exactly. Rounding it to a
+    // whole number would make the header disagree with the courses it
+    // summarises.
+    hours: Math.round(courses.reduce((sum, course) => sum + course.hours, 0) * 10) / 10
   },
   courses
 };

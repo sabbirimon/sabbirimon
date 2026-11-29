@@ -1,10 +1,10 @@
 {
   "generated": "2026-11-29",
   "totals": {
-    "courses": 26,
-    "modules": 86,
+    "courses": 27,
+    "modules": 87,
     "chapters": 317,
-    "hours": 1182
+    "hours": 1182.1
   },
   "courses": [
     {
@@ -775,21 +775,21 @@
       "url": "https://imon.com.bd/ai-lab.html"
     },
     {
-      "id": "ai-engineering",
-      "title": "AI Engineering Lab",
-      "subject": "MLOps, LLMOps, fine-tuning, agents and the Claude API",
-      "summary": "The engineering bench. Fine-tune a model, orchestrate the pipeline, serve it behind an API and put an agent loop on top.",
+      "id": "ml-engineering",
+      "title": "ML Engineering Lab",
+      "subject": "Fine-tuning, the MLOps pipeline and model deployment",
+      "summary": "The training bench. Build the tensor machinery, fine-tune a model, orchestrate the pipeline and put it behind a service.",
       "level": "Intermediate",
-      "hours": 55,
-      "courseName": "The AI Bench: Engineering, MLOps, LLMOps & Agents",
-      "outcome": "You can train a model, put it behind an API, watch it in production, and know when to reach for retrieval, an agent, or neither.",
-      "needs": "No prior machine learning experience needed, though Python is assumed. Everything runs on a laptop: the frameworks are free, and the model weights are small enough to train in a notebook.",
+      "hours": 32,
+      "courseName": "The ML Bench: Training, Pipelines & Deployment",
+      "outcome": "You can train a model, orchestrate the pipeline that trains it, put it behind a service, and keep track of every run you have ever done.",
+      "needs": "Some Python is assumed — functions, lists and dictionaries should be comfortable. No machine learning background is needed: the course builds the ideas from the arithmetic up, and everything runs on a laptop.",
       "prerequisites": [
         "Python, and enough of it to write a class and read a traceback.",
         "Some machine learning — you should know what a training loop and a gradient are.",
         "Docker basics help, but the container labs teach what they need."
       ],
-      "assessment": "Each lab is checked in the browser against the shape of the code the task needs. The module quizzes close each part, and the practical exam asks you to take a model to production and say what you would monitor.",
+      "assessment": "Each lab is checked in the browser against the shape of the code the task needs. The module quizzes close each part, and the practical exam asks you to take a tuned model to production and say what you would monitor.",
       "materials": [
         {
           "name": "PyTorch tutorials",
@@ -798,10 +798,6 @@
         {
           "name": "MLflow and Airflow documentation",
           "note": "The two tools the pipeline modules use most."
-        },
-        {
-          "name": "Anthropic documentation",
-          "note": "The Claude API, the SDK and the tool-use reference."
         }
       ],
       "tools": [
@@ -818,32 +814,26 @@
           "linkText": "Install guide at numpy.org"
         },
         {
-          "name": "Anthropic SDK",
-          "purpose": "The official Python and TypeScript client for the Claude API. It is what the agents, tool-use and RAG labs call, and it handles the request format, the streaming and the tool-use loop for you.",
-          "url": "https://github.com/anthropics/anthropic-sdk-python",
-          "linkText": "Source and install notes on GitHub"
+          "name": "Apache Airflow",
+          "purpose": "The scheduler the pipeline labs use. It is the standard way to say what runs, when it runs and what happens when a step fails.",
+          "url": "https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html",
+          "linkText": "Install guide at airflow.apache.org"
         }
       ],
       "topics": [
         "Fine-tuning a model with LoRA",
         "Building the tensor and autodiff machinery",
-        "Serving a model behind an API",
         "The MLOps loop from data to deployment",
         "Airflow pipelines and data engineering",
         "Containers and microservices for ML",
         "Blue-green, canary and rolling releases",
-        "Experiment tracking and the model registry",
-        "Observability, prompts and evaluation for LLMs",
-        "Embeddings and vector search",
-        "Retrieval-augmented generation",
-        "Building with the Claude API and the SDK",
-        "Agent loops, tool use and multi-agent systems"
+        "Experiment tracking and the model registry"
       ],
       "modules": [
         {
           "name": "Training a model",
           "level": "Foundation",
-          "hours": 10.7,
+          "hours": 14.4,
           "chapters": [
             {
               "name": "AI engineering",
@@ -876,7 +866,7 @@
         {
           "name": "The MLOps pipeline",
           "level": "Advanced",
-          "hours": 22.9,
+          "hours": 17.6,
           "chapters": [
             {
               "name": "MLOps",
@@ -1056,7 +1046,79 @@
                 "mlops-102-track-a-simple-prompt-experiment-with-ml",
                 "mlops-103-prompt-versioning-with-mlflow-genai-trac"
               ]
-            },
+            }
+          ]
+        }
+      ],
+      "chapterCount": 9,
+      "exerciseCount": 115,
+      "url": "https://imon.com.bd/ml-engineering.html"
+    },
+    {
+      "id": "llm-engineering",
+      "title": "LLM Engineering Lab",
+      "subject": "The Claude API, embeddings, retrieval and agent loops",
+      "summary": "The application bench. Call the Claude API, build the retrieval layer and write an agent loop that terminates.",
+      "level": "Intermediate",
+      "hours": 23.1,
+      "courseName": "The LLM Bench: The Claude API, Retrieval & Agents",
+      "outcome": "You can build applications on top of a large language model — retrieval, tool use and agent loops — and know when a prompt, a retrieval step or an agent is the right answer.",
+      "needs": "Some Python is assumed — functions, lists and dictionaries should be comfortable. No machine learning background is needed: the course starts from a single API call and builds up from there.",
+      "prerequisites": [
+        "Python, and enough of it to write a class and read a traceback.",
+        "An API key for the Anthropic API. The labs that call Claude need one; the rest do not.",
+        "No machine learning background. The course starts from a single API call and builds up."
+      ],
+      "assessment": "Each lab is checked in the browser against the shape of the code the task needs. The module quizzes close each part, and the practical exam asks you to ground an answer in retrieved documents and bound an agent loop.",
+      "materials": [
+        {
+          "name": "Anthropic documentation",
+          "note": "The Claude API, the SDK, the tool-use reference and the prompting guide."
+        },
+        {
+          "name": "Chroma documentation",
+          "note": "The vector store the retrieval labs use."
+        },
+        {
+          "name": "Claude Code documentation",
+          "note": "The coding agent whose anatomy the agent labs rebuild by hand."
+        }
+      ],
+      "tools": [
+        {
+          "name": "Anthropic SDK",
+          "purpose": "The Python client for the Claude API. Every application lab in this track is written against it, so the request and response shapes are the ones you will meet in production.",
+          "url": "https://docs.anthropic.com/en/api/client-sdks",
+          "linkText": "Install guide at docs.anthropic.com"
+        },
+        {
+          "name": "Chroma",
+          "purpose": "The vector database the retrieval labs use. It stores embeddings, searches them by similarity, and gives you a collection you can query from Python without running a server.",
+          "url": "https://docs.trychroma.com/docs/overview/introduction",
+          "linkText": "Quickstart at docs.trychroma.com"
+        },
+        {
+          "name": "Claude Code",
+          "purpose": "The coding agent you can point at a repository. It reads the code, makes the change and explains what it did — the same loop the agent labs build by hand.",
+          "url": "https://docs.anthropic.com/en/docs/claude-code/overview",
+          "linkText": "Docs at docs.anthropic.com"
+        }
+      ],
+      "topics": [
+        "Calling the Claude API with the Anthropic SDK",
+        "Prompting that survives contact with a real model",
+        "Embeddings and the vector store behind them",
+        "Retrieval that puts the right chunk in the window",
+        "Claude Code and the anatomy of a coding agent",
+        "The Claude architecture behind the API",
+        "Building an agent loop that terminates"
+      ],
+      "modules": [
+        {
+          "name": "The Claude API",
+          "level": "Foundation",
+          "hours": 8.5,
+          "chapters": [
             {
               "name": "LLMOps",
               "goal": "Watch, version and evaluate an application built on a language model.",
@@ -1086,32 +1148,6 @@
                 "llmops-019-self-rag-self-reflective-rag-five-llm-as",
                 "llmops-020-rag-with-a-feedback-loop",
                 "llmops-021-agentic-rag"
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Retrieval and the Claude API",
-          "level": "Intermediate",
-          "hours": 15.3,
-          "chapters": [
-            {
-              "name": "Embeddings",
-              "goal": "Turn text into numbers you can search by meaning.",
-              "outcome": "You can build a vector store and search it by meaning rather than by keyword.",
-              "exam": "Say what an embedding is, how you would embed a question and search for it, and say which part of the pipeline is hardest to get right.",
-              "blocks": 4,
-              "exercises": 9,
-              "exerciseIds": [
-                "embeddings-001-deploying-qdrant-server-on-aws",
-                "embeddings-002-embedding-generation-pipeline",
-                "embeddings-003-embedding-generation-pipeline-with-searc",
-                "embeddings-004-embedding-generation-pipeline-in-k3s",
-                "embeddings-005-embedding-generation-pipeline-in-k3s-wit",
-                "embeddings-006-deploying-opensearch-on-an-aws-ec2-insta",
-                "embeddings-007-embedding-generation-pipeline-pgvector",
-                "embeddings-008-embedding-pipeline-with-search-gateway",
-                "embeddings-009-embedding-pipeline-in-k3s-with-pgvector-"
               ]
             },
             {
@@ -1159,27 +1195,31 @@
                 "claude-035-custom-slash-commands",
                 "claude-036-hooks-for-automation"
               ]
-            },
+            }
+          ]
+        },
+        {
+          "name": "Retrieval and the Claude API",
+          "level": "Intermediate",
+          "hours": 8.5,
+          "chapters": [
             {
-              "name": "Claude Code",
-              "goal": "Use the coding agent in a way that a team can repeat.",
-              "outcome": "You can set the coding agent up so a whole team gets the same behaviour from it.",
-              "exam": "Write a project slash command, say what belongs in the context file, and describe what a hook is for.",
+              "name": "Embeddings",
+              "goal": "Turn text into numbers you can search by meaning.",
+              "outcome": "You can build a vector store and search it by meaning rather than by keyword.",
+              "exam": "Say what an embedding is, how you would embed a question and search for it, and say which part of the pipeline is hardest to get right.",
               "blocks": 4,
-              "exercises": 12,
+              "exercises": 9,
               "exerciseIds": [
-                "claudecode-001-mastering-claude-code-slash-commands-ses",
-                "claudecode-002-context-window-management-in-claude-code",
-                "claudecode-003-mastering-persistent-context-in-claude-c",
-                "claudecode-004-mastering-claude-code-hooks",
-                "claudecode-005-building-packaging-testing-claude-code-p",
-                "claudecode-006-working-with-claude-code-skills",
-                "claudecode-007-working-with-claude-code-subagents",
-                "claudecode-008-working-with-mcp-servers-in-claude-code",
-                "claude-037-headless-mode-and-output-parsing",
-                "claude-038-native-sandboxing-and-action-rollback",
-                "claude-039-project-memory-claude-md",
-                "claude-042-session-control-and-context-management"
+                "embeddings-001-deploying-qdrant-server-on-aws",
+                "embeddings-002-embedding-generation-pipeline",
+                "embeddings-003-embedding-generation-pipeline-with-searc",
+                "embeddings-004-embedding-generation-pipeline-in-k3s",
+                "embeddings-005-embedding-generation-pipeline-in-k3s-wit",
+                "embeddings-006-deploying-opensearch-on-an-aws-ec2-insta",
+                "embeddings-007-embedding-generation-pipeline-pgvector",
+                "embeddings-008-embedding-pipeline-with-search-gateway",
+                "embeddings-009-embedding-pipeline-in-k3s-with-pgvector-"
               ]
             },
             {
@@ -1214,6 +1254,28 @@
           "hours": 6.1,
           "chapters": [
             {
+              "name": "Claude Code",
+              "goal": "Use the coding agent in a way that a team can repeat.",
+              "outcome": "You can set the coding agent up so a whole team gets the same behaviour from it.",
+              "exam": "Write a project slash command, say what belongs in the context file, and describe what a hook is for.",
+              "blocks": 4,
+              "exercises": 12,
+              "exerciseIds": [
+                "claudecode-001-mastering-claude-code-slash-commands-ses",
+                "claudecode-002-context-window-management-in-claude-code",
+                "claudecode-003-mastering-persistent-context-in-claude-c",
+                "claudecode-004-mastering-claude-code-hooks",
+                "claudecode-005-building-packaging-testing-claude-code-p",
+                "claudecode-006-working-with-claude-code-skills",
+                "claudecode-007-working-with-claude-code-subagents",
+                "claudecode-008-working-with-mcp-servers-in-claude-code",
+                "claude-037-headless-mode-and-output-parsing",
+                "claude-038-native-sandboxing-and-action-rollback",
+                "claude-039-project-memory-claude-md",
+                "claude-042-session-control-and-context-management"
+              ]
+            },
+            {
               "name": "Agents",
               "goal": "Know what an agent is, and what it takes to make one work.",
               "outcome": "You know what an agent is and what has to be true for one to work.",
@@ -1230,9 +1292,9 @@
           ]
         }
       ],
-      "chapterCount": 15,
-      "exerciseCount": 211,
-      "url": "https://imon.com.bd/ai-engineering.html"
+      "chapterCount": 6,
+      "exerciseCount": 96,
+      "url": "https://imon.com.bd/llm-engineering.html"
     },
     {
       "id": "circuits",
