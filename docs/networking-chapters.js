@@ -344,11 +344,11 @@ export const NETWORKING_CHAPTERS = {
           title: 'The records a name can point to',
           caption: 'The type of record decides the answer. The number of seconds beside it is the time to live, which is how long the answer may be cached.',
           data: [
-            { label: 'A', group: 'address', value: 1 },
-            { label: 'AAAA', group: 'address', value: 2 },
-            { label: 'CNAME', group: 'alias', value: 3 },
-            { label: 'MX', group: 'mail', value: 4 },
-            { label: 'TXT', group: 'other', value: 5 }
+            { label: 'A', group: 'address', value: 1, color: '#65b2ff' },
+            { label: 'AAAA', group: 'address', value: 2, color: '#65b2ff' },
+            { label: 'CNAME', group: 'alias', value: 3, color: '#95ffa4' },
+            { label: 'MX', group: 'mail', value: 4, color: '#ffb86c' },
+            { label: 'TXT', group: 'other', value: 5, color: '#b9a6ff' }
           ]
         }
       },
@@ -568,11 +568,11 @@ export const NETWORKING_CHAPTERS = {
           title: 'Signal strength against distance',
           caption: 'The reading is logarithmic, so a change of ten in the number is a change of ten times in the power. The usable range of a good access point is roughly −50 dBm to −70 dBm.',
           data: [
-            { label: '1 m', value: -35, group: 'signal' },
-            { label: '5 m', value: -48, group: 'signal' },
-            { label: '10 m', value: -55, group: 'signal' },
-            { label: '20 m', value: -62, group: 'signal' },
-            { label: '50 m', value: -72, group: 'signal' },
+            { label: '1 m', value: -35, group: 'signal', color: '#65b2ff' },
+            { label: '5 m', value: -48, group: 'signal', color: '#65b2ff' },
+            { label: '10 m', value: -55, group: 'signal', color: '#65b2ff' },
+            { label: '20 m', value: -62, group: 'signal', color: '#65b2ff' },
+            { label: '50 m', value: -72, group: 'signal', color: '#65b2ff' },
             { label: 'usable', value: -70, group: 'threshold', color: '#f92672' },
             { label: 'unusable', value: -80, group: 'threshold', color: '#f92672' }
           ]

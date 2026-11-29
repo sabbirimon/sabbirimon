@@ -99,7 +99,18 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'The limits on the free plan',
         body: 'The free plan gives you 100,000 requests a day, resetting at midnight UTC. Each request gets 10 milliseconds of CPU time and 128 MB of memory, and you may make 50 subrequests in one invocation. Exceeding the CPU or the memory limit is error 1102, and exceeding the daily request quota is error 1027. The script may be 64 MiB uncompressed, and you may declare 64 environment variables of 5 KB each.',
-        code: 'Free plan, per day:\n  100,000 requests\n  10 ms CPU per request\n  128 MB memory per isolate\n  50 subrequests per invocation\n  64 MiB script\n\nErrors:\n  1102  out of CPU or memory\n  1027  out of daily requests'
+        code: 'Free plan, per day:\n  100,000 requests\n  10 ms CPU per request\n  128 MB memory per isolate\n  50 subrequests per invocation\n  64 MiB script\n\nErrors:\n  1102  out of CPU or memory\n  1027  out of daily requests',
+        chart: {
+          kind: 'meters',
+          title: 'The Worker limits on the free plan',
+          caption: 'The memory and the subrequests are small, but the request allowance is a hundred thousand a day and the CPU is ten milliseconds, which is far more than a request that reads a file and returns it.',
+          data: [
+            { label: 'Requests a day', value: 100000, max: 100000, color: '#65b2ff' },
+            { label: 'CPU per request (ms)', value: 10, max: 100, color: '#95ffa4' },
+            { label: 'Memory (MB)', value: 128, max: 128, color: '#ffb86c' },
+            { label: 'Subrequests', value: 50, max: 50, color: '#b9a6ff' }
+          ]
+        }
       },
       {
         title: 'Web-standard APIs on the edge',
@@ -132,7 +143,19 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'The compatibility date decides the runtime',
         body: 'The compatibility date is required, and it is the single most important line in the file. It pins the runtime behaviour, so a Worker that worked last month works the same way this month unless you move the date on purpose. Compatibility flags opt you into behaviour that is not yet on by default, and `nodejs_compat` is the one that brings in the Node API subset.',
-        code: '{\n  "compatibility_date": "2026-11-28",\n  "compatibility_flags": ["nodejs_compat"]\n}\n\n// The date is a gate. Move it and the runtime changes\n// under you, which is why it belongs in the file and\n// in the commit that changes it.'
+        code: '{\n  "compatibility_date": "2026-11-28",\n  "compatibility_flags": ["nodejs_compat"]\n}\n\n// The date is a gate. Move it and the runtime changes\n// under you, which is why it belongs in the file and\n// in the commit that changes it.',
+        chart: {
+          kind: 'bar',
+          title: 'What each part of the config is for',
+          caption: 'Every key in the file answers one question: what the Worker is, when its behaviour is pinned, what it may read and where its files come from.',
+          data: [
+            { label: 'Name', value: 1, color: '#65b2ff' },
+            { label: 'Compatibility date', value: 1, color: '#95ffa4' },
+            { label: 'Bindings', value: 1, color: '#ffb86c' },
+            { label: 'Vars', value: 1, color: '#b9a6ff' },
+            { label: 'Assets', value: 1, color: '#63f2f1' }
+          ]
+        }
       },
       {
         title: 'Vars, secrets and the rule about names',
@@ -170,7 +193,19 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'The commands you will actually use',
         body: 'Wrangler is one command with subcommands under it. The four that matter day to day are `init` to scaffold, `dev` to run locally, `deploy` to publish and `tail` to watch the live logs. Everything else is a variation on those.',
-        code: 'npx wrangler init my-api      # scaffold\nnpx wrangler dev              # local, port 8787\nnpx wrangler deploy           # publish\nnpx wrangler tail             # live logs\nnpx wrangler types            # write the binding types'
+        code: 'npx wrangler init my-api      # scaffold\nnpx wrangler dev              # local, port 8787\nnpx wrangler deploy           # publish\nnpx wrangler tail             # live logs\nnpx wrangler types            # write the binding types',
+        chart: {
+          kind: 'bar',
+          title: 'The Wrangler commands',
+          caption: 'Most days need three of them: dev to see the change, deploy to publish it, and tail to watch the traffic.',
+          data: [
+            { label: 'dev', value: 5, color: '#65b2ff' },
+            { label: 'deploy', value: 5, color: '#95ffa4' },
+            { label: 'tail', value: 4, color: '#ffb86c' },
+            { label: 'types', value: 3, color: '#b9a6ff' },
+            { label: 'secret put', value: 3, color: '#e879f9' }
+          ]
+        }
       },
       {
         title: 'Running it locally',
@@ -241,14 +276,36 @@ export const CLOUDFLARE_CHAPTERS = {
         code: 'const { keys, list_complete, cursor } = await env.SESSIONS.list({\n  prefix: "user:",\n  limit: 100\n});\n\nawait env.SESSIONS.delete("session-123");'
       },
       {
-        title: 'The limits on the free plan',
+        title: 'The limits of KV',
         body: 'A namespace holds 1 GB and an account holds 1 GB in total. A key is at most 512 bytes and may not be empty, a dot or two dots. A value is at most 25 MiB and the metadata is at most 1024 bytes. The free plan gives 100,000 reads a day and 1,000 writes a day to different keys, and writing to the same key faster than once a second gets a 429.',
-        code: 'Free plan, per day:\n  100,000 reads\n  1,000 writes to different keys\n  1 write per second to the same key\n\nLimits:\n  key        512 bytes\n  value      25 MiB\n  metadata  1,024 bytes\n  namespace  1 GB (and 1 GB per account)'
+        code: 'Free plan, per day:\n  100,000 reads\n  1,000 writes to different keys\n  1 write per second to the same key\n\nLimits:\n  key        512 bytes\n  value      25 MiB\n  metadata  1,024 bytes\n  namespace  1 GB (and 1 GB per account)',
+        chart: {
+          kind: 'meters',
+          title: 'The store limits on the free plan',
+          caption: 'Each store has a different currency: KV counts reads and writes, D1 counts rows and bytes, and R2 counts gigabytes and operations.',
+          data: [
+            { label: 'KV reads a day', value: 100000, max: 100000, color: '#65b2ff' },
+            { label: 'KV writes a day', value: 1000, max: 1000, color: '#95ffa4' },
+            { label: 'D1 rows read a day', value: 5000000, max: 5000000, color: '#ffb86c' },
+            { label: 'D1 rows written a day', value: 100000, max: 100000, color: '#b9a6ff' }
+          ]
+        }
       },
       {
         title: 'Which store to reach for',
         body: 'KV is for values that are read a lot and change rarely: configuration, sessions, routing metadata, feature flags. D1 is for relational data you need to query. R2 is for files. A Durable Object is for state that has to be strongly consistent and belongs to one thing. The mistake to avoid is putting a counter in KV, because the write limit and the consistency model are both wrong for it.',
-        code: '// The table, from the Cloudflare docs:\n//\n// KV   eventually consistent, key lookups only\n// D1  relational, SQL, read heavy\n// R2  strongly consistent per object, files\n// DO  private and strongly consistent, one id one instance'
+        code: '// The table, from the Cloudflare docs:\n//\n// KV   eventually consistent, key lookups only\n// D1  relational, SQL, read heavy\n// R2  strongly consistent per object, files\n// DO  private and strongly consistent, one id one instance',
+        chart: {
+          kind: 'bar',
+          title: 'What each store is for',
+          caption: 'KV is fast and eventually consistent, D1 is exact and relational, R2 holds large files and Durable Objects hold one live object at a time.',
+          data: [
+            { label: 'KV', value: 1, color: '#65b2ff' },
+            { label: 'D1', value: 1, color: '#95ffa4' },
+            { label: 'R2', value: 1, color: '#ffb86c' },
+            { label: 'Durable Objects', value: 1, color: '#b9a6ff' }
+          ]
+        }
       }
     ],
     exam: 'Write the code that stores a session with a one-hour expiry and reads it back with a ten-minute edge cache. Say why a balance would be the wrong thing to keep in KV.',
@@ -266,7 +323,18 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'The four ways to run a statement',
         body: '`all` returns every row as an array of objects. `first` returns the first row, or the first column of it if you name a column, or null when there is no row. `run` is for writes and returns the full result object with the success flag and the metadata. `raw` returns the rows as arrays rather than objects, and with the column names option it puts a header row in front.',
-        code: 'const rows   = await stmt.all();\nconst one    = await stmt.first();\nconst name   = await stmt.first("name");\nconst result = await stmt.run();\nconst raw    = await stmt.raw({ columnNames: true });'
+        code: 'const rows   = await stmt.all();\nconst one    = await stmt.first();\nconst name   = await stmt.first("name");\nconst result = await stmt.run();\nconst raw    = await stmt.raw({ columnNames: true });',
+        chart: {
+          kind: 'bar',
+          title: 'The four ways to run a statement',
+          caption: 'Two of them read and two of them write. The one that returns a single row is first, because it is the most common.',
+          data: [
+            { label: 'first()', value: 4, color: '#65b2ff' },
+            { label: 'all()', value: 3, color: '#95ffa4' },
+            { label: 'run()', value: 2, color: '#ffb86c' },
+            { label: 'raw()', value: 1, color: '#b9a6ff' }
+          ]
+        }
       },
       {
         title: 'What a write gives back',
@@ -296,7 +364,18 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'The free tier and the type rules',
         body: 'The free plan gives 5 million rows read a day and 100,000 rows written a day, with 5 GB of storage and 10 databases. The type conversion is one-way and permanent: null stays null, a number becomes a REAL or an INTEGER, a string becomes TEXT, a boolean becomes 0 or 1, an ArrayBuffer becomes a BLOB, and `undefined` is not supported at all and raises a type error. BigInt is not supported either, so a number past the safe integer range has to be stored as text.',
-        code: 'null        -> NULL\nNumber      -> REAL, or INTEGER if it has no fraction\nString      -> TEXT\nBoolean     -> INTEGER (0 or 1)\nArrayBuffer -> BLOB\nundefined   -> D1_TYPE_ERROR\nBigInt      -> not supported'
+        code: 'null        -> NULL\nNumber      -> REAL, or INTEGER if it has no fraction\nString      -> TEXT\nBoolean     -> INTEGER (0 or 1)\nArrayBuffer -> BLOB\nundefined   -> D1_TYPE_ERROR\nBigInt      -> not supported',
+        chart: {
+          kind: 'meters',
+          title: 'The D1 limits on the free plan',
+          caption: 'The storage is generous, the row size is not, and a statement cannot hold more than a hundred bound parameters.',
+          data: [
+            { label: 'Storage (GB)', value: 5, max: 10, color: '#65b2ff' },
+            { label: 'Row size (KB)', value: 2, max: 2, color: '#95ffa4' },
+            { label: 'Statement size (KB)', value: 100, max: 100, color: '#ffb86c' },
+            { label: 'Bound parameters', value: 100, max: 100, color: '#b9a6ff' }
+          ]
+        }
       },
       {
         title: 'Time travel',
@@ -314,7 +393,32 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'Object storage with no egress fee',
         body: 'R2 stores objects: blobs of bytes with a key, a size and some metadata. It speaks the S3 API, so the AWS SDKs work against it, and the headline number is that there is no egress charge. You pay for the storage and for the operations, and the traffic coming out is free. The free tier gives 10 GB-month of storage, a million Class A operations and ten million Class B operations.',
-        code: '// The pricing, roughly:\n// Storage        $0.015 / GB-month\n// Class A ops   $4.50 / million   (writes, lists)\n// Class B ops   $0.36 / million    (reads)\n// Egress        free\n\n// Free tier, per month:\n// 10 GB-month, 1M Class A, 10M Class B'
+        code: '// The pricing, roughly:\n// Storage        $0.015 / GB-month\n// Class A ops   $4.50 / million   (writes, lists)\n// Class B ops   $0.36 / million    (reads)\n// Egress        free\n\n// Free tier, per month:\n// 10 GB-month, 1M Class A, 10M Class B',
+        chart: {
+          kind: 'meters',
+          title: 'The R2 free tier',
+          caption: 'Ten gigabytes a month of storage, a million write operations and ten million read operations. The part that matters most is not on this chart: sending the files out costs nothing at all.',
+          data: [
+            { label: 'Storage (GB a month)', value: 10, max: 10, color: '#65b2ff' },
+            { label: 'Class A operations a month', value: 1000000, max: 1000000, color: '#95ffa4' },
+            { label: 'Class B operations a month', value: 10000000, max: 10000000, color: '#ffb86c' }
+          ]
+        }
+      },
+      {
+        title: 'What egress costs elsewhere',
+        body: 'The absence of an egress fee is only interesting next to what other providers charge. A gigabyte leaving S3 or a similar bucket is billed at a few cents, and that bill grows with the traffic. On R2 the same traffic is free, so the bill for a site that serves a lot of media is the storage and the operations, and nothing else. The number that matters when you compare two providers is the cost of the bytes that leave, because that is the part that is unbounded.',
+        code: '// 100 GB of traffic out, roughly:\n// S3       about $9\n// GCS      about $12\n// R2       $0\n\n// The storage and the operation costs\n// are the same order on all three.',
+        chart: {
+          kind: 'bar',
+          title: 'The cost of 100 GB of egress',
+          caption: 'R2 charges nothing for the traffic leaving the bucket. The other two bill it by the gigabyte, and that is the bill that grows with the traffic.',
+          data: [
+            { label: 'R2', value: 0, color: '#95ffa4' },
+            { label: 'S3', value: 9, color: '#ffb86c' },
+            { label: 'GCS', value: 12, color: '#f92672' }
+          ]
+        }
       },
       {
         title: 'The binding API',
@@ -349,7 +453,18 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'Choosing between the stores',
         body: 'R2 is for files: images, uploads, exports, logs, datasets. D1 is for rows you query. KV is for small values read often. The R2 binding cannot itself produce a presigned URL, so that is signed with `aws4fetch` or the AWS SDK against the S3 endpoint using credentials held as secrets.',
-        code: '// R2  files, strongly consistent per object\n// D1  rows you query with SQL\n// KV  small values, read often, eventually consistent\n\n// The S3 endpoint for an account:\n// https://<ACCOUNT_ID>.r2.cloudflarestorage.com\n// region: "auto"'
+        code: '// R2  files, strongly consistent per object\n// D1  rows you query with SQL\n// KV  small values, read often, eventually consistent\n\n// The S3 endpoint for an account:\n// https://<ACCOUNT_ID>.r2.cloudflarestorage.com\n// region: "auto"',
+        chart: {
+          kind: 'bar',
+          title: 'Choosing a store by the shape of the data',
+          caption: 'A single value read often is KV, a set of rows that must be exact is D1, a file is R2, and one object with a live connection is a Durable Object.',
+          data: [
+            { label: 'One value, read often', value: 3, color: '#65b2ff' },
+            { label: 'Related rows, exact', value: 3, color: '#95ffa4' },
+            { label: 'Files and objects', value: 2, color: '#ffb86c' },
+            { label: 'One live object', value: 1, color: '#b9a6ff' }
+          ]
+        }
       }
     ],
     exam: 'Write the code that stores a file and reads it back with the stored content type on the response. Say how a bucket is made public and how that access is closed again.',
@@ -397,7 +512,18 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'The configuration',
         body: 'The config names the binding, the class and the storage backend. The `exports` map is what tells the runtime that the class is a Durable Object and that its storage is SQLite. A class that is not declared here cannot be bound, and the deploy fails rather than leaving a broken object in place.',
-        code: '{\n  "durable_objects": {\n    "bindings": [\n      { "name": "COUNTER", "class_name": "Counter" }\n    ]\n  },\n  "exports": {\n    "Counter": { "type": "durable-object", "storage": "sqlite" }\n  }\n}'
+        code: '{\n  "durable_objects": {\n    "bindings": [\n      { "name": "COUNTER", "class_name": "Counter" }\n    ]\n  },\n  "exports": {\n    "Counter": { "type": "durable-object", "storage": "sqlite" }\n  }\n}',
+        chart: {
+          kind: 'bar',
+          title: 'Where the durable object fits against the other stores',
+          caption: 'KV is eventually consistent and read often, D1 is for rows you query, and a Durable Object is for state that one name owns and that has to be exactly right.',
+          data: [
+            { label: 'KV: eventual, read often', value: 1, color: '#65b2ff' },
+            { label: 'D1: rows you query', value: 1, color: '#ffb86c' },
+            { label: 'R2: files', value: 1, color: '#b9a6ff' },
+            { label: 'Durable Object: exact, one name', value: 1, color: '#95ffa4' }
+          ]
+        }
       },
       {
         title: 'What it costs and what it is for',
@@ -415,12 +541,37 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'The cache status header',
         body: 'Every response that passes through the edge carries `cf-cache-status`, and it is the first thing to look at when a page is slow. HIT means it came from the cache. MISS means it was cacheable but was not there. BYPASS means the origin made it uncacheable. DYNAMIC means it was never eligible. EXPIRED means it was cached but stale. STALE means the origin could not be reached and the old copy was served. UPDATING means the stale copy is being refreshed in the background.',
-        code: 'cf-cache-status:\n  HIT         served from the cache\n  MISS        cacheable but absent\n  BYPASS      the origin made it uncacheable\n  DYNAMIC     never eligible, straight to the origin\n  EXPIRED     cached but stale, the origin answered\n  STALE       the origin was unreachable, stale served\n  UPDATING    stale served while it refreshes\n  REVALIDATED a conditional request confirmed it\n  NONE        made before the cache was consulted'
+        code: 'cf-cache-status:\n  HIT         served from the cache\n  MISS        cacheable but absent\n  BYPASS      the origin made it uncacheable\n  DYNAMIC     never eligible, straight to the origin\n  EXPIRED     cached but stale, the origin answered\n  STALE       the origin was unreachable, stale served\n  UPDATING    stale served while it refreshes\n  REVALIDATED a conditional request confirmed it\n  NONE        made before the cache was consulted',
+        chart: {
+          kind: 'bar',
+          title: 'The cache states a response can be in',
+          caption: 'HIT means the edge answered, MISS means it went to the origin, DYNAMIC means it was never cached, and BYPASS means a rule sent it past the cache.',
+          data: [
+            { label: 'HIT', value: 1, color: '#95ffa4' },
+            { label: 'MISS', value: 1, color: '#ffb86c' },
+            { label: 'DYNAMIC', value: 1, color: '#65b2ff' },
+            { label: 'BYPASS', value: 1, color: '#b9a6ff' },
+            { label: 'STALE', value: 1, color: '#e879f9' },
+            { label: 'EXPIRED', value: 1, color: '#fca5a5' }
+          ]
+        }
       },
       {
         title: 'Cache-Control and the two clocks',
         body: '`max-age` is the browser clock and `s-maxage` is the edge clock. They are separate, and most of the trouble with a cached site comes from confusing them. The edge TTL is what the shared cache honours and the browser TTL is what the browser of the visitor honours. `no-store` means the edge never caches it at all, and `private` means it is not stored in a shared cache.',
-        code: '// One hour at the edge, one minute in the browser.\n"cache-control": "public, max-age=60, s-maxage=3600"\n\n// Never cached, anywhere.\n"cache-control": "private, no-store"'
+        code: '// One hour at the edge, one minute in the browser.\n"cache-control": "public, max-age=60, s-maxage=3600"\n\n// Never cached, anywhere.\n"cache-control": "private, no-store"',
+        chart: {
+          kind: 'bar',
+          title: 'Two TTLs, two audiences',
+          caption: 'The s-maxage is how long the edge keeps a copy and the max-age is how long the visitor keeps one. They are set separately on purpose.',
+          data: [
+            { label: 's-maxage (edge)', value: 1, color: '#65b2ff' },
+            { label: 'max-age (browser)', value: 1, color: '#95ffa4' },
+            { label: 'no-store', value: 1, color: '#ffb86c' },
+            { label: 'stale-while-revalidate', value: 1, color: '#b9a6ff' },
+            { label: 'stale-if-error', value: 1, color: '#e879f9' }
+          ]
+        }
       },
       {
         title: 'Serving stale while it refreshes',
@@ -468,7 +619,18 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'The order the rules run in',
         body: 'For an HTTP request the order is: the custom rulesets first, then the rate limiting rules, then the managed rulesets. For a response the zone custom rules run before the custom errors and the response header transform rules. Bot management and DDoS protection are not in this list, because they are separate products rather than WAF rulesets, and knowing that stops you looking for the bot rule in the wrong place.',
-        code: 'On the request:\n  1  http_request_firewall_custom\n  2  http_ratelimit\n  3  http_request_firewall_managed\n\nOn the response:\n  4  http_response_firewall_custom\n\n// DDoS and the bot products are separate.'
+        code: 'On the request:\n  1  http_request_firewall_custom\n  2  http_ratelimit\n  3  http_request_firewall_managed\n\nOn the response:\n  4  http_response_firewall_custom\n\n// DDoS and the bot products are separate.',
+        chart: {
+          kind: 'bar',
+          title: 'The order the firewall runs in',
+          caption: 'A custom rule runs first, then the rate limit, then the managed ruleset. The first one to stop the request ends it.',
+          data: [
+            { label: 'Custom rules', value: 1, color: '#65b2ff' },
+            { label: 'Rate limiting', value: 2, color: '#95ffa4' },
+            { label: 'Managed ruleset', value: 3, color: '#ffb86c' },
+            { label: 'Response rules', value: 4, color: '#b9a6ff' }
+          ]
+        }
       },
       {
         title: 'A custom rule',
@@ -488,7 +650,17 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'Bot management comes in three levels',
         body: 'Bot Fight Mode is a single switch for the whole domain, with no rules and no scores. Super Bot Fight Mode adds the known bot patterns, the actions by bot category and the protection of static resources. Bot Management is the Enterprise version with a score for every request, custom rules on the score and analytics per endpoint. The mistake to avoid is looking for a bot rule in the WAF, because bots are not part of the WAF rulesets.',
-        code: 'Bot Fight Mode        Free, one toggle\nSuper Bot Fight Mode  Pro and Business\nBot Management        Enterprise, per-request scores\n\n// A separate product from the WAF.'
+        code: 'Bot Fight Mode        Free, one toggle\nSuper Bot Fight Mode  Pro and Business\nBot Management        Enterprise, per-request scores\n\n// A separate product from the WAF.',
+        chart: {
+          kind: 'bar',
+          title: 'The three levels of bot protection',
+          caption: 'Only the first is on the free plan, and the other two need a paid one.',
+          data: [
+            { label: 'Bot Fight Mode (Free)', value: 1, color: '#95ffa4' },
+            { label: 'Super Bot Fight Mode (Pro)', value: 2, color: '#ffb86c' },
+            { label: 'Bot Management (Enterprise)', value: 3, color: '#b9a6ff' }
+          ]
+        }
       },
       {
         title: 'The headers a Worker can add',
@@ -516,7 +688,17 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'The Gateway policy types',
         body: 'A DNS policy inspects every query and blocks a matching domain before it is even resolved, which is fast and broad. A network policy works at the packet layer on the address, the port, the protocol and the SNI, which is what you want for SSH or RDP. An HTTP policy decrypts the traffic and looks at the URLs, the headers and the files, and it needs the Cloudflare root certificate on the devices.',
-        code: '1  DNS policy     the domain is blocked before resolution\n2  Network policy TCP, UDP and GRE at the packet layer\n3  HTTP policy    layer 7, decrypted, files scanned\n\n# The HTTP policies need the Cloudflare root\n# certificate installed on the devices.'
+        code: '1  DNS policy     the domain is blocked before resolution\n2  Network policy TCP, UDP and GRE at the packet layer\n3  HTTP policy    layer 7, decrypted, files scanned\n\n# The HTTP policies need the Cloudflare root\n# certificate installed on the devices.',
+        chart: {
+          kind: 'bar',
+          title: 'The three kinds of Gateway policy',
+          caption: 'A DNS rule decides by name, a network rule by address and port, and an HTTP rule by what the request looks like.',
+          data: [
+            { label: 'DNS', value: 1, color: '#65b2ff' },
+            { label: 'Network', value: 2, color: '#95ffa4' },
+            { label: 'HTTP', value: 3, color: '#ffb86c' }
+          ]
+        }
       },
       {
         title: 'The on-ramps',
@@ -526,7 +708,18 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'The Access application model',
         body: 'A self-hosted application with a public hostname is reached over the internet and the user authenticates with Access. A self-hosted application on a private network has no public DNS record at all, and the traffic has to come through Gateway. A SaaS application is connected to the single sign-on of the vendor. An Access policy is the authorisation layer that sits on top of any of them.',
-        code: 'Self-hosted, public hostname   public DNS, Access login\nSelf-hosted, private network    no public DNS, via Gateway\nSaaS application                connected to the vendor SSO\nMCP server                      now a supported web app type'
+        code: 'Self-hosted, public hostname   public DNS, Access login\nSelf-hosted, private network    no public DNS, via Gateway\nSaaS application                connected to the vendor SSO\nMCP server                      now a supported web app type',
+        chart: {
+          kind: 'bar',
+          title: 'The kinds of Access application',
+          caption: 'A public hostname, a private network and a third-party service each need a different kind of policy.',
+          data: [
+            { label: 'Self-hosted public hostname', value: 1, color: '#65b2ff' },
+            { label: 'Self-hosted private network', value: 2, color: '#95ffa4' },
+            { label: 'SaaS application', value: 3, color: '#ffb86c' },
+            { label: 'MCP server', value: 4, color: '#b9a6ff' }
+          ]
+        }
       },
       {
         title: 'Service tokens',
@@ -554,7 +747,16 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'Proxied and DNS-only',
         body: 'A proxied record returns the Cloudflare addresses and hides the origin address, so the traffic goes through the edge and every edge feature applies. A DNS-only record returns the real address of the origin and the traffic goes straight there, so the edge features do not apply but the origin address is visible. The switch is per record, and it is called the orange cloud in the dashboard.',
-        code: 'Proxied    -> Cloudflare anycast addresses\n             -> the origin address is hidden\n             -> the edge features apply\n\nDNS-only   -> the real origin address\n             -> the edge features do not apply'
+        code: 'Proxied    -> Cloudflare anycast addresses\n             -> the origin address is hidden\n             -> the edge features apply\n\nDNS-only   -> the real origin address\n             -> the edge features do not apply',
+        chart: {
+          kind: 'bar',
+          title: 'The two kinds of DNS record',
+          caption: 'A proxied record hides the origin and turns on the edge features. A DNS-only record exposes the origin and turns them off.',
+          data: [
+            { label: 'Proxied', value: 2, color: '#95ffa4' },
+            { label: 'DNS only', value: 1, color: '#ffb86c' }
+          ]
+        }
       },
       {
         title: 'The zone id is not the account id',
@@ -597,7 +799,22 @@ export const CLOUDFLARE_CHAPTERS = {
       {
         title: 'Rolling back without a rebuild',
         body: 'Every deploy creates a version, and a version can be given a share of the traffic. That makes a rollback a traffic change rather than a rebuild, and it is much faster than rebuilding and shipping the old code again. The percentage is how much of the traffic the version takes, so ten percent is a canary and a hundred percent is the whole thing.',
-        code: 'npx wrangler versions deploy --version-id abc123 --percentage 10\nnpx wrangler versions deploy --version-id abc123 --percentage 100'
+        code: 'npx wrangler versions deploy --version-id abc123 --percentage 10\nnpx wrangler versions deploy --version-id abc123 --percentage 100',
+        chart: {
+          kind: 'line',
+          title: 'A canary rollout on a version',
+          caption: 'The new version takes ten per cent of the traffic while the old one keeps ninety. If nothing breaks, the share moves up; if it does, it goes back to zero without a rebuild.',
+          data: [
+            { label: 'Start', value: 0, group: 'New version', color: '#95ffa4' },
+            { label: 'Canary', value: 10, group: 'New version', color: '#95ffa4' },
+            { label: 'Half', value: 50, group: 'New version', color: '#95ffa4' },
+            { label: 'All', value: 100, group: 'New version', color: '#95ffa4' },
+            { label: 'Start', value: 100, group: 'Old version', color: '#ffb86c' },
+            { label: 'Canary', value: 90, group: 'Old version', color: '#ffb86c' },
+            { label: 'Half', value: 50, group: 'Old version', color: '#ffb86c' },
+            { label: 'All', value: 0, group: 'Old version', color: '#ffb86c' }
+          ]
+        }
       },
       {
         title: 'Preview environments',

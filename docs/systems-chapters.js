@@ -222,11 +222,11 @@ export const SYSTEMS_CHAPTERS = {
           title: 'Waiting time as concurrency rises with a fixed arrival rate',
           caption: 'Queueing time collapses when the workers are the constraint and flattens once they are not. The knee of the curve is where extra concurrency stops buying anything.',
           data: [
-            { label: '1', value: 21, group: 'wait (jobs)' },
-            { label: '2', value: 15, group: 'wait (jobs)' },
-            { label: '3', value: 9, group: 'wait (jobs)' },
-            { label: '4', value: 3, group: 'wait (jobs)' },
-            { label: '5', value: 0, group: 'wait (jobs)' }
+            { label: '1', value: 21, group: 'wait (jobs)', color: '#65b2ff' },
+            { label: '2', value: 15, group: 'wait (jobs)', color: '#65b2ff' },
+            { label: '3', value: 9, group: 'wait (jobs)', color: '#65b2ff' },
+            { label: '4', value: 3, group: 'wait (jobs)', color: '#65b2ff' },
+            { label: '5', value: 0, group: 'wait (jobs)', color: '#65b2ff' }
           ]
         }
       },
@@ -472,12 +472,12 @@ export const SYSTEMS_CHAPTERS = {
           title: 'The same distribution reported four ways',
           caption: 'One batch of 100 responses. The median stays at 30 ms no matter how many slow responses there are, while p95 and p99 jump once the slow cohort passes their rank.',
           data: [
-            { label: '5 slow', value: 30, group: 'median' },
-            { label: '6 slow', value: 30, group: 'median' },
-            { label: '5 slow', value: 30, group: 'p95' },
-            { label: '6 slow', value: 800, group: 'p95' },
-            { label: '5 slow', value: 800, group: 'p99' },
-            { label: '6 slow', value: 800, group: 'p99' }
+            { label: '5 slow', value: 30, group: 'median', color: '#65b2ff' },
+            { label: '6 slow', value: 30, group: 'median', color: '#65b2ff' },
+            { label: '5 slow', value: 30, group: 'p95', color: '#95ffa4' },
+            { label: '6 slow', value: 800, group: 'p95', color: '#95ffa4' },
+            { label: '5 slow', value: 800, group: 'p99', color: '#ffb86c' },
+            { label: '6 slow', value: 800, group: 'p99', color: '#ffb86c' }
           ]
         }
       }
@@ -535,14 +535,14 @@ export const SYSTEMS_CHAPTERS = {
           title: 'The same signal sampled at two phases',
           caption: 'Both captures use eight readings a second. Only the phase differs, and one of them recovers the shape while the other does not.',
           data: [
-            { label: '0', value: 0, group: 'phase 0' },
-            { label: '1', value: 0, group: 'phase 0' },
-            { label: '2', value: 0, group: 'phase 0' },
-            { label: '3', value: 0, group: 'phase 0' },
-            { label: '0', value: 0.71, group: 'phase pi/4' },
-            { label: '1', value: -0.71, group: 'phase pi/4' },
-            { label: '2', value: 0.71, group: 'phase pi/4' },
-            { label: '3', value: -0.71, group: 'phase pi/4' }
+            { label: '0', value: 0, group: 'phase 0', color: '#65b2ff' },
+            { label: '1', value: 0, group: 'phase 0', color: '#65b2ff' },
+            { label: '2', value: 0, group: 'phase 0', color: '#65b2ff' },
+            { label: '3', value: 0, group: 'phase 0', color: '#65b2ff' },
+            { label: '0', value: 0.71, group: 'phase pi/4', color: '#95ffa4' },
+            { label: '1', value: -0.71, group: 'phase pi/4', color: '#95ffa4' },
+            { label: '2', value: 0.71, group: 'phase pi/4', color: '#95ffa4' },
+            { label: '3', value: -0.71, group: 'phase pi/4', color: '#95ffa4' }
           ]
         }
       },

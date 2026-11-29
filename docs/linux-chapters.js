@@ -553,14 +553,14 @@ export const LINUX_CHAPTERS = {
           title: 'What a pipeline does to a stream',
           caption: 'Each stage reads the previous stage’s output and writes its own. The exit status of the whole pipeline is the one of the last stage, unless pipefail is set.',
           data: [
-            { label: 'read', group: 'bytes', value: 1000 },
-            { label: 'grep', group: 'bytes', value: 120 },
-            { label: 'sort', group: 'bytes', value: 120 },
-            { label: 'head', group: 'bytes', value: 10 },
-            { label: 'read', group: 'lines', value: 100 },
-            { label: 'grep', group: 'lines', value: 12 },
-            { label: 'sort', group: 'lines', value: 12 },
-            { label: 'head', group: 'lines', value: 1 }
+            { label: 'read', group: 'bytes', value: 1000, color: '#65b2ff' },
+            { label: 'grep', group: 'bytes', value: 120, color: '#65b2ff' },
+            { label: 'sort', group: 'bytes', value: 120, color: '#65b2ff' },
+            { label: 'head', group: 'bytes', value: 10, color: '#65b2ff' },
+            { label: 'read', group: 'lines', value: 100, color: '#95ffa4' },
+            { label: 'grep', group: 'lines', value: 12, color: '#95ffa4' },
+            { label: 'sort', group: 'lines', value: 12, color: '#95ffa4' },
+            { label: 'head', group: 'lines', value: 1, color: '#95ffa4' }
           ]
         }
       },

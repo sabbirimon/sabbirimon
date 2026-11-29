@@ -87,7 +87,20 @@ export const JAVA_CHAPTERS = {
       {
         title: 'The eight primitive types',
         body: 'Java has eight primitives: four whole numbers of different sizes, two floating point numbers, a character and a boolean. `int` is the default whole number and `double` the default decimal.',
-        code: 'byte    1 byte   -128 to 127\nshort   2 bytes  -32,768 to 32,767\nint     4 bytes  about 2 billion\nlong    8 bytes  about 9 quintillion\nfloat   4 bytes  a decimal\ndouble  8 bytes  a decimal\nchar    2 bytes  one character\nboolean 1 bit    true or false'
+        code: 'byte    1 byte   -128 to 127\nshort   2 bytes  -32,768 to 32,767\nint     4 bytes  about 2 billion\nlong    8 bytes  about 9 quintillion\nfloat   4 bytes  a decimal\ndouble  8 bytes  a decimal\nchar    2 bytes  one character\nboolean 1 bit    true or false',
+        chart: {
+          kind: 'bar',
+          title: 'The primitive types and their sizes',
+          caption: 'The size is fixed for each primitive, which is why an int is the same on every machine.',
+          data: [
+            { label: 'byte', value: 8, color: '#65b2ff' },
+            { label: 'short', value: 16, color: '#95ffa4' },
+            { label: 'int', value: 32, color: '#ffb86c' },
+            { label: 'long', value: 64, color: '#b9a6ff' },
+            { label: 'float', value: 32, color: '#63f2f1' },
+            { label: 'double', value: 64, color: '#f92672' }
+          ]
+        }
       },
       {
         title: 'Declaring variables',
@@ -186,7 +199,18 @@ export const JAVA_CHAPTERS = {
       {
         title: 'Arrays are fixed, lists are not',
         body: 'An array is faster and holds primitives directly; a list is easier and holds objects. When the size is known and fixed, an array is the right answer.',
-        code: 'int[] fast = {1, 2, 3};        // holds ints, fixed length\nList<Integer> easy = List.of(1, 2, 3); // holds objects, fixed too\nList<Integer> growing = new ArrayList<>(List.of(1, 2, 3));\ngrowing.add(4);                    // now four'
+        code: 'int[] fast = {1, 2, 3};        // holds ints, fixed length\nList<Integer> easy = List.of(1, 2, 3); // holds objects, fixed too\nList<Integer> growing = new ArrayList<>(List.of(1, 2, 3));\ngrowing.add(4);                    // now four',
+        chart: {
+          kind: 'bar',
+          title: 'What a fixed size costs',
+          caption: 'A fixed array cannot grow, so a new value means a new array and a copy of everything in the old one.',
+          data: [
+            { label: 'An array of 4', value: 4, color: '#65b2ff' },
+            { label: 'An array of 16', value: 16, color: '#95ffa4' },
+            { label: 'An array of 64', value: 64, color: '#ffb86c' },
+            { label: 'A list of 64', value: 64, color: '#b9a6ff' }
+          ]
+        }
       }
     ],
     exam: 'Make an array of three values and read the middle one, then make a list, add to it and walk through it.',
@@ -255,7 +279,19 @@ export const JAVA_CHAPTERS = {
       {
         title: 'An exception is an object',
         body: 'When something goes wrong the JVM throws an object. If nothing catches it, the program stops and prints a stack trace. Catching it lets the program carry on.',
-        code: 'public static void main(String[] args) {\n    try {\n        int value = Integer.parseInt("not a number");\n        System.out.println(value);\n    } catch (NumberFormatException error) {\n        System.out.println("That was not a number");\n    }\n}'
+        code: 'public static void main(String[] args) {\n    try {\n        int value = Integer.parseInt("not a number");\n        System.out.println(value);\n    } catch (NumberFormatException error) {\n        System.out.println("That was not a number");\n    }\n}',
+        chart: {
+          kind: 'bar',
+          title: 'The hierarchy of exceptions',
+          caption: 'A catch for Exception catches nearly everything; a catch for a specific type catches only what you meant.',
+          data: [
+            { label: 'Throwable', value: 1, color: '#2a3049' },
+            { label: 'Error', value: 1, color: '#f92672' },
+            { label: 'Exception', value: 1, color: '#ffb86c' },
+            { label: 'RuntimeException', value: 1, color: '#65b2ff' },
+            { label: 'IOException', value: 1, color: '#95ffa4' }
+          ]
+        }
       },
       {
         title: 'Throwing one yourself',
@@ -283,7 +319,18 @@ export const JAVA_CHAPTERS = {
       {
         title: 'The interfaces you will use',
         body: 'Java says what a collection is through interfaces. `List` is ordered and can hold duplicates, `Set` holds each thing once, and `Map` holds pairs. You pick the implementation when you make it.',
-        code: 'List<String> list = new ArrayList<>();\nSet<String> set = new HashSet<>();\nMap<String, Integer> map = new HashMap<>();\n\nlist.add("a"); list.add("a");   // two copies\nset.add("a"); set.add("a");     // one copy\nmap.put("a", 1);                 // a key and a value'
+        code: 'List<String> list = new ArrayList<>();\nSet<String> set = new HashSet<>();\nMap<String, Integer> map = new HashMap<>();\n\nlist.add("a"); list.add("a");   // two copies\nset.add("a"); set.add("a");     // one copy\nmap.put("a", 1);                 // a key and a value',
+        chart: {
+          kind: 'meters',
+          title: 'How the collections compare',
+          caption: 'The choice is between the order, the lookup speed and whether duplicates are allowed.',
+          data: [
+            { label: 'List — order kept', value: 100, max: 100, color: '#65b2ff' },
+            { label: 'Set — no duplicates', value: 100, max: 100, color: '#95ffa4' },
+            { label: 'Map — lookup by key', value: 100, max: 100, color: '#ffb86c' },
+            { label: 'Queue — first in first out', value: 100, max: 100, color: '#b9a6ff' }
+          ]
+        }
       },
       {
         title: 'Working with a map',

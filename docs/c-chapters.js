@@ -85,7 +85,19 @@ export const C_CHAPTERS = {
       {
         title: 'The types you will use',
         body: 'C has a handful of types and the sizes depend on the machine. `int` is the default whole number, `double` the default decimal, and `char` is a single byte. `size_t` is the type of a size and it is never negative.',
-        code: 'int    count = 42;          // whole number\ndouble price = 19.99;        // decimal\nchar   grade = \'A\';         // one byte\nfloat  ratio = 0.5f;         // smaller decimal\n\nsize_t len = strlen("Imon");  // a size, unsigned\nlong   big = 9000000000L;    // a big whole number'
+        code: 'int    count = 42;          // whole number\ndouble price = 19.99;        // decimal\nchar   grade = \'A\';         // one byte\nfloat  ratio = 0.5f;         // smaller decimal\n\nsize_t len = strlen("Imon");  // a size, unsigned\nlong   big = 9000000000L;    // a big whole number',
+        chart: {
+          kind: 'bar',
+          title: 'The types and how many bytes they take',
+          caption: 'sizeof is a compile-time constant, so asking for it costs nothing at run time.',
+          data: [
+            { label: 'char', value: 1, color: '#65b2ff' },
+            { label: 'short', value: 2, color: '#95ffa4' },
+            { label: 'int', value: 4, color: '#ffb86c' },
+            { label: 'long', value: 8, color: '#b9a6ff' },
+            { label: 'double', value: 8, color: '#63f2f1' }
+          ]
+        }
       },
       {
         title: 'Constants',
@@ -113,7 +125,16 @@ export const C_CHAPTERS = {
       {
         title: 'An array is a run of memory',
         body: 'An array holds values of one type back to back, and its size is part of its type. The first index is zero, so the last valid index is the length minus one.',
-        code: '#include <stdio.h>\n\nint scores[3] = {42, 91, 77};\n\nprintf("%d\\n", scores[0]);   // 42\nprintf("%d\\n", scores[2]);   // 77\nprintf("%zu\\n", sizeof scores / sizeof scores[0]);   // 3'
+        code: '#include <stdio.h>\n\nint scores[3] = {42, 91, 77};\n\nprintf("%d\\n", scores[0]);   // 42\nprintf("%d\\n", scores[2]);   // 77\nprintf("%zu\\n", sizeof scores / sizeof scores[0]);   // 3',
+        chart: {
+          kind: 'meters',
+          title: 'How the memory is laid out',
+          caption: 'The elements sit next to each other, so the address of one plus its index times the size gives the next.',
+          data: [
+            { label: 'One int', value: 4, max: 40, color: '#65b2ff' },
+            { label: 'An array of ten ints', value: 40, max: 40, color: '#95ffa4' }
+          ]
+        }
       },
       {
         title: 'Asking how big a type is',
@@ -123,7 +144,20 @@ export const C_CHAPTERS = {
       {
         title: 'A string is a char array with a zero at the end',
         body: 'A C string is a run of characters finished by a null byte. The array has to be one longer than the text, and every string function looks for that zero, which is why a string that is not terminated is a bug waiting to happen.',
-        code: '#include <stdio.h>\n\nchar name[6] = "Imon";   // five characters plus the zero\n\nprintf("%s\\n", name);\nprintf("%c\\n", name[0]);   // I\n\n// char name[5] = "Imon";  is an error: no room for the zero'
+        code: '#include <stdio.h>\n\nchar name[6] = "Imon";   // five characters plus the zero\n\nprintf("%s\\n", name);\nprintf("%c\\n", name[0]);   // I\n\n// char name[5] = "Imon";  is an error: no room for the zero',
+        chart: {
+          kind: 'bar',
+          title: 'The bytes of a short string',
+          caption: 'The four letters take four bytes and the terminator takes a fifth. That is why the length is one more than the number of letters.',
+          data: [
+            { label: 'H', value: 1, color: '#65b2ff' },
+            { label: 'e', value: 1, color: '#95ffa4' },
+            { label: 'l', value: 1, color: '#ffb86c' },
+            { label: 'l', value: 1, color: '#b9a6ff' },
+            { label: 'o', value: 1, color: '#63f2f1' },
+            { label: '\0', value: 1, color: '#f92672' }
+          ]
+        }
       },
       {
         title: 'Copying and comparing strings',
@@ -146,7 +180,16 @@ export const C_CHAPTERS = {
       {
         title: 'A pointer is an address',
         body: 'A pointer variable holds the address of another variable. The `&` operator takes the address of a variable and `*` in front of a pointer reads the value at that address.',
-        code: '#include <stdio.h>\n\nint score = 42;\nint *pointer = &score;\n\nprintf("%p\\n", (void *)pointer);   // the address\nprintf("%d\\n", *pointer);           // 42, the value\n\n*pointer = 91;\nprintf("%d\\n", score);            // 91, changed through the pointer'
+        code: '#include <stdio.h>\n\nint score = 42;\nint *pointer = &score;\n\nprintf("%p\\n", (void *)pointer);   // the address\nprintf("%d\\n", *pointer);           // 42, the value\n\n*pointer = 91;\nprintf("%d\\n", score);            // 91, changed through the pointer',
+        chart: {
+          kind: 'meters',
+          title: 'What a pointer points at',
+          caption: 'The pointer holds the address; the size it prints is the size of the address, not of the thing it points at.',
+          data: [
+            { label: 'Address of an int', value: 4, max: 8, color: '#65b2ff' },
+            { label: 'Address of a pointer', value: 8, max: 8, color: '#ffb86c' }
+          ]
+        }
       },
       {
         title: 'Null is the pointer that points nowhere',
@@ -217,7 +260,18 @@ export const C_CHAPTERS = {
       {
         title: 'malloc gives you a block of memory',
         body: '`malloc` asks the system for a block of memory and hands back a pointer to it. The block is not initialised, and the size is given in bytes, so you have to work out how many you need yourself.',
-        code: '#include <stdio.h>\n#include <stdlib.h>\n\nint *numbers = malloc(5 * sizeof *numbers);\nif (numbers == NULL) {\n    fprintf(stderr, "out of memory\\n");\n    return 1;\n}\n\nfor (int i = 0; i < 5; i++) numbers[i] = i * 10;\nprintf("%d\\n", numbers[4]);   // 40'
+        code: '#include <stdio.h>\n#include <stdlib.h>\n\nint *numbers = malloc(5 * sizeof *numbers);\nif (numbers == NULL) {\n    fprintf(stderr, "out of memory\\n");\n    return 1;\n}\n\nfor (int i = 0; i < 5; i++) numbers[i] = i * 10;\nprintf("%d\\n", numbers[4]);   // 40',
+        chart: {
+          kind: 'bar',
+          title: 'The allocation functions and what they give back',
+          caption: 'calloc zeroes the memory before handing it over, which saves a loop but costs a pass over the block.',
+          data: [
+            { label: 'malloc — uninitialised', value: 1, color: '#f92672' },
+            { label: 'calloc — zeroed', value: 1, color: '#95ffa4' },
+            { label: 'realloc — resized', value: 1, color: '#65b2ff' },
+            { label: 'free — released', value: 1, color: '#ffb86c' }
+          ]
+        }
       },
       {
         title: 'calloc starts the memory cleared',

@@ -32,18 +32,18 @@ export const CIRCUITS_COURSE = {
             title: 'Current against voltage for three resistors',
             caption: 'The straight line through the origin is the whole law. The steeper the line, the smaller the resistance.',
             data: [
-              { label: '0 V', group: '10 Ω', value: 0 },
-              { label: '1 V', group: '10 Ω', value: 0.1 },
-              { label: '2 V', group: '10 Ω', value: 0.2 },
-              { label: '3 V', group: '10 Ω', value: 0.3 },
-              { label: '0 V', group: '47 Ω', value: 0 },
-              { label: '1 V', group: '47 Ω', value: 0.021 },
-              { label: '2 V', group: '47 Ω', value: 0.043 },
-              { label: '3 V', group: '47 Ω', value: 0.064 },
-              { label: '0 V', group: '100 Ω', value: 0 },
-              { label: '1 V', group: '100 Ω', value: 0.01 },
-              { label: '2 V', group: '100 Ω', value: 0.02 },
-              { label: '3 V', group: '100 Ω', value: 0.03 }
+              { label: '0 V', group: '10 Ω', value: 0, color: '#65b2ff' },
+              { label: '1 V', group: '10 Ω', value: 0.1, color: '#65b2ff' },
+              { label: '2 V', group: '10 Ω', value: 0.2, color: '#65b2ff' },
+              { label: '3 V', group: '10 Ω', value: 0.3, color: '#65b2ff' },
+              { label: '0 V', group: '47 Ω', value: 0, color: '#95ffa4' },
+              { label: '1 V', group: '47 Ω', value: 0.021, color: '#95ffa4' },
+              { label: '2 V', group: '47 Ω', value: 0.043, color: '#95ffa4' },
+              { label: '3 V', group: '47 Ω', value: 0.064, color: '#95ffa4' },
+              { label: '0 V', group: '100 Ω', value: 0, color: '#ffb86c' },
+              { label: '1 V', group: '100 Ω', value: 0.01, color: '#ffb86c' },
+              { label: '2 V', group: '100 Ω', value: 0.02, color: '#ffb86c' },
+              { label: '3 V', group: '100 Ω', value: 0.03, color: '#ffb86c' }
             ]
           }
       },
@@ -73,16 +73,16 @@ export const CIRCUITS_COURSE = {
             title: 'The current that a series resistor allows',
             caption: 'The smaller the series resistor, the larger the current. Pick the value so the current sits at the rating of the part you are protecting.',
             data: [
-              { label: '100 Ω', value: 45, group: 'mA at 5 V' },
-              { label: '220 Ω', value: 20, group: 'mA at 5 V' },
-              { label: '470 Ω', value: 9.4, group: 'mA at 5 V' },
-              { label: '1 kΩ', value: 4.5, group: 'mA at 5 V' },
-              { label: '4.7 kΩ', value: 1, group: 'mA at 5 V' },
-              { label: '100 Ω', value: 180, group: 'mA at 18 V' },
-              { label: '220 Ω', value: 80, group: 'mA at 18 V' },
-              { label: '470 Ω', value: 37, group: 'mA at 18 V' },
-              { label: '1 kΩ', value: 17, group: 'mA at 18 V' },
-              { label: '4.7 kΩ', value: 3.7, group: 'mA at 18 V' }
+              { label: '100 Ω', value: 45, group: 'mA at 5 V', color: '#65b2ff' },
+              { label: '220 Ω', value: 20, group: 'mA at 5 V', color: '#65b2ff' },
+              { label: '470 Ω', value: 9.4, group: 'mA at 5 V', color: '#65b2ff' },
+              { label: '1 kΩ', value: 4.5, group: 'mA at 5 V', color: '#65b2ff' },
+              { label: '4.7 kΩ', value: 1, group: 'mA at 5 V', color: '#65b2ff' },
+              { label: '100 Ω', value: 180, group: 'mA at 18 V', color: '#95ffa4' },
+              { label: '220 Ω', value: 80, group: 'mA at 18 V', color: '#95ffa4' },
+              { label: '470 Ω', value: 37, group: 'mA at 18 V', color: '#95ffa4' },
+              { label: '1 kΩ', value: 17, group: 'mA at 18 V', color: '#95ffa4' },
+              { label: '4.7 kΩ', value: 3.7, group: 'mA at 18 V', color: '#95ffa4' }
             ]
           }
       },
@@ -144,14 +144,14 @@ export const CIRCUITS_COURSE = {
             title: 'The output of a voltage divider',
             caption: 'As the lower resistor gets smaller the output falls. With equal resistors the output is half the input.',
             data: [
-              { label: '1 kΩ', value: 5, group: 'V out with 10 kΩ above' },
-              { label: '2.2 kΩ', value: 3.44, group: 'V out with 10 kΩ above' },
-              { label: '4.7 kΩ', value: 2.04, group: 'V out with 10 kΩ above' },
-              { label: '10 kΩ', value: 1.25, group: 'V out with 10 kΩ above' },
-              { label: '1 kΩ', value: 5, group: 'V out with 1 kΩ above' },
-              { label: '2.2 kΩ', value: 1.39, group: 'V out with 1 kΩ above' },
-              { label: '4.7 kΩ', value: 0.6, group: 'V out with 1 kΩ above' },
-              { label: '10 kΩ', value: 0.25, group: 'V out with 1 kΩ above' }
+              { label: '1 kΩ', value: 5, group: 'V out with 10 kΩ above', color: '#65b2ff' },
+              { label: '2.2 kΩ', value: 3.44, group: 'V out with 10 kΩ above', color: '#65b2ff' },
+              { label: '4.7 kΩ', value: 2.04, group: 'V out with 10 kΩ above', color: '#65b2ff' },
+              { label: '10 kΩ', value: 1.25, group: 'V out with 10 kΩ above', color: '#65b2ff' },
+              { label: '1 kΩ', value: 5, group: 'V out with 1 kΩ above', color: '#95ffa4' },
+              { label: '2.2 kΩ', value: 1.39, group: 'V out with 1 kΩ above', color: '#95ffa4' },
+              { label: '4.7 kΩ', value: 0.6, group: 'V out with 1 kΩ above', color: '#95ffa4' },
+              { label: '10 kΩ', value: 0.25, group: 'V out with 1 kΩ above', color: '#95ffa4' }
             ]
           }
       },
@@ -188,12 +188,12 @@ export const CIRCUITS_COURSE = {
             title: 'The charge of a capacitor over time',
             caption: 'After one time constant the capacitor has reached about 63 per cent of the supply; after five it is within one per cent.',
             data: [
-              { label: '0 τ', value: 0, group: 'RC' },
-              { label: '1 τ', value: 63, group: 'RC' },
-              { label: '2 τ', value: 86, group: 'RC' },
-              { label: '3 τ', value: 95, group: 'RC' },
-              { label: '4 τ', value: 98, group: 'RC' },
-              { label: '5 τ', value: 99, group: 'RC' }
+              { label: '0 τ', value: 0, group: 'RC', color: '#65b2ff' },
+              { label: '1 τ', value: 63, group: 'RC', color: '#65b2ff' },
+              { label: '2 τ', value: 86, group: 'RC', color: '#65b2ff' },
+              { label: '3 τ', value: 95, group: 'RC', color: '#65b2ff' },
+              { label: '4 τ', value: 98, group: 'RC', color: '#65b2ff' },
+              { label: '5 τ', value: 99, group: 'RC', color: '#65b2ff' }
             ]
           }
       },
@@ -233,7 +233,7 @@ export const CIRCUITS_COURSE = {
           code: 'V = L × dI/dt'
         },
         {
-          title: 'The time constant',
+          title: 'The time constant of an inductor',
           body: 'Grow a current through an inductor and a resistor. The current rises towards its final value with time constant:\n\nτ = L / R\n\nThe current lags behind the voltage, which is the opposite of a capacitor.',
           code: 'const tau = l / r;\nconst afterOneTau = 1 - Math.exp(-1);   // 0.632 of the final current'
         },
@@ -270,16 +270,16 @@ export const CIRCUITS_COURSE = {
             title: 'The response of an RLC circuit at resonance',
             caption: 'The peak sits at the resonant frequency, and its height is the Q of the circuit. A higher Q means a narrower and taller peak.',
             data: [
-              { label: '100 Hz', value: 10, group: 'Q = 5' },
-              { label: '500 Hz', value: 45, group: 'Q = 5' },
-              { label: '1000 Hz', value: 100, group: 'Q = 5' },
-              { label: '1500 Hz', value: 45, group: 'Q = 5' },
-              { label: '2000 Hz', value: 10, group: 'Q = 5' },
-              { label: '100 Hz', value: 4, group: 'Q = 20' },
-              { label: '500 Hz', value: 18, group: 'Q = 20' },
-              { label: '1000 Hz', value: 20, group: 'Q = 20' },
-              { label: '1500 Hz', value: 18, group: 'Q = 20' },
-              { label: '2000 Hz', value: 4, group: 'Q = 20' }
+              { label: '100 Hz', value: 10, group: 'Q = 5', color: '#65b2ff' },
+              { label: '500 Hz', value: 45, group: 'Q = 5', color: '#65b2ff' },
+              { label: '1000 Hz', value: 100, group: 'Q = 5', color: '#65b2ff' },
+              { label: '1500 Hz', value: 45, group: 'Q = 5', color: '#65b2ff' },
+              { label: '2000 Hz', value: 10, group: 'Q = 5', color: '#65b2ff' },
+              { label: '100 Hz', value: 4, group: 'Q = 20', color: '#95ffa4' },
+              { label: '500 Hz', value: 18, group: 'Q = 20', color: '#95ffa4' },
+              { label: '1000 Hz', value: 20, group: 'Q = 20', color: '#95ffa4' },
+              { label: '1500 Hz', value: 18, group: 'Q = 20', color: '#95ffa4' },
+              { label: '2000 Hz', value: 4, group: 'Q = 20', color: '#95ffa4' }
             ]
           }
       },

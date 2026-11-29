@@ -129,7 +129,17 @@ export const DEVOPS_CHAPTERS = {
       {
         title: 'An image is a recipe, a container is a running copy',
         body: 'An image is an immutable set of layers describing a filesystem and a command to run. A container is a running instance of that image. Starting a container from an image is fast, because the layers are shared and only the top one is written.',
-        code: 'docker images                 what recipes you have\ndocker ps                     what is running\ndocker ps -a                  what ran, including stopped\n\ndocker run hello-world        pull, create, start\ndocker run -d hello-world     detached, so the shell comes back'
+        code: 'docker images                 what recipes you have\ndocker ps                     what is running\ndocker ps -a                  what ran, including stopped\n\ndocker run hello-world        pull, create, start\ndocker run -d hello-world     detached, so the shell comes back',
+        chart: {
+          kind: 'bar',
+          title: 'Image, container and volume compared',
+          caption: 'The image is read-only and shared. The container is the running instance. The volume is the part that outlives it.',
+          data: [
+            { label: 'Image', value: 1, color: '#65b2ff' },
+            { label: 'Container', value: 1, color: '#95ffa4' },
+            { label: 'Volume', value: 1, color: '#ffb86c' }
+          ]
+        }
       },
       {
         title: 'The Dockerfile',
@@ -139,7 +149,18 @@ export const DEVOPS_CHAPTERS = {
       {
         title: 'Layers and the cache',
         body: 'Each instruction in a Dockerfile makes a layer, and a layer is reused if the instruction and everything before it is unchanged. That is why copying the requirements file before the source is worth doing — the dependency layer is then cached.',
-        code: '# bad: the dependency layer is rebuilt every time\nCOPY . .\nRUN pip install -r requirements.txt\n\n# good: only the last layer changes when the source changes\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .'
+        code: '# bad: the dependency layer is rebuilt every time\nCOPY . .\nRUN pip install -r requirements.txt\n\n# good: only the last layer changes when the source changes\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .',
+        chart: {
+          kind: 'bar',
+          title: 'How much a layer costs to rebuild',
+          caption: 'A layer is only rebuilt when the instruction before it changed. That is why the dependency install goes near the top of the file and the source goes near the bottom.',
+          data: [
+            { label: 'Base image', value: 100, color: '#65b2ff' },
+            { label: 'Dependencies', value: 100, color: '#ffb86c' },
+            { label: 'Source code', value: 100, color: '#95ffa4' },
+            { label: 'Copy source', value: 5, color: '#a7ff80' }
+          ]
+        }
       },
       {
         title: 'Ports and volumes',
@@ -149,7 +170,18 @@ export const DEVOPS_CHAPTERS = {
       {
         title: 'The lifecycle',
         body: 'A container is created, started, stopped and removed, and the states are visible in `docker ps`. Stopping a container keeps its filesystem, removing it throws the filesystem away.',
-        code: 'docker create --name notes notes:latest\ndocker start notes\ndocker stop notes\ndocker rm notes\n\ndocker ps -a --filter "status=exited"'
+        code: 'docker create --name notes notes:latest\ndocker start notes\ndocker stop notes\ndocker rm notes\n\ndocker ps -a --filter "status=exited"',
+        chart: {
+          kind: 'pie',
+          title: 'The states a container passes through',
+          caption: 'A container is created, started, stopped and removed. Removing it is what actually frees the disk.',
+          data: [
+            { label: 'Running', value: 1, color: '#95ffa4' },
+            { label: 'Paused', value: 1, color: '#ffb86c' },
+            { label: 'Exited', value: 1, color: '#65b2ff' },
+            { label: 'Removed', value: 1, color: '#2a3049' }
+          ]
+        }
       }
     ],
     exam: 'Build an image from a Dockerfile, run it with a port mapping, and say what the difference is between an image and a container.',
@@ -576,7 +608,19 @@ export const DEVOPS_CHAPTERS = {
       {
         title: 'The stages',
         body: 'Build turns the source into an artifact. Test checks it. Package makes it into something shippable — usually an image. Deploy puts it where it runs. The artifact should be built once and promoted, not rebuilt at each stage.',
-        code: 'build   compile, bundle\ntest    unit, integration, security\npackage docker build, push to the registry\ndeploy  apply to the cluster'
+        code: 'build   compile, bundle\ntest    unit, integration, security\npackage docker build, push to the registry\ndeploy  apply to the cluster',
+        chart: {
+          kind: 'bar',
+          title: 'The stages of a pipeline',
+          caption: 'Each stage should take minutes, not hours, so a failure is found while the author is still looking at it.',
+          data: [
+            { label: 'Build', value: 3, color: '#65b2ff' },
+            { label: 'Test', value: 5, color: '#95ffa4' },
+            { label: 'Security scan', value: 4, color: '#ffb86c' },
+            { label: 'Deploy to staging', value: 6, color: '#b9a6ff' },
+            { label: 'Deploy to production', value: 8, color: '#f92672' }
+          ]
+        }
       },
       {
         title: 'Triggers',
@@ -589,7 +633,7 @@ export const DEVOPS_CHAPTERS = {
         code: 'environments:\n  production:\n    url: https://notes.example.com\n\n# with a required reviewer:\n#   deployment protection rule -> required reviewers'
       },
       {
-        title: 'Rolling back',
+        title: 'Rolling back a release',
         body: 'The release is not the end of the story. A deployment that turns out to be wrong has to be undone, and that has to be as quick and as boring as the deployment itself.',
         code: 'kubectl rollout undo deployment/notes\n\n# or, if the artifact itself was bad:\nkubectl set image deployment/notes notes=notes:1.3.2'
       }
@@ -604,7 +648,17 @@ export const DEVOPS_CHAPTERS = {
       {
         title: 'What running well means',
         body: 'A service is healthy when it does what it should, quickly, and stays that way. The measures are the golden signals: latency, traffic, errors and saturation. Every other metric is a detail underneath one of them.',
-        code: 'latency      how long a request takes\ntraffic      how much work is arriving\nerrors       how much is failing\nsaturation   how close to the limit you are'
+        code: 'latency      how long a request takes\ntraffic      how much work is arriving\nerrors       how much is failing\nsaturation   how close to the limit you are',
+        chart: {
+          kind: 'meters',
+          title: 'The targets a service is held to',
+          caption: 'Availability is a budget over a month, and the latency target is the number that is not crossed.',
+          data: [
+            { label: 'Availability target', value: 99.9, max: 100, color: '#95ffa4' },
+            { label: 'p95 latency target', value: 200, max: 1000, color: '#65b2ff' },
+            { label: 'Error budget left', value: 70, max: 100, color: '#ffb86c' }
+          ]
+        }
       },
       {
         title: 'The runbook',
@@ -665,7 +719,18 @@ export const DEVOPS_CHAPTERS = {
       {
         title: 'The service types',
         body: 'A ClusterIP service is only reachable inside the cluster. A NodePort opens a port on every node. A LoadBalancer gets a real address from the cloud. An Ingress is a router in front of many services and handles the TLS.',
-        code: 'ClusterIP    inside the cluster only\nNodePort     a port on every node\nLoadBalancer a real external address\nIngress      a router in front of many services'
+        code: 'ClusterIP    inside the cluster only\nNodePort     a port on every node\nLoadBalancer a real external address\nIngress      a router in front of many services',
+        chart: {
+          kind: 'bar',
+          title: 'The Kubernetes service types',
+          caption: 'ClusterIP is internal only, NodePort opens a port on every node, LoadBalancer asks the cloud for one, and ExternalName is a name and nothing else.',
+          data: [
+            { label: 'ClusterIP', value: 1, color: '#65b2ff' },
+            { label: 'NodePort', value: 1, color: '#ffb86c' },
+            { label: 'LoadBalancer', value: 1, color: '#95ffa4' },
+            { label: 'ExternalName', value: 1, color: '#b9a6ff' }
+          ]
+        }
       },
       {
         title: 'The pod network',
@@ -698,7 +763,17 @@ export const DEVOPS_CHAPTERS = {
       {
         title: 'The three signals',
         body: 'Metrics are numbers over time, logs are events with detail, and traces are the journey of one request through the services. You need all three: a metric says something is wrong, a log says why, and a trace says where.',
-        code: 'metrics   what is the rate, the error rate, the latency\nlogs      what happened, in detail\ntraces    one request, hop by hop'
+        code: 'metrics   what is the rate, the error rate, the latency\nlogs      what happened, in detail\ntraces    one request, hop by hop',
+        chart: {
+          kind: 'pie',
+          title: 'The three signals of observability',
+          caption: 'Metrics say what is happening now, logs say what happened, and traces say how one request travelled through the system.',
+          data: [
+            { label: 'Metrics', value: 1, color: '#65b2ff' },
+            { label: 'Logs', value: 1, color: '#95ffa4' },
+            { label: 'Traces', value: 1, color: '#ffb86c' }
+          ]
+        }
       },
       {
         title: 'Metrics',
@@ -726,7 +801,17 @@ export const DEVOPS_CHAPTERS = {
       {
         title: 'The three kinds of metric',
         body: 'A counter only goes up and counts things: requests, errors, bytes. A gauge goes up and down and shows a level: memory used, queue depth. A histogram buckets the observations so you can ask for a percentile.',
-        code: 'counter   http_requests_total\n          gauge     process_resident_memory_bytes\n          histogram http_request_duration_seconds_bucket'
+        code: 'counter   http_requests_total\n          gauge     process_resident_memory_bytes\n          histogram http_request_duration_seconds_bucket',
+        chart: {
+          kind: 'bar',
+          title: 'The three kinds of metric',
+          caption: 'A counter only goes up, a gauge goes up and down, and a histogram counts events into buckets of time.',
+          data: [
+            { label: 'Counter', value: 1, color: '#65b2ff' },
+            { label: 'Gauge', value: 1, color: '#95ffa4' },
+            { label: 'Histogram', value: 1, color: '#ffb86c' }
+          ]
+        }
       },
       {
         title: 'The scrape model',
@@ -780,7 +865,7 @@ export const DEVOPS_CHAPTERS = {
     goal: 'Get the logs of every service in one place.',
     material: [
       {
-        title: 'The problem',
+        title: 'The problem of scattered logs',
         body: 'A request touches a dozen services, and when it fails you have to read a dozen log files. Collecting them centrally is what turns that into one search across everything.',
         code: 'app-a  -> log file\napp-b  -> log file\napp-c  -> log file\n     (one search across all of them)'
       },
@@ -899,7 +984,18 @@ export const DEVOPS_CHAPTERS = {
       {
         title: 'The shared responsibility model',
         body: 'The cloud looks after the hardware, the network and the host operating system. You are responsible for the operating system patches, the application, the data and the accounts. The line is the same in every cloud.',
-        code: 'the cloud:  hardware, network, storage, virtualisation\nyou:         the guest OS, the runtime, the app, the data, the access'
+        code: 'the cloud:  hardware, network, storage, virtualisation\nyou:         the guest OS, the runtime, the app, the data, the access',
+        chart: {
+          kind: 'meters',
+          title: 'Who is responsible for what',
+          caption: 'The provider keeps the hardware and the platform running. You keep the data, the configuration and the access.',
+          data: [
+            { label: 'Provider: hardware', value: 100, max: 100, color: '#65b2ff' },
+            { label: 'Provider: patching the platform', value: 100, max: 100, color: '#95ffa4' },
+            { label: 'You: the data', value: 100, max: 100, color: '#ffb86c' },
+            { label: 'You: the configuration', value: 100, max: 100, color: '#b9a6ff' }
+          ]
+        }
       },
       {
         title: 'Storage tiers',
@@ -1046,7 +1142,18 @@ export const DEVOPS_CHAPTERS = {
       {
         title: 'Availability and failure',
         body: 'Every part will fail, and the design has to say what happens when it does. The three that matter are the single point of failure, the failover time and what happens to a request that was in flight.',
-        code: 'single point of failure   one machine that takes everything down\nfailover                  how long until the spare is serving\nin-flight request          retried, queued, or lost'
+        code: 'single point of failure   one machine that takes everything down\nfailover                  how long until the spare is serving\nin-flight request          retried, queued, or lost',
+        chart: {
+          kind: 'meters',
+          title: 'Availability against downtime',
+          caption: 'Each extra nine costs a lot of availability. The difference between 99.9 and 99.99 is nearly an hour a month.',
+          data: [
+            { label: '99% — 7 h 12 m a month', value: 99, max: 100, color: '#f92672' },
+            { label: '99.9% — 43 m a month', value: 99.9, max: 100, color: '#ffb86c' },
+            { label: '99.99% — 4 m a month', value: 99.99, max: 100, color: '#95ffa4' },
+            { label: '99.999% — 26 s a month', value: 99.999, max: 100, color: '#65b2ff' }
+          ]
+        }
       }
     ],
     exam: 'Given a number of users, work out the peak requests per second and the machines they need, and say what makes a service stateless.',
@@ -1059,7 +1166,19 @@ export const DEVOPS_CHAPTERS = {
       {
         title: 'Latency and throughput',
         body: 'Latency is how long one request takes; throughput is how many requests are handled in a second. They trade off: batching many requests together raises throughput and raises the latency of each one.',
-        code: 'latency    50ms per request\nthroughput  20,000 requests a second\n\nbatching raises throughput and raises latency'
+        code: 'latency    50ms per request\nthroughput  20,000 requests a second\n\nbatching raises throughput and raises latency',
+        chart: {
+          kind: 'line',
+          title: 'Latency against concurrency',
+          caption: 'Adding workers helps until the queue is gone and the database is the bottleneck. After that, more concurrency only adds waiting.',
+          data: [
+            { label: '1 worker', value: 100, group: 'ms per request', color: '#65b2ff' },
+            { label: '4 workers', value: 30, group: 'ms per request', color: '#65b2ff' },
+            { label: '16 workers', value: 22, group: 'ms per request', color: '#65b2ff' },
+            { label: '64 workers', value: 45, group: 'ms per request', color: '#65b2ff' },
+            { label: '256 workers', value: 120, group: 'ms per request', color: '#65b2ff' }
+          ]
+        }
       },
       {
         title: 'Availability',
@@ -1069,7 +1188,16 @@ export const DEVOPS_CHAPTERS = {
       {
         title: 'Consistency and availability',
         body: 'A replicated store can either always answer or always be up to date, but not both at once. CAP says that when the network splits you have to choose which one to keep.',
-        code: 'CP  consistent and partition tolerant, sometimes unavailable\nAP  available and partition tolerant, eventually consistent\n\nthe network will split, so you choose'
+        code: 'CP  consistent and partition tolerant, sometimes unavailable\nAP  available and partition tolerant, eventually consistent\n\nthe network will split, so you choose',
+        chart: {
+          kind: 'meters',
+          title: 'The trade the CAP theorem names',
+          caption: 'When the network is split you must choose: keep answering and risk being wrong, or stop answering and be right.',
+          data: [
+            { label: 'Consistency under partition', value: 100, max: 100, color: '#65b2ff' },
+            { label: 'Availability under partition', value: 0, max: 100, color: '#f92672' }
+          ]
+        }
       },
       {
         title: 'The parts you will be asked about',
@@ -1118,7 +1246,7 @@ export const DEVOPS_CHAPTERS = {
     goal: 'Build a file sync service that compares two directory trees without reading every file.',
     material: [
       {
-        title: 'The problem',
+        title: 'The problem of comparing two trees',
         body: 'Two machines each hold a folder of files. You want to know which files differ and copy only those, over a link that may be slow or metered. Hashing every byte of every file on every poll does not scale past a few thousand files. The trick is to hash the file names and sizes first, and only hash the contents of the files whose names already match.',
         code: 'for each file:\n  leaf = hash(name + size)\n\nroot = hash(leaf1 + leaf2 + ... + leafN)'
       },

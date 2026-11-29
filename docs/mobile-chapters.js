@@ -85,12 +85,36 @@ export const MOBILE_CHAPTERS = {
       {
         title: 'The types you will meet first',
         body: 'Swift has types for whole numbers, decimals, text, true or false, and lists. A decimal is a `Double` and a whole number is an `Int`, and the two do not mix without help.',
-        code: 'let count = 10            // Int\nlet price = 19.99           // Double\nlet title = "Swift"          // String\nlet ready = true            // Bool\n\nlet doubled = count * 2\nlet total = Double(count) * price   // convert first'
+        code: 'let count = 10            // Int\nlet price = 19.99           // Double\nlet title = "Swift"          // String\nlet ready = true            // Bool\n\nlet doubled = count * 2\nlet total = Double(count) * price   // convert first',
+        chart: {
+          kind: 'bar',
+          title: 'The Swift types you will meet first',
+          caption: 'Swift has no implicit conversion, so the type on the right of the assignment is always checked.',
+          data: [
+            { label: 'Int', value: 1, color: '#65b2ff' },
+            { label: 'Double', value: 1, color: '#95ffa4' },
+            { label: 'String', value: 1, color: '#ffb86c' },
+            { label: 'Bool', value: 1, color: '#b9a6ff' },
+            { label: 'Array', value: 1, color: '#63f2f1' },
+            { label: 'Dictionary', value: 1, color: '#f92672' }
+          ]
+        }
       },
       {
         title: 'Optionals: the value or nothing',
         body: 'Swift has no null. Instead a type can be wrapped in an optional, which holds a value or nothing at all. You unwrap it with `!` when you are certain, or handle the nil case with `if let`.',
-        code: 'let found: String? = nil\nlet name: String? = "Ada"\n\nprint(name!)             // crash if it is nil\n\nif let value = name {\n    print("hello \\(value)")\n} else {\n    print("no name")\n}'
+        code: 'let found: String? = nil\nlet name: String? = "Ada"\n\nprint(name!)             // crash if it is nil\n\nif let value = name {\n    print("hello \\(value)")\n} else {\n    print("no name")\n}',
+        chart: {
+          kind: 'bar',
+          title: 'The ways to unwrap an optional',
+          caption: 'Each of these asks the same question in a different way: is there a value here?',
+          data: [
+            { label: 'if let', value: 1, color: '#95ffa4' },
+            { label: 'guard let', value: 1, color: '#65b2ff' },
+            { label: '?? — default', value: 1, color: '#ffb86c' },
+            { label: '! — force', value: 1, color: '#f92672' }
+          ]
+        }
       },
       {
         title: 'String interpolation',
@@ -181,7 +205,18 @@ export const MOBILE_CHAPTERS = {
       {
         title: 'The activity and the composable screen',
         body: 'An activity is the entry point the system starts. In Jetpack Compose the screen inside it is a composable function marked with `@Composable`, and it describes what should be on the screen.',
-        code: 'class MainActivity : ComponentActivity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContent {\n            MaterialTheme {\n                NotesScreen()\n            }\n        }\n    }\n}\n\n@Composable\nfun NotesScreen() {\n    var count by remember { mutableStateOf(0) }\n    Column {\n        Text("Tapped $count times")\n        Button(onClick = { count++ }) { Text("Add one") }\n    }\n}'
+        code: 'class MainActivity : ComponentActivity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        setContent {\n            MaterialTheme {\n                NotesScreen()\n            }\n        }\n    }\n}\n\n@Composable\nfun NotesScreen() {\n    var count by remember { mutableStateOf(0) }\n    Column {\n        Text("Tapped $count times")\n        Button(onClick = { count++ }) { Text("Add one") }\n    }\n}',
+        chart: {
+          kind: 'bar',
+          title: 'The parts of an Android screen',
+          caption: 'The activity hosts the screen and the composable draws it. The state lives above both.',
+          data: [
+            { label: 'Activity', value: 1, color: '#65b2ff' },
+            { label: 'Composable', value: 1, color: '#95ffa4' },
+            { label: 'State', value: 1, color: '#ffb86c' },
+            { label: 'ViewModel', value: 1, color: '#b9a6ff' }
+          ]
+        }
       }
     ],
     exam: 'Declare a value, write a function with a default parameter, handle a nullable value and describe what an activity does.',
@@ -237,7 +272,19 @@ export const MOBILE_CHAPTERS = {
       {
         title: 'Flexbox is the layout model',
         body: 'React Native uses flexbox, and the default direction is a column, unlike the web. The flex property says how a child shares the leftover space along the main axis, which is how a row of buttons divides a screen.',
-        code: '<View style={{ flexDirection: \'row\', gap: 12 }}>\n  <View style={{ flex: 1 }}><Button title="One" /></View>\n  <View style={{ flex: 2 }}><Button title="Two" /></View>\n</View>'
+        code: '<View style={{ flexDirection: \'row\', gap: 12 }}>\n  <View style={{ flex: 1 }}><Button title="One" /></View>\n  <View style={{ flex: 2 }}><Button title="Two" /></View>\n</View>',
+        chart: {
+          kind: 'bar',
+          title: 'The flexbox properties',
+          caption: 'The direction decides the main axis, and the justify and align properties place things on the two axes.',
+          data: [
+            { label: 'flexDirection', value: 1, color: '#65b2ff' },
+            { label: 'justifyContent', value: 1, color: '#95ffa4' },
+            { label: 'alignItems', value: 1, color: '#ffb86c' },
+            { label: 'flex', value: 1, color: '#b9a6ff' },
+            { label: 'gap', value: 1, color: '#63f2f1' }
+          ]
+        }
       },
       {
         title: 'State is a hook',

@@ -210,7 +210,7 @@ export const NODE_CHAPTERS = {
         }
       },
       {
-        title: 'The HTTP server',
+        title: 'The HTTP server in Go',
         body: 'The standard library has an HTTP server, and a handler is a function that takes a writer and a request. The `net/http` package routes with a mux, and there is no framework needed for a service of any ordinary size.',
         code: 'mux := http.NewServeMux()\nmux.HandleFunc("GET /tracks", func(w http.ResponseWriter, r *http.Request) {\n	w.Header().Set("Content-Type", "application/json")\n	json.NewEncoder(w).Encode(tracks)\n})\n\nhttp.ListenAndServe(":8080", mux)'
       },
@@ -360,12 +360,12 @@ export const NODE_CHAPTERS = {
           title: 'How a pool drains a queue',
           caption: 'Fixed workers take the work off the queue at the rate they can manage it, and the queue is what tells you when they are too few.',
           data: [
-            { label: 't=0', value: 100, group: 'queued' },
-            { label: 't=1', value: 80, group: 'queued' },
-            { label: 't=2', value: 60, group: 'queued' },
-            { label: 't=3', value: 40, group: 'queued' },
-            { label: 't=4', value: 20, group: 'queued' },
-            { label: 't=5', value: 0, group: 'queued' }
+            { label: 't=0', value: 100, group: 'queued', color: '#65b2ff' },
+            { label: 't=1', value: 80, group: 'queued', color: '#65b2ff' },
+            { label: 't=2', value: 60, group: 'queued', color: '#65b2ff' },
+            { label: 't=3', value: 40, group: 'queued', color: '#65b2ff' },
+            { label: 't=4', value: 20, group: 'queued', color: '#65b2ff' },
+            { label: 't=5', value: 0, group: 'queued', color: '#65b2ff' }
           ]
         }
       },
@@ -434,7 +434,7 @@ export const NODE_CHAPTERS = {
     goal: 'Write the routing, the templating and the request handling of a web framework.',
     material: [
       {
-        title: 'The request and the response',
+        title: 'The request and the response objects',
         body: 'A framework turns a socket into a request object, hands it to a handler and turns the result back into bytes. The request has the method, the path, the headers, the query string and the body, and the response has the status, the headers and the body. Everything else is built on top of those two.',
         code: 'class Request:\n    def __init__(self, method, path, headers, body):\n        self.method = method\n        self.path = path\n        self.headers = headers\n        self.body = body\n        self.query = parse_qs(path.split("?")[1] if "?" in path else "")\n\nclass Response:\n    def __init__(self, body=b"", status=200, headers=None):\n        self.body = body if isinstance(body, bytes) else body.encode()\n        self.status = status\n        self.headers = headers or {}\n\n    def render(self):\n        status_text = {200: "OK", 404: "Not Found", 500: "Internal Server Error"}\n        head = f"HTTP/1.1 {self.status} {status_text.get(self.status, "OK")}\\r\\n"\n        for k, v in self.headers.items():\n            head += f"{k}: {v}\\r\\n"\n        head += f"Content-Length: {len(self.body)}\\r\\n\\r\\n"\n        return head.encode() + self.body'
       },

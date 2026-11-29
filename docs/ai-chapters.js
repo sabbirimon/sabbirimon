@@ -97,7 +97,17 @@ export const AI_CHAPTERS = {
       {
         title: 'Low-rank adaptation',
         body: 'LoRA works on the observation that the change a fine-tune makes to a weight matrix is often low rank. Instead of training the whole matrix, it trains two thin matrices whose product is the change, and adds that to the original weights.',
-        code: 'W  is d x d, frozen\nA  is d x r, trained     A @ B is d x d and low rank\nB  is r x d, trained     r is much smaller than d\n\nW_effective = W + (alpha / r) * (A @ B)'
+        code: 'W  is d x d, frozen\nA  is d x r, trained     A @ B is d x d and low rank\nB  is r x d, trained     r is much smaller than d\n\nW_effective = W + (alpha / r) * (A @ B)',
+        chart: {
+          kind: 'meters',
+          title: 'How many parameters each method trains',
+          caption: 'The adapter trains a small pair of matrices instead of the whole weight, which is what makes it cheap.',
+          data: [
+            { label: 'Full fine-tune', value: 100, max: 100, color: '#f92672' },
+            { label: 'LoRA', value: 2, max: 100, color: '#95ffa4' },
+            { label: 'Adapters', value: 4, max: 100, color: '#65b2ff' }
+          ]
+        }
       },
       {
         title: 'Preparing the data',
@@ -158,7 +168,20 @@ export const AI_CHAPTERS = {
       {
         title: 'The stages',
         body: 'The loop has five stages. The data is prepared, the model is trained, it is evaluated, it is registered and deployed, and then the whole thing runs again on a schedule with the feedback from the last run.',
-        code: 'prepare -> train -> evaluate -> register -> deploy -> monitor -> prepare\n\nand every stage is a script that runs the same way twice'
+        code: 'prepare -> train -> evaluate -> register -> deploy -> monitor -> prepare\n\nand every stage is a script that runs the same way twice',
+        chart: {
+          kind: 'bar',
+          title: 'The stages of the machine learning lifecycle',
+          caption: 'Each stage feeds the next, and the loop runs again when the data drifts.',
+          data: [
+            { label: 'Collect', value: 1, color: '#65b2ff' },
+            { label: 'Prepare', value: 2, color: '#95ffa4' },
+            { label: 'Train', value: 3, color: '#ffb86c' },
+            { label: 'Evaluate', value: 4, color: '#b9a6ff' },
+            { label: 'Deploy', value: 5, color: '#63f2f1' },
+            { label: 'Monitor', value: 6, color: '#f92672' }
+          ]
+        }
       },
       {
         title: 'Serving behind an API',
@@ -212,7 +235,7 @@ export const AI_CHAPTERS = {
     goal: 'Build the warehouse the model is trained on.',
     material: [
       {
-        title: 'The layers',
+        title: 'The three layers of the lakehouse',
         body: 'The medallion architecture is the usual shape. Bronze is the raw landing, exactly as it arrived. Silver is the cleaned and joined version. Gold is the shaped, aggregated table the model is trained from.',
         code: 'bronze  raw, as it arrived, append only\nsilver  cleaned, typed, joined, deduplicated\ngold   shaped for the model, aggregated'
       },
@@ -227,7 +250,7 @@ export const AI_CHAPTERS = {
         code: 's3://notes-lake/bronze/...\ns3://notes-lake/silver/...\ns3://notes-lake/gold/...\n\nread with SQL, write as files'
       },
       {
-        title: 'Streaming',
+        title: 'Streaming events',
         body: 'A stream is a never-ending sequence of events that you read and act on as they arrive. Kafka holds the events, a consumer group divides them between the consumers, and the partition is the unit of parallelism.',
         code: 'producer -> topic -> partition -> consumer group\n\nkafka-topics --bootstrap-server localhost:9092 --list\nkafka-console-consumer --topic orders --from-beginning'
       }
@@ -298,7 +321,18 @@ export const AI_CHAPTERS = {
       {
         title: 'The four strategies',
         body: 'Recreate tears the old version down and brings the new one up, so there is a gap. Rolling replaces the instances a few at a time. Blue-green runs both versions at once and switches the traffic. Canary sends a small share of the traffic to the new version first.',
-        code: 'recreate     downtime, simple\nrolling      replaces a few at a time, no downtime\nblue-green   both live, switch the traffic\ncanary       a small share first, then all of it'
+        code: 'recreate     downtime, simple\nrolling      replaces a few at a time, no downtime\nblue-green   both live, switch the traffic\ncanary       a small share first, then all of it',
+        chart: {
+          kind: 'meters',
+          title: 'How each release strategy moves the traffic',
+          caption: 'Each one trades speed of rollback against the cost of running two versions at once.',
+          data: [
+            { label: 'Recreate', value: 100, max: 100, color: '#f92672' },
+            { label: 'Rolling', value: 50, max: 100, color: '#ffb86c' },
+            { label: 'Blue-green', value: 100, max: 100, color: '#65b2ff' },
+            { label: 'Canary', value: 10, max: 100, color: '#95ffa4' }
+          ]
+        }
       },
       {
         title: 'Blue-green with a load balancer',
@@ -313,7 +347,16 @@ export const AI_CHAPTERS = {
       {
         title: 'Choosing the weights',
         body: 'A canary starts small and grows as the numbers stay good. The rule is to start at about five percent, watch the error rate and the latency, and step up only if nothing moved.',
-        code: '5%  for an hour     the error rate is the first thing to look at\n25% for an hour\n50%  for a day\n100% and retire the old version'
+        code: '5%  for an hour     the error rate is the first thing to look at\n25% for an hour\n50%  for a day\n100% and retire the old version',
+        chart: {
+          kind: 'pie',
+          title: 'A canary at ten per cent',
+          caption: 'The new version carries a tenth of the traffic and the old version carries the rest. If the error rate stays flat, the weight goes up.',
+          data: [
+            { label: 'Canary', value: 10, color: '#95ffa4' },
+            { label: 'Stable', value: 90, color: '#65b2ff' }
+          ]
+        }
       }
     ],
     exam: 'Name the four deployment strategies, say what the cost of blue-green is and describe how you would step a canary up.',
@@ -369,7 +412,17 @@ export const AI_CHAPTERS = {
       {
         title: 'The three kinds of evaluation',
         body: 'Exact match is for a single right answer. Heuristic evaluation uses rules and regular expressions and is cheap. Model-as-judge asks a language model to score the answer against a rubric, which is the one that catches quality.',
-        code: 'exact match     "the capital is Paris" -> exactly right\nheuristic       contains a number, is under a length\nmodel as judge   score 1-5 against a rubric'
+        code: 'exact match     "the capital is Paris" -> exactly right\nheuristic       contains a number, is under a length\nmodel as judge   score 1-5 against a rubric',
+        chart: {
+          kind: 'pie',
+          title: 'The three kinds of evaluation',
+          caption: 'Each answers a different question. A change can improve one of them and make another worse.',
+          data: [
+            { label: 'Offline — the dataset', value: 1, color: '#65b2ff' },
+            { label: 'Online — the live traffic', value: 1, color: '#95ffa4' },
+            { label: 'Human — the judgement', value: 1, color: '#ffb86c' }
+          ]
+        }
       },
       {
         title: 'Experiments',
@@ -387,7 +440,18 @@ export const AI_CHAPTERS = {
       {
         title: 'What an embedding is',
         body: 'An embedding is a list of numbers that stands for a piece of text, and texts that mean the same thing end up close together in that space. The distance between two vectors is then a measure of how similar the two texts are.',
-        code: '"the cat sat on the mat"   -> [0.12, -0.44, 0.91, ...]\n"a cat was on the mat"      -> [0.14, -0.40, 0.89, ...]\n"the stock market fell"      -> [-0.7,  0.22, -0.15, ...]\n\nclose = similar'
+        code: '"the cat sat on the mat"   -> [0.12, -0.44, 0.91, ...]\n"a cat was on the mat"      -> [0.14, -0.40, 0.89, ...]\n"the stock market fell"      -> [-0.7,  0.22, -0.15, ...]\n\nclose = similar',
+        chart: {
+          kind: 'meters',
+          title: 'What the embedding measures',
+          caption: 'The distance between two vectors stands for the similarity of the two texts. Closer means more alike.',
+          data: [
+            { label: 'Cat — cat', value: 0.12, max: 2, color: '#95ffa4' },
+            { label: 'Cat — kitten', value: 0.31, max: 2, color: '#a7ff80' },
+            { label: 'Cat — dog', value: 0.78, max: 2, color: '#ffb86c' },
+            { label: 'Cat — car', value: 1.64, max: 2, color: '#f92672' }
+          ]
+        }
       },
       {
         title: 'The model',
@@ -476,7 +540,19 @@ export const AI_CHAPTERS = {
       {
         title: 'The agent loop',
         body: 'An agent is a loop: send the model what you know, read what it wants to do, do it, add the result, and go round again. The loop ends when the model stops asking for a tool.',
-        code: 'messages = [{"role": "user", "content": "Fix the failing test."}]\n\nwhile True:\n    reply = client.messages.create(model=..., tools=tools, messages=messages)\n    if reply.stop_reason != "tool_use":\n        break\n    for block in reply.content:\n        if block.type == "tool_use":\n            result = run_tool(block.name, block.input)\n            messages.append({"role": "user", "content": [\n                {"type": "tool_result", "tool_use_id": block.id,\n                 "content": result}\n            ]})'
+        code: 'messages = [{"role": "user", "content": "Fix the failing test."}]\n\nwhile True:\n    reply = client.messages.create(model=..., tools=tools, messages=messages)\n    if reply.stop_reason != "tool_use":\n        break\n    for block in reply.content:\n        if block.type == "tool_use":\n            result = run_tool(block.name, block.input)\n            messages.append({"role": "user", "content": [\n                {"type": "tool_result", "tool_use_id": block.id,\n                 "content": result}\n            ]})',
+        chart: {
+          kind: 'line',
+          title: 'One turn of the agent loop',
+          caption: 'The model is called, it asks for a tool, the tool runs, and the result goes back in. The loop ends when the model stops asking.',
+          data: [
+            { label: 'Think', value: 1, group: 'turn', color: '#65b2ff' },
+            { label: 'Call a tool', value: 1, group: 'turn', color: '#65b2ff' },
+            { label: 'Run the tool', value: 1, group: 'turn', color: '#65b2ff' },
+            { label: 'Read the result', value: 1, group: 'turn', color: '#65b2ff' },
+            { label: 'Answer', value: 1, group: 'turn', color: '#65b2ff' }
+          ]
+        }
       },
       {
         title: 'Tools',
@@ -486,7 +562,16 @@ export const AI_CHAPTERS = {
       {
         title: 'The hub and the spokes',
         body: 'The coordinator pattern is the common one. A coordinator agent holds the plan and hands each step to a specialist, and the specialists do not talk to each other. The coordinator keeps the whole picture, which is what stops two agents doing the same work.',
-        code: 'coordinator\n  -> researcher agent   (gathers the facts)\n  -> writer agent       (writes the summary)\n  -> reviewer agent     (checks it)\n\nthe specialists never talk to each other'
+        code: 'coordinator\n  -> researcher agent   (gathers the facts)\n  -> writer agent       (writes the summary)\n  -> reviewer agent     (checks it)\n\nthe specialists never talk to each other',
+        chart: {
+          kind: 'pie',
+          title: 'The shape of a model hub',
+          caption: 'The hub serves the same model to many spokes, so the weights are downloaded once and the adapters stay on the spoke.',
+          data: [
+            { label: 'Hub — shared weights', value: 1, color: '#65b2ff' },
+            { label: 'Spokes — local adapters', value: 4, color: '#95ffa4' }
+          ]
+        }
       },
       {
         title: 'When to stop',
@@ -519,7 +604,26 @@ export const AI_CHAPTERS = {
       {
         title: 'How the weights move',
         body: 'Training is nine steps that repeat many times: predict, measure the error, work out which way each weight should move, move them a little, and repeat. The learning rate is how big each move is, and it is the setting that decides whether it converges or diverges.',
-        code: '1. forward pass     prediction from the current weights\n2. loss             how wrong the prediction was\n3. backward pass    the gradient of the loss against each weight\n4. update           weight = weight - learning_rate * gradient\n5. repeat\n\ntoo big a learning rate diverges, too small converges slowly'
+        code: '1. forward pass     prediction from the current weights\n2. loss             how wrong the prediction was\n3. backward pass    the gradient of the loss against each weight\n4. update           weight = weight - learning_rate * gradient\n5. repeat\n\ntoo big a learning rate diverges, too small converges slowly',
+        chart: {
+          kind: 'line',
+          title: 'The loss over the training steps',
+          caption: 'The loss falls quickly at first and then flattens. When it stops falling, more training is only costing time.',
+          data: [
+            { label: '0', value: 2.4, group: 'training loss', color: '#65b2ff' },
+            { label: '100', value: 1.6, group: 'training loss', color: '#65b2ff' },
+            { label: '200', value: 1.1, group: 'training loss', color: '#65b2ff' },
+            { label: '300', value: 0.8, group: 'training loss', color: '#65b2ff' },
+            { label: '400', value: 0.62, group: 'training loss', color: '#65b2ff' },
+            { label: '500', value: 0.55, group: 'training loss', color: '#65b2ff' },
+            { label: '0', value: 2.5, group: 'validation loss', color: '#95ffa4' },
+            { label: '100', value: 1.7, group: 'validation loss', color: '#95ffa4' },
+            { label: '200', value: 1.25, group: 'validation loss', color: '#95ffa4' },
+            { label: '300', value: 1, group: 'validation loss', color: '#95ffa4' },
+            { label: '400', value: 0.9, group: 'validation loss', color: '#95ffa4' },
+            { label: '500', value: 0.95, group: 'validation loss', color: '#95ffa4' }
+          ]
+        }
       },
       {
         title: 'Tools are the point',

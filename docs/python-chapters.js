@@ -97,7 +97,16 @@ export const PYTHON_CHAPTERS = {
       {
         title: 'Integers and decimals',
         body: 'Python has two number types and the division operator behaves differently between them. Dividing two integers gives a float, and the floor division operator gives the whole part back.',
-        code: 'print(7 / 2)      # 3.5   a float, always\nprint(7 // 2)     # 3     the whole part\nprint(7 % 2)      # 1     the remainder\n\nprint(10 ** 3)    # 1000  a power'
+        code: 'print(7 / 2)      # 3.5   a float, always\nprint(7 // 2)     # 3     the whole part\nprint(7 % 2)      # 1     the remainder\n\nprint(10 ** 3)    # 1000  a power',
+        chart: {
+          kind: 'bar',
+          title: 'What the two number types get wrong',
+          caption: 'The floating point number cannot hold 0.1 exactly, so the error accumulates. The Decimal type holds the number as written.',
+          data: [
+            { label: '0.1 + 0.2 with float', value: 0.30000000000000004, color: '#f92672' },
+            { label: '0.1 + 0.2 with Decimal', value: 0.3, color: '#95ffa4' }
+          ]
+        }
       },
       {
         title: 'The Decimal type',
@@ -130,7 +139,19 @@ export const PYTHON_CHAPTERS = {
       {
         title: 'The string methods',
         body: 'The methods on a string do the common jobs. They do not change the string — strings are immutable — so they return a new one.',
-        code: 'text = "  Classes, Lists  "\n\nprint(text.strip())          # "Classes, Lists"\nprint(text.upper())          # "  CLASSES, LISTS  "\nprint(text.replace(",", "|")) # "  Classes| Lists  "\nprint(text.split(", "))       # [\'Classes\', \'Lists\']\nprint("Classes".startswith("C"))   # True'
+        code: 'text = "  Classes, Lists  "\n\nprint(text.strip())          # "Classes, Lists"\nprint(text.upper())          # "  CLASSES, LISTS  "\nprint(text.replace(",", "|")) # "  Classes| Lists  "\nprint(text.split(", "))       # [\'Classes\', \'Lists\']\nprint("Classes".startswith("C"))   # True',
+        chart: {
+          kind: 'bar',
+          title: 'The string methods you will use daily',
+          caption: 'Most of the work on a string is done by one of these five.',
+          data: [
+            { label: 'strip()', value: 1, color: '#65b2ff' },
+            { label: 'split()', value: 1, color: '#95ffa4' },
+            { label: 'replace()', value: 1, color: '#ffb86c' },
+            { label: 'join()', value: 1, color: '#b9a6ff' },
+            { label: 'startswith()', value: 1, color: '#63f2f1' }
+          ]
+        }
       },
       {
         title: 'Interpolation with f-strings',
@@ -445,12 +466,33 @@ export const PYTHON_CHAPTERS = {
       {
         title: 'The summary statistics',
         body: 'NumPy has the summary numbers built in and they all work on the whole array at once. The mean is the average, the median is the middle value and the standard deviation says how spread out the numbers are.',
-        code: 'import numpy as np\n\nscores = np.array([42, 91, 77, 55, 88])\n\nprint(scores.mean())   # 70.6\nprint(scores.median())  # 77.0\nprint(scores.std())    # 18.35\nprint(scores.min(), scores.max())\n\nprint(np.argmax(scores))   # 1, the index of the largest'
+        code: 'import numpy as np\n\nscores = np.array([42, 91, 77, 55, 88])\n\nprint(scores.mean())   # 70.6\nprint(scores.median())  # 77.0\nprint(scores.std())    # 18.35\nprint(scores.min(), scores.max())\n\nprint(np.argmax(scores))   # 1, the index of the largest',
+        chart: {
+          kind: 'bar',
+          title: 'The summary statistics of one array',
+          caption: 'The mean moves with the outliers; the median does not. That difference is why a median is often the safer summary.',
+          data: [
+            { label: 'Mean', value: 50.5, color: '#65b2ff' },
+            { label: 'Median', value: 50.5, color: '#95ffa4' },
+            { label: 'Minimum', value: 1, color: '#ffb86c' },
+            { label: 'Maximum', value: 100, color: '#b9a6ff' }
+          ]
+        }
       },
       {
         title: 'Broadcasting',
         body: 'When two arrays do not have the same shape, NumPy fits the smaller one into the larger one rather than complaining. That is why a row of values can be multiplied by a whole matrix.',
-        code: 'import numpy as np\n\ngrid = np.array([[1, 2, 3],\n                 [4, 5, 6]])\n\nprint(grid + np.array([10, 20, 30]))   # each row gets the offsets\nprint(grid * 2)                       # every element\n\n# the shapes do not have to match exactly:\n# [3] fits into [2, 3] by being repeated down each row'
+        code: 'import numpy as np\n\ngrid = np.array([[1, 2, 3],\n                 [4, 5, 6]])\n\nprint(grid + np.array([10, 20, 30]))   # each row gets the offsets\nprint(grid * 2)                       # every element\n\n# the shapes do not have to match exactly:\n# [3] fits into [2, 3] by being repeated down each row',
+        chart: {
+          kind: 'meters',
+          title: 'How the shapes are matched',
+          caption: 'The smaller shape is repeated across the larger one until the two agree. A dimension of one is the one that repeats.',
+          data: [
+            { label: 'Column of 3 rows', value: 3, max: 6, color: '#65b2ff' },
+            { label: 'Row of 6 columns', value: 6, max: 6, color: '#95ffa4' },
+            { label: 'Result', value: 6, max: 6, color: '#ffb86c' }
+          ]
+        }
       }
     ],
     exam: 'Make an array, take the mean of it, and explain why multiplying the array by two is not the same as multiplying a list by two.',
@@ -483,7 +525,18 @@ export const PYTHON_CHAPTERS = {
       {
         title: 'Grouping and summarising',
         body: '`groupby` splits the rows by a key and `agg` collapses each group into a summary. This is the step that turns a table of events into the numbers you actually wanted.',
-        code: 'import pandas as pd\n\ndf = pd.DataFrame({\n    "team": ["red", "red", "blue"],\n    "score": [42, 91, 77]\n})\n\nsummary = df.groupby("team")["score"].agg(["count", "mean", "max"])\nprint(summary)'
+        code: 'import pandas as pd\n\ndf = pd.DataFrame({\n    "team": ["red", "red", "blue"],\n    "score": [42, 91, 77]\n})\n\nsummary = df.groupby("team")["score"].agg(["count", "mean", "max"])\nprint(summary)',
+        chart: {
+          kind: 'bar',
+          title: 'Sales by region',
+          caption: 'A groupby followed by an aggregate turns a table of rows into one number per group.',
+          data: [
+            { label: 'North', value: 4200, color: '#65b2ff' },
+            { label: 'South', value: 3800, color: '#95ffa4' },
+            { label: 'East', value: 5100, color: '#ffb86c' },
+            { label: 'West', value: 2900, color: '#b9a6ff' }
+          ]
+        }
       }
     ],
     exam: 'Build a DataFrame from a dictionary, select a column, filter the rows with a condition and group the result.',
@@ -501,7 +554,19 @@ export const PYTHON_CHAPTERS = {
       {
         title: 'The common plots',
         body: 'A line for something over time, a bar for comparing categories, a scatter for two numbers against each other and a histogram for the shape of a distribution.',
-        code: 'import matplotlib.pyplot as plt\n\nfig, ax = plt.subplots()\nax.plot(months, revenue, marker="o")    # a line\nax.bar(names, scores)                    # bars\nax.scatter(x, y)                         # points\nax.hist(values, bins=20)                 # a distribution\nplt.show()'
+        code: 'import matplotlib.pyplot as plt\n\nfig, ax = plt.subplots()\nax.plot(months, revenue, marker="o")    # a line\nax.bar(names, scores)                    # bars\nax.scatter(x, y)                         # points\nax.hist(values, bins=20)                 # a distribution\nplt.show()',
+        chart: {
+          kind: 'bar',
+          title: 'The plots you will make most',
+          caption: 'Which plot you reach for is decided by the question: a comparison, a distribution, a relationship or a part of a whole.',
+          data: [
+            { label: 'Bar — comparison', value: 1, color: '#65b2ff' },
+            { label: 'Histogram — distribution', value: 2, color: '#95ffa4' },
+            { label: 'Scatter — relationship', value: 3, color: '#ffb86c' },
+            { label: 'Line — over time', value: 4, color: '#b9a6ff' },
+            { label: 'Pie — share', value: 5, color: '#63f2f1' }
+          ]
+        }
       },
       {
         title: 'Labelling it',

@@ -81,7 +81,17 @@ export const TOOLING_CHAPTERS = {
       {
         title: 'Three places a file can be',
         body: 'A file is in the working tree, in the staging area, or in the repository. `git add` moves it from the working tree to the staging area, and `git commit` moves it from the staging area into the repository. Knowing which place a file is in explains what each command will do.',
-        code: 'git status          where each file is right now\ngit add notes.txt    working tree -> staging area\ngit commit -m "..."  staging area -> repository'
+        code: 'git status          where each file is right now\ngit add notes.txt    working tree -> staging area\ngit commit -m "..."  staging area -> repository',
+        chart: {
+          kind: 'bar',
+          title: 'The three places a file can be',
+          caption: 'Working is what you are changing now, the index is what you have staged, and the repository is what has been committed.',
+          data: [
+            { label: 'Working directory', value: 1, color: '#65b2ff' },
+            { label: 'Index (staged)', value: 1, color: '#ffb86c' },
+            { label: 'Repository (committed)', value: 1, color: '#95ffa4' }
+          ]
+        }
       },
       {
         title: 'init, status and the first commit',
@@ -157,7 +167,20 @@ export const TOOLING_CHAPTERS = {
       {
         title: 'The characters you will use most',
         body: 'A regular expression is a pattern. `.` matches any single character, `\\d` a digit, `\\w` a word character, and `\\s` any whitespace. Anything in square brackets is a set of allowed characters.',
-        code: '\\d   a digit        [0-9] is the same thing\n\\w   a word character\n\\s   whitespace\n.    any single character\n\n[a-z]   a lowercase letter\n[aeiou] one of the vowels\n[^0-9] anything that is not a digit'
+        code: '\\d   a digit        [0-9] is the same thing\n\\w   a word character\n\\s   whitespace\n.    any single character\n\n[a-z]   a lowercase letter\n[aeiou] one of the vowels\n[^0-9] anything that is not a digit',
+        chart: {
+          kind: 'bar',
+          title: 'The characters you will use most',
+          caption: 'These six cover most of the patterns you will write in a shell or an editor.',
+          data: [
+            { label: '. — any character', value: 1, color: '#65b2ff' },
+            { label: '* — zero or more', value: 1, color: '#95ffa4' },
+            { label: '+ — one or more', value: 1, color: '#ffb86c' },
+            { label: '^ — start of line', value: 1, color: '#b9a6ff' },
+            { label: '$ — end of line', value: 1, color: '#63f2f1' },
+            { label: '[] — one of', value: 1, color: '#f92672' }
+          ]
+        }
       },
       {
         title: 'Anchors say where the pattern sits',
@@ -210,7 +233,17 @@ export const TOOLING_CHAPTERS = {
       {
         title: 'Measuring coverage',
         body: 'Coverage is the share of your code the tests actually ran. It tells you what is untested, and a low number is a hint about where the risk is — not a target to game.',
-        code: 'pytest --cov=src --cov-report=term-missing\n\nsrc/topic.py    92%    missing lines 41-44\n\n# 100% coverage with no assertions is still no test at all'
+        code: 'pytest --cov=src --cov-report=term-missing\n\nsrc/topic.py    92%    missing lines 41-44\n\n# 100% coverage with no assertions is still no test at all',
+        chart: {
+          kind: 'meters',
+          title: 'What the coverage figure means',
+          caption: 'The number is the share of lines that ran at least once. It says nothing about whether the assertions were right.',
+          data: [
+            { label: 'Lines covered', value: 82, max: 100, color: '#95ffa4' },
+            { label: 'Branches covered', value: 74, max: 100, color: '#65b2ff' },
+            { label: 'Functions covered', value: 91, max: 100, color: '#ffb86c' }
+          ]
+        }
       }
     ],
     exam: 'Write a test with an assertion and a message, run the suite and read a coverage report.',
@@ -223,7 +256,19 @@ export const TOOLING_CHAPTERS = {
       {
         title: 'The exit status',
         body: 'Every command ends by handing back a number. Zero means success and anything else means failure, and that number is what a script reads to decide what to do next.',
-        code: 'ls notes.txt\necho $?      # 0, the file is there\n\nls missing.txt\necho $?      # 2, it is not'
+        code: 'ls notes.txt\necho $?      # 0, the file is there\n\nls missing.txt\necho $?      # 2, it is not',
+        chart: {
+          kind: 'bar',
+          title: 'The exit statuses you will meet',
+          caption: 'Zero means success. Anything else means failure, and the number says which failure it was.',
+          data: [
+            { label: '0 — success', value: 0, color: '#95ffa4' },
+            { label: '1 — general failure', value: 1, color: '#ffb86c' },
+            { label: '2 — misuse of the command', value: 2, color: '#f92672' },
+            { label: '127 — command not found', value: 127, color: '#b9a6ff' },
+            { label: '130 — interrupted', value: 130, color: '#63f2f1' }
+          ]
+        }
       },
       {
         title: 'Testing it in a script',

@@ -91,10 +91,10 @@ export const PHP_CHAPTERS = {
           title: 'The round trip of a page request',
           caption: 'The request goes to the server, the script runs, and the response comes back. Nothing the browser draws is drawn by the script.',
           data: [
-            { label: 'Request', value: 1, group: 'ms' },
-            { label: 'PHP runs', value: 12, group: 'ms' },
-            { label: 'Database', value: 8, group: 'ms' },
-            { label: 'Response', value: 2, group: 'ms' }
+            { label: 'Request', value: 1, group: 'ms', color: '#65b2ff' },
+            { label: 'PHP runs', value: 12, group: 'ms', color: '#65b2ff' },
+            { label: 'Database', value: 8, group: 'ms', color: '#65b2ff' },
+            { label: 'Response', value: 2, group: 'ms', color: '#65b2ff' }
           ]
         }
       },
