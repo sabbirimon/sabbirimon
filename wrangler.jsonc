@@ -54,7 +54,7 @@
   "kv_namespaces": [
     {
       "binding": "COURSE_KV",
-      "id": "imon_world_cache"
+      "id": "be7c736942184792a13e500e2713a6ac"
     }
   ],
 
@@ -62,7 +62,7 @@
     {
       "binding": "COURSE_DB",
       "database_name": "imon-world",
-      "database_id": "imon-world",
+      "database_id": "d27d4efa-c518-47a1-b869-4aeead27e8d1",
       "migrations_dir": "worker/migrations"
     }
   ],
