@@ -28,14 +28,49 @@
     // A path that matches no file falls back to the site index, which
     // is what the workbench wants when it asks for a route.
     "not_found_handling": "single-page-application",
-    // The API paths run through the Worker. Everything else is served
-    // straight from the asset store, without waking the Worker up.
-    "run_worker_first": ["/api/*"]
+    // Every request runs through the Worker, not just the API ones.
+    //
+    // It has to be this way round. A request that is answered by the
+    // asset store without waking the Worker comes back with
+    // Cloudflare's default headers and Cloudflare's default caching.
+    // The Worker is where the security headers are added and where
+    // the cache policy for each kind of file is decided, so a request
+    // that skips the Worker skips both.
+    "run_worker_first": true
   },
 
   "observability": {
     "enabled": true
   },
+
+  // The zone this Worker answers for.
+  //
+  // The routes are what put the site on the edge. Cloudflare looks at
+  // a request for imon.com.bd, sees this route, and hands the request
+  // to the Worker before it reaches the origin. That is why the site
+  // is served from the asset store and not from GitHub Pages, even
+  // though the DNS records still point at the GitHub Pages addresses:
+  // the route is matched first.
+  //
+  // Taking the route away is the rollback. Remove these two lines,
+  // deploy, and the requests fall through to the DNS records and the
+  // site is served by GitHub Pages again, with nothing rebuilt.
+  "routes": [
+    {
+      "pattern": "imon.com.bd/*",
+      "zone_name": "imon.com.bd"
+    },
+    {
+      "pattern": "www.imon.com.bd/*",
+      "zone_name": "imon.com.bd"
+    }
+  ],
+
+  // The workers.dev address stays on as well. It is the one address
+  // for this site that does not depend on the DNS records or on the
+  // zone routes, so it keeps answering when either of those is being
+  // changed or repaired.
+  "workers_dev": true,
 
   // The state the Worker keeps.
   //

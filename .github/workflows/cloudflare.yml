@@ -3,17 +3,14 @@ name: Publish IMON World to the edge
 # The site is published twice: to GitHub Pages and to Cloudflare. The
 # two run side by side on purpose.
 #
-# GitHub Pages is the known-good path. It has been serving the site
-# for the whole life of the project and it never goes down for the
-# reasons that edge services do.
+# The domain is now served by the Worker. The routes in wrangler.jsonc
+# put imon.com.bd and www.imon.com.bd on the edge, and the Worker
+# serves the files from its own asset store and answers the API.
 #
-# The Cloudflare path is the one that will eventually take over. It
-# serves the same files from the edge, which is faster for visitors
-# who are far from the origin, and it is where the parts of the site
-# that need a server will live.
-#
-# Because the Pages path stays in place, a bad Cloudflare deployment
-# is undone by moving the DNS back. Nothing has to be rebuilt.
+# GitHub Pages is still published on every push, and that is the
+# rollback path. The DNS records still point at the GitHub Pages
+# addresses, so taking the routes away and deploying puts the site
+# back on Pages with nothing rebuilt.
 #
 # The Cloudflare job needs two secrets, which are set in the
 # repository settings and are not in the code:
