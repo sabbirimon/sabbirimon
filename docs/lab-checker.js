@@ -26,6 +26,20 @@
  * keyword from an identifier when a rule asks for a word.
  */
 export const LANGUAGE_RULES = {
+  /*
+   * Plain JavaScript.
+   *
+   * The Code Lab teaches HTML, CSS and JavaScript together, so its
+   * checker reads the three web languages itself. A track that teaches
+   * JavaScript on its own — the Cloudflare track writes Workers in it —
+   * comes through the language-agnostic checker instead, and that one
+   * needs to know the comment syntax so the hint in the starter code
+   * never counts as the answer the learner wrote.
+   */
+  js: {
+    line: '//', block: '/* */', quotes: ['"', "'", '`'], indent: '  ',
+    keywords: ['const', 'let', 'var', 'function', 'async', 'await', 'return', 'if', 'else', 'for', 'while', 'try', 'catch', 'finally', 'throw', 'class', 'extends', 'new', 'this', 'super', 'export', 'default', 'import', 'from', 'delete', 'typeof', 'instanceof', 'in', 'of', 'do', 'switch', 'case', 'break', 'continue', 'yield', 'Promise', 'Response', 'Request', 'Headers', 'URL', 'JSON', 'Math', 'Object', 'Array', 'String', 'Number', 'Boolean', 'console', 'fetch', 'caches', 'crypto', 'setTimeout', 'setInterval']
+  },
   python: {
     line: '#', block: null, quotes: ['"', "'"], indent: ' ',
     keywords: ['def', 'class', 'return', 'if', 'elif', 'else', 'for', 'while', 'try', 'except', 'finally', 'with', 'as', 'import', 'from', 'lambda', 'yield', 'pass', 'break', 'continue', 'raise', 'assert', 'global', 'nonlocal', 'del', 'async', 'await', 'not', 'and', 'or', 'in', 'is', 'None', 'True', 'False', 'self', 'print', 'len', 'range', 'int', 'str', 'float', 'list', 'dict', 'set', 'tuple', 'open', 'enumerate', 'zip', 'sorted', 'sum', 'min', 'max', 'abs', 'type', 'super', 'isinstance']

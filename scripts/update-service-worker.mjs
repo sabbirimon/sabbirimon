@@ -26,6 +26,14 @@ const trackFiles = () => {
   for (const match of registry.matchAll(/lab:\s*'([^']+)'/g)) files.add(match[1]);
   for (const match of registry.matchAll(/chapters:\s*'([^']+)'/g)) files.add(match[1]);
 
+  // The cover of every track. The catalog and the exam page both show
+  // one, and the exam page shows it for the track being examined, so
+  // offline the picture has to be there too. The Systems Lab uses a
+  // scene rather than a track cover.
+  for (const match of registry.matchAll(/id:\s*'([^']+)'/g)) {
+    files.add('art/lab-' + match[1] + '.webp');
+  }
+
   // Every track data file named in the curriculum map.
   for (const match of curriculum.matchAll(/'\.\/data\/(lab-track-[a-z0-9-]+\.json)'/g)) {
     files.add('data/' + match[1]);

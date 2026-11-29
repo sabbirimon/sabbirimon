@@ -1,6 +1,6 @@
 {
   "language": "en",
-  "exerciseCount": 2110,
+  "exerciseCount": 2222,
   "courses": [
     {
       "id": "code",
@@ -14979,6 +14979,800 @@
           "chapter": "Linux · Staying safe",
           "brief": "The lastb command shows the logins that failed. Show the failed login history, which is where a brute force attempt shows up.",
           "url": "https://imon.com.bd/linux.html?exercise=linux-86-failed-logins"
+        }
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "title": "Cloudflare Lab",
+      "subject": "Workers, Wrangler, KV, D1, R2, Durable Objects, caching, Zero Trust and DNS",
+      "exam": "cloudflare",
+      "url": "https://imon.com.bd/cloudflare.html",
+      "quizUrl": "https://imon.com.bd/cloudflare.html#course-quiz",
+      "exercises": [
+        {
+          "id": "cf-01-fetch-handler",
+          "title": "Write the fetch handler",
+          "chapter": "Cloudflare · Workers",
+          "brief": "A Worker answers a request. Write a `fetch` handler that returns a `Response` whose body is the text \"Hello\".",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-01-fetch-handler"
+        },
+        {
+          "id": "cf-02-request-method",
+          "title": "Read the method off the request",
+          "chapter": "Cloudflare · Workers",
+          "brief": "The handler receives the request. Write a handler that reads the `method` property of the request and returns a Response saying \"GET\" or \"POST\".",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-02-request-method"
+        },
+        {
+          "id": "cf-03-url-parse",
+          "title": "Parse the request URL",
+          "chapter": "Cloudflare · Workers",
+          "brief": "The request URL can be parsed with the standard `URL` class. Write a handler that reads the pathname of the request URL and returns it as the body.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-03-url-parse"
+        },
+        {
+          "id": "cf-04-json-response",
+          "title": "Answer with JSON",
+          "chapter": "Cloudflare · Workers",
+          "brief": "An API answers with JSON. Write a handler that returns a Response whose body is the JSON string `{\"ok\":true}`, with the content type header set to `application/json`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-04-json-response"
+        },
+        {
+          "id": "cf-05-status-code",
+          "title": "Set the status code",
+          "chapter": "Cloudflare · Workers",
+          "brief": "A Response is built with a body, a status and optional headers. Write a handler that returns a Response with the body \"Not found\" and the status 404.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-05-status-code"
+        },
+        {
+          "id": "cf-06-env-binding",
+          "title": "Read a binding",
+          "chapter": "Cloudflare · Workers",
+          "brief": "Configuration arrives in the `env` argument as bindings. Write a handler that reads `env.MY_VAR` and returns its value as the body.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-06-env-binding"
+        },
+        {
+          "id": "cf-07-no-global-state",
+          "title": "Do not count in a global variable",
+          "chapter": "Cloudflare · Workers",
+          "brief": "A Worker runs on many machines and a module-level variable is not shared between them. Write a handler that keeps its counter inside the handler function instead of at module scope, using a local `let count` that starts at 1.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-07-no-global-state"
+        },
+        {
+          "id": "cf-08-subrequest",
+          "title": "Make a subrequest",
+          "chapter": "Cloudflare · Workers",
+          "brief": "A Worker can fetch another URL with the standard `fetch`. Write a handler that fetches `https://example.com` and returns the response status as the body.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-08-subrequest"
+        },
+        {
+          "id": "cf-09-waituntil",
+          "title": "Finish work after the response",
+          "chapter": "Cloudflare · Workers",
+          "brief": "`ctx.waitUntil` keeps the Worker alive after the response is sent. Write a handler that returns \"queued\" and passes a promise to `ctx.waitUntil`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-09-waituntil"
+        },
+        {
+          "id": "cf-10-headers",
+          "title": "Set response headers",
+          "chapter": "Cloudflare · Workers",
+          "brief": "A header is set on a `Headers` object. Write a handler that returns a Response with the header `x-course` set to `cloudflare`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-10-headers"
+        },
+        {
+          "id": "cf-11-stream-response",
+          "title": "Stream the response",
+          "chapter": "Cloudflare · Workers",
+          "brief": "A Response body can be a stream. Write a handler that builds a `ReadableStream` and returns a Response whose body is that stream.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-11-stream-response"
+        },
+        {
+          "id": "cf-12-cron-trigger",
+          "title": "Handle a scheduled run",
+          "chapter": "Cloudflare · Workers",
+          "brief": "A Worker can run on a schedule. Write a `scheduled` handler that takes the `controller` argument and returns nothing.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-12-cron-trigger"
+        },
+        {
+          "id": "cf-13-html-rewriter",
+          "title": "Rewrite the HTML on the way past",
+          "chapter": "Cloudflare · Workers",
+          "brief": "`HTMLRewriter` rewrites a stream of HTML without holding it all in memory. Write a handler that passes the response body through `new HTMLRewriter().on(...)` and returns the transformed response.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-13-html-rewriter"
+        },
+        {
+          "id": "cf-14-custom-domain-route",
+          "title": "Route a path to the Worker",
+          "chapter": "Cloudflare · Workers",
+          "brief": "A route sends a hostname and a path pattern to a Worker. Write the route configuration for a Worker named `api` that matches the path `/api/*` on the zone `example.com`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-14-custom-domain-route"
+        },
+        {
+          "id": "cf-15-wrangler-config",
+          "title": "Write the Wrangler config",
+          "chapter": "Cloudflare · Configuration",
+          "brief": "The config file names the Worker, the entry point and the compatibility date. Write a `wrangler.jsonc` object with `name` set to `my-worker`, `main` set to `src/index.js` and a `compatibility_date` of `2026-11-28`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-15-wrangler-config"
+        },
+        {
+          "id": "cf-16-compatibility-date",
+          "title": "Pin the compatibility date",
+          "chapter": "Cloudflare · Configuration",
+          "brief": "The compatibility date decides which runtime behaviour applies, and it is required. Write a config with `compatibility_date` set to `2026-11-28` and a `compatibility_flags` array holding the string `nodejs_compat`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-16-compatibility-date"
+        },
+        {
+          "id": "cf-17-vars-and-secrets",
+          "title": "Separate the vars from the secrets",
+          "chapter": "Cloudflare · Configuration",
+          "brief": "Plaintext values go in `vars` and secret values are set with the Wrangler command. Write a config with a `vars` object holding `ENVIRONMENT` set to `production`, and list the required secret `API_TOKEN` under `secrets`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-17-vars-and-secrets"
+        },
+        {
+          "id": "cf-18-assets-binding",
+          "title": "Serve static assets from the Worker",
+          "chapter": "Cloudflare · Configuration",
+          "brief": "A Worker can serve a folder of static files. Write an `assets` object with `directory` set to `./dist` and `not_found_handling` set to `single-page-application`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-18-assets-binding"
+        },
+        {
+          "id": "cf-19-run-worker-first",
+          "title": "Run the Worker before the assets",
+          "chapter": "Cloudflare · Configuration",
+          "brief": "By default an asset is served without running the Worker. Write an `assets` object with `run_worker_first` set to the array `[\"/api/*\"]`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-19-run-worker-first"
+        },
+        {
+          "id": "cf-20-environments",
+          "title": "Declare a named environment",
+          "chapter": "Cloudflare · Configuration",
+          "brief": "A named environment is a block in the config with its own `name` and its own bindings. Write an `env` block named `staging` with a `vars` object holding `ENVIRONMENT` set to `staging`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-20-environments"
+        },
+        {
+          "id": "cf-21-dev-vars",
+          "title": "Keep the local secrets out of git",
+          "chapter": "Cloudflare · Configuration",
+          "brief": "Local development reads its values from a `.dev.vars` file beside the config. Write the `.gitignore` entry that keeps that file out of the repository.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-21-dev-vars"
+        },
+        {
+          "id": "cf-22-wrangler-dev",
+          "title": "Run the Worker locally",
+          "chapter": "Cloudflare · Wrangler",
+          "brief": "The development server runs on port 8787 by default. Write the command that starts it locally.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-22-wrangler-dev"
+        },
+        {
+          "id": "cf-23-wrangler-deploy",
+          "title": "Deploy the Worker",
+          "chapter": "Cloudflare · Wrangler",
+          "brief": "The deploy command uploads the Worker and its assets. Write the command that deploys it.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-23-wrangler-deploy"
+        },
+        {
+          "id": "cf-24-dry-run",
+          "title": "Check the build without deploying",
+          "chapter": "Cloudflare · Wrangler",
+          "brief": "A dry run compiles and bundles the Worker without uploading it. Write the command that does a dry run.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-24-dry-run"
+        },
+        {
+          "id": "cf-25-secret-put",
+          "title": "Set a secret",
+          "chapter": "Cloudflare · Wrangler",
+          "brief": "A secret is set with the command that prompts for its value. Write the command that sets the secret named `API_TOKEN`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-25-secret-put"
+        },
+        {
+          "id": "cf-26-wrangler-tail",
+          "title": "Watch the live logs",
+          "chapter": "Cloudflare · Wrangler",
+          "brief": "The tail command streams the logs from the deployed Worker. Write the command that tails it in the pretty format.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-26-wrangler-tail"
+        },
+        {
+          "id": "cf-27-wrangler-types",
+          "title": "Generate the types",
+          "chapter": "Cloudflare · Wrangler",
+          "brief": "The types command writes the type definitions for the bindings. Write the command that writes them to `worker-configuration.d.ts`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-27-wrangler-types"
+        },
+        {
+          "id": "cf-28-keep-vars",
+          "title": "Keep the remote variables on deploy",
+          "chapter": "Cloudflare · Wrangler",
+          "brief": "By default a deploy can replace the variables on the remote Worker. Write the deploy command that keeps the remote variables instead.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-28-keep-vars"
+        },
+        {
+          "id": "cf-29-wrangler-env",
+          "title": "Deploy to a named environment",
+          "chapter": "Cloudflare · Wrangler",
+          "brief": "The `--env` flag picks the named environment from the config. Write the deploy command that targets the `staging` environment.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-29-wrangler-env"
+        },
+        {
+          "id": "cf-30-wrangler-init",
+          "title": "Start a new Worker",
+          "chapter": "Cloudflare · Wrangler",
+          "brief": "The init command scaffolds a new Worker from the template. Write the command that creates one named `my-api`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-30-wrangler-init"
+        },
+        {
+          "id": "cf-31-kv-get",
+          "title": "Read a value from KV",
+          "chapter": "Cloudflare · Workers KV",
+          "brief": "A KV namespace is a binding named on `env`. Write a handler that reads the key `greeting` from `env.KV` and returns the value as the body.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-31-kv-get"
+        },
+        {
+          "id": "cf-32-kv-put",
+          "title": "Write a value to KV",
+          "chapter": "Cloudflare · Workers KV",
+          "brief": "Writing a key is a `put` with the key and the value. Write a handler that stores the string \"hello\" under the key `greeting` in `env.KV`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-32-kv-put"
+        },
+        {
+          "id": "cf-33-kv-missing-key",
+          "title": "Handle a missing key",
+          "chapter": "Cloudflare · Workers KV",
+          "brief": "A key that is not there reads as `null`. Write a handler that reads `env.KV.get(\"missing\")` and returns the body \"not found\" when the value is null.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-33-kv-missing-key"
+        },
+        {
+          "id": "cf-34-kv-ttl",
+          "title": "Expire a value",
+          "chapter": "Cloudflare · Wrangler",
+          "brief": "A KV write can set a relative time to live in seconds, and the smallest value allowed is 60. Write a handler that stores a value with `expirationTtl` set to 3600.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-34-kv-ttl"
+        },
+        {
+          "id": "cf-35-kv-metadata",
+          "title": "Store metadata with the value",
+          "chapter": "Cloudflare · Workers KV",
+          "brief": "A KV write can carry a metadata object, and it is limited to 1024 bytes. Write a handler that stores a value with a `metadata` object holding `version` set to 2.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-35-kv-metadata"
+        },
+        {
+          "id": "cf-36-kv-list",
+          "title": "List the keys",
+          "chapter": "Cloudflare · Workers KV",
+          "brief": "Listing returns a map of keys to values. Write a handler that lists the keys in `env.KV` with a `prefix` of `user:` and returns the count as the body.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-36-kv-list"
+        },
+        {
+          "id": "cf-37-kv-cache-ttl",
+          "title": "Set the read cache time",
+          "chapter": "Cloudflare · Workers KV",
+          "brief": "A read can ask for the value to be held at the edge for a number of seconds, and the smallest is 30. Write a handler that reads a key with `cacheTtl` set to 600.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-37-kv-cache-ttl"
+        },
+        {
+          "id": "cf-38-kv-create-namespace",
+          "title": "Create a KV namespace",
+          "chapter": "Cloudflare · Wrangler",
+          "brief": "A namespace is created with the command that writes the binding into the config. Write the command that creates one named `SESSIONS` with the binding `SESSIONS`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-38-kv-create-namespace"
+        },
+        {
+          "id": "cf-39-kv-key-put",
+          "title": "Write a key from the command line",
+          "chapter": "Cloudflare · Wrangler",
+          "brief": "A key can be written without running any code. Write the command that writes the value `hello` to the key `greeting` in the local KV.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-39-kv-key-put"
+        },
+        {
+          "id": "cf-40-kv-eventual-consistency",
+          "title": "Plan for the eventual consistency",
+          "chapter": "Cloudflare · Workers KV",
+          "brief": "A write to KV may take up to 60 seconds or more to show up at another location. Write a handler that writes a value and then reads it back, returning the value it read.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-40-kv-eventual-consistency"
+        },
+        {
+          "id": "cf-41-d1-prepare",
+          "title": "Prepare a statement",
+          "chapter": "Cloudflare · D1",
+          "brief": "A D1 query is prepared first and then bound to its values. Write a handler that prepares `SELECT * FROM customers WHERE id = ?` against `env.DB`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-41-d1-prepare"
+        },
+        {
+          "id": "cf-42-d1-bind",
+          "title": "Bind a value",
+          "chapter": "Cloudflare · D1",
+          "brief": "The `?` in the statement is filled by a bound value. Write a handler that binds the value 7 to the prepared statement and runs it.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-42-d1-bind"
+        },
+        {
+          "id": "cf-43-d1-all",
+          "title": "Read the rows back",
+          "chapter": "Cloudflare · D1",
+          "brief": "The `all` call returns every row the statement matched. Write a handler that runs a query and returns the number of rows as the body.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-43-d1-all"
+        },
+        {
+          "id": "cf-44-d1-first",
+          "title": "Read a single row",
+          "chapter": "Cloudflare · D1",
+          "brief": "The `first` call returns one row or null. Write a handler that runs a query with `first()` and returns the body \"none\" when the result is null.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-44-d1-first"
+        },
+        {
+          "id": "cf-45-d1-run-result",
+          "title": "Read the write result",
+          "chapter": "Cloudflare · D1",
+          "brief": "A write returns a result object with a `success` flag and a `meta` object. Write a handler that runs an insert and returns the value of `meta.changes` as the body.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-45-d1-run-result"
+        },
+        {
+          "id": "cf-46-d1-batch",
+          "title": "Run a batch of statements",
+          "chapter": "Cloudflare · D1",
+          "brief": "Several statements can run together in one batch. Write a handler that calls `env.DB.batch` with an array holding two prepared statements.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-46-d1-batch"
+        },
+        {
+          "id": "cf-47-d1-migration-create",
+          "title": "Write a migration",
+          "chapter": "Cloudflare · D1",
+          "brief": "A migration is a numbered SQL file. Write the command that creates a migration named `add customers table` for the database `shop`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-47-d1-migration-create"
+        },
+        {
+          "id": "cf-48-d1-migration-apply",
+          "title": "Apply the migrations",
+          "chapter": "Cloudflare · D1",
+          "brief": "The apply command runs the pending migrations. Write the command that applies them to the remote database `shop`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-48-d1-migration-apply"
+        },
+        {
+          "id": "cf-49-d1-create",
+          "title": "Create the database",
+          "chapter": "Cloudflare · D1",
+          "brief": "A database is created with a command that names it and the binding. Write the command that creates a database named `shop` with the binding `DB`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-49-d1-create"
+        },
+        {
+          "id": "cf-50-d1-strict-table",
+          "title": "Write a strict table",
+          "chapter": "Cloudflare · D1",
+          "brief": "A SQLite table can be declared STRICT, which refuses a value of the wrong type. Write a `CREATE TABLE customers` statement with an `id` column of type INTEGER, a `name` column of type TEXT and the table marked `STRICT`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-50-d1-strict-table"
+        },
+        {
+          "id": "cf-51-d1-parameter-limit",
+          "title": "Respect the parameter limit",
+          "chapter": "Cloudflare · D1",
+          "brief": "A query can bind at most 100 values. Write a handler that binds 100 values to a statement with `new Array(100).fill(0)` and runs it.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-51-d1-parameter-limit"
+        },
+        {
+          "id": "cf-52-d1-no-bigint",
+          "title": "Keep the numbers in range",
+          "chapter": "Cloudflare · D1",
+          "brief": "D1 does not support the BigInt type. Write a handler that binds the number 42 and returns it, using a plain number rather than a BigInt.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-52-d1-no-bigint"
+        },
+        {
+          "id": "cf-53-d1-execute",
+          "title": "Run raw SQL from the command line",
+          "chapter": "Cloudflare · D1",
+          "brief": "The execute command runs a statement without deploying any code. Write the command that runs `SELECT 1` against the remote database `shop`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-53-d1-execute"
+        },
+        {
+          "id": "cf-54-r2-put",
+          "title": "Put an object",
+          "chapter": "Cloudflare · R2",
+          "brief": "An R2 bucket is a binding named on `env`. Write a handler that stores the string \"hello\" under the key `greeting.txt` in `env.BUCKET`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-54-r2-put"
+        },
+        {
+          "id": "cf-55-r2-get",
+          "title": "Get an object",
+          "chapter": "Cloudflare · R2",
+          "brief": "A `get` on a key that is not there returns null. Write a handler that gets `greeting.txt` from `env.BUCKET` and returns the body \"missing\" when the result is null.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-55-r2-get"
+        },
+        {
+          "id": "cf-56-r2-body",
+          "title": "Read the object body",
+          "chapter": "Cloudflare · R2",
+          "brief": "An object with a body exposes a `body` property that is a stream. Write a handler that gets an object and returns a Response whose body is `object.body`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-56-r2-body"
+        },
+        {
+          "id": "cf-57-r2-http-metadata",
+          "title": "Copy the stored metadata into the headers",
+          "chapter": "Cloudflare · R2",
+          "brief": "The stored HTTP metadata is copied into the response headers with `writeHttpMetadata`. Write a handler that gets an object, makes a Headers object and calls `writeHttpMetadata` on it.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-57-r2-http-metadata"
+        },
+        {
+          "id": "cf-58-r2-delete",
+          "title": "Delete an object",
+          "chapter": "Cloudflare · R2",
+          "brief": "Deleting an object that is not there is not an error. Write a handler that deletes the key `old.txt` from `env.BUCKET`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-58-r2-delete"
+        },
+        {
+          "id": "cf-59-r2-list",
+          "title": "List the objects",
+          "chapter": "Cloudflare · R2",
+          "brief": "A bucket can be listed with a prefix. Write a handler that lists the objects in `env.BUCKET` whose key starts with `images/` and returns the count as the body.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-59-r2-list"
+        },
+        {
+          "id": "cf-60-r2-create-bucket",
+          "title": "Create a bucket",
+          "chapter": "Cloudflare · R2",
+          "brief": "A bucket is created with a command that names it and the binding. Write the command that creates a bucket named `uploads` with the binding `BUCKET`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-60-r2-create-bucket"
+        },
+        {
+          "id": "cf-61-r2-object-put",
+          "title": "Upload an object from the command line",
+          "chapter": "Cloudflare · R2",
+          "brief": "An object can be uploaded without running any code. Write the command that uploads the local file `note.txt` to the object `notes/note.txt` in the local bucket `uploads`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-61-r2-object-put"
+        },
+        {
+          "id": "cf-62-r2-presigned",
+          "title": "Give out a presigned URL",
+          "chapter": "Cloudflare · R2",
+          "brief": "A presigned URL authorises one operation on one object for a limited time. Write a handler that returns a Response whose body is a presigned URL string held in a variable named `presignedUrl`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-62-r2-presigned"
+        },
+        {
+          "id": "cf-63-r2-no-egress",
+          "title": "Explain the egress pricing",
+          "chapter": "Cloudflare · R2",
+          "brief": "R2 charges for storage and for the operations, but not for the traffic out. Write a comment line that says R2 has no egress fees.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-63-r2-no-egress"
+        },
+        {
+          "id": "cf-64-r2-r2dev",
+          "title": "Close the development URL",
+          "chapter": "Cloudflare · R2",
+          "brief": "A bucket can have a public development URL, and leaving it on keeps a public path even after the custom domain is protected. Write a comment line that says the r2.dev URL must be disabled.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-64-r2-r2dev"
+        },
+        {
+          "id": "cf-65-do-class",
+          "title": "Write the Durable Object class",
+          "chapter": "Cloudflare · Durable Objects",
+          "brief": "A Durable Object extends the base class and takes the context and the environment. Write a class `Counter` that extends `DurableObject` and calls `super(ctx, env)` in its constructor.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-65-do-class"
+        },
+        {
+          "id": "cf-66-do-rpc",
+          "title": "Call the object over RPC",
+          "chapter": "Cloudflare · Durable Objects",
+          "brief": "A public method on the class becomes an RPC method. Write a class `Counter` with a public method `increment` that returns the number 1, and a handler that calls `stub.increment()` on the stub from `env.COUNTER.getByName(\"room-1\")`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-66-do-rpc"
+        },
+        {
+          "id": "cf-67-do-sql",
+          "title": "Read the state with SQL",
+          "chapter": "Cloudflare · Durable Objects",
+          "brief": "The SQLite-backed storage is reached through `this.ctx.storage.sql`. Write a method that runs `SELECT count FROM visitors` and returns the count.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-67-do-sql"
+        },
+        {
+          "id": "cf-68-do-exec-one",
+          "title": "Take the first row",
+          "chapter": "Cloudflare · Durable Objects",
+          "brief": "A cursor returns the rows one at a time, and `one` takes the first. Write a method that runs a query and returns the greeting from the first row.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-68-do-exec-one"
+        },
+        {
+          "id": "cf-69-do-websocket",
+          "title": "Accept a WebSocket",
+          "chapter": "Cloudflare · Durable Objects",
+          "brief": "A WebSocket pair is made with `WebSocketPair` and the server side is handed to the context with `acceptWebSocket`. Write a method that creates a pair, accepts the server side and returns a Response with the client side.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-69-do-websocket"
+        },
+        {
+          "id": "cf-70-do-hibernation",
+          "title": "Turn on WebSocket hibernation",
+          "chapter": "Cloudflare · Durable Objects",
+          "brief": "Hibernation lets an idle object be evicted without losing the connections. Write the handler method `webSocketMessage` that takes `ws` and `message` and sends a reply with `ws.send`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-70-do-hibernation"
+        },
+        {
+          "id": "cf-71-do-attachments",
+          "title": "Keep state on the connection",
+          "chapter": "Cloudflare · Durable Objects",
+          "brief": "An attachment holds per-connection state across hibernation, and it is limited to 16384 bytes. Write a handler that calls `server.serializeAttachment` with an object holding `userId`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-71-do-attachments"
+        },
+        {
+          "id": "cf-72-do-config",
+          "title": "Declare the Durable Object",
+          "chapter": "Cloudflare · Durable Objects",
+          "brief": "The config names the binding, the class and the storage backend. Write the `durable_objects` and `exports` objects for a class `Counter` with SQLite storage.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-72-do-config"
+        },
+        {
+          "id": "cf-73-do-single-threaded",
+          "title": "Reason about the single thread",
+          "chapter": "Cloudflare · Durable Objects",
+          "brief": "One object handles its events one at a time, so a counter is safe without a lock. Write a method `increment` that reads the count, adds one and writes it back.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-73-do-single-threaded"
+        },
+        {
+          "id": "cf-74-do-alarm",
+          "title": "Set an alarm",
+          "chapter": "Cloudflare · Durable Objects",
+          "brief": "An alarm fires once at a time. Write a method that schedules an alarm for one hour from now with `setAlarm`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-74-do-alarm"
+        },
+        {
+          "id": "cf-75-cache-control",
+          "title": "Set the cache header",
+          "chapter": "Cloudflare · CDN & caching",
+          "brief": "A response tells the edge how long it may be kept. Write a handler that returns a Response with the header `cache-control` set to `public, max-age=3600`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-75-cache-control"
+        },
+        {
+          "id": "cf-76-cf-cache-status",
+          "title": "Read the cache status",
+          "chapter": "Cloudflare · CDN & caching",
+          "brief": "The edge reports what it did in the `cf-cache-status` header. Write a handler that reads the `cf-cache-status` header off the request and returns its value as the body.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-76-cf-cache-status"
+        },
+        {
+          "id": "cf-77-cache-api",
+          "title": "Use the Cache API",
+          "chapter": "Cloudflare · CDN & caching",
+          "brief": "A Worker can read and write the edge cache directly. Write a handler that opens the cache with `caches.open` and matches the request against it.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-77-cache-api"
+        },
+        {
+          "id": "cf-78-s-maxage",
+          "title": "Set the edge TTL apart from the browser TTL",
+          "chapter": "Cloudflare · CDN & caching",
+          "brief": "`s-maxage` sets the shared cache time and leaves the browser time alone. Write a handler that sets the header `cache-control` to `public, max-age=60, s-maxage=3600`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-78-s-maxage"
+        },
+        {
+          "id": "cf-79-stale-while-revalidate",
+          "title": "Serve stale while it refreshes",
+          "chapter": "Cloudflare · CDN & caching",
+          "brief": "`stale-while-revalidate` lets the edge serve the old copy while it fetches a new one. Write a handler that sets the header `cache-control` to `public, max-age=60, stale-while-revalidate=86400`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-79-stale-while-revalidate"
+        },
+        {
+          "id": "cf-80-tiered-cache",
+          "title": "Turn on the tiered cache",
+          "chapter": "Cloudflare · CDN & caching",
+          "brief": "The tiered cache is switched on with an API call to the zone. Write the request that turns it on with `PATCH /zones/<zone_id>/argo/tiered_caching` and the body `{\"value\":\"on\"}`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-80-tiered-cache"
+        },
+        {
+          "id": "cf-81-cache-rules",
+          "title": "Write a cache rule",
+          "chapter": "Cloudflare · CDN & caching",
+          "brief": "A cache rule replaces the old page rules. Write a cache rule that matches the hostname `example.com` and the path `/static/*`, and sets the cache eligibility to eligible.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-81-cache-rules"
+        },
+        {
+          "id": "cf-82-cache-bypass",
+          "title": "Bypass the cache for one path",
+          "chapter": "Cloudflare · CDN & caching",
+          "brief": "Some paths must never be cached. Write a cache rule for the path `/account/*` whose cache eligibility is bypass.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-82-cache-bypass"
+        },
+        {
+          "id": "cf-83-early-hints",
+          "title": "Send the early hints",
+          "chapter": "Cloudflare · CDN & caching",
+          "brief": "Early Hints sends a `103` response with the preloads while the origin is still working. Write a comment line that says Early Hints sends the 103 response.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-83-early-hints"
+        },
+        {
+          "id": "cf-84-compression",
+          "title": "Compress at the edge",
+          "chapter": "Cloudflare · CDN & caching",
+          "brief": "Cloudflare compresses on delivery and the origin does not have to. Write a comment line that says the origin does not need to compress.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-84-compression"
+        },
+        {
+          "id": "cf-85-waf-custom-rule",
+          "title": "Write a WAF custom rule",
+          "chapter": "Cloudflare · Edge security",
+          "brief": "A custom rule matches a request and then acts. Write a rule that matches a request whose path contains `/admin` and whose action is to block the request.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-85-waf-custom-rule"
+        },
+        {
+          "id": "cf-86-rate-limit",
+          "title": "Set a rate limit",
+          "chapter": "Cloudflare · Edge security",
+          "brief": "A rate limiting rule counts the requests that match it. Write a rule that limits the requests to `/api/*` to 100 requests per minute per IP.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-86-rate-limit"
+        },
+        {
+          "id": "cf-87-security-headers",
+          "title": "Add the security headers",
+          "chapter": "Cloudflare · Edge security",
+          "brief": "A Worker can set the headers that tell a browser how to behave. Write a handler that sets the header `x-content-type-options` to `nosniff` and `x-frame-options` to `DENY`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-87-security-headers"
+        },
+        {
+          "id": "cf-88-bot-fight-mode",
+          "title": "Turn on the bot fight",
+          "chapter": "Cloudflare · Edge security",
+          "brief": "Bot Fight Mode is a single switch for the whole domain. Write the API request that turns it on with `PATCH /zones/<zone_id>/bot_management` and the body `{\"fight_mode\":true}`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-88-bot-fight-mode"
+        },
+        {
+          "id": "cf-89-managed-ruleset",
+          "title": "Choose the managed ruleset",
+          "chapter": "Cloudflare · Edge security",
+          "brief": "The free plan includes only the Free Managed Ruleset, and the higher plans get more. Write a comment line that says the free plan has the Free Managed Ruleset.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-89-managed-ruleset"
+        },
+        {
+          "id": "cf-90-cors",
+          "title": "Answer a cross-origin request",
+          "chapter": "Cloudflare · Edge security",
+          "brief": "A browser sends a preflight request before a cross-origin call. Write a handler that answers an `OPTIONS` request with the header `access-control-allow-origin` set to `*`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-90-cors"
+        },
+        {
+          "id": "cf-91-access-app",
+          "title": "Protect an application with Access",
+          "chapter": "Cloudflare · Zero Trust",
+          "brief": "An Access application puts an identity check in front of a hostname. Write the API request that creates an Access application for the hostname `admin.example.com`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-91-access-app"
+        },
+        {
+          "id": "cf-92-service-token",
+          "title": "Use a service token",
+          "chapter": "Cloudflare · Zero Trust",
+          "brief": "A machine calls a protected application with two headers. Write a curl command that calls `https://app.example.com` with the `CF-Access-Client-Id` and `CF-Access-Client-Secret` headers.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-92-service-token"
+        },
+        {
+          "id": "cf-93-service-auth-policy",
+          "title": "Authorise the token with a policy",
+          "chapter": "Cloudflare · Zero Trust",
+          "brief": "A policy action of Service Auth lets a token through without an identity provider login. Write the Access policy whose action is `service_auth` and whose selector uses the `service_token_tag` selector.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-93-service-auth-policy"
+        },
+        {
+          "id": "cf-94-tunnel",
+          "title": "Expose a service with a tunnel",
+          "chapter": "Cloudflare · Zero Trust",
+          "brief": "The tunnel connector makes outbound connections, so the origin needs no public address. Write the command that installs the connector and runs it against the tunnel named `my-tunnel`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-94-tunnel"
+        },
+        {
+          "id": "cf-95-tunnel-ingress",
+          "title": "Route the tunnel",
+          "chapter": "Cloudflare · Zero Trust",
+          "brief": "The tunnel config lists the hostname rules and the service each one goes to. Write the `ingress` rule that sends `app.example.com` to the local service `http://localhost:3000`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-95-tunnel-ingress"
+        },
+        {
+          "id": "cf-96-gateway-dns-policy",
+          "title": "Block a domain at the resolver",
+          "chapter": "Cloudflare · Zero Trust",
+          "brief": "A DNS policy stops a domain before it is ever resolved. Write the policy action that blocks the domain `malware.test` with the action `block`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-96-gateway-dns-policy"
+        },
+        {
+          "id": "cf-97-warp-policy",
+          "title": "Route the devices through WARP",
+          "chapter": "Cloudflare · Zero Trust",
+          "brief": "The One Client routes device traffic through Cloudflare. Write the device enrollment policy that turns the One Client on for the group `engineering`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-97-warp-policy"
+        },
+        {
+          "id": "cf-98-tunnel-authenticated-pulls",
+          "title": "Know when origin pulls do not apply",
+          "chapter": "Cloudflare · Zero Trust",
+          "brief": "Authenticated Origin Pulls has no effect on a tunnel hostname, because there is no inbound listener to authenticate against. Write a comment line that says Authenticated Origin Pulls has no effect for Tunnel.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-98-tunnel-authenticated-pulls"
+        },
+        {
+          "id": "cf-99-proxied-record",
+          "title": "Point a record at Cloudflare",
+          "chapter": "Cloudflare · DNS & the zone",
+          "brief": "A proxied record returns the Cloudflare addresses and hides the origin. Write the DNS record that points `www.example.com` at the origin `203.0.113.10` and turns the proxy on.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-99-proxied-record"
+        },
+        {
+          "id": "cf-100-dns-only-record",
+          "title": "Leave a record unproxied",
+          "chapter": "Cloudflare · DNS & the zone",
+          "brief": "A DNS-only record returns the real address of the origin. Write the DNS record that points `mail.example.com` at `203.0.113.20` and turns the proxy off.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-100-dns-only-record"
+        },
+        {
+          "id": "cf-101-dns-list",
+          "title": "List the records",
+          "chapter": "Cloudflare · DNS & the zone",
+          "brief": "The DNS records of a zone are read with a GET on the zone. Write the request that lists them.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-101-dns-list"
+        },
+        {
+          "id": "cf-102-dns-create",
+          "title": "Add a record",
+          "chapter": "Cloudflare · DNS & the zone",
+          "brief": "A record is added with a POST that carries the type, the name, the content and the proxy flag. Write the request that adds an `A` record for `api` pointing at `203.0.113.30`, proxied.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-102-dns-create"
+        },
+        {
+          "id": "cf-103-zone-id",
+          "title": "Use the zone id, not the account id",
+          "chapter": "Cloudflare · DNS & the zone",
+          "brief": "The zone id and the account id are not the same, and using the wrong one gives an authentication error. Write the request that lists the zones of the account so the zone id can be found.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-103-zone-id"
+        },
+        {
+          "id": "cf-104-custom-domain-worker",
+          "title": "Give the Worker a domain",
+          "chapter": "Cloudflare · DNS & the zone",
+          "brief": "A Worker route sends a hostname and a path pattern to the Worker. Write the route that sends `api.example.com/api/*` to the Worker named `my-api`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-104-custom-domain-worker"
+        },
+        {
+          "id": "cf-105-page-rules-deprecated",
+          "title": "Know that page rules are deprecated",
+          "chapter": "Cloudflare · CDN & caching",
+          "brief": "Page Rules still work but they are deprecated in favour of the modern rules. Write a comment line that says page rules are deprecated.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-105-page-rules-deprecated"
+        },
+        {
+          "id": "cf-106-ci-deploy",
+          "title": "Deploy from the pipeline",
+          "chapter": "Cloudflare · Shipping it",
+          "brief": "The deploy needs the account id and the API token in the environment. Write the pipeline step that runs `wrangler deploy` with the account id and the token set as the environment variables.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-106-ci-deploy"
+        },
+        {
+          "id": "cf-107-gitignore",
+          "title": "Keep the token out of the repository",
+          "chapter": "Cloudflare · Shipping it",
+          "brief": "The token is an environment variable and it must never be committed. Write the `.gitignore` entry that keeps a `.env` file out of the repository.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-107-gitignore"
+        },
+        {
+          "id": "cf-108-secrets-in-ci",
+          "title": "Hold the token in the pipeline secret store",
+          "chapter": "Cloudflare · Shipping it",
+          "brief": "The pipeline reads the token from its own secret store. Write the pipeline step that sets `CLOUDFLARE_API_TOKEN` from the secret named `CLOUDFLARE_API_TOKEN`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-108-secrets-in-ci"
+        },
+        {
+          "id": "cf-109-rollback",
+          "title": "Roll the deploy back",
+          "chapter": "Cloudflare · Shipping it",
+          "brief": "A version can be deployed with a share of the traffic, which makes a rollback a traffic change rather than a rebuild. Write the command that deploys a version with the id `abc123` at ten percent of the traffic.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-109-rollback"
+        },
+        {
+          "id": "cf-110-preview-deploy",
+          "title": "Open a preview deploy",
+          "chapter": "Cloudflare · Shipping it",
+          "brief": "A preview deploy goes to a separate address so it can be checked before the production one. Write the command that deploys to the `preview` environment.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-110-preview-deploy"
+        },
+        {
+          "id": "cf-111-logpush",
+          "title": "Ship the logs off the edge",
+          "chapter": "Cloudflare · Shipping it",
+          "brief": "Logpush sends the request logs to a bucket so they can be kept and searched. Write the request that enables it for the zone with the destination `r2://logs`.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-111-logpush"
+        },
+        {
+          "id": "cf-112-healthcheck",
+          "title": "Add a health check route",
+          "chapter": "Cloudflare · Shipping it",
+          "brief": "A health check tells the load balancer the service is alive. Write a handler that answers the path `/health` with the body \"ok\" and the status 200.",
+          "url": "https://imon.com.bd/cloudflare.html?exercise=cf-112-healthcheck"
         }
       ]
     }

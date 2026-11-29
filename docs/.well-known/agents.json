@@ -42,8 +42,8 @@
     "textSummary": "https://imon.com.bd/llms.txt",
     "sitemap": "https://imon.com.bd/sitemap.xml",
     "robots": "https://imon.com.bd/robots.txt",
-    "courseCount": 21,
-    "exerciseCount": 2110
+    "courseCount": 22,
+    "exerciseCount": 2222
   },
   "entryPoints": [
     {
@@ -60,6 +60,11 @@
       "path": "/courses.html",
       "title": "Course catalog",
       "summary": "Crawlable lesson links grouped by course and chapter, with links to the three built-in quizzes. All lessons can be opened without an account."
+    },
+    {
+      "path": "/cloudflare.html",
+      "title": "Cloudflare Lab",
+      "summary": "Learn workers, wrangler, kv, d1, r2, durable objects, caching, zero trust and dns through 112 exercises in 12 chapters, with a practical exam paper."
     },
     {
       "path": "/systems.html",
@@ -243,7 +248,7 @@
     {
       "path": "/data/course-index.json",
       "format": "application/json",
-      "description": "All 21 courses with exercise IDs, titles, chapters, briefs and stable absolute exercise URLs, plus the quiz URL for each course."
+      "description": "All 22 courses with exercise IDs, titles, chapters, briefs and stable absolute exercise URLs, plus the quiz URL for each course."
     },
     {
       "path": "/data/lab-curriculum.json",

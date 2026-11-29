@@ -323,10 +323,87 @@ def linux_cover():
     return canvas
 
 
+def cloudflare_cover():
+    """A globe at the edge with the edge nodes lit around it."""
+    canvas = Canvas(WIDTH, HEIGHT, PALETTE["night"])
+    sky_gradient(canvas, (22, 30, 58), (12, 16, 34))
+
+    # The globe on the left, drawn as a wireframe of latitude and
+    # longitude lines on a dark sphere.
+    cx, cy, radius = 200, 150, 96
+    canvas.disc(cx, cy, radius, PALETTE["deep"])
+    canvas.disc(cx, cy, radius - 8, (22, 32, 58))
+    for step in range(-radius + 10, radius - 10, 14):
+        # A latitude line: a chord that narrows towards the poles.
+        half = int(math.sqrt(max(0, radius * radius - step * step)) * 0.92)
+        canvas.rect(cx - half, cy + step, half * 2, 2, PALETTE["mid"])
+    for step in range(-radius + 12, radius - 12, 18):
+        # A longitude line: an ellipse whose width follows the curve.
+        half = int(math.sqrt(max(0, radius * radius - step * step)) * 0.55)
+        canvas.rect(cx - half, cy - radius + 14, half * 2, radius * 2 - 28, PALETTE["mid"])
+    canvas.disc(cx, cy, radius, PALETTE["mid"])
+    canvas.disc(cx, cy, radius - 4, (24, 34, 60))
+    for step in range(-radius + 16, radius - 16, 20):
+        half = int(math.sqrt(max(0, radius * radius - step * step)) * 0.55)
+        canvas.rect(cx - half, cy - radius + 18, half * 2, radius * 2 - 36, PALETTE["wall"])
+    canvas.disc(cx, cy, radius - 22, (22, 32, 58))
+
+    # The lit edge nodes, placed around the globe and joined to it by
+    # a line. This is the shape of the product: the code runs out here.
+    nodes = [
+        (cx - 150, 52),
+        (cx + 132, 44),
+        (cx - 168, 226),
+        (cx + 158, 214),
+        (cx + 42, 268),
+    ]
+    for x, y in nodes:
+        canvas.line(cx, cy, x, y, PALETTE["mid"], 2)
+    for index, (x, y) in enumerate(nodes):
+        canvas.disc(x, y, 9, PALETTE["amber"])
+        canvas.disc(x, y, 5, PALETTE["gold"])
+
+    # The Worker, running at the edge: a small terminal card on the
+    # right, with the orange of the platform on its edge.
+    canvas.rect(360, 46, 480, 190, PALETTE["ink"])
+    canvas.frame(360, 46, 480, 190, PALETTE["wall"], 4)
+    canvas.rect(360, 46, 480, 6, PALETTE["amber"])
+    canvas.rect(374, 66, 452, 156, (16, 22, 44))
+
+    # The code on it: a handler, a binding and a response.
+    code_rows = [
+        (PALETTE["cream"], 26),
+        (PALETTE["mint"], 34),
+        (PALETTE["cream"], 20),
+        (PALETTE["amber"], 42),
+        (PALETTE["mint"], 30),
+        (PALETTE["cream"], 36),
+        (PALETTE["violet"], 24),
+        (PALETTE["mint"], 40),
+    ]
+    y = 80
+    for colour, length in code_rows:
+        canvas.rect(388, y, 8, 8, PALETTE["mint"])
+        canvas.rect(402, y, length, 8, colour)
+        y += 17
+    canvas.rect(388, y, 8, 8, PALETTE["amber"])
+
+    # The bindings along the bottom: KV, D1 and R2 as three small
+    # labelled blocks, which is what the course is about.
+    labels = [(PALETTE["amber"], 370), (PALETTE["teal"], 560), (PALETTE["violet"], 750)]
+    for colour, x in labels:
+        canvas.rect(x, 252, 150, 40, PALETTE["wall"])
+        canvas.rect(x, 252, 150, 5, colour)
+        canvas.rect(x + 12, 268, 60, 10, colour)
+        canvas.rect(x + 82, 268, 56, 10, PALETTE["grey"])
+    return canvas
+
+
 COVERS = {
     "networking": networking_cover,
     "support": support_cover,
     "linux": linux_cover,
+    "cloudflare": cloudflare_cover,
 }
 
 # Every track on the catalog page needs a cover. The tracks without a

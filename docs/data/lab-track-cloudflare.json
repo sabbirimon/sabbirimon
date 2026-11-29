@@ -1,0 +1,3501 @@
+{
+  "track": "cloudflare",
+  "source": "Original for this site, topic list from the w3schools reference",
+  "exercises": [
+    {
+      "id": "cf-01-fetch-handler",
+      "language": "js",
+      "chapter": "Cloudflare · Workers",
+      "title": "Write the fetch handler",
+      "xp": 20,
+      "brief": "A Worker answers a request. Write a `fetch` handler that returns a `Response` whose body is the text \"Hello\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write the fetch handler\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "export",
+        "default",
+        "fetch",
+        "Response"
+      ],
+      "mustMatch": [
+        "async\\s+fetch\\s*\\(",
+        "new\\s+Response\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "export": "the word export",
+        "default": "the word default",
+        "fetch": "the word fetch",
+        "Response": "the word Response",
+        "async\\s+fetch\\s*\\(": "the code that does the task",
+        "new\\s+Response\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-02-request-method",
+      "language": "js",
+      "chapter": "Cloudflare · Workers",
+      "title": "Read the method off the request",
+      "xp": 20,
+      "brief": "The handler receives the request. Write a handler that reads the `method` property of the request and returns a Response saying \"GET\" or \"POST\".",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Read the method off the request\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "request",
+        "method"
+      ],
+      "mustMatch": [
+        "request\\.method"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "request": "the word request",
+        "method": "the word method",
+        "request\\.method": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-03-url-parse",
+      "language": "js",
+      "chapter": "Cloudflare · Workers",
+      "title": "Parse the request URL",
+      "xp": 20,
+      "brief": "The request URL can be parsed with the standard `URL` class. Write a handler that reads the pathname of the request URL and returns it as the body.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Parse the request URL\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "new URL",
+        "pathname"
+      ],
+      "mustMatch": [
+        "new\\s+URL\\s*\\(\\s*request\\.url\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "new URL": "the word new URL",
+        "pathname": "the word pathname",
+        "new\\s+URL\\s*\\(\\s*request\\.url\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-04-json-response",
+      "language": "js",
+      "chapter": "Cloudflare · Workers",
+      "title": "Answer with JSON",
+      "xp": 20,
+      "brief": "An API answers with JSON. Write a handler that returns a Response whose body is the JSON string `{\"ok\":true}`, with the content type header set to `application/json`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Answer with JSON\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "JSON.stringify",
+        "application/json"
+      ],
+      "mustMatch": [
+        "headers\\s*:\\s*\\{[^}]*Content-Type"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "JSON.stringify": "the word JSON.stringify",
+        "application/json": "the word application/json",
+        "headers\\s*:\\s*\\{[^}]*Content-Type": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-05-status-code",
+      "language": "js",
+      "chapter": "Cloudflare · Workers",
+      "title": "Set the status code",
+      "xp": 20,
+      "brief": "A Response is built with a body, a status and optional headers. Write a handler that returns a Response with the body \"Not found\" and the status 404.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Set the status code\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "404"
+      ],
+      "mustMatch": [
+        "status\\s*:\\s*404"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "404": "the word 404",
+        "status\\s*:\\s*404": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-06-env-binding",
+      "language": "js",
+      "chapter": "Cloudflare · Workers",
+      "title": "Read a binding",
+      "xp": 25,
+      "brief": "Configuration arrives in the `env` argument as bindings. Write a handler that reads `env.MY_VAR` and returns its value as the body.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Read a binding\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "env"
+      ],
+      "mustMatch": [
+        "env\\.MY_VAR"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "env": "the word env",
+        "env\\.MY_VAR": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-07-no-global-state",
+      "language": "js",
+      "chapter": "Cloudflare · Workers",
+      "title": "Do not count in a global variable",
+      "xp": 30,
+      "brief": "A Worker runs on many machines and a module-level variable is not shared between them. Write a handler that keeps its counter inside the handler function instead of at module scope, using a local `let count` that starts at 1.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Do not count in a global variable\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "let",
+        "count"
+      ],
+      "mustMatch": [
+        "async\\s+fetch[\\s\\S]*let\\s+count"
+      ],
+      "mustNotMatch": [
+        "^\\s*let\\s+count\\s*=\\s*1\\s*;?\\s*$"
+      ],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "let": "the word let",
+        "count": "the word count",
+        "async\\s+fetch[\\s\\S]*let\\s+count": "the code that does the task",
+        "^\\s*let\\s+count\\s*=\\s*1\\s*;?\\s*$": "a pattern the answer must not use"
+      }
+    },
+    {
+      "id": "cf-08-subrequest",
+      "language": "js",
+      "chapter": "Cloudflare · Workers",
+      "title": "Make a subrequest",
+      "xp": 25,
+      "brief": "A Worker can fetch another URL with the standard `fetch`. Write a handler that fetches `https://example.com` and returns the response status as the body.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Make a subrequest\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "await",
+        "fetch"
+      ],
+      "mustMatch": [
+        "await\\s+fetch\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "await": "the word await",
+        "fetch": "the word fetch",
+        "await\\s+fetch\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-09-waituntil",
+      "language": "js",
+      "chapter": "Cloudflare · Workers",
+      "title": "Finish work after the response",
+      "xp": 30,
+      "brief": "`ctx.waitUntil` keeps the Worker alive after the response is sent. Write a handler that returns \"queued\" and passes a promise to `ctx.waitUntil`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Finish work after the response\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ctx",
+        "waitUntil"
+      ],
+      "mustMatch": [
+        "ctx\\.waitUntil\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ctx": "the word ctx",
+        "waitUntil": "the word waitUntil",
+        "ctx\\.waitUntil\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-10-headers",
+      "language": "js",
+      "chapter": "Cloudflare · Workers",
+      "title": "Set response headers",
+      "xp": 20,
+      "brief": "A header is set on a `Headers` object. Write a handler that returns a Response with the header `x-course` set to `cloudflare`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Set response headers\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Headers",
+        "x-course"
+      ],
+      "mustMatch": [
+        "headers\\.set\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Headers": "the word Headers",
+        "x-course": "the word x-course",
+        "headers\\.set\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-11-stream-response",
+      "language": "js",
+      "chapter": "Cloudflare · Workers",
+      "title": "Stream the response",
+      "xp": 30,
+      "brief": "A Response body can be a stream. Write a handler that builds a `ReadableStream` and returns a Response whose body is that stream.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Stream the response\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ReadableStream"
+      ],
+      "mustMatch": [
+        "new\\s+ReadableStream\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ReadableStream": "the word ReadableStream",
+        "new\\s+ReadableStream\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-12-cron-trigger",
+      "language": "js",
+      "chapter": "Cloudflare · Workers",
+      "title": "Handle a scheduled run",
+      "xp": 25,
+      "brief": "A Worker can run on a schedule. Write a `scheduled` handler that takes the `controller` argument and returns nothing.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Handle a scheduled run\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "scheduled",
+        "controller"
+      ],
+      "mustMatch": [
+        "async\\s+scheduled\\s*\\(\\s*controller"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "scheduled": "the word scheduled",
+        "controller": "the word controller",
+        "async\\s+scheduled\\s*\\(\\s*controller": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-13-html-rewriter",
+      "language": "js",
+      "chapter": "Cloudflare · Workers",
+      "title": "Rewrite the HTML on the way past",
+      "xp": 35,
+      "brief": "`HTMLRewriter` rewrites a stream of HTML without holding it all in memory. Write a handler that passes the response body through `new HTMLRewriter().on(...)` and returns the transformed response.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Rewrite the HTML on the way past\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "HTMLRewriter"
+      ],
+      "mustMatch": [
+        "new\\s+HTMLRewriter\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "HTMLRewriter": "the word HTMLRewriter",
+        "new\\s+HTMLRewriter\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-14-custom-domain-route",
+      "language": "js",
+      "chapter": "Cloudflare · Workers",
+      "title": "Route a path to the Worker",
+      "xp": 30,
+      "brief": "A route sends a hostname and a path pattern to a Worker. Write the route configuration for a Worker named `api` that matches the path `/api/*` on the zone `example.com`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Route a path to the Worker\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "pattern",
+        "example.com"
+      ],
+      "mustMatch": [
+        "\"/api/\\*\"",
+        "zone_name"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "pattern": "the word pattern",
+        "example.com": "the word example.com",
+        "\"/api/\\*\"": "the code that does the task",
+        "zone_name": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-15-wrangler-config",
+      "language": "js",
+      "chapter": "Cloudflare · Configuration",
+      "title": "Write the Wrangler config",
+      "xp": 25,
+      "brief": "The config file names the Worker, the entry point and the compatibility date. Write a `wrangler.jsonc` object with `name` set to `my-worker`, `main` set to `src/index.js` and a `compatibility_date` of `2026-11-28`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write the Wrangler config\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "name",
+        "main",
+        "compatibility_date"
+      ],
+      "mustMatch": [
+        "\"name\"\\s*:\\s*\"my-worker\"",
+        "\"main\"\\s*:\\s*\"src/index\\.js\"",
+        "\"compatibility_date\"\\s*:\\s*\"\\d{4}-\\d{2}-\\d{2}\""
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "name": "the word name",
+        "main": "the word main",
+        "compatibility_date": "the word compatibility_date",
+        "\"name\"\\s*:\\s*\"my-worker\"": "the code that does the task",
+        "\"main\"\\s*:\\s*\"src/index\\.js\"": "the code that does the task",
+        "\"compatibility_date\"\\s*:\\s*\"\\d{4}-\\d{2}-\\d{2}\"": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-16-compatibility-date",
+      "language": "js",
+      "chapter": "Cloudflare · Configuration",
+      "title": "Pin the compatibility date",
+      "xp": 25,
+      "brief": "The compatibility date decides which runtime behaviour applies, and it is required. Write a config with `compatibility_date` set to `2026-11-28` and a `compatibility_flags` array holding the string `nodejs_compat`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Pin the compatibility date\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "compatibility_date",
+        "compatibility_flags",
+        "nodejs_compat"
+      ],
+      "mustMatch": [
+        "\"compatibility_flags\"\\s*:\\s*\\[[^\\]]*nodejs_compat"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "compatibility_date": "the word compatibility_date",
+        "compatibility_flags": "the word compatibility_flags",
+        "nodejs_compat": "the word nodejs_compat",
+        "\"compatibility_flags\"\\s*:\\s*\\[[^\\]]*nodejs_compat": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-17-vars-and-secrets",
+      "language": "js",
+      "chapter": "Cloudflare · Configuration",
+      "title": "Separate the vars from the secrets",
+      "xp": 25,
+      "brief": "Plaintext values go in `vars` and secret values are set with the Wrangler command. Write a config with a `vars` object holding `ENVIRONMENT` set to `production`, and list the required secret `API_TOKEN` under `secrets`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Separate the vars from the secrets\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "vars",
+        "ENVIRONMENT",
+        "secrets",
+        "API_TOKEN"
+      ],
+      "mustMatch": [
+        "\"vars\"\\s*:\\s*\\{",
+        "\"secrets\"\\s*:\\s*\\[[^\\]]*API_TOKEN"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "vars": "the word vars",
+        "ENVIRONMENT": "the word ENVIRONMENT",
+        "secrets": "the word secrets",
+        "API_TOKEN": "the word API_TOKEN",
+        "\"vars\"\\s*:\\s*\\{": "the code that does the task",
+        "\"secrets\"\\s*:\\s*\\[[^\\]]*API_TOKEN": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-18-assets-binding",
+      "language": "js",
+      "chapter": "Cloudflare · Configuration",
+      "title": "Serve static assets from the Worker",
+      "xp": 30,
+      "brief": "A Worker can serve a folder of static files. Write an `assets` object with `directory` set to `./dist` and `not_found_handling` set to `single-page-application`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Serve static assets from the Worker\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "assets",
+        "directory",
+        "not_found_handling",
+        "single-page-application"
+      ],
+      "mustMatch": [
+        "\"assets\"\\s*:\\s*\\{",
+        "\"directory\"\\s*:\\s*\"\\./dist\"",
+        "\"not_found_handling\"\\s*:\\s*\"single-page-application\""
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "assets": "the word assets",
+        "directory": "the word directory",
+        "not_found_handling": "the word not_found_handling",
+        "single-page-application": "the word single-page-application",
+        "\"assets\"\\s*:\\s*\\{": "the code that does the task",
+        "\"directory\"\\s*:\\s*\"\\./dist\"": "the code that does the task",
+        "\"not_found_handling\"\\s*:\\s*\"single-page-application\"": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-19-run-worker-first",
+      "language": "js",
+      "chapter": "Cloudflare · Configuration",
+      "title": "Run the Worker before the assets",
+      "xp": 30,
+      "brief": "By default an asset is served without running the Worker. Write an `assets` object with `run_worker_first` set to the array `[\"/api/*\"]`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Run the Worker before the assets\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "assets",
+        "run_worker_first"
+      ],
+      "mustMatch": [
+        "\"run_worker_first\"\\s*:\\s*\\[[^\\]]*/api/\\*"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "assets": "the word assets",
+        "run_worker_first": "the word run_worker_first",
+        "\"run_worker_first\"\\s*:\\s*\\[[^\\]]*/api/\\*": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-20-environments",
+      "language": "js",
+      "chapter": "Cloudflare · Configuration",
+      "title": "Declare a named environment",
+      "xp": 30,
+      "brief": "A named environment is a block in the config with its own `name` and its own bindings. Write an `env` block named `staging` with a `vars` object holding `ENVIRONMENT` set to `staging`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Declare a named environment\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "env",
+        "staging",
+        "vars"
+      ],
+      "mustMatch": [
+        "\"env\"\\s*:\\s*\\{",
+        "\"staging\"\\s*:\\s*\\{"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "env": "the word env",
+        "staging": "the word staging",
+        "vars": "the word vars",
+        "\"env\"\\s*:\\s*\\{": "the code that does the task",
+        "\"staging\"\\s*:\\s*\\{": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-21-dev-vars",
+      "language": "js",
+      "chapter": "Cloudflare · Configuration",
+      "title": "Keep the local secrets out of git",
+      "xp": 25,
+      "brief": "Local development reads its values from a `.dev.vars` file beside the config. Write the `.gitignore` entry that keeps that file out of the repository.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Keep the local secrets out of git\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        ".dev.vars"
+      ],
+      "mustMatch": [
+        "^\\.dev\\.vars"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        ".dev.vars": "the word .dev.vars",
+        "^\\.dev\\.vars": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-22-wrangler-dev",
+      "language": "js",
+      "chapter": "Cloudflare · Wrangler",
+      "title": "Run the Worker locally",
+      "xp": 20,
+      "brief": "The development server runs on port 8787 by default. Write the command that starts it locally.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Run the Worker locally\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "dev"
+      ],
+      "mustMatch": [
+        "npx\\s+wrangler\\s+dev"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "dev": "the word dev",
+        "npx\\s+wrangler\\s+dev": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-23-wrangler-deploy",
+      "language": "js",
+      "chapter": "Cloudflare · Wrangler",
+      "title": "Deploy the Worker",
+      "xp": 20,
+      "brief": "The deploy command uploads the Worker and its assets. Write the command that deploys it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Deploy the Worker\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "deploy"
+      ],
+      "mustMatch": [
+        "npx\\s+wrangler\\s+deploy"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "deploy": "the word deploy",
+        "npx\\s+wrangler\\s+deploy": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-24-dry-run",
+      "language": "js",
+      "chapter": "Cloudflare · Wrangler",
+      "title": "Check the build without deploying",
+      "xp": 25,
+      "brief": "A dry run compiles and bundles the Worker without uploading it. Write the command that does a dry run.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Check the build without deploying\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "deploy",
+        "--dry-run"
+      ],
+      "mustMatch": [
+        "--dry-run"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "deploy": "the word deploy",
+        "--dry-run": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-25-secret-put",
+      "language": "js",
+      "chapter": "Cloudflare · Wrangler",
+      "title": "Set a secret",
+      "xp": 25,
+      "brief": "A secret is set with the command that prompts for its value. Write the command that sets the secret named `API_TOKEN`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Set a secret\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "secret",
+        "put",
+        "API_TOKEN"
+      ],
+      "mustMatch": [
+        "wrangler\\s+secret\\s+put\\s+API_TOKEN"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "secret": "the word secret",
+        "put": "the word put",
+        "API_TOKEN": "the word API_TOKEN",
+        "wrangler\\s+secret\\s+put\\s+API_TOKEN": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-26-wrangler-tail",
+      "language": "js",
+      "chapter": "Cloudflare · Wrangler",
+      "title": "Watch the live logs",
+      "xp": 25,
+      "brief": "The tail command streams the logs from the deployed Worker. Write the command that tails it in the pretty format.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Watch the live logs\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "tail"
+      ],
+      "mustMatch": [
+        "wrangler\\s+tail",
+        "--format\\s+pretty"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "tail": "the word tail",
+        "wrangler\\s+tail": "the code that does the task",
+        "--format\\s+pretty": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-27-wrangler-types",
+      "language": "js",
+      "chapter": "Cloudflare · Wrangler",
+      "title": "Generate the types",
+      "xp": 25,
+      "brief": "The types command writes the type definitions for the bindings. Write the command that writes them to `worker-configuration.d.ts`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Generate the types\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "types"
+      ],
+      "mustMatch": [
+        "wrangler\\s+types",
+        "worker-configuration\\.d\\.ts"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "types": "the word types",
+        "wrangler\\s+types": "the code that does the task",
+        "worker-configuration\\.d\\.ts": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-28-keep-vars",
+      "language": "js",
+      "chapter": "Cloudflare · Wrangler",
+      "title": "Keep the remote variables on deploy",
+      "xp": 30,
+      "brief": "By default a deploy can replace the variables on the remote Worker. Write the deploy command that keeps the remote variables instead.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Keep the remote variables on deploy\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "deploy",
+        "--keep-vars"
+      ],
+      "mustMatch": [
+        "--keep-vars"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "deploy": "the word deploy",
+        "--keep-vars": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-29-wrangler-env",
+      "language": "js",
+      "chapter": "Cloudflare · Wrangler",
+      "title": "Deploy to a named environment",
+      "xp": 25,
+      "brief": "The `--env` flag picks the named environment from the config. Write the deploy command that targets the `staging` environment.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Deploy to a named environment\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "deploy",
+        "--env",
+        "staging"
+      ],
+      "mustMatch": [
+        "--env\\s+staging"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "deploy": "the word deploy",
+        "--env": "the word --env",
+        "staging": "the word staging",
+        "--env\\s+staging": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-30-wrangler-init",
+      "language": "js",
+      "chapter": "Cloudflare · Wrangler",
+      "title": "Start a new Worker",
+      "xp": 20,
+      "brief": "The init command scaffolds a new Worker from the template. Write the command that creates one named `my-api`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Start a new Worker\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "init",
+        "my-api"
+      ],
+      "mustMatch": [
+        "wrangler\\s+init\\s+my-api"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "init": "the word init",
+        "my-api": "the word my-api",
+        "wrangler\\s+init\\s+my-api": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-31-kv-get",
+      "language": "js",
+      "chapter": "Cloudflare · Workers KV",
+      "title": "Read a value from KV",
+      "xp": 25,
+      "brief": "A KV namespace is a binding named on `env`. Write a handler that reads the key `greeting` from `env.KV` and returns the value as the body.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Read a value from KV\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "env",
+        "KV",
+        "get"
+      ],
+      "mustMatch": [
+        "await\\s+env\\.KV\\.get\\s*\\(\\s*['\"]greeting['\"]"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "env": "the word env",
+        "KV": "the word KV",
+        "get": "the word get",
+        "await\\s+env\\.KV\\.get\\s*\\(\\s*['\"]greeting['\"]": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-32-kv-put",
+      "language": "js",
+      "chapter": "Cloudflare · Workers KV",
+      "title": "Write a value to KV",
+      "xp": 25,
+      "brief": "Writing a key is a `put` with the key and the value. Write a handler that stores the string \"hello\" under the key `greeting` in `env.KV`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write a value to KV\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "env",
+        "KV",
+        "put"
+      ],
+      "mustMatch": [
+        "await\\s+env\\.KV\\.put\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "env": "the word env",
+        "KV": "the word KV",
+        "put": "the word put",
+        "await\\s+env\\.KV\\.put\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-33-kv-missing-key",
+      "language": "js",
+      "chapter": "Cloudflare · Workers KV",
+      "title": "Handle a missing key",
+      "xp": 25,
+      "brief": "A key that is not there reads as `null`. Write a handler that reads `env.KV.get(\"missing\")` and returns the body \"not found\" when the value is null.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Handle a missing key\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "null"
+      ],
+      "mustMatch": [
+        "===\\s*null",
+        "not found"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "null": "the word null",
+        "===\\s*null": "the code that does the task",
+        "not found": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-34-kv-ttl",
+      "language": "js",
+      "chapter": "Cloudflare · Wrangler",
+      "title": "Expire a value",
+      "xp": 30,
+      "brief": "A KV write can set a relative time to live in seconds, and the smallest value allowed is 60. Write a handler that stores a value with `expirationTtl` set to 3600.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Expire a value\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "expirationTtl",
+        "3600"
+      ],
+      "mustMatch": [
+        "expirationTtl\\s*:\\s*3600"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "3600": "the word 3600",
+        "expirationTtl": "the word expirationTtl",
+        "expirationTtl\\s*:\\s*3600": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-35-kv-metadata",
+      "language": "js",
+      "chapter": "Cloudflare · Workers KV",
+      "title": "Store metadata with the value",
+      "xp": 30,
+      "brief": "A KV write can carry a metadata object, and it is limited to 1024 bytes. Write a handler that stores a value with a `metadata` object holding `version` set to 2.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Store metadata with the value\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "metadata",
+        "version"
+      ],
+      "mustMatch": [
+        "metadata\\s*:\\s*\\{[^}]*version"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "metadata": "the word metadata",
+        "version": "the word version",
+        "metadata\\s*:\\s*\\{[^}]*version": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-36-kv-list",
+      "language": "js",
+      "chapter": "Cloudflare · Workers KV",
+      "title": "List the keys",
+      "xp": 30,
+      "brief": "Listing returns a map of keys to values. Write a handler that lists the keys in `env.KV` with a `prefix` of `user:` and returns the count as the body.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// List the keys\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "env",
+        "KV",
+        "list",
+        "prefix"
+      ],
+      "mustMatch": [
+        "env\\.KV\\.list\\s*\\(\\s*\\{[^}]*prefix"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "env": "the word env",
+        "KV": "the word KV",
+        "list": "the word list",
+        "prefix": "the word prefix",
+        "env\\.KV\\.list\\s*\\(\\s*\\{[^}]*prefix": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-37-kv-cache-ttl",
+      "language": "js",
+      "chapter": "Cloudflare · Workers KV",
+      "title": "Set the read cache time",
+      "xp": 30,
+      "brief": "A read can ask for the value to be held at the edge for a number of seconds, and the smallest is 30. Write a handler that reads a key with `cacheTtl` set to 600.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Set the read cache time\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "cacheTtl",
+        "600"
+      ],
+      "mustMatch": [
+        "cacheTtl\\s*:\\s*600"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "600": "the word 600",
+        "cacheTtl": "the word cacheTtl",
+        "cacheTtl\\s*:\\s*600": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-38-kv-create-namespace",
+      "language": "js",
+      "chapter": "Cloudflare · Wrangler",
+      "title": "Create a KV namespace",
+      "xp": 25,
+      "brief": "A namespace is created with the command that writes the binding into the config. Write the command that creates one named `SESSIONS` with the binding `SESSIONS`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Create a KV namespace\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "kv",
+        "namespace",
+        "create",
+        "SESSIONS"
+      ],
+      "mustMatch": [
+        "wrangler\\s+kv\\s+namespace\\s+create\\s+SESSIONS",
+        "--binding\\s+SESSIONS"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "kv": "the word kv",
+        "namespace": "the word namespace",
+        "create": "the word create",
+        "SESSIONS": "the word SESSIONS",
+        "wrangler\\s+kv\\s+namespace\\s+create\\s+SESSIONS": "the code that does the task",
+        "--binding\\s+SESSIONS": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-39-kv-key-put",
+      "language": "js",
+      "chapter": "Cloudflare · Wrangler",
+      "title": "Write a key from the command line",
+      "xp": 25,
+      "brief": "A key can be written without running any code. Write the command that writes the value `hello` to the key `greeting` in the local KV.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write a key from the command line\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "kv",
+        "key",
+        "put",
+        "greeting",
+        "hello"
+      ],
+      "mustMatch": [
+        "wrangler\\s+kv\\s+key\\s+put"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "kv": "the word kv",
+        "key": "the word key",
+        "put": "the word put",
+        "greeting": "the word greeting",
+        "hello": "the word hello",
+        "wrangler\\s+kv\\s+key\\s+put": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-40-kv-eventual-consistency",
+      "language": "js",
+      "chapter": "Cloudflare · Workers KV",
+      "title": "Plan for the eventual consistency",
+      "xp": 30,
+      "brief": "A write to KV may take up to 60 seconds or more to show up at another location. Write a handler that writes a value and then reads it back, returning the value it read.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Plan for the eventual consistency\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "put",
+        "get"
+      ],
+      "mustMatch": [
+        "await\\s+env\\.KV\\.put[\\s\\S]*await\\s+env\\.KV\\.get"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "put": "the word put",
+        "get": "the word get",
+        "await\\s+env\\.KV\\.put[\\s\\S]*await\\s+env\\.KV\\.get": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-41-d1-prepare",
+      "language": "js",
+      "chapter": "Cloudflare · D1",
+      "title": "Prepare a statement",
+      "xp": 25,
+      "brief": "A D1 query is prepared first and then bound to its values. Write a handler that prepares `SELECT * FROM customers WHERE id = ?` against `env.DB`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Prepare a statement\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "env",
+        "DB",
+        "prepare"
+      ],
+      "mustMatch": [
+        "env\\.DB\\.prepare\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "env": "the word env",
+        "DB": "the word DB",
+        "prepare": "the word prepare",
+        "env\\.DB\\.prepare\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-42-d1-bind",
+      "language": "js",
+      "chapter": "Cloudflare · D1",
+      "title": "Bind a value",
+      "xp": 25,
+      "brief": "The `?` in the statement is filled by a bound value. Write a handler that binds the value 7 to the prepared statement and runs it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Bind a value\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "bind"
+      ],
+      "mustMatch": [
+        "\\.bind\\s*\\(\\s*7\\s*\\)",
+        "\\.run\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "bind": "the word bind",
+        "\\.bind\\s*\\(\\s*7\\s*\\)": "the code that does the task",
+        "\\.run\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-43-d1-all",
+      "language": "js",
+      "chapter": "Cloudflare · D1",
+      "title": "Read the rows back",
+      "xp": 25,
+      "brief": "The `all` call returns every row the statement matched. Write a handler that runs a query and returns the number of rows as the body.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Read the rows back\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "all"
+      ],
+      "mustMatch": [
+        "\\.all\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "all": "the word all",
+        "\\.all\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-44-d1-first",
+      "language": "js",
+      "chapter": "Cloudflare · D1",
+      "title": "Read a single row",
+      "xp": 25,
+      "brief": "The `first` call returns one row or null. Write a handler that runs a query with `first()` and returns the body \"none\" when the result is null.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Read a single row\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "first",
+        "null"
+      ],
+      "mustMatch": [
+        "\\.first\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "first": "the word first",
+        "null": "the word null",
+        "\\.first\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-45-d1-run-result",
+      "language": "js",
+      "chapter": "Cloudflare · D1",
+      "title": "Read the write result",
+      "xp": 30,
+      "brief": "A write returns a result object with a `success` flag and a `meta` object. Write a handler that runs an insert and returns the value of `meta.changes` as the body.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Read the write result\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "meta",
+        "changes"
+      ],
+      "mustMatch": [
+        "\\.run\\s*\\(",
+        "meta\\.changes"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "meta": "the word meta",
+        "changes": "the word changes",
+        "\\.run\\s*\\(": "the code that does the task",
+        "meta\\.changes": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-46-d1-batch",
+      "language": "js",
+      "chapter": "Cloudflare · D1",
+      "title": "Run a batch of statements",
+      "xp": 30,
+      "brief": "Several statements can run together in one batch. Write a handler that calls `env.DB.batch` with an array holding two prepared statements.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Run a batch of statements\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "batch"
+      ],
+      "mustMatch": [
+        "env\\.DB\\.batch\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "batch": "the word batch",
+        "env\\.DB\\.batch\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-47-d1-migration-create",
+      "language": "js",
+      "chapter": "Cloudflare · D1",
+      "title": "Write a migration",
+      "xp": 30,
+      "brief": "A migration is a numbered SQL file. Write the command that creates a migration named `add customers table` for the database `shop`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write a migration\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "d1",
+        "migrations",
+        "create",
+        "shop"
+      ],
+      "mustMatch": [
+        "wrangler\\s+d1\\s+migrations\\s+create\\s+shop"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "d1": "the word d1",
+        "migrations": "the word migrations",
+        "create": "the word create",
+        "shop": "the word shop",
+        "wrangler\\s+d1\\s+migrations\\s+create\\s+shop": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-48-d1-migration-apply",
+      "language": "js",
+      "chapter": "Cloudflare · D1",
+      "title": "Apply the migrations",
+      "xp": 30,
+      "brief": "The apply command runs the pending migrations. Write the command that applies them to the remote database `shop`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Apply the migrations\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "d1",
+        "migrations",
+        "apply",
+        "shop",
+        "--remote"
+      ],
+      "mustMatch": [
+        "wrangler\\s+d1\\s+migrations\\s+apply\\s+shop",
+        "--remote"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "d1": "the word d1",
+        "migrations": "the word migrations",
+        "apply": "the word apply",
+        "shop": "the word shop",
+        "--remote": "the code that does the task",
+        "wrangler\\s+d1\\s+migrations\\s+apply\\s+shop": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-49-d1-create",
+      "language": "js",
+      "chapter": "Cloudflare · D1",
+      "title": "Create the database",
+      "xp": 25,
+      "brief": "A database is created with a command that names it and the binding. Write the command that creates a database named `shop` with the binding `DB`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Create the database\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "d1",
+        "create",
+        "shop",
+        "--binding",
+        "DB"
+      ],
+      "mustMatch": [
+        "wrangler\\s+d1\\s+create\\s+shop",
+        "--binding\\s+DB"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "d1": "the word d1",
+        "create": "the word create",
+        "shop": "the word shop",
+        "--binding": "the word --binding",
+        "DB": "the word DB",
+        "wrangler\\s+d1\\s+create\\s+shop": "the code that does the task",
+        "--binding\\s+DB": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-50-d1-strict-table",
+      "language": "js",
+      "chapter": "Cloudflare · D1",
+      "title": "Write a strict table",
+      "xp": 35,
+      "brief": "A SQLite table can be declared STRICT, which refuses a value of the wrong type. Write a `CREATE TABLE customers` statement with an `id` column of type INTEGER, a `name` column of type TEXT and the table marked `STRICT`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write a strict table\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "CREATE TABLE",
+        "INTEGER",
+        "TEXT",
+        "STRICT"
+      ],
+      "mustMatch": [
+        "CREATE\\s+TABLE\\s+customers",
+        "id\\s+INTEGER",
+        "name\\s+TEXT",
+        "\\)\\s*STRICT"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "CREATE TABLE": "the word CREATE TABLE",
+        "INTEGER": "the word INTEGER",
+        "TEXT": "the word TEXT",
+        "STRICT": "the word STRICT",
+        "CREATE\\s+TABLE\\s+customers": "the code that does the task",
+        "id\\s+INTEGER": "the code that does the task",
+        "name\\s+TEXT": "the code that does the task",
+        "\\)\\s*STRICT": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-51-d1-parameter-limit",
+      "language": "js",
+      "chapter": "Cloudflare · D1",
+      "title": "Respect the parameter limit",
+      "xp": 30,
+      "brief": "A query can bind at most 100 values. Write a handler that binds 100 values to a statement with `new Array(100).fill(0)` and runs it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Respect the parameter limit\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Array",
+        "100"
+      ],
+      "mustMatch": [
+        "new\\s+Array\\s*\\(\\s*100\\s*\\)",
+        "\\.bind\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "100": "the word 100",
+        "Array": "the word Array",
+        "new\\s+Array\\s*\\(\\s*100\\s*\\)": "the code that does the task",
+        "\\.bind\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-52-d1-no-bigint",
+      "language": "js",
+      "chapter": "Cloudflare · D1",
+      "title": "Keep the numbers in range",
+      "xp": 30,
+      "brief": "D1 does not support the BigInt type. Write a handler that binds the number 42 and returns it, using a plain number rather than a BigInt.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Keep the numbers in range\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "42"
+      ],
+      "mustMatch": [
+        "\\.bind\\s*\\(\\s*42\\s*\\)"
+      ],
+      "mustNotMatch": [
+        "BigInt"
+      ],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "42": "the word 42",
+        "\\.bind\\s*\\(\\s*42\\s*\\)": "the code that does the task",
+        "BigInt": "a pattern the answer must not use"
+      }
+    },
+    {
+      "id": "cf-53-d1-execute",
+      "language": "js",
+      "chapter": "Cloudflare · D1",
+      "title": "Run raw SQL from the command line",
+      "xp": 25,
+      "brief": "The execute command runs a statement without deploying any code. Write the command that runs `SELECT 1` against the remote database `shop`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Run raw SQL from the command line\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "d1",
+        "execute",
+        "shop",
+        "SELECT 1",
+        "--remote"
+      ],
+      "mustMatch": [
+        "wrangler\\s+d1\\s+execute\\s+shop",
+        "--command"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "d1": "the word d1",
+        "execute": "the word execute",
+        "shop": "the word shop",
+        "SELECT 1": "the word SELECT 1",
+        "--remote": "the word --remote",
+        "wrangler\\s+d1\\s+execute\\s+shop": "the code that does the task",
+        "--command": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-54-r2-put",
+      "language": "js",
+      "chapter": "Cloudflare · R2",
+      "title": "Put an object",
+      "xp": 25,
+      "brief": "An R2 bucket is a binding named on `env`. Write a handler that stores the string \"hello\" under the key `greeting.txt` in `env.BUCKET`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Put an object\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "env",
+        "BUCKET",
+        "put"
+      ],
+      "mustMatch": [
+        "await\\s+env\\.BUCKET\\.put\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "env": "the word env",
+        "BUCKET": "the word BUCKET",
+        "put": "the word put",
+        "await\\s+env\\.BUCKET\\.put\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-55-r2-get",
+      "language": "js",
+      "chapter": "Cloudflare · R2",
+      "title": "Get an object",
+      "xp": 25,
+      "brief": "A `get` on a key that is not there returns null. Write a handler that gets `greeting.txt` from `env.BUCKET` and returns the body \"missing\" when the result is null.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Get an object\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "env",
+        "BUCKET",
+        "get",
+        "null"
+      ],
+      "mustMatch": [
+        "env\\.BUCKET\\.get\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "env": "the word env",
+        "BUCKET": "the word BUCKET",
+        "get": "the word get",
+        "null": "the word null",
+        "env\\.BUCKET\\.get\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-56-r2-body",
+      "language": "js",
+      "chapter": "Cloudflare · R2",
+      "title": "Read the object body",
+      "xp": 30,
+      "brief": "An object with a body exposes a `body` property that is a stream. Write a handler that gets an object and returns a Response whose body is `object.body`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Read the object body\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "body"
+      ],
+      "mustMatch": [
+        "body\\s*:\\s*object\\.body"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "body": "the word body",
+        "body\\s*:\\s*object\\.body": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-57-r2-http-metadata",
+      "language": "js",
+      "chapter": "Cloudflare · R2",
+      "title": "Copy the stored metadata into the headers",
+      "xp": 35,
+      "brief": "The stored HTTP metadata is copied into the response headers with `writeHttpMetadata`. Write a handler that gets an object, makes a Headers object and calls `writeHttpMetadata` on it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Copy the stored metadata into the headers\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Headers",
+        "writeHttpMetadata"
+      ],
+      "mustMatch": [
+        "\\.writeHttpMetadata\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Headers": "the word Headers",
+        "writeHttpMetadata": "the word writeHttpMetadata",
+        "\\.writeHttpMetadata\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-58-r2-delete",
+      "language": "js",
+      "chapter": "Cloudflare · R2",
+      "title": "Delete an object",
+      "xp": 25,
+      "brief": "Deleting an object that is not there is not an error. Write a handler that deletes the key `old.txt` from `env.BUCKET`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Delete an object\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "env",
+        "BUCKET",
+        "delete"
+      ],
+      "mustMatch": [
+        "env\\.BUCKET\\.delete\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "env": "the word env",
+        "BUCKET": "the word BUCKET",
+        "delete": "the word delete",
+        "env\\.BUCKET\\.delete\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-59-r2-list",
+      "language": "js",
+      "chapter": "Cloudflare · R2",
+      "title": "List the objects",
+      "xp": 30,
+      "brief": "A bucket can be listed with a prefix. Write a handler that lists the objects in `env.BUCKET` whose key starts with `images/` and returns the count as the body.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// List the objects\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "list",
+        "prefix"
+      ],
+      "mustMatch": [
+        "env\\.BUCKET\\.list\\s*\\(\\s*\\{[^}]*prefix"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "list": "the word list",
+        "prefix": "the word prefix",
+        "env\\.BUCKET\\.list\\s*\\(\\s*\\{[^}]*prefix": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-60-r2-create-bucket",
+      "language": "js",
+      "chapter": "Cloudflare · R2",
+      "title": "Create a bucket",
+      "xp": 25,
+      "brief": "A bucket is created with a command that names it and the binding. Write the command that creates a bucket named `uploads` with the binding `BUCKET`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Create a bucket\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "r2",
+        "bucket",
+        "create",
+        "uploads",
+        "--binding",
+        "BUCKET"
+      ],
+      "mustMatch": [
+        "wrangler\\s+r2\\s+bucket\\s+create\\s+uploads",
+        "--binding\\s+BUCKET"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "r2": "the word r2",
+        "bucket": "the word bucket",
+        "create": "the word create",
+        "uploads": "the word uploads",
+        "--binding": "the word --binding",
+        "BUCKET": "the word BUCKET",
+        "wrangler\\s+r2\\s+bucket\\s+create\\s+uploads": "the code that does the task",
+        "--binding\\s+BUCKET": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-61-r2-object-put",
+      "language": "js",
+      "chapter": "Cloudflare · R2",
+      "title": "Upload an object from the command line",
+      "xp": 25,
+      "brief": "An object can be uploaded without running any code. Write the command that uploads the local file `note.txt` to the object `notes/note.txt` in the local bucket `uploads`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Upload an object from the command line\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "r2",
+        "object",
+        "put",
+        "uploads/notes/note.txt"
+      ],
+      "mustMatch": [
+        "wrangler\\s+r2\\s+object\\s+put"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "r2": "the word r2",
+        "object": "the word object",
+        "put": "the word put",
+        "uploads/notes/note.txt": "the word uploads/notes/note.txt",
+        "wrangler\\s+r2\\s+object\\s+put": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-62-r2-presigned",
+      "language": "js",
+      "chapter": "Cloudflare · R2",
+      "title": "Give out a presigned URL",
+      "xp": 35,
+      "brief": "A presigned URL authorises one operation on one object for a limited time. Write a handler that returns a Response whose body is a presigned URL string held in a variable named `presignedUrl`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Give out a presigned URL\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "presignedUrl"
+      ],
+      "mustMatch": [
+        "presignedUrl"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "presignedUrl": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-63-r2-no-egress",
+      "language": "js",
+      "chapter": "Cloudflare · R2",
+      "title": "Explain the egress pricing",
+      "xp": 30,
+      "brief": "R2 charges for storage and for the operations, but not for the traffic out. Write a comment line that says R2 has no egress fees.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Explain the egress pricing\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "egress"
+      ],
+      "mustMatch": [
+        "no egress fees"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "egress": "the word egress",
+        "no egress fees": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-64-r2-r2dev",
+      "language": "js",
+      "chapter": "Cloudflare · R2",
+      "title": "Close the development URL",
+      "xp": 35,
+      "brief": "A bucket can have a public development URL, and leaving it on keeps a public path even after the custom domain is protected. Write a comment line that says the r2.dev URL must be disabled.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Close the development URL\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "r2.dev"
+      ],
+      "mustMatch": [
+        "r2\\.dev"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "r2.dev": "the word r2.dev",
+        "r2\\.dev": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-65-do-class",
+      "language": "js",
+      "chapter": "Cloudflare · Durable Objects",
+      "title": "Write the Durable Object class",
+      "xp": 30,
+      "brief": "A Durable Object extends the base class and takes the context and the environment. Write a class `Counter` that extends `DurableObject` and calls `super(ctx, env)` in its constructor.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write the Durable Object class\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "class",
+        "Counter",
+        "DurableObject",
+        "super"
+      ],
+      "mustMatch": [
+        "class\\s+Counter\\s+extends\\s+DurableObject",
+        "super\\s*\\(\\s*ctx\\s*,\\s*env\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "class": "the word class",
+        "Counter": "the word Counter",
+        "DurableObject": "the word DurableObject",
+        "super": "the word super",
+        "class\\s+Counter\\s+extends\\s+DurableObject": "the code that does the task",
+        "super\\s*\\(\\s*ctx\\s*,\\s*env\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-66-do-rpc",
+      "language": "js",
+      "chapter": "Cloudflare · Durable Objects",
+      "title": "Call the object over RPC",
+      "xp": 35,
+      "brief": "A public method on the class becomes an RPC method. Write a class `Counter` with a public method `increment` that returns the number 1, and a handler that calls `stub.increment()` on the stub from `env.COUNTER.getByName(\"room-1\")`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Call the object over RPC\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "increment",
+        "getByName"
+      ],
+      "mustMatch": [
+        "getByName\\s*\\(\\s*['\"]room-1['\"]\\s*\\)",
+        "stub\\.increment\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "increment": "the word increment",
+        "getByName": "the word getByName",
+        "getByName\\s*\\(\\s*['\"]room-1['\"]\\s*\\)": "the code that does the task",
+        "stub\\.increment\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-67-do-sql",
+      "language": "js",
+      "chapter": "Cloudflare · Durable Objects",
+      "title": "Read the state with SQL",
+      "xp": 35,
+      "brief": "The SQLite-backed storage is reached through `this.ctx.storage.sql`. Write a method that runs `SELECT count FROM visitors` and returns the count.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Read the state with SQL\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "storage",
+        "sql"
+      ],
+      "mustMatch": [
+        "this\\.ctx\\.storage\\.sql\\.exec\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "storage": "the word storage",
+        "sql": "the word sql",
+        "this\\.ctx\\.storage\\.sql\\.exec\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-68-do-exec-one",
+      "language": "js",
+      "chapter": "Cloudflare · Durable Objects",
+      "title": "Take the first row",
+      "xp": 35,
+      "brief": "A cursor returns the rows one at a time, and `one` takes the first. Write a method that runs a query and returns the greeting from the first row.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Take the first row\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "one"
+      ],
+      "mustMatch": [
+        "\\.one\\s*\\(\\s*\\)"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "one": "the word one",
+        "\\.one\\s*\\(\\s*\\)": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-69-do-websocket",
+      "language": "js",
+      "chapter": "Cloudflare · Durable Objects",
+      "title": "Accept a WebSocket",
+      "xp": 40,
+      "brief": "A WebSocket pair is made with `WebSocketPair` and the server side is handed to the context with `acceptWebSocket`. Write a method that creates a pair, accepts the server side and returns a Response with the client side.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Accept a WebSocket\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "WebSocketPair",
+        "acceptWebSocket"
+      ],
+      "mustMatch": [
+        "new\\s+WebSocketPair\\s*\\(",
+        "this\\.ctx\\.acceptWebSocket\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "WebSocketPair": "the word WebSocketPair",
+        "acceptWebSocket": "the word acceptWebSocket",
+        "new\\s+WebSocketPair\\s*\\(": "the code that does the task",
+        "this\\.ctx\\.acceptWebSocket\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-70-do-hibernation",
+      "language": "js",
+      "chapter": "Cloudflare · Durable Objects",
+      "title": "Turn on WebSocket hibernation",
+      "xp": 40,
+      "brief": "Hibernation lets an idle object be evicted without losing the connections. Write the handler method `webSocketMessage` that takes `ws` and `message` and sends a reply with `ws.send`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Turn on WebSocket hibernation\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "webSocketMessage",
+        "ws",
+        "send"
+      ],
+      "mustMatch": [
+        "webSocketMessage\\s*\\(\\s*ws\\s*,\\s*message\\s*\\)",
+        "ws\\.send\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "webSocketMessage": "the word webSocketMessage",
+        "ws": "the word ws",
+        "send": "the word send",
+        "webSocketMessage\\s*\\(\\s*ws\\s*,\\s*message\\s*\\)": "the code that does the task",
+        "ws\\.send\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-71-do-attachments",
+      "language": "js",
+      "chapter": "Cloudflare · Durable Objects",
+      "title": "Keep state on the connection",
+      "xp": 40,
+      "brief": "An attachment holds per-connection state across hibernation, and it is limited to 16384 bytes. Write a handler that calls `server.serializeAttachment` with an object holding `userId`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Keep state on the connection\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "serializeAttachment",
+        "userId"
+      ],
+      "mustMatch": [
+        "serializeAttachment\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "serializeAttachment": "the word serializeAttachment",
+        "userId": "the word userId",
+        "serializeAttachment\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-72-do-config",
+      "language": "js",
+      "chapter": "Cloudflare · Durable Objects",
+      "title": "Declare the Durable Object",
+      "xp": 35,
+      "brief": "The config names the binding, the class and the storage backend. Write the `durable_objects` and `exports` objects for a class `Counter` with SQLite storage.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Declare the Durable Object\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "durable_objects",
+        "bindings",
+        "class_name",
+        "exports",
+        "durable-object",
+        "sqlite"
+      ],
+      "mustMatch": [
+        "\"class_name\"\\s*:\\s*\"Counter\"",
+        "\"type\"\\s*:\\s*\"durable-object\"",
+        "\"storage\"\\s*:\\s*\"sqlite\""
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "durable_objects": "the word durable_objects",
+        "bindings": "the word bindings",
+        "class_name": "the word class_name",
+        "exports": "the word exports",
+        "durable-object": "the word durable-object",
+        "sqlite": "the word sqlite",
+        "\"class_name\"\\s*:\\s*\"Counter\"": "the code that does the task",
+        "\"type\"\\s*:\\s*\"durable-object\"": "the code that does the task",
+        "\"storage\"\\s*:\\s*\"sqlite\"": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-73-do-single-threaded",
+      "language": "js",
+      "chapter": "Cloudflare · Durable Objects",
+      "title": "Reason about the single thread",
+      "xp": 35,
+      "brief": "One object handles its events one at a time, so a counter is safe without a lock. Write a method `increment` that reads the count, adds one and writes it back.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Reason about the single thread\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "increment"
+      ],
+      "mustMatch": [
+        "async\\s+increment\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "increment": "the word increment",
+        "async\\s+increment\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-74-do-alarm",
+      "language": "js",
+      "chapter": "Cloudflare · Durable Objects",
+      "title": "Set an alarm",
+      "xp": 35,
+      "brief": "An alarm fires once at a time. Write a method that schedules an alarm for one hour from now with `setAlarm`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Set an alarm\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "setAlarm"
+      ],
+      "mustMatch": [
+        "this\\.ctx\\.storage\\.setAlarm\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "setAlarm": "the word setAlarm",
+        "this\\.ctx\\.storage\\.setAlarm\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-75-cache-control",
+      "language": "js",
+      "chapter": "Cloudflare · CDN & caching",
+      "title": "Set the cache header",
+      "xp": 25,
+      "brief": "A response tells the edge how long it may be kept. Write a handler that returns a Response with the header `cache-control` set to `public, max-age=3600`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Set the cache header\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "cache-control",
+        "max-age"
+      ],
+      "mustMatch": [
+        "cache-control['\"]?\\s*,\\s*['\"]public,\\s*max-age=3600"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "cache-control": "the word cache-control",
+        "max-age": "the word max-age",
+        "cache-control['\"]?\\s*,\\s*['\"]public,\\s*max-age=3600": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-76-cf-cache-status",
+      "language": "js",
+      "chapter": "Cloudflare · CDN & caching",
+      "title": "Read the cache status",
+      "xp": 30,
+      "brief": "The edge reports what it did in the `cf-cache-status` header. Write a handler that reads the `cf-cache-status` header off the request and returns its value as the body.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Read the cache status\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "cf-cache-status"
+      ],
+      "mustMatch": [
+        "cf-cache-status"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "cf-cache-status": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-77-cache-api",
+      "language": "js",
+      "chapter": "Cloudflare · CDN & caching",
+      "title": "Use the Cache API",
+      "xp": 35,
+      "brief": "A Worker can read and write the edge cache directly. Write a handler that opens the cache with `caches.open` and matches the request against it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Use the Cache API\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "caches",
+        "open",
+        "match"
+      ],
+      "mustMatch": [
+        "caches\\.open\\s*\\(",
+        "cache\\.match\\s*\\("
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "caches": "the word caches",
+        "open": "the word open",
+        "match": "the word match",
+        "caches\\.open\\s*\\(": "the code that does the task",
+        "cache\\.match\\s*\\(": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-78-s-maxage",
+      "language": "js",
+      "chapter": "Cloudflare · CDN & caching",
+      "title": "Set the edge TTL apart from the browser TTL",
+      "xp": 30,
+      "brief": "`s-maxage` sets the shared cache time and leaves the browser time alone. Write a handler that sets the header `cache-control` to `public, max-age=60, s-maxage=3600`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Set the edge TTL apart from the browser TTL\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "s-maxage"
+      ],
+      "mustMatch": [
+        "s-maxage=3600"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "s-maxage": "the word s-maxage",
+        "s-maxage=3600": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-79-stale-while-revalidate",
+      "language": "js",
+      "chapter": "Cloudflare · CDN & caching",
+      "title": "Serve stale while it refreshes",
+      "xp": 35,
+      "brief": "`stale-while-revalidate` lets the edge serve the old copy while it fetches a new one. Write a handler that sets the header `cache-control` to `public, max-age=60, stale-while-revalidate=86400`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Serve stale while it refreshes\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "stale-while-revalidate",
+        "86400"
+      ],
+      "mustMatch": [
+        "stale-while-revalidate=86400"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "86400": "the word 86400",
+        "stale-while-revalidate": "the word stale-while-revalidate",
+        "stale-while-revalidate=86400": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-80-tiered-cache",
+      "language": "js",
+      "chapter": "Cloudflare · CDN & caching",
+      "title": "Turn on the tiered cache",
+      "xp": 30,
+      "brief": "The tiered cache is switched on with an API call to the zone. Write the request that turns it on with `PATCH /zones/<zone_id>/argo/tiered_caching` and the body `{\"value\":\"on\"}`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Turn on the tiered cache\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "tiered_caching",
+        "on"
+      ],
+      "mustMatch": [
+        "PATCH",
+        "/zones/\\$\\{?ZONE_ID\\}?/argo/tiered_caching",
+        "\"value\"\\s*:\\s*\"on\""
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "tiered_caching": "the word tiered_caching",
+        "on": "the word on",
+        "PATCH": "the code that does the task",
+        "/zones/\\$\\{?ZONE_ID\\}?/argo/tiered_caching": "the code that does the task",
+        "\"value\"\\s*:\\s*\"on\"": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-81-cache-rules",
+      "language": "js",
+      "chapter": "Cloudflare · CDN & caching",
+      "title": "Write a cache rule",
+      "xp": 35,
+      "brief": "A cache rule replaces the old page rules. Write a cache rule that matches the hostname `example.com` and the path `/static/*`, and sets the cache eligibility to eligible.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write a cache rule\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "cache",
+        "eligibility"
+      ],
+      "mustMatch": [
+        "\"eligible_for_cache\"\\s*:\\s*true",
+        "/static/\\*"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "cache": "the word cache",
+        "eligibility": "the word eligibility",
+        "\"eligible_for_cache\"\\s*:\\s*true": "the code that does the task",
+        "/static/\\*": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-82-cache-bypass",
+      "language": "js",
+      "chapter": "Cloudflare · CDN & caching",
+      "title": "Bypass the cache for one path",
+      "xp": 30,
+      "brief": "Some paths must never be cached. Write a cache rule for the path `/account/*` whose cache eligibility is bypass.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Bypass the cache for one path\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "bypass",
+        "/account/"
+      ],
+      "mustMatch": [
+        "\"eligible_for_cache\"\\s*:\\s*false",
+        "/account/\\*"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "bypass": "the word bypass",
+        "/account/": "the word /account/",
+        "\"eligible_for_cache\"\\s*:\\s*false": "the code that does the task",
+        "/account/\\*": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-83-early-hints",
+      "language": "js",
+      "chapter": "Cloudflare · CDN & caching",
+      "title": "Send the early hints",
+      "xp": 30,
+      "brief": "Early Hints sends a `103` response with the preloads while the origin is still working. Write a comment line that says Early Hints sends the 103 response.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Send the early hints\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Early Hints",
+        "103"
+      ],
+      "mustMatch": [
+        "103"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "103": "the code that does the task",
+        "Early Hints": "the word Early Hints"
+      }
+    },
+    {
+      "id": "cf-84-compression",
+      "language": "js",
+      "chapter": "Cloudflare · CDN & caching",
+      "title": "Compress at the edge",
+      "xp": 30,
+      "brief": "Cloudflare compresses on delivery and the origin does not have to. Write a comment line that says the origin does not need to compress.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Compress at the edge\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "compress"
+      ],
+      "mustMatch": [
+        "origin\\s+does not need to compress"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "compress": "the word compress",
+        "origin\\s+does not need to compress": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-85-waf-custom-rule",
+      "language": "js",
+      "chapter": "Cloudflare · Edge security",
+      "title": "Write a WAF custom rule",
+      "xp": 35,
+      "brief": "A custom rule matches a request and then acts. Write a rule that matches a request whose path contains `/admin` and whose action is to block the request.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Write a WAF custom rule\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "filter",
+        "action",
+        "block",
+        "/admin"
+      ],
+      "mustMatch": [
+        "\"action\"\\s*:\\s*\"block\"",
+        "\"/admin\""
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "filter": "the word filter",
+        "action": "the word action",
+        "block": "the word block",
+        "/admin": "the word /admin",
+        "\"action\"\\s*:\\s*\"block\"": "the code that does the task",
+        "\"/admin\"": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-86-rate-limit",
+      "language": "js",
+      "chapter": "Cloudflare · Edge security",
+      "title": "Set a rate limit",
+      "xp": 35,
+      "brief": "A rate limiting rule counts the requests that match it. Write a rule that limits the requests to `/api/*` to 100 requests per minute per IP.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Set a rate limit\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ratelimit",
+        "requests_per_period",
+        "period",
+        "mitigation_timeout"
+      ],
+      "mustMatch": [
+        "\"requests_per_period\"\\s*:\\s*100",
+        "\"period\"\\s*:\\s*60",
+        "\"mitigation_timeout\"\\s*:\\s*600"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ratelimit": "the word ratelimit",
+        "requests_per_period": "the word requests_per_period",
+        "period": "the word period",
+        "mitigation_timeout": "the word mitigation_timeout",
+        "\"requests_per_period\"\\s*:\\s*100": "the code that does the task",
+        "\"period\"\\s*:\\s*60": "the code that does the task",
+        "\"mitigation_timeout\"\\s*:\\s*600": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-87-security-headers",
+      "language": "js",
+      "chapter": "Cloudflare · Edge security",
+      "title": "Add the security headers",
+      "xp": 30,
+      "brief": "A Worker can set the headers that tell a browser how to behave. Write a handler that sets the header `x-content-type-options` to `nosniff` and `x-frame-options` to `DENY`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Add the security headers\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "x-content-type-options",
+        "nosniff",
+        "x-frame-options",
+        "DENY"
+      ],
+      "mustMatch": [
+        "x-content-type-options",
+        "nosniff"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "x-content-type-options": "the code that does the task",
+        "nosniff": "the code that does the task",
+        "x-frame-options": "the word x-frame-options",
+        "DENY": "the word DENY"
+      }
+    },
+    {
+      "id": "cf-88-bot-fight-mode",
+      "language": "js",
+      "chapter": "Cloudflare · Edge security",
+      "title": "Turn on the bot fight",
+      "xp": 30,
+      "brief": "Bot Fight Mode is a single switch for the whole domain. Write the API request that turns it on with `PATCH /zones/<zone_id>/bot_management` and the body `{\"fight_mode\":true}`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Turn on the bot fight\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "bot_management",
+        "fight_mode"
+      ],
+      "mustMatch": [
+        "PATCH",
+        "/zones/\\$\\{?ZONE_ID\\}?/bot_management",
+        "\"fight_mode\"\\s*:\\s*true"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "bot_management": "the word bot_management",
+        "fight_mode": "the word fight_mode",
+        "PATCH": "the code that does the task",
+        "/zones/\\$\\{?ZONE_ID\\}?/bot_management": "the code that does the task",
+        "\"fight_mode\"\\s*:\\s*true": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-89-managed-ruleset",
+      "language": "js",
+      "chapter": "Cloudflare · Edge security",
+      "title": "Choose the managed ruleset",
+      "xp": 30,
+      "brief": "The free plan includes only the Free Managed Ruleset, and the higher plans get more. Write a comment line that says the free plan has the Free Managed Ruleset.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Choose the managed ruleset\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Free Managed Ruleset"
+      ],
+      "mustMatch": [
+        "Free Managed Ruleset"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Free Managed Ruleset": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-90-cors",
+      "language": "js",
+      "chapter": "Cloudflare · Edge security",
+      "title": "Answer a cross-origin request",
+      "xp": 30,
+      "brief": "A browser sends a preflight request before a cross-origin call. Write a handler that answers an `OPTIONS` request with the header `access-control-allow-origin` set to `*`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Answer a cross-origin request\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "OPTIONS",
+        "access-control-allow-origin"
+      ],
+      "mustMatch": [
+        "request\\.method\\s*===\\s*['\"]OPTIONS['\"]",
+        "access-control-allow-origin"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "OPTIONS": "the word OPTIONS",
+        "access-control-allow-origin": "the code that does the task",
+        "request\\.method\\s*===\\s*['\"]OPTIONS['\"]": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-91-access-app",
+      "language": "js",
+      "chapter": "Cloudflare · Zero Trust",
+      "title": "Protect an application with Access",
+      "xp": 35,
+      "brief": "An Access application puts an identity check in front of a hostname. Write the API request that creates an Access application for the hostname `admin.example.com`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Protect an application with Access\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "access",
+        "applications",
+        "admin.example.com"
+      ],
+      "mustMatch": [
+        "POST",
+        "/access/apps",
+        "admin\\.example\\.com"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "access": "the word access",
+        "applications": "the word applications",
+        "admin.example.com": "the word admin.example.com",
+        "POST": "the code that does the task",
+        "/access/apps": "the code that does the task",
+        "admin\\.example\\.com": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-92-service-token",
+      "language": "js",
+      "chapter": "Cloudflare · Zero Trust",
+      "title": "Use a service token",
+      "xp": 35,
+      "brief": "A machine calls a protected application with two headers. Write a curl command that calls `https://app.example.com` with the `CF-Access-Client-Id` and `CF-Access-Client-Secret` headers.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Use a service token\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "CF-Access-Client-Id",
+        "CF-Access-Client-Secret",
+        "curl"
+      ],
+      "mustMatch": [
+        "-H\\s+[\"']CF-Access-Client-Id",
+        "-H\\s+[\"']CF-Access-Client-Secret"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "CF-Access-Client-Id": "the word CF-Access-Client-Id",
+        "CF-Access-Client-Secret": "the word CF-Access-Client-Secret",
+        "curl": "the word curl",
+        "-H\\s+[\"']CF-Access-Client-Id": "the code that does the task",
+        "-H\\s+[\"']CF-Access-Client-Secret": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-93-service-auth-policy",
+      "language": "js",
+      "chapter": "Cloudflare · Zero Trust",
+      "title": "Authorise the token with a policy",
+      "xp": 40,
+      "brief": "A policy action of Service Auth lets a token through without an identity provider login. Write the Access policy whose action is `service_auth` and whose selector uses the `service_token_tag` selector.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Authorise the token with a policy\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "service_auth",
+        "service_token_tag"
+      ],
+      "mustMatch": [
+        "\"action\"\\s*:\\s*\"service_auth\"",
+        "service_token_tag"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "service_auth": "the word service_auth",
+        "service_token_tag": "the code that does the task",
+        "\"action\"\\s*:\\s*\"service_auth\"": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-94-tunnel",
+      "language": "js",
+      "chapter": "Cloudflare · Zero Trust",
+      "title": "Expose a service with a tunnel",
+      "xp": 35,
+      "brief": "The tunnel connector makes outbound connections, so the origin needs no public address. Write the command that installs the connector and runs it against the tunnel named `my-tunnel`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Expose a service with a tunnel\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "cloudflared",
+        "tunnel",
+        "run",
+        "my-tunnel"
+      ],
+      "mustMatch": [
+        "cloudflared\\s+tunnel\\s+run\\s+my-tunnel"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "cloudflared": "the word cloudflared",
+        "tunnel": "the word tunnel",
+        "run": "the word run",
+        "my-tunnel": "the word my-tunnel",
+        "cloudflared\\s+tunnel\\s+run\\s+my-tunnel": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-95-tunnel-ingress",
+      "language": "js",
+      "chapter": "Cloudflare · Zero Trust",
+      "title": "Route the tunnel",
+      "xp": 40,
+      "brief": "The tunnel config lists the hostname rules and the service each one goes to. Write the `ingress` rule that sends `app.example.com` to the local service `http://localhost:3000`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Route the tunnel\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "ingress",
+        "app.example.com",
+        "http://localhost:3000"
+      ],
+      "mustMatch": [
+        "hostname\\s*:\\s*app\\.example\\.com",
+        "service\\s*:\\s*http://localhost:3000"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "ingress": "the word ingress",
+        "app.example.com": "the word app.example.com",
+        "http://localhost:3000": "the word http://localhost:3000",
+        "hostname\\s*:\\s*app\\.example\\.com": "the code that does the task",
+        "service\\s*:\\s*http://localhost:3000": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-96-gateway-dns-policy",
+      "language": "js",
+      "chapter": "Cloudflare · Zero Trust",
+      "title": "Block a domain at the resolver",
+      "xp": 35,
+      "brief": "A DNS policy stops a domain before it is ever resolved. Write the policy action that blocks the domain `malware.test` with the action `block`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Block a domain at the resolver\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "dns",
+        "malware.test",
+        "block"
+      ],
+      "mustMatch": [
+        "\"action\"\\s*:\\s*\"block\"",
+        "malware\\.test"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "dns": "the word dns",
+        "malware.test": "the word malware.test",
+        "block": "the word block",
+        "\"action\"\\s*:\\s*\"block\"": "the code that does the task",
+        "malware\\.test": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-97-warp-policy",
+      "language": "js",
+      "chapter": "Cloudflare · Zero Trust",
+      "title": "Route the devices through WARP",
+      "xp": 35,
+      "brief": "The One Client routes device traffic through Cloudflare. Write the device enrollment policy that turns the One Client on for the group `engineering`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Route the devices through WARP\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "warp",
+        "engineering"
+      ],
+      "mustMatch": [
+        "warp",
+        "engineering"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "warp": "the code that does the task",
+        "engineering": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-98-tunnel-authenticated-pulls",
+      "language": "js",
+      "chapter": "Cloudflare · Zero Trust",
+      "title": "Know when origin pulls do not apply",
+      "xp": 35,
+      "brief": "Authenticated Origin Pulls has no effect on a tunnel hostname, because there is no inbound listener to authenticate against. Write a comment line that says Authenticated Origin Pulls has no effect for Tunnel.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Know when origin pulls do not apply\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "Authenticated Origin Pulls"
+      ],
+      "mustMatch": [
+        "Authenticated Origin Pulls"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "Authenticated Origin Pulls": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-99-proxied-record",
+      "language": "js",
+      "chapter": "Cloudflare · DNS & the zone",
+      "title": "Point a record at Cloudflare",
+      "xp": 30,
+      "brief": "A proxied record returns the Cloudflare addresses and hides the origin. Write the DNS record that points `www.example.com` at the origin `203.0.113.10` and turns the proxy on.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Point a record at Cloudflare\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "www.example.com",
+        "203.0.113.10",
+        "proxied",
+        "true"
+      ],
+      "mustMatch": [
+        "\"name\"\\s*:\\s*\"www\\.example\\.com\"",
+        "\"content\"\\s*:\\s*\"203\\.0\\.113\\.10\"",
+        "\"proxied\"\\s*:\\s*true"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "www.example.com": "the word www.example.com",
+        "203.0.113.10": "the word 203.0.113.10",
+        "proxied": "the word proxied",
+        "true": "the word true",
+        "\"name\"\\s*:\\s*\"www\\.example\\.com\"": "the code that does the task",
+        "\"content\"\\s*:\\s*\"203\\.0\\.113\\.10\"": "the code that does the task",
+        "\"proxied\"\\s*:\\s*true": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-100-dns-only-record",
+      "language": "js",
+      "chapter": "Cloudflare · DNS & the zone",
+      "title": "Leave a record unproxied",
+      "xp": 30,
+      "brief": "A DNS-only record returns the real address of the origin. Write the DNS record that points `mail.example.com` at `203.0.113.20` and turns the proxy off.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Leave a record unproxied\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "mail.example.com",
+        "203.0.113.20",
+        "proxied",
+        "false"
+      ],
+      "mustMatch": [
+        "\"name\"\\s*:\\s*\"mail\\.example\\.com\"",
+        "\"proxied\"\\s*:\\s*false"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "mail.example.com": "the word mail.example.com",
+        "203.0.113.20": "the word 203.0.113.20",
+        "proxied": "the word proxied",
+        "false": "the word false",
+        "\"name\"\\s*:\\s*\"mail\\.example\\.com\"": "the code that does the task",
+        "\"proxied\"\\s*:\\s*false": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-101-dns-list",
+      "language": "js",
+      "chapter": "Cloudflare · DNS & the zone",
+      "title": "List the records",
+      "xp": 30,
+      "brief": "The DNS records of a zone are read with a GET on the zone. Write the request that lists them.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// List the records\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "zones",
+        "dns_records",
+        "GET"
+      ],
+      "mustMatch": [
+        "GET",
+        "/zones/\\$\\{?ZONE_ID\\}?/dns_records"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "zones": "the word zones",
+        "dns_records": "the word dns_records",
+        "GET": "the code that does the task",
+        "/zones/\\$\\{?ZONE_ID\\}?/dns_records": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-102-dns-create",
+      "language": "js",
+      "chapter": "Cloudflare · DNS & the zone",
+      "title": "Add a record",
+      "xp": 30,
+      "brief": "A record is added with a POST that carries the type, the name, the content and the proxy flag. Write the request that adds an `A` record for `api` pointing at `203.0.113.30`, proxied.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Add a record\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "dns_records",
+        "POST",
+        "A",
+        "api",
+        "203.0.113.30"
+      ],
+      "mustMatch": [
+        "POST",
+        "/zones/\\$\\{?ZONE_ID\\}?/dns_records",
+        "\"type\"\\s*:\\s*\"A\"",
+        "\"proxied\"\\s*:\\s*true"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "dns_records": "the word dns_records",
+        "POST": "the code that does the task",
+        "A": "the word A",
+        "api": "the word api",
+        "203.0.113.30": "the word 203.0.113.30",
+        "/zones/\\$\\{?ZONE_ID\\}?/dns_records": "the code that does the task",
+        "\"type\"\\s*:\\s*\"A\"": "the code that does the task",
+        "\"proxied\"\\s*:\\s*true": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-103-zone-id",
+      "language": "js",
+      "chapter": "Cloudflare · DNS & the zone",
+      "title": "Use the zone id, not the account id",
+      "xp": 30,
+      "brief": "The zone id and the account id are not the same, and using the wrong one gives an authentication error. Write the request that lists the zones of the account so the zone id can be found.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Use the zone id, not the account id\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "zones",
+        "GET"
+      ],
+      "mustMatch": [
+        "GET",
+        "/zones"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "zones": "the word zones",
+        "GET": "the code that does the task",
+        "/zones": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-104-custom-domain-worker",
+      "language": "js",
+      "chapter": "Cloudflare · DNS & the zone",
+      "title": "Give the Worker a domain",
+      "xp": 30,
+      "brief": "A Worker route sends a hostname and a path pattern to the Worker. Write the route that sends `api.example.com/api/*` to the Worker named `my-api`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Give the Worker a domain\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "pattern",
+        "api.example.com/api/*",
+        "my-api"
+      ],
+      "mustMatch": [
+        "\"pattern\"\\s*:\\s*\"api\\.example\\.com/api/\\*\"",
+        "\"script\"\\s*:\\s*\"my-api\""
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "pattern": "the word pattern",
+        "api.example.com/api/*": "the word api.example.com/api/*",
+        "my-api": "the word my-api",
+        "\"pattern\"\\s*:\\s*\"api\\.example\\.com/api/\\*\"": "the code that does the task",
+        "\"script\"\\s*:\\s*\"my-api\"": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-105-page-rules-deprecated",
+      "language": "js",
+      "chapter": "Cloudflare · CDN & caching",
+      "title": "Know that page rules are deprecated",
+      "xp": 30,
+      "brief": "Page Rules still work but they are deprecated in favour of the modern rules. Write a comment line that says page rules are deprecated.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Know that page rules are deprecated\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "page rules",
+        "deprecated"
+      ],
+      "mustMatch": [
+        "page rules are deprecated"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "page rules": "the word page rules",
+        "deprecated": "the word deprecated",
+        "page rules are deprecated": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-106-ci-deploy",
+      "language": "js",
+      "chapter": "Cloudflare · Shipping it",
+      "title": "Deploy from the pipeline",
+      "xp": 35,
+      "brief": "The deploy needs the account id and the API token in the environment. Write the pipeline step that runs `wrangler deploy` with the account id and the token set as the environment variables.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Deploy from the pipeline\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "deploy",
+        "CLOUDFLARE_ACCOUNT_ID",
+        "CLOUDFLARE_API_TOKEN"
+      ],
+      "mustMatch": [
+        "CLOUDFLARE_ACCOUNT_ID",
+        "CLOUDFLARE_API_TOKEN",
+        "wrangler\\s+deploy"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "deploy": "the word deploy",
+        "CLOUDFLARE_ACCOUNT_ID": "the code that does the task",
+        "CLOUDFLARE_API_TOKEN": "the code that does the task",
+        "wrangler\\s+deploy": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-107-gitignore",
+      "language": "js",
+      "chapter": "Cloudflare · Shipping it",
+      "title": "Keep the token out of the repository",
+      "xp": 25,
+      "brief": "The token is an environment variable and it must never be committed. Write the `.gitignore` entry that keeps a `.env` file out of the repository.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Keep the token out of the repository\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        ".env"
+      ],
+      "mustMatch": [
+        "^\\.env"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        ".env": "the word .env",
+        "^\\.env": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-108-secrets-in-ci",
+      "language": "js",
+      "chapter": "Cloudflare · Shipping it",
+      "title": "Hold the token in the pipeline secret store",
+      "xp": 30,
+      "brief": "The pipeline reads the token from its own secret store. Write the pipeline step that sets `CLOUDFLARE_API_TOKEN` from the secret named `CLOUDFLARE_API_TOKEN`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Hold the token in the pipeline secret store\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "secrets",
+        "CLOUDFLARE_API_TOKEN"
+      ],
+      "mustMatch": [
+        "secrets\\.CLOUDFLARE_API_TOKEN"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "secrets": "the word secrets",
+        "CLOUDFLARE_API_TOKEN": "the word CLOUDFLARE_API_TOKEN",
+        "secrets\\.CLOUDFLARE_API_TOKEN": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-109-rollback",
+      "language": "js",
+      "chapter": "Cloudflare · Shipping it",
+      "title": "Roll the deploy back",
+      "xp": 35,
+      "brief": "A version can be deployed with a share of the traffic, which makes a rollback a traffic change rather than a rebuild. Write the command that deploys a version with the id `abc123` at ten percent of the traffic.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Roll the deploy back\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "versions",
+        "deploy",
+        "version-id",
+        "percentage"
+      ],
+      "mustMatch": [
+        "versions\\s+deploy",
+        "--version-id\\s+abc123",
+        "--percentage\\s+10"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "versions": "the word versions",
+        "deploy": "the word deploy",
+        "version-id": "the word version-id",
+        "percentage": "the word percentage",
+        "versions\\s+deploy": "the code that does the task",
+        "--version-id\\s+abc123": "the code that does the task",
+        "--percentage\\s+10": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-110-preview-deploy",
+      "language": "js",
+      "chapter": "Cloudflare · Shipping it",
+      "title": "Open a preview deploy",
+      "xp": 35,
+      "brief": "A preview deploy goes to a separate address so it can be checked before the production one. Write the command that deploys to the `preview` environment.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Open a preview deploy\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "wrangler",
+        "deploy",
+        "--env",
+        "preview"
+      ],
+      "mustMatch": [
+        "--env\\s+preview"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "wrangler": "the word wrangler",
+        "deploy": "the word deploy",
+        "--env": "the word --env",
+        "preview": "the word preview",
+        "--env\\s+preview": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-111-logpush",
+      "language": "js",
+      "chapter": "Cloudflare · Shipping it",
+      "title": "Ship the logs off the edge",
+      "xp": 35,
+      "brief": "Logpush sends the request logs to a bucket so they can be kept and searched. Write the request that enables it for the zone with the destination `r2://logs`.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Ship the logs off the edge\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "logpush",
+        "r2://logs"
+      ],
+      "mustMatch": [
+        "logpush",
+        "r2://logs"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "logpush": "the code that does the task",
+        "r2://logs": "the code that does the task"
+      }
+    },
+    {
+      "id": "cf-112-healthcheck",
+      "language": "js",
+      "chapter": "Cloudflare · Shipping it",
+      "title": "Add a health check route",
+      "xp": 30,
+      "brief": "A health check tells the load balancer the service is alive. Write a handler that answers the path `/health` with the body \"ok\" and the status 200.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "// Add a health check route\n// Write the code that completes this exercise.\n\n"
+      },
+      "mustContain": [
+        "/health",
+        "ok"
+      ],
+      "mustMatch": [
+        "pathname\\s*===\\s*['\"]/health['\"]",
+        "status\\s*:\\s*200"
+      ],
+      "mustNotMatch": [],
+      "requirements": [],
+      "values": [],
+      "calls": [],
+      "says": {
+        "/health": "the word /health",
+        "ok": "the word ok",
+        "pathname\\s*===\\s*['\"]/health['\"]": "the code that does the task",
+        "status\\s*:\\s*200": "the code that does the task"
+      }
+    }
+  ]
+}

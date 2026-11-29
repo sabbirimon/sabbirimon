@@ -47,7 +47,8 @@ export const TRACK_CURRICULUM = {
   'systems-c': './data/lab-track-systems-c.json',
   frontend: './data/lab-track-frontend.json',
   tooling: './data/lab-track-tooling.json',
-  linux: './data/lab-track-linux.json'
+  linux: './data/lab-track-linux.json',
+  cloudflare: './data/lab-track-cloudflare.json'
 };
 
 /** The key used to remember which imported courses have been loaded. */
@@ -386,8 +387,16 @@ export function toExercise(entry) {
   // The three web languages have their own checker, which reads tags,
   // properties and APIs. Every other language uses the language-agnostic
   // checker, which reads `mustContain`, `mustMatch` and `mustNotMatch`.
+  //
+  // `js` is the ambiguous one. In the Code Lab it is the JavaScript tab
+  // of an HTML exercise, checked by the web rules. In a track that
+  // teaches JavaScript on its own — the Cloudflare track writes Workers
+  // in it — the exercise carries the language rules instead. So the
+  // checker is chosen by which rules the exercise actually has, not by
+  // the name of the language alone.
   const language = typeof entry.language === 'string' && entry.language ? entry.language : 'html';
-  const usesWebRules = language === 'html' || language === 'css' || language === 'js';
+  const hasLanguageRules = Array.isArray(entry?.mustContain) && entry.mustContain.length > 0;
+  const usesWebRules = (language === 'html' || language === 'css' || language === 'js') && !hasLanguageRules;
   return {
     id: entry.id,
     language,

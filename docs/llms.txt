@@ -110,6 +110,9 @@ Learn git, bash, regex, testing, ci and the developer workflow through 36 exerci
 ### [Linux Lab](https://imon.com.bd/linux.html)
 Learn ubuntu, the shell, permissions, packages, services and the open source workflow through 128 exercises in 10 chapters: Linux · The shell; Linux · The shell in earnest; Linux · Processes and services; Linux · Staying safe; Linux · What Linux is; Linux · Files and permissions; Linux · Users and groups; Linux · Packages; Linux · Networking; Linux · Storage. The course data lives in `docs/data/lab-track-linux.json` and the study material in `docs/linux-chapters.js`. A practical exam paper for the track is at https://imon.com.bd/exams/?track=linux. The course quiz is at https://imon.com.bd/linux.html#course-quiz.
 
+### [Cloudflare Lab](https://imon.com.bd/cloudflare.html)
+Learn workers, wrangler, kv, d1, r2, durable objects, caching, zero trust and dns through 112 exercises in 12 chapters: Cloudflare · Workers; Cloudflare · Configuration; Cloudflare · Wrangler; Cloudflare · Workers KV; Cloudflare · D1; Cloudflare · R2; Cloudflare · Durable Objects; Cloudflare · CDN & caching; Cloudflare · Edge security; Cloudflare · Zero Trust; Cloudflare · DNS & the zone; Cloudflare · Shipping it. A practical exam paper for the track is at https://imon.com.bd/exams/?track=cloudflare. The course quiz is at https://imon.com.bd/cloudflare.html#course-quiz.
+
 <!-- TRACKS:END -->
 
 ### [Gridworks](https://imon.com.bd/gridworks/)

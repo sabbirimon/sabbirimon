@@ -275,6 +275,18 @@ export const TRACKS = [
     exam: 'linux',
     accent: 'amber',
     summary: 'The Linux path. The shell, the filesystem, permissions, packages, systemd, networking on the command line and keeping a server safe.'
+  },
+  {
+    id: 'cloudflare',
+    editor: 'worker.js',
+    title: 'Cloudflare Lab',
+    subject: 'Workers, Wrangler, KV, D1, R2, Durable Objects, caching, Zero Trust and DNS',
+    lab: 'cloudflare.html',
+    chapters: 'cloudflare-chapters.js',
+    quiz: 'cloudflare',
+    exam: 'cloudflare',
+    accent: 'amber',
+    summary: 'The edge bench. Run code on the edge, keep state in the products that own it, cache properly, secure the zone and ship it from a pipeline.'
   }
 ];
 

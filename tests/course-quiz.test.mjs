@@ -69,8 +69,24 @@ function splitOptions(list) {
 
 const banks = parseBanks(source);
 
+/**
+ * The quiz keys the track registry asks for.
+ *
+ * The registry is the one place that says which tracks exist, so the
+ * banks are checked against it rather than against a list written out
+ * here. A new track has to bring its bank with it, and this test is
+ * what says so.
+ */
+const registry = readFileSync(join(docs, 'lab-tracks.js'), 'utf8');
+const wantedBanks = [...registry.matchAll(/quiz:\s*'([^']+)'/g)].map(match => match[1]);
+
 test('the course banks are present', () => {
-  assert.deepEqual(Object.keys(banks).sort(), ['ai', 'ai-engineering', 'c', 'circuits', 'code', 'devops', 'django', 'frontend', 'java', 'linux', 'mobile', 'networking', 'node', 'php', 'python', 'react', 'sql', 'support', 'systems', 'tooling', 'typescript']);
+  assert.deepEqual(Object.keys(banks).sort(), wantedBanks.slice().sort());
+});
+
+test('every track in the registry has a quiz bank', () => {
+  const missing = wantedBanks.filter(name => !banks[name]);
+  assert.deepEqual(missing, [], 'these tracks have no quiz bank');
 });
 
 test('no bank is defined twice', () => {

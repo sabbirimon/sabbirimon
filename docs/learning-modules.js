@@ -124,6 +124,11 @@ const trackModules = {
     ['The MLOps pipeline', ['MLOps', 'MLOps · Airflow Labs', 'MLOps · Data Engineering'], ['MLOps · Docker For MlOps', 'MLOps · Docker and Containerization'], ['MLOps · MLOps Deployment Strategies', 'MLOps · MLflow Labs', 'LLMOps']],
     ['Retrieval and the Claude API', ['Embeddings', 'Claude'], ['Claude Code', 'Claude architecture']],
     ['Agents', ['Agents']]
+  ],
+  cloudflare: [
+    ['The edge runtime', ['Cloudflare · Workers', 'Cloudflare · Configuration'], ['Cloudflare · Wrangler']],
+    ['State on the edge', ['Cloudflare · Workers KV', 'Cloudflare · D1'], ['Cloudflare · R2', 'Cloudflare · Durable Objects']],
+    ['Serving and securing', ['Cloudflare · CDN & caching', 'Cloudflare · DNS & the zone'], ['Cloudflare · Edge security', 'Cloudflare · Zero Trust', 'Cloudflare · Shipping it']]
   ]
 };
 

@@ -8,8 +8,10 @@
  * registry as courses were added. Now it is built from the registry, so
  * it always lists every course there is.
  *
- * The run is idempotent: a page that already has the switcher is left
- * alone.
+ * The run is idempotent: a page whose switcher is already the one the
+ * registry asks for is left alone, and a page whose switcher has fallen
+ * behind is brought up to date. That matters when a course is added,
+ * because every other page then has a link missing.
  */
 
 import fs from 'node:fs';
@@ -27,7 +29,6 @@ for (const track of TRACKS) {
     continue;
   }
   let html = fs.readFileSync(file, 'utf8');
-  if (html.includes('data-track-switch')) continue;
 
   // The old switcher is a nav with the same class. It is replaced
   // whole, because the links are what has gone stale.
@@ -36,7 +37,10 @@ for (const track of TRACKS) {
     console.log('no switcher in ' + track.lab);
     continue;
   }
-  html = html.replace(match[0], switcher(track));
+  const wanted = switcher(track);
+  if (match[0] === wanted) continue;
+
+  html = html.replace(match[0], wanted);
   fs.writeFileSync(file, html);
   changed += 1;
   console.log('set the switcher on ' + track.lab);
