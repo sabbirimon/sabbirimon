@@ -105,6 +105,11 @@ const trackFiles = () => {
   files.add('library.html');
   files.add('library.js');
 
+  // The page that catches the old AI engineering address. The course
+  // was split into two, and a bookmark still carries the old name, so
+  // the page that redirects a reader has to be reachable offline too.
+  files.add('ai-engineering.html');
+
   // The search over the course material. The page, its script, its
   // styles and the index it reads. The index is a megabyte, but it is
   // the one file that makes every chapter on the site findable.

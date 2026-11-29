@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030719">
+<title>The AI engineering course has moved · IMON.world</title>
+<meta name="description" content="The AI engineering course is now two courses: ML Engineering for training a model and the MLOps pipeline, and LLM Engineering for the Claude API, retrieval and agent loops.">
+<meta name="author" content="Sabbir Hassan Imon">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://imon.com.bd/ml-engineering.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="wordmark.css">
+<link rel="stylesheet" href="privacy.css">
+</head>
+<body class="privacy-page">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<main class="privacy-shell" id="main">
+<div class="privacy-head">
+<p class="privacy-kicker"><span aria-hidden="true">✦</span> IMON.WORLD · COURSE MOVED</p>
+<h1>The AI engineering course is now two courses</h1>
+<p>The one course had grown to cover two different jobs, so it was split. Everything that was in it is still here, in the course it belongs to.</p>
+</div>
+
+<section class="privacy-summary" aria-labelledby="where-title">
+<h2 id="where-title">Where to go</h2>
+<ul class="privacy-list">
+<li><strong><a href="ml-engineering.html">ML Engineering</a></strong> — tensors, autodiff, fine-tuning with LoRA, and the MLOps pipeline that trains and deploys a model. 115 exercises across 9 chapters.</li>
+<li><strong><a href="llm-engineering.html">LLM Engineering</a></strong> — the Claude API, embeddings, retrieval, and agent loops that terminate. 96 exercises across 6 chapters.</li>
+</ul>
+</section>
+
+<section class="privacy-section" aria-labelledby="else-title">
+<h2 id="else-title">Looking for something else</h2>
+<ul class="privacy-list">
+<li><a href="courses.html">The course catalog</a> — every course on the site.</li>
+<li><a href="syllabus.html">Course syllabi</a> — the plan for each course, module by module.</li>
+</ul>
+<a class="privacy-back" href="ml-engineering.html">Go to ML Engineering →</a>
+</section>
+
+<div class="privacy-footer">
+<p>This page redirects you to the course that now holds what you were reading. If you were in the middle of an exercise, it carries you across with that exercise still open.</p>
+</div>
+</main>
+
+<script>
+/*
+ * The exercise that was open follows the reader.
+ *
+ * The AI engineering track became two, and the exercises were divided
+ * between them. A bookmark or a shared link carries the exercise ID in
+ * the query string, and the same ID belongs to one of the two new
+ * courses, so the reader lands on the page that still has it.
+ */
+(function () {
+  var exercise = new URLSearchParams(location.search).get('exercise');
+  var owners = ['ml-engineering', 'llm-engineering'];
+  var fallback = 'ml-engineering.html';
+
+  /*
+   * Without an exercise there is nothing to look up, so the reader goes
+   * straight to the training bench.
+   */
+  if (!exercise) {
+    location.replace(fallback);
+    return;
+  }
+
+  /*
+   * The list is read from the course index rather than hard-coded, so
+   * the split stays correct when the tracks change again.
+   */
+  fetch('data/course-index.json')
+    .then(function (response) { return response.json(); })
+    .then(function (index) {
+      for (var i = 0; i < index.courses.length; i++) {
+        var course = index.courses[i];
+        if (owners.indexOf(course.id) === -1) continue;
+        for (var j = 0; j < course.exercises.length; j++) {
+          if (course.exercises[j].id !== exercise) continue;
+          var page = course.url.replace(/^https:\/\/imon\.com\.bd\//, '');
+          location.replace(page + '?exercise=' + encodeURIComponent(exercise));
+          return;
+        }
+      }
+      /* The exercise is in neither course, so the training bench it is. */
+      location.replace(fallback);
+    })
+    .catch(function () {
+      location.replace(fallback);
+    });
+})();
+</script>
+</body>
+</html>
