@@ -15,9 +15,10 @@
  */
 
 import { loadTrackCurriculum } from './lab-curriculum.js';
-import { registerChapters, initLabLearn } from './lab-chapters.js';
+import { registerChapters, initLabLearn, chapterMaterial } from './lab-chapters.js';
 import { initLabFeedback, buildTrackFeedback } from './lab-feedback.js';
 import { initLabReward } from './lab-reward.js';
+import { initLabConsole, initLabChecklist, initLabObjective, evaluateChecklist } from './lab-environment.js';
 import { trackById } from './lab-tracks.js';
 import { TRACK_PROGRESS_KEY, draftKey } from './progress-store.js';
 import { blueprintLabel, chapterBlueprintFor } from './networking-blueprint.js';
@@ -289,6 +290,20 @@ export async function initTrackLab(root = document, options = {}) {
   const reward = initLabReward(root$);
 
   /*
+   * The lab environment.
+   *
+   * Three panels turn the workbench from a form into a lab: the task
+   * checklist, which says what the exercise is asking for and ticks
+   * off as the answer satisfies it; the console, which keeps the
+   * history of every attempt rather than replacing it; and the
+   * objective panel, which says where the learner is in the course.
+   */
+  const consolePanel = initLabConsole(root$);
+  const checklistPanel = initLabChecklist(root$);
+  const objectivePanel = initLabObjective(root$);
+  const clearButton = root$.querySelector('[data-lab-clear]');
+
+  /*
    * The code window is drawn to look like a Ghostty terminal: a title bar,
    * a file list down the left, a line-number gutter, syntax highlighting
    * and a prompt line at the bottom.
@@ -344,6 +359,30 @@ export async function initTrackLab(root = document, options = {}) {
     const credit = creditFor(exercise, fileSource, fileLicense);
     creditLabel.textContent = credit;
     creditLabel.hidden = !credit;
+  }
+
+  /** What the chapter the exercise is in is for, in one sentence. */
+  function chapterGoal(chapter) {
+    try {
+      return chapterMaterial(chapter)?.goal || '';
+    } catch {
+      return '';
+    }
+  }
+
+  /*
+   * The task checklist.
+   *
+   * The checklist is the exercise's own requirement list, ticked off
+   * against the answer as it stands. It is redrawn on every keystroke,
+   * because a learner who has just written the missing line should see
+   * the tick appear without having to press anything.
+   */
+  function refreshChecklist() {
+    if (!checklistPanel || !state.exercise) return null;
+    const requirements = evaluateChecklist(state.exercise, editor?.value || '');
+    checklistPanel.draw(requirements);
+    return requirements;
   }
 
   /*
@@ -655,6 +694,26 @@ export async function initTrackLab(root = document, options = {}) {
     setCredit(exercise);
     drawSyllabus?.(exercise.chapter);
 
+    /*
+     * The objective panel and the task checklist.
+     *
+     * The panel says where the learner is; the checklist says what the
+     * exercise is asking for. Both are drawn from the exercise itself,
+     * so neither can drift from the checker.
+     */
+    objectivePanel?.draw({
+      module: track?.name || track?.title || '',
+      chapter: exercise.chapter,
+      xp: Number.isFinite(exercise.xp) ? exercise.xp : 0,
+      goal: chapterGoal?.(exercise.chapter) || '',
+      objective: objectiveLabel(trackId, exercise.id)
+    });
+    checklistPanel?.show();
+    refreshChecklist();
+    // The console is the history of this exercise, so it starts empty
+    // when the exercise changes.
+    consolePanel?.clear();
+
     // A module the reader has not unlocked is not shown at all. The
     // panel says what a membership is for and where to sign in.
     const locked = access && !chapterOpen(exercise.chapter);
@@ -836,6 +895,29 @@ export async function initTrackLab(root = document, options = {}) {
       output.dataset.result = result.ok ? 'correct' : 'incorrect';
       output.textContent = result.ok ? result.message : result.message + (result.hint ? ' — ' + result.hint : '');
     }
+    /*
+     * The console keeps the history.
+     *
+     * Every attempt is a line, so a learner who has tried three things
+     * can see all three and the last one is not simply overwriting the
+     * others. The line says what was missing, which is the thing worth
+     * reading a moment later.
+     */
+    if (consolePanel) {
+      if (result.ok) {
+        consolePanel.push('ok', result.message || 'Correct.');
+      } else {
+        const missing = (refreshChecklist() || [])
+          .filter(requirement => !requirement.done)
+          .map(requirement => requirement.label);
+        consolePanel.push(
+          'error',
+          result.message || 'Not quite yet.',
+          missing.length ? `Still needed: ${missing.join(', ')}` : (result.hint || '')
+        );
+      }
+    }
+    refreshChecklist();
     if (result.ok) {
       feedback?.hide?.();
       return;
@@ -870,10 +952,30 @@ export async function initTrackLab(root = document, options = {}) {
       output.textContent = '';
       delete output.dataset.result;
     }
+    consolePanel?.clear();
+    refreshChecklist();
     editor?.focus();
+  });
+  clearButton?.addEventListener('click', () => {
+    consolePanel?.clear();
   });
   openButton?.addEventListener('click', () => {
     root$.querySelector('dialog.lesson-dialog')?.showModal?.();
+  });
+  /*
+   * The checklist follows the typing.
+   *
+   * The requirement list is the same list the checker uses, so a tick
+   * that appears means the checker will pass that requirement. It is
+   * drawn on a short delay so a fast typist does not redraw the panel
+   * on every keystroke.
+   */
+  let checklistTimer = null;
+  editor?.addEventListener('input', () => {
+    if (checklistTimer) clearTimeout(checklistTimer);
+    checklistTimer = setTimeout(() => {
+      refreshChecklist();
+    }, 180);
   });
   editor?.addEventListener('keydown', event => {
     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {

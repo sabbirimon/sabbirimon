@@ -3257,7 +3257,7 @@
       "starter": {
         "html": "",
         "css": "",
-        "js": "// Know that page rules are deprecated\n// Write the code that completes this exercise.\n\n"
+        "js": "// Write the comment line the brief asks for.\n// Read the brief above for the words to use.\n\n"
       },
       "mustContain": [
         "page rules",

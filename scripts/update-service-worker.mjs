@@ -43,6 +43,12 @@ const trackFiles = () => {
   files.add('track-lab.js');
   files.add('track-lab.html');
 
+  // The module that draws the lab panels — the task checklist, the
+  // console and the objective sidebar. The workbench imports it, so
+  // without it the panels are missing offline and the page is not a
+  // lab any more.
+  files.add('lab-environment.js');
+
   // The shared progress and export modules. Every track page reads the
   // first, and the progress page reads both.
   files.add('progress-store.js');

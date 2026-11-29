@@ -3270,7 +3270,7 @@
       "says": {
         "<script>": "<script>",
         "var\\s+username\\s+=\\s+\"USER_INPUT\";": "var username = \"USER_INPUT\";",
-        "document\\.write\\(\"Hello,\\s+\"\\s+\\+\\s+username\\);": "document\\.write\\(\"Hello, \" \\+ username\\);"
+        "document\\.write\\(\"Hello,\\s+\"\\s+\\+\\s+username\\);": "a document.write call that prints Hello and the username"
       },
       "title": "Reflected XSS in a JavaScript string with HTML encoding"
     },
@@ -4854,7 +4854,7 @@
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Print the blueprint for the date in exam_date.\n# v1.1 up to and including 2027-02-02, v2.0 from 2027-02-03.\n\nexam_date = \"2027-02-03\"\n\n"
+        "js": "# Print the blueprint for the date in exam_date.\n# The last v1.1 exam can be sat on February 2, 2027.\n# The first v2.0 exam is on February 3, 2027.\n# Write the comparison and print v1.1 or v2.0.\n\nexam_date = \"2026-09-15\"\n\n"
       },
       "mustContain": [
         "2027-02-02",

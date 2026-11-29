@@ -14,7 +14,7 @@
  * The value is stamped by the deployment workflow, and it is the same
  * string the offline cache is named with.
  */
-export const BUILD_VERSION = 'imon-world-art-v32';
+export const BUILD_VERSION = 'imon-world-art-v33';
 
 /**
  * The address of a module, with the version on it.

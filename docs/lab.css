@@ -416,6 +416,246 @@
   border: 2px solid var(--lab-rim);
 }
 
+/* The objective panel: where the learner is in the course.
+   It sits at the top of the lesson column, above the brief, because
+   the brief is about this exercise and the panel is about the course. */
+.lab-objective {
+  background: var(--lab-panel);
+  border: 2px solid var(--lab-rim);
+  border-left: 3px solid var(--lab-blue);
+  padding: 14px 16px 15px;
+  margin: 0 0 22px;
+}
+
+.lab-objective-module {
+  margin: 0 0 6px;
+  font-family: var(--pixel);
+  font-size: 9px;
+  line-height: 1.7;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--lab-blue);
+}
+
+.lab-objective-chapter {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #f8fafc;
+}
+
+.lab-objective-goal {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+.lab-objective-goal:empty {
+  display: none;
+}
+
+.lab-objective-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+/* The exam objective, for the tracks that have one. */
+.lab-objective-badge {
+  font-family: var(--pixel);
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  color: var(--lab-gold);
+  background: #1a1608;
+  border: 2px solid #4a3c0d;
+  padding: 4px 8px;
+}
+
+.lab-objective-badge[hidden] {
+  display: none;
+}
+
+.lab-objective-xp {
+  font-family: var(--pixel);
+  font-size: 9px;
+  line-height: 1.7;
+  letter-spacing: 1px;
+  color: var(--lab-lime);
+}
+
+.lab-objective-xp:empty {
+  display: none;
+}
+
+/* The task list: what the exercise is asking for, ticked off as the
+   answer satisfies each requirement. */
+.lab-checklist {
+  background: var(--lab-panel);
+  border: 2px solid var(--lab-rim);
+  padding: 14px 16px 16px;
+  margin: 0 0 22px;
+}
+
+.lab-checklist[hidden] {
+  display: none;
+}
+
+.lab-checklist-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+}
+
+.lab-checklist-title {
+  margin: 0;
+  font-family: var(--pixel);
+  font-size: 9px;
+  line-height: 1.7;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--lab-gold);
+}
+
+.lab-checklist-summary {
+  margin: 0;
+  font-family: var(--pixel);
+  font-size: 9px;
+  line-height: 1.7;
+  letter-spacing: 1px;
+  color: #94a3b8;
+}
+
+/* The bar that shows how much of the task is done. */
+.lab-checklist-bar {
+  height: 6px;
+  background: #0a0f24;
+  border: 1px solid var(--lab-rim-strong);
+  margin: 0 0 12px;
+  overflow: hidden;
+}
+
+.lab-checklist-bar span {
+  display: block;
+  height: 100%;
+  width: calc(var(--lab-checklist-ratio, 0) * 100%);
+  background: var(--lab-blue);
+  transition: width 220ms ease;
+}
+
+.lab-checklist-bar[data-complete='true'] span {
+  background: var(--lab-lime);
+}
+
+.lab-checklist-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lab-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+/* The box that fills in when the requirement is met. */
+.lab-checklist-box {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  display: grid;
+  place-items: center;
+  font-family: var(--pixel);
+  font-size: 9px;
+  line-height: 1;
+  color: transparent;
+  border: 2px solid var(--lab-rim-strong);
+  background: #0a0f24;
+}
+
+.lab-checklist-item[data-done='true'] .lab-checklist-box {
+  color: #231b07;
+  border-color: var(--lab-lime);
+  background: var(--lab-lime);
+}
+
+.lab-checklist-item[data-done='true'] .lab-checklist-label {
+  color: #94a3b8;
+}
+
+/* The console in the workbench: the history of every attempt. */
+.lab-terminal-inline {
+  border-top: 2px solid var(--lab-rim);
+  margin-top: 0;
+}
+
+.lab-terminal-title {
+  margin: 0;
+  font-family: 'Mulish', 'Segoe UI', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: #cbd5e1;
+}
+
+.lab-terminal-count {
+  margin: 0;
+  font-family: var(--pixel);
+  font-size: 9px;
+  line-height: 1.7;
+  letter-spacing: 1px;
+  color: #64748b;
+}
+
+.lab-terminal-clear {
+  font-family: var(--pixel);
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  color: #94a3b8;
+  background: #0f1530;
+  border: 2px solid var(--lab-rim-strong);
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.lab-terminal-clear:hover {
+  color: #f8fafc;
+  border-color: var(--lab-blue);
+}
+
+/* The extra part of a console line that says what is still missing. */
+.lab-console-detail {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.lab-console-ok {
+  color: var(--lab-lime);
+}
+
+.lab-console-ok .lab-console-mark {
+  color: var(--lab-lime);
+}
+
 .lab-editor {
   display: flex;
   min-width: 0;

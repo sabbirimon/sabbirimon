@@ -58,6 +58,28 @@
         <p class="lab-lead" data-lab-brief></p>
         <p class="lab-source" data-track-source hidden></p>
         <p class="lab-credit" data-track-credit hidden></p>
+
+        <!-- Where you are in the course ------------------------------ -->
+        <div class="lab-objective" data-lab-objective>
+          <p class="lab-objective-module" data-lab-objective-module></p>
+          <p class="lab-objective-chapter" data-lab-objective-chapter></p>
+          <p class="lab-objective-goal" data-lab-objective-goal></p>
+          <p class="lab-objective-row">
+            <span class="lab-objective-badge" data-lab-objective-badge hidden></span>
+            <span class="lab-objective-xp" data-lab-objective-xp></span>
+          </p>
+        </div>
+
+        <!-- The task list ------------------------------------------- -->
+        <section class="lab-checklist" data-lab-checklist aria-labelledby="lab-checklist-title">
+          <div class="lab-checklist-head">
+            <h2 class="lab-checklist-title" id="lab-checklist-title">Task list</h2>
+            <p class="lab-checklist-summary" data-lab-checklist-summary></p>
+          </div>
+          <div class="lab-checklist-bar" data-lab-checklist-bar><span></span></div>
+          <ol class="lab-checklist-list" data-lab-checklist-list></ol>
+        </section>
+
         <nav class="track-switch" aria-label="Learning tracks" data-track-switch="support"><a href="lab.html">Code</a><a href="ai-lab.html">AI</a><a href="ml-engineering.html">ML Engineering</a><a href="llm-engineering.html">LLM Engineering</a><a href="circuits.html">Circuits</a><a href="systems.html">Systems</a><a href="networking.html">Networking</a><a href="support.html" aria-current="page">Device Support</a><a href="sql.html">SQL</a><a href="typescript.html">TypeScript</a><a href="node.html">Node.js</a><a href="react.html">React</a><a href="django.html">Django</a><a href="devops.html">DevOps</a><a href="python.html">Python</a><a href="mobile.html">Mobile</a><a href="php.html">PHP</a><a href="java.html">Java</a><a href="c.html">C & C++</a><a href="frontend.html">Frontend</a><a href="tooling.html">Tooling</a><a href="linux.html">Linux</a><a href="cloudflare.html">Cloudflare</a><a href="data-engineering.html">Data Engineering</a><a href="cloud.html">Cloud</a><a href="kubernetes.html">Kubernetes</a><a href="security.html">Security</a><a href="exams/?track=support">Practical exam →</a></nav>
         <div class="course-lock-host" data-lab-lock hidden></div>
         <details class="study-chapter">
@@ -69,8 +91,8 @@
           <ol class="lab-steps" data-lab-steps-code>
             <li>Read the brief and study the chapter if you need to.</li>
             <li>Write your answer in the editor.</li>
+            <li>Watch the task list tick off as each requirement is met.</li>
             <li>Press <strong>Check answer</strong> when you are ready.</li>
-            <li>A wrong answer tells you what is missing and how to fix it.</li>
           </ol>
         </div>
         <div class="lab-help">
@@ -114,6 +136,22 @@
       <div class="lab-feedback-fix">
         <h3 class="lab-feedback-fix-title">How to fix it</h3>
         <pre class="lab-feedback-code" data-lab-feedback-code><code></code></pre>
+      </div>
+    </div>
+
+    <!-- The console: the history of every attempt -------------------- -->
+    <div class="lab-terminal lab-terminal-inline" data-lab-terminal data-lab-terminal-state="idle">
+      <div class="lab-terminal-head">
+        <h2 class="lab-terminal-title">Console</h2>
+        <p class="lab-terminal-count"><span data-lab-console-count>0</span> attempts</p>
+        <button type="button" class="lab-terminal-clear" data-lab-clear>Clear</button>
+      </div>
+      <div class="lab-terminal-body">
+        <ol class="lab-console" data-lab-console role="log" aria-live="polite" aria-label="Console output"></ol>
+        <div class="lab-terminal-empty" data-lab-terminal-empty>
+          <p class="lab-terminal-empty-title">Nothing here yet</p>
+          <p class="lab-terminal-empty-hint">Press <strong>Check answer</strong> and the console keeps every attempt you make.</p>
+        </div>
       </div>
     </div>
 
