@@ -43,7 +43,7 @@
     "sitemap": "https://imon.com.bd/sitemap.xml",
     "robots": "https://imon.com.bd/robots.txt",
     "courseCount": 22,
-    "exerciseCount": 2222
+    "exerciseCount": 2260
   },
   "entryPoints": [
     {
@@ -283,7 +283,7 @@
     {
       "path": "/data/lab-track-sql.json",
       "format": "application/json",
-      "description": "The SQL Lab course: 23 exercises across 3 chapters, with briefs, requirements and reference answers."
+      "description": "The SQL Lab course: 42 exercises across 10 chapters, with briefs, requirements and reference answers."
     },
     {
       "path": "/data/lab-track-typescript.json",
@@ -318,7 +318,7 @@
     {
       "path": "/data/lab-track-mobile.json",
       "format": "application/json",
-      "description": "The Mobile Lab course: 36 exercises across 5 chapters, with briefs, requirements and reference answers."
+      "description": "The Mobile Lab course: 55 exercises across 12 chapters, with briefs, requirements and reference answers."
     },
     {
       "path": "/data/lab-track-php.json",

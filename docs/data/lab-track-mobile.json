@@ -1391,6 +1391,595 @@
         "const\\s+styles\\s*=": "the code that does the task",
         "style\\s*=\\s*\\{\\s*styles\\.container": "the code that does the task"
       }
+    },
+    {
+      "id": "mobile-37-swift-async-await",
+      "language": "swift",
+      "chapter": "Mobile · Swift concurrency",
+      "xp": 30,
+      "brief": "A slow call has to be marked async, and the place where it waits is marked with await. A function that throws may fail, so the call is guarded, and the answer is decoded from JSON into a model that matches it.\n\nWrite an async function that loads a list of notes over the network and decodes them into a Note model.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Load a list over the network with async and await\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "async",
+        "await",
+        "throws",
+        "URLSession"
+      ],
+      "mustMatch": [
+        "func\\s+\\w+\\([^)]*\\)\\s*async\\s+throws\\s*->",
+        "try\\s+await\\s+URLSession",
+        "JSONDecoder\\(\\)\\.decode"
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "func\\s+\\w+\\([^)]*\\)\\s*async\\s+throws\\s*->": "an async function that throws",
+        "try\\s+await\\s+URLSession": "the awaited network call",
+        "JSONDecoder\\(\\)\\.decode": "the decode of the answer"
+      },
+      "title": "Load a list over the network with async and await",
+      "solution": "struct Note: Decodable {\n    let id: Int\n    let title: String\n}\n\nfunc loadNotes(from url: URL) async throws -> [Note] {\n    let (data, response) = try await URLSession.shared.data(from: url)\n    guard let http = response as? HTTPURLResponse,\n          http.statusCode == 200 else {\n        throw URLError(.badServerResponse)\n    }\n    return try JSONDecoder().decode([Note].self, from: data)\n}"
+    },
+    {
+      "id": "mobile-38-swift-actor",
+      "language": "swift",
+      "chapter": "Mobile · Swift concurrency",
+      "xp": 30,
+      "brief": "An actor is a reference type that only one piece of code may touch at a time, so the data inside it cannot be read while it is being changed. Reaching into an actor from outside is always an await, because you have to wait until the actor is free.\n\nWrite an actor that counts how many times it has been called, and use it from outside.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Guard shared state with an actor\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "actor",
+        "await",
+        "private"
+      ],
+      "mustMatch": [
+        "actor\\s+Counter",
+        "await\\s+counter\\.increment\\(\\)",
+        "func\\s+increment\\(\\)"
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "actor\\s+Counter": "an actor named Counter",
+        "await\\s+counter\\.increment\\(\\)": "the awaited call into the actor",
+        "func\\s+increment\\(\\)": "the method that changes the count"
+      },
+      "title": "Guard shared state with an actor",
+      "solution": "actor Counter {\n    private var value = 0\n\n    func increment() {\n        value += 1\n    }\n\n    func current() -> Int {\n        value\n    }\n}\n\nlet counter = Counter()\nawait counter.increment()\nlet count = await counter.current()"
+    },
+    {
+      "id": "mobile-39-swift-task-group",
+      "language": "swift",
+      "chapter": "Mobile · Swift concurrency",
+      "xp": 35,
+      "brief": "When two slow things are independent, waiting for them one after the other is wasted time. The async let form starts both at once and waits for both together. A task group is the general form and collects the results as they arrive.\n\nWrite the code that loads a user and their posts at the same time.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Run two slow calls at the same time\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "async let",
+        "await"
+      ],
+      "mustMatch": [
+        "async\\s+let\\s+\\w+\\s*=\\s*fetch\\w+\\(\\)",
+        "await\\s*\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)"
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "async\\s+let\\s+\\w+\\s*=\\s*fetch\\w+\\(\\)": "an async let that starts the call",
+        "await\\s*\\(\\s*\\w+\\s*,\\s*\\w+\\s*\\)": "the await of both results together"
+      },
+      "title": "Run two slow calls at the same time",
+      "solution": "async let user = fetchUser()\nasync let posts = fetchPosts()\n\nlet (loadedUser, loadedPosts) = await (user, posts)\n\nprint(loadedUser.name)\nprint(loadedPosts.count)"
+    },
+    {
+      "id": "mobile-40-android-view-model",
+      "language": "kotlin",
+      "chapter": "Mobile · Android architecture",
+      "xp": 30,
+      "brief": "A composable is a function of its state and the framework may call it again at any time, so it must not fetch the data itself. A view model outlives the screen and holds the state as a StateFlow, which the screen collects and redraws when the value changes.\n\nWrite a view model that loads a list of notes into a StateFlow, and the screen that collects it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Hold the data in a view model, not in the screen\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "StateFlow",
+        "MutableStateFlow",
+        "viewModelScope",
+        "collectAsState"
+      ],
+      "mustMatch": [
+        "class\\s+NotesViewModel\\s*:\\s*ViewModel\\(\\)",
+        "_notes\\.value\\s*=\\s*repository\\.fetch\\(\\)",
+        "val\\s+notes\\s+by\\s+viewModel\\.notes\\.collectAsState\\(\\)"
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "class\\s+NotesViewModel\\s*:\\s*ViewModel\\(\\)": "a view model class",
+        "_notes\\.value\\s*=\\s*repository\\.fetch\\(\\)": "the load that sets the state",
+        "val\\s+notes\\s+by\\s+viewModel\\.notes\\.collectAsState\\(\\)": "the screen collecting the state"
+      },
+      "title": "Hold the data in a view model, not in the screen",
+      "solution": "class NotesViewModel : ViewModel() {\n    private val _notes = MutableStateFlow<List<Note>>(emptyList())\n    val notes: StateFlow<List<Note>> = _notes.asStateFlow()\n\n    fun load() {\n        viewModelScope.launch {\n            _notes.value = repository.fetch()\n        }\n    }\n}\n\n@Composable\nfun NotesScreen(viewModel: NotesViewModel = viewModel()) {\n    val notes by viewModel.notes.collectAsState()\n    LazyColumn {\n        items(notes) { note -> Text(note.title) }\n    }\n}"
+    },
+    {
+      "id": "mobile-41-android-repository",
+      "language": "kotlin",
+      "chapter": "Mobile · Android architecture",
+      "xp": 30,
+      "brief": "A repository is the boundary between the app and where the data comes from. The screen and the view model talk to the repository, and the repository decides whether that is a network call, a database or a fake list for the tests. This is the seam that makes the app testable without a server.\n\nWrite the repository interface, the network implementation and the fake the test uses.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Put the data behind a repository interface\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "interface",
+        "suspend",
+        "override"
+      ],
+      "mustMatch": [
+        "interface\\s+NotesRepository",
+        "suspend\\s+fun\\s+fetch\\(\\)",
+        "override\\s+suspend\\s+fun\\s+fetch\\(\\)"
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "interface\\s+NotesRepository": "the repository interface",
+        "suspend\\s+fun\\s+fetch\\(\\)": "the suspend function that fetches",
+        "override\\s+suspend\\s+fun\\s+fetch\\(\\)": "an implementation of it"
+      },
+      "title": "Put the data behind a repository interface",
+      "solution": "interface NotesRepository {\n    suspend fun fetch(): List<Note>\n}\n\nclass NetworkNotesRepository(private val api: NotesApi) : NotesRepository {\n    override suspend fun fetch(): List<Note> = api.getNotes()\n}\n\nclass FakeNotesRepository : NotesRepository {\n    override suspend fun fetch() = listOf(Note(1, \"test\"))\n}"
+    },
+    {
+      "id": "mobile-42-android-navigation",
+      "language": "kotlin",
+      "chapter": "Mobile · Android architecture",
+      "xp": 30,
+      "brief": "The navigation library holds the route stack. A route is a string, a destination is a composable, and a NavHost holds them all. The back stack is the list of screens behind the current one, and it is what the system back button pops.\n\nWrite the NavHost with two destinations, one of which takes an argument in its route.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Move between screens with the navigation library\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "NavHost",
+        "composable",
+        "startDestination"
+      ],
+      "mustMatch": [
+        "NavHost\\(navController,\\s*startDestination\\s*=\\s*\"[^\"]+\"",
+        "composable\\(\"detail/\\{id\\}\"\\)"
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "NavHost\\(navController,\\s*startDestination\\s*=\\s*\"[^\"]+\"": "the NavHost with its first screen",
+        "composable\\(\"detail/\\{id\\}\"\\)": "a destination whose route takes an argument"
+      },
+      "title": "Move between screens with the navigation library",
+      "solution": "NavHost(navController, startDestination = \"notes\") {\n    composable(\"notes\") {\n        NotesScreen(onOpen = { navController.navigate(\"detail/$it\") })\n    }\n    composable(\"detail/{id}\") { entry ->\n        DetailScreen(id = entry.arguments?.getString(\"id\").orEmpty())\n    }\n}"
+    },
+    {
+      "id": "mobile-43-flutter-constraints",
+      "language": "dart",
+      "chapter": "Mobile · Flutter in depth",
+      "xp": 30,
+      "brief": "A row divides the space it is given among its children. A Flexible child may take less than its share, an Expanded child must take all of it, and a Spacer is an Expanded with no child. The flex number is the share, so flex 2 and flex 1 gives two to one.\n\nWrite a row with an icon, a spacer and a text, and a second row with two expanded children in the ratio two to one.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Lay out a row with a spacer and an expanded child\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "Row",
+        "Spacer",
+        "Expanded"
+      ],
+      "mustMatch": [
+        "Expanded\\(flex:\\s*2",
+        "Expanded\\(flex:\\s*1",
+        "const\\s+Spacer\\(\\)"
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "Expanded\\(flex:\\s*2": "an expanded child with a flex of two",
+        "Expanded\\(flex:\\s*1": "an expanded child with a flex of one",
+        "const\\s+Spacer\\(\\)": "a spacer"
+      },
+      "title": "Lay out a row with a spacer and an expanded child",
+      "solution": "Row(\n  children: [\n    const Icon(Icons.home),\n    const Spacer(),\n    Text(\"Notes\"),\n  ],\n)\n\nRow(\n  children: [\n    Expanded(flex: 2, child: Text(\"Left\")),\n    Expanded(flex: 1, child: Text(\"Right\")),\n  ],\n)"
+    },
+    {
+      "id": "mobile-44-flutter-changenotifier",
+      "language": "dart",
+      "chapter": "Mobile · Flutter in depth",
+      "xp": 30,
+      "brief": "A ChangeNotifier is an object that tells its listeners when it changes. The provider puts one in the tree, watch reads it and rebuilds on a change, read reads it without listening, and select listens only to part of it. The changeable field is private and the getter is what everyone else sees.\n\nWrite the model, the provider that puts it in the tree, and the widget that watches it.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Share a model with ChangeNotifier\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "ChangeNotifier",
+        "notifyListeners",
+        "context.watch",
+        "ChangeNotifierProvider"
+      ],
+      "mustMatch": [
+        "class\\s+CounterModel\\s+extends\\s+ChangeNotifier",
+        "notifyListeners\\(\\)",
+        "context\\.watch<CounterModel>\\(\\)"
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "class\\s+CounterModel\\s+extends\\s+ChangeNotifier": "the model that notifies",
+        "notifyListeners\\(\\)": "the call that announces the change",
+        "context\\.watch<CounterModel>\\(\\)": "the read that watches for changes"
+      },
+      "title": "Share a model with ChangeNotifier",
+      "solution": "class CounterModel extends ChangeNotifier {\n  int _count = 0;\n  int get count => _count;\n\n  void increment() {\n    _count++;\n    notifyListeners();\n  }\n}\n\nvoid main() {\n  runApp(ChangeNotifierProvider(\n    create: (_) => CounterModel(),\n    child: const MyApp(),\n  ));\n}\n\nfinal count = context.watch<CounterModel>().count;"
+    },
+    {
+      "id": "mobile-45-flutter-const-widget",
+      "language": "dart",
+      "chapter": "Mobile · Flutter in depth",
+      "xp": 25,
+      "brief": "A widget whose fields are all final can be const, and a const widget is created once and reused rather than built again. That matters in a long list, where every row is rebuilt as the list scrolls.\n\nWrite a stateless widget with a const constructor and a const field, and use it in a list builder.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make a widget that is cheap to rebuild\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "const",
+        "StatelessWidget",
+        "final"
+      ],
+      "mustMatch": [
+        "const\\s+NoteTile\\(\\{super\\.key",
+        "final\\s+String\\s+title",
+        "ListView\\.builder"
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "const\\s+NoteTile\\(\\{super\\.key": "a const constructor",
+        "final\\s+String\\s+title": "a final field",
+        "ListView\\.builder": "the list builder that reuses the rows"
+      },
+      "title": "Make a widget that is cheap to rebuild",
+      "solution": "class NoteTile extends StatelessWidget {\n  const NoteTile({super.key, required this.title});\n  final String title;\n\n  @override\n  Widget build(BuildContext context) {\n    return ListTile(title: Text(title));\n  }\n}\n\nListView.builder(\n  itemCount: notes.length,\n  itemBuilder: (c, i) => NoteTile(title: notes[i].title),\n)"
+    },
+    {
+      "id": "mobile-46-react-native-loading-states",
+      "language": "react",
+      "chapter": "Mobile · React Native in depth",
+      "xp": 30,
+      "brief": "A screen that loads something has three states, not one: loading, loaded and failed. Most bugs in a mobile app are a screen that handles only one of them. The rule is to write all three, and to say what the reader can do when it fails.\n\nWrite a screen that loads a list over the network and shows a loading state, a failed state and the list itself.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Handle the three states of a loading screen\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "useState",
+        "useEffect",
+        "fetch",
+        "catch"
+      ],
+      "mustMatch": [
+        "useEffect\\(\\(\\)\\s*=>\\s*\\{",
+        "fetch\\(",
+        "\\.catch\\(",
+        "ActivityIndicator"
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "useEffect\\(\\(\\)\\s*=>\\s*\\{": "the effect that starts the fetch",
+        "fetch\\(": "the network call",
+        "\\.catch\\(": "the failure path",
+        "ActivityIndicator": "the loading state"
+      },
+      "title": "Handle the three states of a loading screen",
+      "solution": "const [notes, setNotes] = useState([]);\nconst [status, setStatus] = useState('loading');\n\nuseEffect(() => {\n  fetch('https://api.example.com/notes')\n    .then(r => r.json())\n    .then(data => { setNotes(data); setStatus('ready'); })\n    .catch(() => setStatus('failed'));\n}, []);\n\nif (status === 'loading') return <ActivityIndicator />;\nif (status === 'failed') return <Text>Could not load. Pull to retry.</Text>;"
+    },
+    {
+      "id": "mobile-47-react-native-permissions",
+      "language": "react",
+      "chapter": "Mobile · React Native in depth",
+      "xp": 30,
+      "brief": "A permission has to be asked for at the moment it is needed, and the system shows the app its own explanation. The flow is: check whether it is granted, ask if it is not, and handle the answer either way.\n\nWrite the code that asks for the camera permission with an explanation, and only opens the camera when it was granted.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Ask for a permission and say why\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "PermissionsAndroid",
+        "request",
+        "PERMISSIONS.CAMERA"
+      ],
+      "mustMatch": [
+        "PermissionsAndroid\\.request\\(",
+        "PermissionsAndroid\\.PERMISSIONS\\.CAMERA",
+        "granted\\s*===\\s*PermissionsAndroid\\.RESULTS\\.GRANTED"
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "PermissionsAndroid\\.request\\(": "the request for the permission",
+        "PermissionsAndroid\\.PERMISSIONS\\.CAMERA": "the camera permission",
+        "granted\\s*===\\s*PermissionsAndroid\\.RESULTS\\.GRANTED": "the check on the answer"
+      },
+      "title": "Ask for a permission and say why",
+      "solution": "import { PermissionsAndroid } from 'react-native';\n\nconst granted = await PermissionsAndroid.request(\n  PermissionsAndroid.PERMISSIONS.CAMERA,\n  {\n    title: 'Take a photo',\n    message: 'The camera is used to attach a photo to a note.',\n    buttonPositive: 'Allow',\n  },\n);\n\nif (granted === PermissionsAndroid.RESULTS.GRANTED) {\n  openCamera();\n}"
+    },
+    {
+      "id": "mobile-48-react-native-dimensions",
+      "language": "react",
+      "chapter": "Mobile · React Native in depth",
+      "xp": 25,
+      "brief": "The screen size is not known at build time and it changes when the phone is turned. The useWindowDimensions hook gives the current size and re-renders the component when it changes, which is the right way to lay out for the screen you have rather than the one you assumed.\n\nWrite a layout that lays out one column on a narrow screen and three on a wide one.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Change the layout with the screen width\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "useWindowDimensions",
+        "width"
+      ],
+      "mustMatch": [
+        "useWindowDimensions\\(\\)",
+        "const\\s+\\{\\s*width\\s*\\}\\s*=\\s*useWindowDimensions",
+        "flexWrap"
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "useWindowDimensions\\(\\)": "the hook that reads the size",
+        "const\\s+\\{\\s*width\\s*\\}\\s*=\\s*useWindowDimensions": "taking the width from it",
+        "flexWrap": "the wrapping that lets the columns sit side by side"
+      },
+      "title": "Change the layout with the screen width",
+      "solution": "import { useWindowDimensions } from 'react-native';\n\nconst { width } = useWindowDimensions();\nconst columns = width > 600 ? 3 : 1;\n\n<View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>\n  {items.map(item => (\n    <View style={{ width: width / columns }} key={item.id} />\n  ))}\n</View>"
+    },
+    {
+      "id": "mobile-49-safe-area",
+      "language": "swift",
+      "chapter": "Mobile · Layout and devices",
+      "xp": 25,
+      "brief": "A screen has parts the app must not draw under: the notch, the status bar and the home indicator. The safe area is the rectangle left over once those are removed, and every toolkit has a way to ask for it. A title that hides behind the clock is the symptom of ignoring it.\n\nWrite the SwiftUI view that insets its content, and the Flutter widget that does the same.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Keep the content inside the safe area\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "safeAreaPadding",
+        "SafeArea"
+      ],
+      "mustMatch": [
+        "safeAreaPadding\\(\\)",
+        "SafeArea\\("
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "safeAreaPadding\\(\\)": "the SwiftUI modifier that insets the content",
+        "SafeArea\\(": "the Flutter widget that insets the content"
+      },
+      "title": "Keep the content inside the safe area",
+      "solution": "// SwiftUI\nVStack {\n  Text(\"Notes\")\n}\n.safeAreaPadding()\n\n// Flutter\nSafeArea(\n  child: Column(children: [Text(\"Notes\")]),\n)"
+    },
+    {
+      "id": "mobile-50-accessibility-label",
+      "language": "react",
+      "chapter": "Mobile · Layout and devices",
+      "xp": 25,
+      "brief": "An app has to work for a reader who cannot see the screen well. The basics are a label on every control that has no visible text, a large enough tap target, and a font size that follows the reader setting. A Pressable that has no text needs an accessibility label or a screen reader says nothing.\n\nWrite a pressable icon button with an accessibility label and a role.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Label every control for a screen reader\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "accessibilityLabel",
+        "accessibilityRole",
+        "Pressable"
+      ],
+      "mustMatch": [
+        "accessibilityRole=\"button\"",
+        "accessibilityLabel=\"[^\"]+\"",
+        "onPress"
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "accessibilityRole=\"button\"": "the role that says it is a button",
+        "accessibilityLabel=\"[^\"]+\"": "the label a screen reader reads",
+        "onPress": "the handler"
+      },
+      "title": "Label every control for a screen reader",
+      "solution": "<Pressable\n  accessibilityRole=\"button\"\n  accessibilityLabel=\"Add a note\"\n  accessibilityHint=\"Opens an empty note\"\n  onPress={addNote}\n>\n  <Text style={{ fontSize: 24 }}>+</Text>\n</Pressable>"
+    },
+    {
+      "id": "mobile-51-network-request-with-token",
+      "language": "swift",
+      "chapter": "Mobile · Data and the network",
+      "xp": 30,
+      "brief": "A server that needs to know who is asking takes a token, and the client sends it in the Authorization header. The status code is the first thing to check, because a 404 and a 500 are both failures and the library does not throw for either.\n\nWrite the request that loads a list with the token in the header and checks the status code.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Send the token and check the answer\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "URLRequest",
+        "Authorization",
+        "HTTPURLResponse",
+        "JSONDecoder"
+      ],
+      "mustMatch": [
+        "request\\.setValue\\(\\s*\"Bearer",
+        "forHTTPHeaderField:\\s*\"Authorization\"",
+        "guard\\s+let\\s+http\\s*=\\s*response\\s+as\\s*\\?\\s*HTTPURLResponse",
+        "JSONDecoder\\(\\)\\.decode"
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "request\\.setValue\\(\\s*\"Bearer": "the bearer token in the header",
+        "forHTTPHeaderField:\\s*\"Authorization\"": "the authorization header",
+        "guard\\s+let\\s+http\\s*=\\s*response\\s+as\\s*\\?\\s*HTTPURLResponse": "the check on the status code",
+        "JSONDecoder\\(\\)\\.decode": "the decode of the answer"
+      },
+      "title": "Send the token and check the answer",
+      "solution": "let request = URLRequest(url: url)\nrequest.setValue(\"Bearer \\(token)\", forHTTPHeaderField: \"Authorization\")\nrequest.setValue(\"application/json\", forHTTPHeaderField: \"Accept\")\n\nlet (data, response) = try await URLSession.shared.data(for: request)\nguard let http = response as? HTTPURLResponse,\n      (200..<300).contains(http.statusCode) else {\n  throw URLError(.badServerResponse)\n}\nlet notes = try JSONDecoder().decode([Note].self, from: data)"
+    },
+    {
+      "id": "mobile-52-retry-with-backoff",
+      "language": "kotlin",
+      "chapter": "Mobile · Data and the network",
+      "xp": 35,
+      "brief": "A network call fails for reasons that pass: a tunnel, a lift, a crowded tower. Retrying a few times with a growing wait between them fixes most of it. The recursive form is the one that reads best, because the attempt number is the argument that changes.\n\nWrite the retry function that tries three times and waits longer each time.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Retry a call that failed on a bad connection\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "suspend",
+        "try",
+        "catch",
+        "delay"
+      ],
+      "mustMatch": [
+        "suspend\\s+fun\\s+fetchWithRetry",
+        "catch\\s*\\(",
+        "delay\\(",
+        "attempt\\s*>=\\s*3"
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "suspend\\s+fun\\s+fetchWithRetry": "the suspend retry function",
+        "catch\\s*\\(": "the failure path",
+        "delay\\(": "the wait between the attempts",
+        "attempt\\s*>=\\s*3": "the limit on the attempts"
+      },
+      "title": "Retry a call that failed on a bad connection",
+      "solution": "suspend fun fetchWithRetry(attempt: Int = 0): String {\n    return try {\n        fetch()\n    } catch (e: Exception) {\n        if (attempt >= 3) throw e\n        delay((attempt + 1) * 2000L)\n        fetchWithRetry(attempt + 1)\n    }\n}"
+    },
+    {
+      "id": "mobile-53-unit-test",
+      "language": "swift",
+      "chapter": "Mobile · Testing and release",
+      "xp": 25,
+      "brief": "A unit test checks one piece of logic on its own. Test the things that are easy to get wrong and expensive when they break: the money, the dates, the state transitions and the parsing. A test that cannot fail is a test that has to be deleted.\n\nWrite the unit test for a function that totals the lines of a cart.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Write a unit test for the logic that matters\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "func",
+        "XCTAssertEqual"
+      ],
+      "mustMatch": [
+        "func\\s+test\\w+\\(\\)\\s*\\{",
+        "XCTAssertEqual\\("
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "func\\s+test\\w+\\(\\)\\s*\\{": "a test function",
+        "XCTAssertEqual\\(": "the assertion"
+      },
+      "title": "Write a unit test for the logic that matters",
+      "solution": "func testTotalIsSumOfLines() {\n    let cart = Cart(items: [Line(price: 5), Line(price: 7)])\n    XCTAssertEqual(cart.total, 12)\n}\n\nfunc testEmptyCartTotalsZero() {\n    XCTAssertEqual(Cart(items: []).total, 0)\n}"
+    },
+    {
+      "id": "mobile-54-version-numbers",
+      "language": "kotlin",
+      "chapter": "Mobile · Testing and release",
+      "xp": 25,
+      "brief": "The version is the number the reader sees and it goes up when the app changes. The build number is a separate counter the store uses to order the uploads, and it has to go up every time even when the version has not. An upload with the same build number as the last one is refused.\n\nWrite the Gradle configuration that sets both, with the build number ahead of the version.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Set the version and the build number\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "versionCode",
+        "versionName",
+        "defaultConfig"
+      ],
+      "mustMatch": [
+        "versionCode\\s+\\d+",
+        "versionName\\s+\"[^\"]+\"",
+        "defaultConfig\\s*\\{"
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "versionCode\\s+\\d+": "the build number",
+        "versionName\\s+\"[^\"]+\"": "the version the reader sees",
+        "defaultConfig\\s*\\{": "the block the two live in"
+      },
+      "title": "Set the version and the build number",
+      "solution": "defaultConfig {\n    applicationId \"com.example.notes\"\n    versionCode 42       // the build number, goes up every upload\n    versionName \"1.4.0\"  // the version the reader sees\n}"
+    },
+    {
+      "id": "mobile-55-upload-key",
+      "language": "bash",
+      "chapter": "Mobile · Testing and release",
+      "xp": 30,
+      "brief": "An app is signed with a private key, and the store uses that signature to know the app is really yours. The upload key is the one that has to be backed up for years, and a lost upload key means a new app in the store under a new name. It must never be committed.\n\nWrite the command that makes the upload keystore, and the line that keeps it out of the repository.",
+      "starter": {
+        "html": "",
+        "css": "",
+        "js": "# Make the upload key and keep it out of the repository\n# Write the commands that complete this lab.\n\n"
+      },
+      "mustContain": [
+        "keytool",
+        "keystore",
+        "alias"
+      ],
+      "mustMatch": [
+        "keytool\\s+-genkey",
+        "-keystore\\s+\\S+\\.keystore",
+        "-alias\\s+\\S+"
+      ],
+      "origin": "Written for the Phone Bench course",
+      "source": "imon-mobile#course-exercises",
+      "says": {
+        "keytool\\s+-genkey": "the command that makes the key",
+        "-keystore\\s+\\S+\\.keystore": "the keystore file it writes",
+        "-alias\\s+\\S+": "the alias inside it"
+      },
+      "title": "Make the upload key and keep it out of the repository",
+      "solution": "keytool -genkey -v -keystore upload.keystore \\\n  -alias upload -keyalg RSA -keysize 2048 -validity 10000\n\n# .gitignore\n*.keystore\n*.jks"
     }
   ]
 }

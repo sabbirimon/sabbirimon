@@ -1,6 +1,6 @@
 {
   "language": "en",
-  "exerciseCount": 2241,
+  "exerciseCount": 2260,
   "courses": [
     {
       "id": "code",
@@ -12896,6 +12896,139 @@
           "chapter": "Mobile · React Native",
           "brief": "React Native styles are written with StyleSheet.create and then applied through a style prop. Write a const named styles built with StyleSheet.create holding a container style, and apply it to a View in a component called HomeScreen.",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-36-react-native-stylesheet"
+        },
+        {
+          "id": "mobile-37-swift-async-await",
+          "title": "Load a list over the network with async and await",
+          "chapter": "Mobile · Swift concurrency",
+          "brief": "A slow call has to be marked async, and the place where it waits is marked with await. A function that throws may fail, so the call is guarded, and the answer is decoded from JSON into a model that matches it.\n\nWrite an async function that loads a list of notes over the network and decodes them into a Note model.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-37-swift-async-await"
+        },
+        {
+          "id": "mobile-38-swift-actor",
+          "title": "Guard shared state with an actor",
+          "chapter": "Mobile · Swift concurrency",
+          "brief": "An actor is a reference type that only one piece of code may touch at a time, so the data inside it cannot be read while it is being changed. Reaching into an actor from outside is always an await, because you have to wait until the actor is free.\n\nWrite an actor that counts how many times it has been called, and use it from outside.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-38-swift-actor"
+        },
+        {
+          "id": "mobile-39-swift-task-group",
+          "title": "Run two slow calls at the same time",
+          "chapter": "Mobile · Swift concurrency",
+          "brief": "When two slow things are independent, waiting for them one after the other is wasted time. The async let form starts both at once and waits for both together. A task group is the general form and collects the results as they arrive.\n\nWrite the code that loads a user and their posts at the same time.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-39-swift-task-group"
+        },
+        {
+          "id": "mobile-40-android-view-model",
+          "title": "Hold the data in a view model, not in the screen",
+          "chapter": "Mobile · Android architecture",
+          "brief": "A composable is a function of its state and the framework may call it again at any time, so it must not fetch the data itself. A view model outlives the screen and holds the state as a StateFlow, which the screen collects and redraws when the value changes.\n\nWrite a view model that loads a list of notes into a StateFlow, and the screen that collects it.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-40-android-view-model"
+        },
+        {
+          "id": "mobile-41-android-repository",
+          "title": "Put the data behind a repository interface",
+          "chapter": "Mobile · Android architecture",
+          "brief": "A repository is the boundary between the app and where the data comes from. The screen and the view model talk to the repository, and the repository decides whether that is a network call, a database or a fake list for the tests. This is the seam that makes the app testable without a server.\n\nWrite the repository interface, the network implementation and the fake the test uses.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-41-android-repository"
+        },
+        {
+          "id": "mobile-42-android-navigation",
+          "title": "Move between screens with the navigation library",
+          "chapter": "Mobile · Android architecture",
+          "brief": "The navigation library holds the route stack. A route is a string, a destination is a composable, and a NavHost holds them all. The back stack is the list of screens behind the current one, and it is what the system back button pops.\n\nWrite the NavHost with two destinations, one of which takes an argument in its route.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-42-android-navigation"
+        },
+        {
+          "id": "mobile-43-flutter-constraints",
+          "title": "Lay out a row with a spacer and an expanded child",
+          "chapter": "Mobile · Flutter in depth",
+          "brief": "A row divides the space it is given among its children. A Flexible child may take less than its share, an Expanded child must take all of it, and a Spacer is an Expanded with no child. The flex number is the share, so flex 2 and flex 1 gives two to one.\n\nWrite a row with an icon, a spacer and a text, and a second row with two expanded children in the ratio two to one.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-43-flutter-constraints"
+        },
+        {
+          "id": "mobile-44-flutter-changenotifier",
+          "title": "Share a model with ChangeNotifier",
+          "chapter": "Mobile · Flutter in depth",
+          "brief": "A ChangeNotifier is an object that tells its listeners when it changes. The provider puts one in the tree, watch reads it and rebuilds on a change, read reads it without listening, and select listens only to part of it. The changeable field is private and the getter is what everyone else sees.\n\nWrite the model, the provider that puts it in the tree, and the widget that watches it.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-44-flutter-changenotifier"
+        },
+        {
+          "id": "mobile-45-flutter-const-widget",
+          "title": "Make a widget that is cheap to rebuild",
+          "chapter": "Mobile · Flutter in depth",
+          "brief": "A widget whose fields are all final can be const, and a const widget is created once and reused rather than built again. That matters in a long list, where every row is rebuilt as the list scrolls.\n\nWrite a stateless widget with a const constructor and a const field, and use it in a list builder.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-45-flutter-const-widget"
+        },
+        {
+          "id": "mobile-46-react-native-loading-states",
+          "title": "Handle the three states of a loading screen",
+          "chapter": "Mobile · React Native in depth",
+          "brief": "A screen that loads something has three states, not one: loading, loaded and failed. Most bugs in a mobile app are a screen that handles only one of them. The rule is to write all three, and to say what the reader can do when it fails.\n\nWrite a screen that loads a list over the network and shows a loading state, a failed state and the list itself.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-46-react-native-loading-states"
+        },
+        {
+          "id": "mobile-47-react-native-permissions",
+          "title": "Ask for a permission and say why",
+          "chapter": "Mobile · React Native in depth",
+          "brief": "A permission has to be asked for at the moment it is needed, and the system shows the app its own explanation. The flow is: check whether it is granted, ask if it is not, and handle the answer either way.\n\nWrite the code that asks for the camera permission with an explanation, and only opens the camera when it was granted.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-47-react-native-permissions"
+        },
+        {
+          "id": "mobile-48-react-native-dimensions",
+          "title": "Change the layout with the screen width",
+          "chapter": "Mobile · React Native in depth",
+          "brief": "The screen size is not known at build time and it changes when the phone is turned. The useWindowDimensions hook gives the current size and re-renders the component when it changes, which is the right way to lay out for the screen you have rather than the one you assumed.\n\nWrite a layout that lays out one column on a narrow screen and three on a wide one.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-48-react-native-dimensions"
+        },
+        {
+          "id": "mobile-49-safe-area",
+          "title": "Keep the content inside the safe area",
+          "chapter": "Mobile · Layout and devices",
+          "brief": "A screen has parts the app must not draw under: the notch, the status bar and the home indicator. The safe area is the rectangle left over once those are removed, and every toolkit has a way to ask for it. A title that hides behind the clock is the symptom of ignoring it.\n\nWrite the SwiftUI view that insets its content, and the Flutter widget that does the same.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-49-safe-area"
+        },
+        {
+          "id": "mobile-50-accessibility-label",
+          "title": "Label every control for a screen reader",
+          "chapter": "Mobile · Layout and devices",
+          "brief": "An app has to work for a reader who cannot see the screen well. The basics are a label on every control that has no visible text, a large enough tap target, and a font size that follows the reader setting. A Pressable that has no text needs an accessibility label or a screen reader says nothing.\n\nWrite a pressable icon button with an accessibility label and a role.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-50-accessibility-label"
+        },
+        {
+          "id": "mobile-51-network-request-with-token",
+          "title": "Send the token and check the answer",
+          "chapter": "Mobile · Data and the network",
+          "brief": "A server that needs to know who is asking takes a token, and the client sends it in the Authorization header. The status code is the first thing to check, because a 404 and a 500 are both failures and the library does not throw for either.\n\nWrite the request that loads a list with the token in the header and checks the status code.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-51-network-request-with-token"
+        },
+        {
+          "id": "mobile-52-retry-with-backoff",
+          "title": "Retry a call that failed on a bad connection",
+          "chapter": "Mobile · Data and the network",
+          "brief": "A network call fails for reasons that pass: a tunnel, a lift, a crowded tower. Retrying a few times with a growing wait between them fixes most of it. The recursive form is the one that reads best, because the attempt number is the argument that changes.\n\nWrite the retry function that tries three times and waits longer each time.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-52-retry-with-backoff"
+        },
+        {
+          "id": "mobile-53-unit-test",
+          "title": "Write a unit test for the logic that matters",
+          "chapter": "Mobile · Testing and release",
+          "brief": "A unit test checks one piece of logic on its own. Test the things that are easy to get wrong and expensive when they break: the money, the dates, the state transitions and the parsing. A test that cannot fail is a test that has to be deleted.\n\nWrite the unit test for a function that totals the lines of a cart.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-53-unit-test"
+        },
+        {
+          "id": "mobile-54-version-numbers",
+          "title": "Set the version and the build number",
+          "chapter": "Mobile · Testing and release",
+          "brief": "The version is the number the reader sees and it goes up when the app changes. The build number is a separate counter the store uses to order the uploads, and it has to go up every time even when the version has not. An upload with the same build number as the last one is refused.\n\nWrite the Gradle configuration that sets both, with the build number ahead of the version.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-54-version-numbers"
+        },
+        {
+          "id": "mobile-55-upload-key",
+          "title": "Make the upload key and keep it out of the repository",
+          "chapter": "Mobile · Testing and release",
+          "brief": "An app is signed with a private key, and the store uses that signature to know the app is really yours. The upload key is the one that has to be backed up for years, and a lost upload key means a new app in the store under a new name. It must never be committed.\n\nWrite the command that makes the upload keystore, and the line that keeps it out of the repository.",
+          "url": "https://imon.com.bd/mobile.html?exercise=mobile-55-upload-key"
         }
       ]
     },

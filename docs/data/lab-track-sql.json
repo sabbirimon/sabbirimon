@@ -778,7 +778,7 @@
         "LIMIT"
       ],
       "mustMatch": [
-        "SELECT\\s+.*FROM",
+        "SELECT\\s+[\\s\\S]*?FROM",
         "WHERE\\s+country\\s+IN",
         "ORDER\\s+BY\\s+name",
         "LIMIT\\s+\\d+"
@@ -786,7 +786,7 @@
       "origin": "Written for the SQL Bench course",
       "source": "imon-sql#course-exercises",
       "says": {
-        "SELECT\\s+.*FROM": "a SELECT ... FROM query",
+        "SELECT\\s+[\\s\\S]*?FROM": "a SELECT ... FROM query",
         "WHERE\\s+country\\s+IN": "a WHERE clause that filters with IN",
         "ORDER\\s+BY\\s+name": "an ORDER BY on the name column",
         "LIMIT\\s+\\d+": "a LIMIT with a count"
@@ -869,13 +869,13 @@
         "GROUP BY"
       ],
       "mustMatch": [
-        "LEFT\\s+JOIN\\s+\\w+\\s+ON\\s+",
+        "LEFT\\s+JOIN\\s+\\w+(?:\\s+\\w+)?\\s+ON\\s+",
         "GROUP\\s+BY\\s+c\\.name"
       ],
       "origin": "Written for the SQL Bench course",
       "source": "imon-sql#course-exercises",
       "says": {
-        "LEFT\\s+JOIN\\s+\\w+\\s+ON\\s+": "a LEFT JOIN with an ON condition",
+        "LEFT\\s+JOIN\\s+\\w+(?:\\s+\\w+)?\\s+ON\\s+": "a LEFT JOIN with an ON condition",
         "GROUP\\s+BY\\s+c\\.name": "a GROUP BY on the customer name"
       },
       "title": "Join two tables on a foreign key",
@@ -897,15 +897,15 @@
         "ON"
       ],
       "mustMatch": [
-        "JOIN\\s+orders\\s+ON",
-        "JOIN\\s+products\\s+ON",
+        "JOIN\\s+orders\\b",
+        "JOIN\\s+products\\b",
         "WHERE\\s+p\\.category"
       ],
       "origin": "Written for the SQL Bench course",
       "source": "imon-sql#course-exercises",
       "says": {
-        "JOIN\\s+orders\\s+ON": "a join to the orders table",
-        "JOIN\\s+products\\s+ON": "a join to the products table",
+        "JOIN\\s+orders\\b": "a join to the orders table",
+        "JOIN\\s+products\\b": "a join to the products table",
         "WHERE\\s+p\\.category": "a filter on the product category"
       },
       "title": "Join three tables together",
@@ -928,13 +928,13 @@
         "COUNT"
       ],
       "mustMatch": [
-        "LEFT\\s+JOIN\\s+\\w+\\s+ON\\s+.*AND\\s+o\\.total\\s*>",
+        "LEFT\\s+JOIN\\s+\\w+(?:\\s+\\w+)?\\s+ON\\s+[\\s\\S]*?AND\\s+o\\.total\\s*>",
         "COUNT\\(o\\.id\\)"
       ],
       "origin": "Written for the SQL Bench course",
       "source": "imon-sql#course-exercises",
       "says": {
-        "LEFT\\s+JOIN\\s+\\w+\\s+ON\\s+.*AND\\s+o\\.total\\s*>": "the filter inside the ON clause, not in a WHERE",
+        "LEFT\\s+JOIN\\s+\\w+(?:\\s+\\w+)?\\s+ON\\s+[\\s\\S]*?AND\\s+o\\.total\\s*>": "the filter inside the ON clause, not in a WHERE",
         "COUNT\\(o\\.id\\)": "a COUNT of the joined order id"
       },
       "title": "Keep the outer join when you filter",

@@ -112,13 +112,7 @@ export const SQL_CHAPTERS = {
       {
         title: 'Connecting and looking around',
         body: 'The `psql` client takes a user and, optionally, a database. Once inside, a few meta commands do the work: `\\l` lists databases, `\\dt` lists tables, `\\d` describes one table and `\\q` leaves. These are not SQL, they are psql commands, which is why they start with a backslash.',
-        code: 'psql -U postgres\n\\l            list the databases\n\\dt           list the tables\n\\d customers  describe one table\n\\q            quit',
-        video: {
-          url: 'https://www.youtube.com/watch?v=FjxtntY5sO0',
-          title: 'How to Join Tables in SQL',
-          author: 'Maven Analytics',
-          caption: 'The joins drawn out so you can see which rows on each side end up next to each other — the same picture the query planner works from.'
-        }
+        code: 'psql -U postgres\n\\l            list the databases\n\\dt           list the tables\n\\d customers  describe one table\n\\q            quit'
       },
       {
         title: 'Creating a table that holds together',
@@ -160,13 +154,7 @@ export const SQL_CHAPTERS = {
       {
         title: 'The MySQL types worth knowing',
         body: 'MySQL has types for numbers, strings, dates and JSON. `VARCHAR` is a string with a length limit, `TEXT` is a long string, `INT` and `DECIMAL` are numbers, and `JSON` stores a document and lets you query inside it with `->` and `->>`. `AUTO_INCREMENT` is the MySQL way of numbering rows automatically.',
-        code: 'CREATE TABLE products (\n  id         INT AUTO_INCREMENT PRIMARY KEY,\n  name       VARCHAR(180) NOT NULL,\n  price      DECIMAL(10, 2) NOT NULL,\n  attrs      JSON,\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP\n);',
-        video: {
-          url: 'https://www.youtube.com/watch?v=BxAj3bl00-o',
-          title: 'SQL Indexes, visually explained',
-          author: 'Data with Baraa',
-          caption: 'Why a column that is indexed is fast to look up and why the same column in a different order changes the answer.'
-        }
+        code: 'CREATE TABLE products (\n  id         INT AUTO_INCREMENT PRIMARY KEY,\n  name       VARCHAR(180) NOT NULL,\n  price      DECIMAL(10, 2) NOT NULL,\n  attrs      JSON,\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP\n);'
       },
       {
         title: 'Reading rows, MySQL style',
@@ -378,13 +366,7 @@ export const SQL_CHAPTERS = {
       {
         title: 'WAL and the log files',
         body: 'PostgreSQL writes every change to a write-ahead log before it changes the data, and that log is what ships to the standby. Postgres calls it WAL and uses logical decoding to turn row changes into events. MySQL calls its equivalent the binary log and ships those events. In both cases the log is the thing that travels.',
-        code: 'Postgres:  WAL        pg_wal/000000010000000000000001\nMySQL:    binlog     mysql-bin.000001\n\nSHOW binary LOGS;\nSHOW REPLICA STATUS\\G',
-        video: {
-          url: 'https://www.youtube.com/watch?v=GAe5oB742dw',
-          title: 'ACID properties in databases',
-          author: 'ByteByteGo',
-          caption: 'The four guarantees a transaction makes, which is the contract the WAL and the standby are there to keep.'
-        }
+        code: 'Postgres:  WAL        pg_wal/000000010000000000000001\nMySQL:    binlog     mysql-bin.000001\n\nSHOW binary LOGS;\nSHOW REPLICA STATUS\\G'
       },
       {
         title: 'The three levels of replication',

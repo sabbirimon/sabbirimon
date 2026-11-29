@@ -39,9 +39,9 @@ const EXERCISES = [
     brief: 'A query asks for the columns, names the table, filters the rows with WHERE, sorts them with ORDER BY and takes only as many as are asked for with LIMIT. The clauses always come in that order, and the filter is where most of the work is done.\n\nWrite a query that returns the customers from one country that were created this year, sorted by name, showing only the name, the country and the date it was created.',
     code: 'SELECT name, country, created_at\nFROM customers\nWHERE country IN (\'BD\', \'SG\')\n  AND created_at BETWEEN \'2026-01-01\' AND \'2026-12-31\'\nORDER BY name ASC\nLIMIT 20;',
     mustContain: ['SELECT', 'FROM', 'WHERE', 'ORDER BY', 'LIMIT'],
-    mustMatch: ['SELECT\\s+.*FROM', 'WHERE\\s+country\\s+IN', 'ORDER\\s+BY\\s+name', 'LIMIT\\s+\\d+'],
+    mustMatch: ['SELECT\\s+[\\s\\S]*?FROM', 'WHERE\\s+country\\s+IN', 'ORDER\\s+BY\\s+name', 'LIMIT\\s+\\d+'],
     says: {
-      'SELECT\\s+.*FROM': 'a SELECT ... FROM query',
+      'SELECT\\s+[\\s\\S]*?FROM': 'a SELECT ... FROM query',
       'WHERE\\s+country\\s+IN': 'a WHERE clause that filters with IN',
       'ORDER\\s+BY\\s+name': 'an ORDER BY on the name column',
       'LIMIT\\s+\\d+': 'a LIMIT with a count'
@@ -88,9 +88,9 @@ const EXERCISES = [
     brief: 'A join lines two tables up side by side where a column in one equals a column in the other. The usual link is a foreign key. An INNER JOIN keeps only the rows that match on both sides; a LEFT JOIN keeps every row of the left table and fills the right side with NULL where there is no match.\n\nWrite a query that lists every customer with the total they have spent, including the customers who have never ordered.',
     code: 'SELECT c.name, SUM(o.total) AS spent\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.name\nORDER BY spent DESC;',
     mustContain: ['LEFT JOIN', 'ON', 'GROUP BY'],
-    mustMatch: ['LEFT\\s+JOIN\\s+\\w+\\s+ON\\s+', 'GROUP\\s+BY\\s+c\\.name'],
+    mustMatch: ['LEFT\\s+JOIN\\s+\\w+(?:\\s+\\w+)?\\s+ON\\s+', 'GROUP\\s+BY\\s+c\\.name'],
     says: {
-      'LEFT\\s+JOIN\\s+\\w+\\s+ON\\s+': 'a LEFT JOIN with an ON condition',
+      'LEFT\\s+JOIN\\s+\\w+(?:\\s+\\w+)?\\s+ON\\s+': 'a LEFT JOIN with an ON condition',
       'GROUP\\s+BY\\s+c\\.name': 'a GROUP BY on the customer name'
     }
   },
@@ -103,10 +103,10 @@ const EXERCISES = [
     brief: 'A join is written one at a time, and each one adds a table to the result. When three tables are involved the condition is usually spread across two ON clauses, and the first join pairs the rows while the second pairs the result.\n\nWrite a query that lists the name of each customer, the total of their order and the name of the product they bought, showing only the shirts.',
     code: 'SELECT c.name, o.total, p.name AS product\nFROM customers c\nJOIN orders o       ON o.customer_id = c.id\nJOIN order_items oi ON oi.order_id = o.id\nJOIN products p     ON p.id = oi.product_id\nWHERE p.category = \'shirts\';',
     mustContain: ['JOIN', 'ON'],
-    mustMatch: ['JOIN\\s+orders\\s+ON', 'JOIN\\s+products\\s+ON', 'WHERE\\s+p\\.category'],
+    mustMatch: ['JOIN\\s+orders\\b', 'JOIN\\s+products\\b', 'WHERE\\s+p\\.category'],
     says: {
-      'JOIN\\s+orders\\s+ON': 'a join to the orders table',
-      'JOIN\\s+products\\s+ON': 'a join to the products table',
+      'JOIN\\s+orders\\b': 'a join to the orders table',
+      'JOIN\\s+products\\b': 'a join to the products table',
       'WHERE\\s+p\\.category': 'a filter on the product category'
     }
   },
@@ -119,9 +119,9 @@ const EXERCISES = [
     brief: 'A WHERE clause on a joined table quietly turns an outer join into an inner one, because the rows with no match hold NULL there and NULL fails the comparison. To keep the outer behaviour and still filter, the test belongs in the ON clause, where it decides which rows match instead of which rows survive.\n\nWrite a query that lists every customer and their order count, where only orders over 100 are counted and a customer with none still appears.',
     code: 'SELECT c.name, COUNT(o.id) AS order_count\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id AND o.total > 100\nGROUP BY c.name\nORDER BY order_count DESC;',
     mustContain: ['LEFT JOIN', 'AND', 'COUNT'],
-    mustMatch: ['LEFT\\s+JOIN\\s+\\w+\\s+ON\\s+.*AND\\s+o\\.total\\s*>', 'COUNT\\(o\\.id\\)'],
+    mustMatch: ['LEFT\\s+JOIN\\s+\\w+(?:\\s+\\w+)?\\s+ON\\s+[\\s\\S]*?AND\\s+o\\.total\\s*>', 'COUNT\\(o\\.id\\)'],
     says: {
-      'LEFT\\s+JOIN\\s+\\w+\\s+ON\\s+.*AND\\s+o\\.total\\s*>': 'the filter inside the ON clause, not in a WHERE',
+      'LEFT\\s+JOIN\\s+\\w+(?:\\s+\\w+)?\\s+ON\\s+[\\s\\S]*?AND\\s+o\\.total\\s*>': 'the filter inside the ON clause, not in a WHERE',
       'COUNT\\(o\\.id\\)': 'a COUNT of the joined order id'
     }
   },
