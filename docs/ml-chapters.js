@@ -191,6 +191,71 @@ export const ML_CHAPTERS = {
         title: 'Monitoring after the release',
         body: 'A model in production degrades quietly: the data drifts, the feature pipeline breaks, a dependency changes. The monitoring has to watch the inputs as well as the outputs, because the inputs drift first.',
         code: 'watch:\n  input drift      the features have moved\n  output drift     the predictions have moved\n  the pipeline     is it still running\n  the latency      has it slowed down'
+      },
+      {
+        title: 'Building the FastAPI service',
+        body: 'The endpoint is the contract. A request model says what the caller must send and what the service will refuse; a response model says what comes back. Writing both down means the shape of the API cannot drift away from the code that serves it.',
+        code: 'from fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel, Field\n\napp = FastAPI(title="Churn API", version="1.0.0")\n\nclass PredictRequest(BaseModel):\n    tenure_months: int = Field(ge=0, le=120)\n    monthly_charge: float = Field(gt=0)\n\nclass PredictResponse(BaseModel):\n    churn_probability: float\n    model_version: str\n\n@app.post("/v1/predict", response_model=PredictResponse)\ndef predict(request: PredictRequest):\n    if not model:\n        raise HTTPException(status_code=503, detail="model not loaded")\n    probability = model.predict_proba(features_of(request))[0][1]\n    return PredictResponse(churn_probability=float(probability), model_version=VERSION)'
+      },
+      {
+        title: 'Validating the request',
+        body: 'Validation is the cheapest guard there is. A model given a negative tenure or a missing field does not fail politely; it returns a confident wrong number. The bounds are written in the request model, so a bad request is refused before the model ever sees it.',
+        code: 'tenure_months: int = Field(ge=0, le=120)   # 422 if outside\nmonthly_charge: float = Field(gt=0)      # 422 if zero or negative\n\n# 422 means the request was malformed\n# 503 means the service is up but the model is not loaded'
+      },
+      {
+        title: 'The model registry',
+        body: 'A registry is a catalogue of the models you have built, with their versions, their metrics and the stage each one is at. The service does not load a file from disk; it asks the registry which version is in production and loads that.',
+        code: 'stages:  None -> Staging -> Production -> Archived\n\n# the model in production is a name and a version, not a file\nmodel_uri = "models:/churn-classifier/Production/3"\n\n# promoting to Production is what makes it live'
+      },
+      {
+        title: 'Feature stores',
+        body: 'A feature store keeps the inputs in one place so the training pipeline and the serving pipeline read the same definitions. That is the point: when the two compute features differently, the model is trained on one thing and served another, and the accuracy drops for no visible reason.',
+        code: '# the same definition, read twice\nfeatures = store.get_online_features(entities, feature_refs)\nfeatures = store.get_historical_features(entities, feature_refs)\n\n# offline for training, online for serving'
+      },
+      {
+        title: 'Ray and distributed training',
+        body: 'When the model does not fit on one machine, the work is split across many. Ray is a scheduler that places tasks on the cluster and passes the data between them. The parts of the code that have to stay together are the actors; the parts that can be split are the tasks.',
+        code: '@ray.remote\ndef train_on_partition(shard):\n    model = train(shard)\n    return model\n\nresults = ray.get([train_on_partition.remote(s) for s in shards])'
+      },
+      {
+        title: 'Ray Serve for serving',
+        body: 'Ray Serve deploys the model as a service with its own replicas, autoscaling and routing. The model object is the unit of deployment: it is loaded once, kept warm and copied across the replicas, so a request does not pay the loading cost.',
+        code: '@serve.deployment\n@serve.bind(num_replicas=2, autoscaling_config={"min_replicas": 1, "max_replicas": 8})\nclass ChurnModel:\n    def __init__(self):\n        self.model = load("churn.pkl")\n\n    async def __call__(self, request):\n        return {"churn_probability": float(self.model.predict(request.data)[0][1])}'
+      },
+      {
+        title: 'Drift, and how it is measured',
+        body: 'Drift is a change in the data, not in the model. It is measured by comparing the distribution of the live inputs against the distribution the model was trained on. The statistic is chosen by the shape of the data: a mean shift for a normal feature, a population stability index for a binned one.',
+        code: 'train:  mean age 42.1, std 13.4\nlive:   mean age 47.8, std 19.2\n\n# the age distribution has moved, so the model sees\n# a population it was never fitted to\n\n# the response can drift too: accuracy falls while the inputs look the same'
+      },
+      {
+        title: 'Putting drift on a dashboard',
+        body: 'Drift is only useful as an alert. Prometheus scrapes the live feature statistics, Evidently compares them against the reference set, and the alert fires when the comparison crosses a threshold. The threshold is a decision about how much drift costs, not a measurement.',
+        code: 'prometheus  scrapes the live feature stats\n            |\n            v\n          evidently  compares live against reference\n            |\n            v\n       alert when psi > 0.2 for 3 hours'
+      },
+      {
+        title: 'Versioning the API',
+        body: 'A model change is a contract change. The version goes in the path, so `/v1/predict` and `/v2/predict` can run side by side while the callers move over one at a time. Without that, every deployment is an outage for whoever calls the service.',
+        code: '/v1/predict   the old shape, still answering\n/v2/predict   the new shape\n\n# run both, move the traffic, then take v1 down'
+      },
+      {
+        title: 'Securing the endpoint',
+        body: 'An inference gateway is exposed to the internet, so it needs the same treatment as any other public service: authentication in front of it, rate limits behind it, and a limit on how big a request body can be. The model should never be reachable except through the gateway.',
+        code: 'client -> nginx -> jwt check -> rate limit -> fastapi -> model\n\n# the model port is not exposed outside the private network'
+      },
+      {
+        title: 'Batch work with PySpark',
+        body: 'Not every prediction is a request. Scoring a million rows overnight is batch work, and Spark is the tool for it: the data is read once and partitioned, the model is loaded once per executor, and the output is written as a single dataset rather than a million responses.',
+        code: 'df = spark.read.parquet("features/")\nscored = df.withColumn("prediction", predict_udf(struct(*feature_cols)))\nscored.write.mode("overwrite").parquet("scored/")'
+      },
+      {
+        title: 'Load testing the service',
+        body: 'A model service has two limits: the CPU the inference takes, and the queue in front of it. Load testing finds where the second one starts to build. The measurement that matters is the latency at the tail, not the average, because a slow tail is what a user notices.',
+        code: 'p95 latency   what 95% of requests finish under\np99 latency   the tail, where the queue shows\nerror rate    what the service refuses'
+      },
+      {
+        title: 'The CI/CD path',
+        body: 'The pipeline that deploys a model has the same shape as any other: build the image, push it, run the tests against it, and roll it out. The extra step is the model check — the new version has to beat the live one on a held-out set before it is allowed to take traffic.',
+        code: 'build -> test -> evaluate against the live model -> canary -> full\n\n# the deploy is blocked if the new model scores lower'
       }
     ],
     exam: 'Name the five stages of the MLOps loop, write a FastAPI endpoint that serves a prediction and say what has to be recorded for a run to be repeatable.',
@@ -275,6 +340,81 @@ export const ML_CHAPTERS = {
         title: 'Volumes for the data',
         body: 'A training run reads data that lives outside the container. A volume mounts it in, so the container stays a clean artefact and the data is not copied into the image.',
         code: 'docker run --rm \\\n  -v /data/notes:/data:ro \\\n  -v /models:/models \\\n  trainer:latest --data /data --out /models'
+      },
+      {
+        title: 'How Docker is put together',
+        body: 'The daemon runs the containers and the client talks to it. The image is the filesystem and the instructions; the container is a running image with a writable layer on top. The daemon caches images, which is why the second build of a layer you have not changed takes no time.',
+        code: 'docker client -> docker daemon -> container\n\nthe daemon holds:\n  the images\n  the containers\n  the networks\n  the volumes'
+      },
+      {
+        title: 'Finding an image that already fits',
+        body: 'Most of the time the base image is already built. The official images carry the framework and the CUDA runtime, and the machine-learning ones add the extra libraries. Finding the right one saves writing a Dockerfile that installs a gigabyte of wheels.',
+        code: 'docker search mlflow\n\n# then look at what is inside before trusting it\ndocker run --rm mlflow:v2.16.2 python --version\n\n# the tag is the version: an unpinned tag is a moving target'
+      },
+      {
+        title: 'Filtering by framework and GPU',
+        body: 'The tags carry the framework and the hardware, so you can find the image that matches the machine. A CPU image on a GPU host wastes the GPU; a CUDA image on a CPU host will not start at all.',
+        code: 'pytorch/pytorch:2.3.1-cuda12.1-cudnn8-runtime\ntensorflow/tensorflow:2.16.1-gpu\n\n# runtime for serving, full for training'
+      },
+      {
+        title: 'Building a training image',
+        body: 'The training image installs the dependencies first and the code last, so that changing the code does not invalidate the expensive layer above it. The layer cache is what makes a rebuild fast.',
+        code: 'FROM pytorch/pytorch:2.3.1-cuda12.1-cudnn8-runtime\n\nWORKDIR /src\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\nCOPY . .\nENTRYPOINT ["python", "train.py"]'
+      },
+      {
+        title: 'Keeping the image small',
+        body: 'A layer holds the files that were added to it, and a later layer cannot shrink an earlier one. So the cleanup has to happen in the same layer as the thing it removes. Deleting in a later layer leaves the bytes in the layer underneath.',
+        code: 'RUN pip install --no-cache-dir -r requirements.txt \\\n && rm -rf /root/.cache /tmp/*\n\n# the rm has to be in the same RUN as the install\n# the order of the commands in one RUN does not matter'
+      },
+      {
+        title: 'Versioning the image',
+        body: 'The tag is how you say which model is running. A tag that changes without warning makes a rollback impossible, because the old tag already points at the new image. The tag has to be the version.',
+        code: 'docker build -t registry/churn:2.4.1 .\ndocker push registry/churn:2.4.1\n\n# never: docker push registry/churn:latest\n# "latest" moves, and a rollback needs a name that does not'
+      },
+      {
+        title: 'The lifecycle of a training container',
+        body: 'A training container is a job, not a service. It is created, it runs to completion, it exits, and it is removed. The exit code is the result of the job, and it is the only thing that tells the scheduler whether the run succeeded.',
+        code: 'created -> running -> exited (0) -> removed\n                  |\n                  +---- exited (non-zero) -> the scheduler retries'
+      },
+      {
+        title: 'Graceful and forced shutdown',
+        body: 'A graceful stop sends SIGTERM: the program gets the chance to finish the batch it is on, save its checkpoint and close its files. A forced stop sends SIGKILL and takes the process out immediately. A training job that is killed mid-epoch loses that epoch unless it checkpoints often.',
+        code: 'docker stop --time 60 trainer    # SIGTERM, then SIGKILL after 60s\ndocker kill trainer                # SIGKILL right now\n\n# the stop timeout is how long the grace period is'
+      },
+      {
+        title: 'Restart policies',
+        body: 'A service that crashes should come back; a job that fails should not be retried forever. `on-failure` restarts only after a non-zero exit, and the number after it caps the attempts. `always` is for services, `unless-stopped` is for services that should survive a reboot.',
+        code: '--restart on-failure:3   a job: retry three times, then stop\n--restart always          a service: keep coming back\n--restart no              neither'
+      },
+      {
+        title: 'Mounting the model files',
+        body: 'The model file is written by the training container and read by the serving container, so it has to be somewhere both can reach. A named volume is that somewhere: it lives on the host, it survives the container, and both containers mount the same path.',
+        code: 'docker volume create models\n\ndocker run --rm -v models:/out trainer\ndocker run --rm -v models:/models -v ./serve.py:/app/serve.py server\n\n# both see the same file'
+      },
+      {
+        title: 'Checkpoints and persistence',
+        body: 'A checkpoint is the model as it was at a moment, written so that a run can be picked up where it stopped. It has to be on persistent storage, because the container filesystem goes away with the container.',
+        code: 'every epoch:\n    torch.save(model.state_dict(), f"/checkpoints/epoch-{epoch}.pt")\n\n# and the run can resume from the last one\ntorch.load("/checkpoints/epoch-9.pt")'
+      },
+      {
+        title: 'In-memory storage for preprocessing',
+        body: 'Reading a dataset off disk is often slower than the arithmetic on it. A RAM disk holds the data in memory, so the training loop waits on nothing. The trade is that the data has to fit, and it has to be loaded there first.',
+        code: 'docker run --rm \\\n  --mount type=tmpfs,destination=/scratch,tmpfs-size=8g \\\n  -v /data/notes:/data:ro \\\n  trainer --cache /scratch'
+      },
+      {
+        title: 'Sharing the logs',
+        body: 'A training run writes its logs to a file inside the container, where they disappear when the container is removed. Mounting the log directory out to the host keeps them, so two runs can be compared and the output of last night is still there in the morning.',
+        code: 'docker run --rm \\\n  -v /var/log/trainer:/logs \\\n  trainer --log-dir /logs\n\n# the logs outlive the container'
+      },
+      {
+        title: 'An event-driven architecture',
+        body: 'The container is not the point; the reaction to an event is. A vehicle arrives, a message is published, a consumer reads it and writes to a store, and a dashboard reads the store. Each part scales on its own and each part can be replaced without touching the others.',
+        code: 'vehicle -> broker -> consumer -> store -> dashboard\n\n# the broker is the seam: replace the consumer, keep the broker'
+      },
+      {
+        title: 'Streaming the events',
+        body: 'A stream is a sequence of events that never ends. The producer publishes them without waiting for anyone, the consumer group divides the partitions between its members, and the offset says how far a consumer has read. A consumer that dies resumes from the last committed offset.',
+        code: 'kafka-topics --bootstrap-server localhost:9092 --list\nkafka-console-consumer --topic vehicle-events --from-beginning\n\n# the offset is the position in the partition'
       }
     ],
     exam: 'Write a multi-stage Dockerfile that trains a model and serves it, and say what the exit code of a container tells you.',
@@ -351,6 +491,36 @@ export const ML_CHAPTERS = {
             { label: 'Stable', value: 90, color: '#65b2ff' }
           ]
         }
+      },
+      {
+        title: 'Rolling back in a second',
+        body: 'A rollback is only fast if the old version is still running. Blue-green keeps it alive behind the switch, so undoing the change is the same operation as making it: another configuration reload. A rolling deployment cannot do this, because the old instances are already gone.',
+        code: '# the rollback is a config change, not a rebuild\nnginx -s reload\n\n# the old version was never taken down'
+      },
+      {
+        title: 'Blue-green on AWS',
+        body: 'On AWS the two versions are two Auto Scaling groups behind one load balancer. The target group is the switch: the traffic is pointed at one group, the other keeps running until it is proven unnecessary.',
+        code: 'listener -> target group A (blue)\n         -> target group B (green)\n\n# switch by changing the listener rule\n# the other group stays warm until you remove it'
+      },
+      {
+        title: 'Blue-green on Kubernetes',
+        body: 'On Kubernetes the two versions are two Deployments. A Service points at one of them, and switching is changing the selector. The old Deployment is scaled to zero rather than deleted, so the rollback is one command.',
+        code: 'kubectl patch service notes \\\n  -p \'{"spec":{"selector":{"version":"green"}}}\'\n\nkubectl scale deployment notes-blue --replicas=0'
+      },
+      {
+        title: 'Serverless switching',
+        body: 'A Lambda function has immutable versions, and an alias is a pointer that can be moved. The alias carries the traffic weight, so the canary is a number on the alias rather than a change to the function. Moving the alias is instant.',
+        code: 'aws lambda create-alias --function-name notes \\\n  --function-version 3 --name live\n\naws lambda update-alias --function-name notes \\\n  --name live --routing-config "AdditionalVersionWeights={\\"3\\"=0.05}"'
+      },
+      {
+        title: 'A canary with an application load balancer',
+        body: 'An ALB canary is a rule with two target groups: one carries the bulk of the traffic and the other carries a small weight. The weight is a number in the rule, so it can be raised and lowered while the service keeps running.',
+        code: 'listener rule:\n  target group stable   weight 95\n  target group canary   weight 5\n\n# the canary is a new target group with a new target'
+      },
+      {
+        title: 'Weighted routing in Nginx',
+        body: 'Nginx does the same thing with a weight on each server in the upstream. The weights do not have to add up to a hundred; they are relative. The split is checked at request time, so it works with any number of workers.',
+        code: 'upstream notes {\n    server notes_v1:8080 weight=95;\n    server notes_v2:8080 weight=5;\n}\n\nnginx -s reload'
       }
     ],
     exam: 'Name the four deployment strategies, say what the cost of blue-green is and describe how you would step a canary up.',
@@ -379,6 +549,36 @@ export const ML_CHAPTERS = {
         title: 'The model registry',
         body: 'The registry is the store of the models themselves, with their versions and the stage each one is in. A model moves from staging to production, and a rollback is a change of the stage rather than a rebuild.',
         code: 'client.create_registered_model("notes-churn")\nclient.create_model_version("notes-churn", "runs/abc/model.pkl", "1.0.0")\n\nclient.transition_model_version_stage(\n    "notes-churn", "1.0.0", "Production"\n)'
+      },
+      {
+        title: 'Experiments and runs',
+        body: 'An experiment is a question — "does the feature set help?" — and a run is one attempt at answering it. Every run belongs to exactly one experiment, and comparing two runs means comparing two attempts at the same question.',
+        code: 'mlflow.set_experiment("notes-churn")\n\n# the experiment groups the runs that answer one question\n# the run is one attempt with its own parameters and metrics'
+      },
+      {
+        title: 'Logging a metric over time',
+        body: 'A metric logged once is a number. A metric logged on every epoch is a curve, and the curve is where the training problems show: a loss that will not go down, a validation score that stops rising while the training score keeps climbing.',
+        code: 'with mlflow.start_run():\n    for epoch in range(100):\n        mlflow.log_metric("loss", loss, step=epoch)\n\n# the step is what makes it a curve'
+      },
+      {
+        title: 'Evaluating a model',
+        body: 'The evaluation step runs a set of validators over the model and writes down what it found. It is the check that stands between a model and production, and it belongs in the pipeline rather than in the notebook.',
+        code: 'result = mlflow.evaluate(\n    model="models:/notes-churn/1",\n    data=validation_set,\n    targets="label",\n    model_type="classifier"\n)\n\n# the result carries the metrics and the charts'
+      },
+      {
+        title: 'Serving from the registry',
+        body: 'The model URI names a model, a version and a stage. The serving code loads by that URI, so the version in production is a name in a catalogue rather than a file somebody copied onto a server.',
+        code: 'model = mlflow.pyfunc.load_model("models:/notes-churn/Production")\n\n# the URI is the contract between the training pipeline\n# and the serving service'
+      },
+      {
+        title: 'Tracing a prompt experiment',
+        body: 'A prompt is a parameter like any other, so it can be tracked the same way. The trace records the whole call — the prompt that went in, the model that answered, the tokens it cost and the tools it used — which is what makes a bad answer reproducible.',
+        code: 'mlflow.genai.autolog()\n\nwith mlflow.start_run():\n    response = client.messages.create(\n        model="claude-sonnet-4-5",\n        max_tokens=1024,\n        messages=[{"role": "user", "content": question}],\n    )\n\n# the run holds the prompt, the answer, the tokens and the cost'
+      },
+      {
+        title: 'Versioning a prompt',
+        body: 'When a prompt changes, the change has to be a version rather than an edit. A prompt is part of the model, so it is tracked the way a model is: registered, given a number, and promoted through the same stages.',
+        code: 'mlflow.genai.register_prompt(\n    name="support-answer",\n    template="Answer using only the handbook: {{text}}"\n)\n\n# then: support-answer/3'
       }
     ],
     exam: 'Log a run with a parameter, a metric and an artifact, and say what the model registry is for.',
