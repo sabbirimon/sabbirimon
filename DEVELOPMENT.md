@@ -4,6 +4,27 @@ A buildless GitHub Pages site in `docs/`, with original pixel scenery, browser g
 
 The canonical production address is [imon.com.bd](https://imon.com.bd/), with [Gridworks](https://imon.com.bd/gridworks/) at `/gridworks/`. The custom domain has a valid TLS certificate, HTTPS enforcement is enabled, and `www.imon.com.bd` redirects to the canonical apex domain. Repository and source-code links continue to point to GitHub.
 
+## Where the site is hosted
+
+The site is published twice, on purpose.
+
+**GitHub Pages** serves it today. `.github/workflows/pages.yml` tests and deploys `docs/` on pushes to `main`, manual runs, and daily at **06:15 Asia/Dhaka** (`00:15 UTC`). This is the known-good path and it stays in place.
+
+**Cloudflare Workers** with static assets is the path the site is moving to. `.github/workflows/cloudflare.yml` publishes the same `docs/` folder to the edge, with the Worker in `worker/index.js` and the configuration in `wrangler.jsonc`. The files are the same files; the hosting is a copy.
+
+The apex still points at GitHub Pages. Switching it to the Worker is a DNS change, and moving it back is a DNS change in the other direction — nothing is rebuilt either way. The reasoning, the free-tier arithmetic and the three ways back are in [`docs/HOSTING.md`](docs/HOSTING.md).
+
+The edge Worker does the things a static host cannot:
+
+- **The cache policy.** One place decides how long each kind of file is kept: pages ten minutes at the edge, scripts an hour at the edge and a day in the browser, images a day at the edge and a week in the browser, and `sw.js` never at all. The `s-maxage` is the edge TTL and `max-age` is the browser TTL; they are different on purpose.
+- **The security headers**, applied to every response including the ones the asset store serves.
+- **The old addresses of the site**, which move with a `301`.
+- **A small API under `/api/`**, which is the only path that wakes the Worker for every request. Everything else is served from the asset store without the Worker running.
+
+The Worker needs no shared state between requests, so anything that has to remember something belongs in KV, D1, R2 or a Durable Object.
+
+The deployment needs two repository secrets, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. The token can write to the Worker, so it is a secret and never appears in the code. Until it exists, the edge workflow cannot publish and the site stays on GitHub Pages, which is a perfectly good place for it to be.
+
 ## Run and check
 
 Use Node.js 22+ and Python 3.10+. The site has no npm runtime dependencies.

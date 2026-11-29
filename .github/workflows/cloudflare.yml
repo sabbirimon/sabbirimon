@@ -1,0 +1,114 @@
+name: Publish IMON World to the edge
+
+# The site is published twice: to GitHub Pages and to Cloudflare. The
+# two run side by side on purpose.
+#
+# GitHub Pages is the known-good path. It has been serving the site
+# for the whole life of the project and it never goes down for the
+# reasons that edge services do.
+#
+# The Cloudflare path is the one that will eventually take over. It
+# serves the same files from the edge, which is faster for visitors
+# who are far from the origin, and it is where the parts of the site
+# that need a server will live.
+#
+# Because the Pages path stays in place, a bad Cloudflare deployment
+# is undone by moving the DNS back. Nothing has to be rebuilt.
+#
+# The Cloudflare job needs two secrets, which are set in the
+# repository settings and are not in the code:
+#
+#   CLOUDFLARE_ACCOUNT_ID  the account the site lives in
+#   CLOUDFLARE_API_TOKEN   a token with Workers Scripts:Edit,
+#                          Workers KV Storage:Edit, D1:Edit and
+#                          R2 Storage:Edit for that account
+#
+# The token is a deployment secret. It can write to the Worker, so it
+# belongs in the repository secrets and not in the code or in a file.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'worker/**'
+      - 'wrangler.jsonc'
+      - 'docs/**'
+      - 'scripts/version-assets.py'
+      - 'scripts/refresh-daily.py'
+      - '.github/workflows/cloudflare.yml'
+  workflow_dispatch:
+  schedule:
+    # The daily refresh changes the data on the site, so the edge copy
+    # is rebuilt once a day. The schedule runs in UTC; 06:15 in Dhaka
+    # is 00:15 UTC.
+    - cron: '15 0 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-edge
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # The deployment only happens when the secrets are there. A fork
+    # without them still builds the site; it just does not publish it
+    # to the edge.
+    if: ${{ github.repository == 'sabbirimon/sabbirimon' }}
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+
+      - name: Refresh public daily content
+        run: python3 scripts/refresh-daily.py
+
+      - name: Build the search index over the course material
+        run: node scripts/build-search-index.mjs
+
+      - name: Check the published course catalog matches the labs
+        run: node scripts/course-catalog.mjs --check
+
+      - name: Check every precached file is on disk
+        run: node scripts/check-precache.mjs
+
+      - name: Test game and interaction models
+        run: node --test tests/*.test.mjs
+
+      - name: Version local scripts and styles for browsers and the CDN
+        run: python3 scripts/version-assets.py docs "$GITHUB_SHA"
+
+      - name: Install the deployment tool
+        run: npm install --global wrangler@latest
+
+      - name: Check the Worker builds
+        # A build that fails here never reaches the edge, so a broken
+        # Worker can never replace a working site.
+        run: wrangler deploy --dry-run --outdir .wrangler-dry-run
+
+      - name: Publish to the edge
+        run: wrangler deploy
+
+      - name: Check the edge is answering
+        run: |
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://imon.com.bd/api/health || true)
+            if [ "$code" = "200" ]; then
+              echo "The edge is answering."
+              exit 0
+            fi
+            echo "Attempt $attempt: the edge answered $code. Waiting."
+            sleep 10
+          done
+          echo "The edge did not answer the health check in time."
+          exit 1

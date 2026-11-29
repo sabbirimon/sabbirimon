@@ -1,0 +1,49 @@
+{
+  // The IMON World edge deployment.
+  //
+  // The site itself is static: the files under docs/ are committed as
+  // they are and there is no build step for the HTML. The Worker sits
+  // in front of them and adds the things a static host cannot do on
+  // its own: a Worker-controlled cache policy, security headers that
+  // are applied to every response including the ones served from the
+  // asset store, and a small API surface for the parts of the site
+  // that want it.
+  //
+  // The account and zone identifiers are not secrets, but they are
+  // kept out of the repository anyway so that a fork does not point
+  // at somebody else's account by accident. Put them in .dev.vars as
+  // CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_ZONE_ID when working
+  // locally, and set them as repository secrets for the deployment.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "imon-world",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // The site files. The Worker serves these through the assets
+  // binding, so they are uploaded once and served from the edge.
+  "assets": {
+    "directory": "docs",
+    "binding": "ASSETS",
+    // A path that matches no file falls back to the site index, which
+    // is what the workbench wants when it asks for a route.
+    "not_found_handling": "single-page-application",
+    // The API paths run through the Worker. Everything else is served
+    // straight from the asset store, without waking the Worker up.
+    "run_worker_first": ["/api/*"]
+  },
+
+  "observability": {
+    "enabled": true
+  },
+
+  // The production bindings are set as Worker secrets, because they
+  // are keys and not configuration:
+  //
+  //   wrangler secret put SUPABASE_SERVICE_KEY
+  //
+  // The plain values below are only the ones that are safe to publish.
+  "vars": {
+    "SITE_ORIGIN": "https://imon.com.bd"
+  }
+}
