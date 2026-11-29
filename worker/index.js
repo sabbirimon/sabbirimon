@@ -24,6 +24,15 @@
  * far below the hundred thousand a day the plan allows.
  */
 
+import {
+  handleFiles,
+  handleHealth,
+  handleProgress,
+  handleScores,
+  json,
+  rateLimit
+} from './api.js';
+
 /** The security headers applied to every response. */
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
@@ -164,17 +173,22 @@ async function handleApi(request, env, url) {
 
   // A check that the deployment is alive and can see its bindings.
   if (path === 'health') {
-    return json({
-      ok: true,
-      site: env.SITE_ORIGIN ?? null,
-      edge: 'cloudflare-worker',
-      bindings: {
-        assets: Boolean(env.ASSETS),
-        kv: Boolean(env.COURSE_KV),
-        d1: Boolean(env.COURSE_DB),
-        r2: Boolean(env.COURSE_BUCKET)
-      }
-    });
+    return handleHealth(env);
+  }
+
+  // The progress of a learner, kept in the database.
+  if (path === 'progress') {
+    return handleProgress(request, env);
+  }
+
+  // The daily score and the leaderboard.
+  if (path === 'scores') {
+    return handleScores(request, env);
+  }
+
+  // The large files, kept in the bucket.
+  if (path === 'files') {
+    return handleFiles(request, env, url);
   }
 
   // The catalog of the courses, read from the edge cache so that the
@@ -182,13 +196,13 @@ async function handleApi(request, env, url) {
   if (path === 'courses') {
     const cached = await readKv(env, 'catalog:json');
     if (cached) {
-      return json(JSON.parse(cached), { 'X-Cache': 'HIT' });
+      return json(JSON.parse(cached), { headers: { 'X-Cache': 'HIT' } });
     }
     const body = await env.ASSETS?.fetch(new Request(new URL('/data/course-index.json', url)));
     if (body && body.ok) {
       const text = await body.text();
       await writeKv(env, 'catalog:json', text);
-      return json(JSON.parse(text), { 'X-Cache': 'MISS' });
+      return json(JSON.parse(text), { headers: { 'X-Cache': 'MISS' } });
     }
     return json({ error: 'the catalog is not available' }, { status: 503 });
   }
@@ -218,22 +232,6 @@ async function writeKv(env, key, value) {
 }
 
 /**
- * Answer with JSON. The headers are the security headers plus the
- * ones that say the answer is not to be cached by the browser.
- */
-function json(data, extra = {}) {
-  return new Response(JSON.stringify(data), {
-    status: extra.status ?? 200,
-    headers: {
-      ...SECURITY_HEADERS,
-      'Content-Type': 'application/json; charset=utf-8',
-      'Cache-Control': 'no-store',
-      ...extra
-    }
-  });
-}
-
-/**
  * The entry point.
  *
  * `env` holds the bindings: the assets, the edge store, the database
@@ -252,6 +250,17 @@ export default {
 
     // The API. This is the only path that always runs here.
     if (url.pathname.startsWith('/api/')) {
+      // The writes are rate limited so that one visitor cannot fill
+      // the database by holding the button down.
+      if (request.method === 'POST' && url.pathname !== '/api/health') {
+        const limit = await rateLimit(request, env);
+        if (!limit.allowed) {
+          return json(
+            { error: 'too many requests, please wait a moment' },
+            { status: 429, headers: { 'Retry-After': String(limit.retryAfter) } }
+          );
+        }
+      }
       return handleApi(request, env, url);
     }
 

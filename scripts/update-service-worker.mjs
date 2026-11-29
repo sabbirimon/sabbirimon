@@ -49,6 +49,11 @@ const trackFiles = () => {
   files.add('learning-export.js');
   files.add('progress.html');
 
+  // The client for the edge API. The workbench imports it, so it has
+  // to be in the precache or the import fails when the site is
+  // offline and the whole workbench stops.
+  files.add('edge-api.js');
+
   // The chart renderer, its styles and the data every track draws from.
   files.add('course-charts.js');
   files.add('course-charts.css');

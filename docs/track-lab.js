@@ -21,8 +21,15 @@ import { initLabReward } from './lab-reward.js';
 import { trackById } from './lab-tracks.js';
 import { TRACK_PROGRESS_KEY, draftKey } from './progress-store.js';
 import { blueprintLabel, chapterBlueprintFor } from './networking-blueprint.js';
+import * as edgeApi from './edge-api.js';
 
 export { TRACK_PROGRESS_KEY };
+
+// The edge client is put on the global so that the workbench can find
+// it without carrying it through every call. There is nothing to
+// configure and nothing to set up: if the edge is not there, the
+// calls come back empty and the site behaves exactly as it did before.
+globalThis.__imonEdge = edgeApi;
 
 /**
  * The key a track's in-progress source is stored under.
@@ -628,11 +635,45 @@ export async function initTrackLab(root = document, options = {}) {
       progress.solved[exercise.id] = Date.now();
       progress.xp = state.xp;
       writeTrackProgress(trackId, progress);
+      syncToEdge(exercise, xp);
       reward?.show?.(exercise, xp, state.xp);
       drawRail();
       updateXp();
     }
     return result;
+  }
+
+  /**
+   * Send the result to the edge, if there is one.
+   *
+   * The progress in the browser is the truth: it is written first and
+   * it is never taken away. The edge keeps a second copy so that the
+   * learner can move to another device, and so that a cleared cache
+   * does not lose the work.
+   *
+   * Every failure here is swallowed on purpose. A learner whose
+   * network is down, or who is on the old host, or who has blocked
+   * the request, must still be able to finish the exercise and be
+   * told they did it right.
+   */
+  function syncToEdge(exercise, xp) {
+    try {
+      const api = globalThis.__imonEdge;
+      if (!api?.saveProgress) return;
+      const sent = api.saveProgress({
+        track: trackId,
+        exercise: exercise.id,
+        correct: true,
+        attempts: 1,
+        xp
+      });
+      // The call returns a promise. It is not awaited, because the
+      // learner should not wait for the network to find out they
+      // were right.
+      if (sent && typeof sent.catch === 'function') sent.catch(() => {});
+    } catch {
+      // No edge, or the call could not be made. The local copy stands.
+    }
   }
 
   /**

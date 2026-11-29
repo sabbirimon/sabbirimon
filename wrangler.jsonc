@@ -37,6 +37,43 @@
     "enabled": true
   },
 
+  // The state the Worker keeps.
+  //
+  // Each product does one thing it is good at:
+  //
+  //   COURSE_KV      the things read often and changed rarely: the
+  //                  cached catalog and the rate limit counters
+  //   COURSE_DB      the learner's progress and the daily scores
+  //   COURSE_BUCKET  the large files: the recorded audio and the
+  //                  exercise archives. Sending them out costs
+  //                  nothing, which is why they are here
+  //
+  // The ids are created by the setup script and are not secrets, but
+  // they are kept in the file so that a fork cannot write to this
+  // account by accident.
+  "kv_namespaces": [
+    {
+      "binding": "COURSE_KV",
+      "id": "imon_world_cache"
+    }
+  ],
+
+  "d1_databases": [
+    {
+      "binding": "COURSE_DB",
+      "database_name": "imon-world",
+      "database_id": "imon-world",
+      "migrations_dir": "worker/migrations"
+    }
+  ],
+
+  "r2_buckets": [
+    {
+      "binding": "COURSE_BUCKET",
+      "bucket_name": "imon-world-media"
+    }
+  ],
+
   // The production bindings are set as Worker secrets, because they
   // are keys and not configuration:
   //
