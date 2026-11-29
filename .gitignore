@@ -26,3 +26,9 @@ scratchpad/
 # The search index over the course material is generated, not committed.
 # It is built by scripts/build-search-index.mjs during the deployment.
 docs/data/search-index.json
+
+# The imported chapters are a review file, not published content. The
+# pipeline writes them so that a person can read what arrived from
+# upstream before any of it is turned into a chapter module, and they
+# are fetched again each time the pipeline runs.
+docs/data/imported-chapters.json

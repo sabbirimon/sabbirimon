@@ -22,6 +22,7 @@ import { toExercises, TRACK_CURRICULUM } from '../docs/lab-curriculum.js';
 import { scenarios } from '../docs/systems-models.js';
 import { TRACKS } from '../docs/lab-tracks.js';
 import { SOURCE_FAMILIES, QUIZ_SOURCE, LICENSE_TEXTS, familyFor } from '../docs/credits-data.js';
+import { IMPORT_SOURCES } from '../docs/import-sources.js';
 
 const docs = new URL('../docs/', import.meta.url);
 const read = name => JSON.parse(fs.readFileSync(new URL('data/' + name + '.json', docs), 'utf8'));
@@ -165,7 +166,19 @@ const data = {
       url: QUIZ_SOURCE.url,
       license: QUIZ_SOURCE.license,
       licenseUrl: QUIZ_SOURCE.licenseUrl
-    }
+    },
+    // The sources the import pipeline may draw from. They are named
+    // here because the pipeline is part of the site: it is how
+    // material is brought in, and a reader entitled to know where the
+    // material came from is entitled to know what is on the list.
+    ...IMPORT_SOURCES.map(source => ({
+      id: source.id,
+      name: source.name,
+      detail: source.note,
+      url: source.url,
+      license: source.license,
+      licenseUrl: source.licenseUrl
+    }))
   ],
   licenseTexts: LICENSE_TEXTS
 };
@@ -240,7 +253,8 @@ const html = `<!doctype html>
 <li><strong>Most of the material was adapted from the IMON Labs collection</strong>, a set of labs across Kubernetes, Docker, Terraform, AWS, MLOps, Postgres, Redis and more. Each was rewritten here as a browser exercise with a brief, a starter file and a checker.</li>
 <li><strong>The networking and hardware tracks were written from published exam objectives</strong> — the Cisco CCNA 200-301 and the CompTIA A+ 220-1201/220-1202. Those objectives are the basis of the material, and the vendor names are trademarks.</li>
 <li><strong>The rest was written for this site</strong>, following the topic lists published by w3schools and containerlab.dev, and against the MIT-licensed Codédex course repositories.</li>
-<li><strong>A small number of exercises come from two places that publish their own licence text</strong> — Exercism and the MDN Learning Area. Both texts are on this site, linked below.</li>
+<li><strong>A small number of exercises come from places that publish their own licence text</strong> — Exercism, the MDN Learning Area, the Kubernetes documentation and the OpenSSF course material. Each text is on this site, linked below.</li>
+<li><strong>Material may also be imported</strong> from the open sources listed further down. Every source on that list publishes a licence this site can honour, and the pipeline refuses anything whose licence it cannot.</li>
 </ul>
 </section>
 
@@ -262,6 +276,7 @@ ${families.map(row).join('\n')}
 
 <section class="credits-section" aria-labelledby="other-title">
 <h2 id="other-title">Other material on the site</h2>
+<p class="credits-lede">The quiz bank, and the open sources the import pipeline is allowed to draw from. Every source on that list publishes a licence this site can honour; anything whose licence it cannot, the pipeline refuses.</p>
 ${data.other.map(item => `<div class="credits-other">
 <h3>${escape(item.name)}</h3>
 <p>${escape(item.detail)}</p>

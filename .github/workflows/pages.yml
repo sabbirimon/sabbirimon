@@ -73,6 +73,12 @@ jobs:
         run: node scripts/build-search-index.mjs
       - name: Check the published course catalog matches the labs
         run: node scripts/course-catalog.mjs --check
+      - name: Check the source credits match the published courses
+        # The credits page lists how many exercises each source family
+        # covers. Those counts are generated from the same course data
+        # the site serves, so a stale file would mean the page claims
+        # something the published courses do not support.
+        run: node scripts/build-credits.mjs --check
       - name: Check every precached file is on disk
         # A name in the service worker that is not on disk used to kill
         # the whole offline install. The worker is now tolerant of one

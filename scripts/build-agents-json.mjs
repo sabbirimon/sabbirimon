@@ -188,7 +188,7 @@ agents.machineReadable = [
   {
     path: '/data/credits.json',
     format: 'application/json',
-    description: 'The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers.'
+    description: 'The source credits for every exercise: the upstream each family came from, the licence that comes with it, and how many exercises of each course it covers. It also lists the open sources the import pipeline may draw from.'
   },
   ...dataEntries,
   ...otherData

@@ -142,6 +142,16 @@ const trackFiles = () => {
     if (clip.endsWith('.mp3')) files.add('sounds/' + clip);
   }
 
+  // The licence texts. The credits page links to each of them, so a
+  // reader who is offline and follows one of those links should find
+  // the text rather than a failure. The list is read from the credits
+  // data rather than written here, so a licence text added to the
+  // credits page is cached without anyone remembering to add it twice.
+  const credits = fs.readFileSync(new URL('docs/credits-data.js', root), 'utf8');
+  for (const match of credits.matchAll(/path:\s*'(data\/[a-z0-9-]+\.txt)'/g)) {
+    files.add(match[1]);
+  }
+
   return [...files];
 };
 
@@ -175,6 +185,13 @@ if (swVersion && buildVersion && swVersion !== buildVersion) {
   );
 }
 
+// The file is read again here, because the version fix above wrote to
+// it. The copy read at the top of this script is the one the FILES
+// list is rebuilt from, and using the stale copy would put the old
+// version back — a run that renamed the cache and added a file at the
+// same time would end with the old name on a new list.
+const current = fs.readFileSync(swPath, 'utf8');
+
 // A file that is listed but not on disk makes the whole precache fail,
 // so a name that does not exist is never added.
 const absent = NEW.filter(file => !fs.existsSync(new URL(file, docs)));
@@ -184,7 +201,7 @@ if (absent.length) {
 
 const wanted = NEW.filter(file => !absent.includes(file));
 
-const match = source.match(/const FILES = \[([^\]]*)\];/);
+const match = current.match(/const FILES = \[([^\]]*)\];/);
 if (!match) throw new Error('the FILES list was not found');
 
 const files = match[1]
@@ -205,7 +222,7 @@ if (!missing.length && !stale.length) {
 } else {
   const updated = [...files.filter(file => !stale.includes(file)), ...missing];
   const rendered = updated.map(file => "'" + file + "'").join(',');
-  const next = source.replace(match[0], 'const FILES = [' + rendered + '];');
+  const next = current.replace(match[0], 'const FILES = [' + rendered + '];');
   fs.writeFileSync(swPath, next);
   if (stale.length) console.log('removed ' + stale.length + ' files that are no longer on disk: ' + stale.join(', '));
   if (missing.length) console.log('added ' + missing.length + ' files to the service worker: ' + missing.join(', '));

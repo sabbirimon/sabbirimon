@@ -415,6 +415,38 @@
       "url": "https://opentdb.com/",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "exercism-problem-specs",
+      "name": "The Exercism problem specifications",
+      "detail": "The Exercism problem specifications are MIT licensed. The practice cases on this site were adapted from them.",
+      "url": "https://github.com/exercism/problem-specifications",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/exercism/problem-specifications/blob/main/LICENSE"
+    },
+    {
+      "id": "kubernetes-docs",
+      "name": "The Kubernetes documentation",
+      "detail": "The Kubernetes documentation is CC BY 4.0. The Kubernetes track was written following it.",
+      "url": "https://github.com/kubernetes/website",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://github.com/kubernetes/website/blob/main/LICENSE"
+    },
+    {
+      "id": "openssf-education",
+      "name": "The OpenSSF course material",
+      "detail": "The OpenSSF education material is published under the Apache Licence 2.0.",
+      "url": "https://github.com/ossf/education",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://github.com/ossf/education/blob/main/LICENSE"
+    },
+    {
+      "id": "mdn-learning-area",
+      "name": "The MDN Learning Area",
+      "detail": "The MDN Learning Area is public domain. Its examples were adapted into the Code Lab.",
+      "url": "https://github.com/mdn/learning-area",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
     }
   ],
   "licenseTexts": [
@@ -427,6 +459,16 @@
       "id": "mdn",
       "label": "The MDN Learning Area licence (CC0 1.0)",
       "path": "data/mdn-license.txt"
+    },
+    {
+      "id": "kubernetes",
+      "label": "The Kubernetes documentation licence (CC BY 4.0)",
+      "path": "data/kubernetes-license.txt"
+    },
+    {
+      "id": "openssf",
+      "label": "The OpenSSF education licence (Apache 2.0)",
+      "path": "data/openssf-license.txt"
     }
   ]
 }

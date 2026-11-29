@@ -79,6 +79,20 @@ export const SOURCE_FAMILIES = [
     { fileMatch: /containerlab/ }
   ),
   family(
+    'kubernetes-docs',
+    'The Kubernetes documentation',
+    'Adapted from the Kubernetes documentation, which is published under Creative Commons Attribution 4.0. The Kubernetes track follows it.',
+    (origin, source) => /kubernetes\/website/.test(source || '') || /Kubernetes documentation/.test(origin || ''),
+    { license: 'CC BY 4.0', licenseUrl: 'https://github.com/kubernetes/website/blob/main/LICENSE', url: 'https://kubernetes.io/docs/', fileMatch: /kubernetes/ }
+  ),
+  family(
+    'openssf-education',
+    'The OpenSSF education material',
+    'Adapted from the OpenSSF course material, which is published under the Apache Licence 2.0.',
+    (origin, source) => /ossf\/education/.test(source || '') || /OpenSSF/.test(origin || ''),
+    { license: 'Apache 2.0', licenseUrl: 'https://github.com/ossf/education/blob/main/LICENSE', url: 'https://openssf.org/', fileMatch: /OpenSSF|ossf/ }
+  ),
+  family(
     'codedex',
     'Codédex courses',
     'Adapted from the Codédex html-101, css-101 and challenge-packs course repositories.',
@@ -134,7 +148,9 @@ export const QUIZ_SOURCE = {
 /** The licence texts that are published on the site as plain files. */
 export const LICENSE_TEXTS = [
   { id: 'exercism', label: 'The Exercism licence (MIT)', path: 'data/exercism-license.txt' },
-  { id: 'mdn', label: 'The MDN Learning Area licence (CC0 1.0)', path: 'data/mdn-license.txt' }
+  { id: 'mdn', label: 'The MDN Learning Area licence (CC0 1.0)', path: 'data/mdn-license.txt' },
+  { id: 'kubernetes', label: 'The Kubernetes documentation licence (CC BY 4.0)', path: 'data/kubernetes-license.txt' },
+  { id: 'openssf', label: 'The OpenSSF education licence (Apache 2.0)', path: 'data/openssf-license.txt' }
 ];
 
 /**
