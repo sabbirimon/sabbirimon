@@ -1,8 +1,14 @@
 /**
  * The SQL Lab chapters.
  *
- * The SQL path in three chapters: the two databases the exercises run
- * against, and the replication that keeps one of them available.
+ * The SQL Lab chapters.
+ * 
+ * The database path: install Postgres and MySQL, learn the query
+ * language that both of them speak, then the transactions, the schema
+ * design and the plan that explains a slow query. Each chapter carries
+ * a goal, the study material with worked examples, the exam
+ * instructions and the outcome, so the panel above the rail teaches
+ * before the task is attempted.
  *
  * Every chapter carries a goal, the study material with worked
  * examples, the exam instructions and the outcome, so the panel
@@ -13,7 +19,7 @@
 export const SQL_COURSE = {
   name: 'The SQL Bench: Databases',
   level: 'Beginner to Intermediate',
-  hours: 'About 40 hours',
+  hours: 'About 60 hours',
   free: true,
   topics: [
     'Installing PostgreSQL and MySQL and reaching their consoles',
@@ -24,7 +30,9 @@ export const SQL_COURSE = {
     'Subqueries, CTEs and views',
     'Transactions, isolation and locking',
     'Replication and reading the standby',
-    'Users, grants and the configuration files'
+    'Users, grants and the configuration files',
+    'Indexes and reading the query plan',
+    'Migrating a schema without losing the data'
   ],
   outcome: 'Ask a database the right question, shape a schema that holds together, and read the log when a query is slow.',
   needs: 'No prior database experience needed. PostgreSQL and MySQL are both free and run on the machine you already have.',
@@ -63,13 +71,25 @@ export const SQL_COURSE = {
       download: 'https://dbeaver.io/download/',
       linkText: 'Free from dbeaver.io',
       tutorial: [
-        'Install it and open it, then choose File > New Database Connection.',
-        'Pick the PostgreSQL or MySQL driver and type in the host, the port and the database name.',
-        'Test the connection with the Test Connection button before saving it.',
-        'Open the SQL editor and run a query to see the grid of results.',
-        'Right-click a table in the browser and choose "View Data" to see the rows that are really in it.'
+        'Install DBeaver and start it.',
+        'Choose New Database Connection, pick PostgreSQL, and fill in the host, the port and the database.',
+        'Test the connection and connect.',
+        'Open the SQL scratchpad and run a query against a table you create yourself.'
       ],
-      code: 'Host: localhost   Port: 5432\nDatabase: shop    User: postgres\n\nTest the connection first, then save it.'
+      code: '-- In the DBeaver scratchpad\nSELECT table_name\nFROM information_schema.tables\nWHERE table_schema = \'public\'\nORDER BY table_name;'
+    },
+    {
+      name: 'psql',
+      purpose: 'The Postgres command line client. It is the fastest way to see the plan of a query and the state of a transaction, because it prints both without asking permission.',
+      download: 'https://www.postgresql.org/docs/current/app-psql.html',
+      linkText: 'The Postgres docs',
+      tutorial: [
+        'Run "psql -U postgres" and connect.',
+        'Turn on the timing with "\\timing" so every query says how long it took.',
+        'Turn on the plan with "\\set EXPLAIN ANALYZE on" so every query prints its plan.',
+        'Read the plan from the top: the first line is the cost estimate, and the tree below is the order the rows actually flow.'
+      ],
+      code: '\\timing\n\\set EXPLAIN ANALYZE on\nEXPLAIN ANALYZE\nSELECT * FROM orders WHERE customer_id = 42;'
     }
   ]
 };
@@ -82,22 +102,11 @@ export const SQL_CHAPTERS = {
       {
         title: 'The server and the client are two things',
         body: 'PostgreSQL ships as a server that runs in the background and a client that talks to it. The server holds the data and enforces the rules; the client is the program you type into. This split is why you can have several clients and one server, and why a server can be moved to another machine without touching your work.',
-        code: 'sudo systemctl status postgresql   is the server running?\nsudo systemctl start postgresql    start it\nsudo systemctl restart postgresql  apply a config change\npsql --version                    is the client installed?',
-        chart: {
-          kind: 'bar',
-          title: 'Where the pieces live',
-          caption: 'The server is the database itself. The client is the program that talks to it, and it may be on a different machine entirely.',
-          data: [
-            { label: 'Server', value: 1, color: '#95ffa4' },
-            { label: 'Client library', value: 1, color: '#65b2ff' },
-            { label: 'Client program', value: 1, color: '#ffb86c' },
-            { label: 'psql', value: 1, color: '#b9a6ff' }
-          ]
-        }
+        code: 'sudo systemctl status postgresql   is the server running?\nsudo systemctl start postgresql    start it\nsudo systemctl restart postgresql  apply a config change\npsql --version                    is the client installed?'
       },
       {
         title: 'The client authentication file',
-        body: 'Before the client may talk to the server, the server checks a table of rules in pg_hba.conf. Each line says what kind of connection, which database, which user and which method. The method `peer` checks the operating system user matches, and `md5` asks for a password that is hashed.',
+        body: 'Before the client may talk to the server, the server checks a table of rules in pg_hba.conf. Each line says what kind of connection, which database, which user and which method. The method `peer` checks the operating system user matches, and `md5` asks for a password that is hashed. The first line that matches wins, so the order of the lines matters.',
         code: 'local   all   postgres                peer\nlocal   all   all                     peer\nhost    all   all   127.0.0.1/32       md5\nhost    all   all   ::1/128              md5'
       },
       {
@@ -146,36 +155,12 @@ export const SQL_CHAPTERS = {
       {
         title: 'The statement you use to see everything',
         body: '`SHOW CREATE TABLE` prints the full definition of a table, exactly as the server holds it. It is the quickest way to check a column type or a foreign key without guessing, and it is the answer to most "what does this table look like" questions.',
-        code: 'SHOW CREATE TABLE customers\\G\n\nDESCRIBE customers;\nSHOW COLUMNS FROM orders;',
-        chart: {
-          kind: 'bar',
-          title: 'The statements that show you the state',
-          caption: 'These three answer most of the questions asked of a database that is misbehaving.',
-          data: [
-            { label: 'SHOW DATABASES', value: 1, color: '#65b2ff' },
-            { label: 'SHOW TABLES', value: 1, color: '#95ffa4' },
-            { label: 'SHOW CREATE TABLE', value: 1, color: '#ffb86c' },
-            { label: 'EXPLAIN', value: 1, color: '#b9a6ff' }
-          ]
-        }
+        code: 'SHOW CREATE TABLE customers\\G\n\nDESCRIBE customers;\nSHOW COLUMNS FROM orders;'
       },
       {
         title: 'The MySQL types worth knowing',
         body: 'MySQL has types for numbers, strings, dates and JSON. `VARCHAR` is a string with a length limit, `TEXT` is a long string, `INT` and `DECIMAL` are numbers, and `JSON` stores a document and lets you query inside it with `->` and `->>`. `AUTO_INCREMENT` is the MySQL way of numbering rows automatically.',
         code: 'CREATE TABLE products (\n  id         INT AUTO_INCREMENT PRIMARY KEY,\n  name       VARCHAR(180) NOT NULL,\n  price      DECIMAL(10, 2) NOT NULL,\n  attrs      JSON,\n  created_at DATETIME DEFAULT CURRENT_TIMESTAMP\n);',
-        chart: {
-          kind: 'bar',
-          title: 'The types worth knowing',
-          caption: 'The size of the type decides the storage and the index, so the smallest type that holds the data is the right one.',
-          data: [
-            { label: 'TINYINT', value: 1, color: '#65b2ff' },
-            { label: 'INT', value: 4, color: '#95ffa4' },
-            { label: 'BIGINT', value: 8, color: '#ffb86c' },
-            { label: 'DECIMAL(10,2)', value: 10, color: '#b9a6ff' },
-            { label: 'VARCHAR(255)', value: 255, color: '#63f2f1' },
-            { label: 'DATETIME', value: 8, color: '#f92672' }
-          ]
-        },
         video: {
           url: 'https://www.youtube.com/watch?v=BxAj3bl00-o',
           title: 'SQL Indexes, visually explained',
@@ -196,6 +181,191 @@ export const SQL_CHAPTERS = {
     ],
     exam: 'Install MySQL, log into the console, switch databases with USE, print a table definition with SHOW CREATE TABLE, and create a user with only the privileges it needs.',
     outcome: 'You can install MySQL, move around its console and use the commands MySQL has that standard SQL does not.'
+  },
+  'Queries and filters': {
+    goal: 'Ask a table a precise question and get back exactly the rows you meant.',
+    material: [
+      {
+        title: 'The clauses and the order they come in',
+        body: 'A SELECT statement is read in one fixed order: the columns, the tables, the filter, the grouping, the filter on the groups, the sort and the limit. The database reorders the work it does, but the text you write has to be in this order or it will not parse. Writing the clauses in order is also how you think about the query: what do I want, from where, filtered how, grouped how, sorted how, how many.',
+        code: 'SELECT   column\nFROM     table\nWHERE    row filter\nGROUP BY group column\nHAVING   group filter\nORDER BY sort column\nLIMIT    count;'
+      },
+      {
+        title: 'Comparison, membership and range',
+        body: 'A WHERE clause is a list of tests on one row. `=` matches a value, `<>` matches anything else, and `IN` matches any value in a list, which is the readable way to write a chain of ORs. `BETWEEN` matches a range and is inclusive at both ends. `IS NULL` is the only correct way to test for a missing value, because `= NULL` is never true.',
+        code: 'SELECT id, name FROM customers\nWHERE country IN (\'BD\', \'SG\')\n  AND created_at BETWEEN \'2026-01-01\' AND \'2026-06-30\'\n  AND email IS NOT NULL\n  AND name <> \'Unknown\';'
+      },
+      {
+        title: 'Patterns with LIKE',
+        body: '`LIKE` matches a string against a pattern. `%` stands for any number of characters and `_` stands for exactly one. The pattern is not a regular expression and it is not anchored, so a `%shirt%` matches the word anywhere in the value. On a large table this is the slowest filter you can write, because the database has to read every row.',
+        code: 'SELECT * FROM products\nWHERE name LIKE \'%shirt%\'      -- word anywhere\nWHERE code LIKE \'A_B\'          -- A, one character, B\nWHERE name NOT LIKE \'%draft%\'   -- everything else\n\n-- Postgres adds a case-insensitive match\nWHERE name ILIKE \'%shirt%\''
+      },
+      {
+        title: 'Sorting, and the difference between the two LIMITs',
+        body: '`ORDER BY` sorts the result and takes a column or an expression, with `ASC` for the default and `DESC` for the other way. The direction applies to the whole list unless each column is given its own. `OFFSET` skips rows and `LIMIT` takes them, and the two are always written together with `LIMIT` first. The expensive part is the sort, and it happens before the offset discards anything.',
+        code: 'SELECT name, price FROM products\nORDER BY price DESC, name ASC\nLIMIT 10 OFFSET 20;\n\n-- The same three rows, described three ways\nORDER BY created_at DESC LIMIT 3\nORDER BY created_at DESC OFFSET 0 LIMIT 3\nFETCH FIRST 3 ROWS ONLY'
+      },
+      {
+        title: 'Null is not a value',
+        body: 'A column with no value holds NULL, which means "not known here" rather than "empty" or "zero". Every comparison with NULL gives an answer of unknown, and a WHERE clause keeps only the rows that are definitely true, so a row with a NULL in the tested column disappears from the result. That is why `WHERE deleted_at IS NULL` is the query you write and `WHERE deleted_at = NULL` is the query that returns nothing.',
+        code: '-- These two rows differ\nSELECT * FROM customers WHERE nickname = \'\';   -- empty string\nSELECT * FROM customers WHERE nickname IS NULL; -- no value\n\n-- The trap\nWHERE cancelled = FALSE        -- drops the NULL rows\nWHERE cancelled IS NOT TRUE    -- keeps them'
+      },
+      {
+        title: 'Aliases, expressions and computed columns',
+        body: 'A column can be renamed with `AS`, and anything you can compute can be selected: arithmetic, a function call, a string concatenation. An alias can be used in `ORDER BY` and `GROUP BY` but not in `WHERE`, because the filter runs before the output names exist. When you need a computed value in a filter, repeat the expression or wrap the query and filter on the outside.',
+        code: 'SELECT\n  name,\n  price * quantity AS line_total,\n  UPPER(country) AS country_code\nFROM orders\nORDER BY line_total DESC\nLIMIT 5;\n\n-- WHERE cannot see the alias\nWHERE price * quantity > 100   -- wrong, unknown column\nHAVING SUM(price * quantity) > 100  -- right'
+      }
+    ],
+    exam: 'Write one query that returns the customers in one country created this year, sorted by name, showing a computed column, and explain why IS NULL is not written with an equals sign.',
+    outcome: 'You can write a query that returns exactly the rows you meant, and you know why a NULL behaves differently from a value.'
+  },
+  Joins: {
+    goal: 'Combine two tables that share a key, and know which join you actually wanted.',
+    material: [
+      {
+        title: 'A foreign key is the link',
+        body: 'A join matches the rows of two tables where a column in one equals a column in the other. The usual case is a foreign key: `orders.customer_id` points at `customers.id`. The join does not copy anything; it lines the two tables up side by side for the length of the query and throws the extra columns away when the rows are sent back.',
+        code: 'CREATE TABLE orders (\n  id          SERIAL PRIMARY KEY,\n  customer_id INTEGER NOT NULL REFERENCES customers(id),\n  total       NUMERIC(10,2) NOT NULL,\n  placed_at   TIMESTAMPTZ DEFAULT now()\n);'
+      },
+      {
+        title: 'The inner join keeps only the matches',
+        body: 'An INNER JOIN returns the rows where the join condition holds on both sides. A customer with no orders does not appear, and an order whose customer was deleted does not appear either. This is the join you get by accident when you forget to write the type, and it is the reason a report comes back with fewer rows than expected.',
+        code: 'SELECT c.name, o.total\nFROM customers c\nINNER JOIN orders o ON o.customer_id = c.id\nORDER BY o.total DESC;'
+      },
+      {
+        title: 'The left join keeps everything on the left',
+        body: 'A LEFT JOIN returns every row of the left table, with the columns of the right table filled in where a match exists and NULL where it does not. It is the join for "show me everything and whatever detail exists", and the NULLs are not a bug — they are the answer. The one rule to remember: put the table you must not lose on the left.',
+        code: 'SELECT c.name, COUNT(o.id) AS order_count\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.name\nORDER BY order_count DESC;'
+      },
+      {
+        title: 'Full, right and cross',
+        body: 'FULL OUTER JOIN keeps the unmatched rows from both sides. RIGHT JOIN is the mirror of LEFT JOIN and is rarely written because it reads badly; use LEFT JOIN with the tables swapped. CROSS JOIN is every row of one table against every row of the other, which is what an accidental missing ON clause produces and is the reason a report suddenly returns a million rows.',
+        code: '-- Both sides, matched or not\nSELECT c.name, o.total\nFROM customers c\nFULL OUTER JOIN orders o ON o.customer_id = c.id;\n\n-- Every customer against every product\nSELECT c.name, p.name FROM customers c, products p;'
+      },
+      {
+        title: 'Joining more than two tables',
+        body: 'A join is written one at a time, and each one adds a table to the result. When three tables are involved the condition is often spread across two ON clauses, and the order matters: the first join pairs the rows, and the second join pairs the result. An INNER JOIN followed by a LEFT JOIN keeps every left row, while a LEFT JOIN followed by an INNER JOIN quietly drops the rows that had no match.',
+        code: 'SELECT c.name, o.total, p.name AS product\nFROM customers c\nJOIN orders o       ON o.customer_id = c.id\nJOIN order_items oi ON oi.order_id = o.id\nJOIN products p     ON p.id = oi.product_id\nWHERE p.category = \'shirts\';'
+      },
+      {
+        title: 'The filter belongs on the right table',
+        body: 'A WHERE clause on a joined table turns an outer join into an inner one, because the rows with no match have NULL there and NULL fails the comparison. To keep the outer behaviour and still filter, move the test into the ON clause, where it decides which rows match rather than which rows survive.',
+        code: '-- This drops the customers with no recent orders\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.total > 100\n\n-- This keeps them, with NULL\nLEFT JOIN orders o ON o.customer_id = c.id AND o.total > 100'
+      }
+    ],
+    exam: 'Write a LEFT JOIN that lists every customer with their order count, explain what an INNER JOIN would drop, and show why a WHERE on the joined table changes the result.',
+    outcome: 'You can pick the join that matches the question, and you know why an outer join silently becomes an inner one.'
+  },
+  Aggregation: {
+    goal: 'Reduce many rows to a summary, and know the difference between the two filter positions.',
+    material: [
+      {
+        title: 'COUNT, SUM, AVG, MIN and MAX',
+        body: 'An aggregate function takes many rows and returns one value. COUNT counts rows, SUM adds them, AVG averages them, and MIN and MAX return the ends. COUNT(*) counts the rows themselves while COUNT(column) counts the rows where that column is not NULL, which is why the two can disagree.',
+        code: 'SELECT\n  COUNT(*)        AS orders,\n  COUNT(discount) AS with_discount,\n  SUM(total)     AS revenue,\n  AVG(total)     AS average_order,\n  MIN(placed_at) AS first_order,\n  MAX(placed_at) AS last_order\nFROM orders;'
+      },
+      {
+        title: 'GROUP BY collects and then reduces',
+        body: 'GROUP BY splits the rows into groups by the value of one or more columns, and then the aggregate runs once per group. Every column in the SELECT that is not inside an aggregate has to be one of the grouping columns, because the database has to know which row the value belongs to. That rule is the whole of GROUP BY.',
+        code: 'SELECT country, COUNT(*) AS customers, SUM(total) AS revenue\nFROM orders\nJOIN customers ON customers.id = orders.customer_id\nGROUP BY country\nORDER BY revenue DESC;'
+      },
+      {
+        title: 'HAVING filters the groups',
+        body: 'WHERE runs before the grouping and filters rows; HAVING runs after and filters groups. A HAVING clause almost always contains an aggregate, because a group that failed the filter is gone entirely rather than shrunk. The order is fixed: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT.',
+        code: '-- Only customers who have placed at least three orders\nSELECT c.name, COUNT(*) AS orders, SUM(o.total) AS spent\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nWHERE o.placed_at >= \'2026-01-01\'   -- filters rows first\nGROUP BY c.name\nHAVING COUNT(*) >= 3               -- filters groups after\nORDER BY spent DESC;'
+      },
+      {
+        title: 'COUNT with DISTINCT',
+        body: 'A join that fans out rows changes what COUNT counts. One customer with five orders is five joined rows, so COUNT(*) says five and COUNT(DISTINCT o.id) says one. Whenever a join can multiply rows, the count that means "how many things" needs the DISTINCT, and the count that means "how many joined rows" does not.',
+        code: '-- How many orders\nCOUNT(*)                -- joined rows\nCOUNT(DISTINCT o.id)    -- actual orders\n\n-- How many distinct customers placed one\nCOUNT(DISTINCT c.id)'
+      },
+      {
+        title: 'FILTER and CASE inside an aggregate',
+        body: 'Postgres has FILTER, which adds a condition to an aggregate directly, and every database has CASE, which returns a value per row and can be summed. Both let you compute several figures in one pass instead of running several queries and joining the answers.',
+        code: '-- Postgres FILTER\nSELECT\n  COUNT(*) FILTER (WHERE status = \'paid\') AS paid,\n  COUNT(*) FILTER (WHERE status = \'refunded\') AS refunded\nFROM orders;\n\n-- Works everywhere\nSELECT\n  SUM(CASE WHEN status = \'paid\' THEN total ELSE 0 END) AS paid_revenue\nFROM orders;'
+      },
+      {
+        title: 'Grouping sets and the cube',
+        body: 'GROUPING SETS asks for several groupings in one query and stacks the results, with NULL marking the columns that were not grouped on. It saves a round trip when a report wants the total, the per-category figures and the per-region figures together, and a CUBE adds every combination of the grouping columns.',
+        code: 'SELECT region, category, SUM(total) AS revenue\nFROM orders\nGROUP BY GROUPING SETS (\n  (region, category),\n  (region),\n  (category),\n  ()          -- the grand total\n);'
+      }
+    ],
+    exam: 'Write a query that groups orders by customer, keeps only the customers with three or more orders, and reports both the order count and the revenue.',
+    outcome: 'You can reduce a table to a summary and know which of the two filters belongs where.'
+  },
+  'Subqueries, CTEs and views': {
+    goal: 'Ask a question of a question, and name a result so you can use it again.',
+    material: [
+      {
+        title: 'A subquery is a query inside a query',
+        body: 'A subquery is a SELECT in parentheses that runs first and hands its rows to the outer query. A scalar subquery returns one value and is used where a value is expected. An IN subquery returns a list and answers "is this value in the list". A correlated subquery refers to the outer row, so it runs once per row, which is the reason correlated subqueries are slow on a large table.',
+        code: '-- Scalar: one value\nSELECT name FROM customers\nWHERE id = (SELECT customer_id FROM orders ORDER BY total DESC LIMIT 1);\n\n-- IN: a list\nSELECT name FROM customers\nWHERE id IN (SELECT customer_id FROM orders WHERE total > 500);\n\n-- Correlated: runs per row\nSELECT name FROM customers c\nWHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);'
+      },
+      {
+        title: 'EXISTS asks whether there is anything',
+        body: 'EXISTS is a boolean: true when the subquery returns at least one row. It stops at the first match, so it is the right way to ask "is there an order for this customer" without counting or listing them. `NOT EXISTS` finds the rows with no match at all, which is how you find the customers with no orders.',
+        code: '-- Customers who have never ordered\nSELECT c.name\nFROM customers c\nWHERE NOT EXISTS (\n  SELECT 1 FROM orders o WHERE o.customer_id = c.id\n);\n\n-- The same thing written with a join and a null test\nSELECT c.name FROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.id IS NULL;'
+      },
+      {
+        title: 'A CTE is a named query',
+        body: 'A common table expression is a query given a name with WITH, and it is then used like a table. It is the readable way to break a query into steps, and it is the standard way to write a recursive query. The materialised form is a hint to the planner to compute it once; the default form may be folded into the outer query.',
+        code: 'WITH recent AS (\n  SELECT customer_id, total\n  FROM orders\n  WHERE placed_at >= \'2026-01-01\'\n),\nspend AS (\n  SELECT customer_id, SUM(total) AS spent\n  FROM recent\n  GROUP BY customer_id\n)\nSELECT c.name, spend.spent\nFROM spend JOIN customers c ON c.id = spend.customer_id\nWHERE spend.spent > 1000;'
+      },
+      {
+        title: 'The recursive CTE',
+        body: 'A recursive CTE has two parts: the anchor, which is the starting row, and the recursive part, which refers back to the CTE itself. Postgres writes it as one statement with `WITH RECURSIVE`, and the anchor comes first. It is how a hierarchy is walked, whether the tree is employees under managers or categories under categories.',
+        code: 'WITH RECURSIVE tree AS (\n  SELECT id, name, parent_id, 1 AS depth\n  FROM categories WHERE parent_id IS NULL\n  UNION ALL\n  SELECT c.id, c.name, c.parent_id, t.depth + 1\n  FROM categories c\n  JOIN tree t ON c.parent_id = t.id\n)\nSELECT * FROM tree ORDER BY depth, name;'
+      },
+      {
+        title: 'A view is a query with a name',
+        body: 'A view stores a query and returns its rows whenever it is asked. A normal view is expanded into the outer query each time, so it is a naming device and not a performance one. A materialised view stores the result on disk and has to be refreshed, which makes it fast to read and stale until you refresh it.',
+        code: 'CREATE VIEW active_customers AS\nSELECT id, name, email FROM customers WHERE deleted_at IS NULL;\n\nSELECT * FROM active_customers;\n\n-- Postgres materialised view\nCREATE MATERIALIZED VIEW monthly_revenue AS\nSELECT date_trunc(\'month\', placed_at) AS month, SUM(total) AS revenue\nFROM orders GROUP BY 1;\n\nREFRESH MATERIALIZED VIEW monthly_revenue;'
+      },
+      {
+        title: 'Lateral joins and the row-at-a-time query',
+        body: 'A LATERAL join lets the inner query see the outer row, which is how you ask for the top three orders of each customer in one query. The alternative is a window function, which is usually the better answer because it does not repeat the scan. Knowing both is what makes the difference between a query that runs and a query that runs at scale.',
+        code: '-- Top three orders per customer, with a window\nSELECT customer_id, id, total\nFROM (\n  SELECT id, customer_id, total,\n    ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY total DESC) AS rn\n  FROM orders\n) ranked\nWHERE rn <= 3;\n\n-- The same thing with LATERAL\nSELECT c.id, o.id, o.total\nFROM customers c\nCROSS JOIN LATERAL (\n  SELECT id, total FROM orders\n  WHERE customer_id = c.id\n  ORDER BY total DESC LIMIT 3\n) o;'
+      }
+    ],
+    exam: 'Write a query that finds the customers who have never ordered using NOT EXISTS, and write the same answer with a CTE that totals each customer\'s spending this year.',
+    outcome: 'You can express a question that needs its own answer, and you can name that answer so the rest of the query can use it.'
+  },
+  'Transactions and locking': {
+    goal: 'Make a group of statements either all happen or none of them happen, and know when they will fight each other.',
+    material: [
+      {
+        title: 'What a transaction promises',
+        body: 'A transaction is a group of statements the database treats as one unit. It gives four guarantees, usually called ACID: atomicity, so either every statement lands or none does; consistency, so the rules on the data still hold at the end; isolation, so a concurrent transaction does not see half of your work; and durability, so a committed change survives a crash.',
+        code: 'BEGIN;\n  UPDATE account SET balance = balance - 100 WHERE id = 1;\n  UPDATE account SET balance = balance + 100 WHERE id = 2;\nCOMMIT;\n\n-- If anything goes wrong before the COMMIT\nROLLBACK;'
+      },
+      {
+        title: 'BEGIN, COMMIT and ROLLBACK',
+        body: '`BEGIN` opens a transaction, `COMMIT` makes it permanent and `ROLLBACK` undoes it. Most clients also have an autocommit mode, where every statement is its own transaction, and that mode is the default. A transaction is not free, so the habit to build is to open one only when several statements must agree.',
+        code: '-- Autocommit is on by default: each statement commits itself\nBEGIN;\n  INSERT INTO orders (customer_id, total) VALUES (1, 50);\n  UPDATE stock SET quantity = quantity - 1 WHERE product_id = 9;\nCOMMIT;\n\n-- Anything that fails leaves the transaction open\n-- and its changes invisible until you decide.'
+      },
+      {
+        title: 'The four isolation levels',
+        body: 'Isolation is how much of another transaction a query may see. READ UNCOMMITTED lets it see uncommitted changes, which is the fastest and the dirtiest. READ COMMITTED sees only committed data and is the Postgres default. REPEATABLE READ keeps one snapshot for the whole transaction, so the same query gives the same answer twice. SERIALIZABLE makes transactions behave as if they ran one after another, and the database will abort one of them if it cannot guarantee that.',
+        code: 'SET TRANSACTION ISOLATION LEVEL READ COMMITTED;\nSET TRANSACTION ISOLATION LEVEL REPEATABLE READ;\nSET TRANSACTION ISOLATION LEVEL SERIALIZABLE;'
+      },
+      {
+        title: 'The three problems isolation prevents',
+        body: 'Dirty read is reading another transaction\'s uncommitted change, so it reads a value that may never exist. Non-repeatable read is reading the same row twice in one transaction and getting two different values because someone changed it in between. Phantom read is a query that reads a set of rows and finds more rows the second time because someone inserted a matching row.',
+        code: '-- A repeatable-read transaction does not change under it\nBEGIN ISOLATION LEVEL REPEATABLE READ;\n  SELECT count(*) FROM orders WHERE total > 100;  -- 12\n  -- another transaction inserts 5 matching rows\n  SELECT count(*) FROM orders WHERE total > 100;  -- still 12\nCOMMIT;'
+      },
+      {
+        title: 'Row locks and the two kinds of conflict',
+        body: 'When two transactions touch the same row, one waits for the other. The lock is taken by `SELECT ... FOR UPDATE`, which locks the rows it read so nobody may change them until the transaction ends. `FOR SHARE` locks them too but only against a change, so many readers may hold it. The two kinds of conflict are a write lock waiting for a write lock, and a read waiting for a write.',
+        code: 'BEGIN;\n  SELECT total FROM orders WHERE id = 42 FOR UPDATE;\n  -- nobody else may change this row now\n  UPDATE orders SET total = 60 WHERE id = 42;\nCOMMIT;\n\n-- Lock only against changes\nSELECT total FROM orders WHERE id = 42 FOR SHARE;'
+      },
+      {
+        title: 'Deadlock, and how the database gets out of it',
+        body: 'A deadlock is two transactions each waiting for a lock the other holds. The database notices the cycle and kills one of them, so the survivor finishes and the victim gets an error and has to try again. The way to avoid causing one is to lock in the same order every time, and to keep transactions short so locks are not held for long.',
+        code: '-- Transaction A locks 1 then 2\nBEGIN;\n  SELECT * FROM account WHERE id = 1 FOR UPDATE;\n  SELECT * FROM account WHERE id = 2 FOR UPDATE;\nCOMMIT;\n\n-- Transaction B locks 2 then 1: deadlock\n-- Always take the locks in the same order.'
+      }
+    ],
+    exam: 'Write a transaction that moves money between two accounts and rolls back if the second update fails, and name the isolation level that stops a second read seeing a different answer.',
+    outcome: 'You can group statements so they land together or not at all, and you know what a lock is waiting on.'
   },
   Replication: {
     goal: 'Set up a primary and a standby, and know what the replication settings mean.',
@@ -219,17 +389,7 @@ export const SQL_CHAPTERS = {
       {
         title: 'The three levels of replication',
         body: 'Asynchronous is the default: the primary commits and answers the client without waiting for the standby, so the standby can fall behind. Synchronous waits for the standby to acknowledge before committing, at the cost of latency. Logical replication sends the row changes as events and lets you filter them, which is how you replicate a subset of a table to a different server.',
-        code: 'Postgres levels:\n  asynchronous     the default, no wait\n  synchronous      commit waits for the standby\n  logical         row events, filterable\n\nMySQL:  asynchronous, semi-synchronous, group replication',
-        chart: {
-          kind: 'bar',
-          title: 'The three levels of replication',
-          caption: 'Asynchronous does not wait, synchronous waits for one standby, and quorum waits for a majority. The trade is speed against the guarantee.',
-          data: [
-            { label: 'Asynchronous — speed', value: 100, max: 100, color: '#95ffa4' },
-            { label: 'Synchronous — guarantee', value: 50, max: 100, color: '#ffb86c' },
-            { label: 'Quorum — guarantee', value: 90, max: 100, color: '#65b2ff' }
-          ]
-        }
+        code: 'Postgres levels:\n  asynchronous     the default, no wait\n  synchronous      commit waits for the standby\n  logical         row events, filterable\n\nMySQL:  asynchronous, semi-synchronous, group replication'
       },
       {
         title: 'The connection and the user',
@@ -245,9 +405,88 @@ export const SQL_CHAPTERS = {
         title: 'Knowing whether it works',
         body: 'The question is always the same: is the standby caught up, and is the copy healthy? Postgres shows the last received and replayed WAL positions; MySQL shows the seconds behind and the last error. A standby that is far behind is not a failover plan, it is a hope, and the lag is the number to watch.',
         code: 'Postgres:\n  SELECT * FROM pg_stat_replication;\n\nMySQL:\n  SHOW REPLICA STATUS\\G\n  Seconds_Behind_Source: 0\n  Last_Error:'
+      },
+      {
+        title: 'Failing over, and the split brain',
+        body: 'Failing over means promoting the standby to be the primary, which is a decision and not an automatic event. The danger is split brain, where both servers believe they are primary and accept writes, and the two sets of writes then conflict. A fencing token, a single writer election or a deliberate pause before promotion is what prevents it.',
+        code: '-- Promote the standby by hand, after the primary is stopped\nSELECT pg_promote(true, 60);\n\n-- The rule: never promote while the old primary can still write'
       }
     ],
     exam: 'Explain what a standby is for, name the three replication levels, and show the command that points a standby at its primary.',
     outcome: 'You can set up a standby, and you can tell from the status output whether the copy is healthy and caught up.'
+  },
+  'Schema design': {
+    goal: 'Shape the tables so the data is hard to get wrong and easy to change later.',
+    material: [
+      {
+        title: 'Normalisation, and when to stop',
+        body: 'A table is normalised when each fact is stored once. First normal form says no repeating groups, so a list of values belongs in its own table. Second normal form says every non-key column depends on the whole key. Third normal form says no column depends on a column that is not part of the key. The rule of thumb is to normalise until you are sure, and then stop before the joins become the slow part.',
+        code: '-- Not normalised: the phone number lives in the row\nCREATE TABLE customer (\n  id INT PRIMARY KEY, name VARCHAR(80), phone VARCHAR(20)\n);\n\n-- Normalised: each fact once\nCREATE TABLE phone (\n  customer_id INT REFERENCES customer(id),\n  number VARCHAR(20),\n  PRIMARY KEY (customer_id, number)\n);'
+      },
+      {
+        title: 'The keys and what they promise',
+        body: 'A primary key identifies a row and is never null. A foreign key points at a row in another table and is what stops the reference from going stale. A unique constraint says no two rows may share the value. The difference between a unique key and a primary key is that the primary key is the identity of the row, and a table has exactly one.',
+        code: 'CREATE TABLE order_item (\n  id          SERIAL PRIMARY KEY,\n  order_id    INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,\n  product_id  INTEGER NOT NULL REFERENCES products(id),\n  quantity    INTEGER NOT NULL CHECK (quantity > 0),\n  unit_price  NUMERIC(10,2) NOT NULL,\n  UNIQUE (order_id, product_id)\n);'
+      },
+      {
+        title: 'The constraints that keep the data honest',
+        body: 'NOT NULL says a value must be there, UNIQUE says it cannot repeat, CHECK says it must satisfy a rule, and the REFERENCES clause says it must point at a real row. All four are enforced by the database, which means they hold no matter which application writes the row. That is the whole argument for putting them in the schema rather than in the code.',
+        code: 'ALTER TABLE products\n  ADD CONSTRAINT products_price_positive CHECK (price > 0),\n  ADD CONSTRAINT products_sku_unique UNIQUE (sku),\n  ALTER COLUMN name SET NOT NULL;'
+      },
+      {
+        title: 'The types decide what the data can be',
+        body: 'The type of a column is a promise about what will always be true of its values. An integer column will always be a whole number, a timestamp column will always be a point in time, and a boolean column will never be null unless you say it may be. Choosing `TEXT` for everything loses every one of those promises and pushes the checking into every application that reads the data.',
+        code: 'CREATE TABLE account (\n  id         SERIAL PRIMARY KEY,\n  email      VARCHAR(254) NOT NULL UNIQUE,\n  balance    NUMERIC(12,2) NOT NULL DEFAULT 0,\n  is_active  BOOLEAN NOT NULL DEFAULT true,\n  created_at TIMESTAMPTZ NOT NULL DEFAULT now()\n);'
+      },
+      {
+        title: 'One big table or many small ones',
+        body: 'A table with a nullable column for every kind of record is a table with two shapes in it, and the code that reads it has to check which shape it has. Splitting it means each table has one shape and the query says which one it wants, joined. The cost is a join; the benefit is that the constraints can be real instead of conditional.',
+        code: '-- One table, two shapes\nCREATE TABLE thing (id INT PRIMARY KEY, name TEXT, file_path TEXT, url TEXT);\n\n-- Two tables, one shape each\nCREATE TABLE document (id INT PRIMARY KEY, name TEXT, file_path TEXT);\nCREATE TABLE bookmark  (id INT PRIMARY KEY, name TEXT, url TEXT);'
+      },
+      {
+        title: 'Naming and the columns you add later',
+        body: 'Names should say what the value is, not where it came from: `created_at` rather than `ts_from_import`. Timestamps should be `TIMESTAMPTZ` and stored in UTC, because a timezone-less timestamp is a timestamp nobody can compare across machines. And every table should carry a primary key, because a table without one cannot be replicated and cannot be read reliably in a transaction.',
+        code: 'ALTER TABLE products ADD COLUMN created_at TIMESTAMPTZ NOT NULL DEFAULT now();\nALTER TABLE products ADD COLUMN updated_at TIMESTAMPTZ;\n\n-- Every table, always\nid BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY'
+      }
+    ],
+    exam: 'Design a schema for orders and order items with the keys, the constraints and the types that keep bad data out, and say which one of the constraints stops a row pointing at an order that does not exist.',
+    outcome: 'You can shape a schema so the database itself refuses the mistakes, and you can explain why each constraint is there.'
+  },
+  'Performance and the plan': {
+    goal: 'Find out why a query is slow and fix it with an index or a rewrite.',
+    material: [
+      {
+        title: 'The plan is the answer',
+        body: 'Before you change anything, ask the database what it did. `EXPLAIN` shows the plan it intends and `EXPLAIN ANALYZE` shows the plan it actually ran, with the real time and the real number of rows at each step. The plan is read from the top down: each line is a step, the indented lines under it are the children it pulled from, and the order of the lines is the order the rows flow.',
+        code: 'EXPLAIN\nSELECT * FROM orders WHERE customer_id = 42;\n\nEXPLAIN ANALYZE\nSELECT * FROM orders WHERE customer_id = 42;'
+      },
+      {
+        title: 'Reading the two costs',
+        body: 'Every plan line carries two numbers: the cost the planner estimated, and the actual time and rows. When the estimate is far from the actual, the planner chose the wrong plan, and the usual reason is stale statistics. `ANALYZE` refreshes them. When the estimates are close but the actual time is high, the plan is fine and the operation itself is the cost.',
+        code: '-- The estimate says 1 row, the reality says 50000\nSeq Scan on orders (cost=0.00..8.30 rows=1 width=64)\n  Filter: (customer_id = 42)\n  Rows Removed by Filter: 49999\n\n-- Fix the estimate\nANALYZE orders;'
+      },
+      {
+        title: 'The scan types',
+        body: 'A sequential scan reads the whole table, and on a small table that is the fastest thing there is. An index scan reads an index and then fetches the rows it points at. A bitmap index scan reads the index for the matching rows and then reads the rows in one go, which is better when the match is a large fraction of the table. Nested loop, hash join and merge join are how two inputs are combined.',
+        code: '-- Small table: sequential scan is right\nSeq Scan on products  (cost=0.00..5.00 rows=200 width=32)\n\n-- Large table with a selective index\nIndex Scan using orders_customer_idx on orders\n  Index Cond: (customer_id = 42)\n\n-- Many matches: bitmap scan\nBitmap Index Scan on orders_created_idx'
+      },
+      {
+        title: 'The index, and what it buys',
+        body: 'An index is a second copy of the data in the order of one column, which lets the database find rows without reading the table. A B-tree index works for equality, ranges and ordering. It speeds up reads and slows down writes, because every insert has to update it too. An index on a column used in a WHERE, a JOIN or an ORDER BY is the one that pays.',
+        code: 'CREATE INDEX orders_customer_idx ON orders (customer_id);\nCREATE INDEX orders_created_idx ON orders (placed_at DESC);\n\n-- Two columns, in order: useful for customer and then date\nCREATE INDEX orders_customer_date_idx ON orders (customer_id, placed_at);'
+      },
+      {
+        title: 'Composite indexes and the order of the columns',
+        body: 'A composite index on (a, b) is sorted by a and then by b within each a. That means it can be used for a query on a alone, on a and b, or on a with b ordered, but not for b alone. Postgres also uses an index for a query only if the columns before the one you filter on are all constrained, so the leftmost column is the one that decides.',
+        code: '-- index on (customer_id, placed_at)\nWHERE customer_id = 42              -- uses the index\nWHERE customer_id = 42 AND placed_at > ...  -- uses the index\nWHERE placed_at > ...              -- cannot use it\n\n-- Postgres will sometimes scan the index in order instead\nSET enable_seqscan = off;'
+      },
+      {
+        title: 'Fixing a slow query, in order',
+        body: 'The order that works: read the plan, look for the step that removes the most rows, and decide whether it is slow because the index is missing, because the index is not selective enough, or because the query asks for more than it needs. The last is the common one, and `SELECT *` on a wide table is the usual culprit. Only after that is it worth adding an index.',
+        code: '-- 1. Look at the plan\nEXPLAIN ANALYZE SELECT * FROM orders WHERE customer_id = 42;\n\n-- 2. Ask for less\nSELECT id, total, placed_at FROM orders WHERE customer_id = 42;\n\n-- 3. Add the index that matches the filter\nCREATE INDEX CONCURRENTLY orders_customer_idx ON orders (customer_id);\n\n-- 4. Check it is used\nEXPLAIN ANALYZE SELECT id FROM orders WHERE customer_id = 42;'
+      }
+    ],
+    exam: 'Read an EXPLAIN ANALYZE plan for a slow query, say which step is the expensive one, and give the index that would fix it.',
+    outcome: 'You can read a query plan, find the expensive step, and choose the index that removes it.'
   }
 };

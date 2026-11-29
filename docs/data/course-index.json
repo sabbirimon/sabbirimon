@@ -1,6 +1,6 @@
 {
   "language": "en",
-  "exerciseCount": 2222,
+  "exerciseCount": 2241,
   "courses": [
     {
       "id": "code",
@@ -5637,6 +5637,139 @@
           "chapter": "Replication",
           "brief": "This lab focuses on setting up a MySQL replication environment using ProxySQL, integrated with a FastAPI application. You will learn how to configure a MySQL master-slave architecture to enhance database performance and reliability, while utilizing ProxySQL for efficient query routing. The FastAPI application will serve as a practical example to demonstrate how to interact with the replicated database setup. By the end of this lab, you will have a comprehensive understanding of integrating MySQL replication with modern web applications using ProxySQL and FastAPI deployed on AWS.",
           "url": "https://imon.com.bd/sql.html?exercise=replication-003-setting-up-mysql-replication-with-proxys"
+        },
+        {
+          "id": "sql-001-clause-order-and-filters",
+          "title": "Filter a table with WHERE, IN and BETWEEN",
+          "chapter": "Queries and filters",
+          "brief": "A query asks for the columns, names the table, filters the rows with WHERE, sorts them with ORDER BY and takes only as many as are asked for with LIMIT. The clauses always come in that order, and the filter is where most of the work is done.\n\nWrite a query that returns the customers from one country that were created this year, sorted by name, showing only the name, the country and the date it was created.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-001-clause-order-and-filters"
+        },
+        {
+          "id": "sql-002-like-patterns-and-null",
+          "title": "Match a pattern and find the missing values",
+          "chapter": "Queries and filters",
+          "brief": "LIKE matches a string against a pattern, where % stands for any number of characters and _ stands for exactly one. A column with no value holds NULL, and NULL is never equal to anything, so the only correct test for it is IS NULL.\n\nWrite a query that finds every product whose name contains \"shirt\", and a second that finds every order that has no discount recorded.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-002-like-patterns-and-null"
+        },
+        {
+          "id": "sql-003-aliases-and-computed-columns",
+          "title": "Compute a column and give it a name",
+          "chapter": "Queries and filters",
+          "brief": "Anything you can calculate can be selected, and AS gives the result a name. The name may then be used in ORDER BY and in GROUP BY, but not in WHERE, because the filter runs before the output names exist.\n\nWrite a query that lists each order with a computed column for the line total, named line_total, sorted by that column from the largest down.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-003-aliases-and-computed-columns"
+        },
+        {
+          "id": "sql-004-inner-and-left-join",
+          "title": "Join two tables on a foreign key",
+          "chapter": "Joins",
+          "brief": "A join lines two tables up side by side where a column in one equals a column in the other. The usual link is a foreign key. An INNER JOIN keeps only the rows that match on both sides; a LEFT JOIN keeps every row of the left table and fills the right side with NULL where there is no match.\n\nWrite a query that lists every customer with the total they have spent, including the customers who have never ordered.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-004-inner-and-left-join"
+        },
+        {
+          "id": "sql-005-join-three-tables",
+          "title": "Join three tables together",
+          "chapter": "Joins",
+          "brief": "A join is written one at a time, and each one adds a table to the result. When three tables are involved the condition is usually spread across two ON clauses, and the first join pairs the rows while the second pairs the result.\n\nWrite a query that lists the name of each customer, the total of their order and the name of the product they bought, showing only the shirts.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-005-join-three-tables"
+        },
+        {
+          "id": "sql-006-filter-on-the-right-table",
+          "title": "Keep the outer join when you filter",
+          "chapter": "Joins",
+          "brief": "A WHERE clause on a joined table quietly turns an outer join into an inner one, because the rows with no match hold NULL there and NULL fails the comparison. To keep the outer behaviour and still filter, the test belongs in the ON clause, where it decides which rows match instead of which rows survive.\n\nWrite a query that lists every customer and their order count, where only orders over 100 are counted and a customer with none still appears.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-006-filter-on-the-right-table"
+        },
+        {
+          "id": "sql-007-group-by-and-having",
+          "title": "Group the rows and filter the groups",
+          "chapter": "Aggregation",
+          "brief": "GROUP BY splits the rows into groups and the aggregate runs once per group. WHERE filters rows before the grouping; HAVING filters the groups afterwards, which is why a HAVING clause almost always holds an aggregate.\n\nWrite a query that totals each customer's spending, keeps only the customers with three or more orders, and reports the order count and the revenue.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-007-group-by-and-having"
+        },
+        {
+          "id": "sql-008-count-distinct-after-a-join",
+          "title": "Count the things, not the joined rows",
+          "chapter": "Aggregation",
+          "brief": "A join that fans out rows changes what COUNT counts. One customer with five orders is five joined rows, so COUNT(*) says five and COUNT(DISTINCT o.id) says one. Whenever a join can multiply rows, the count that means how many things needs the DISTINCT.\n\nWrite a query that counts how many distinct orders each customer has placed, ignoring the customers with none.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-008-count-distinct-after-a-join"
+        },
+        {
+          "id": "sql-009-case-inside-an-aggregate",
+          "title": "Split a total by status with CASE",
+          "chapter": "Aggregation",
+          "brief": "CASE returns a value for each row, and the result can be handed to an aggregate. It lets one pass over the table produce several figures at once, instead of running several queries and joining the answers together afterwards.\n\nWrite one query that returns the revenue of the paid orders and the revenue of the refunded orders, as two columns.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-009-case-inside-an-aggregate"
+        },
+        {
+          "id": "sql-010-transaction-with-commit-and-rollback",
+          "title": "Move money inside a transaction",
+          "chapter": "Transactions and locking",
+          "brief": "A transaction is a group of statements the database treats as one unit. BEGIN opens it, COMMIT makes it permanent and ROLLBACK undoes it. A transfer is the classic example, because taking the money from one account and giving it to another must either happen or not happen at all.\n\nWrite the transaction that moves 100 from account 1 to account 2, and rolls it back if the second update fails.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-010-transaction-with-commit-and-rollback"
+        },
+        {
+          "id": "sql-011-isolation-levels",
+          "title": "Set the isolation level of a transaction",
+          "chapter": "Transactions and locking",
+          "brief": "Isolation is how much of another transaction a query may see. READ COMMITTED sees only committed data and is the Postgres default. REPEATABLE READ keeps one snapshot for the whole transaction, so the same query gives the same answer twice. SERIALIZABLE makes transactions behave as if they ran one after another, and the database aborts one of them if it cannot guarantee that.\n\nWrite the transaction that runs at the REPEATABLE READ level and counts the large orders twice to show the count does not change.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-011-isolation-levels"
+        },
+        {
+          "id": "sql-012-row-locking-and-deadlock",
+          "title": "Lock a row and avoid the deadlock",
+          "chapter": "Transactions and locking",
+          "brief": "SELECT ... FOR UPDATE locks the rows it reads so nobody may change them until the transaction ends. FOR SHARE locks them only against a change, so many readers may hold it. Two transactions each waiting for a lock the other holds is a deadlock, and the way to avoid causing one is to take the locks in the same order every time.\n\nWrite the transaction that locks account 1 and then account 2, with FOR UPDATE, so that a second transaction taking the same locks waits rather than deadlocking.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-012-row-locking-and-deadlock"
+        },
+        {
+          "id": "sql-013-schema-with-constraints",
+          "title": "Build a table whose constraints keep the data clean",
+          "chapter": "Schema design",
+          "brief": "The constraints on a table are what stop bad data arriving, and the database enforces them whatever the application does. NOT NULL says a value must be there, UNIQUE says it cannot repeat, CHECK says it must satisfy a rule and REFERENCES says it must point at a real row.\n\nWrite the CREATE TABLE for order_item with a primary key, a foreign key to orders, a quantity that must be positive and a unique pair of order and product.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-013-schema-with-constraints"
+        },
+        {
+          "id": "sql-014-alter-a-table-safely",
+          "title": "Change a table that already holds data",
+          "chapter": "Schema design",
+          "brief": "A table that already holds rows cannot always be changed in one step. Adding a NOT NULL column needs a default or a second statement, and changing a type may need a new column and a copy. The rule is that the migration must work against the data that is already there, not against an empty table.\n\nWrite the statements that add a created_at timestamp column that is not null and defaults to now, then add a unique constraint on the sku column.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-014-alter-a-table-safely"
+        },
+        {
+          "id": "sql-015-read-the-query-plan",
+          "title": "Read the plan of a slow query",
+          "chapter": "Performance and the plan",
+          "brief": "Before you change anything, ask the database what it did. EXPLAIN shows the plan it intends and EXPLAIN ANALYZE shows the plan it actually ran, with the real time and the real number of rows at each step. Each line is a step, the indented lines under it are the children it pulled from, and the order of the lines is the order the rows flow.\n\nWrite the EXPLAIN ANALYZE for a query that reads the orders of one customer, and then the index that would let the database find those rows without reading the whole table.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-015-read-the-query-plan"
+        },
+        {
+          "id": "sql-016-composite-index-order",
+          "title": "Build a composite index and know its order",
+          "chapter": "Performance and the plan",
+          "brief": "A composite index on (a, b) is sorted by a and then by b within each a. It can be used for a query on a alone, on a and b, or on a with b in order, but never for b alone. The leftmost column decides whether the index is usable at all.\n\nWrite the composite index on the customer and the date, and then a query that uses it: the customer, and only their orders from this year, newest first.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-016-composite-index-order"
+        },
+        {
+          "id": "sql-017-subquery-and-exists",
+          "title": "Find the rows with no match using NOT EXISTS",
+          "chapter": "Subqueries, CTEs and views",
+          "brief": "A subquery is a SELECT in parentheses that runs first. EXISTS is a boolean: it is true when the subquery returns at least one row, and it stops at the first match. NOT EXISTS finds the rows with no match at all, which is how you find the customers who have never ordered without counting or listing the orders.\n\nWrite the query that finds the customers who have never placed an order, using NOT EXISTS.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-017-subquery-and-exists"
+        },
+        {
+          "id": "sql-018-cte-and-recursive-cte",
+          "title": "Name a query with a CTE and walk a tree with a recursive one",
+          "chapter": "Subqueries, CTEs and views",
+          "brief": "A common table expression is a query given a name with WITH, and it is then used like a table. The recursive form has two parts: the anchor, which is the starting row, and the recursive part, which refers back to the CTE itself. It is how a hierarchy is walked.\n\nWrite the recursive query that lists every category in a category tree, with the depth of each one below the top level.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-018-cte-and-recursive-cte"
+        },
+        {
+          "id": "sql-019-view-and-materialised-view",
+          "title": "Store a query as a view",
+          "chapter": "Subqueries, CTEs and views",
+          "brief": "A view stores a query and returns its rows whenever it is asked. A normal view is expanded into the outer query each time, so it is a naming device and not a performance one. A materialised view stores the result on disk and has to be refreshed, which makes it fast to read and stale until you refresh it.\n\nWrite a view of the active customers, and then a materialised view of the revenue per month, with the statement that refreshes it.",
+          "url": "https://imon.com.bd/sql.html?exercise=sql-019-view-and-materialised-view"
         }
       ]
     },
