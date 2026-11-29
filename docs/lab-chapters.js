@@ -394,6 +394,66 @@ export const CHAPTERS = {
         title: 'The preview is the real page',
         body: 'Whatever you write in the editor is turned into a page on the right. It is the same code a browser would run.',
         code: '<h1>Hello</h1>'
+      },
+      {
+        title: 'A tag has an opening and a closing',
+        body: 'Most elements come in a pair: the opening tag says what starts and the closing tag says where it stops. Some, like the image and the line break, are empty and have no closing tag at all.',
+        code: '<p>The opening tag starts it.</p>\n\n<img src="cat.png" alt="A cat">\n<br>\n<input type="text">'
+      },
+      {
+        title: 'The attributes',
+        body: 'An attribute is extra information on a tag, written as name and value inside the tag. The `href` of a link, the `src` of an image and the `class` of any element are all attributes.',
+        code: '<a href="https://example.com">Example</a>\n<img src="cat.png" alt="A cat" width="200">\n<div class="card wide">...</div>'
+      },
+      {
+        title: 'The document structure',
+        body: 'Every page has the same skeleton: the doctype, the html element, the head with its metadata, and the body with the content. The browser builds a tree from it, and that tree is the DOM.',
+        code: '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Hello</h1>\n</body>\n</html>'
+      },
+      {
+        title: 'The head and the body',
+        body: 'The head holds what the browser needs to know about the page and nobody sees: the title, the character set, the stylesheet link. The body holds what the visitor sees.',
+        code: '<head>\n  <title>Notes</title>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n  <main>\n    <h1>Notes</h1>\n  </main>\n</body>'
+      },
+      {
+        title: 'The headings and the paragraph',
+        body: 'The headings are h1 to h6 and they describe the structure of the document rather than the size of the text. A paragraph is a block of text, and the browser gives it space above and below by default.',
+        code: '<h1>The page title</h1>\n<h2>The first section</h2>\n<h3>A subsection</h3>\n\n<p>A paragraph of text. The browser puts space above and below it.</p>'
+      },
+      {
+        title: 'The link',
+        body: 'A link is an anchor with an `href`. The text between the tags is what the visitor sees, and the address is what the browser goes to. An absolute address starts with the scheme; a relative one starts with a slash.',
+        code: '<a href="https://example.com">An external site</a>\n<a href="/about">A page on this site</a>\n<a href="notes.html">A page next to this one</a>\n<a href="#section">A place on this page</a>'
+      },
+      {
+        title: 'The image',
+        body: 'An image is an empty element with a source and an alt. The alt text is what a screen reader reads and what shows if the image fails, so it describes the content rather than naming the file.',
+        code: '<img src="cat.jpg" alt="A cat asleep on a keyboard">\n\n<img src="logo.svg" alt="IMON" width="120" height="40" loading="lazy">'
+      },
+      {
+        title: 'The list',
+        body: 'An unordered list is a set of items with no order and an ordered list is one with an order. The list element holds the items and each item is its own element, which is what lets you style them separately.',
+        code: '<ul>\n  <li>Milk</li>\n  <li>Bread</li>\n</ul>\n\n<ol>\n  <li>Boil the water</li>\n  <li>Add the tea</li>\n</ol>'
+      },
+      {
+        title: 'The comment',
+        body: 'An HTML comment is not shown and is not run. It is for the reader of the source, and it is the right place to explain why a piece of markup is the way it is.',
+        code: '<!-- the banner sits above the fold on every page -->\n<header class="banner">...</header>\n\n<!--[if IE]>\n  <p>Please use a modern browser.</p>\n<![endif]-->'
+      },
+      {
+        title: 'The table',
+        body: 'A table is rows and cells. The `th` cell is a header and `thead` and `tbody` group the rows, and using them is what lets a screen reader read the table properly.',
+        code: '<table>\n  <thead>\n    <tr><th>Name</th><th>Count</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Milk</td><td>3</td></tr>\n  </tbody>\n</table>'
+      },
+      {
+        title: 'The form',
+        body: 'A form collects input and sends it. Each control has a name, and the name is what the server receives — the visible label is separate, which is why every input needs an id and a matching label.',
+        code: '<form action="/subscribe" method="post">\n  <label for="email">Email</label>\n  <input type="email" id="email" name="email" required>\n\n  <button type="submit">Subscribe</button>\n</form>'
+      },
+      {
+        title: 'How the browser reads it',
+        body: 'The browser parses the HTML into a tree, and that tree is what CSS styles and JavaScript changes. Reading the page in the developer tools shows you that tree, and it is the fastest way to see what the browser actually made of your markup.',
+        code: '// in the console\ndocument.body.innerHTML\ndocument.querySelectorAll("li").length\n\n// and in the Elements panel, the tree is the HTML you wrote'
       }
     ],
     exam: 'Your code is read as text and checked for the elements or properties the exercise names. Press Run to see the result, then Check answer to have it marked.',
@@ -412,6 +472,96 @@ export const CHAPTERS = {
         title: 'One rule, many parts',
         body: 'A selector can list several elements at once, so one rule can style them all the same.',
         code: 'h1, h2, p {\n  color: blue;\n}'
+      },
+      {
+        title: 'Where the CSS goes',
+        body: 'CSS goes in three places: in a file linked from the head, in a style block in the head, or inline on an element. The file is the right answer for almost everything, and the inline one is for the single value that has to change.',
+        code: '<!-- a file -->\n<link rel="stylesheet" href="style.css">\n\n<!-- a block -->\n<style>\n  body { font-family: system-ui, sans-serif; }\n</style>\n\n<!-- inline, for one value -->\n<p style="color: red">This one only</p>'
+      },
+      {
+        title: 'The class selector',
+        body: 'A class is written with a dot and picks every element that has that class. Classes are the main way to style things, because a class is a name you choose rather than a name the HTML already has.',
+        code: '.card {\n  border: 1px solid #ddd;\n  border-radius: 8px;\n  padding: 16px;\n}\n\n<div class="card">...</div>\n<div class="card wide">...</div>'
+      },
+      {
+        title: 'The id selector',
+        body: 'An id is written with a hash and it must be unique on the page. The specificity of an id is higher than a class, which is why it is a poor choice for styling and a good one for a target in JavaScript.',
+        code: '#header {\n  background: #111;\n}\n\n<header id="header">...</header>\n\n// and in JavaScript\ndocument.getElementById("header")'
+      },
+      {
+        title: 'The box model',
+        body: 'Every element is a box with the content in the middle and the padding, the border and the margin around it. The width you set is the width of the content unless you change the box-sizing, and that one line saves an afternoon of maths.',
+        code: '* {\n  box-sizing: border-box;\n}\n\n.card {\n  width: 300px;\n  padding: 20px;\n  border: 2px solid #ccc;\n  margin: 16px;\n}'
+      },
+      {
+        title: 'The units',
+        body: 'Pixels are fixed, and everything else is relative to something. The `rem` is relative to the root font size, the `em` to the font size of the element itself, and the percentages to the parent.',
+        code: 'font-size: 16px;\npadding: 1rem;      /* 16px by default */\nmargin: 2em;       /* twice this element\'s font size */\nwidth: 50%;        /* half the parent */\nwidth: 50vw;       /* half the viewport width */'
+      },
+      {
+        title: 'The colours',
+        body: 'A colour can be a name, a hex code, a function with red, green and blue, or a function with hue, saturation and lightness. The hex and the rgb function are the ones you will use most.',
+        code: 'color: red;\ncolor: #1a2b3c;\ncolor: rgb(26, 43, 60);\ncolor: rgba(26, 43, 60, 0.5);\ncolor: hsl(210, 45%, 17%);\n\n/* and the transparent one, which is not the same as none */\nbackground: transparent;'
+      },
+      {
+        title: 'The inheritance',
+        body: 'A property set on a parent is inherited by the children unless a child sets its own. Most text properties inherit; most box properties do not, which is why `margin` on the body does not move every button on the page.',
+        code: 'body {\n  font-family: system-ui, sans-serif;\n  color: #222;\n}\n\n/* inherited by everything: */\nh1 { }\n\n/* NOT inherited, set on every button: */\nbutton { margin: 0; padding: 8px 12px; }'
+      },
+      {
+        title: 'The specificity',
+        body: 'When two rules set the same property, the more specific one wins. The order of specificity is: inline style, then id, then class and attribute, then element name, then the universal selector. Two rules of equal specificity are decided by which comes later.',
+        code: '/* specificity: 0-1-0 */\n.card { color: blue; }\n\n/* specificity: 1-0-0, this wins */\n#header { color: red; }\n\n/* specificity: 0-0-1, this loses to both */\np { color: green; }'
+      },
+      {
+        title: 'The cascade and the order',
+        body: 'The cascade is the whole rule: for every property, the browser collects every rule that sets it, sorts by specificity, and applies the winner. When the specificity is equal, the last rule in the file wins, which is why the order of your stylesheet matters.',
+        code: '.btn { color: blue; }\n.btn { color: red; }   /* red wins, same specificity */\n\n/* and the safe way to win on purpose */\n.btn.primary { color: blue; }   /* specificity 0-2-0 */'
+      },
+      {
+        title: 'The pseudo-classes',
+        body: 'A pseudo-class styles an element in a particular state. The link one is the classic: `a:link` is an unvisited link and `a:visited` is a visited one, and they are the only two a browser lets you style differently.',
+        code: 'a:link { color: blue; }\na:visited { color: purple; }\na:hover { color: red; }\na:active { color: green; }\n\nbutton:focus { outline: 2px solid gold; }\ninput:focus { border-color: blue; }'
+      },
+      {
+        title: 'The pseudo-elements',
+        body: 'A pseudo-element styles a part of an element that is not an element of its own. The `::before` and `::after` are the common ones, and they can hold content as well as style.',
+        code: 'p::before {\n  content: "→ ";\n}\n\nli::marker {\n  color: #999;\n}\n\ninput::placeholder {\n  color: #aaa;\n}'
+      },
+      {
+        title: 'The descendant and the child',
+        body: 'A space between two selectors means any descendant. The `>` means a direct child. The difference matters as soon as the markup has any nesting at all.',
+        code: '.card p { margin: 0; }        /* any p inside a card */\n.card > p { margin: 0; }       /* only a direct child */\n\n.card p span { color: grey; }  /* a span inside a p inside a card */'
+      },
+      {
+        title: 'The media query',
+        body: 'A media query applies the rules inside it only when the condition holds. It is how one stylesheet serves the phone and the desktop, and the breakpoint is the width where the layout has to change.',
+        code: '@media (max-width: 600px) {\n  .card { width: 100%; }\n}\n\n@media (min-width: 601px) {\n  .card { width: 50%; }\n}\n\n@media print { .nav { display: none; } }'
+      },
+      {
+        title: 'The custom property',
+        body: 'A custom property is a name you define and use anywhere, which is how a set of colours or a spacing scale is written down once. The `var()` with a fallback is what keeps the page working if the variable is not set.',
+        code: ':root {\n  --brand: #2563eb;\n  --space: 16px;\n  --radius: 8px;\n}\n\n.btn {\n  background: var(--brand);\n  padding: var(--space);\n  border-radius: var(--radius, 4px);\n}'
+      },
+      {
+        title: 'The layout properties',
+        body: 'The four that decide where things sit: `display` decides what kind of box it is, `position` takes it out of the flow, `margin` and `padding` move it, and `width` and `height` size it.',
+        code: '.box {\n  display: flex;\n  position: relative;\n  margin: 16px auto;\n  padding: 12px;\n  width: 300px;\n  height: 200px;\n}'
+      },
+      {
+        title: 'The display property',
+        body: 'Display is the first decision in any layout. `block` stacks and takes the full width, `inline` flows with the text, `inline-block` does both, and `flex` and `grid` arrange the children.',
+        code: '.a { display: block; }\n.b { display: inline; }\n.c { display: inline-block; }\n.d { display: flex; }\n.e { display: grid; }\n.f { display: none; }'
+      },
+      {
+        title: 'The hover and the focus',
+        body: 'A page is used with a mouse and with a keyboard, and the styles have to cover both. A button that only reacts to `:hover` is unusable with a keyboard, and the focus outline is how a keyboard user knows where they are.',
+        code: '.btn:hover { background: #1d4ed8; }\n.btn:focus-visible { outline: 2px solid #111; }\n\n/* never remove the outline without replacing it */\n/* outline: none;   <- this is the bug */'
+      },
+      {
+        title: 'Reading the computed style',
+        body: 'When a rule is not doing what you expected, the developer tools show the computed value — what the browser actually ended up with, after the cascade, the inheritance and the defaults.',
+        code: '// in the console\ngetComputedStyle(document.querySelector("h1")).color\ngetComputedStyle(document.querySelector("h1")).fontSize\n\n// and in the Styles panel, the crossed-out rule is the one that lost'
       }
     ],
     exam: 'The checker looks for the property the exercise asks for and for the selector it should sit on.',
@@ -459,6 +609,56 @@ export const CHAPTERS = {
         title: 'Look at the preview as you go',
         body: 'The preview updates as you type. Use it to check that what you built is what you meant.',
         code: '<!-- press Run to refresh it -->'
+      },
+      {
+        title: 'How the checker works',
+        body: 'The checker reads the HTML and the CSS you wrote and looks for the things the challenge names. It looks for the element by its tag, class or id, then for the property inside it. It does not care how you spell the layout or which colours you chose.',
+        code: '<!-- the challenge asks for a card with a title and a price -->\n<article class="card">\n  <h2>Product name</h2>\n  <p class="price">120</p>\n</article>\n\n/* the checker looks for .card, then h2 inside it,\n   then .price inside it */'
+      },
+      {
+        title: 'Start with the structure',
+        body: 'Write the markup before the styling. Get the elements and the nesting right while it is still plain, then add the appearance. Changing the structure later is much harder once the CSS depends on it.',
+        code: '<!-- structure first -->\n<header>\n  <nav>...</nav>\n</header>\n<main>\n  <section>...</section>\n</main>\n<footer>...</footer>\n\n<!-- styling second -->'
+      },
+      {
+        title: 'Name your classes',
+        body: 'A class that says what the thing is beats a class that says what it looks like. `.price` survives a redesign; `.grey-box` becomes a lie the day the box turns blue.',
+        code: '/* survives a redesign */\n.price { color: #111; font-weight: 600; }\n\n/* becomes a lie the day the colour changes */\n.dark-text { color: #111; font-weight: 600; }'
+      },
+      {
+        title: 'The layout is a choice',
+        body: 'For a row of cards the usual answer is flexbox or grid. Grid when the columns should line up across several rows, flexbox when there is one row that should wrap.',
+        code: '.cards {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 1rem;\n}\n\n/* or, for one wrapping row */\n.cards {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 1rem;\n}\n.cards > * { flex: 1 1 16rem; }'
+      },
+      {
+        title: 'Make it work on a phone',
+        body: 'Most of the reading happens on a phone. A fixed width is the mistake that breaks the page. Use relative units and let the layout respond.',
+        code: '/* this overflows on a phone */\n.card { width: 900px; }\n\n/* this fits */\n.card { width: min(28rem, 100%); }'
+      },
+      {
+        title: 'Spacing has a system',
+        body: 'Pick one scale and use it everywhere — a doubling scale is the easiest to keep consistent. Then every gap in the page is one of a handful of values instead of something invented each time.',
+        code: ':root {\n  --space-1: 0.25rem;\n  --space-2: 0.5rem;\n  --space-3: 1rem;\n  --space-4: 2rem;\n}\n\n.card {\n  padding: var(--space-3);\n  gap: var(--space-2);\n}'
+      },
+      {
+        title: 'Accessible by default',
+        body: 'Use the element that already means what you mean: a button for an action, a link for a place. Give every image an alt text. Label every form control. These are the checks the browser and screen readers rely on.',
+        code: '<a href="/about">About us</a>\n<button type="button">Save</button>\n\n<img src="cat.jpg" alt="A cat asleep on a keyboard">\n\n<label for="email">Email</label>\n<input id="email" type="email">'
+      },
+      {
+        title: 'Check it in the console',
+        body: 'The browser console tells you about mistakes the page swallows. A red line there is the fastest way to find a typo in a selector or a missing brace.',
+        code: 'document.querySelector(".card")\n// null means the element was not found\n\ndocument.querySelectorAll("p").length\n// 0 means the selector matched nothing'
+      },
+      {
+        title: 'Check it on a narrow screen',
+        body: 'Use the device toolbar in the browser developer tools, or just make the window narrow. The preview is usually not the only place the page will be seen.',
+        code: '/* devtools: Ctrl+Shift+M  /  Cmd+Shift+M */'
+      },
+      {
+        title: 'Read it back',
+        body: 'When you are done, read the page top to bottom as a reader would. The last problems are usually obvious in the markup and invisible while you are still building.',
+        code: '<!-- read it as a reader, not as an author -->'
       }
     ],
     exam: 'The checker confirms the required elements and properties are present. Layout, colour and wording are yours to decide.',
@@ -515,6 +715,126 @@ export const CHAPTERS = {
         title: 'Further reading',
         body: 'Use the JavaScript quiz in this workbench to review values, functions and control flow. Each answer includes an explanation.',
         code: 'const doubled = [2, 3].map(n => n * 2);'
+      },
+      {
+        title: 'Syntax and comments',
+        body: 'A statement ends at a semicolon or a line break. A block is wrapped in braces. A comment runs to the end of the line, or to the matching closer for a block comment.',
+        code: '// one line\n/* many\n   lines */\n\nconst x = 1;\nif (x > 0) {\n  console.log("positive");\n}'
+      },
+      {
+        title: 'The declaration keywords',
+        body: 'const cannot be reassigned. let can be. var is the old one — it is function-scoped rather than block-scoped, and it allows redeclaration, which is why it is avoided in modern code.',
+        code: 'const a = 1;   // cannot be reassigned\nlet b = 2;     // can be reassigned\n// var c = 3;   // old, function-scoped, avoid'
+      },
+      {
+        title: 'The seven primitive types',
+        body: 'JavaScript has seven primitive types: string, number, boolean, null, undefined, symbol and bigint. typeof tells you which one you have, with one historical quirk it cannot tell null from object.',
+        code: 'typeof "hi"      // "string"\ntypeof 42        // "number"\ntypeof true      // "boolean"\ntypeof undefined // "undefined"\ntypeof null      // "object"  <- a known bug\ntypeof Symbol()  // "symbol"\ntypeof 1n       // "bigint"'
+      },
+      {
+        title: 'The operators and their precedence',
+        body: 'Arithmetic first, then comparison, then logical, then assignment. The one to watch is that === compares type as well as value, while == coerces first.',
+        code: '1 + "2"     // "12"  (string wins)\n"3" * "4"   // 12    (number wins)\n1 == "1"     // true  (coerced)\n1 === "1"    // false (types differ)'
+      },
+      {
+        title: 'Strings are immutable',
+        body: 'Every string method returns a new string. You cannot change a character in place, so you assign the result back.',
+        code: 'let s = "hello";\ns = s.toUpperCase();   // "HELLO"\n\nconst name = "  imon  ";\nname.trim();           // "imon"\nname.slice(0, 4);      // "imon"'
+      },
+      {
+        title: 'Template literals',
+        body: 'Backticks interpolate, and they can span lines. This is the readable way to build a string out of values.',
+        code: 'const n = "Imon";\nconst greeting = `Hello ${n}, you are ${21 * 2} years old`;\n\nconst multi = `line one\nline two`;'
+      },
+      {
+        title: 'Arrays are lists',
+        body: 'An array is indexed from zero. The methods that matter most are the ones that return a new array rather than changing the old one.',
+        code: 'const xs = [3, 1, 2];\nxs.push(4);          // add to the end\nxs.map(x => x * 2);  // [6, 2, 4, 8]  (new array)\nxs.filter(x => x > 1);\nxs.reduce((a, b) => a + b, 0);\nxs.includes(2);      // true'
+      },
+      {
+        title: 'Objects are keyed pairs',
+        body: 'An object stores values under string or symbol keys. The dot and bracket notations both read a key; the bracket form also takes a variable.',
+        code: 'const u = { name: "Imon", age: 21 };\nu.name;             // "Imon"\nconst k = "age";\nu[k];                 // 21\n\nconst { name } = u;   // destructure'
+      },
+      {
+        title: 'Functions',
+        body: 'A function takes parameters and returns a value. Arrow functions are a shorter syntax and do not have their own this, which is why they are the default in callbacks.',
+        code: 'function add(a, b) {\n  return a + b;\n}\n\nconst add = (a, b) => a + b;\n\nconst noReturn = () => {\n  console.log("side effect");\n};'
+      },
+      {
+        title: 'Scope',
+        body: 'A variable is visible inside the function where it was declared and in every function inside that one. It is not visible the other way round.',
+        code: 'function outer() {\n  const secret = 1;\n  function inner() {\n    return secret;   // works\n  }\n  return inner();\n}\n\n// console.log(secret);  // ReferenceError'
+      },
+      {
+        title: 'Hoisting',
+        body: 'Function declarations are hoisted to the top of their scope, so you can call one before its definition. Variables declared with let and const are not — touching them early is an error.',
+        code: 'greet();\nfunction greet() { console.log("hi"); }   // works\n\nconsole.log(x);\nlet x = 1;    // ReferenceError'
+      },
+      {
+        title: 'Conditions',
+        body: 'if, else, the ternary operator and the logical operators all choose between paths. The ternary is an expression, so it produces a value.',
+        code: 'const label = age >= 18 ? "adult" : "minor";\n\nif (a && b) { }\nif (a || b) { }\nif (!a) { }'
+      },
+      {
+        title: 'Loops',
+        body: 'for counts, for...of walks the values of an iterable, for...in walks the keys of an object. A while loop runs until its condition turns false.',
+        code: 'for (let i = 0; i < 3; i++) { }\n\nfor (const x of xs) { }     // values\nfor (const k in obj) { }    // keys\n\nlet i = 0;\nwhile (i < 3) { i++; }'
+      },
+      {
+        title: 'The built-in objects',
+        body: 'Math, Date, JSON and String are the ones you reach for most. JSON.parse turns text into objects and JSON.stringify turns them back.',
+        code: 'Math.max(1, 5, 3);      // 5\nMath.round(2.5);          // 3\nnew Date().getFullYear();\n\nJSON.stringify({ a: 1 });  // \'{"a":1}\'\nJSON.parse(\'{"a":1}\').a;  // 1'
+      },
+      {
+        title: 'Errors',
+        body: 'A thrown error stops the function unless something catches it. try catches, finally always runs, and the throw statement raises one yourself.',
+        code: 'try {\n  JSON.parse(bad);\n} catch (err) {\n  console.error(err.message);\n} finally {\n  console.log("always");\n}\n\nthrow new Error("stop");'
+      },
+      {
+        title: 'The this keyword',
+        body: 'this is the object the function was called on. An arrow function has no this of its own, so it takes the one from the scope around it.',
+        code: 'const user = {\n  name: "Imon",\n  greet() { return this.name; },\n  greet2: () => "no this here"\n};'
+      },
+      {
+        title: 'Modules',
+        body: 'export sends something out of a file, import brings it in. The name after export can be renamed on the way in.',
+        code: '// math.js\nexport const add = (a, b) => a + b;\nexport default function mul(a, b) { return a * b; }\n\n// app.js\nnimport { add } from "./math.js";\nimport mul from "./math.js";'
+      },
+      {
+        title: 'The DOM',
+        body: 'The page is a tree of objects. querySelector finds one node, querySelectorAll finds a list, and textContent reads or writes the text inside a node.',
+        code: 'const h1 = document.querySelector("h1");\nh1.textContent = "New";\n\ndocument.querySelectorAll("li").forEach(li => {\n  console.log(li.textContent);\n});'
+      },
+      {
+        title: 'Events',
+        body: 'An event is something happening to an element. The handler receives the event, and you can stop it from travelling further.',
+        code: 'form.addEventListener("submit", (event) => {\n  event.preventDefault();\n  send();\n});\n\nbutton.addEventListener("click", fn, { once: true });'
+      },
+      {
+        title: 'Numbers and rounding',
+        body: 'JavaScript has one number type. Floating point arithmetic gives odd answers, so rounding is something you do deliberately.',
+        code: '0.1 + 0.2          // 0.30000000000000004\n(0.1 + 0.2).toFixed(2) // "0.30"\nMath.round(4.5)      // 5\nparseInt("42px")    // 42\nNumber("42")        // 42'
+      },
+      {
+        title: 'Truthiness and falsy values',
+        body: 'Eight values are falsy: false, 0, -0, 0n, "", null, undefined and NaN. Everything else is truthy, including empty arrays and objects.',
+        code: 'if ("") { }          // not taken\nif ([]) { }           // taken\nif (0) { }            // not taken\nif (NaN) { }          // not taken\nif ({}) { }           // taken'
+      },
+      {
+        title: 'Spread and destructuring',
+        body: 'The spread pulls the contents of an array or object into a new one. Destructuring takes a structure apart into named variables.',
+        code: 'const more = [...xs, 4];\nconst copy = { ...obj, id: 1 };\n\nconst [first, ...rest] = xs;\nconst { a, b = 2 } = obj;'
+      },
+      {
+        title: 'Equality and the loose rules',
+        body: '=== and !== are the ones to use. == coerces the types first, and the coercion rules are surprising enough that it is worth treating == as a bug rather than a shortcut.',
+        code: 'null == undefined   // true\nnull === undefined  // false\n"" == 0             // true\n"" === 0            // false\nNaN === NaN        // false'
+      },
+      {
+        title: 'Optional chaining and nullish coalescing',
+        body: 'Optional chaining stops a lookup from throwing when a value is missing. The nullish operator falls back only for null and undefined, not for other falsy values.',
+        code: 'const city = user?.address?.city;\n\nconst name = input ?? "anonymous";  // "" stays ""\nconst name2 = input || "anonymous"; // "" becomes "anonymous"'
       }
     ],
     exam: 'You pick one of four answers. A wrong answer shows you the right one and the reason, and you can try again. You earn XP the first time you get a question right.',

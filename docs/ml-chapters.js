@@ -256,6 +256,96 @@ export const ML_CHAPTERS = {
         title: 'The CI/CD path',
         body: 'The pipeline that deploys a model has the same shape as any other: build the image, push it, run the tests against it, and roll it out. The extra step is the model check — the new version has to beat the live one on a held-out set before it is allowed to take traffic.',
         code: 'build -> test -> evaluate against the live model -> canary -> full\n\n# the deploy is blocked if the new model scores lower'
+      },
+      {
+        title: 'What "the same model" has to mean',
+        body: 'A model that runs twice on the same data is not reproducible unless the environment is pinned. The lock file, the container digest and the random seed are the three things that decide whether a run can be repeated a year later.',
+        code: 'requirements.txt / poetry.lock    the exact versions\ndocker image digest                 sha256:..., not "latest"\nrandom seed                        seed=42\n\n# and the data itself is versioned, not just the code'
+      },
+      {
+        title: 'The training script as a function',
+        body: 'The training script should take its settings as arguments and write its results out, with no hidden state. Then the same script runs in a notebook, on a laptop and on a cluster without changing.',
+        code: 'def train(data_path, params):\n    data = load(data_path)\n    features, target = split(data)\n    model = build(params)\n    model.fit(features, target)\n    return model, evaluate(model, features, target)\n\n# then:\n#   python train.py --data data/v3/ --params params.yaml',
+      },
+      {
+        title: 'The data version',
+        body: 'Data changes silently. The answer is to give each snapshot a version and to record which one trained which model, so a question about a prediction can be traced back to the exact rows that produced it.',
+        code: 'data/\n  v1/  2026-03-01  1.2M rows\n  v2/  2026-06-01  1.4M rows\n\nmanifest.json records the checksum of each file,\nthe row count and the time it was produced.'
+      },
+      {
+        title: 'Data validation',
+        body: 'A schema check on the data catches the failures that would otherwise show up as a bad model. Column types, null rates, ranges and category values are all checked before training starts.',
+        code: 'from pandera import DataFrameSchema, Column\n\nschema = DataFrameSchema({\n    "age": Column(int, checks=Column.isin(range(18, 100))),\n    "tenure": Column(int, nullable=False),\n    "plan": Column(str, checks=Column.isin(["basic", "plus", "pro"])),\n})\n\nschema.validate(df)   # raises on a bad row',
+      },
+      {
+        title: 'Leakage and how it happens',
+        body: 'Leakage is information from the future reaching the training set, and it is the most common reason a model looks perfect in the notebook and fails in production. Splitting on time rather than at random stops most of it.',
+        code: 'WRONG:  train_test_split(df)        mixes the future into the past\nRIGHT:  split by time, train on the past\n\n# and a feature computed on the whole dataset is a leak,\neven if the label itself is clean'
+      },
+      {
+        title: 'The metrics you actually track',
+        body: 'Accuracy is only right when the classes are balanced and the cost of the mistake is even. A classifier that predicts the majority class every time can be highly accurate and completely useless.',
+        code: 'accuracy     right when the classes are balanced\nprecision     of the ones you flagged, how many were right\nrecall        of the real ones, how many you found\nF1            the balance of the two\nAUC-ROC       ranking quality across all thresholds\n\nFor churn: the cost of missing a churner is not the\ncost of calling a loyal customer a churner.'
+      },
+      {
+        title: 'Choosing a threshold',
+        body: 'The model gives a probability. Turning that into a decision needs a threshold, and the right one depends on the cost of each kind of mistake and on how many predictions a human can review.',
+        code: 'default threshold: 0.5        the model library\'s choice\ncost-based:       0.8        when a false positive is expensive\nvolume-based:     0.62       when only 200 cases a month can be reviewed\n\n# a threshold is a business decision, not a modelling one'
+      },
+      {
+        title: 'The evaluation set and the test set',
+        body: 'The training set fits the model, the validation set picks the hyper-parameters, and the test set is touched once. A model selected on the test set has been fitted to the test set, and the reported number is optimistic.',
+        code: 'train      fit the weights\nvalidation choose the hyper-parameters\ntest       the final number, used once\n\n# in production, the test set becomes the monitoring\n# baseline: the reference the live data is compared against'
+      },
+      {
+        title: 'Hyper-parameter search',
+        body: 'A search runs many training jobs and keeps the best by a metric. Optuna is the usual choice because it samples intelligently rather than trying a grid, and it writes the trials to a database so a search can be resumed.',
+        code: 'def objective(trial):\n    lr = trial.suggest_float("learning_rate", 1e-5, 1e-2, log=True)\n    depth = trial.suggest_int("max_depth", 3, 12)\n    model = train(lr=lr, depth=depth)\n    return evaluate(model)["auc"]\n\nstudy = optuna.create_study(direction="maximize")\nstudy.optimize(objective, n_trials=50)',
+      },
+      {
+        title: 'The pipeline as a DAG',
+        body: 'A pipeline is a set of steps with dependencies between them. Airflow expresses that as a DAG, and the scheduler runs each step when its parents have finished. The failure handling is the reason to use it: a step that failed yesterday can be retried without re-running the whole thing.',
+        code: 'from airflow import DAG\nfrom airflow.operators.python import PythonOperator\n\nwith DAG("training", schedule_interval="0 2 * * *", catchup=False) as dag:\n    extract = PythonOperator(task_id="extract", python_callable=extract_data)\n    train  = PythonOperator(task_id="train",  python_callable=train_model)\n    deploy = PythonOperator(task_id="deploy", python_callable=deploy_model)\n\n    extract >> train >> deploy'
+      },
+      {
+        title: 'The container image',
+        body: 'The serving image holds the code, the model and the pinned dependencies, and nothing else. The model is baked in or pulled at start-up from the registry, and the image is tagged with the model version so the two cannot drift apart.',
+        code: 'FROM python:3.11-slim\nWORKDIR /app\n\nCOPY requirements.lock .\nRUN pip install --no-cache-dir -r requirements.lock\n\nCOPY app/ app/\nCOPY artifacts/model.pkl artifacts/model.pkl\n\nENV MODEL_VERSION=3\nEXPOSE 8000\nCMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]'
+      },
+      {
+        title: 'The inference path in detail',
+        body: 'Between the request and the prediction there is a feature pipeline, and it has to produce the same values the model was trained on. Feature computation at serving time is the usual place where the two paths quietly diverge.',
+        code: 'request\n  -> validate\n  -> fetch features (feature store)\n  -> apply the same transforms as training\n  -> predict\n  -> respond\n\n# every step must be versioned with the model'
+      },
+      {
+        title: 'Model observability',
+        body: 'The service publishes its own metrics: how many requests, how slow, how many errors, and what the prediction distribution looks like. A request id ties a prediction back to the inputs that produced it, which is what makes a bad prediction investigable.',
+        code: 'churn_requests_total{model_version="3"}\nchurn_request_duration_seconds (histogram)\nchurn_prediction_value (histogram)\nchurn_request_id (a label, or a log line)'
+      },
+      {
+        title: 'Shadow and canary',
+        body: 'Shadow deployment sends the live traffic to the new model as well and throws the answer away, so you see how it behaves without anyone depending on it. Canary gives a small share of the traffic to the new model and the rest to the old one. Both are ways of reducing the blast radius of a bad release.',
+        code: 'shadow:   100% to old, 100% to new, only old answers\ncanary:   95% to old, 5% to new, both answer\n\n# the canary metric to watch is the business one,\n# not just the error rate'
+      },
+      {
+        title: 'Rolling back',
+        body: 'The old model version stays in the registry after it is replaced, and the deployment points at a version. Rolling back is therefore a one-line change rather than a rebuild, which is the reason to keep every version rather than only the live one.',
+        code: 'model_uri = "models:/churn-classifier/Production/4"   # roll forward\nmodel_uri = "models:/churn-classifier/Production/3"   # roll back\n\n# rollback must be a thing you can do in a minute,\n# at three in the morning, without rebuilding anything'
+      },
+      {
+        title: 'The cost of a mistake',
+        body: 'Every extra step in the loop costs time and money. The mistake is to add all of them at once. A useful pipeline starts at the end: serve the model, then monitor it, then automate the training, and only then add the registry and the feature store.',
+        code: 'stage 1:  a script that trains and saves a model\nstage 2:  a script that serves it\nstage 3:  a pipeline that trains on a schedule\nstage 4:  monitoring and alerts\nstage 5:  the registry, the feature store, the canary'
+      },
+      {
+        title: 'The test pyramid for ML',
+        body: 'Most of the tests are cheap ones on the data and the transformations. The model behaviour tests are few and slow, and the whole point is to keep the cheap ones catching most of the problems.',
+        code: 'unit        the feature functions, the transforms\ndata tests   schema, nulls, ranges, uniqueness\ncontract      the request and response shapes\nmodel tests  a handful of golden predictions\nend to end   one request through the real service'
+      },
+      {
+        title: 'The handover',
+        body: 'The model is only finished when somebody who did not build it can run it. The README says how to train, how to serve and how to reproduce the numbers, and the model card says what the model is for, what it measured and what it must not be used for.',
+        code: 'README    how to train, serve, reproduce\nmodel card  the intended use, the metrics,\n            the limits, the known failure modes'
       }
     ],
     exam: 'Name the five stages of the MLOps loop, write a FastAPI endpoint that serves a prediction and say what has to be recorded for a run to be repeatable.',

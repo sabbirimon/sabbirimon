@@ -210,6 +210,71 @@ export const LINUX_CHAPTERS = {
         title: 'The command that does not need a manual',
         body: '`command --help` gives a short summary of the flags for almost everything, and it is faster than the man page when you only want to know one switch. `history` shows what you have run, and the `!!` repeats the last command. `echo` and `printf` write text, and `which` finds where a command lives.',
         code: 'ls --help       the flags, briefly\nhistory         what you have run\n!!              the last command again\n!$              the last argument of the last command\nwhich ls        where is this program\ntype ls         is it a program, a builtin or an alias'
+      },
+      {
+        title: 'The file types',
+        body: 'Every file carries a type as well as a name. The `ls -l` output shows it in the first character: a dash for a regular file, `d` for a directory, `l` for a symlink. The `file` command looks inside and says what it really is, which is the honest answer when the name lies.',
+        code: 'ls -l\n-rw-r--r--   regular file\ndrwxr-xr-x   directory\nlrwxrwxrwx   symbolic link\n\nfile script.sh    # "Bourne-Again shell script, ASCII text executable"\nfile image       # "PNG image data, 1920 x 1080"',
+      },
+      {
+        title: 'Making directories and moving through them',
+        body: '`mkdir` makes a directory and `rmdir` removes an empty one. `mkdir -p` creates the whole path and does not complain if it already exists, which makes it safe to put in a script. `cd` with no argument goes home.',
+        code: 'mkdir reports          make one directory\nmkdir -p a/b/c       make the whole path, ignoring what exists\nrmdir empty           remove an empty directory\ncd                    go to your home directory\ncd -                  go back to the previous directory\npwd                   where am I now'
+      },
+      {
+        title: 'Finding things',
+        body: '`find` walks the tree and matches on more than the name; `locate` looks up a database that is built periodically. `grep` searches inside files. Between them they answer "where is it" and "which files mention it".',
+        code: 'find . -name "*.log"          by name\nfind . -name "*.log" -mtime -1  changed in the last day\nfind . -type d -name node_modules  by type\nfind / -name config.json 2>/dev/null\n\ngrep -r "apiKey" .       which files mention it\ngrep -rn "apiKey" .      with line numbers\nlocate nginx.conf      from the database'
+      },
+      {
+        title: 'The wildcards',
+        body: 'The shell expands a wildcard before the command ever runs, so `*.txt` becomes a list of file names and the command sees those names as ordinary arguments. This is why quoting matters: a quoted wildcard is passed through unexpanded.',
+        code: 'ls *.txt            every .txt file in this directory\nrm *.tmp            careful\nls "*.txt"          the literal characters, not a match\n\nls ?.log            one character\nls [a-c].log        one character from the set\nls *.{js,ts}        either extension'
+      },
+      {
+        title: 'Hidden files and the home directory',
+        body: 'A name that starts with a dot is hidden — not secret, just skipped by a plain `ls`. Most of the configuration for a tool lives in one, which is why `ls -a` is the flag you use most.',
+        code: 'ls -a            show the dot files\nls -la           with the details\n\n~/.bashrc         what the shell reads when it starts\n~/.profile        what a login shell reads\n~/.ssh/           your keys and the known hosts file'
+      },
+      {
+        title: 'Reading and writing files',
+        body: 'A heredoc gives a command its input from the text you type, which is the tidy way to write a file without opening an editor. `tee` writes to a file and still prints to the screen, so you can watch what you are doing.',
+        code: 'cat > notes.txt <<EOF\nfirst line\nsecond line\nEOF\n\ncat <<EOF > config.json\n{ "port": 8080 }\nEOF\n\ncat file | tee copy.txt    write to the file and to the screen'
+      },
+      {
+        title: 'The exit status',
+        body: 'Every command ends with a number. Zero means success, anything else means failure. It is the only thing another program can rely on, and it is what lets a script decide whether to continue.',
+        code: 'ls /nonexistent\necho $?        # 2, could not find it\n\ntrue;  echo $?   # 0\necho $?         # 0\n\nfalse; echo $?   # 1'
+      },
+      {
+        title: 'Permissions in one line',
+        body: 'The numeric form is the one to memorise: 644 for a file that only you can write, 755 for a program everyone can run. The rest of the forms are for when you need to change exactly one letter of an existing set.',
+        code: 'chmod 644 file.txt    rw-r--r--\nchmod 755 script.sh   rwxr-xr-x\nchmod 600 file.txt    rw-------\nchmod +x script.sh    make it runnable\n\nls -l file.txt\n# -rw-r--r--  1 sara  devs  2048  notes.txt'
+      },
+      {
+        title: 'Environment variables',
+        body: 'A variable set without `export` lives only in the shell. Exported, it is copied into the environment of every program that runs, which is how `PATH`, `HOME` and `LANG` reach the programs that need them.',
+        code: 'NAME="Imon"\necho $NAME          # the shell variable\n\nexport NAME\necho $NAME          # now the programs see it too\n\nenv | sort         the whole environment\nprintenv PATH'
+      },
+      {
+        title: 'The shell is not one program',
+        body: 'What you type goes to a shell, which is usually bash but can be zsh, fish or dash. The syntax differs a little between them, so a script that works in one may not in another — which is why the shebang names the one you meant.',
+        code: '#!/bin/bash      the script runs under bash\n#!/bin/sh        under the plain POSIX shell\n#!/usr/bin/env bash  under bash, found on the PATH\n\necho $SHELL      the shell you are sitting in\ncat /etc/shells the shells the system knows'
+      },
+      {
+        title: 'Tab completion and history',
+        body: 'Tab completes a filename, a command or an argument, and pressing it twice lists what matches. The history is a file you can search with Ctrl+R, which is usually faster than remembering the exact name of a flag.',
+        code: 'Tab        complete, Tab Tab list the matches\nCtrl+R      search the history backwards\nCtrl+A      start of the line\nCtrl+E      end of the line\nCtrl+U      delete to the start\nCtrl+L      clear the screen\nCtrl+C      abandon the current line'
+      },
+      {
+        title: 'The things that bite',
+        body: 'A missing space breaks the command, an unquoted space splits it, and a `rm` with a glob can remove far more than you meant. These four cause most of the damage on a command line.',
+        code: 'rm file.txt      correct\nrmfile.txt       wrong, no such command\nrm my file.txt   wrong, two arguments\nrm -rf /         very wrong\n\nAlways quote the variable:\nrm -rf "$DIR"/    not rm -rf $DIR/'
+      },
+      {
+        title: 'Getting help when you are stuck',
+        body: 'The manual page is the reference, `--help` is the summary, and the messages a tool prints on a mistake are usually more useful than either. When a command fails, read the error before changing anything.',
+        code: 'command --help\nman command\nman -k "keyword"    search by description\n\nsudo apt install manpages  # the docs, if they are missing'
       }
     ],
     exam: 'From the command line: find your current directory, list the files including the hidden ones with their permissions, and read the manual page for one command you use every day.',
@@ -594,6 +659,76 @@ export const LINUX_CHAPTERS = {
         title: 'Job control and the shell around you',
         body: 'A long command can be put in the background with `&` and brought back with `fg`. A job can be stopped with Ctrl+Z. The environment holds the variables a program reads, and `export` is what makes one of them visible to the programs that are run.',
         code: 'longcommand &\njobs                 what is running\nfg                   bring it back\nCtrl+Z               stop it for now\nbg                   let it run on\nexport EDITOR=vim     put it in the environment\necho $PATH            where programs are looked for'
+      },
+      {
+        title: 'Set -euo pipefail, line by line',
+        body: 'The three settings at the top of a script are what stop a failure from passing quietly. Without them a script carries on after an error and the failure shows up much later, somewhere else.',
+        code: 'set -e    stop at the first command that fails\nset -u    treat an unset variable as an error\nset -o pipefail  a pipeline fails if any stage fails\nset -x    print each command before running it\nset +e    turn the error exit off again',
+      },
+      {
+        title: 'Reading a file line by line',
+        body: 'The `while read` loop is the one to reach for when each line matters. The `-r` matters too: without it a backslash at the end of a line escapes the newline and joins two lines together.',
+        code: 'while IFS= read -r line; do\n  echo "got: $line"\ndone < file.txt\n\n# reading the whole file at once\nwhile read -r line; do\n  echo "$line"\ndone < <(find . -name "*.log")'
+      },
+      {
+        title: 'Command substitution',
+        body: 'Putting a command in `$(...)` runs it and puts its output where the value would go. The older backtick form does the same thing but cannot be nested cleanly and is easy to get wrong.',
+        code: 'STAMP=$(date +%Y%m%d)\nCOUNT=$(ls | wc -l)\nDIR=$(dirname "$FILE")\n\n# the backtick form, older and worse:\nSTAMP=`date +%Y%m%d`\n\n# nest it:\nOUT=$(echo "$(hostname)" | tr a-z A-Z)'
+      },
+      {
+        title: 'Arithmetic',
+        body: 'The shell does arithmetic in `$(( ))`. It works on integers only, and it is far quicker than calling out to a program for a loop counter.',
+        code: 'X=$(( 3 + 4 ))        # 7\nY=$(( X * 2 ))        # 14\n\nfor (( i = 0; i < 5; i++ )); do\n  echo "$i"\ndone\n\n(( X > 10 )) && echo "big"'
+      },
+      {
+        title: 'Functions',
+        body: 'A shell function takes arguments the same way a script does and returns its value by printing it. The last command in the function is what its exit status becomes.',
+        code: 'greet() {\n  echo "hello, $1"\n}\n\ngreet "Imon"\n\n# a function that returns a value\ncount_lines() {\n  wc -l < "$1"\n}\nN=$(count_lines file.txt)',
+      },
+      {
+        title: 'Arrays',
+        body: 'Bash has indexed arrays and associative arrays. The indexed one is a list, and the associative one is a map from key to value.',
+        code: 'FILES=(a.txt b.txt c.txt)\necho "${FILES[0]}"       the first\necho "${FILES[@]}"       all of them\necho "${#FILES[@]}"      how many\n\ndeclare -A CONFIG\nCONFIG["host"]="localhost"\necho "${CONFIG["host"]}"',
+      },
+      {
+        title: 'Reading input from a person',
+        body: 'A script that needs an answer reads it from standard input. The `-p` prompt goes on standard error, so it does not end up in the captured output when the script is used in a pipeline.',
+        code: 'read -p "Name: " NAME\necho "hello, $NAME"\n\nread -s -p "Password: " PASS   # hidden as you type\necho\n\nread -r -t 5 -n 1 KEY       # one char, with a timeout'
+      },
+      {
+        title: 'Trapping signals',
+        body: 'A trap runs your code when a signal arrives, which is how a script cleans up after itself instead of leaving a half-written file behind.',
+        code: 'cleanup() {\n  rm -f "$TMPFILE"\n  echo "cleaned up"\n}\ntrap cleanup EXIT\ntrap "echo interrupted" INT TERM\n\nTMPFILE=$(mktemp)\necho "working"\n# Ctrl+C now runs cleanup and exits',
+      },
+      {
+        title: 'The temporary file',
+        body: '`mktemp` creates a file or a directory with a name nothing else will pick, which is the safe way to work in `/tmp`. Creating a predictable name there is how two processes end up fighting over the same file.',
+        code: 'TMPFILE=$(mktemp)\nTMPDIR=$(mktemp -d)\n\necho "hello" > "$TMPFILE"\nrm -f "$TMPFILE"\n\n# never this:\n# echo "hello" > /tmp/myfile.txt'
+      },
+      {
+        title: 'Debugging a script',
+        body: 'Run it with `bash -x` to see every command as it executes, and with `bash -n` to check the syntax without running anything. Both are faster than adding print statements and forgetting to remove them.',
+        code: 'bash -n script.sh      check the syntax only\nbash -x script.sh      print each command as it runs\n\n# a trap in the script:\ntrap \'echo "line $LINENO"\' DEBUG',
+      },
+      {
+        title: 'Portability',
+        body: 'Bash has features that POSIX `sh` does not: arrays, `[[ ]]`, process substitution, `local`. A script with `#!/bin/sh` should avoid them, or it will break on a machine where `sh` is dash.',
+        code: '#!/bin/bash      bash features are safe\n\n# [[ ]] is bash-only\nif [[ "$x" == "a b" ]]; then echo yes; fi\n\n# in POSIX sh, quote instead:\nif [ "$x" = "a b" ]; then echo yes; fi',
+      },
+      {
+        title: 'ssh and the remote machine',
+        body: 'You can run the same tools on a remote machine. `ssh` gives you a shell there, and with the quotes on the remote side the command runs where you want it to.',
+        code: 'ssh server                  a shell on the remote machine\nssh server "uptime"          one command\nssh server "cd /var/log && ls"  the quotes keep it on the remote side\n\n# copy a file both ways\nscp file.txt server:/tmp/\nscp server:/tmp/file.txt .',
+      },
+      {
+        title: 'What the pipeline does not tell you',
+        body: 'The exit status of `a | b` is the status of `b`, not of `a`. A command that fails quietly in the first stage of a long pipeline is the reason the second stage produces an empty result, and `pipefail` is what makes that visible.',
+        code: 'false | true; echo $?     # 0, the last stage succeeded\n\nset -o pipefail\nfalse | true; echo $?     # 1, now the failure shows',
+      },
+      {
+        title: 'Doing it once, well',
+        body: 'A script that does one thing and does it properly is a tool. Give it a name, a usage message, a way to check its arguments and a way to fail loudly, and it will still work in a year.',
+        code: '#!/usr/bin/env bash\nset -euo pipefail\n\nusage() {\n  echo "usage: $(basename "$0") <file> <word>" >&2\n  exit 1\n}\n\n[ $# -eq 2 ] || usage\n\nCOUNT=$(grep -c "$2" "$1" || true)\necho "$COUNT"',
       }
     ],
     exam: 'Write a script that takes a log file and a word, and prints how many lines of the log contain that word. Use a pipe and `grep -c` inside the script, and make it executable.',

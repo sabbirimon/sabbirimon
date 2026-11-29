@@ -310,6 +310,95 @@ export const NETWORKING_CHAPTERS = {
         title: 'Port security and link aggregation',
         body: 'Port security limits how many MAC addresses a port may learn, and the default action is to shut the port down. Link aggregation does the opposite: it bundles several links into one logical link so you get more bandwidth and one failure domain.',
         code: 'port-security maximum 2\nport-security violation shutdown\n\ninterface port-channel 1\n  switchport mode trunk'
+      },
+      {
+        title: 'How the frame moves through the switch',
+        body: 'Every frame that arrives is checked against the source MAC table, then against the destination. If the destination is known the frame goes out one port; if it is not, it is flooded everywhere except the port it came in on. If the destination is on the same port the frame is dropped, because the switch never sends a frame back out the port it arrived on.',
+        code: '1. Frame arrives on Gi0/1\n2. Learn: source MAC -> Gi0/1\n3. Look up destination MAC\n   a. known, same port -> drop\n   b. known, other port -> send there only\n   c. unknown -> flood out every other port'
+      },
+      {
+        title: 'The MAC address table',
+        body: 'The table is what makes a switch a switch instead of a hub. It is built automatically, it ages out, and reading it is the first thing to do when a host cannot reach anything.',
+        code: 'show mac address-table\n\nVlan  Mac Address       Type       Ports\n  10  aabb.ccdd.ee01    DYNAMIC    Gi0/1\n  10  aabb.ccdd.ee02    DYNAMIC    Gi0/2\n  20  aabb.ccdd.ee03    DYNAMIC    Gi1/1\n\nAge time: 300 seconds by default',
+        chart: {
+          kind: 'bar',
+          title: 'How long a learned address stays in the table',
+          caption: 'The aging timer is what stops a table filling with addresses from machines that have gone. A static entry never ages.',
+          data: [
+            { label: 'Dynamic entry (default)', value: 300, color: '#65b2ff' },
+            { label: 'Static entry', value: 0, color: '#95ffa4' }
+          ]
+        }
+      },
+      {
+        title: 'The broadcast domain and the VLAN',
+        body: 'A VLAN is one broadcast domain. A frame sent as a broadcast stays inside its VLAN and never crosses a trunk into another one, which is exactly why VLANs are used to separate departments.',
+        code: 'Broadcast frames reach every port in the same VLAN only.\nUnicast frames follow the MAC table.\n\nshow vlan brief\nshow interfaces trunk'
+      },
+      {
+        title: 'The 802.1Q tag',
+        body: 'A frame that crosses a trunk carries a four-byte tag inserted after the source MAC address. The tag holds the VLAN id, and the type field changes to 0x8100 to say a tag is present. The native VLAN carries frames untagged.',
+        code: '| dst MAC | src MAC | 8100 | PCP | DEI | VID | payload |\n                 4 bytes  2 bytes  1  1 bit  1 bit  12 bits\n\nVLAN id: 12 bits -> 4094 usable ids'
+      },
+      {
+        title: 'The native VLAN and the mismatch',
+        body: 'The native VLAN is the one VLAN on a trunk that travels untagged. If the two ends of a trunk disagree about the native VLAN, frames go to the wrong VLAN and the symptom is a device that works for some users and not others.',
+        code: 'switchport trunk native vlan 99\nswitchport mode trunk\n\nshow interfaces trunk\n  Port  Mode  Encapsulation  Status  Native vlan\n  Gi1/1  on   802.1q         trunk   99',
+      },
+      {
+        title: 'Configuring a VLAN end to end',
+        body: 'The VLAN has to exist on the switch, the access port has to be assigned to it, and the trunk has to carry it. Missing the first step is the most common reason a port stays in VLAN 1.',
+        code: 'vlan 10\n  name DATA\n  exit\n\ninterface GigabitEthernet0/1\n  switchport mode access\n  switchport access vlan 10\n\ninterface GigabitEthernet0/24\n  switchport mode trunk\n  switchport trunk allowed vlan 10,20'
+      },
+      {
+        title: 'The voice VLAN',
+        body: 'Some switches can carry a voice VLAN on the same wire as the data VLAN by tagging the voice traffic with a second priority. The host is told which VLAN to use for its voice traffic by the switch, and the traffic then crosses the trunk as ordinary tagged traffic.',
+        code: 'interface GigabitEthernet0/2\n  switchport mode access\n  switchport voice vlan 110\n  switchport priority extend 0\n  switchport voice vlan priority 0\n\nshow interfaces status'
+      },
+      {
+        title: 'Spanning tree, the numbers',
+        body: 'Each switch has a bridge ID made of its priority and its MAC address. The switch with the lowest bridge ID becomes the root. Every switch then picks the port with the lowest path cost to the root as its root port, and every remaining port is blocked or made redundant.',
+        code: 'Bridge ID = priority (default 32768) + MAC address\n\nPort cost is the inverse of the link speed:\n  10 Mbps -> 100      1 Gbps -> 4\n  100 Mbps -> 19     10 Gbps -> 2\n\nshow spanning-tree\nshow spanning-tree root'
+      },
+      {
+        title: 'The choices you make',
+        body: 'You can choose which switch is root by setting its priority, and you can make a port a preferred root port by setting its cost. These two commands fix a topology that converged the wrong way.',
+        code: 'spanning-tree mode rapid-pvst\n\ninterface GigabitEthernet0/1\n  spanning-tree cost 4\n\nspanning-tree vlan 10 priority 24576',
+      },
+      {
+        title: 'EtherChannel',
+        body: 'Several physical links can be bundled into one logical link. The switch needs the same number of links and the same configuration on both ends for the bundle to come up, and the configuration is made on the port-channel, not on the members.',
+        code: 'interface range GigabitEthernet0/1-2\n  channel-group 1 mode active\n\ninterface port-channel 1\n  switchport mode trunk\n\nshow etherchannel summary\n  1: Po1(SU)  LACP  Gi0/1(P)  Gi0/2(P)',
+      },
+      {
+        title: 'Reading the running config',
+        body: 'A switch running-config reads as a list of interfaces with their settings. Learning to read it is the difference between being able to configure a switch and being able to repair one.',
+        code: 'show running-config\n\ninterface GigabitEthernet0/1\n switchport mode access\n switchport access vlan 10\n spanning-tree portfast\n shutdown\n\nThe last line is the reason a port is down.',
+      },
+      {
+        title: 'The port states in order',
+        body: 'A port moves through the states in order, and only forwarding ports carry traffic. Blocking is the state a redundant port sits in, listening is when the switch is deciding, and learning is when it is building the MAC table.',
+        code: 'disabled -> blocking -> listening -> learning -> forwarding\n\nRSTP skips listening and learning on the edge ports,\nwhich is why it converges in a second rather than a minute.',
+        chart: {
+          kind: 'bar',
+          title: 'Rough convergence time by protocol',
+          caption: 'Classic STP can take tens of seconds to converge. RSTP and Rapid PVST+ converge in a few seconds, and MSTP depends on how many regions there are.',
+          data: [
+            { label: 'Classic STP', value: 50, color: '#f92672' },
+            { label: 'Rapid STP / PVST+', value: 6, color: '#ffb86c' },
+            { label: 'MSTP (typical)', value: 3, color: '#95ffa4' }
+          ]
+        }
+      },
+      {
+        title: 'What a switch does with a frame it cannot use',
+        body: 'A frame smaller than 64 bytes is padded, because the minimum Ethernet frame size is what gives the collision detection time to work. A frame larger than the maximum is dropped. Unknown unicast frames are flooded; broadcast and multicast are flooded within the VLAN.',
+        code: 'Minimum frame: 64 bytes (60 bytes of payload + 4 of FCS)\nMaximum frame: 1518 bytes on Ethernet\nJumbo frames: up to 9000 bytes, if both ends agree'
+      },
+      {
+        title: 'The tools you reach for',
+        body: 'Most switching problems are found by looking at the table, the trunk and the counters. The counters tell you whether a port is dropping frames, which is faster than guessing from the configuration.',
+        code: 'show mac address-table\nshow interfaces trunk\nshow interfaces counters errors\nshow vlan brief\nshow spanning-tree summary\nshow ip interface brief\n\nclear counters interface Gi0/1'
       }
     ],
     exam: 'Explain the difference between an access port and a trunk port, say how spanning tree blocks a loop, and describe how a switch learns MAC addresses.',
