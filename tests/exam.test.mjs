@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { exams, grade, review } from '../docs/exams/cases.js';
+import { extraCases } from '../docs/exams/cases-extra.js';
 
 const everyTask = () => Object.values(exams).flatMap(exam => exam.cases.flatMap(study => study.tasks));
 
@@ -100,5 +101,43 @@ test('every task explains why the answer is the answer', () => {
   for (const task of everyTask()) {
     assert.ok(task.why && task.why.length > 10, task.prompt + ' needs an explanation');
     assert.ok(task.skill, task.prompt + ' needs a skill name');
+  }
+});
+
+test('a blank answer is never right, even when the answer is zero', () => {
+  // An empty string reads as the number zero, so a task whose answer is
+  // zero would otherwise be marked right by a blank response.
+  const task = { skill: 'S', prompt: 'P', answer: 0, why: 'W' };
+  assert.equal(grade(task, ''), 0);
+  assert.equal(grade(task, '   '), 0);
+  assert.equal(grade(task, null), 0);
+  assert.equal(review(task, '').right, false);
+  assert.equal(review(task, '   ').right, false);
+  assert.equal(review(task, '0').right, true);
+});
+
+test('the deeper case studies are merged into their papers', () => {
+  // The deeper bank lives in its own module so the generator can rewrite
+  // it. It has to reach the papers, or the learner never sees it.
+  const extra = Object.values(extraCases).flat();
+  assert.ok(extra.length >= 40, 'the deeper bank needs the case studies');
+  for (const entry of extra) {
+    const paper = Object.values(exams).find(exam => exam.cases.includes(entry));
+    assert.ok(paper, entry.title + ' was not merged into a paper');
+  }
+});
+
+test('the deeper case studies are graded like the older ones', () => {
+  for (const entry of Object.values(extraCases).flat()) {
+    for (const task of entry.tasks) {
+      if (task.options) {
+        assert.equal(grade(task, task.correct), 1, entry.title + ' :: ' + task.skill);
+        assert.equal(review(task, []).right, false, entry.title + ' :: ' + task.skill);
+      } else {
+        assert.equal(grade(task, String(task.answer)), 1, entry.title + ' :: ' + task.skill);
+        assert.equal(review(task, '').right, false, entry.title + ' :: ' + task.skill);
+        assert.equal(review(task, String(task.answer)).right, true, entry.title + ' :: ' + task.skill);
+      }
+    }
   }
 });

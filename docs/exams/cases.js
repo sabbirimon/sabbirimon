@@ -1,4 +1,5 @@
 // Two linked case studies per track. Each answer is a separately graded skill.
+import { extraCases } from './cases-extra.js';
 const number = (skill, prompt, answer, why) => ({skill,prompt,answer,why});
 const choose = (skill, prompt, options, correct, why) => ({skill,prompt,options,correct,why});
 export const exams = {
@@ -543,6 +544,15 @@ export const exams = {
    choose('Config field','Which field in the configuration names the entry point?',['`main`','`worker`','`entry`','`script`'],[0],'`main` is the documented field, and `compatibility_date` is the one that must be present.'),
    choose('Environment','Does a named environment inherit the bindings of the top level?',['No, each environment declares its own bindings','Yes, automatically','Only the plain variables','Only the KV namespaces'],[0],'So `env.production` has to name its KV namespace, its D1 database and its R2 bucket again.')]}]}
 };
+// The deeper case studies live in their own module so the generator can
+// rewrite them without touching this file. Each one is merged into the
+// paper for its track, so the learner sees one longer paper rather than
+// a second list.
+for (const [track, cases] of Object.entries(extraCases)) {
+  const paper = exams[track];
+  if (!paper) continue;
+  paper.cases = [...paper.cases, ...cases];
+}
 // A choice task marks its right answers with an array of indexes. A
 // hand-written task can slip through with a bare number, so the index
 // list is normalised once here instead of being trusted everywhere.
@@ -576,7 +586,9 @@ export function grade(task, response) {
 export function review(task, response) {
   if (!task.options) {
     const value=String(response??'').trim();
-    const given=Number.isFinite(Number(value))?Number(value):null;
+    // An empty answer is not a number. Without this guard a blank
+    // response counts as zero, which is wrong when the answer is zero.
+    const given=value!=='' && Number.isFinite(Number(value))?Number(value):null;
     const right=given!==null && Math.abs(given-task.answer)<.000001;
     return {
       right,
