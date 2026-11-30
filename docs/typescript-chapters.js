@@ -107,14 +107,14 @@ export const TYPESCRIPT_CHAPTERS = {
         code: 'strictNullChecks   null and undefined are their own types\nnoImplicitAny      an untyped parameter is an error\nstrictFunctionTypes   parameter types are checked contravariantly\n\n// without strictNullChecks:\nfunction len(s: string) { return s.length; }\nlen(undefined);   // no error. With it, an error.',
         chart: {
           kind: 'bar',
-          title: 'What strict mode turns on',
-          caption: 'Each flag closes a hole that let a value of the wrong type through. Together they stop most of the bugs a plain JavaScript program hides.',
+          title: 'Five checks enabled by strict',
+          caption: 'These five checks come with strict mode. Enable noUncheckedIndexedAccess separately to include undefined when reading an array element by index.',
           data: [
             { label: 'noImplicitAny', value: 1, color: '#65b2ff' },
             { label: 'strictNullChecks', value: 1, color: '#95ffa4' },
             { label: 'strictFunctionTypes', value: 1, color: '#ffb86c' },
             { label: 'strictPropertyInitialization', value: 1, color: '#b9a6ff' },
-            { label: 'noUncheckedIndexedAccess', value: 1, color: '#63f2f1' }
+            { label: 'strictBindCallApply', value: 1, color: '#63f2f1' }
           ]
         }
       },
