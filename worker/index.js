@@ -43,19 +43,71 @@ const SECURITY_HEADERS = {
 };
 
 /**
- * The paths that move somewhere else. The site was reorganised once
- * and the old addresses are still in bookmarks and in search results.
+ * The old addresses of the site.
  *
- * The status is 301 because these are permanent: the new address is
- * where the page lives now and always will.
+ * The site was reorganised once and the old addresses are still in
+ * bookmarks and in search results. The status is 301 because these are
+ * permanent: the new address is where the page lives now and always
+ * will.
+ *
+ * The target is the name of the file, with its extension. The asset
+ * store answers /courses.html with a 307 to /courses, because it
+ * prefers the address without the extension, so a reader who follows
+ * this redirect ends up at /courses and then at the page. That is one
+ * hop, and it is the hop the asset store makes anyway.
+ *
+ * What must not happen is the Worker sending a reader back to the name
+ * with the extension. It used to: /courses.html went to /courses by
+ * the asset store's rule and /courses went back to /courses.html by
+ * the rule below, and the two ping-ponged until the browser gave up.
+ * So the rule below is only for addresses that have no file of their
+ * own. An address that does have one is served, not redirected.
  */
 const REDIRECTS = {
   '/labs': '/lab.html',
   '/ai': '/ai-lab.html',
   '/code': '/lab.html',
-  '/exams': '/exams/',
-  '/catalog': '/courses.html',
-  '/courses': '/courses.html'
+  '/catalog': '/courses.html'
+};
+
+/**
+ * The pages that have a shorter address as well as their own.
+ *
+ * /courses and /courses.html are the same page. The asset store
+ * prefers the short one and serves it, and the file name is what the
+ * canonical link inside the page says, so both work and neither is
+ * wrong.
+ *
+ * These are here because the Worker has to know which addresses have a
+ * file behind them. A path that is not in either table and does not
+ * match a file falls back to the site index, and for a path like /lab
+ * that would be the wrong page: the lab is not the home page.
+ */
+const PAGE_FILES = {
+  '/courses': '/courses.html',
+  '/lab': '/lab.html',
+  '/ai-lab': '/ai-lab.html',
+  '/credits': '/credits.html',
+  '/privacy': '/privacy.html',
+  '/sitemap': '/sitemap.html',
+  '/leaderboard': '/leaderboard.html',
+  '/progress': '/progress.html',
+  '/quests': '/quests.html'
+};
+
+/**
+ * The directory pages, which are addressed with a slash.
+ *
+ * The exams live in docs/exams/index.html. A request for /exams is
+ * answered with a 301 to /exams/ so that the relative links inside
+ * the page keep working: they are written relative to the directory,
+ * and without the slash they would be looked for one level too high.
+ *
+ * The address the page is known by is /exams/, and that is the
+ * canonical link inside the page too.
+ */
+const DIRECTORY_PAGES = {
+  '/exams': '/exams/'
 };
 
 /**
@@ -242,8 +294,22 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    // The old addresses of the site.
-    const target = REDIRECTS[url.pathname.replace(/\/$/, '') || '/'];
+    // The old addresses of the site. The lookup is on the path without
+    // its trailing slash, so /exams and /exams/ are the same address
+    // and only one of them can be the answer. The exams page is a
+    // directory, so its answer keeps the slash.
+    const bare = url.pathname.replace(/\/$/, '') || '/';
+
+    // A directory page asked for without its slash. The slash is put
+    // back, because the links inside the page are written relative to
+    // the directory and without it they would be looked for one level
+    // too high.
+    const directory = DIRECTORY_PAGES[bare];
+    if (directory && !url.pathname.endsWith('/')) {
+      return Response.redirect(new URL(directory, url), 301);
+    }
+
+    const target = REDIRECTS[bare];
     if (target) {
       return Response.redirect(new URL(target, url), 301);
     }
@@ -262,6 +328,20 @@ export default {
         }
       }
       return handleApi(request, env, url);
+    }
+
+    // A page that has a shorter address as well as its own. The short
+    // address is answered with the page itself, so the reader is not
+    // sent through a second request for a page they could have had on
+    // the first one. The canonical link inside the page still names
+    // the file, which is the address the search engines are told
+    // about.
+    const short = PAGE_FILES[bare];
+    if (short) {
+      const page = await env.ASSETS.fetch(new Request(new URL(short, url)));
+      if (page.ok) {
+        return withHeaders(page, url, request);
+      }
     }
 
     // Everything else is served from the asset store. The Worker only

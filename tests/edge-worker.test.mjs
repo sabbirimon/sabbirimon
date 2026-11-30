@@ -96,6 +96,150 @@ test('the Worker redirects an old address with a permanent move', () => {
     });
 });
 
+/**
+ * A stand-in for the asset store.
+ *
+ * The real one answers a request for /foo.html with a 307 to /foo,
+ * because it prefers the address without the extension, and it serves
+ * the index file of a directory for a path that ends in a slash.
+ *
+ * The order matters. A directory asked for with its slash is served
+ * the index file inside it. A path with no extension is served from
+ * the file of that name, which is how /lab finds lab.html. A page
+ * asked for by its file name is moved to the address without the
+ * extension, and that is the hop that used to fight the Worker's own
+ * redirect and send a reader round in a circle.
+ */
+function fakeAssets(files) {
+  return {
+    async fetch(request) {
+      const path = new URL(request.url).pathname;
+
+      // A directory, asked for with its slash: the index file inside.
+      if (path.endsWith('/')) {
+        const index = path + 'index.html';
+        if (files[index]) return new Response(files[index], { status: 200 });
+      }
+
+      // A page asked for by its name, when the extension was left off.
+      if (!path.includes('.') && files[path + '.html']) {
+        return new Response(files[path + '.html'], { status: 200 });
+      }
+
+      // The real asset store prefers the address without the extension,
+      // so a page asked for by its file name is moved there.
+      if (files[path] && path.endsWith('.html')) {
+        return new Response(null, {
+          status: 307,
+          headers: { location: path.replace(/\.html$/, '') }
+        });
+      }
+
+      // Anything else that is a file of its own.
+      if (files[path]) return new Response(files[path], { status: 200 });
+
+      return new Response('not found', { status: 404 });
+    }
+  };
+}
+
+/** Follow the redirects the Worker and the asset store would produce. */
+async function follow(path, env, limit = 10) {
+  let current = 'https://imon.com.bd' + path;
+  for (let hop = 0; hop < limit; hop++) {
+    const response = await worker.default.fetch(
+      new Request(current),
+      env,
+      { waitUntil() {} }
+    );
+    const location = response.headers.get('location');
+    if (!location) return { status: response.status, hops: hop, url: current };
+    current = new URL(location, current).toString();
+  }
+  return { status: 'loop', hops: limit, url: current };
+}
+
+const PAGES = {
+  '/index.html': '<title>Home</title>',
+  '/courses.html': '<title>Course catalog</title>',
+  '/lab.html': '<title>Code Lab</title>',
+  '/ai-lab.html': '<title>AI Lab</title>',
+  '/credits.html': '<title>Source credits</title>',
+  '/privacy.html': '<title>Privacy</title>',
+  '/exams/index.html': '<title>Practical exams</title>'
+};
+
+test('no address sends a reader round in a circle', async () => {
+  const env = { ASSETS: fakeAssets(PAGES) };
+  const paths = [
+    '/', '/index.html', '/courses.html', '/courses', '/catalog',
+    '/labs', '/lab.html', '/lab', '/ai', '/ai-lab.html', '/ai-lab',
+    '/code', '/exams', '/exams/', '/credits.html', '/credits',
+    '/privacy.html', '/privacy'
+  ];
+
+  for (const path of paths) {
+    const result = await follow(path, env);
+    assert.notEqual(result.status, 'loop',
+      path + ' sends the reader round in a circle');
+    assert.equal(result.status, 200, path + ' ends at a page');
+  }
+});
+
+test('a page that has a short address is served, not redirected', async () => {
+  const env = { ASSETS: fakeAssets(PAGES) };
+  const response = await worker.default.fetch(
+    new Request('https://imon.com.bd/lab'),
+    env,
+    { waitUntil() {} }
+  );
+  assert.equal(response.status, 200, 'the lab is answered at once');
+  assert.match(await response.text(), /Code Lab/, 'the lab is the page that is served');
+});
+
+test('the old addresses still lead to the right page', async () => {
+  const env = { ASSETS: fakeAssets(PAGES) };
+  const expected = {
+    '/catalog': 'Course catalog',
+    '/labs': 'Code Lab',
+    '/ai': 'AI Lab',
+    '/code': 'Code Lab'
+  };
+  for (const [path, title] of Object.entries(expected)) {
+    const result = await follow(path, env);
+    assert.equal(result.status, 200, path + ' ends at a page');
+    const body = await (await worker.default.fetch(
+      new Request(result.url),
+      env,
+      { waitUntil() {} }
+    )).text();
+    assert.match(body, new RegExp(title), path + ' leads to ' + title);
+  }
+});
+
+test('a directory page keeps its slash, so its links still work', async () => {
+  const env = { ASSETS: fakeAssets(PAGES) };
+  const response = await worker.default.fetch(
+    new Request('https://imon.com.bd/exams'),
+    env,
+    { waitUntil() {} }
+  );
+  assert.equal(response.status, 301);
+  assert.ok(response.headers.get('location').endsWith('/exams/'),
+    'the slash is put back');
+});
+
+test('the configuration leaves the extension of a page alone', () => {
+  const config = readFileSync(join(root, 'wrangler.jsonc'), 'utf8');
+  // The asset store strips the extension by default and answers
+  // /courses.html with a 307 to /courses. The Worker used to answer
+  // /courses with a 301 back to /courses.html, and the two rules
+  // ping-ponged until the reader gave up. The Worker now serves the
+  // short address itself, so the default is left as it is.
+  assert.ok(!config.includes('html_handling'),
+    'the extension is handled the way the asset store handles it by default');
+});
+
 test('the deployment configuration names the assets binding and a date', () => {
   const config = readFileSync(join(root, 'wrangler.jsonc'), 'utf8');
   assert.ok(config.includes('"assets"'), 'the assets are bound');
