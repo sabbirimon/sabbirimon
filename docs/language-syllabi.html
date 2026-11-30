@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Language and technology syllabi · IMON.world</title><meta name="description" content="Find programming courses by language, follow the full course syllabi and try worked practice paths for C#, Angular, Excel, XML and more.">
+<link rel="canonical" href="https://imon.com.bd/language-syllabi.html"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="course-world.css"><link rel="stylesheet" href="language-syllabi.css"></head>
+<body class="language-page"><a class="skip-link" href="#main">Skip to content</a><header class="language-header"><a href="./">IMON.world</a><nav aria-label="Learning resources"><a href="courses.html">Course catalog</a><a href="syllabus.html">All 27 track syllabi</a></nav></header>
+<main id="main"><h1>Language and technology syllabi</h1><p class="lead">Find a language or tool, open its lab, and check what you’ll learn. The practice paths below include original exercises with worked answers.</p>
+<section class="subject-group"><h2>Programming languages</h2><ul class="subject-grid">
+<li><a class="subject-link" href="python.html">Python</a><p>Python syntax, functions, data structures and projects</p><a class="subject-syllabus" href="syllabus.html#python">View Python syllabus</a></li>
+<li><a class="subject-link" href="java.html">Java</a><p>Classes, collections and Kotlin practice</p><a class="subject-syllabus" href="syllabus.html#java">View Java syllabus</a></li>
+<li><a class="subject-link" href="php.html">PHP</a><p>Functions, forms and server-side programming</p><a class="subject-syllabus" href="syllabus.html#php">View PHP syllabus</a></li>
+<li><a class="subject-link" href="c.html">C and C++</a><p>Pointers, memory, structs and C++ containers</p><a class="subject-syllabus" href="syllabus.html#systems-c">View C and C++ syllabus</a></li>
+<li><a class="subject-link" href="#csharp">C#</a><p>Types, collections, LINQ and input validation</p></li>
+<li><a class="subject-link" href="typescript.html">TypeScript</a><p>Types, narrowing, generics, modules and async code</p><a class="subject-syllabus" href="syllabus.html#typescript">View TypeScript syllabus</a></li>
+</ul></section>
+<section class="subject-group"><h2>Web development</h2><ul class="subject-grid">
+<li><a class="subject-link" href="lab.html">HTML, CSS, and JavaScript</a><p>Markup, layout, DOM events and browser APIs</p><a class="subject-syllabus" href="syllabus.html#code">View HTML, CSS, and JavaScript syllabus</a></li>
+<li><a class="subject-link" href="react.html">React</a><p>Components, state, effects and context</p><a class="subject-syllabus" href="syllabus.html#react">View React syllabus</a></li>
+<li><a class="subject-link" href="#angular">Angular</a><p>Components, signals, templates and derived state</p></li>
+<li><a class="subject-link" href="django.html">Django</a><p>URLs, views, templates, models and forms</p><a class="subject-syllabus" href="syllabus.html#django">View Django syllabus</a></li>
+<li><a class="subject-link" href="node.html">Node.js</a><p>Server-side JavaScript, APIs and packages</p><a class="subject-syllabus" href="syllabus.html#node">View Node.js syllabus</a></li>
+<li><a class="subject-link" href="frontend.html?exercise=frontend-01-bootstrap-container">Bootstrap</a><p>Responsive containers and layout</p><a class="subject-syllabus" href="syllabus.html#frontend">View the track syllabus</a></li>
+<li><a class="subject-link" href="frontend.html?exercise=frontend-13-jquery-select">jQuery</a><p>Selectors, events and DOM updates</p><a class="subject-syllabus" href="syllabus.html#frontend">View the track syllabus</a></li>
+<li><a class="subject-link" href="#w3css">W3.CSS</a><p>Responsive layout with utility classes</p></li>
+<li><a class="subject-link" href="#howto">How to build common UI</a><p>Keyboard-friendly menus and responsive components</p></li>
+</ul></section>
+<section class="subject-group"><h2>Data and cloud</h2><ul class="subject-grid">
+<li><a class="subject-link" href="sql.html?exercise=mysql-001-connect-flask-app-with-mysql">SQL and MySQL</a><p>Practice SQL in the SQL Lab and connect an application to MySQL</p><a class="subject-syllabus" href="syllabus.html#sql">View the track syllabus</a></li>
+<li><a class="subject-link" href="python.html?exercise=py-44-numpy-array">NumPy</a><p>Arrays and vectorized operations</p><a class="subject-syllabus" href="syllabus.html#python">View the track syllabus</a></li>
+<li><a class="subject-link" href="python.html?exercise=py-46-pandas-series">pandas</a><p>Series, DataFrames and filters</p><a class="subject-syllabus" href="syllabus.html#python">View the track syllabus</a></li>
+<li><a class="subject-link" href="#excel">Excel</a><p>Formulas, lookups and data summaries</p></li>
+<li><a class="subject-link" href="#xml">XML</a><p>Elements, namespaces and structured parsing</p></li>
+<li><a class="subject-link" href="#dsa">Data structures and algorithms</a><p>Searching, counting and queue operations</p></li>
+<li><a class="subject-link" href="aws-sim.html">AWS</a><p>AWS console simulator with networking and storage practice</p><a class="subject-syllabus" href="syllabus.html#cloud">View the track syllabus</a></li>
+</ul></section>
+<h2 id="practice">Practice paths</h2>
+<section class="practice-path" id="csharp"><h3>C# and .NET</h3><p class="path-meta">Beginner · 3 lessons</p><p><strong>Before you start.</strong> Install the .NET SDK and create a console project. Put one sample at a time in Program.cs and run dotnet run.</p><p><strong>Final project.</strong> Write a console program that validates input and summarizes a collection.</p><ol>
+<li><h4>Calculate a total</h4><p>Use decimal for currency. The m suffix makes a numeric literal a decimal.</p><p><strong>Try it.</strong> Use two items at 4.25 each. Print 8.50 without using floating-point arithmetic.</p><details><summary>View worked answer</summary><pre><code>decimal price = 4.25m;
+int quantity = 2;
+Console.WriteLine((price * quantity).ToString(&quot;F2&quot;, System.Globalization.CultureInfo.InvariantCulture));</code></pre></details></li>
+<li><h4>Validate input</h4><p>TryParse reports failure without throwing for an invalid integer.</p><p><strong>Try it.</strong> Accept only positive integers. Try 3, 0 and &quot;cat&quot;. Only 3 should be accepted.</p><details><summary>View worked answer</summary><pre><code>string? input = Console.ReadLine();
+if (int.TryParse(input, out int quantity) &amp;&amp; quantity &gt; 0)
+    Console.WriteLine($&quot;Accepted {quantity}&quot;);
+else
+    Console.WriteLine(&quot;Enter a positive integer.&quot;);</code></pre></details></li>
+<li><h4>Filter and summarize with LINQ</h4><p>Where filters values. Materialize the result once if you plan to print it and count it.</p><p><strong>Try it.</strong> Keep scores of 70 and above from 55, 70, 83. Print the passing scores and the count.</p><details><summary>View worked answer</summary><pre><code>int[] scores = { 55, 70, 83 };
+var passing = System.Linq.Enumerable.Where(scores, score =&gt; score &gt;= 70).ToArray();
+Console.WriteLine(string.Join(&quot;, &quot;, passing));
+Console.WriteLine(passing.Length);</code></pre></details></li>
+</ol><p><a href="https://learn.microsoft.com/en-us/dotnet/csharp/">Read the C# reference</a></p></section>
+<section class="practice-path" id="angular"><h3>Angular</h3><p class="path-meta">Intermediate · 3 lessons</p><p><strong>Before you start.</strong> Know TypeScript and use an Angular CLI project. Add the component class and template to a standalone component.</p><p><strong>Final project.</strong> Build a filterable catalog with stable item IDs and a derived count.</p><ol>
+<li><h4>Update a signal</h4><p>Read the signal by calling it. Use update when the next value depends on the current one.</p><p><strong>Try it.</strong> Start a counter at zero and increment it twice. The button should display 2.</p><details><summary>View worked answer</summary><pre><code>/* Inside the component. Import signal from @angular/core. */
+count = signal(0);
+increment() { this.count.update(value =&gt; value + 1); }
+
+&lt;!-- Component template --&gt;
+&lt;button (click)=&quot;increment()&quot;&gt;
+  {{ count() }}
+&lt;/button&gt;</code></pre></details></li>
+<li><h4>Render a list with stable keys</h4><p>Tracking by ID lets Angular keep DOM rows associated with the same record as the list changes.</p><p><strong>Try it.</strong> Create two course records with unique IDs. Render both rows, reverse their order and track by ID.</p><details><summary>View worked answer</summary><pre><code>/* Inside the component */
+courses = [{ id: 1, name: &quot;Angular&quot; }, { id: 2, name: &quot;TypeScript&quot; }];
+
+&lt;!-- Component template --&gt;
+@for (course of courses; track course.id) {
+  &lt;p&gt;{{ course.name }}&lt;/p&gt;
+} @empty {
+  &lt;p&gt;No courses available.&lt;/p&gt;
+}</code></pre></details></li>
+<li><h4>Derive a filtered list</h4><p>A computed signal recalculates from the signals it reads. Keep the original catalog separate from the filtered view.</p><p><strong>Try it.</strong> Filter course names with a case-insensitive query. An empty query should show every course.</p><details><summary>View worked answer</summary><pre><code>/* Inside the component. Import computed and signal. */
+query = signal(&quot;&quot;);
+courses = signal([{ id: 1, name: &quot;Angular&quot; }, { id: 2, name: &quot;TypeScript&quot; }]);
+matches = computed(() =&gt; {
+  const term = this.query().trim().toLowerCase();
+  return this.courses().filter(course =&gt; course.name.toLowerCase().includes(term));
+});
+
+&lt;!-- Component template --&gt;
+&lt;label&gt;Filter courses &lt;input #filter (input)=&quot;query.set(filter.value)&quot;&gt;&lt;/label&gt;
+&lt;p&gt;{{ matches().length }} matches&lt;/p&gt;
+@for (course of matches(); track course.id) {
+  &lt;p&gt;{{ course.name }}&lt;/p&gt;
+}</code></pre></details></li>
+</ol><p><a href="https://angular.dev/tutorials/learn-angular">Read the angular reference</a></p></section>
+<section class="practice-path" id="excel"><h3>Excel</h3><p class="path-meta">Beginner · 3 lessons</p><p><strong>Before you start.</strong> Use Excel and enter the sample columns on a blank worksheet. Formula separators can vary with locale.</p><p><strong>Final project.</strong> Build a sales sheet with subtotals, product lookup and revenue by region.</p><ol>
+<li><h4>Calculate and fill down</h4><p>Relative references change when you fill a formula into another row. Dollar signs keep a reference fixed.</p><p><strong>Try it.</strong> Put quantity 3 in B2, unit price 4 in C2 and tax rate 10% in H1. Calculate a total of 13.20 and fill down.</p><details><summary>View worked answer</summary><pre><code>=B2*C2*(1+$H$1)</code></pre></details></li>
+<li><h4>Look up a product price</h4><p>XLOOKUP can return an explicit message when it cannot find the requested key.</p><p><strong>Try it.</strong> Put product IDs in A2:A10 and prices in C2:C10. Look up the ID in F2. Check both a known and an unknown ID.</p><details><summary>View worked answer</summary><pre><code>=XLOOKUP(F2,A2:A10,C2:C10,&quot;Unknown product&quot;,0)</code></pre></details></li>
+<li><h4>Summarize revenue by region</h4><p>SUMIFS adds values whose rows meet the supplied criteria. Keep all ranges the same height.</p><p><strong>Try it.</strong> Use region names in A2:A20 and sales totals in D2:D20. Sum revenue for the region in F2.</p><details><summary>View worked answer</summary><pre><code>=SUMIFS($D$2:$D$20,$A$2:$A$20,F2)</code></pre></details></li>
+</ol><p><a href="https://support.microsoft.com/excel">Read the excel reference</a></p></section>
+<section class="practice-path" id="xml"><h3>XML</h3><p class="path-meta">Beginner · 3 lessons</p><p><strong>Before you start.</strong> Use a text editor and a browser console. Use an XML parser to inspect each sample.</p><p><strong>Final project.</strong> Read a namespaced invoice and report malformed documents clearly.</p><ol>
+<li><h4>Create a well-formed document</h4><p>XML requires a single root and matching, case-sensitive tags. Ampersands in text must be escaped.</p><p><strong>Try it.</strong> Represent one product whose name is Tea &amp; Honey. Parse it and verify the name contains a single ampersand.</p><details><summary>View worked answer</summary><pre><code>&lt;products&gt;
+  &lt;product id=&quot;tea&quot;&gt;Tea &amp;amp; Honey&lt;/product&gt;
+&lt;/products&gt;</code></pre></details></li>
+<li><h4>Check parser errors</h4><p>A browser XML parser can return an error document when the input has mismatched tags.</p><p><strong>Try it.</strong> Replace the closing item tag with a different name. Confirm your parser detects the error.</p><details><summary>View worked answer</summary><pre><code>const source = &quot;&lt;items&gt;&lt;item&gt;Tea&lt;/wrong&gt;&lt;/items&gt;&quot;;
+const doc = new DOMParser().parseFromString(source, &quot;application/xml&quot;);
+console.log(Boolean(doc.getElementsByTagName(&quot;parsererror&quot;).length));</code></pre></details></li>
+<li><h4>Find a namespaced element</h4><p>Look up an element by its namespace URI and local name. The prefix is just an alias for the URI.</p><p><strong>Try it.</strong> Extract 18.50 from the invoice below. Change the prefix and verify the lookup still works.</p><details><summary>View worked answer</summary><pre><code>const invoice = &#x27;&lt;i:invoice xmlns:i=&quot;urn:shop&quot;&gt;&lt;i:total&gt;18.50&lt;/i:total&gt;&lt;/i:invoice&gt;&#x27;;
+const doc = new DOMParser().parseFromString(invoice, &quot;application/xml&quot;);
+console.log(doc.getElementsByTagNameNS(&quot;urn:shop&quot;, &quot;total&quot;)[0].textContent);</code></pre></details></li>
+</ol><p><a href="https://www.w3.org/TR/xml/">Read the XML reference</a></p></section>
+<section class="practice-path" id="dsa"><h3>Data structures and algorithms</h3><p class="path-meta">Beginner · 3 lessons</p><p><strong>Before you start.</strong> Know JavaScript functions, arrays and loops. Run the examples in a browser console.</p><p><strong>Final project.</strong> Choose a suitable data structure and explain the time cost of its core operation.</p><ol>
+<li><h4>Count items with a map</h4><p>A Map stores a value per key. A frequency table counts a list in one pass.</p><p><strong>Try it.</strong> Count occurrences of red, blue, red. Red should have count 2.</p><details><summary>View worked answer</summary><pre><code>const counts = new Map();
+for (const color of [&quot;red&quot;, &quot;blue&quot;, &quot;red&quot;]) {
+  counts.set(color, (counts.get(color) ?? 0) + 1);
+}
+console.log(counts.get(&quot;red&quot;));</code></pre></details></li>
+<li><h4>Binary search a sorted array</h4><p>Each comparison discards half the remaining range. This requires sorted input and takes logarithmic comparisons.</p><p><strong>Try it.</strong> Find 9 in [1, 4, 9, 12]. Return -1 when the target is missing. Try the first and last positions as well.</p><details><summary>View worked answer</summary><pre><code>function find(sorted, target) {
+  let left = 0;
+  let right = sorted.length - 1;
+  while (left &lt;= right) {
+    const middle = left + Math.floor((right - left) / 2);
+    if (sorted[middle] === target) return middle;
+    if (sorted[middle] &lt; target) left = middle + 1;
+    else right = middle - 1;
+  }
+  return -1;
+}
+console.log(find([1, 4, 9, 12], 9));</code></pre></details></li>
+<li><h4>Traverse a graph with a queue</h4><p>Visit queued nodes in discovery order. Mark neighbors when you enqueue them so cycles cannot add duplicates.</p><p><strong>Try it.</strong> Visit A, then B and C. Add a cycle from C to A and confirm A appears only once.</p><details><summary>View worked answer</summary><pre><code>const graph = { A: [&quot;B&quot;, &quot;C&quot;], B: [&quot;C&quot;], C: [&quot;A&quot;] };
+const queue = [&quot;A&quot;];
+const visited = new Set(queue);
+for (let index = 0; index &lt; queue.length; index++) {
+  for (const neighbor of graph[queue[index]]) {
+    if (visited.has(neighbor)) continue;
+    visited.add(neighbor);
+    queue.push(neighbor);
+  }
+}
+console.log(queue);</code></pre></details></li>
+</ol><p><a href="https://opendatastructures.org/">Read the DSA reference</a></p></section>
+<section class="practice-path" id="w3css"><h3>W3.CSS</h3><p class="path-meta">Beginner · 2 lessons</p><p><strong>Before you start.</strong> Know basic HTML and load the W3.CSS stylesheet in your own practice file.</p><p><strong>Final project.</strong> Create a responsive grid and check it at narrow and wide widths.</p><ol>
+<li><h4>Build a responsive grid</h4><p>Use a row with two 50% columns at medium widths and two full-width columns on small screens.</p><p><strong>Try it.</strong> Make a grid with one Overview panel and one Practice panel. Verify it stacks on a narrow viewport.</p><details><summary>View worked answer</summary><pre><code>&lt;div class=&quot;w3-row-padding&quot;&gt;
+  &lt;section class=&quot;w3-col s12 m6&quot;&gt;&lt;h2&gt;Overview&lt;/h2&gt;&lt;/section&gt;
+  &lt;section class=&quot;w3-col s12 m6&quot;&gt;&lt;h2&gt;Practice&lt;/h2&gt;&lt;/section&gt;
+&lt;/div&gt;</code></pre></details></li>
+<li><h4>Style an action while preserving semantics</h4><p>Use an anchor for navigation. Utility classes can change appearance without changing the element’s behavior.</p><p><strong>Try it.</strong> Add a styled link that still navigates using the keyboard.</p><details><summary>View worked answer</summary><pre><code>&lt;a class=&quot;w3-button w3-blue&quot; href=&quot;#practice&quot;&gt;Open practice&lt;/a&gt;</code></pre></details></li>
+</ol><p><a href="https://www.w3schools.com/w3css/">Read the w3css reference</a></p></section>
+<section class="practice-path" id="howto"><h3>Practical UI patterns</h3><p class="path-meta">Beginner · 2 lessons</p><p><strong>Before you start.</strong> Know HTML and CSS basics. Try each example in Code Lab.</p><p><strong>Final project.</strong> Build a disclosure and a responsive list and verify both with keyboard and narrow viewport.</p><ol>
+<li><h4>Build an expandable help section</h4><p>Native details and summary provide a disclosure control with keyboard interaction.</p><p><strong>Try it.</strong> Write a help panel. Use Tab and Space to open it and read the content.</p><details><summary>View worked answer</summary><pre><code>&lt;details&gt;
+  &lt;summary&gt;How do I save a draft?&lt;/summary&gt;
+  &lt;p&gt;Export a copy before switching devices.&lt;/p&gt;
+&lt;/details&gt;</code></pre></details></li>
+<li><h4>Lay out cards without a fixed breakpoint</h4><p>An auto-fit grid packs columns into the available width and creates a single column on a narrow screen.</p><p><strong>Try it.</strong> Create three cards and test at 320 px and 960 px without horizontal scrolling.</p><details><summary>View worked answer</summary><pre><code>.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}</code></pre></details></li>
+</ol><p><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details">Read the howto reference</a></p></section>
+</main></body></html>

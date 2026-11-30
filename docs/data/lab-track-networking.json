@@ -5060,15 +5060,15 @@
         "broadcast"
       ],
       "mustMatch": [
-        "(?i)hub[^\\n]*collision[^\\n]*broadcast",
-        "(?i)switch[^\\n]*collision[^\\n]*broadcast"
+        "hub[^\\n]*collision[^\\n]*broadcast",
+        "switch[^\\n]*collision[^\\n]*broadcast"
       ],
       "mustNotMatch": [],
       "origin": "Adapted from the IMON Labs collection, CN Fundamentals",
       "source": "imon-labs#cn-fundamentals",
       "says": {
-        "(?i)hub[^\\n]*collision[^\\n]*broadcast": "the statement about a hub",
-        "(?i)switch[^\\n]*collision[^\\n]*broadcast": "the statement about a switch"
+        "hub[^\\n]*collision[^\\n]*broadcast": "the statement about a hub",
+        "switch[^\\n]*collision[^\\n]*broadcast": "the statement about a switch"
       },
       "title": "Collision domains and broadcast domains"
     },

@@ -2794,7 +2794,7 @@
       "mustMatch": [
         "/compact",
         "/clear",
-        "(?i)context"
+        "context"
       ],
       "mustNotMatch": [],
       "origin": "Adapted from the IMON Labs collection, Claude Labs",
@@ -2822,16 +2822,16 @@
         "review"
       ],
       "mustMatch": [
-        "(?i)plan\\s*mode",
-        "(?i)approv",
-        "(?i)review"
+        "plan\\s*mode",
+        "approv",
+        "review"
       ],
       "mustNotMatch": [],
       "origin": "Adapted from the IMON Labs collection, Claude Labs",
       "source": "imon-labs#claude-labs",
       "says": {
-        "(?i)plan\\s*mode": "the mode that forbids execution",
-        "(?i)approv": "the step where the plan is approved"
+        "plan\\s*mode": "the mode that forbids execution",
+        "approv": "the step where the plan is approved"
       },
       "title": "Plan mode and the pre-execution review"
     },
@@ -2852,16 +2852,16 @@
         "requirements"
       ],
       "mustMatch": [
-        "(?i)spec",
-        "(?i)acceptance",
-        "(?i)requirement"
+        "spec",
+        "acceptance",
+        "requirement"
       ],
       "mustNotMatch": [],
       "origin": "Adapted from the IMON Labs collection, Claude Labs",
       "source": "imon-labs#claude-labs",
       "says": {
-        "(?i)acceptance": "the part that states what must be true when it is done",
-        "(?i)requirement": "the part that states what the work must satisfy"
+        "acceptance": "the part that states what must be true when it is done",
+        "requirement": "the part that states what the work must satisfy"
       },
       "title": "Spec first development"
     },
@@ -2883,15 +2883,15 @@
       ],
       "mustMatch": [
         "\\.claude/commands",
-        "\\$[ARGUMENTS\\]",
-        "(?i)argument"
+        "\\$ARGUMENTS\\b",
+        "argument"
       ],
       "mustNotMatch": [],
       "origin": "Adapted from the IMON Labs collection, Claude Labs",
       "source": "imon-labs#claude-labs",
       "says": {
         "\\.claude/commands": "where the command file lives",
-        "\\$[ARGUMENTS\\]": "the placeholder that takes the arguments"
+        "\\$ARGUMENTS\\b": "the placeholder that takes the arguments"
       },
       "title": "Custom slash commands as prompt templates"
     },
@@ -2912,16 +2912,16 @@
         "command"
       ],
       "mustMatch": [
-        "(?i)hooks",
-        "(?i)matcher",
-        "(?i)command"
+        "hooks",
+        "matcher",
+        "command"
       ],
       "mustNotMatch": [],
       "origin": "Adapted from the IMON Labs collection, Claude Labs",
       "source": "imon-labs#claude-labs",
       "says": {
-        "(?i)matcher": "the part that decides whether the hook applies",
-        "(?i)command": "the part that says what to run"
+        "matcher": "the part that decides whether the hook applies",
+        "command": "the part that says what to run"
       },
       "title": "Automating workflows with hooks"
     },
@@ -2944,7 +2944,7 @@
       "mustMatch": [
         "--print",
         "--output-format\\s+(text|json|stream-json)",
-        "(?i)json"
+        "json"
       ],
       "mustNotMatch": [],
       "origin": "Adapted from the IMON Labs collection, Claude Labs",
@@ -2972,17 +2972,17 @@
         "rollback"
       ],
       "mustMatch": [
-        "(?i)sandbox",
-        "(?i)permission",
-        "(?i)rollback"
+        "sandbox",
+        "permission",
+        "rollback"
       ],
       "mustNotMatch": [],
       "origin": "Adapted from the IMON Labs collection, Claude Labs",
       "source": "imon-labs#claude-labs",
       "says": {
-        "(?i)sandbox": "the part that confines what a command may touch",
-        "(?i)permission": "the part that grants the extra rights",
-        "(?i)rollback": "the part that undoes a change"
+        "sandbox": "the part that confines what a command may touch",
+        "permission": "the part that grants the extra rights",
+        "rollback": "the part that undoes a change"
       },
       "title": "Native sandboxing and action rollback"
     },
@@ -3004,8 +3004,8 @@
       ],
       "mustMatch": [
         "claude\\.md",
-        "(?i)project",
-        "(?i)memory"
+        "project",
+        "memory"
       ],
       "mustNotMatch": [],
       "origin": "Adapted from the IMON Labs collection, Claude Labs",
@@ -3032,16 +3032,16 @@
         "shared"
       ],
       "mustMatch": [
-        "(?i)subagent",
-        "(?i)state",
-        "(?i)shar"
+        "subagent",
+        "state",
+        "shar"
       ],
       "mustNotMatch": [],
       "origin": "Adapted from the IMON Labs collection, Claude Labs",
       "source": "imon-labs#claude-labs",
       "says": {
-        "(?i)subagent": "the agents that share the state",
-        "(?i)shar": "the part that states what is shared"
+        "subagent": "the agents that share the state",
+        "shar": "the part that states what is shared"
       },
       "title": "Shared state across subagents"
     },
@@ -3065,7 +3065,7 @@
       "mustMatch": [
         "terraform\\s+plan",
         "terraform\\s+apply",
-        "(?i)verif"
+        "verif"
       ],
       "mustNotMatch": [],
       "origin": "Adapted from the IMON Labs collection, Claude Labs",
@@ -3094,15 +3094,15 @@
       ],
       "mustMatch": [
         "/resume",
-        "(?i)session",
-        "(?i)context"
+        "session",
+        "context"
       ],
       "mustNotMatch": [],
       "origin": "Adapted from the IMON Labs collection, Claude Labs",
       "source": "imon-labs#claude-labs",
       "says": {
         "/resume": "the command that resumes a session",
-        "(?i)context": "the part that describes the context"
+        "context": "the part that describes the context"
       },
       "title": "Session control and context management"
     }

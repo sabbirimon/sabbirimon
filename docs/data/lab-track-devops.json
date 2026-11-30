@@ -17073,15 +17073,15 @@
         "session"
       ],
       "mustMatch": [
-        "(?i)puku",
-        "(?i)session"
+        "puku",
+        "session"
       ],
       "mustNotMatch": [],
       "origin": "Adapted from the IMON Labs collection, Puku-CLI Labs",
       "source": "imon-labs#puku-cli-labs",
       "says": {
-        "(?i)puku": "the name of the tool",
-        "(?i)session": "the part that describes the session"
+        "puku": "the name of the tool",
+        "session": "the part that describes the session"
       },
       "title": "Core usage and session fundamentals with Puku CLI"
     },
@@ -17101,14 +17101,14 @@
         "resume"
       ],
       "mustMatch": [
-        "(?i)puku",
-        "(?i)resume"
+        "puku",
+        "resume"
       ],
       "mustNotMatch": [],
       "origin": "Adapted from the IMON Labs collection, Puku-CLI Labs",
       "source": "imon-labs#puku-cli-labs",
       "says": {
-        "(?i)resume": "the command that resumes a session"
+        "resume": "the command that resumes a session"
       },
       "title": "Session control and context management with Puku CLI"
     },
@@ -17129,14 +17129,14 @@
       ],
       "mustMatch": [
         "code\\s+--?",
-        "(?i)terminal"
+        "terminal"
       ],
       "mustNotMatch": [],
       "origin": "Adapted from the IMON Labs collection, Lab Instruction",
       "source": "imon-labs#lab-instruction",
       "says": {
         "code\\s+--?": "the command that opens the editor",
-        "(?i)terminal": "the part that names the integrated terminal"
+        "terminal": "the part that names the integrated terminal"
       },
       "title": "The VS Code and Puku editor guide"
     },
@@ -17156,14 +17156,14 @@
         "export"
       ],
       "mustMatch": [
-        "(?i)lab",
-        "(?i)export"
+        "lab",
+        "export"
       ],
       "mustNotMatch": [],
       "origin": "Adapted from the IMON Labs collection, Lab Instruction",
       "source": "imon-labs#lab-instruction",
       "says": {
-        "(?i)export": "the part that describes saving the result"
+        "export": "the part that describes saving the result"
       },
       "title": "The IMON user manual"
     },

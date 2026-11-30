@@ -503,6 +503,7 @@ function syllabusHtml() {
 <div class="syllabus-head">
 <p class="syllabus-kicker"><span aria-hidden="true">✦</span> IMON.WORLD · COURSE SYLLABI</p>
 <h1>Every course, module by module</h1>
+<p><a href="language-syllabi.html">Browse by language or technology</a></p>
 <p>${totalCourses} courses, ${totalModules} modules, ${totalChapters} chapters and about ${totalHours} hours of study. Each syllabus below says what the course covers, in the order it is taught, how long each module takes, what you need to know before you start, and what you will be able to do when you finish it.</p>
 <p class="syllabus-updated">THE PLANS FOR EVERY COURSE ON THE SITE</p>
 </div>

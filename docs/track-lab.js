@@ -1003,6 +1003,10 @@ export async function initTrackLab(root = document, options = {}) {
     show(state.exercise);
   });
 
+  if (!wanted && !wantedChapter) {
+    const previous = findTrackExercise(exercises, progress.lastExercise);
+    if (previous && chapterOpen(previous.chapter)) current = previous;
+  }
   show(current);
   return { exercises, show, check, progress };
 }

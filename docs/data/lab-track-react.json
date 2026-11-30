@@ -133,7 +133,8 @@
         "label": "the word label",
         "function\\s+Badge\\s*\\(": "the code that does the task",
         "props\\.label": "the code that does the task"
-      }
+      },
+      "solution": "function Badge(props) { return <span>{props.label}</span>; }"
     },
     {
       "id": "react-05-pass-props-down",
@@ -170,7 +171,8 @@
         "function\\s+Page\\s*\\(": "the code that does the task",
         "function\\s+Article\\s*\\(": "the code that does the task",
         "<Article[^>]*title=": "the code that does the task"
-      }
+      },
+      "solution": "function Article(props) { return <h1>{props.title}</h1>; } function Page() { return <section><Article title=\"Hello\" /></section>; }"
     },
     {
       "id": "react-06-render-children",
@@ -203,7 +205,8 @@
         "children": "the word children",
         "function\\s+Card\\s*\\(": "the code that does the task",
         "props\\.children": "the code that does the task"
-      }
+      },
+      "solution": "function Card(props) { return <div>{props.children}</div>; }"
     },
     {
       "id": "react-07-hold-a-value-in-state",
@@ -236,7 +239,8 @@
         "setCount": "the word setCount",
         "function\\s+Counter\\s*\\(": "the code that does the task",
         "const\\s*\\[\\s*count\\s*,\\s*setCount\\s*\\]\\s*=\\s*useState": "the code that does the task"
-      }
+      },
+      "solution": "import { useState } from \"react\";\n\nfunction Counter() { const [count, setCount] = useState(0); return <p>{count}</p>; }"
     },
     {
       "id": "react-08-update-state-from-the-old-value",
@@ -269,7 +273,8 @@
         "setCount": "the word setCount",
         "function\\s+Ticker\\s*\\(": "the code that does the task",
         "setCount\\s*\\(\\s*\\(\\s*\\w+\\s*\\)\\s*=>": "the code that does the task"
-      }
+      },
+      "solution": "import { useState } from \"react\";\n\nfunction Ticker() { const [count, setCount] = useState(0); return <button onClick={() => setCount((current) => current + 1)}>{count}</button>; }"
     },
     {
       "id": "react-09-hold-two-values-in-state",
@@ -306,7 +311,8 @@
         "function\\s+Form\\s*\\(": "the code that does the task",
         "const\\s*\\[\\s*form\\s*,\\s*setForm\\s*\\]\\s*=\\s*useState": "the code that does the task",
         "<form": "the code that does the task"
-      }
+      },
+      "solution": "import { useState } from \"react\";\n\nfunction Form() { const [form, setForm] = useState({ name: \"\", email: \"\" }); return <form>{form.name} {form.email}</form>; }"
     },
     {
       "id": "react-10-change-one-field-of-an-object",
@@ -341,7 +347,8 @@
         "name": "the word name",
         "function\\s+Form\\s*\\(": "the code that does the task",
         "\\.\\.\\.form": "the code that does the task"
-      }
+      },
+      "solution": "import { useState } from \"react\";\n\nfunction Form() { const [form, setForm] = useState({ name: \"\" }); return <input value={form.name} onChange={event => setForm({ ...form, name: event.target.value })} />; }"
     },
     {
       "id": "react-11-toggle-a-boolean-in-state",
@@ -374,7 +381,8 @@
         "onClick": "the word onClick",
         "function\\s+Toggle\\s*\\(": "the code that does the task",
         "const\\s*\\[\\s*open\\s*,\\s*setOpen\\s*\\]\\s*=\\s*useState": "the code that does the task"
-      }
+      },
+      "solution": "import { useState } from \"react\";\n\nfunction Toggle() { const [open, setOpen] = useState(false); return <button onClick={() => setOpen(value => !value)}>{String(open)}</button>; }"
     },
     {
       "id": "react-12-change-state-on-a-click",
@@ -409,7 +417,8 @@
         "onClick": "the word onClick",
         "function\\s+Counter\\s*\\(": "the code that does the task",
         "<button[^>]*onClick": "the code that does the task"
-      }
+      },
+      "solution": "import { useState } from \"react\";\n\nfunction Counter() { const [count, setCount] = useState(0); return <button onClick={() => setCount(value => value + 1)}>{count}</button>; }"
     },
     {
       "id": "react-13-handle-a-change-event",
@@ -444,7 +453,8 @@
         "input": "the word input",
         "function\\s+Search\\s*\\(": "the code that does the task",
         "<input[^>]*onChange": "the code that does the task"
-      }
+      },
+      "solution": "import { useState } from \"react\";\n\nfunction Search() { const [query, setQuery] = useState(\"\"); return <input value={query} onChange={event => setQuery(event.target.value)} />; }"
     },
     {
       "id": "react-14-control-an-input-value",
@@ -477,7 +487,8 @@
         "value": "the word value",
         "function\\s+Search\\s*\\(": "the code that does the task",
         "<input[^>]*value": "the code that does the task"
-      }
+      },
+      "solution": "import { useState } from \"react\";\n\nfunction Search() { const [query, setQuery] = useState(\"\"); return <input value={query} onChange={event => setQuery(event.target.value)} />; }"
     },
     {
       "id": "react-15-submit-a-form",
@@ -512,7 +523,8 @@
         "preventDefault": "the word preventDefault",
         "function\\s+Signup\\s*\\(": "the code that does the task",
         "<form[^>]*onSubmit": "the code that does the task"
-      }
+      },
+      "solution": "import { useState } from \"react\";\n\nfunction Signup() { const [email, setEmail] = useState(\"\"); return <form onSubmit={event => event.preventDefault()}><label>Email <input type=\"email\" value={email} onChange={event => setEmail(event.target.value)} /></label><button type=\"submit\">Sign up</button></form>; }"
     },
     {
       "id": "react-16-render-conditionally",
@@ -527,25 +539,24 @@
         "js": "// Render one thing or the other\n// Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
-        "isActive",
-        "true",
-        "false"
+        "Status",
+        "isActive"
       ],
       "mustMatch": [
         "function\\s+Status\\s*\\(",
-        "isActive\\s*\\?"
+        "isActive\\s*\\?\\s*(['\"])Active\\1\\s*:\\s*(['\"])Inactive\\2"
       ],
       "mustNotMatch": [],
       "requirements": [],
       "values": [],
       "calls": [],
       "says": {
-        "isActive": "the word isActive",
-        "true": "the word true",
-        "false": "the word false",
         "function\\s+Status\\s*\\(": "the code that does the task",
-        "isActive\\s*\\?": "the code that does the task"
-      }
+        "isActive\\s*\\?\\s*(['\"])Active\\1\\s*:\\s*(['\"])Inactive\\2": "Choose Active or Inactive with isActive",
+        "Status": "the word Status",
+        "isActive": "the word isActive"
+      },
+      "solution": "function Status({ isActive }) { return <p>{isActive ? \"Active\" : \"Inactive\"}</p>; }"
     },
     {
       "id": "react-17-render-nothing-when-empty",
@@ -578,7 +589,8 @@
         "function\\s+Empty\\s*\\(": "the code that does the task",
         "return\\s+null": "the code that does the task",
         "items\\.length": "the code that does the task"
-      }
+      },
+      "solution": "function Empty({ items }) { if (items.length === 0) return null; return <ul>{items.map(item => <li key={item.id}>{item.name}</li>)}</ul>; }"
     },
     {
       "id": "react-18-hide-a-part-with-a-logical-and",
@@ -607,7 +619,8 @@
         "showNotice": "the word showNotice",
         "function\\s+Notice\\s*\\(": "the code that does the task",
         "&&": "the code that does the task"
-      }
+      },
+      "solution": "function Notice({ showNotice }) { return showNotice && <p>Updates are available.</p>; }"
     },
     {
       "id": "react-19-give-list-items-a-key",
@@ -640,7 +653,8 @@
         "key": "the word key",
         "function\\s+Row\\s*\\(": "the code that does the task",
         "<li[^>]*key=": "the code that does the task"
-      }
+      },
+      "solution": "function Row({ rows }) { return <ul>{rows.map(row => <li key={row.id}>{row.name}</li>)}</ul>; }"
     },
     {
       "id": "react-20-filter-a-list-before-mapping",
@@ -675,7 +689,8 @@
         "key": "the word key",
         "function\\s+Active\\s*\\(": "the code that does the task",
         "\\.filter\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "function Active({ tasks }) { return <ul>{tasks.filter(task => !task.done).map(task => <li key={task.id}>{task.name}</li>)}</ul>; }"
     },
     {
       "id": "react-21-sort-a-list-without-changing-the-original",
@@ -710,7 +725,8 @@
         "function\\s+ByName\\s*\\(": "the code that does the task",
         "\\.\\.\\.people": "the code that does the task",
         "\\.sort\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "function ByName({ people }) { const sorted = [...people].sort((left, right) => left.name.localeCompare(right.name)); return <ul>{sorted.map(person => <li key={person.id}>{person.name}</li>)}</ul>; }"
     },
     {
       "id": "react-22-run-an-effect-on-mount",
@@ -743,7 +759,8 @@
         "function\\s+Clock\\s*\\(": "the code that does the task",
         "useEffect\\s*\\(\\s*\\(\\s*\\)\\s*=>": "the code that does the task",
         "\\[\\s*\\]": "the code that does the task"
-      }
+      },
+      "solution": "import { useEffect } from \"react\";\n\nfunction Clock() { useEffect(() => { console.log(\"mounted\"); }, []); return <p>Clock ready</p>; }"
     },
     {
       "id": "react-23-clean-up-an-effect",
@@ -776,7 +793,8 @@
         "function\\s+Ticker\\s*\\(": "the code that does the task",
         "setInterval": "the code that does the task",
         "clearInterval": "the code that does the task"
-      }
+      },
+      "solution": "import { useEffect } from \"react\";\n\nfunction Ticker() { useEffect(() => { const interval = setInterval(() => console.log(\"tick\"), 1000); return () => clearInterval(interval); }, []); return <p>Ticker ready</p>; }"
     },
     {
       "id": "react-24-run-an-effect-when-a-value-changes",
@@ -811,7 +829,8 @@
         "function\\s+DocumentTitle\\s*\\(": "the code that does the task",
         "document\\.title": "the code that does the task",
         "\\[\\s*title\\s*\\]": "the code that does the task"
-      }
+      },
+      "solution": "import { useState, useEffect } from \"react\";\n\nfunction DocumentTitle() { const [title, setTitle] = useState(\"React Lab\"); useEffect(() => { document.title = title; }, [title]); return <input aria-label=\"Document title\" value={title} onChange={event => setTitle(event.target.value)} />; }"
     },
     {
       "id": "react-25-fetch-data-in-an-effect",
@@ -846,7 +865,8 @@
         "fetch": "the word fetch",
         "function\\s+Loader\\s*\\(": "the code that does the task",
         "fetch\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "import { useState, useEffect } from \"react\";\n\nfunction Loader() { const [data, setData] = useState([]); const [error, setError] = useState(\"\"); useEffect(() => { const controller = new AbortController(); fetch(\"/items.json\", { signal: controller.signal }).then(response => { if (!response.ok) throw new Error(\"Could not load the list\"); return response.json(); }).then(items => { if (!controller.signal.aborted) setData(items); }).catch(error => { if (!controller.signal.aborted) setError(error.message); }); return () => controller.abort(); }, []); return error ? <p role=\"alert\">{error}</p> : <p>{data.length} items</p>; }"
     },
     {
       "id": "react-26-read-a-context-value",
@@ -879,7 +899,8 @@
         "theme": "the word theme",
         "function\\s+ThemeLabel\\s*\\(": "the code that does the task",
         "useContext\\s*\\(\\s*ThemeContext\\s*\\)": "the code that does the task"
-      }
+      },
+      "solution": "import { createContext, useContext } from \"react\";\n\nconst ThemeContext = createContext(\"light\"); function ThemeLabel() { const theme = useContext(ThemeContext); return <p>{theme}</p>; }"
     },
     {
       "id": "react-27-create-a-context",
@@ -911,7 +932,8 @@
         "ThemeContext": "the code that does the task",
         "light": "the word light",
         "createContext\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "import { createContext } from \"react\";\n\nconst ThemeContext = createContext(\"light\");"
     },
     {
       "id": "react-28-reduce-state-with-a-reducer",
@@ -946,7 +968,8 @@
         "Counter": "the word Counter",
         "function\\s+counterReducer\\s*\\(": "the code that does the task",
         "useReducer\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "import { useReducer } from \"react\";\n\nfunction counterReducer(state, action) { return action.type === \"increment\" ? state + 1 : state; } function Counter() { const [count, dispatch] = useReducer(counterReducer, 0); return <button onClick={() => dispatch({ type: \"increment\" })}>{count}</button>; }"
     },
     {
       "id": "react-29-dispatch-an-action",
@@ -981,7 +1004,8 @@
         "increment": "the word increment",
         "function\\s+Counter\\s*\\(": "the code that does the task",
         "dispatch\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "import { useReducer } from \"react\";\n\nfunction Counter() { const [count, dispatch] = useReducer((state, action) => action.type === \"increment\" ? state + 1 : state, 0); return <button onClick={() => dispatch({ type: \"increment\" })}>{count}</button>; }"
     },
     {
       "id": "react-30-keep-a-value-in-a-ref",
@@ -1014,7 +1038,8 @@
         "function\\s+Input\\s*\\(": "the code that does the task",
         "useRef\\s*\\(": "the code that does the task",
         "ref=\\{inputRef\\}": "the code that does the task"
-      }
+      },
+      "solution": "import { useRef } from \"react\";\n\nfunction Input() { const inputRef = useRef(null); return <input ref={inputRef} />; }"
     },
     {
       "id": "react-31-remember-a-calculated-value",
@@ -1049,7 +1074,8 @@
         "price": "the word price",
         "function\\s+Report\\s*\\(": "the code that does the task",
         "useMemo\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "import { useMemo } from \"react\";\n\nfunction Report({ rows, price }) { const total = useMemo(() => rows.length * price, [rows, price]); return <p>{total}</p>; }"
     },
     {
       "id": "react-32-remember-a-handler",
@@ -1082,7 +1108,8 @@
         "onClick": "the word onClick",
         "function\\s+Toolbar\\s*\\(": "the code that does the task",
         "useCallback\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "import { useCallback } from \"react\";\n\nfunction Toolbar({ save }) { const onSave = useCallback(() => save(), [save]); return <button onClick={onSave}>Save</button>; }"
     },
     {
       "id": "react-33-style-a-component-inline",
@@ -1103,7 +1130,7 @@
       "mustMatch": [
         "function\\s+Box\\s*\\(",
         "style=\\{\\{",
-        "backgroundColor"
+        "backgroundColor\\s*:\\s*(['\"])lightblue\\1"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1114,8 +1141,9 @@
         "style": "the word style",
         "function\\s+Box\\s*\\(": "the code that does the task",
         "style=\\{\\{": "the code that does the task",
-        "backgroundColor": "the code that does the task"
-      }
+        "backgroundColor\\s*:\\s*(['\"])lightblue\\1": "Set the background color to lightblue"
+      },
+      "solution": "function Box() { return <div style={{ backgroundColor: \"lightblue\" }}>Box</div>; }"
     },
     {
       "id": "react-34-style-a-component-with-a-class",
@@ -1135,7 +1163,7 @@
       ],
       "mustMatch": [
         "function\\s+Alert\\s*\\(",
-        "className="
+        "className\\s*=\\s*(?:\\{\\s*)?(['\"])alert\\1"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1145,8 +1173,9 @@
         "Alert": "the word Alert",
         "className": "the word className",
         "function\\s+Alert\\s*\\(": "the code that does the task",
-        "className=": "the code that does the task"
-      }
+        "className\\s*=\\s*(?:\\{\\s*)?(['\"])alert\\1": "Set the alert class"
+      },
+      "solution": "function Alert() { return <div className=\"alert\">Check your settings.</div>; }"
     },
     {
       "id": "react-35-lift-state-up-to-the-parent",
@@ -1185,7 +1214,8 @@
         "function\\s+Parent\\s*\\(": "the code that does the task",
         "function\\s+Child\\s*\\(": "the code that does the task",
         "<Child[^>]*setCount=": "the code that does the task"
-      }
+      },
+      "solution": "import { useState } from \"react\";\n\nfunction Child(props) { return <button onClick={() => props.setCount(count => count + 1)}>{props.count}</button>; } function Parent() { const [count, setCount] = useState(0); return <><Child count={count} setCount={setCount} /><Child count={count} setCount={setCount} /></>; }"
     },
     {
       "id": "react-36-share-a-value-through-a-provider",
@@ -1206,7 +1236,7 @@
       ],
       "mustMatch": [
         "function\\s+Provider\\s*\\(",
-        "ThemeContext\\.Provider"
+        "<ThemeContext\\.Provider\\b[^>]*\\bvalue\\s*=\\s*(?:\\{\\s*)?(['\"])dark\\1"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1217,8 +1247,9 @@
         "ThemeContext": "the word ThemeContext",
         "value": "the word value",
         "function\\s+Provider\\s*\\(": "the code that does the task",
-        "ThemeContext\\.Provider": "the code that does the task"
-      }
+        "<ThemeContext\\.Provider\\b[^>]*\\bvalue\\s*=\\s*(?:\\{\\s*)?(['\"])dark\\1": "Set the provider value to dark"
+      },
+      "solution": "import { createContext } from \"react\";\n\nconst ThemeContext = createContext(\"light\"); function Provider({ children }) { return <ThemeContext.Provider value=\"dark\">{children}</ThemeContext.Provider>; }"
     }
   ]
 }

@@ -45,6 +45,7 @@ const PAGES = [
   { path: 'privacy.html', title: 'Privacy policy' },
   { path: 'credits.html', title: 'Source credits' },
   { path: 'syllabus.html', title: 'Course syllabi' },
+  { path: 'language-syllabi.html', title: 'Language and technology syllabi' },
   { path: 'sitemap.html', title: 'Site map' },
   { path: 'admin/', title: 'Administration' }
 ];

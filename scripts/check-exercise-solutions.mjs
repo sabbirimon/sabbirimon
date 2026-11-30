@@ -30,14 +30,14 @@ function files() {
     .map(name => path.join(dataDir, name));
 }
 
-let checked = 0;
-let failed = 0;
+let exercisesChecked = 0;
+let answersChecked = 0;
+let answersPassed = 0;
 const problems = [];
 
 for (const file of files()) {
   if (!fs.existsSync(file)) {
-    console.error(`no such file: ${file}`);
-    failed += 1;
+    problems.push(`no such file: ${file}`);
     continue;
   }
   const payload = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -47,21 +47,33 @@ for (const file of files()) {
     const exercise = toExercise(entry);
     if (!exercise) {
       problems.push(`${label} :: ${entry.id} could not be read`);
-      failed += 1;
       continue;
     }
-    const solution = typeof entry.solution === 'string' ? entry.solution : '';
-    if (!solution.trim()) continue;
-
-    checked += 1;
-    const result = exercise.check({ html: '', css: '', js: solution });
-    if (!result || !result.ok) {
-      failed += 1;
-      problems.push(`${label} :: ${entry.id}\n     ${result?.message || 'the checker said nothing'}`);
+    const name = label + ' :: ' + entry.id;
+    exercisesChecked += 1;
+    for (const field of ['mustMatch', 'mustNotMatch']) {
+      for (const pattern of entry[field] || []) {
+        try {
+          new RegExp(pattern, 'i');
+        } catch {
+          problems.push(name + ' has an invalid ' + field + ' pattern: ' + pattern);
+        }
+      }
     }
+    if (exercise.check({ html: '', css: '', js: '' }).ok) problems.push(name + ' accepts an empty answer');
+    if (exercise.check(exercise.starter).ok) problems.push(name + ' accepts its starter');
+
+    const solution = entry.solution || entry.commands?.join('\n');
+    if (!solution?.trim()) continue;
+    const buffer = entry.buffer || (['html', 'css'].includes(exercise.language) ? exercise.language : 'js');
+    answersChecked += 1;
+    const result = exercise.check({ [buffer]: solution });
+    if (result.ok) answersPassed += 1;
+    else problems.push(name + ' rejects its reference answer: ' + result.message);
   }
 }
 
-for (const problem of problems) console.log(`bad  ${problem}`);
-console.log(`\n${checked - failed} of ${checked} reference answers pass their own checker`);
-if (failed) process.exitCode = 1;
+for (const problem of problems) console.error(problem);
+console.log('Checked ' + exercisesChecked + ' exercises for invalid rules and passing starters');
+console.log(answersPassed + ' of ' + answersChecked + ' reference answers passed');
+if (problems.length) process.exitCode = 1;
