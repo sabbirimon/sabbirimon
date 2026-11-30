@@ -19,9 +19,22 @@ jobs:
             report=$(curl --silent --show-error --fail --location --max-redirs 3 \
               --connect-timeout 5 --max-time 12 --output "$RUNNER_TEMP/page" \
               --write-out '%{http_code} %{url_effective} %{num_redirects}' "$root$route") || return 1
-            [[ "$report" = "200 $root$route 0" ]] || { echo "$route received $report"; return 1; }
+            # The page must arrive, with its content, and it must not take
+            # more than one hop to get there.
+            #
+            # The edge prefers the address without the extension, so
+            # /lab.html is answered with a 307 to /lab. That is the
+            # address the page is served at, and the canonical link
+            # inside the page still names the file. A redirect that
+            # takes longer than one hop, or that comes back to where
+            # it started, is the loop that used to swallow the course
+            # catalog, and the number of hops is what catches it.
+            local code=${report%% *} rest=${report#* }
+            local landed=${rest%% *} hops=${rest##* }
+            [[ "$code" = "200" ]] || { echo "$route received $report"; return 1; }
+            [[ "$hops" -le 1 ]] || { echo "$route took $hops hops"; return 1; }
             grep -Fq "$marker" "$RUNNER_TEMP/page" || { echo "Missing content at $route"; return 1; }
-            echo "Verified $root$route"
+            echo "Verified $root$route (landed on $landed)"
           }
           check_redirect() {
             local url=$1 report
@@ -34,6 +47,8 @@ jobs:
               check_page /lab.html 'data-lab-editor' &&
               check_page /ai-lab.html 'data-ai-editor' &&
               check_page /circuits.html 'data-circuits-canvas' &&
+              check_page /courses.html '<title>Course catalog' &&
+              check_page /credits.html '<title>Source credits' &&
               check_page /arcade/ 'id="cartridge"' &&
               check_page /meshlit/ 'https://github.com/sabbirimon/meshlit' &&
               check_page /hyperl/ 'https://github.com/sabbirimon/HyperL' &&
