@@ -239,3 +239,13 @@ test('C accepts matching scanf and pointer arguments and rejects mismatched ones
   assert.equal(input.check({js: input.solution.replace('&count', '&other')}).ok, false);
   assert.equal(pointer.check({js: pointer.solution.replace('"%d\\n", *p', '"%d\\n", number')}).ok, false);
 });
+
+test('deployed workbenches fetch curriculum data for the same revision', async () => {
+  const { loadTrackCurriculum: load } = await import('../docs/lab-curriculum.js?v=abc1234');
+  const asked = [];
+  await load('networking', async url => {
+    asked.push(url);
+    return {ok: true, json: async () => ({exercises: []})};
+  });
+  assert.deepEqual(asked, ['./data/lab-track-networking.json?v=abc1234']);
+});

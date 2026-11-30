@@ -1,5 +1,8 @@
 import { makeLanguageChecker } from './lab-checker.js';
 
+// Deployments stamp the module import and the offline precache with the same revision.
+const curriculumRevision = new URL(import.meta.url).searchParams.get('v');
+
 /**
  * The imported Codédex curriculum.
  *
@@ -506,7 +509,10 @@ export async function loadCurriculum(fetchImpl = globalThis.fetch, urls = CURRIC
   const licenses = [];
   for (const url of urls) {
     try {
-      const response = await fetchImpl(url, { cache: 'no-cache' });
+      const requestUrl = curriculumRevision && url.startsWith('./data/')
+        ? url + (url.includes('?') ? '&' : '?') + 'v=' + encodeURIComponent(curriculumRevision)
+        : url;
+      const response = await fetchImpl(requestUrl, { cache: 'no-cache' });
       if (!response?.ok) continue;
       const payload = await response.json();
       exercises.push(...toExercises(payload));
