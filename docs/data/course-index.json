@@ -8050,9 +8050,9 @@
         },
         {
           "id": "node-009-content-type",
-          "title": "The content-type package",
+          "title": "Parse a Content-Type header",
           "chapter": "Node.js · node_modules",
-          "brief": "properties (examples are shown for the string 'image/svg+xml; charset=utf-8'):",
+          "brief": "Install content-type in a local Node.js project with npm install content-type. In a CommonJS file, call its parse function with \"image/svg+xml; charset=utf-8\". Print the media type and the charset parameter separately.",
           "origin": "Adapted from the IMON Labs collection, NodeJS Labs",
           "source": "imon-labs#nodejs-labs",
           "url": "https://imon.com.bd/node.html?exercise=node-009-content-type"
@@ -8302,9 +8302,9 @@
         },
         {
           "id": "node-037-media-typer",
-          "title": "The media-typer package",
+          "title": "Parse a bare media type",
           "chapter": "Node.js · node_modules",
-          "brief": "properties (examples are shown for the string 'image/svg+xml; charset=utf-8'):",
+          "brief": "Install media-typer in a local Node.js project with npm install media-typer. In a CommonJS file, call its parse function with the bare type \"image/svg+xml\". Print its type, subtype and suffix. Header parameters belong in the separate Content-Type exercise.",
           "origin": "Adapted from the IMON Labs collection, NodeJS Labs",
           "source": "imon-labs#nodejs-labs",
           "url": "https://imon.com.bd/node.html?exercise=node-037-media-typer"
@@ -8626,9 +8626,9 @@
         },
         {
           "id": "node-073-content-type",
-          "title": "Content type",
+          "title": "Parse a Content-Type header",
           "chapter": "Node.js · node_modules",
-          "brief": "properties (examples are shown for the string 'image/svg+xml; charset=utf-8'):",
+          "brief": "Install content-type in a local Node.js project with npm install content-type. In a CommonJS file, call its parse function with \"image/svg+xml; charset=utf-8\". Print the media type and the charset parameter separately.",
           "origin": "Adapted from the IMON Labs collection, NodeJS Labs",
           "source": "imon-labs#nodejs-labs",
           "url": "https://imon.com.bd/node.html?exercise=node-073-content-type"
@@ -8923,9 +8923,9 @@
         },
         {
           "id": "node-106-media-typer",
-          "title": "Media typer",
+          "title": "Parse a bare media type",
           "chapter": "Node.js · node_modules",
-          "brief": "properties (examples are shown for the string 'image/svg+xml; charset=utf-8'):",
+          "brief": "Install media-typer in a local Node.js project with npm install media-typer. In a CommonJS file, call its parse function with the bare type \"image/svg+xml\". Print its type, subtype and suffix. Header parameters belong in the separate Content-Type exercise.",
           "origin": "Adapted from the IMON Labs collection, NodeJS Labs",
           "source": "imon-labs#nodejs-labs",
           "url": "https://imon.com.bd/node.html?exercise=node-106-media-typer"
@@ -17094,7 +17094,7 @@
           "id": "php-03-string-concatenation",
           "title": "String concatenation",
           "chapter": "PHP · Basics",
-          "brief": "Two strings can be joined with the dot operator. Write a script that prints \"Hello World\" by joining \"Hello \" and \"World\" with the. operator.",
+          "brief": "Join the strings \"Hello \" and \"World\" with the dot operator, then print the result with echo.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-03-string-concatenation"
@@ -17337,7 +17337,7 @@
           "id": "php-30-database-connect",
           "title": "Database connection",
           "chapter": "PHP · Databases",
-          "brief": "PDO is the usual way to talk to a database. Write a script that creates a PDO connection named $pdo to the database shop with the user root.",
+          "brief": "Assume a local MySQL database named shop and a least-privilege account named shop_reader. Create a PDO connection named $pdo. Read the password from the SHOP_DB_PASSWORD environment variable.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-30-database-connect"

@@ -219,3 +219,13 @@ test('introductory grading distinguishes the requested output from near misses',
     assert.equal(exercise.check({js: incorrect}).ok, false, id);
   }
 });
+
+test('PHP accepts a typed reference parameter and counts real variable names', () => {
+  const lessons = toExercises(read('lab-track-php.json'));
+  const greeting = lessons.find(lesson => lesson.id === 'php-02-variables');
+  const byReference = lessons.find(lesson => lesson.id === 'php-16-function-arguments');
+  assert.ok(greeting.check({js: greeting.solution}).ok);
+  assert.ok(byReference.check({js: byReference.solution}).ok);
+  assert.equal(greeting.check({js: "<?php $username = 'Hello'; echo $username;"}).ok, false);
+  assert.equal(byReference.check({js: '<?php function addOne(int $number): void { $number += 1; }'}).ok, false);
+});

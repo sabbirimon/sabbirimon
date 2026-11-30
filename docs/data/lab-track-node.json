@@ -266,36 +266,31 @@
     },
     {
       "id": "node-009-content-type",
-      "language": "bash",
+      "language": "node",
       "chapter": "Node.js · node_modules",
       "xp": 20,
-      "brief": "properties (examples are shown for the string 'image/svg+xml; charset=utf-8'):",
+      "brief": "Install content-type in a local Node.js project with npm install content-type. In a CommonJS file, call its parse function with \"image/svg+xml; charset=utf-8\". Print the media type and the charset parameter separately.",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# content-type\n# Write the commands that complete this lab.\n\n"
+        "js": "// Load the package and inspect the result of parse().\n"
       },
-      "mustContain": [
-        "install",
-        "content-type",
-        "contentType",
-        "require",
-        "contentType.parse",
-        "image/svg+xml;"
-      ],
+      "mustContain": [],
       "mustMatch": [
-        "npm\\s+install\\s+content-type",
-        "var\\s+contentType\\s+=\\s+require\\('content-type'\\)",
-        "var\\s+obj\\s+=\\s+contentType\\.parse\\('image/svg\\+xml;\\s+charset=utf-8'\\)"
+        "require\\s*\\(\\s*(['\"])content-type\\1\\s*\\)",
+        "\\.parse\\s*\\(\\s*(['\"])image/svg\\+xml; charset=utf-8\\1\\s*\\)",
+        "\\.parameters\\.charset\\b"
       ],
       "origin": "Adapted from the IMON Labs collection, NodeJS Labs",
       "source": "imon-labs#nodejs-labs",
       "says": {
-        "npm\\s+install\\s+content-type": "the command that does the task",
-        "var\\s+contentType\\s+=\\s+require\\('content-type'\\)": "the command that does the task",
-        "var\\s+obj\\s+=\\s+contentType\\.parse\\('image/svg\\+xml;\\s+charset=utf-8'\\)": "the command that does the task"
+        "require\\s*\\(\\s*(['\"])content-type\\1\\s*\\)": "Load the content-type module",
+        "\\.parse\\s*\\(\\s*(['\"])image/svg\\+xml; charset=utf-8\\1\\s*\\)": "Parse image/svg+xml; charset=utf-8",
+        "\\.parameters\\.charset\\b": "Read the charset parameter"
       },
-      "title": "The content-type package"
+      "title": "Parse a Content-Type header",
+      "mustNotMatch": [],
+      "solution": "const parser = require(\"content-type\");\nconst result = parser.parse(\"image/svg+xml; charset=utf-8\");\nconsole.log(result.type, result.parameters.charset);"
     },
     {
       "id": "node-010-cookie",
@@ -1176,36 +1171,31 @@
     },
     {
       "id": "node-037-media-typer",
-      "language": "bash",
+      "language": "node",
       "chapter": "Node.js · node_modules",
       "xp": 20,
-      "brief": "properties (examples are shown for the string 'image/svg+xml; charset=utf-8'):",
+      "brief": "Install media-typer in a local Node.js project with npm install media-typer. In a CommonJS file, call its parse function with the bare type \"image/svg+xml\". Print its type, subtype and suffix. Header parameters belong in the separate Content-Type exercise.",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# media-typer\n# Write the commands that complete this lab.\n\n"
+        "js": "// Load the package and inspect the result of parse().\n"
       },
-      "mustContain": [
-        "install",
-        "media-typer",
-        "typer",
-        "require",
-        "typer.parse",
-        "image/svg+xml;"
-      ],
+      "mustContain": [],
       "mustMatch": [
-        "npm\\s+install\\s+media-typer",
-        "var\\s+typer\\s+=\\s+require\\('media-typer'\\)",
-        "var\\s+obj\\s+=\\s+typer\\.parse\\('image/svg\\+xml;\\s+charset=utf-8'\\)"
+        "require\\s*\\(\\s*(['\"])media-typer\\1\\s*\\)",
+        "\\.parse\\s*\\(\\s*(['\"])image/svg\\+xml\\1\\s*\\)",
+        "\\.subtype\\b[\\s\\S]*\\.suffix\\b|\\.suffix\\b[\\s\\S]*\\.subtype\\b"
       ],
       "origin": "Adapted from the IMON Labs collection, NodeJS Labs",
       "source": "imon-labs#nodejs-labs",
       "says": {
-        "npm\\s+install\\s+media-typer": "the command that does the task",
-        "var\\s+typer\\s+=\\s+require\\('media-typer'\\)": "the command that does the task",
-        "var\\s+obj\\s+=\\s+typer\\.parse\\('image/svg\\+xml;\\s+charset=utf-8'\\)": "the command that does the task"
+        "require\\s*\\(\\s*(['\"])media-typer\\1\\s*\\)": "Load the media-typer module",
+        "\\.parse\\s*\\(\\s*(['\"])image/svg\\+xml\\1\\s*\\)": "Parse image/svg+xml",
+        "\\.subtype\\b[\\s\\S]*\\.suffix\\b|\\.suffix\\b[\\s\\S]*\\.subtype\\b": "Read the subtype and suffix"
       },
-      "title": "The media-typer package"
+      "title": "Parse a bare media type",
+      "mustNotMatch": [],
+      "solution": "const parser = require(\"media-typer\");\nconst result = parser.parse(\"image/svg+xml\");\nconsole.log(result.type, result.subtype, result.suffix);"
     },
     {
       "id": "node-038-merge-descriptors",
@@ -2350,36 +2340,31 @@
     },
     {
       "id": "node-073-content-type",
-      "language": "bash",
+      "language": "node",
       "chapter": "Node.js · node_modules",
       "xp": 20,
-      "brief": "properties (examples are shown for the string 'image/svg+xml; charset=utf-8'):",
+      "brief": "Install content-type in a local Node.js project with npm install content-type. In a CommonJS file, call its parse function with \"image/svg+xml; charset=utf-8\". Print the media type and the charset parameter separately.",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# content-type\n# Write the commands that complete this lab.\n\n"
+        "js": "// Load the package and inspect the result of parse().\n"
       },
-      "mustContain": [
-        "install",
-        "content-type",
-        "contentType",
-        "require",
-        "contentType.parse",
-        "image/svg+xml;"
-      ],
+      "mustContain": [],
       "mustMatch": [
-        "npm\\s+install\\s+content-type",
-        "var\\s+contentType\\s+=\\s+require\\('content-type'\\)",
-        "var\\s+obj\\s+=\\s+contentType\\.parse\\('image/svg\\+xml;\\s+charset=utf-8'\\)"
+        "require\\s*\\(\\s*(['\"])content-type\\1\\s*\\)",
+        "\\.parse\\s*\\(\\s*(['\"])image/svg\\+xml; charset=utf-8\\1\\s*\\)",
+        "\\.parameters\\.charset\\b"
       ],
       "origin": "Adapted from the IMON Labs collection, NodeJS Labs",
       "source": "imon-labs#nodejs-labs",
       "says": {
-        "npm\\s+install\\s+content-type": "the command that does the task",
-        "var\\s+contentType\\s+=\\s+require\\('content-type'\\)": "the command that does the task",
-        "var\\s+obj\\s+=\\s+contentType\\.parse\\('image/svg\\+xml;\\s+charset=utf-8'\\)": "the command that does the task"
+        "require\\s*\\(\\s*(['\"])content-type\\1\\s*\\)": "Load the content-type module",
+        "\\.parse\\s*\\(\\s*(['\"])image/svg\\+xml; charset=utf-8\\1\\s*\\)": "Parse image/svg+xml; charset=utf-8",
+        "\\.parameters\\.charset\\b": "Read the charset parameter"
       },
-      "title": "Content type"
+      "title": "Parse a Content-Type header",
+      "mustNotMatch": [],
+      "solution": "const parser = require(\"content-type\");\nconst result = parser.parse(\"image/svg+xml; charset=utf-8\");\nconsole.log(result.type, result.parameters.charset);"
     },
     {
       "id": "node-074-cookie",
@@ -3425,36 +3410,31 @@
     },
     {
       "id": "node-106-media-typer",
-      "language": "bash",
+      "language": "node",
       "chapter": "Node.js · node_modules",
       "xp": 20,
-      "brief": "properties (examples are shown for the string 'image/svg+xml; charset=utf-8'):",
+      "brief": "Install media-typer in a local Node.js project with npm install media-typer. In a CommonJS file, call its parse function with the bare type \"image/svg+xml\". Print its type, subtype and suffix. Header parameters belong in the separate Content-Type exercise.",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# media-typer\n# Write the commands that complete this lab.\n\n"
+        "js": "// Load the package and inspect the result of parse().\n"
       },
-      "mustContain": [
-        "install",
-        "media-typer",
-        "typer",
-        "require",
-        "typer.parse",
-        "image/svg+xml;"
-      ],
+      "mustContain": [],
       "mustMatch": [
-        "npm\\s+install\\s+media-typer",
-        "var\\s+typer\\s+=\\s+require\\('media-typer'\\)",
-        "var\\s+obj\\s+=\\s+typer\\.parse\\('image/svg\\+xml;\\s+charset=utf-8'\\)"
+        "require\\s*\\(\\s*(['\"])media-typer\\1\\s*\\)",
+        "\\.parse\\s*\\(\\s*(['\"])image/svg\\+xml\\1\\s*\\)",
+        "\\.subtype\\b[\\s\\S]*\\.suffix\\b|\\.suffix\\b[\\s\\S]*\\.subtype\\b"
       ],
       "origin": "Adapted from the IMON Labs collection, NodeJS Labs",
       "source": "imon-labs#nodejs-labs",
       "says": {
-        "npm\\s+install\\s+media-typer": "the command that does the task",
-        "var\\s+typer\\s+=\\s+require\\('media-typer'\\)": "the command that does the task",
-        "var\\s+obj\\s+=\\s+typer\\.parse\\('image/svg\\+xml;\\s+charset=utf-8'\\)": "the command that does the task"
+        "require\\s*\\(\\s*(['\"])media-typer\\1\\s*\\)": "Load the media-typer module",
+        "\\.parse\\s*\\(\\s*(['\"])image/svg\\+xml\\1\\s*\\)": "Parse image/svg+xml",
+        "\\.subtype\\b[\\s\\S]*\\.suffix\\b|\\.suffix\\b[\\s\\S]*\\.subtype\\b": "Read the subtype and suffix"
       },
-      "title": "Media typer"
+      "title": "Parse a bare media type",
+      "mustNotMatch": [],
+      "solution": "const parser = require(\"media-typer\");\nconst result = parser.parse(\"image/svg+xml\");\nconsole.log(result.type, result.subtype, result.suffix);"
     },
     {
       "id": "node-107-merge-descriptors",

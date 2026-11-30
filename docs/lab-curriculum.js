@@ -469,6 +469,27 @@ export function toExercises(payload) {
 }
 
 /**
+ * Find imported practice that repeats the same brief and grading requirements.
+ * Keep both exercise IDs so existing links and saved progress still work.
+ */
+export function repeatedExercises(exercises) {
+  const originals = new Map();
+  const repeated = new Map();
+  for (const exercise of exercises) {
+    if (!exercise.origin || !exercise.mustMatch.length) continue;
+    const key = JSON.stringify([
+      exercise.brief.trim().toLowerCase(), exercise.language,
+      exercise.requirements, exercise.values, exercise.calls, exercise.jsIncludes,
+      exercise.mustContain, exercise.mustMatch, exercise.mustNotMatch, exercise.solution
+    ]);
+    const original = originals.get(key);
+    if (original) repeated.set(exercise.id, original);
+    else originals.set(key, exercise);
+  }
+  return repeated;
+}
+
+/**
  * Load the curriculum.
  *
  * The course is split across two data files: the Codédex lessons and the

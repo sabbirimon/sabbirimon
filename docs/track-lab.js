@@ -14,7 +14,7 @@
  * page.
  */
 
-import { loadTrackCurriculum } from './lab-curriculum.js';
+import { loadTrackCurriculum, repeatedExercises } from './lab-curriculum.js';
 import { registerChapters, initLabLearn, chapterMaterial } from './lab-chapters.js';
 import { initLabFeedback, buildTrackFeedback } from './lab-feedback.js';
 import { initLabReward } from './lab-reward.js';
@@ -339,6 +339,7 @@ export async function initTrackLab(root = document, options = {}) {
 
   const loaded = await loadTrackCurriculum(trackId, fetchImpl);
   const exercises = loaded.exercises || [];
+  const repeated = repeatedExercises(exercises);
   const progress = readTrackProgress(trackId);
   const solved = new Set(Object.keys(progress.solved));
 
@@ -691,6 +692,7 @@ export async function initTrackLab(root = document, options = {}) {
     }
     if (title) title.textContent = exercise.title;
     brief?.parentElement?.querySelector('.worked-answer')?.remove();
+    brief?.parentElement?.querySelector('.review-lesson')?.remove();
     if (brief) brief.textContent = exercise.brief;
     setCredit(exercise);
     drawSyllabus?.(exercise.chapter);
@@ -738,6 +740,16 @@ export async function initTrackLab(root = document, options = {}) {
     }
 
     showLock(null);
+    const original = repeated.get(exercise.id);
+    if (brief && original && chapterOpen(original.chapter)) {
+      const note = document.createElement('p');
+      note.className = 'review-lesson';
+      const link = document.createElement('a');
+      link.href = exerciseLink(original.id);
+      link.textContent = original.title;
+      note.append('This review uses the same task as ', link, '.');
+      brief.after(note);
+    }
     if (brief && exercise.solution) {
       const details = document.createElement('details');
       details.className = 'worked-answer';
