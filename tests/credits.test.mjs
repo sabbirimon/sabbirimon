@@ -222,6 +222,51 @@ test('the credit line does not invent a licence for a trademark family', () => {
   assert.doesNotMatch(credit, /Trademark of CompTIA/);
 });
 
+test("a family's own licence wins over the file's licence", () => {
+  /*
+   * The Code Lab file carries MIT, and it holds the three MDN table
+   * exercises beside the Codédex ones. Taking the file's licence
+   * first named the MDN exercises "MDN Learning Area · MIT", when MDN
+   * is CC0 1.0 — the file's licence described its neighbours, not
+   * them.
+   */
+  const credit = creditFor(
+    { origin: 'MDN Learning Area (CC0 1.0)' },
+    'Codédex course repositories and the MDN Learning Area table examples',
+    'MIT'
+  );
+  assert.match(credit, /MDN Learning Area/);
+  assert.match(credit, /CC0 1\.0/);
+  assert.doesNotMatch(credit, /MIT/);
+});
+
+test("the file's licence is used when the family has none", () => {
+  const credit = creditFor(
+    { origin: 'Adapted from the IMON Labs collection, NodeJS Labs' },
+    '',
+    'MIT'
+  );
+  assert.match(credit, /IMON Labs collection/);
+  assert.match(credit, /MIT/);
+});
+
+test('a course credit gives each family its own licence', () => {
+  /*
+   * The Code Lab is MIT from Codédex and CC0 1.0 from MDN. One licence
+   * for the whole course would be wrong, whichever it was.
+   */
+  const line = courseCredit(
+    [
+      { origin: 'Adapted from the Codédex css-101 course' },
+      { origin: 'MDN Learning Area (CC0 1.0)' }
+    ],
+    '',
+    'MIT'
+  );
+  assert.match(line, /Codédex courses · MIT/);
+  assert.match(line, /MDN Learning Area · CC0 1\.0/);
+});
+
 // -----------------------------------------------------------------------
 // The page.
 // -----------------------------------------------------------------------

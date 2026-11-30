@@ -208,13 +208,42 @@ export function creditFor(exercise, fileSource, fileLicense) {
   const parts = [];
   if (found) parts.push(found.name);
 
-  // The licence comes from the exercise's own file when it has one,
-  // because a trademark notice is not a licence name.
-  const license = fileLicense || '';
-  if (license && /^[A-Z0-9. -]{2,24}$/.test(license)) parts.push(license);
+  /*
+   * The licence.
+   *
+   * The family's own licence wins when it has one, because that is the
+   * licence of the upstream the exercise was adapted from. The file's
+   * licence is only a fallback, for the families whose upstream
+   * publishes no licence that applies.
+   *
+   * It matters which comes first. The Code Lab file carries MIT, and it
+   * holds the three MDN table exercises as well as the Codédex ones.
+   * Taking the file's licence first named the MDN exercises "MDN
+   * Learning Area · MIT", when MDN is CC0 1.0 — the file's licence
+   * described its neighbours, not them.
+   */
+  const familyLicense = (found && found.license) || '';
+  const fileValue = fileLicense || '';
+  const license = familyLicense || (isLicenseName(fileValue) ? fileValue : '');
+
+  // A trademark notice is not a licence name, so it is not shown as
+  // one. The families that are built on exam objectives carry their
+  // notice in their note on the credits page instead.
+  if (license) parts.push(license);
 
   if (!parts.length) return '';
   return parts.join(' · ');
+}
+
+/**
+ * Is this string a licence name rather than a sentence?
+ *
+ * A licence names itself in a few characters: "MIT", "CC0 1.0",
+ * "Apache 2.0". A trademark notice is a sentence, and a sentence is
+ * not a licence.
+ */
+function isLicenseName(value) {
+  return /^[A-Z0-9. -]{2,24}$/.test(value);
 }
 
 /**
@@ -232,18 +261,44 @@ export function courseCredit(exercises, fileSource, fileLicense) {
     counts.set(id, (counts.get(id) || 0) + 1);
   }
 
-  const named = [...counts.entries()]
+  const families = [...counts.entries()]
     .sort((a, b) => b[1] - a[1])
     .map(([id]) => familyById(id))
-    .filter(Boolean)
-    .map(family => family.name);
+    .filter(Boolean);
 
-  if (!named.length) return '';
+  if (!families.length) return '';
 
-  // The licence comes from the file, and only when it is a licence name
-  // rather than a trademark notice.
-  const license = fileLicense || '';
-  if (license && /^[A-Z0-9. -]{2,24}$/.test(license)) named.push(license);
+  /*
+   * The licence of each family, where it has one.
+   *
+   * A course can hold several families with several licences, and
+   * naming one licence for the whole course would be wrong: the Code
+   * Lab is MIT from Codédex and CC0 1.0 from MDN.
+   *
+   * So each family carries its own licence. A licence that every
+   * family shares is named once at the end rather than repeated after
+   * each name, and a family whose licence differs from the rest is
+   * named with its own beside it.
+   *
+   * The file's licence is the fallback, for the families whose upstream
+   * publishes no licence that applies. It is only used when no family
+   * in the course names one.
+   */
+  const fallback = isLicenseName(fileLicense || '') ? fileLicense : '';
+  const licenses = families.map(item => item.license || fallback);
 
-  return named.join(' · ');
+  // The licence most of the families agree on, when they all agree.
+  const distinct = [...new Set(licenses)];
+  const shared = distinct.length === 1 ? distinct[0] : '';
+
+  const parts = families.map((item, index) => {
+    const license = licenses[index];
+    if (!license) return item.name;
+    if (shared && license === shared) return item.name;
+    return item.name + ' · ' + license;
+  });
+
+  if (shared) parts.push(shared);
+
+  return parts.join(' · ');
 }
