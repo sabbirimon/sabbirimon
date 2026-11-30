@@ -249,3 +249,15 @@ test('deployed workbenches fetch curriculum data for the same revision', async (
   });
   assert.deepEqual(asked, ['./data/lab-track-networking.json?v=abc1234']);
 });
+
+test('the first Java and Kotlin lessons reject the wrong greeting', () => {
+  const lessons = toExercises(read('lab-track-java.json'));
+  const java = lessons.find(lesson => lesson.id === 'java-01-hello-world');
+  const kotlin = lessons.find(lesson => lesson.id === 'java-34-kotlin-val');
+  assert.equal(kotlin.language, 'kotlin');
+  assert.ok(java.check({js: java.solution}).ok);
+  assert.ok(kotlin.check({js: kotlin.solution}).ok);
+  assert.equal(java.check({js: java.solution.replace('Hello World', 'Hello Java')}).ok, false);
+  assert.equal(kotlin.check({js: 'val greeting = "Hello, Java"'}).ok, false);
+  assert.equal(kotlin.check({js: '// ' + kotlin.solution}).ok, false);
+});

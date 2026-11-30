@@ -24,8 +24,9 @@
         "System.out.println"
       ],
       "mustMatch": [
+        "\\bclass\\s+Main\\b",
         "public\\s+static\\s+void\\s+main\\s*\\(",
-        "System\\.out\\.println\\s*\\("
+        "System\\.out\\.println\\s*\\(\\s*\"Hello World\"\\s*\\)"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -38,10 +39,9 @@
         "public": "the word public",
         "static": "the word static",
         "void": "the word void",
-        "System.out.println": "the word System.out.println",
-        "public\\s+static\\s+void\\s+main\\s*\\(": "the code that does the task",
-        "System\\.out\\.println\\s*\\(": "the code that does the task"
-      }
+        "System.out.println": "the word System.out.println"
+      },
+      "solution": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello World\");\n    }\n}"
     },
     {
       "id": "java-02-variables",
@@ -76,7 +76,8 @@
         "name": "the word name",
         "int\\s+age\\s*=\\s*30": "the code that does the task",
         "String\\s+name\\s*=": "the code that does the task"
-      }
+      },
+      "solution": "public class Main {\n    public static void main(String[] args) {\n        int age = 30;\n        String name = \"Sara\";\n        System.out.println(name + \" is \" + age);\n    }\n}"
     },
     {
       "id": "java-03-constants",
@@ -107,7 +108,8 @@
         "MAX": "the word MAX",
         "int": "the word int",
         "final\\s+int\\s+MAX\\s*=\\s*100": "the code that does the task"
-      }
+      },
+      "solution": "public class Main {\n    public static void main(String[] args) {\n        final int MAX = 100;\n        System.out.println(MAX);\n    }\n}"
     },
     {
       "id": "java-04-primitive-types",
@@ -142,7 +144,8 @@
         "d": "the word d",
         "byte\\s+b\\s*=\\s*7": "the code that does the task",
         "double\\s+d\\s*=\\s*2\\.5": "the code that does the task"
-      }
+      },
+      "solution": "public class Main {\n    public static void main(String[] args) {\n        byte b = 7;\n        double d = 2.5;\n        System.out.println(b + \" \" + d);\n    }\n}"
     },
     {
       "id": "java-05-type-casting",
@@ -175,7 +178,8 @@
         "int": "the word int",
         "whole": "the word whole",
         "\\(int\\)\\s*price": "the code that does the task"
-      }
+      },
+      "solution": "public class Main {\n    public static void main(String[] args) {\n        double price = 19.99;\n        int whole = (int) price;\n        System.out.println(whole);\n    }\n}"
     },
     {
       "id": "java-06-if-statement",
@@ -195,8 +199,8 @@
         "Pass"
       ],
       "mustMatch": [
-        "if\\s*\\(",
-        "System\\.out\\.println\\s*\\(\\s*\"Pass\""
+        "if\\s*\\(\\s*score\\s*>=\\s*50\\s*\\)",
+        "System\\.out\\.println\\s*\\(\\s*\"Pass\"\\s*\\)"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -205,10 +209,9 @@
       "says": {
         "if": "the word if",
         "score": "the word score",
-        "Pass": "the word Pass",
-        "if\\s*\\(": "the code that does the task",
-        "System\\.out\\.println\\s*\\(\\s*\"Pass\"": "the code that does the task"
-      }
+        "Pass": "the word Pass"
+      },
+      "solution": "public class Main {\n    public static void main(String[] args) {\n        int score = 50;\n        if (score >= 50) {\n            System.out.println(\"Pass\");\n        }\n    }\n}"
     },
     {
       "id": "java-07-else-branch",
@@ -239,7 +242,8 @@
         "else": "the word else",
         "Fail": "the word Fail",
         "else\\s*\\{": "the code that does the task"
-      }
+      },
+      "solution": "public class Main {\n    public static void main(String[] args) {\n        int score = 49;\n        if (score >= 50) {\n            System.out.println(\"Pass\");\n        } else {\n            System.out.println(\"Fail\");\n        }\n    }\n}"
     },
     {
       "id": "java-08-switch",
@@ -270,7 +274,8 @@
         "case": "the word case",
         "default": "the word default",
         "switch\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "public class Main {\n    public static void main(String[] args) {\n        int day = 1;\n        switch (day) {\n            case 1 -> System.out.println(\"Monday\");\n            default -> System.out.println(\"Unknown\");\n        }\n    }\n}"
     },
     {
       "id": "java-09-while-loop",
@@ -299,7 +304,8 @@
         "while": "the word while",
         "i": "the word i",
         "while\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "public class Main {\n    public static void main(String[] args) {\n        int i = 1;\n        while (i <= 5) {\n            System.out.println(i);\n            i++;\n        }\n    }\n}"
     },
     {
       "id": "java-10-for-loop",
@@ -326,7 +332,8 @@
       "says": {
         "for": "the word for",
         "for\\s*\\(\\s*int\\s+\\w+\\s*=\\s*1": "the code that does the task"
-      }
+      },
+      "solution": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 5; i++) {\n            System.out.println(i);\n        }\n    }\n}"
     },
     {
       "id": "java-11-for-each-loop",
@@ -355,7 +362,8 @@
         "for": "the word for",
         "names": "the word names",
         "for\\s*\\(\\s*(String|int|var)\\s+\\w+\\s*:\\s*\\w+\\s*\\)": "the code that does the task"
-      }
+      },
+      "solution": "public class Main {\n    public static void main(String[] args) {\n        String[] names = {\"Sara\", \"Mina\"};\n        for (String name : names) {\n            System.out.println(name);\n        }\n    }\n}"
     },
     {
       "id": "java-12-array",
@@ -375,7 +383,7 @@
         "apple"
       ],
       "mustMatch": [
-        "String\\[\\]\\s+fruits\\s*="
+        "String\\s*\\[\\s*\\]\\s+fruits\\s*=\\s*\\{\\s*\"apple\"\\s*,\\s*\"pear\"\\s*,\\s*\"plum\"\\s*\\}"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -384,9 +392,9 @@
       "says": {
         "String": "the word String",
         "fruits": "the word fruits",
-        "apple": "the word apple",
-        "String\\[\\]\\s+fruits\\s*=": "the code that does the task"
-      }
+        "apple": "the word apple"
+      },
+      "solution": "public class Main {\n    public static void main(String[] args) {\n        String[] fruits = {\"apple\", \"pear\", \"plum\"};\n        System.out.println(java.util.Arrays.toString(fruits));\n    }\n}"
     },
     {
       "id": "java-13-arraylist",
@@ -406,8 +414,8 @@
         "add"
       ],
       "mustMatch": [
-        "ArrayList<\\s*String\\s*>",
-        "\\.add\\s*\\("
+        "ArrayList<\\s*String\\s*>\\s+names",
+        "names\\.add\\s*\\(\\s*\"Sara\"\\s*\\)"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -416,10 +424,9 @@
       "says": {
         "ArrayList": "the word ArrayList",
         "names": "the word names",
-        "add": "the word add",
-        "ArrayList<\\s*String\\s*>": "the code that does the task",
-        "\\.add\\s*\\(": "the code that does the task"
-      }
+        "add": "the word add"
+      },
+      "solution": "import java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<String> names = new ArrayList<>();\n        names.add(\"Sara\");\n        System.out.println(names);\n    }\n}"
     },
     {
       "id": "java-14-list-operations",
@@ -448,7 +455,8 @@
         "names": "the word names",
         "size": "the word size",
         "\\.size\\s*\\(\\)": "the code that does the task"
-      }
+      },
+      "solution": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> names = List.of(\"Sara\", \"Mina\");\n        System.out.println(names.size());\n    }\n}"
     },
     {
       "id": "java-15-method",
@@ -487,7 +495,8 @@
         "return": "the word return",
         "public\\s+int\\s+add\\s*\\(": "the code that does the task",
         "return\\s+\\w+\\s*\\+\\s*\\w+": "the code that does the task"
-      }
+      },
+      "solution": "class Calculator {\n    public int add(int left, int right) {\n        return left + right;\n    }\n}"
     },
     {
       "id": "java-16-method-parameters",
@@ -524,7 +533,8 @@
         "name": "the word name",
         "return": "the word return",
         "public\\s+String\\s+greet\\s*\\(\\s*String\\s+\\w+": "the code that does the task"
-      }
+      },
+      "solution": "class Formatter {\n    public String greet(String name) {\n        return \"Hello, \" + name;\n    }\n}"
     },
     {
       "id": "java-17-static-method",
@@ -561,7 +571,8 @@
         "square": "the word square",
         "return": "the word return",
         "public\\s+static\\s+int\\s+square\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "class Math2 {\n    public static int square(int number) {\n        return number * number;\n    }\n}"
     },
     {
       "id": "java-18-this-keyword",
@@ -596,7 +607,8 @@
         "x": "the word x",
         "setX": "the word setX",
         "this\\.x\\s*=": "the code that does the task"
-      }
+      },
+      "solution": "class Point {\n    public int x;\n\n    public void setX(int x) {\n        this.x = x;\n    }\n}"
     },
     {
       "id": "java-19-constructor",
@@ -632,7 +644,8 @@
         "String": "the word String",
         "brand": "the word brand",
         "public\\s+Car\\s*\\(\\s*String\\s+\\w+": "the code that does the task"
-      }
+      },
+      "solution": "class Car {\n    public String brand;\n\n    public Car(String brand) {\n        this.brand = brand;\n    }\n}"
     },
     {
       "id": "java-20-encapsulation",
@@ -656,7 +669,8 @@
       ],
       "mustMatch": [
         "private\\s+double\\s+balance",
-        "getBalance\\s*\\("
+        "getBalance\\s*\\(\\s*\\)",
+        "setBalance\\s*\\(\\s*double\\s+\\w+\\s*\\)"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -668,10 +682,9 @@
         "private": "the word private",
         "balance": "the word balance",
         "getBalance": "the word getBalance",
-        "setBalance": "the word setBalance",
-        "private\\s+double\\s+balance": "the code that does the task",
-        "getBalance\\s*\\(": "the code that does the task"
-      }
+        "setBalance": "the word setBalance"
+      },
+      "solution": "class Account {\n    private double balance;\n\n    public double getBalance() {\n        return balance;\n    }\n\n    public void setBalance(double balance) {\n        this.balance = balance;\n    }\n}"
     },
     {
       "id": "java-21-inheritance",
@@ -712,7 +725,8 @@
         "return": "the word return",
         "class\\s+Dog\\s+extends\\s+Animal": "the code that does the task",
         "String\\s+sound\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "class Animal {\n    String sound() {\n        return \"\";\n    }\n}\n\nclass Dog extends Animal {\n    @Override\n    String sound() {\n        return \"Woof\";\n    }\n}"
     },
     {
       "id": "java-22-abstract-class",
@@ -749,7 +763,8 @@
         "double": "the word double",
         "abstract\\s+class\\s+Shape": "the code that does the task",
         "abstract\\s+(public\\s+)?double\\s+area": "the code that does the task"
-      }
+      },
+      "solution": "abstract class Shape {\n    public abstract double area();\n}"
     },
     {
       "id": "java-23-interface",
@@ -790,7 +805,8 @@
         "double": "the word double",
         "interface\\s+Payable": "the code that does the task",
         "class\\s+Card\\s+implements\\s+Payable": "the code that does the task"
-      }
+      },
+      "solution": "interface Payable {\n    void pay(double amount);\n}\n\nclass Card implements Payable {\n    @Override\n    public void pay(double amount) {\n        System.out.println(\"Practice payment: \" + amount);\n    }\n}"
     },
     {
       "id": "java-24-exceptions",
@@ -821,7 +837,8 @@
         "catch": "the word catch",
         "NumberFormatException": "the word NumberFormatException",
         "catch\\s*\\(\\s*NumberFormatException": "the code that does the task"
-      }
+      },
+      "solution": "public class Main {\n    public static void main(String[] args) {\n        String input = \"not a number\";\n        try {\n            int number = Integer.parseInt(input);\n            System.out.println(number);\n        } catch (NumberFormatException exception) {\n            System.out.println(\"Enter a valid number\");\n        }\n    }\n}"
     },
     {
       "id": "java-25-throw-exception",
@@ -852,7 +869,8 @@
         "throw": "the word throw",
         "IllegalArgumentException": "the word IllegalArgumentException",
         "throw\\s+new\\s+IllegalArgumentException": "the code that does the task"
-      }
+      },
+      "solution": "public class Main {\n    static void checkAge(int age) {\n        if (age < 18) {\n            throw new IllegalArgumentException(\"Age must be at least 18\");\n        }\n    }\n}"
     },
     {
       "id": "java-26-collections",
@@ -885,7 +903,8 @@
         "unique": "the word unique",
         "return": "the word return",
         "Set<\\s*String\\s*>\\s+unique\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "import java.util.LinkedHashSet;\nimport java.util.List;\nimport java.util.Set;\n\npublic class Main {\n    static Set<String> unique(List<String> names) {\n        return new LinkedHashSet<>(names);\n    }\n}"
     },
     {
       "id": "java-27-hashmap",
@@ -920,7 +939,8 @@
         "countByLetter": "the word countByLetter",
         "return": "the word return",
         "Map<\\s*Character\\s*,\\s*Integer\\s*>": "the code that does the task"
-      }
+      },
+      "solution": "import java.util.LinkedHashMap;\nimport java.util.Map;\n\npublic class Main {\n    static Map<Character, Integer> countByLetter(String text) {\n        Map<Character, Integer> counts = new LinkedHashMap<>();\n        for (char letter : text.toCharArray()) {\n            if (Character.isLetter(letter)) {\n                counts.merge(letter, 1, Integer::sum);\n            }\n        }\n        return counts;\n    }\n}"
     },
     {
       "id": "java-28-stream",
@@ -957,7 +977,8 @@
         "return": "the word return",
         "\\.stream\\s*\\(": "the code that does the task",
         "\\.filter\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "import java.util.List;\n\npublic class Main {\n    static List<String> longNames(List<String> names) {\n        return names.stream().filter(name -> name.length() > 3).toList();\n    }\n}"
     },
     {
       "id": "java-29-string-methods",
@@ -990,7 +1011,8 @@
         "toUpperCase": "the word toUpperCase",
         "return": "the word return",
         "toUpperCase\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "import java.util.Locale;\n\npublic class Main {\n    static String shout(String text) {\n        return text.toUpperCase(Locale.ROOT);\n    }\n}"
     },
     {
       "id": "java-30-string-builder",
@@ -1025,7 +1047,8 @@
         "return": "the word return",
         "new\\s+StringBuilder\\s*\\(": "the code that does the task",
         "\\.append\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "public class Main {\n    static String join(String[] parts) {\n        StringBuilder result = new StringBuilder();\n        for (int index = 0; index < parts.length; index++) {\n            if (index > 0) {\n                result.append(\",\");\n            }\n            result.append(parts[index]);\n        }\n        return result.toString();\n    }\n}"
     },
     {
       "id": "java-31-file-read",
@@ -1060,7 +1083,8 @@
         "Files": "the word Files",
         "return": "the word return",
         "Files\\.readAllLines\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "import java.io.IOException;\nimport java.nio.file.Files;\nimport java.nio.file.Path;\nimport java.util.List;\n\npublic class Main {\n    static List<String> readLines(String path) throws IOException {\n        return Files.readAllLines(Path.of(path));\n    }\n}"
     },
     {
       "id": "java-32-generics",
@@ -1095,7 +1119,8 @@
         "return": "the word return",
         "<\\s*T\\s*>": "the code that does the task",
         "List<T>": "the code that does the task"
-      }
+      },
+      "solution": "import java.util.List;\n\npublic class Main {\n    static <T> T first(List<T> items) {\n        return items.get(0);\n    }\n}"
     },
     {
       "id": "java-33-wildcards",
@@ -1132,11 +1157,12 @@
         "double": "the word double",
         "return": "the word return",
         "List<\\s*\\?\\s+extends\\s+Number\\s*>": "the code that does the task"
-      }
+      },
+      "solution": "import java.util.List;\n\npublic class Main {\n    static double sumAll(List<? extends Number> items) {\n        return items.stream().mapToDouble(Number::doubleValue).sum();\n    }\n}"
     },
     {
       "id": "java-34-kotlin-val",
-      "language": "java",
+      "language": "kotlin",
       "chapter": "Kotlin · Basics",
       "title": "Kotlin value",
       "xp": 20,
@@ -1152,7 +1178,7 @@
         "Hello"
       ],
       "mustMatch": [
-        "val\\s+greeting\\s*=\\s*\"Hello"
+        "\\bval\\s+greeting\\s*(?::\\s*String\\s*)?=\\s*\"Hello, Kotlin\""
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1161,13 +1187,13 @@
       "says": {
         "val": "the word val",
         "greeting": "the word greeting",
-        "Hello": "the word Hello",
-        "val\\s+greeting\\s*=\\s*\"Hello": "the code that does the task"
-      }
+        "Hello": "the word Hello"
+      },
+      "solution": "val greeting = \"Hello, Kotlin\""
     },
     {
       "id": "java-35-kotlin-function",
-      "language": "java",
+      "language": "kotlin",
       "chapter": "Kotlin · Basics",
       "title": "Kotlin function",
       "xp": 20,
@@ -1195,11 +1221,12 @@
         "add": "the word add",
         "Int": "the word Int",
         "fun\\s+add\\s*\\(\\s*\\w+\\s*:\\s*Int\\s*,\\s*\\w+\\s*:\\s*Int\\s*\\)\\s*:\\s*Int": "the code that does the task"
-      }
+      },
+      "solution": "fun add(left: Int, right: Int): Int {\n    return left + right\n}"
     },
     {
       "id": "java-36-kotlin-null-safety",
-      "language": "java",
+      "language": "kotlin",
       "chapter": "Kotlin · Basics",
       "title": "Say what may be null",
       "xp": 25,
@@ -1229,7 +1256,8 @@
         "String": "the word String",
         "\\w+\\s*:\\s*String\\?": "the code that does the task",
         "fun\\s+describe": "the code that does the task"
-      }
+      },
+      "solution": "fun describe(value: String?): String {\n    return value ?: \"No value\"\n}"
     }
   ]
 }

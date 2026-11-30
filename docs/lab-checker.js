@@ -125,6 +125,9 @@ export const LANGUAGE_RULES = {
   }
 };
 
+// Both languages use the same comment syntax in the workbench.
+LANGUAGE_RULES.kotlin = LANGUAGE_RULES.java;
+
 /**
  * Strip the comments out of a source file.
  *

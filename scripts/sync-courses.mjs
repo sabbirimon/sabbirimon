@@ -17,6 +17,9 @@
  *   SUPABASE_SERVICE_KEY   the service role key, from the API settings
  *   SUPABASE_URL           the project url, if it is not the one below
  *
+ * --missing-only adds missing tracks, chapters and exercises as drafts.
+ * Add --dry-run to report counts without writing to the database.
+ *
  * The service role key is needed because the tables are only open to
  * the editors, and a script runs as no one in particular.
  */
@@ -25,8 +28,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { allExercises, addImportedExercises } from '../docs/lab.js';
-import { toExercises, TRACK_CURRICULUM } from '../docs/lab-curriculum.js';
+import { firstSentence, toExercises, TRACK_CURRICULUM } from '../docs/lab-curriculum.js';
 import { scenarios } from '../docs/systems-models.js';
+import { TRACKS } from '../docs/lab-tracks.js';
 import { loadEnv } from './load-env.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -75,36 +79,12 @@ async function schemaReady() {
   }
 }
 
-/** The tracks the site knows about. */
+/** The tracks the site knows about, limited to columns the editor stores. */
 function readTracks() {
-  const source = fs.readFileSync(path.join(DOCS, 'lab-tracks.js'), 'utf8');
-  const tracks = [];
-  // Each track is an object in the list, with its fields written as
-  // "key: 'value'". The spacing is not fixed, so each field is read
-  // with a pattern that allows any run of whitespace around the
-  // colon.
-  const field = (block, name) => {
-    const match = block.match(new RegExp("\\b" + name + "\\s*:\\s*'([^']*)'"));
-    return match ? match[1].replace(/\\'/g, "'") : '';
-  };
-  const blocks = source.split(/\n\s*\{\s*id\s*:/).slice(1);
-  for (const block of blocks) {
-    const id = block.match(/^\s*'([^']+)'/);
-    if (!id) continue;
-    tracks.push({
-      id: id[1],
-      title: field(block, 'title') || id[1],
-      subject: field(block, 'subject'),
-      summary: field(block, 'summary'),
-      lab: field(block, 'lab'),
-      chapters: field(block, 'chapters'),
-      quiz: field(block, 'quiz'),
-      exam: field(block, 'exam'),
-      editor: field(block, 'editor'),
-      accent: field(block, 'accent') || 'mint'
-    });
-  }
-  return tracks;
+  return TRACKS.map(({ id, title, subject, summary, lab, chapters, quiz, exam, editor, accent }) => ({
+    id, title, subject, summary: summary || '', lab, chapters, quiz, exam,
+    editor: editor || '', accent: accent || 'mint'
+  }));
 }
 
 /**
@@ -143,7 +123,7 @@ function readExercises() {
         exercise_id: exercise.id,
         track: track.id,
         chapter: exercise.chapter || 'Unfiled',
-        title: exercise.title || exercise.id,
+        title: exercise.title || firstSentence(exercise.brief || '') || exercise.id,
         brief: exercise.brief || '',
         language: exercise.language || 'bash',
         xp: exercise.xp || 0,
@@ -304,6 +284,28 @@ async function writeAll(table, rows, label, replace = false) {
   }
 }
 
+/** Add catalog rows absent from the editor without overwriting existing work. */
+async function insertMissing(table, rows, dryRun) {
+  const existing = new Set();
+  const pageSize = 500;
+  for (let offset = 0; ; offset += pageSize) {
+    const page = await rest(table + '?select=id&order=id&limit=' + pageSize + '&offset=' + offset);
+    for (const row of page) existing.add(row.id);
+    if (page.length < pageSize) break;
+  }
+
+  const missing = rows.filter(row => !existing.has(row.id));
+  console.log(table + ': ' + missing.length + ' missing of ' + rows.length + ' catalog rows');
+  if (dryRun) return;
+  for (let offset = 0; offset < missing.length; offset += 100) {
+    await rest(table + '?on_conflict=id', {
+      method: 'POST',
+      headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' },
+      body: JSON.stringify(missing.slice(offset, offset + 100))
+    });
+  }
+}
+
 if (!await schemaReady()) {
   console.error('The curriculum tables are not set up yet.');
   console.error('Run scripts/course-content.sql in the Supabase SQL editor, then run this again.');
@@ -313,6 +315,18 @@ if (!await schemaReady()) {
 const tracks = readTracks();
 const exercises = readExercises();
 const chapters = await readChapters();
+if (process.argv.includes('--missing-only')) {
+  const dryRun = process.argv.includes('--dry-run');
+  await insertMissing('course_tracks', tracks, dryRun);
+  await insertMissing('course_chapters', chapters, dryRun);
+  await insertMissing('course_exercises', exercises, dryRun);
+  process.exit(0);
+}
+
+if (process.argv.includes('--dry-run')) {
+  throw Error('--dry-run requires --missing-only');
+}
+
 const questions = await readQuestions();
 const cases = await readCases();
 
