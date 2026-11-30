@@ -1,16 +1,20 @@
-# Where IMON World should live
+# Where IMON World lives
 
-A recommendation, with the reasoning behind it and the way back if it
-turns out wrong.
+The reasoning behind the hosting choice, and the way back if it turns
+out wrong.
 
 ## The short answer
 
-**Move the site to Cloudflare Workers with static assets, and keep
-GitHub Pages running beside it as the way back.**
+**The site runs on Cloudflare Workers with static assets, and GitHub
+Pages is still published beside it as the way back.**
 
-The site's own files stay exactly where they are. The same `docs/`
-folder is uploaded to the edge. Nothing about the HTML changes, and
-nothing about the way the site is built changes.
+This was done on 2026-11-29. The site's own files stayed exactly where
+they were: the same `docs/` folder is uploaded to the edge. Nothing
+about the HTML changed, and nothing about the way the site is built
+changed.
+
+The reasoning below is kept because it is the answer to "why is it like
+this", and because the reasoning still holds.
 
 ## What the site actually needs
 
@@ -21,8 +25,8 @@ is, because the right host follows from that.
   is committed as it is. There is no build step for the HTML. The only
   generated things are the search index, the sitemap, `llms.txt` and
   `agents.json`.
-- **It is large in files but small in traffic.** About 345 files and
-  19 MB on disk. The interesting traffic number is the request count,
+- **It is large in files but small in traffic.** About 388 files and
+  24 MB on disk. The interesting traffic number is the request count,
   not the bandwidth: a visitor opens a page, pulls a handful of
   scripts, and that is it.
 - **It is already partly on Cloudflare.** `imon.com.bd` resolves to
@@ -137,16 +141,18 @@ What is bad about it:
 Move to **Workers with static assets**, and do it in a way that cannot
 break the site.
 
-**Both paths stay live during the move.** The GitHub Pages workflow
-keeps running and keeps publishing to `sabbirimon.github.io`. The
-Cloudflare workflow runs beside it and publishes to the edge. The
-apex still points at GitHub Pages until the edge has proven itself.
+**Both paths stay live.** The GitHub Pages workflow keeps running and
+keeps publishing to `sabbirimon.github.io`. The Cloudflare workflow
+runs beside it and publishes to the edge.
 
-**The switch is a DNS change, not a deployment.** When the edge is
-ready, the apex record is pointed at the Worker instead of at the
-GitHub Pages addresses. If it goes wrong, the record is pointed back
-and the site is on GitHub Pages within a minute. No rebuild, no
-redeploy, no rollback commit.
+**The switch was not a DNS change, and that turned out to be the
+better way round.** The Worker claims the routes for `imon.com.bd` and
+`www.imon.com.bd`, and Cloudflare matches a route before it consults
+DNS. So the apex records still point at the GitHub Pages addresses and
+the Worker serves the site anyway. Taking the routes away and deploying
+puts the site back on GitHub Pages within a minute. No rebuild, no
+redeploy, no rollback commit — and the DNS records never have to be
+touched, which is one less thing that can go wrong.
 
 **The old files never move.** The `docs/` folder is the same folder
 in both places. This is what makes the switch safe: there is one
@@ -183,7 +189,8 @@ numbers below are the published limits.
 
 | What | The free tier gives | What this site uses |
 | --- | --- | --- |
-| Worker requests | 100,000 a day | Far less; most requests are asset hits that never reach the Worker |
+| Worker requests | 100,000 a day | Far less; a visitor makes a handful of requests |
+| Static asset requests | Free and unlimited | Every file under `docs/` |
 | Worker CPU | 10 ms a request | Single-digit milliseconds for the API routes |
 | Worker memory | 128 MB | A few MB |
 | KV | 100,000 reads and 1,000 writes a day | The cached catalog and the rate limit counters |
@@ -191,19 +198,40 @@ numbers below are the published limits.
 | R2 | 10 GB a month, **no egress fees** | The generated audio and the large exercise archives |
 | Durable Objects | Included, SQLite-backed | The multiplayer and the live labs |
 
-The one that matters most is the request count, and the reason it is
-safe is that the Worker is not in the path of every asset. A visitor
-loading a course page makes a few asset requests and one API request.
-The API is where the stateful work happens.
+The request count is the one that matters, and it is the one to watch.
+`run_worker_first` is set to `true`, so the Worker runs before the
+asset store is asked and **every** request counts against the hundred
+thousand a day — including the ones for a file the asset store would
+have served for free.
+
+That is a deliberate trade. The Worker is where the security headers
+and the per-path cache policy are decided, and it is the only way those
+are applied to the static files rather than left to each file's own
+headers. The site's traffic is far below the limit, so the headers are
+worth more than the requests they cost.
+
+If the traffic ever grew past the limit, the fix is one line in
+`wrangler.jsonc`: set `run_worker_first` to a list of the paths that
+need the Worker — `/api/*` and the redirects — and the rest is served
+straight from the asset store for free. The trade is headers against
+requests, and it can be changed if the balance changes.
+
+Note that the free plan does not fall back to the asset store when the
+limit is reached. It answers **429 Too Many Requests**, so a site that
+outgrew the free tier would go dark rather than degrade. Watch the
+request count in the dashboard.
 
 ## If it turns out to be wrong
 
-The site is on GitHub Pages and the files are committed. Three ways
-back, in order of how quick they are:
+The domain is served by the Worker, and GitHub Pages is still published
+on every push. Three ways back, in order of how quick they are:
 
-1. **Point the DNS back.** The apex records go back to the GitHub
-   Pages addresses and the site is on the old host in about a minute.
-   Nothing is rebuilt. This is the rollback to reach for first.
+1. **Take the route away.** Remove the `routes` block from
+   `wrangler.jsonc`, deploy, and the requests fall through to the DNS
+   records — which still point at the GitHub Pages addresses — and the
+   site is on the old host in about a minute. Nothing is rebuilt. This
+   is the rollback to reach for first. **Do not delete the DNS
+   records**: they are what makes this work.
 2. **Turn off the Cloudflare workflow.** The edge stops being
    updated and the Pages path carries on alone.
 3. **Remove the Worker.** The `worker/` folder and
@@ -215,16 +243,17 @@ The tag `pre-cloudflare-2026-11-29` marks the published state of the
 site at the moment before the edge work began, so that exact state can
 be checked out and compared.
 
-## The parts that are not decided yet
+## What is settled now
 
-- **The API token.** The deployment needs one, with write access to
-  the Worker and its products for this account. It is a repository
-  secret and it is not in the code. Until it exists the Cloudflare
-  workflow cannot publish, and the site stays on GitHub Pages, which
-  is a perfectly good place for it to be.
-- **The apex.** It currently points at GitHub Pages. Moving it is the
-  last step, and it is the only step that is visible to visitors.
-- **The custom domain on the Worker.** The Worker needs its own route
-  for `imon.com.bd` and `www.imon.com.bd`. The `www` record
-  currently redirects to the apex at GitHub Pages, and that behaviour
-  has to be reproduced on the edge.
+These were open when this document was written. All three are done.
+
+- **The API token.** It exists, as a repository secret, with write
+  access to the Worker and its products for this account. It is not in
+  the code.
+- **The apex.** The Worker has the routes for `imon.com.bd` and
+  `www.imon.com.bd`, so both are served from the edge. The DNS records
+  still point at the GitHub Pages addresses on purpose — that is what
+  makes the rollback above work.
+- **The custom domain on the Worker.** Done, and `www` now moves to
+  the apex inside the Worker, keeping the path and the query, so a
+  link to a specific exercise still lands on that exercise.

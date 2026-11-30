@@ -3,9 +3,7 @@
  *
  * The site is static. Every course page, every exercise file and every
  * piece of art is committed under docs/ and served from the asset
- * store. This Worker does not serve those files: by default an asset
- * match is served without the Worker running at all, which is what
- * makes the site fast.
+ * store.
  *
  * What the Worker does add is the part a static host cannot do on its
  * own:
@@ -13,15 +11,25 @@
  *   - the cache policy, which is different per kind of file and is
  *     applied by the edge rather than left to each file's own header,
  *   - the security headers, which are applied to every response,
- *     including the ones the asset store serves,
  *   - the redirects, so the old address of a course still lands on
  *     the new one,
- *   - a small API surface under /api/, which is the only path that
- *     wakes the Worker up for every request.
+ *   - a small API surface under /api/, which keeps the learner's
+ *     progress and the daily scores.
  *
- * The Worker runs on the free tier without cost: the site gets about
- * the same number of requests a month as it has visitors, which is
- * far below the hundred thousand a day the plan allows.
+ * The Worker runs on the free tier without cost.
+ *
+ * The assets themselves are free and unlimited — Cloudflare does not
+ * count a request to a static asset against the request quota. But
+ * `run_worker_first` is set to true, so the Worker runs before the
+ * asset store is asked, and every request it handles does count
+ * against the hundred thousand a day the free plan gives.
+ *
+ * That is the trade: the security headers and the per-path cache
+ * policy are worth more than the requests they cost, and the site's
+ * traffic is far below the limit. If it ever were not, the fix is to
+ * set `run_worker_first` to a list of the paths that need the Worker
+ * — `/api/*` and the redirects — and let the rest be served straight
+ * from the asset store for free.
  */
 
 import {
