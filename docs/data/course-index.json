@@ -9922,18 +9922,18 @@
         },
         {
           "id": "go-066-maps",
-          "title": "Maps in Go",
+          "title": "Set up the Go phone book",
           "chapter": "Go",
-          "brief": "A map in Go is a built-in data structure that stores key-value pairs. It provides fast lookups, additions, and deletions based on keys. Maps are also known as hash tables, dictionaries, or associative arrays in other programming languages.",
+          "brief": "Create the phonebook directory, enter it and initialize the local Go module github.com/yourusername/phonebook. This lesson covers setup. The follow-up adds the map.",
           "origin": "Adapted from the IMON Labs collection, Golang Labs",
           "source": "imon-labs#golang-labs",
           "url": "https://imon.com.bd/node.html?exercise=go-066-maps"
         },
         {
           "id": "go-067-maps",
-          "title": "Node.js Maps",
+          "title": "Store contacts in a Go map",
           "chapter": "Go",
-          "brief": "A map in Go is a built-in data structure that stores key-value pairs. It provides fast lookups, additions, and deletions based on keys. Maps are also known as hash tables, dictionaries, or associative arrays in other programming languages.",
+          "brief": "Start from the phonebook Go module. Create a map from contact names to phone numbers. Add a contact, then look it up using Go’s comma-ok form so an unknown name can be distinguished from an empty string.",
           "origin": "Adapted from the IMON Labs collection, Golang Labs",
           "source": "imon-labs#golang-labs",
           "url": "https://imon.com.bd/node.html?exercise=go-067-maps"
@@ -11068,9 +11068,9 @@
         },
         {
           "id": "k8s-003-creating-a-kubernetes-deployment-object",
-          "title": "Creating a Kubernetes Deployment Object",
+          "title": "Write a Kubernetes Deployment manifest",
           "chapter": "Kubernetes",
-          "brief": "Kubernetes provides several abstractions for managing workloads, and among them, the Deployment object is one of the most commonly used and powerful. It allows you to declaratively manage the lifecycle of applications — including scaling, updates, and rollbacks — while ensuring that your workloads remain available and consistent.",
+          "brief": "Open deployment-definition.yaml and define a Deployment using apiVersion apps/v1. Keep this step focused on the manifest. The separate setup lesson installs its editor.",
           "origin": "Adapted from the IMON Labs collection, Kubernetes Labs",
           "source": "imon-labs#kubernetes-labs",
           "url": "https://imon.com.bd/devops.html?exercise=k8s-003-creating-a-kubernetes-deployment-object"
@@ -11878,18 +11878,18 @@
         },
         {
           "id": "k8scloud-017-creating-a-kubernetes-deployment-object",
-          "title": "Creating a Kubernetes Deployment object",
+          "title": "Prepare the editor for a Deployment manifest",
           "chapter": "Kubernetes · kubernetes Workload Fundamentals And Lifecycle",
-          "brief": "Kubernetes provides several abstractions for managing workloads, and among them, the Deployment object is one of the most commonly used and powerful. It allows you to declaratively manage the lifecycle of applications — including scaling, updates, and rollbacks — while ensuring that your workloads remain available and consistent.",
+          "brief": "On the local Ubuntu lab machine, update the package index, install Vim and open deployment-definition.yaml. The manifest-writing lesson starts after this setup.",
           "origin": "Adapted from the IMON Labs collection, kubernetes with new cloud",
           "source": "imon-labs#kubernetes-with-new-cloud",
           "url": "https://imon.com.bd/devops.html?exercise=k8scloud-017-creating-a-kubernetes-deployment-object"
         },
         {
           "id": "k8scloud-018-creating-a-kubernetes-deployment-object",
-          "title": "Creating a Kubernetes Deployment object (with New Cloud, Part 2)",
+          "title": "Prepare the editor for a Deployment manifest (review)",
           "chapter": "Kubernetes · kubernetes Workload Fundamentals And Lifecycle",
-          "brief": "Kubernetes provides several abstractions for managing workloads, and among them, the Deployment object is one of the most commonly used and powerful. It allows you to declaratively manage the lifecycle of applications — including scaling, updates, and rollbacks — while ensuring that your workloads remain available and consistent.",
+          "brief": "On the local Ubuntu lab machine, update the package index, install Vim and open deployment-definition.yaml. The manifest-writing lesson starts after this setup.",
           "origin": "Adapted from the IMON Labs collection, kubernetes with new cloud",
           "source": "imon-labs#kubernetes-with-new-cloud",
           "url": "https://imon.com.bd/devops.html?exercise=k8scloud-018-creating-a-kubernetes-deployment-object"
@@ -12382,9 +12382,9 @@
         },
         {
           "id": "docker-005-filtering-docker-images",
-          "title": "Filtering Docker images",
+          "title": "Create a sample image for filtering",
           "chapter": "Containers",
-          "brief": "This lab provides a detailed overview of using the --filter flag with the docker images command and docker search command.",
+          "brief": "Write a Dockerfile based on Alpine. Add a RUN instruction that writes First version to /version.txt. This creates a small image you can use to practice filtering.",
           "origin": "Adapted from the IMON Labs collection, Docker Labs (New)",
           "source": "imon-labs#docker-labs-new",
           "url": "https://imon.com.bd/devops.html?exercise=docker-005-filtering-docker-images"
@@ -12580,9 +12580,9 @@
         },
         {
           "id": "dockerold-001-filtering-docker-images-with-filter-flag",
-          "title": "Filtering Docker images with filter flag",
+          "title": "List dangling images with a filter",
           "chapter": "Containers · Docker Deep Dive",
-          "brief": "This lab provides a detailed overview of using the --filter flag with the docker images command and docker search command.",
+          "brief": "Use docker images with the dangling=true filter. An empty list is valid if there are no dangling images. When a dangling image appears, its repository and tag typically display as <none>.",
           "origin": "Adapted from the IMON Labs collection, Docker Labs",
           "source": "imon-labs#docker-labs",
           "url": "https://imon.com.bd/devops.html?exercise=dockerold-001-filtering-docker-images-with-filter-flag"
@@ -13912,18 +13912,18 @@
         },
         {
           "id": "observability-035-understanding-application-instrumentatio",
-          "title": "Understanding application instrumentation",
+          "title": "Start a Flask app with a Prometheus counter",
           "chapter": "Observability · Prometheus Labs",
-          "brief": "Application instrumentation is the process of adding monitoring capabilities to your application's code to measure its performance and behavior. It's like adding sensors to your application that help you understand what's happening inside while it's running. Think of it as similar to how a car's dashboard provides critical information about speed, fuel level, and engine temperature.",
+          "brief": "Create a Flask app with a request counter. Import Counter, generate_latest and start_http_server from prometheus_client. Expose the count and confirm that it increases when you make a request.",
           "origin": "Adapted from the IMON Labs collection, Observability and Monitoring",
           "source": "imon-labs#observability-and-monitoring",
           "url": "https://imon.com.bd/devops.html?exercise=observability-035-understanding-application-instrumentatio"
         },
         {
           "id": "observability-036-application-instrumentation-using-histog",
-          "title": "Application instrumentation using histog",
+          "title": "Measure Flask request duration",
           "chapter": "Observability · Prometheus Labs",
-          "brief": "Application instrumentation is the process of adding monitoring capabilities to your application's code to measure its performance and behavior. It's like adding sensors to your application that help you understand what's happening inside while it's running. Think of it as similar to how a car's dashboard provides critical information about speed, fuel level, and engine temperature.",
+          "brief": "Use Prometheus Histogram to record elapsed time for Flask requests. Include Histogram, Summary, Gauge and generate_latest in the imports so you can compare the different metric types. Use time to measure elapsed duration.",
           "origin": "Adapted from the IMON Labs collection, Observability and Monitoring",
           "source": "imon-labs#observability-and-monitoring",
           "url": "https://imon.com.bd/devops.html?exercise=observability-036-application-instrumentation-using-histog"
@@ -17906,7 +17906,7 @@
           "id": "c-19-two-dimensional-array",
           "title": "Two dimensional array",
           "chapter": "C · Arrays and strings",
-          "brief": "A two-dimensional array holds a grid of values, and it needs two indexes. Declare an int array named grid with 3 rows and 3 columns, set the cell in row 1 column 2, and print that cell with printf.",
+          "brief": "Declare a 3-by-3 int array named grid. Using zero-based indexes, put 42 in grid[1][2] (second row, third column) and print that element with printf.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/c.html?exercise=c-19-two-dimensional-array"

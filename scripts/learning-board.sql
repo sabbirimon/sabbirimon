@@ -93,7 +93,7 @@ language sql stable security definer set search_path='' as $$
   with counts as (
     select m.alias,
       (select count(*) from public.learning_exercises e
-       where (p.data -> e.track -> 'solved') @> jsonb_build_array(e.exercise)) as lessons,
+       where (p.data -> e.track -> 'solved') ? e.exercise) as lessons,
       (select sum(case when p.data ->> k in ('0','1','2','3','4','5') then (p.data ->> k)::int else 0 end)
        from unnest(array['imon-course-quiz-code','imon-course-quiz-ai','imon-course-quiz-circuits','imon-course-quiz-systems']) k) as quiz
     from public.learning_members m left join public.progress p on p.id=m.player

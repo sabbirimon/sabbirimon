@@ -72,7 +72,7 @@
       "language": "bash",
       "chapter": "Kubernetes",
       "xp": 20,
-      "brief": "Kubernetes provides several abstractions for managing workloads, and among them, the Deployment object is one of the most commonly used and powerful. It allows you to declaratively manage the lifecycle of applications — including scaling, updates, and rollbacks — while ensuring that your workloads remain available and consistent.",
+      "brief": "Open deployment-definition.yaml and define a Deployment using apiVersion apps/v1. Keep this step focused on the manifest. The separate setup lesson installs its editor.",
       "starter": {
         "html": "",
         "css": "",
@@ -98,7 +98,7 @@
         "apiVersion:\\s+apps/v1": "the command that does the task",
         "kind:\\s+Deployment": "the command that does the task"
       },
-      "title": "Creating a Kubernetes Deployment Object"
+      "title": "Write a Kubernetes Deployment manifest"
     },
     {
       "id": "k8s-004-creating-kubernetes-deployment-object",
@@ -3023,7 +3023,7 @@
       "language": "bash",
       "chapter": "Kubernetes · kubernetes Workload Fundamentals And Lifecycle",
       "xp": 20,
-      "brief": "Kubernetes provides several abstractions for managing workloads, and among them, the Deployment object is one of the most commonly used and powerful. It allows you to declaratively manage the lifecycle of applications — including scaling, updates, and rollbacks — while ensuring that your workloads remain available and consistent.",
+      "brief": "On the local Ubuntu lab machine, update the package index, install Vim and open deployment-definition.yaml. The manifest-writing lesson starts after this setup.",
       "starter": {
         "html": "",
         "css": "",
@@ -3049,14 +3049,14 @@
         "sudo\\s+apt\\s+install\\s+vim": "the command that does the task",
         "vim\\s+deployment-definition\\.yaml": "the command that does the task"
       },
-      "title": "Creating a Kubernetes Deployment object"
+      "title": "Prepare the editor for a Deployment manifest"
     },
     {
       "id": "k8scloud-018-creating-a-kubernetes-deployment-object",
       "language": "bash",
       "chapter": "Kubernetes · kubernetes Workload Fundamentals And Lifecycle",
       "xp": 20,
-      "brief": "Kubernetes provides several abstractions for managing workloads, and among them, the Deployment object is one of the most commonly used and powerful. It allows you to declaratively manage the lifecycle of applications — including scaling, updates, and rollbacks — while ensuring that your workloads remain available and consistent.",
+      "brief": "On the local Ubuntu lab machine, update the package index, install Vim and open deployment-definition.yaml. The manifest-writing lesson starts after this setup.",
       "starter": {
         "html": "",
         "css": "",
@@ -3082,7 +3082,7 @@
         "sudo\\s+apt\\s+install\\s+vim": "the command that does the task",
         "vim\\s+deployment-definition\\.yaml": "the command that does the task"
       },
-      "title": "Creating a Kubernetes Deployment object (with New Cloud, Part 2)"
+      "title": "Prepare the editor for a Deployment manifest (review)"
     },
     {
       "id": "k8scloud-019-inspecting-and-editing-a-kubernetes-depl",
@@ -4867,7 +4867,7 @@
       "language": "bash",
       "chapter": "Containers",
       "xp": 20,
-      "brief": "This lab provides a detailed overview of using the --filter flag with the docker images command and docker search command.",
+      "brief": "Write a Dockerfile based on Alpine. Add a RUN instruction that writes First version to /version.txt. This creates a small image you can use to practice filtering.",
       "starter": {
         "html": "",
         "css": "",
@@ -4893,7 +4893,7 @@
         "FROM\\s+alpine": "the command that does the task",
         "RUN\\s+echo\\s+\"First\\s+version\"\\s+>\\s+/version\\.txt": "the command that does the task"
       },
-      "title": "Filtering Docker images"
+      "title": "Create a sample image for filtering"
     },
     {
       "id": "docker-006-searching-docker-hub-using-cli",
@@ -5589,33 +5589,23 @@
       "language": "bash",
       "chapter": "Containers · Docker Deep Dive",
       "xp": 20,
-      "brief": "This lab provides a detailed overview of using the --filter flag with the docker images command and docker search command.",
+      "brief": "Use docker images with the dangling=true filter. An empty list is valid if there are no dangling images. When a dangling image appears, its repository and tag typically display as <none>.",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Filtering Docker Images with --filter flag\n# Write the commands that complete this lab.\n\n"
+        "js": "# Run the Docker image listing with the dangling filter.\n"
       },
-      "mustContain": [
-        "docker",
-        "images",
-        "--filter",
-        "dangling",
-        "true",
-        "REPOSITORY"
-      ],
+      "mustContain": [],
       "mustMatch": [
-        "docker\\s+images\\s+--filter\\s+dangling=true",
-        "REPOSITORY\\s+TAG\\s+IMAGE\\s+ID\\s+CREATED\\s+SIZE",
-        "<none>\\s+<none>\\s+4fd34165afe0\\s+7\\s+days\\s+ago\\s+14\\.5MB"
+        "docker\\s+images\\s+--filter\\s+[\"\\x27]?dangling=true[\"\\x27]?(?:\\s|$)"
       ],
       "origin": "Adapted from the IMON Labs collection, Docker Labs",
       "source": "imon-labs#docker-labs",
       "says": {
-        "docker\\s+images\\s+--filter\\s+dangling=true": "the command that does the task",
-        "REPOSITORY\\s+TAG\\s+IMAGE\\s+ID\\s+CREATED\\s+SIZE": "the command that does the task",
-        "<none>\\s+<none>\\s+4fd34165afe0\\s+7\\s+days\\s+ago\\s+14\\.5MB": "the command that does the task"
+        "docker\\s+images\\s+--filter\\s+[\"\\x27]?dangling=true[\"\\x27]?(?:\\s|$)": "List images with the dangling=true filter"
       },
-      "title": "Filtering Docker images with filter flag"
+      "title": "List dangling images with a filter",
+      "solution": "docker images --filter dangling=true"
     },
     {
       "id": "dockerold-002-create-own-docker-image",
@@ -10428,7 +10418,7 @@
       "language": "bash",
       "chapter": "Observability · Prometheus Labs",
       "xp": 20,
-      "brief": "Application instrumentation is the process of adding monitoring capabilities to your application's code to measure its performance and behavior. It's like adding sensors to your application that help you understand what's happening inside while it's running. Think of it as similar to how a car's dashboard provides critical information about speed, fuel level, and engine temperature.",
+      "brief": "Create a Flask app with a request counter. Import Counter, generate_latest and start_http_server from prometheus_client. Expose the count and confirm that it increases when you make a request.",
       "starter": {
         "html": "",
         "css": "",
@@ -10454,14 +10444,14 @@
         "from\\s+prometheus_client\\s+import\\s+Counter,\\s+generate_latest,\\s+start_http_server": "the command that does the task",
         "app\\s+=\\s+Flask\\(__name__\\)": "the command that does the task"
       },
-      "title": "Understanding application instrumentation"
+      "title": "Start a Flask app with a Prometheus counter"
     },
     {
       "id": "observability-036-application-instrumentation-using-histog",
       "language": "bash",
       "chapter": "Observability · Prometheus Labs",
       "xp": 20,
-      "brief": "Application instrumentation is the process of adding monitoring capabilities to your application's code to measure its performance and behavior. It's like adding sensors to your application that help you understand what's happening inside while it's running. Think of it as similar to how a car's dashboard provides critical information about speed, fuel level, and engine temperature.",
+      "brief": "Use Prometheus Histogram to record elapsed time for Flask requests. Include Histogram, Summary, Gauge and generate_latest in the imports so you can compare the different metric types. Use time to measure elapsed duration.",
       "starter": {
         "html": "",
         "css": "",
@@ -10487,7 +10477,7 @@
         "from\\s+prometheus_client\\s+import\\s+Histogram,\\s+Summary,\\s+Gauge,\\s+generate_latest": "the command that does the task",
         "import\\s+time": "the command that does the task"
       },
-      "title": "Application instrumentation using histog"
+      "title": "Measure Flask request duration"
     },
     {
       "id": "observability-037-service-discovery-and-relabeling-in-prom",

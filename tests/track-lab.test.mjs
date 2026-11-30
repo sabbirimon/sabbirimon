@@ -229,3 +229,13 @@ test('PHP accepts a typed reference parameter and counts real variable names', (
   assert.equal(greeting.check({js: "<?php $username = 'Hello'; echo $username;"}).ok, false);
   assert.equal(byReference.check({js: '<?php function addOne(int $number): void { $number += 1; }'}).ok, false);
 });
+
+test('C accepts matching scanf and pointer arguments and rejects mismatched ones', () => {
+  const lessons = toExercises(read('lab-track-systems-c.json'));
+  const input = lessons.find(lesson => lesson.brief.includes('read a number into it with scanf'));
+  const pointer = lessons.find(lesson => lesson.brief.includes('print the value behind p'));
+  assert.ok(input.check({js: input.solution}).ok);
+  assert.ok(pointer.check({js: pointer.solution}).ok);
+  assert.equal(input.check({js: input.solution.replace('&count', '&other')}).ok, false);
+  assert.equal(pointer.check({js: pointer.solution.replace('"%d\\n", *p', '"%d\\n", number')}).ok, false);
+});

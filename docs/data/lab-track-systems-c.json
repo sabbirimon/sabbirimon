@@ -22,7 +22,7 @@
       "mustMatch": [
         "#include\\s*<stdio\\.h>",
         "int\\s+main\\s*\\(\\s*void\\s*\\)",
-        "printf\\s*\\("
+        "printf\\s*\\(\\s*\"Hello World(?:\\\\n)?\"\\s*\\)"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -31,11 +31,9 @@
       "says": {
         "int": "the word int",
         "main": "the word main",
-        "printf": "the word printf",
-        "#include\\s*<stdio\\.h>": "the code that does the task",
-        "int\\s+main\\s*\\(\\s*void\\s*\\)": "the code that does the task",
-        "printf\\s*\\(": "the code that does the task"
-      }
+        "printf": "the word printf"
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello World\\n\");\n    return 0;\n}"
     },
     {
       "id": "c-02-variables",
@@ -72,7 +70,8 @@
         "printf": "the word printf",
         "int\\s+age\\s*=\\s*30": "the code that does the task",
         "double\\s+price\\s*=\\s*19\\.99": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int age = 30;\n    double price = 19.99;\n    printf(\"%d %.2f\\n\", age, price);\n    return 0;\n}"
     },
     {
       "id": "c-03-const",
@@ -105,7 +104,8 @@
         "MAX": "the word MAX",
         "printf": "the word printf",
         "const\\s+int\\s+MAX\\s*=\\s*100": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    const int MAX = 100;\n    printf(\"%d\\n\", MAX);\n    return 0;\n}"
     },
     {
       "id": "c-04-float-and-double",
@@ -142,7 +142,8 @@
         "printf": "the word printf",
         "float\\s+ratio\\s*=\\s*0\\.5": "the code that does the task",
         "double\\s+precise\\s*=": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    float ratio = 0.5f;\n    double precise = 3.14159;\n    printf(\"%.1f %.5f\\n\", ratio, precise);\n    return 0;\n}"
     },
     {
       "id": "c-05-scanf",
@@ -163,8 +164,8 @@
         "printf"
       ],
       "mustMatch": [
-        "scanf\\s*\\(\\s*\"%d\"",
-        "scanf\\s*\\(\\s*&\\s*\\w+"
+        "scanf\\s*\\(\\s*\"%d\"\\s*,\\s*&\\s*count\\s*\\)",
+        "printf\\s*\\(\\s*\"%d(?:\\\\n)?\"\\s*,\\s*count\\s*\\)"
       ],
       "mustNotMatch": [
         "scanf\\s*\\(\\s*count\\s*\\)\\s*;"
@@ -177,10 +178,9 @@
         "count": "the word count",
         "scanf": "the word scanf",
         "printf": "the word printf",
-        "scanf\\s*\\(\\s*\"%d\"": "the code that does the task",
-        "scanf\\s*\\(\\s*&\\s*\\w+": "the code that does the task",
         "scanf\\s*\\(\\s*count\\s*\\)\\s*;": "a pattern the answer must not use"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int count;\n    if (scanf(\"%d\", &count) != 1) {\n        return 1;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}"
     },
     {
       "id": "c-06-if-else",
@@ -217,7 +217,8 @@
         "Fail": "the word Fail",
         "if\\s*\\(": "the code that does the task",
         "else\\s*\\{": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int score = 50;\n    if (score >= 50) {\n        printf(\"Pass\\n\");\n    } else {\n        printf(\"Fail\\n\");\n    }\n    return 0;\n}"
     },
     {
       "id": "c-07-switch",
@@ -252,7 +253,8 @@
         "day": "the word day",
         "switch\\s*\\(": "the code that does the task",
         "case\\s+1\\s*:": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int day = 1;\n    switch (day) {\n        case 1:\n            printf(\"Monday\\n\");\n            break;\n        default:\n            printf(\"Unknown\\n\");\n            break;\n    }\n    return 0;\n}"
     },
     {
       "id": "c-08-while",
@@ -285,7 +287,8 @@
         "i": "the word i",
         "printf": "the word printf",
         "while\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int i = 1;\n    while (i <= 5) {\n        printf(\"%d\\n\", i);\n        i++;\n    }\n    return 0;\n}"
     },
     {
       "id": "c-09-for",
@@ -314,7 +317,8 @@
         "for": "the word for",
         "printf": "the word printf",
         "for\\s*\\(\\s*int\\s+\\w+\\s*=\\s*1": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    for (int counter = 1; counter <= 5; counter++) {\n        printf(\"%d\\n\", counter);\n    }\n    return 0;\n}"
     },
     {
       "id": "c-10-do-while",
@@ -347,7 +351,8 @@
         "printf": "the word printf",
         "do\\s*\\{": "the code that does the task",
         "while\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int repeat = 0;\n    do {\n        printf(\"At least once\\n\");\n    } while (repeat);\n    return 0;\n}"
     },
     {
       "id": "c-11-break-continue",
@@ -382,7 +387,8 @@
         "i": "the word i",
         "break\\s*;": "the code that does the task",
         "continue\\s*;": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    for (int i = 1; i <= 10; i++) {\n        if (i == 10) {\n            break;\n        }\n        if (i % 2 == 0) {\n            continue;\n        }\n        printf(\"%d\\n\", i);\n    }\n    return 0;\n}"
     },
     {
       "id": "c-12-function-return",
@@ -417,7 +423,8 @@
         "n": "the word n",
         "int\\s+square\\s*\\(\\s*int\\s+\\w+": "the code that does the task",
         "return\\s+": "the code that does the task"
-      }
+      },
+      "solution": "int square(int n) {\n    return n * n;\n}"
     },
     {
       "id": "c-13-function-parameters",
@@ -448,7 +455,8 @@
         "average": "the word average",
         "return": "the word return",
         "double\\s+average\\s*\\(\\s*double\\s+\\w+\\s*,\\s*double\\s+\\w+": "the code that does the task"
-      }
+      },
+      "solution": "double average(double a, double b) {\n    return a / 2.0 + b / 2.0;\n}"
     },
     {
       "id": "c-14-void-function",
@@ -481,7 +489,8 @@
         "char": "the word char",
         "printf": "the word printf",
         "void\\s+greet\\s*\\(\\s*char\\s+\\w+\\s*\\[\\s*\\]": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nvoid greet(char name[]) {\n    printf(\"%s\\n\", name);\n}"
     },
     {
       "id": "c-15-array-declaration",
@@ -514,7 +523,8 @@
         "printf": "the word printf",
         "int\\s+scores\\s*\\[\\s*5\\s*\\]": "the code that does the task",
         "scores\\s*\\[\\s*2\\s*\\]": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int scores[5] = {0};\n    scores[2] = 30;\n    printf(\"%d\\n\", scores[2]);\n    return 0;\n}"
     },
     {
       "id": "c-16-sizeof",
@@ -549,7 +559,8 @@
         "double": "the word double",
         "sizeof\\s*\\(\\s*int\\s*\\)": "the code that does the task",
         "sizeof\\s*\\(\\s*double\\s*\\)": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    printf(\"int: %zu, double: %zu\\n\", sizeof(int), sizeof(double));\n    return 0;\n}"
     },
     {
       "id": "c-17-char-string",
@@ -584,7 +595,8 @@
         "strlen": "the word strlen",
         "char\\s+name\\s*\\[\\s*\\]\\s*=": "the code that does the task",
         "strlen\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char name[] = \"Sara\";\n    printf(\"%s\\n%zu\\n\", name, strlen(name));\n    return 0;\n}"
     },
     {
       "id": "c-18-string-functions",
@@ -623,7 +635,8 @@
         "printf": "the word printf",
         "strcpy\\s*\\(": "the code that does the task",
         "strcmp\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char first[] = \"Sara\";\n    char second[sizeof first];\n    strcpy(second, first);\n    printf(\"%d\\n\", strcmp(first, second));\n    return 0;\n}"
     },
     {
       "id": "c-19-two-dimensional-array",
@@ -631,7 +644,7 @@
       "chapter": "C · Arrays and strings",
       "title": "Two dimensional array",
       "xp": 25,
-      "brief": "A two-dimensional array holds a grid of values, and it needs two indexes. Declare an int array named grid with 3 rows and 3 columns, set the cell in row 1 column 2, and print that cell with printf.",
+      "brief": "Declare a 3-by-3 int array named grid. Using zero-based indexes, put 42 in grid[1][2] (second row, third column) and print that element with printf.",
       "starter": {
         "html": "",
         "css": "",
@@ -656,7 +669,8 @@
         "printf": "the word printf",
         "int\\s+grid\\s*\\[\\s*3\\s*\\]\\s*\\[\\s*3\\s*\\]": "the code that does the task",
         "grid\\s*\\[\\s*1\\s*\\]\\s*\\[\\s*2\\s*\\]": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int grid[3][3] = {0};\n    grid[1][2] = 42;\n    printf(\"%d\\n\", grid[1][2]);\n    return 0;\n}"
     },
     {
       "id": "c-20-pointer-declaration",
@@ -692,7 +706,8 @@
         "int\\s*\\*\\s*ptr\\s*=": "the code that does the task",
         "&\\s*value": "the code that does the task",
         "int\\s+ptr\\s*=": "a pattern the answer must not use"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int value = 42;\n    int *ptr = &value;\n    printf(\"%d\\n\", *ptr);\n    return 0;\n}"
     },
     {
       "id": "c-21-address-of",
@@ -712,8 +727,8 @@
         "printf"
       ],
       "mustMatch": [
-        "&\\s*count",
-        "printf\\s*\\("
+        "int\\s+count\\s*=\\s*7\\b",
+        "printf\\s*\\(\\s*\"%p(?:\\\\n)?\"\\s*,\\s*\\(\\s*void\\s*\\*\\s*\\)\\s*&\\s*count\\s*\\)"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -722,10 +737,9 @@
       "says": {
         "int": "the word int",
         "count": "the word count",
-        "printf": "the word printf",
-        "&\\s*count": "the code that does the task",
-        "printf\\s*\\(": "the code that does the task"
-      }
+        "printf": "the word printf"
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int count = 7;\n    printf(\"%p\\n\", (void *)&count);\n    return 0;\n}"
     },
     {
       "id": "c-22-dereference",
@@ -745,8 +759,8 @@
         "printf"
       ],
       "mustMatch": [
-        "int\\s*\\*\\s*p\\s*=",
-        "printf\\s*\\(\\s*\\*\\s*p\\s*\\)"
+        "int\\s*\\*\\s*p\\s*=\\s*&\\s*number\\b",
+        "printf\\s*\\(\\s*\"%d(?:\\\\n)?\"\\s*,\\s*\\*\\s*p\\s*\\)"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -755,10 +769,9 @@
       "says": {
         "int": "the word int",
         "number": "the word number",
-        "printf": "the word printf",
-        "int\\s*\\*\\s*p\\s*=": "the code that does the task",
-        "printf\\s*\\(\\s*\\*\\s*p\\s*\\)": "the code that does the task"
-      }
+        "printf": "the word printf"
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int number = 25;\n    int *p = &number;\n    printf(\"%d\\n\", *p);\n    return 0;\n}"
     },
     {
       "id": "c-23-pointer-arithmetic",
@@ -791,7 +804,8 @@
         "printf": "the word printf",
         "int\\s*\\*\\s*p\\s*=": "the code that does the task",
         "\\*\\s*\\(\\s*p\\s*\\+\\s*1\\s*\\)": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int values[3] = {10, 20, 30};\n    int *p = values;\n    printf(\"%d\\n\", *(p + 1));\n    return 0;\n}"
     },
     {
       "id": "c-24-pointer-to-array",
@@ -824,7 +838,8 @@
         "printf": "the word printf",
         "int\\s*\\*\\s*p\\s*=\\s*row": "the code that does the task",
         "p\\s*\\[\\s*1\\s*\\]": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nint main(void) {\n    int row[3] = {10, 20, 30};\n    int *p = row;\n    printf(\"%d\\n\", p[1]);\n    return 0;\n}"
     },
     {
       "id": "c-25-pointer-parameter",
@@ -859,7 +874,8 @@
         "value": "the word value",
         "void\\s+doubleIt\\s*\\(\\s*int\\s*\\*\\s*\\w+": "the code that does the task",
         "&\\s*value": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nvoid doubleIt(int *n) {\n    *n *= 2;\n}\n\nint main(void) {\n    int value = 21;\n    doubleIt(&value);\n    printf(\"%d\\n\", value);\n    return 0;\n}"
     },
     {
       "id": "c-26-null-void-pointer",
@@ -894,7 +910,8 @@
         "return": "the word return",
         "void\\s*\\*\\s*p": "the code that does the task",
         "p\\s*==\\s*NULL": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdbool.h>\n#include <stddef.h>\n\nbool isNull(void *p) {\n    return p == NULL;\n}"
     },
     {
       "id": "c-27-struct-and-union",
@@ -935,7 +952,8 @@
         "number": "the word number",
         "struct\\s+Point\\s*\\{": "the code that does the task",
         "union\\s+PointValue\\s*\\{": "the code that does the task"
-      }
+      },
+      "solution": "struct Point {\n    int x;\n    int y;\n};\n\nunion PointValue {\n    double number;\n};"
     },
     {
       "id": "c-28-typedef",
@@ -972,7 +990,8 @@
         "printf": "the word printf",
         "typedef\\s+struct\\s+\\w+": "the code that does the task",
         "struct\\s+Point\\s*\\{": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\ntypedef struct Point {\n    int x;\n} Point;\n\nint main(void) {\n    Point origin = {0};\n    printf(\"%d\\n\", origin.x);\n    return 0;\n}"
     },
     {
       "id": "c-29-nested-struct",
@@ -1013,7 +1032,8 @@
         "struct\\s+Date\\s*\\{": "the code that does the task",
         "struct\\s+Event\\s*\\{": "the code that does the task",
         "event\\.when\\.day": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nstruct Date { int day; };\nstruct Event { struct Date when; };\n\nint main(void) {\n    struct Event event = {.when = {.day = 15}};\n    printf(\"%d\\n\", event.when.day);\n    return 0;\n}"
     },
     {
       "id": "c-30-enum",
@@ -1051,7 +1071,8 @@
         "BLUE": "the word BLUE",
         "printf": "the word printf",
         "enum\\s+Color\\s*\\{": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n\nenum Color { RED, GREEN, BLUE };\n\nint main(void) {\n    enum Color favorite = GREEN;\n    printf(\"%d\\n\", favorite);\n    return 0;\n}"
     },
     {
       "id": "c-31-malloc-free",
@@ -1086,7 +1107,8 @@
         "malloc\\s*\\(": "the code that does the task",
         "free\\s*\\(": "the code that does the task",
         "int\\s*\\*\\s*data": "the code that does the task"
-      }
+      },
+      "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *data = malloc(10 * sizeof *data);\n    if (data == NULL) {\n        return 1;\n    }\n    data[0] = 42;\n    printf(\"%d\\n\", data[0]);\n    free(data);\n    return 0;\n}"
     },
     {
       "id": "c-32-calloc",
@@ -1124,7 +1146,8 @@
         "free\\s*\\(": "the code that does the task",
         "int\\s*\\*\\s*numbers": "the code that does the task",
         "malloc\\s*\\(": "a pattern the answer must not use"
-      }
+      },
+      "solution": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *numbers = calloc(5, sizeof *numbers);\n    if (numbers == NULL) {\n        return 1;\n    }\n    printf(\"%d\\n\", numbers[0]);\n    free(numbers);\n    return 0;\n}"
     },
     {
       "id": "c-33-namespace",
@@ -1140,7 +1163,6 @@
       },
       "mustContain": [
         "namespace",
-        "std",
         "int",
         "add",
         "return"
@@ -1154,14 +1176,10 @@
       "values": [],
       "calls": [],
       "says": {
-        "namespace": "the word namespace",
-        "std": "the word std",
-        "int": "the word int",
-        "add": "the word add",
-        "return": "the word return",
         "namespace\\s+math\\s*\\{": "the code that does the task",
         "int\\s+add\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "namespace math {\nint add(int a, int b) {\n    return a + b;\n}\n}"
     },
     {
       "id": "c-34-std-string",
@@ -1194,7 +1212,8 @@
         "cout": "the word cout",
         "std::string\\s+greeting\\s*=": "the code that does the task",
         "std::cout\\s*<<": "the code that does the task"
-      }
+      },
+      "solution": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string greeting = \"Hello\";\n    std::cout << greeting.size() << '\\n';\n    return 0;\n}"
     },
     {
       "id": "c-35-cout",
@@ -1229,7 +1248,8 @@
         "answer": "the word answer",
         "std::cout\\s*<<": "the code that does the task",
         "int\\s+answer\\s*=\\s*42": "the code that does the task"
-      }
+      },
+      "solution": "#include <iostream>\n\nint main() {\n    int answer = 42;\n    std::cout << \"Hello C++\\n\";\n    std::cout << answer << '\\n';\n    return 0;\n}"
     },
     {
       "id": "c-36-class-vector",
@@ -1264,7 +1284,8 @@
         "int": "the word int",
         "class\\s+Bag\\s*\\{": "the code that does the task",
         "std::vector<\\s*int\\s*>": "the code that does the task"
-      }
+      },
+      "solution": "#include <vector>\n\nclass Bag {\npublic:\n    explicit Bag(int value) {\n        items.push_back(value);\n    }\n\nprivate:\n    std::vector<int> items;\n};"
     }
   ]
 }

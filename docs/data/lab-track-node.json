@@ -7053,7 +7053,7 @@
       "language": "bash",
       "chapter": "Go",
       "xp": 20,
-      "brief": "A map in Go is a built-in data structure that stores key-value pairs. It provides fast lookups, additions, and deletions based on keys. Maps are also known as hash tables, dictionaries, or associative arrays in other programming languages.",
+      "brief": "Create the phonebook directory, enter it and initialize the local Go module github.com/yourusername/phonebook. This lesson covers setup. The follow-up adds the map.",
       "starter": {
         "html": "",
         "css": "",
@@ -7079,40 +7079,36 @@
         "cd\\s+phonebook": "the command that does the task",
         "go\\s+mod\\s+init\\s+github\\.com/yourusername/phonebook": "the command that does the task"
       },
-      "title": "Maps in Go"
+      "title": "Set up the Go phone book"
     },
     {
       "id": "go-067-maps",
-      "language": "bash",
+      "language": "go",
       "chapter": "Go",
       "xp": 20,
-      "brief": "A map in Go is a built-in data structure that stores key-value pairs. It provides fast lookups, additions, and deletions based on keys. Maps are also known as hash tables, dictionaries, or associative arrays in other programming languages.",
+      "brief": "Start from the phonebook Go module. Create a map from contact names to phone numbers. Add a contact, then look it up using Go’s comma-ok form so an unknown name can be distinguished from an empty string.",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Maps\n# Write the commands that complete this lab.\n\n"
+        "js": "package main\n\n// Add a phone book map and check whether a name is present.\n"
       },
       "mustContain": [
-        "mkdir",
-        "phonebook",
-        "init",
-        "github.com/yourusername/phonebook",
-        "package",
-        "main"
+        "map",
+        "phonebook"
       ],
       "mustMatch": [
-        "mkdir\\s+-p\\s+phonebook",
-        "cd\\s+phonebook",
-        "go\\s+mod\\s+init\\s+github\\.com/yourusername/phonebook"
+        "map\\s*\\[\\s*string\\s*\\]\\s*string",
+        "\\b\\w+\\s*,\\s*ok\\s*:?=\\s*phonebook\\s*\\["
       ],
       "origin": "Adapted from the IMON Labs collection, Golang Labs",
       "source": "imon-labs#golang-labs",
       "says": {
-        "mkdir\\s+-p\\s+phonebook": "the command that does the task",
-        "cd\\s+phonebook": "the command that does the task",
-        "go\\s+mod\\s+init\\s+github\\.com/yourusername/phonebook": "the command that does the task"
+        "map\\s*\\[\\s*string\\s*\\]\\s*string": "Store names and phone numbers in a string-to-string map",
+        "\\b\\w+\\s*,\\s*ok\\s*:?=\\s*phonebook\\s*\\[": "Use comma-ok to check whether a name exists"
       },
-      "title": "Node.js Maps"
+      "title": "Store contacts in a Go map",
+      "mustNotMatch": [],
+      "solution": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tphonebook := map[string]string{\"Mina\": \"555-0104\"}\n\tnumber, ok := phonebook[\"Mina\"]\n\tif ok {\n\t\tfmt.Println(number)\n\t}\n}"
     },
     {
       "id": "go-068-pointers",
