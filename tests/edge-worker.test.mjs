@@ -240,6 +240,20 @@ test('the configuration leaves the extension of a page alone', () => {
     'the extension is handled the way the asset store handles it by default');
 });
 
+test('the www name is moved to the address the site uses', () => {
+  const env = { ASSETS: fakeAssets(PAGES) };
+  return worker.default
+    .fetch(new Request('https://www.imon.com.bd/lab.html?x=1'), env, { waitUntil() {} })
+    .then(response => {
+      assert.equal(response.status, 301);
+      assert.equal(
+        response.headers.get('location'),
+        'https://imon.com.bd/lab.html?x=1',
+        'the path and the query are kept'
+      );
+    });
+});
+
 test('the deployment configuration names the assets binding and a date', () => {
   const config = readFileSync(join(root, 'wrangler.jsonc'), 'utf8');
   assert.ok(config.includes('"assets"'), 'the assets are bound');

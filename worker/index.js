@@ -294,6 +294,22 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    // The site has one address. The www name is a second name for the
+    // same pages, and a page that can be reached at two addresses is
+    // two pages as far as a search engine is concerned: it has to
+    // choose one, and the wrong choice splits the credit for the
+    // material between them.
+    //
+    // So www is moved to the address the site actually uses. The
+    // path and the query are kept, so a link to a specific exercise
+    // still lands on that exercise.
+    if (url.hostname === 'www.imon.com.bd') {
+      const canonical = new URL(url);
+      canonical.hostname = 'imon.com.bd';
+      canonical.protocol = 'https:';
+      return Response.redirect(canonical.toString(), 301);
+    }
+
     // The old addresses of the site. The lookup is on the path without
     // its trailing slash, so /exams and /exams/ are the same address
     // and only one of them can be the answer. The exams page is a
