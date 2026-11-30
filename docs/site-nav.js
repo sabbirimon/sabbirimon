@@ -68,5 +68,6 @@ export function initSiteNav(root = document) {
   // Start in the right state for the current width.
   if (!usesMenu()) close();
 
+  header.classList.add('has-nav-menu');
   return { close };
 }

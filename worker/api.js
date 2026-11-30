@@ -181,7 +181,7 @@ export async function handleScores(request, env) {
 
   if (request.method === 'GET') {
     const rows = await db
-      .prepare('select learner, score from daily_scores where day = ? order by score desc limit 10')
+      .prepare('select score from daily_scores where day = ? order by score desc limit 10')
       .bind(day)
       .all();
     return json({ day, leaderboard: rows.results ?? [] });
@@ -218,7 +218,7 @@ export async function handleScores(request, env) {
       .run();
 
     const rows = await db
-      .prepare('select learner, score from daily_scores where day = ? order by score desc limit 10')
+      .prepare('select score from daily_scores where day = ? order by score desc limit 10')
       .bind(day)
       .all();
 

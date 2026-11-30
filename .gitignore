@@ -32,3 +32,6 @@ docs/data/search-index.json
 # upstream before any of it is turned into a chapter module, and they
 # are fetched again each time the pipeline runs.
 docs/data/imported-chapters.json
+
+# Local Wrangler state and development bundles.
+.wrangler/

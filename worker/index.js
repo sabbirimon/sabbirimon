@@ -16,20 +16,8 @@
  *   - a small API surface under /api/, which keeps the learner's
  *     progress and the daily scores.
  *
- * The Worker runs on the free tier without cost.
- *
- * The assets themselves are free and unlimited — Cloudflare does not
- * count a request to a static asset against the request quota. But
- * `run_worker_first` is set to true, so the Worker runs before the
- * asset store is asked, and every request it handles does count
- * against the hundred thousand a day the free plan gives.
- *
- * That is the trade: the security headers and the per-path cache
- * policy are worth more than the requests they cost, and the site's
- * traffic is far below the limit. If it ever were not, the fix is to
- * set `run_worker_first` to a list of the paths that need the Worker
- * — `/api/*` and the redirects — and let the rest be served straight
- * from the asset store for free.
+ * Public scripts, styles, art, fonts and datasets bypass the Worker.
+ * Their response headers are configured in docs/_headers.
  */
 
 import {
@@ -76,31 +64,6 @@ const REDIRECTS = {
   '/ai': '/ai-lab.html',
   '/code': '/lab.html',
   '/catalog': '/courses.html'
-};
-
-/**
- * The pages that have a shorter address as well as their own.
- *
- * /courses and /courses.html are the same page. The asset store
- * prefers the short one and serves it, and the file name is what the
- * canonical link inside the page says, so both work and neither is
- * wrong.
- *
- * These are here because the Worker has to know which addresses have a
- * file behind them. A path that is not in either table and does not
- * match a file falls back to the site index, and for a path like /lab
- * that would be the wrong page: the lab is not the home page.
- */
-const PAGE_FILES = {
-  '/courses': '/courses.html',
-  '/lab': '/lab.html',
-  '/ai-lab': '/ai-lab.html',
-  '/credits': '/credits.html',
-  '/privacy': '/privacy.html',
-  '/sitemap': '/sitemap.html',
-  '/leaderboard': '/leaderboard.html',
-  '/progress': '/progress.html',
-  '/quests': '/quests.html'
 };
 
 /**
@@ -330,12 +293,12 @@ export default {
     // too high.
     const directory = DIRECTORY_PAGES[bare];
     if (directory && !url.pathname.endsWith('/')) {
-      return Response.redirect(new URL(directory, url), 301);
+      return Response.redirect(new URL(directory + url.search, url), 301);
     }
 
     const target = REDIRECTS[bare];
     if (target) {
-      return Response.redirect(new URL(target, url), 301);
+      return Response.redirect(new URL(target + url.search, url), 301);
     }
 
     // The API. This is the only path that always runs here.
@@ -354,31 +317,7 @@ export default {
       return handleApi(request, env, url);
     }
 
-    // A page that has a shorter address as well as its own. The short
-    // address is answered with the page itself, so the reader is not
-    // sent through a second request for a page they could have had on
-    // the first one. The canonical link inside the page still names
-    // the file, which is the address the search engines are told
-    // about.
-    const short = PAGE_FILES[bare];
-    if (short) {
-      const page = await env.ASSETS.fetch(new Request(new URL(short, url)));
-      if (page.ok) {
-        return withHeaders(page, url, request);
-      }
-    }
-
-    // Everything else is served from the asset store. The Worker only
-    // runs for the paths named in run_worker_first, so this branch is
-    // reached when the asset was not found and the Worker was woken
-    // up anyway, or when a future rule sends more paths here.
     const asset = await env.ASSETS.fetch(request);
-    if (asset.status === 404 && env.ASSETS) {
-      const fallback = await env.ASSETS.fetch(new Request(new URL('/index.html', url)));
-      if (fallback.ok) {
-        return withHeaders(fallback, url, new Request(request.url));
-      }
-    }
     return withHeaders(asset, url, request);
   }
 };
@@ -401,7 +340,7 @@ function withHeaders(response, url, request) {
   // The content of a page that is under a login must never be kept by
   // a shared cache, and neither must a response that depends on who
   // asked for it.
-  if (request && request.headers.get('Authorization')) {
+  if (response.status >= 400 || request?.headers.has('Authorization')) {
     headers.set('Cache-Control', 'private, no-store');
   }
 

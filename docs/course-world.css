@@ -237,3 +237,25 @@ body.catalog-page { --title-face: CoursePixel,monospace; font:400 1rem/1.55 Cour
 @media(forced-colors:active) {
   .valley-copy :is(h1,h2) span { -webkit-text-fill-color:CanvasText; -webkit-text-stroke:0; }
 }
+
+.catalog-page .track-directory {
+  margin-block: 1rem 1.5rem;
+  border-block: 1px solid #496476;
+}
+.track-directory > summary {
+  padding: .8rem .4rem;
+  color: #c4f1e5;
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.catalog-page .catalog-reset {
+  justify-self: start;
+  min-height: 44px;
+  padding: .45rem .85rem;
+  border: 1px solid #698798;
+  background: #192f3e;
+  color: #e1f6f0;
+  font: inherit;
+  cursor: pointer;
+}

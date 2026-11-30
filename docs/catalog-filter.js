@@ -14,6 +14,13 @@ for (const name of levels) level.add(new Option(name,name));
 levelLabel.append(level);
 field.closest('label').after(levelLabel);
 
+const reset = document.createElement('button');
+reset.type = 'reset';
+reset.textContent = 'Clear filters';
+reset.className = 'catalog-reset';
+reset.hidden = true;
+count.before(reset);
+
 function filter() {
   const terms = field.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if ((terms.length || level.value) && !searching) {
@@ -47,10 +54,17 @@ function filter() {
     course.hidden = !courseHits;
     total += courseHits;
   }
-  count.textContent = searching ? total + (total === 1 ? ' matching lesson' : ' matching lessons') : '';
+  reset.hidden = !searching;
+  count.textContent = searching
+    ? (total ? total + (total === 1 ? ' matching lesson' : ' matching lessons') : 'No matching lessons. Try another topic or level.')
+    : '';
 }
 
 field.form.addEventListener('submit', event => event.preventDefault());
+field.form.addEventListener('reset', () => {
+  // The browser restores the fields after dispatching the reset event.
+  queueMicrotask(() => { filter(); field.focus(); });
+});
 field.addEventListener('input', filter);
 level.addEventListener('change', filter);
 document.querySelector('nav[aria-label="Courses"]').addEventListener('click', event => {

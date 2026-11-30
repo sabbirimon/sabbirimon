@@ -106,12 +106,12 @@ jobs:
       - name: Check the edge is answering
         run: |
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' https://imon.com.bd/api/health || true)
-            if [ "$code" = "200" ]; then
-              echo "The edge is answering."
+            if curl --fail --silent --show-error --max-time 10 https://imon.com.bd/api/health |
+              jq -e '.ok == true and .edge == "cloudflare-worker" and .bindings.assets == true' >/dev/null; then
+              echo "The Worker and its asset binding are answering."
               exit 0
             fi
-            echo "Attempt $attempt: the edge answered $code. Waiting."
+            echo "Attempt $attempt: the Worker health response is unavailable. Waiting."
             sleep 10
           done
           echo "The edge did not answer the health check in time."

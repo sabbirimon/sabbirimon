@@ -76,3 +76,9 @@
 .topic-check button[data-outcome="retry"] { color:#ffe1c4;background:#593b2b;border-color:#e9ac84 }
 .topic-check p[role="status"]:empty { margin:0 }
 .topic-check a { color:#b2efdc }.course-question-bank { border-inline-start:3px solid #c3a3df;padding-inline-start:.8rem }
+
+/* Keep keyboard focus visible against the dark workbench and catalog. */
+:is(.lab-page, .catalog-page) :is(a, button, input, select, summary, textarea):focus-visible {
+  outline: 3px solid #ffdc8a;
+  outline-offset: 2px;
+}

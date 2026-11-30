@@ -267,3 +267,20 @@ test('the configuration does not carry the account identifier', () => {
   assert.ok(!/21db6392be35703ee4fcd03d180c24a5/.test(config), 'the account is not in the file');
   assert.ok(!/cc954229ed99c8b0a8cab23126e9601a/.test(config), 'the zone is not in the file');
 });
+
+test('missing assets keep their error status and are never cached', async () => {
+  const response = await worker.default.fetch(
+    new Request('https://imon.com.bd/missing.webp'),
+    { ASSETS: fakeAssets(PAGES) }
+  );
+  assert.equal(response.status, 404);
+  assert.match(response.headers.get('Cache-Control'), /no-store/);
+});
+
+test('legacy links preserve the selected lesson', async () => {
+  const response = await worker.default.fetch(
+    new Request('https://imon.com.bd/labs?exercise=demo'),
+    { ASSETS: fakeAssets(PAGES) }
+  );
+  assert.equal(new URL(response.headers.get('location')).search, '?exercise=demo');
+});

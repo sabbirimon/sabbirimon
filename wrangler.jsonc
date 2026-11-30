@@ -25,18 +25,10 @@
   "assets": {
     "directory": "docs",
     "binding": "ASSETS",
-    // A path that matches no file falls back to the site index, which
-    // is what the workbench wants when it asks for a route.
-    "not_found_handling": "single-page-application",
-    // Every request runs through the Worker, not just the API ones.
-    //
-    // It has to be this way round. A request that is answered by the
-    // asset store without waking the Worker comes back with
-    // Cloudflare's default headers and Cloudflare's default caching.
-    // The Worker is where the security headers are added and where
-    // the cache policy for each kind of file is decided, so a request
-    // that skips the Worker skips both.
-    "run_worker_first": true
+    "not_found_handling": "404-page",
+    // Page navigation and APIs use the Worker. Public resources use
+    // the static asset quota and receive the headers in docs/_headers.
+    "run_worker_first": ["/*", "!/art/*", "!/fonts/*", "!/data/*", "!/*.js", "!/*.css"]
   },
 
   "observability": {

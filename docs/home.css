@@ -98,3 +98,29 @@
   .world-home .achievement-card { display:block; }
   .world-home .achievement-level { margin-bottom:.75rem; }
 }
+
+/* Keep the links usable while the menu module is loading or unavailable. */
+@media (max-width: 900px) {
+  .world-home .site-header:not(.has-nav-menu) {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: .5rem;
+  }
+  .world-home .site-header:not(.has-nav-menu) .nav-toggle { display: none; }
+  .world-home .site-header:not(.has-nav-menu) nav {
+    position: static;
+    order: 1;
+    display: flex;
+    flex: 1 0 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    max-height: none;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    box-shadow: none;
+  }
+  .world-home .site-header:not(.has-nav-menu) nav a { padding-inline: .65rem; }
+  .world-home .site-header.is-nav-open nav a { min-height: 44px; }
+}

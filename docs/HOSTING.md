@@ -184,42 +184,19 @@ service worker keeps working because it is the same file.
 
 ## The free tier, honestly
 
-The whole thing fits on the free tier, with room to spare. The
-numbers below are the published limits.
+Page navigation, redirects and APIs run on the Worker. Scripts, styles,
+art, fonts and datasets are served directly by Cloudflare static assets.
+These public resources can be served on either hostname. Their security
+and cache headers live in `docs/_headers`.
 
-| What | The free tier gives | What this site uses |
-| --- | --- | --- |
-| Worker requests | 100,000 a day | Far less; a visitor makes a handful of requests |
-| Static asset requests | Free and unlimited | Every file under `docs/` |
-| Worker CPU | 10 ms a request | Single-digit milliseconds for the API routes |
-| Worker memory | 128 MB | A few MB |
-| KV | 100,000 reads and 1,000 writes a day | The cached catalog and the rate limit counters |
-| D1 | 5 GB, 10 databases | The progress and leaderboard tables |
-| R2 | 10 GB a month, **no egress fees** | The generated audio and the large exercise archives |
-| Durable Objects | Included, SQLite-backed | The multiplayer and the live labs |
+Static asset requests are free and unlimited. Workers Free allows
+100,000 Worker requests per day across the account. If that quota is
+exhausted, Worker routes can return 429 while direct assets still load.
+KV, D1 and R2 have separate usage limits. The repository configures
+routing and bindings. Check the account dashboard for the actual plan,
+metered storage, usage and charges.
 
-The request count is the one that matters, and it is the one to watch.
-`run_worker_first` is set to `true`, so the Worker runs before the
-asset store is asked and **every** request counts against the hundred
-thousand a day — including the ones for a file the asset store would
-have served for free.
-
-That is a deliberate trade. The Worker is where the security headers
-and the per-path cache policy are decided, and it is the only way those
-are applied to the static files rather than left to each file's own
-headers. The site's traffic is far below the limit, so the headers are
-worth more than the requests they cost.
-
-If the traffic ever grew past the limit, the fix is one line in
-`wrangler.jsonc`: set `run_worker_first` to a list of the paths that
-need the Worker — `/api/*` and the redirects — and the rest is served
-straight from the asset store for free. The trade is headers against
-requests, and it can be changed if the balance changes.
-
-Note that the free plan does not fall back to the asset store when the
-limit is reached. It answers **429 Too Many Requests**, so a site that
-outgrew the free tier would go dark rather than degrade. Watch the
-request count in the dashboard.
+[Cloudflare static asset billing](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/)
 
 ## If it turns out to be wrong
 

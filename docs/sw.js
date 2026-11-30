@@ -47,7 +47,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || !url.href.startsWith(SCOPE) || url.origin !== self.location.origin) return;
-  if(url.pathname.includes('/admin/')) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.includes('/admin/')) return;
   if(url.pathname.endsWith('/auth-callback.html') && url.search) return;
   event.respondWith((async () => {
     let response;

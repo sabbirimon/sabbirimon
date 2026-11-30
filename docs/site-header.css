@@ -180,7 +180,7 @@
 /* The folded menu ------------------------------------------------------ */
 
 @media (max-width: 900px) {
-  .nav-toggle {
+  .has-nav-menu .nav-toggle {
     display: inline-flex;
   }
 

@@ -4,6 +4,7 @@ import {allExercises,addImportedExercises} from '../docs/lab.js';
 import {toExercises,TRACK_CURRICULUM,firstSentence} from '../docs/lab-curriculum.js';
 
 import {scenarios} from '../docs/systems-models.js';
+import {progressKey} from '../docs/progress-store.js';
 import {TRACKS} from '../docs/lab-tracks.js';
 
 const docs=new URL('../docs/',import.meta.url);
@@ -82,8 +83,10 @@ const html=`<!doctype html>
   <button type="button" class="valley-motion" data-cover-motion hidden>Pause animation</button>
 </div>
 <div class="catalog-heading" id="catalog" tabindex="-1"><h2>Course catalog</h2><p>${courses.length} learning tracks · ${count} hands-on exercises</p></div>
-<nav class="course-track-links" aria-label="Courses">${courses.map(c=>`<a href="#${c.id}">${escape(c.title)}</a>`).join('')}</nav>
 <form role="search" class="course-find"><label>Search lessons <input type="search" id="find-lesson" placeholder="Topic, lesson or chapter"></label><output id="find-count" aria-live="polite"></output></form>
+<details class="track-directory"><summary>Browse all ${courses.length} tracks</summary>
+<nav class="course-track-links" aria-label="Courses">${courses.map(c=>`<a href="#${c.id}">${escape(c.title)}</a>`).join('')}</nav>
+</details>
 <div class="catalog-list">${courses.map(courseSection).join('\n')}</div><section class="catalog-resources"><h2>Open practice materials</h2><p>Try the <a href="ai-lab.html?exercise=exercism-leapyear-leap">Python practice studio</a> or <a href="lab.html?exercise=mdn-spending-caption">HTML table workshop</a>. Each includes worked answers and checks in your browser. See how your results compare on the <a href="leaderboard.html">practice leaderboard</a>.</p><p>Python cases adapted from Exercism (<a href="data/exercism-license.txt">MIT license</a>). Table examples adapted from MDN Learning Area (<a href="data/mdn-license.txt">CC0</a>).</p></section></main><nav class="site-utilities" aria-label="Site information"><a href="sitemap.html">Site map</a><a href="quests.html">Quest journal</a><a href="privacy.html">Privacy policy</a><a href="credits.html">Source credits</a><button type="button" data-open-privacy>Cookie settings</button></nav></body></html>
 `;
 for(const [path,content] of [['courses.html',html],['data/course-index.json',JSON.stringify({language:'en',exerciseCount:count,courses},null,2)+'\n']]){
@@ -94,11 +97,10 @@ for(const [path,content] of [['courses.html',html],['data/course-index.json',JSO
 }
 const boardUrl=new URL('learning-board.sql',import.meta.url);
 const board=fs.readFileSync(boardUrl,'utf8');
-const keys={code:'imon-lab-progress-v1',ai:'imon-ai-lab-v1',circuits:'imon-circuits-v1',systems:'imon-systems-v1'};
 const groups=courses.map(course=>{
   if(course.exercises.some(e=>!/^[a-z0-9_-]+$/i.test(e.id)))throw Error('Invalid exercise ID');
   const ids=course.exercises.map(e=>e.id).join(' ');
-  return "select '"+keys[course.id]+"', unnest(string_to_array('"+ids+"',' '))";
+  return "select '"+progressKey(course.id)+"', unnest(string_to_array('"+ids+"',' '))";
 });
 const registry='-- BEGIN EXERCISE IDS\ndelete from public.learning_exercises;\ninsert into public.learning_exercises(track,exercise)\n'+groups.join('\nunion all\n')+';\n-- END EXERCISE IDS';
 const nextBoard=board.replace(/-- BEGIN EXERCISE IDS[\s\S]*?-- END EXERCISE IDS/,registry);

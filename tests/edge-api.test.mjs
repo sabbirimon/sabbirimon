@@ -156,13 +156,14 @@ test('a score is kept as the best of the day, not the last', async () => {
 });
 
 test('the leaderboard is the best ten scores of the day', async () => {
-  const db = fakeDb({ results: [{ learner: 'a', score: 90 }] });
+  const db = fakeDb({ results: [{ score: 90 }] });
   const response = await api.handleScores(request('/api/scores?day=2026-11-29'), {
     COURSE_DB: db
   });
   const body = await response.json();
   assert.equal(body.day, '2026-11-29');
-  assert.equal(body.leaderboard.length, 1);
+  assert.deepEqual(body.leaderboard, [{ score: 90 }]);
+  assert.match(db.prepared[0].sql, /^select score from daily_scores/);
   assert.ok(db.prepared[0].sql.includes('order by score desc'), 'the best score is first');
   assert.ok(db.prepared[0].sql.includes('limit 10'), 'only ten are asked for');
 });
