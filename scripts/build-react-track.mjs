@@ -20,17 +20,22 @@ const exercises = [
   exercise({
     id: 'react-01-render-a-component', title: 'Render a component', chapter: C + 'Components', language: L, xp: 15,
     brief: 'A React component is a function that returns JSX. Write a function called `Welcome` that takes no arguments and returns a `<h1>` element holding the text "Hello React".',
-    words: ['function', 'Welcome', 'return'], shapes: ['function\\s+Welcome\\s*\\(', 'return\\s*\\(\\s*<h1']
+    labels: {"function\\s+Welcome\\s*\\(\\s*\\)": "Declare Welcome with no parameters", "return[ \\t]*(?:\\(\\s*)?<h1>\\s*Hello React\\s*</h1>": "Return an h1 containing Hello React"},
+    solution: "function Welcome() {\n  return <h1>Hello React</h1>;\n}",
+    words: ['function', 'Welcome', 'return'], shapes: ["function\\s+Welcome\\s*\\(\\s*\\)", "return[ \\t]*(?:\\(\\s*)?<h1>\\s*Hello React\\s*</h1>"]
   }),
   exercise({
     id: 'react-02-build-a-parent-and-child', title: 'Build a parent and a child', chapter: C + 'Components', language: L, xp: 20,
     brief: 'A parent component places another component inside it. Write a function called `Parent` that returns a `<div>` containing a `<Child />` element, and a function called `Child` that returns a `<span>` with the text "Hi".',
+    solution: "function Child() {\n  return <span>Hi</span>;\n}\nfunction Parent() {\n  return <div><Child /></div>;\n}",
     words: ['Parent', 'Child'], shapes: ['function\\s+Parent\\s*\\(', 'function\\s+Child\\s*\\(', '<Child\\s*/>']
   }),
   exercise({
     id: 'react-03-render-a-fragment', title: 'Wrap without a DOM node', chapter: C + 'JSX', language: L, xp: 20,
     brief: 'A fragment lets a component return more than one element with no extra tag. Write a function called `Pair` that returns a fragment with a `<h2>` and a `<p>` inside it.',
-    words: ['Pair', 'Fragment'], shapes: ['function\\s+Pair\\s*\\(', '<>']
+    labels: {"function\\s+Pair\\s*\\(": "Declare the Pair component", "<(?:>|(?:React\\.)?Fragment\\s*>)": "Group the elements in a fragment", "<h2\\b": "Include an h2 heading", "<p\\b": "Include a paragraph"},
+    solution: "function Pair() {\n  return <><h2>Practice</h2><p>Try this exercise.</p></>;\n}",
+    words: ["Pair"], shapes: ["function\\s+Pair\\s*\\(", "<(?:>|(?:React\\.)?Fragment\\s*>)", "<h2\\b", "<p\\b"]
   }),
   /* -- props -------------------------------------------------------- */
   exercise({

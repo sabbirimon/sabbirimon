@@ -132,7 +132,7 @@ export const LANGUAGE_RULES = {
  * repeated in a comment, never counts as the answer the learner wrote.
  */
 export function stripComments(source, language) {
-  const rules = LANGUAGE_RULES[language];
+  const rules = LANGUAGE_RULES[language === 'tsx' ? 'react' : language];
   let text = String(source || '');
   if (!rules) return text;
   if (rules.block) {

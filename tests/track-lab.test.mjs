@@ -186,3 +186,36 @@ test('a track with no file of its own falls back to the shared files', async () 
   await loadTrackCurriculum('code', fetchImpl);
   assert.ok(asked.includes('./data/lab-curriculum.json'));
 });
+
+test('TypeScript reference answers satisfy all 36 lesson checkers', () => {
+  const exercises = toExercises(read('lab-track-typescript.json'));
+  assert.ok(exercises.length >= 36);
+  for (const exercise of exercises) {
+    assert.ok(exercise.solution, exercise.id);
+    assert.equal(exercise.check({js: exercise.solution}).ok, true, exercise.id);
+  }
+});
+
+test('introductory grading distinguishes the requested output from near misses', () => {
+  const cases = [
+    ['react', 'react-01-render-a-component',
+      'function Welcome() { return <h1>Hello React</h1>; }',
+      'function Welcome() { return (<h1>Goodbye</h1>); }'],
+    ['react', 'react-03-render-a-fragment',
+      'function Pair() { return <><h2>Hello</h2><p>Welcome</p></>; }',
+      'function Pair() { return <><p>Welcome</p></>; }'],
+    ['typescript', 'ts-09-optional-property',
+      'interface Profile { username: string; nickname?: string; }',
+      'interface Profile { username: string; nickname: string; }'],
+    ['typescript', 'ts-04-const-declaration',
+      'const PI: number = 3.14159;', 'const PI: number = 3.14;'],
+    ['typescript', 'ts-02-string-annotation',
+      'const greeting: string = "Hello, TypeScript";', 'let greeting: string = "Hello";']
+  ];
+  for (const [track, id, correct, incorrect] of cases) {
+    const exercise = toExercises(read('lab-track-' + track + '.json')).find(item => item.id === id);
+    assert.ok(exercise.check({js: correct}).ok, id);
+    assert.equal(exercise.check({js: '// ' + correct}).ok, false, id);
+    assert.equal(exercise.check({js: incorrect}).ok, false, id);
+  }
+});

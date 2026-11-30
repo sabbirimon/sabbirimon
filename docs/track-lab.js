@@ -41,6 +41,7 @@ const EXERCISE_FILES = {
   python: 'solution.py',
   typescript: 'solution.ts',
   ts: 'solution.ts',
+  tsx: 'solution.tsx',
   js: 'solution.js',
   node: 'solution.js',
   php: 'solution.php',
@@ -501,7 +502,7 @@ export async function initTrackLab(root = document, options = {}) {
       }));
       terminal = buildGhosttyWindow(editor, {
         title: 'Ghostty',
-        fileName: track?.editor || 'solution.js',
+        fileName: fileFor(current, track),
         files: sections.length ? sections : [track?.editor || 'solution.js'],
         currentSection: current?.chapter || '',
         prompt: '',
@@ -520,7 +521,6 @@ export async function initTrackLab(root = document, options = {}) {
       editor.setAttribute('spellcheck', 'false');
       editor.addEventListener('input', () => {
         paintTerminal();
-        saveDraft();
       });
       editor.addEventListener('scroll', () => terminal?.sync());
       paintTerminal();
@@ -690,6 +690,7 @@ export async function initTrackLab(root = document, options = {}) {
       }
     }
     if (title) title.textContent = exercise.title;
+    brief?.parentElement?.querySelector('.worked-answer')?.remove();
     if (brief) brief.textContent = exercise.brief;
     setCredit(exercise);
     drawSyllabus?.(exercise.chapter);
@@ -708,8 +709,7 @@ export async function initTrackLab(root = document, options = {}) {
       goal: chapterGoal?.(exercise.chapter) || '',
       objective: objectiveLabel(trackId, exercise.id)
     });
-    checklistPanel?.show();
-    refreshChecklist();
+
     // The console is the history of this exercise, so it starts empty
     // when the exercise changes.
     consolePanel?.clear();
@@ -719,6 +719,7 @@ export async function initTrackLab(root = document, options = {}) {
     const locked = access && !chapterOpen(exercise.chapter);
     root$?.body?.classList.toggle('course-locked', Boolean(locked));
     if (locked) {
+      checklistPanel?.hide();
       if (kicker) kicker.textContent = 'Members only';
       if (title) title.textContent = exercise.chapter;
       if (brief) brief.textContent = '';
@@ -737,6 +738,16 @@ export async function initTrackLab(root = document, options = {}) {
     }
 
     showLock(null);
+    if (brief && exercise.solution) {
+      const details = document.createElement('details');
+      details.className = 'worked-answer';
+      const summary = document.createElement('summary');
+      summary.textContent = 'View a worked answer';
+      const code = document.createElement('pre');
+      code.textContent = exercise.solution;
+      details.append(summary, code);
+      brief.after(details);
+    }
     // The tab and the editor label name the file the learner is
     // writing, which follows the language of the exercise.
     const file = fileFor(exercise, track);
@@ -780,6 +791,8 @@ export async function initTrackLab(root = document, options = {}) {
       terminal?.paint(editor.value);
     }
     if (output) output.textContent = '';
+    checklistPanel?.show();
+    refreshChecklist();
     learn?.render?.(exercise.chapter);
     // A reader who came from a search or a chapter link is here for the
     // material, so the study panel is opened for them rather than left
@@ -923,7 +936,7 @@ export async function initTrackLab(root = document, options = {}) {
       return;
     }
     const detail = buildTrackFeedback(source, result, {
-      file: track?.editor || 'solution.js',
+      file: fileFor(state.exercise, track),
       language: state.exercise?.language || 'python'
     });
     if (detail) feedback?.show?.(detail);
@@ -972,6 +985,7 @@ export async function initTrackLab(root = document, options = {}) {
    */
   let checklistTimer = null;
   editor?.addEventListener('input', () => {
+    saveDraft();
     if (checklistTimer) clearTimeout(checklistTimer);
     checklistTimer = setTimeout(() => {
       refreshChecklist();

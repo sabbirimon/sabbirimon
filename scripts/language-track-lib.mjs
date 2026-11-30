@@ -47,7 +47,7 @@ const COMMENTS = {
  * The says map gives each rule a name that is shown to the learner, so
  * the feedback says what is missing rather than just that something is.
  */
-export function exercise({ id, title, chapter, language, brief, words = [], shapes = [], avoid = [], values = [], calls = [], requirements = [], xp = 20 }) {
+export function exercise({ id, title, chapter, language, brief, solution, labels = {}, words = [], shapes = [], avoid = [], values = [], calls = [], requirements = [], xp = 20 }) {
   const comment = COMMENTS[language] || COMMENTS.js;
 
   const mustContain = [];
@@ -81,6 +81,7 @@ export function exercise({ id, title, chapter, language, brief, words = [], shap
     title,
     xp,
     brief,
+    ...(solution ? { solution } : {}),
     starter: { html: '', css: '', js: starter },
     mustContain,
     mustMatch,
@@ -88,7 +89,7 @@ export function exercise({ id, title, chapter, language, brief, words = [], shap
     requirements,
     values,
     calls,
-    says
+    says: { ...says, ...labels }
   };
 }
 

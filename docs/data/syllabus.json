@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "totals": {
     "courses": 27,
     "modules": 87,
@@ -68,7 +68,7 @@
               "goal": "Meet the three languages a web page is built from, and write your first elements.",
               "outcome": "You can write a small page from scratch and understand every line of it.",
               "exam": "Your code is read as text and checked for the elements or properties the exercise names. Press Run to see the result, then Check answer to have it marked.",
-              "blocks": 2,
+              "blocks": 14,
               "exercises": 3,
               "exerciseIds": [
                 "html-first-tag",
@@ -81,7 +81,7 @@
               "goal": "Learn to decide how a page looks, one CSS rule at a time.",
               "outcome": "You can change the colour, the spacing and the box around any part of a page.",
               "exam": "The checker looks for the property the exercise asks for and for the selector it should sit on.",
-              "blocks": 2,
+              "blocks": 20,
               "exercises": 3,
               "exerciseIds": [
                 "css-colour",
@@ -501,7 +501,7 @@
               "goal": "Put everything together on a page of your own design.",
               "outcome": "You can build a whole page to a brief, which is what the job actually is.",
               "exam": "The checker confirms the required elements and properties are present. Layout, colour and wording are yours to decide.",
-              "blocks": 2,
+              "blocks": 12,
               "exercises": 12,
               "exerciseIds": [
                 "cx-challenge-for-rent",
@@ -530,7 +530,7 @@
               "goal": "Check what you know about the words JavaScript uses. Twenty-five questions, one topic at a time, and an answer that explains itself when you get it wrong.",
               "outcome": "You know what the words mean, so the code in the rest of the course stops looking like a wall of symbols.",
               "exam": "You pick one of four answers. A wrong answer shows you the right one and the reason, and you can try again. You earn XP the first time you get a question right.",
-              "blocks": 3,
+              "blocks": 27,
               "exercises": 25,
               "exerciseIds": [
                 "js-quiz-01",
@@ -612,7 +612,7 @@
               "goal": "Turn a small problem into a Python function and test it on several inputs.",
               "outcome": "You can trace a failing case, revise a function, and explain why it handles the edge cases.",
               "exam": "Check answer runs your function against the exercise’s local cases. A mismatch shows the input and expected value. Read the hint or reveal the worked answer to compare approaches.",
-              "blocks": 2,
+              "blocks": 12,
               "exercises": 12,
               "exerciseIds": [
                 "exercism-twofer-two-fer",
@@ -873,7 +873,7 @@
               "goal": "The loop that takes a model from a notebook to a service.",
               "outcome": "You can take a model from a notebook to a service somebody else can call.",
               "exam": "Name the five stages of the MLOps loop, write a FastAPI endpoint that serves a prediction and say what has to be recorded for a run to be repeatable.",
-              "blocks": 5,
+              "blocks": 36,
               "exercises": 63,
               "exerciseIds": [
                 "mlops-001-fastapi-fundamentals-building-and-valida",
@@ -976,7 +976,7 @@
               "goal": "Package a model and its training into containers.",
               "outcome": "You can package a model so that it runs the same way on every machine.",
               "exam": "Write a multi-stage Dockerfile that trains a model and serves it, and say what the exit code of a container tells you.",
-              "blocks": 4,
+              "blocks": 19,
               "exercises": 16,
               "exerciseIds": [
                 "mlops-037-understanding-docker-architecture-in-ml-",
@@ -1017,7 +1017,7 @@
               "goal": "Release a new model without taking the service down.",
               "outcome": "You can release a new model version with no downtime and roll it back in seconds.",
               "exam": "Name the four deployment strategies, say what the cost of blue-green is and describe how you would step a canary up.",
-              "blocks": 4,
+              "blocks": 10,
               "exercises": 7,
               "exerciseIds": [
                 "mlops-089-instant-model-rollback-with-nginx-blue-g",
@@ -1034,7 +1034,7 @@
               "goal": "Track what you ran and keep the models you liked.",
               "outcome": "You can look up any run you have ever done and roll a model back by changing its stage.",
               "exam": "Log a run with a parameter, a metric and an artifact, and say what the model registry is for.",
-              "blocks": 4,
+              "blocks": 10,
               "exercises": 8,
               "exerciseIds": [
                 "mlops-096-mlflow-fundamentals",
@@ -1124,7 +1124,7 @@
               "goal": "Watch, version and evaluate an application built on a language model.",
               "outcome": "You can watch a language model application, tell whether a change made it better and say why an answer was wrong.",
               "exam": "Say why a language model output cannot be unit tested, name the three kinds of evaluation and describe what a trace holds.",
-              "blocks": 5,
+              "blocks": 16,
               "exercises": 21,
               "exerciseIds": [
                 "llmops-001-introduction-to-llm-observability-with-l",
@@ -1155,7 +1155,7 @@
               "goal": "Build with a large language model and put it in a real workflow.",
               "outcome": "You can build an application on a large language model and put it inside a real workflow.",
               "exam": "Make a call with the SDK, define a tool with an input schema and say where a model belongs in an incident and where it does not.",
-              "blocks": 5,
+              "blocks": 23,
               "exercises": 36,
               "exerciseIds": [
                 "claude-001-introduction",
@@ -1227,7 +1227,7 @@
               "goal": "Build an agent loop and put several agents together.",
               "outcome": "You can build an agent that uses tools, and you know where the boundaries of an agent belong.",
               "exam": "Write the agent loop, name the coordinator pattern and explain why a rule that must never be broken belongs in a hook rather than a prompt.",
-              "blocks": 5,
+              "blocks": 23,
               "exercises": 14,
               "exerciseIds": [
                 "claudearch-001-building-your-first-agent-with-the-claud",
@@ -1258,7 +1258,7 @@
               "goal": "Use the coding agent in a way that a team can repeat.",
               "outcome": "You can set the coding agent up so a whole team gets the same behaviour from it.",
               "exam": "Write a project slash command, say what belongs in the context file, and describe what a hook is for.",
-              "blocks": 4,
+              "blocks": 21,
               "exercises": 12,
               "exerciseIds": [
                 "claudecode-001-mastering-claude-code-slash-commands-ses",
@@ -1868,7 +1868,7 @@
               "goal": "Put ports in the right VLAN, keep the tree stable and learn where frames go.",
               "outcome": "You can read a running-config on a switch and say what each line does.",
               "exam": "Explain the difference between an access port and a trunk port, say how spanning tree blocks a loop, and describe how a switch learns MAC addresses.",
-              "blocks": 5,
+              "blocks": 19,
               "exercises": 22,
               "exerciseIds": [
                 "ccna-switching-01-vlan-range",
@@ -3004,7 +3004,7 @@
               "goal": "Use npm, the module system and the packages you depend on.",
               "outcome": "You can add a dependency, run the project and build it the same way on another machine.",
               "exam": "Say what node_modules holds, what the lock file is for, and what the caret in a version range allows.",
-              "blocks": 6,
+              "blocks": 64,
               "exercises": 138,
               "exerciseIds": [
                 "node-003-accepts",
@@ -3232,7 +3232,7 @@
               "goal": "Write Go, from the goroutine and the struct to a service that runs.",
               "outcome": "You can write Go with its own conventions and build a binary that runs anywhere.",
               "exam": "Write a Go program that reads a file, handles the error and serves it over HTTP, and say how a goroutine and a channel work together.",
-              "blocks": 6,
+              "blocks": 48,
               "exercises": 68,
               "exerciseIds": [
                 "go-001-containers-are-just-processes",
@@ -3947,7 +3947,7 @@
               "goal": "Package a service and run it the same way everywhere.",
               "outcome": "You can package a service as an image and run it anywhere the same way.",
               "exam": "Build an image from a Dockerfile, run it with a port mapping, and say what the difference is between an image and a container.",
-              "blocks": 5,
+              "blocks": 29,
               "exercises": 34,
               "exerciseIds": [
                 "containerd-001-containers-processes-under-the-hood",
@@ -3991,7 +3991,7 @@
               "goal": "Go past the first run: networking, storage and debugging.",
               "outcome": "You can build an image that is small and debuggable, and wire several containers together.",
               "exam": "Put two containers on a user-defined network and find one by name, inspect the image history, and say what a health check is for.",
-              "blocks": 6,
+              "blocks": 33,
               "exercises": 16,
               "exerciseIds": [
                 "dockerold-001-filtering-docker-images-with-filter-flag",
@@ -4017,7 +4017,7 @@
               "goal": "Use Docker for the job it does well: running the same thing everywhere.",
               "outcome": "You can run a whole stack of containers from one file and know how they find each other.",
               "exam": "Write a compose file with a database and an application, name the host the application uses to reach the database, and say why `latest` is a bad tag.",
-              "blocks": 5,
+              "blocks": 17,
               "exercises": 12,
               "exerciseIds": [
                 "dockerold-014-deploying-a-monitored-nginx-web-server-u",
@@ -4046,7 +4046,7 @@
               "goal": "Run containers at scale and let the cluster do the work.",
               "outcome": "You can put a service into a cluster and change it without taking it down.",
               "exam": "Write a deployment and a service that point at each other, roll a new version out and read the status of the rollout.",
-              "blocks": 5,
+              "blocks": 47,
               "exercises": 112,
               "exerciseIds": [
                 "k8s-001-passing-environment-variables-to-pods-in",
@@ -4168,7 +4168,7 @@
               "goal": "Understand what an orchestrator actually does.",
               "outcome": "You know what an orchestrator is for and why the declarative style is the one that won.",
               "exam": "Name the four jobs an orchestrator does, say what a control loop is and how Compose differs from Kubernetes.",
-              "blocks": 4,
+              "blocks": 14,
               "exercises": 5,
               "exerciseIds": [
                 "nomad-001-setting-up-nomad-with-ui-on-ubuntu",
@@ -4183,7 +4183,7 @@
               "goal": "Write the environment down instead of clicking it into existence.",
               "outcome": "You can describe an environment as code and apply it without clicking.",
               "exam": "Write a Terraform resource, say what the four commands do and why the state file must not be committed.",
-              "blocks": 5,
+              "blocks": 24,
               "exercises": 37,
               "exerciseIds": [
                 "terraform-001-updating-and-destroying-infrastructure-u",
@@ -4230,7 +4230,7 @@
               "goal": "Keep credentials out of the code and out of the images.",
               "outcome": "You know where a credential belongs and how to change one without leaving the old one working.",
               "exam": "Create a Kubernetes secret without putting the value in the repository, and say what base64 is and is not.",
-              "blocks": 4,
+              "blocks": 18,
               "exercises": 4,
               "exerciseIds": [
                 "vault-001-introduction-to-hashicorp-vault-installa",
@@ -4244,7 +4244,7 @@
               "goal": "Make the machine do the same thing every time.",
               "outcome": "You can describe the state of a machine and let the tool make it so, repeatedly and safely.",
               "exam": "Write an Ansible play with two tasks, say what idempotent means and why a timer is better than a cron entry.",
-              "blocks": 5,
+              "blocks": 23,
               "exercises": 14,
               "exerciseIds": [
                 "ansible-001-getting-started-with-ansible",
@@ -4268,7 +4268,7 @@
               "goal": "Get the code from a commit to a running service, the same way every time.",
               "outcome": "You can describe how a change reaches production and how you undo it when it goes wrong.",
               "exam": "Name the four stages of a pipeline, say what should be built once and promoted, and describe how a rollback works.",
-              "blocks": 5,
+              "blocks": 25,
               "exercises": 26,
               "exerciseIds": [
                 "argocd-001-automating-kubernetes-application-deploy",
@@ -4304,7 +4304,7 @@
               "goal": "The free-form exercises, kept as they were.",
               "outcome": "You can take a brief on your own terms and finish it.",
               "exam": "Produce the thing the brief asks for, and make sure it actually runs.",
-              "blocks": 5,
+              "blocks": 18,
               "exercises": 21,
               "exerciseIds": [
                 "hackathon-001-deploying-10-ec2-instances-with-pulumi-o",
@@ -4335,7 +4335,7 @@
               "goal": "The first group of free-form exercises.",
               "outcome": "You can work through a sequence of exercises that build on each other.",
               "exam": "Work through the group in order and leave the environment in a working state.",
-              "blocks": 5,
+              "blocks": 15,
               "exercises": 10,
               "exerciseIds": [
                 "pukucli-006-mastering-slash-commands-session-workflo",
@@ -4376,7 +4376,7 @@
               "goal": "Give a workload its settings without rebuilding the image.",
               "outcome": "You can change how a workload behaves without rebuilding the image, and keep the credentials out of it.",
               "exam": "Create a ConfigMap and a Secret, mount one of them into a pod, and say what the difference is between a request and a limit.",
-              "blocks": 4,
+              "blocks": 20,
               "exercises": 7,
               "exerciseIds": [
                 "k8scloud-001-passing-environment-variables-to-pods-in",
@@ -4393,7 +4393,7 @@
               "goal": "Organise a cluster and keep the teams apart inside it.",
               "outcome": "You can organise a cluster so that the teams in it cannot get in each other's way.",
               "exam": "Create a namespace, label the objects in it and write a role that lets a service account read them.",
-              "blocks": 4,
+              "blocks": 18,
               "exercises": 5,
               "exerciseIds": [
                 "k8scloud-008-introduction-to-labels-and-selectors",
@@ -4408,7 +4408,7 @@
               "goal": "Decide which machine each workload runs on, and why.",
               "outcome": "You can say where a workload should run and how to keep it spread across the cluster.",
               "exam": "Read the node a pod landed on, write a node selector and a toleration, and say what a taint does.",
-              "blocks": 4,
+              "blocks": 15,
               "exercises": 1,
               "exerciseIds": [
                 "k8scloud-013-nodeselector-in-kubernetes-for-pod-sched"
@@ -4419,7 +4419,7 @@
               "goal": "Know the objects a workload is made of and how they come and go.",
               "outcome": "You know the objects a workload is made of and can tell a failing pod from a failing application.",
               "exam": "Say what a Deployment owns, describe the pod phases and explain what each of the three probes is for.",
-              "blocks": 5,
+              "blocks": 31,
               "exercises": 11,
               "exerciseIds": [
                 "k8scloud-014-creating-and-executing-commands-in-a-kub",
@@ -4453,7 +4453,7 @@
               "goal": "Keep a running system healthy and be ready when it is not.",
               "outcome": "You can tell whether a service is healthy and know what to do when it is not.",
               "exam": "Name the four golden signals, write a runbook for one alert and say why a backup is not proven until it is restored.",
-              "blocks": 4,
+              "blocks": 16,
               "exercises": 4,
               "exerciseIds": [
                 "ops-001-measure-the-four-golden-signals",
@@ -4467,7 +4467,7 @@
               "goal": "Snapshot a container that has gone wrong, before you replace it.",
               "outcome": "You can keep the evidence of a failure instead of deleting it with the pod.",
               "exam": "Save the state of a broken container before you replace it, and say what the previous log is for.",
-              "blocks": 5,
+              "blocks": 17,
               "exercises": 1,
               "exerciseIds": [
                 "criu-001-docker-container-checkpoint-restore"
@@ -4478,7 +4478,7 @@
               "goal": "Let the pods talk to each other, and to the outside, correctly.",
               "outcome": "You can wire the services in a cluster together and keep the traffic that should not be there out.",
               "exam": "Name the four service types, write an ingress rule and write a network policy that only lets one pod talk to another.",
-              "blocks": 5,
+              "blocks": 33,
               "exercises": 23,
               "exerciseIds": [
                 "vxlan-001-multi-host-container-networking-with-vxl",
@@ -4511,7 +4511,7 @@
               "goal": "See what the running system is doing, from outside it.",
               "outcome": "You can tell that something is wrong, find out why and follow the request that caused it.",
               "exam": "Name the three signals, write a query for the error rate and say what joins a log line to a trace.",
-              "blocks": 4,
+              "blocks": 19,
               "exercises": 14,
               "exerciseIds": [
                 "observability-007-grafana-labs",
@@ -4535,7 +4535,7 @@
               "goal": "Collect metrics and query them with PromQL.",
               "outcome": "You can collect metrics from a service and ask it questions with PromQL.",
               "exam": "Name the three metric types, write a PromQL query for the request rate and write an alerting rule.",
-              "blocks": 4,
+              "blocks": 18,
               "exercises": 20,
               "exerciseIds": [
                 "observability-027-prometheus-authentication-setup-and-conf",
@@ -4565,7 +4565,7 @@
               "goal": "Collect and search logs without indexing every line.",
               "outcome": "You can collect logs from a cluster and search them without paying to index every line.",
               "exam": "Explain why Loki indexes the labels and not the text, and write a LogQL query that finds the error lines.",
-              "blocks": 4,
+              "blocks": 14,
               "exercises": 4,
               "exerciseIds": [
                 "observability-018-server-log-collection-using-grafana-loki",
@@ -4579,7 +4579,7 @@
               "goal": "Get the logs of every service in one place.",
               "outcome": "You can collect the logs of a whole system and follow one request across it.",
               "exam": "Say how the logs get from a container to the central store, and explain why the request identifier is the most valuable field.",
-              "blocks": 4,
+              "blocks": 15,
               "exercises": 5,
               "exerciseIds": [
                 "observability-001-loki-single-binary-deployment",
@@ -4594,7 +4594,7 @@
               "goal": "Keep the dashboards in version control with the code.",
               "outcome": "You can keep the dashboards with the code and restore them when Grafana is rebuilt.",
               "exam": "Say why a dashboard belongs in version control, write a provisioning file and say what the uid is for.",
-              "blocks": 4,
+              "blocks": 14,
               "exercises": 1,
               "exerciseIds": [
                 "observability-006-grafana-git-sync"
@@ -4605,7 +4605,7 @@
               "goal": "See what the cluster and the workloads in it are doing.",
               "outcome": "You can put a cluster dashboard together and read the state of the cluster from it.",
               "exam": "Name four Kubernetes metrics worth watching, show how a pod is annotated for scraping and say what a recording rule is for.",
-              "blocks": 4,
+              "blocks": 15,
               "exercises": 2,
               "exerciseIds": [
                 "observability-016-k3s-cluster-monitoring-with-prometheus-a",
@@ -4617,7 +4617,7 @@
               "goal": "Follow one request through every service it touches.",
               "outcome": "You can instrument a service and follow one request through the whole system.",
               "exam": "Say what a span is, write the OpenTelemetry code that creates one and describe how a trace is found from a log line.",
-              "blocks": 4,
+              "blocks": 17,
               "exercises": 1,
               "exerciseIds": [
                 "observability-047-distributed-tracing-on-k3s-with-grafana-"
@@ -4628,7 +4628,7 @@
               "goal": "Use a cloud without being surprised by the bill or locked in.",
               "outcome": "You can use a cloud and know what you are being charged for and what would cost you to leave.",
               "exam": "Name the three services in each of the three clouds, say where the line between the cloud and you falls and name the three things that make up a bill.",
-              "blocks": 5,
+              "blocks": 31,
               "exercises": 42,
               "exerciseIds": [
                 "awseks-001-creating-an-eks-cluster-and-node-group-u",
@@ -4815,7 +4815,7 @@
               "goal": "Store and move the data the service needs.",
               "outcome": "You can pick the right store, index it and change its schema without breaking the running service.",
               "exam": "Name four kinds of data store, write a composite index and explain why a migration has to be backwards compatible first.",
-              "blocks": 5,
+              "blocks": 33,
               "exercises": 51,
               "exerciseIds": [
                 "redis-001-redis-cluster-deployment-on-aws",
@@ -4876,7 +4876,7 @@
               "goal": "Design the service around the model.",
               "outcome": "You can start a design from numbers rather than from a diagram.",
               "exam": "Given a number of users, work out the peak requests per second and the machines they need, and say what makes a service stateless.",
-              "blocks": 5,
+              "blocks": 24,
               "exercises": 22,
               "exerciseIds": [
                 "sysdesignaws-001-building-a-distributed-task-processing-s",
@@ -4908,7 +4908,7 @@
               "goal": "Know the vocabulary a design conversation uses.",
               "outcome": "You can join a design conversation and use its words correctly.",
               "exam": "Say what latency and throughput are, work out how much downtime three nives allows and name the six parts of a typical design.",
-              "blocks": 4,
+              "blocks": 15,
               "exercises": 5,
               "exerciseIds": [
                 "sysdesign-012-abstraction-in-system-design",
@@ -4923,7 +4923,7 @@
               "goal": "Work through the design problems that come up again and again.",
               "outcome": "You can start a familiar design problem with the right shape rather than from nothing.",
               "exam": "Describe the design for a URL shortener and for a rate limiter, and say which of the two rate limiting approaches you would use.",
-              "blocks": 5,
+              "blocks": 16,
               "exercises": 3,
               "exerciseIds": [
                 "sysdesign-009-building-a-kafka-like-message-broker-in-",
@@ -4954,7 +4954,7 @@
               "goal": "The free-form Docker exercises.",
               "outcome": "You can containerise a service so that it starts the same way on any machine.",
               "exam": "Write a Dockerfile and a compose file that start the service from nothing, and say how you made the image smaller.",
-              "blocks": 5,
+              "blocks": 14,
               "exercises": 1,
               "exerciseIds": [
                 "custom-001-a-deeper-look-into-node-js-docker-images"
@@ -4965,7 +4965,7 @@
               "goal": "The free-form Kubernetes exercises.",
               "outcome": "You can take a service into Kubernetes and keep it running through a bad release.",
               "exam": "Deploy a service to a cluster with health checks and a rolling strategy, and say what each one is for.",
-              "blocks": 5,
+              "blocks": 16,
               "exercises": 2,
               "exerciseIds": [
                 "custom-002-nginx-log-monitoring-with-sidecar-contai",
@@ -6654,7 +6654,7 @@
               "goal": "Move around a machine from the command line and understand where you are.",
               "outcome": "You can move around a machine, find files, read the documentation and get back out of a directory you did not mean to enter.",
               "exam": "From the command line: find your current directory, list the files including the hidden ones with their permissions, and read the manual page for one command you use every day.",
-              "blocks": 7,
+              "blocks": 20,
               "exercises": 33,
               "exerciseIds": [
                 "linux-001-mastering-linux-file-system-navigation",
@@ -6821,7 +6821,7 @@
               "goal": "Combine small commands, handle text, and write a script that does the work.",
               "outcome": "You can join commands together, work on text, and write a script that does a job on its own.",
               "exam": "Write a script that takes a log file and a word, and prints how many lines of the log contain that word. Use a pipe and `grep -c` inside the script, and make it executable.",
-              "blocks": 7,
+              "blocks": 21,
               "exercises": 23,
               "exerciseIds": [
                 "bash-001-aws-vpc-infrastructure-creation-using-ba",

@@ -12,25 +12,16 @@
  *   2. feeds a partial answer — the first command only — and expects
  *      the checker to say no.
  *
- * The entry passed to the checker is the exercise itself, the way the
- * site passes it. The language rule is merged into it, because the
- * rule only carries the syntax and the exercise carries the rules.
+ * Use the same exercise adapter as the workbench.
  */
 
 import fs from 'node:fs';
+import { toExercise } from '../docs/lab-curriculum.js';
 
 const files = [
   'docs/data/lab-track-devops.json',
   'docs/data/lab-track-sql.json'
 ];
-
-const checker = fs.readFileSync('docs/lab-checker.js', 'utf8');
-const module = await import(
-  'data:text/javascript;base64,' + Buffer.from(checker).toString('base64')
-);
-
-const rules = module.LANGUAGE_RULES;
-const make = module.makeLanguageChecker;
 
 let failed = 0;
 let checked = 0;
@@ -41,14 +32,7 @@ for (const file of files) {
     if (!/^(awsnet|metadatasync)-/.test(entry.id)) continue;
     checked += 1;
 
-    const rule = rules[entry.language];
-    if (!rule) {
-      console.log(entry.id + ' :: no checker for ' + entry.language);
-      failed += 1;
-      continue;
-    }
-
-    const check = make({ ...rule, ...entry });
+    const { check } = toExercise(entry);
     const commands = entry.commands || [];
 
     // The whole answer has to pass.
@@ -73,3 +57,4 @@ for (const file of files) {
 }
 
 console.log((checked - failed) + ' of ' + checked + ' console-lab exercises pass their own checker');
+if (failed) process.exitCode = 1;

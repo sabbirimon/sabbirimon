@@ -32,7 +32,7 @@
         "docker\\s+compose\\s+version": "the command that does the task",
         "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+-y\\s+python3-venv": "the command that does the task"
       },
-      "title": "Introduction to LLM observability with l"
+      "title": "Introduction to LLM Observability with Langfuse"
     },
     {
       "id": "llmops-002-langfuse-prompt-management-and-cost-hand",
@@ -65,7 +65,7 @@
         "sudo\\s+apt\\s+install\\s+-y\\s+python3-venv": "the command that does the task",
         "python3\\s+-m\\s+venv\\s+venv": "the command that does the task"
       },
-      "title": "Langfuse prompt management and cost hand"
+      "title": "Langfuse Prompt Management and Cost Handling"
     },
     {
       "id": "llmops-003-llm-evaluation-methods-with-langfuse",
@@ -131,7 +131,7 @@
         "cd\\s+llm-evaluation": "the command that does the task",
         "python3\\s+-m\\s+venv\\s+venv": "the command that does the task"
       },
-      "title": "Langfuse Experiments: Building and Evaluating"
+      "title": "Langfuse Experiments: Building and Evaluating LLM Applications"
     },
     {
       "id": "llmops-005-introduction-to-rag-and-document-loaders",

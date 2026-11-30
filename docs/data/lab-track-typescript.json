@@ -31,7 +31,8 @@
         "total": "the word total",
         "number": "the word number",
         "let\\s+total\\s*:\\s*number\\s*=\\s*42": "the code that does the task"
-      }
+      },
+      "solution": "let total: number = 42;"
     },
     {
       "id": "ts-02-string-annotation",
@@ -46,23 +47,22 @@
         "js": "// Annotate a string\n// Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
-        "let",
         "greeting",
         "string"
       ],
       "mustMatch": [
-        "let\\s+greeting\\s*:\\s*string\\s*="
+        "(?:let|const)\\s+greeting\\s*:\\s*string\\s*=\\s*(['\"`])Hello, TypeScript\\1"
       ],
       "mustNotMatch": [],
       "requirements": [],
       "values": [],
       "calls": [],
       "says": {
-        "let": "the word let",
         "greeting": "the word greeting",
         "string": "the word string",
-        "let\\s+greeting\\s*:\\s*string\\s*=": "the code that does the task"
-      }
+        "(?:let|const)\\s+greeting\\s*:\\s*string\\s*=\\s*(['\"`])Hello, TypeScript\\1": "Assign the greeting “Hello, TypeScript” with a string annotation"
+      },
+      "solution": "let greeting: string = \"Hello, TypeScript\";"
     },
     {
       "id": "ts-03-boolean-annotation",
@@ -91,7 +91,8 @@
         "isReady": "the word isReady",
         "boolean": "the word boolean",
         "let\\s+isReady\\s*:\\s*boolean\\s*=\\s*true": "the code that does the task"
-      }
+      },
+      "solution": "let isReady: boolean = true;"
     },
     {
       "id": "ts-04-const-declaration",
@@ -111,7 +112,7 @@
         "number"
       ],
       "mustMatch": [
-        "const\\s+PI\\s*:\\s*number\\s*=\\s*3\\.14"
+        "const\\s+PI\\s*:\\s*number\\s*=\\s*3\\.14159(?![\\w.])"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -121,8 +122,9 @@
         "const": "the word const",
         "PI": "the word PI",
         "number": "the word number",
-        "const\\s+PI\\s*:\\s*number\\s*=\\s*3\\.14": "the code that does the task"
-      }
+        "const\\s+PI\\s*:\\s*number\\s*=\\s*3\\.14159(?![\\w.])": "Set PI to 3.14159 with a number annotation"
+      },
+      "solution": "const PI: number = 3.14159;"
     },
     {
       "id": "ts-05-infer-a-type",
@@ -152,7 +154,8 @@
         "count": "the word count",
         "let\\s+count\\s*=\\s*10": "the code that does the task",
         "count\\s*:\\s*number": "a pattern the answer must not use"
-      }
+      },
+      "solution": "let count = 10;"
     },
     {
       "id": "ts-06-union-type",
@@ -183,7 +186,8 @@
         "string": "the word string",
         "number": "the word number",
         "id\\s*:\\s*string\\s*\\|\\s*number": "the code that does the task"
-      }
+      },
+      "solution": "let id: string | number = \"abc\";"
     },
     {
       "id": "ts-07-type-alias",
@@ -214,7 +218,8 @@
         "Id": "the word Id",
         "number": "the word number",
         "type\\s+Id\\s*=\\s*string\\s*\\|\\s*number": "the code that does the task"
-      }
+      },
+      "solution": "type Id = string | number;\nlet userId: Id = 7;"
     },
     {
       "id": "ts-08-interface",
@@ -251,7 +256,8 @@
         "age": "the word age",
         "number": "the word number",
         "interface\\s+User\\s*\\{": "the code that does the task"
-      }
+      },
+      "solution": "interface User {\n  name: string;\n  age: number;\n}"
     },
     {
       "id": "ts-09-optional-property",
@@ -272,7 +278,8 @@
         "nickname"
       ],
       "mustMatch": [
-        "nickname\\??\\s*:\\s*string"
+        "username\\s*:\\s*string\\b",
+        "nickname\\s*\\?\\s*:\\s*string\\b"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -283,8 +290,10 @@
         "Profile": "the word Profile",
         "username": "the word username",
         "nickname": "the word nickname",
-        "nickname\\??\\s*:\\s*string": "the code that does the task"
-      }
+        "username\\s*:\\s*string\\b": "Declare username as a required string",
+        "nickname\\s*\\?\\s*:\\s*string\\b": "Mark nickname as an optional string"
+      },
+      "solution": "interface Profile {\n  username: string;\n  nickname?: string;\n}"
     },
     {
       "id": "ts-10-readonly-property",
@@ -317,7 +326,8 @@
         "readonly": "the word readonly",
         "version": "the word version",
         "readonly\\s+version\\s*:\\s*string": "the code that does the task"
-      }
+      },
+      "solution": "interface Config {\n  readonly version: string;\n}"
     },
     {
       "id": "ts-11-generic-function",
@@ -348,7 +358,8 @@
         "first": "the word first",
         "T": "the word T",
         "function\\s+first\\s*<\\s*T\\s*>\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "function first<T>(items: T[]): T | undefined {\n  return items[0];\n}"
     },
     {
       "id": "ts-12-generic-constraint",
@@ -381,7 +392,8 @@
         "extends": "the word extends",
         "string": "the word string",
         "<\\s*T\\s+extends\\s+string\\s*>": "the code that does the task"
-      }
+      },
+      "solution": "function longest<T extends string>(items: T[]): T | undefined {\n  return items.reduce<T | undefined>((best, item) =>\n    best === undefined || item.length > best.length ? item : best, undefined);\n}"
     },
     {
       "id": "ts-13-enum",
@@ -418,7 +430,8 @@
         "Left": "the word Left",
         "Right": "the word Right",
         "enum\\s+Direction\\s*\\{": "the code that does the task"
-      }
+      },
+      "solution": "enum Direction { Up, Down, Left, Right }"
     },
     {
       "id": "ts-14-type-guard",
@@ -449,7 +462,8 @@
         "isString": "the word isString",
         "boolean": "the word boolean",
         "typeof\\s+\\w+\\s*===\\s*['\"]string['\"]": "the code that does the task"
-      }
+      },
+      "solution": "function isString(value: unknown): boolean {\n  return typeof value === \"string\";\n}"
     },
     {
       "id": "ts-15-type-assertion",
@@ -478,7 +492,8 @@
         "value": "the word value",
         "unknown": "the word unknown",
         "as\\s+unknown": "the code that does the task"
-      }
+      },
+      "solution": "const value = \"42\" as unknown;"
     },
     {
       "id": "ts-16-class-with-types",
@@ -515,7 +530,8 @@
         "owner": "the word owner",
         "string": "the word string",
         "class\\s+Account\\s*\\{": "the code that does the task"
-      }
+      },
+      "solution": "class Account {\n  balance: number = 0;\n  owner: string = \"\";\n}"
     },
     {
       "id": "ts-17-constructor-and-methods",
@@ -550,7 +566,8 @@
         "increment": "the word increment",
         "number": "the word number",
         "constructor\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "class Counter {\n  constructor(private count: number) {}\n  increment(): number {\n    return ++this.count;\n  }\n}"
     },
     {
       "id": "ts-18-access-modifiers",
@@ -589,7 +606,8 @@
         "owner": "the word owner",
         "private\\s+balance": "the code that does the task",
         "public\\s+owner": "the code that does the task"
-      }
+      },
+      "solution": "class Wallet {\n  constructor(private balance: number, public owner: string) {}\n}"
     },
     {
       "id": "ts-19-implements-interface",
@@ -628,7 +646,8 @@
         "area": "the word area",
         "number": "the word number",
         "class\\s+Square\\s+implements\\s+Shape": "the code that does the task"
-      }
+      },
+      "solution": "interface Shape { area(): number; }\nclass Square implements Shape {\n  constructor(private side: number) {}\n  area(): number { return this.side * this.side; }\n}"
     },
     {
       "id": "ts-20-abstract-class",
@@ -663,7 +682,8 @@
         "start": "the word start",
         "string": "the word string",
         "abstract\\s+class\\s+Vehicle": "the code that does the task"
-      }
+      },
+      "solution": "abstract class Vehicle {\n  abstract start(): string;\n}"
     },
     {
       "id": "ts-21-function-typing",
@@ -696,7 +716,8 @@
         "number": "the word number",
         "string": "the word string",
         "\\(.*number.*\\)\\s*=>\\s*string": "the code that does the task"
-      }
+      },
+      "solution": "type Formatter = (value: number) => string;\nconst format: Formatter = value => String(value);"
     },
     {
       "id": "ts-22-optional-parameter",
@@ -729,7 +750,8 @@
         "greeting": "the word greeting",
         "string": "the word string",
         "greeting\\?\\s*:\\s*string": "the code that does the task"
-      }
+      },
+      "solution": "function greet(name: string, greeting?: string): string {\n  return (greeting ?? \"Hello\") + \", \" + name;\n}"
     },
     {
       "id": "ts-23-rest-parameter",
@@ -749,7 +771,7 @@
         "number"
       ],
       "mustMatch": [
-        "\\.\\.\\w+\\s*:\\s*number\\[\\]"
+        "\\.\\.\\.\\s*\\w+\\s*:\\s*number\\[\\]"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -759,8 +781,9 @@
         "function": "the word function",
         "sum": "the word sum",
         "number": "the word number",
-        "\\.\\.\\w+\\s*:\\s*number\\[\\]": "the code that does the task"
-      }
+        "\\.\\.\\.\\s*\\w+\\s*:\\s*number\\[\\]": "Use a rest parameter containing numbers"
+      },
+      "solution": "function sum(...values: number[]): number {\n  return values.reduce((total, value) => total + value, 0);\n}"
     },
     {
       "id": "ts-24-overloaded-signatures",
@@ -793,7 +816,8 @@
         "string": "the word string",
         "number": "the word number",
         "function\\s+parse\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "function parse(value: string): number;\nfunction parse(value: number): string;\nfunction parse(value: string | number): number | string {\n  return typeof value === \"string\" ? Number(value) : String(value);\n}"
     },
     {
       "id": "ts-25-namespace",
@@ -826,7 +850,8 @@
         "VERSION": "the word VERSION",
         "string": "the word string",
         "namespace\\s+Utils": "the code that does the task"
-      }
+      },
+      "solution": "namespace Utils {\n  export const VERSION: string = \"1.0\";\n}"
     },
     {
       "id": "ts-26-module-export",
@@ -859,7 +884,8 @@
         "add": "the word add",
         "number": "the word number",
         "export\\s+(function|const|let)\\s+add": "the code that does the task"
-      }
+      },
+      "solution": "export function add(left: number, right: number): number {\n  return left + right;\n}"
     },
     {
       "id": "ts-27-default-export",
@@ -892,7 +918,8 @@
         "class": "the word class",
         "ApiClient": "the word ApiClient",
         "export\\s+default": "the code that does the task"
-      }
+      },
+      "solution": "export default class ApiClient {}"
     },
     {
       "id": "ts-28-declaration-file",
@@ -931,7 +958,8 @@
         "url": "the word url",
         "string": "the word string",
         "declare\\s+module": "the code that does the task"
-      }
+      },
+      "solution": "declare module \"express\" {\n  interface Request { url: string; }\n}"
     },
     {
       "id": "ts-29-narrowing-with-in",
@@ -962,7 +990,8 @@
         "hasName": "the word hasName",
         "name": "the word name",
         "in\\s+\\w+": "the code that does the task"
-      }
+      },
+      "solution": "function hasName(value: unknown): boolean {\n  return typeof value === \"object\" && value !== null && \"name\" in value;\n}"
     },
     {
       "id": "ts-30-keyof-and-indexed-access",
@@ -982,8 +1011,8 @@
         "UserName"
       ],
       "mustMatch": [
-        "keyof\\s+User",
-        "User\\s*\\[s*['\"]name['\"]\\s*\\]"
+        "keyof\\s+User\\b",
+        "User\\s*\\[\\s*['\"]name['\"]\\s*\\]"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -993,9 +1022,10 @@
         "keyof": "the word keyof",
         "UserKeys": "the word UserKeys",
         "UserName": "the word UserName",
-        "keyof\\s+User": "the code that does the task",
-        "User\\s*\\[s*['\"]name['\"]\\s*\\]": "the code that does the task"
-      }
+        "keyof\\s+User\\b": "Get the keys of User",
+        "User\\s*\\[\\s*['\"]name['\"]\\s*\\]": "Look up the name property type"
+      },
+      "solution": "interface User { name: string; }\ntype UserKeys = keyof User;\ntype UserName = User[\"name\"];"
     },
     {
       "id": "ts-31-mapped-type",
@@ -1014,7 +1044,7 @@
         "readonly"
       ],
       "mustMatch": [
-        "\\{\\s*\\[\\s*K\\s+in\\s+keyof"
+        "readonly\\s*\\[\\s*\\w+\\s+in\\s+keyof\\s+User\\s*\\]"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1023,8 +1053,9 @@
       "says": {
         "ReadonlyUser": "the word ReadonlyUser",
         "readonly": "the word readonly",
-        "\\{\\s*\\[\\s*K\\s+in\\s+keyof": "the code that does the task"
-      }
+        "readonly\\s*\\[\\s*\\w+\\s+in\\s+keyof\\s+User\\s*\\]": "Mark every mapped property of User as readonly"
+      },
+      "solution": "interface User { name: string; }\ntype ReadonlyUser = { readonly [K in keyof User]: User[K] };"
     },
     {
       "id": "ts-32-conditional-type",
@@ -1055,7 +1086,8 @@
         "true": "the word true",
         "false": "the word false",
         "extends\\s+string\\s*\\?": "the code that does the task"
-      }
+      },
+      "solution": "type IsString<T> = T extends string ? true : false;"
     },
     {
       "id": "ts-33-async-function",
@@ -1090,7 +1122,8 @@
         "Promise": "the word Promise",
         "User": "the word User",
         "async\\s+function\\s+loadUser": "the code that does the task"
-      }
+      },
+      "solution": "interface User { id: string; }\nasync function loadUser(id: string): Promise<User> {\n  return { id };\n}"
     },
     {
       "id": "ts-34-await-a-promise",
@@ -1121,7 +1154,8 @@
         "getAll": "the word getAll",
         "await": "the word await",
         "await\\s+\\w+": "the code that does the task"
-      }
+      },
+      "solution": "interface User { id: string; }\nasync function getAll(pending: Promise<User[]>): Promise<User[]> {\n  const users = await pending;\n  return users;\n}"
     },
     {
       "id": "ts-35-promise-all",
@@ -1152,7 +1186,8 @@
         "all": "the word all",
         "loadAll": "the word loadAll",
         "Promise\\.all": "the code that does the task"
-      }
+      },
+      "solution": "function loadAll<T>(pending: Promise<T>[]): Promise<T[]> {\n  return Promise.all(pending);\n}"
     },
     {
       "id": "ts-36-try-catch-types",
@@ -1183,7 +1218,8 @@
         "catch": "the word catch",
         "unknown": "the word unknown",
         "catch\\s*\\(\\s*\\w+\\s*:\\s*unknown\\s*\\)": "the code that does the task"
-      }
+      },
+      "solution": "function safeParse(text: string): unknown {\n  try {\n    return JSON.parse(text);\n  } catch (error: unknown) {\n    return error instanceof Error ? error.message : \"Invalid JSON\";\n  }\n}"
     }
   ]
 }

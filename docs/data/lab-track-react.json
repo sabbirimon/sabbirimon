@@ -20,8 +20,8 @@
         "return"
       ],
       "mustMatch": [
-        "function\\s+Welcome\\s*\\(",
-        "return\\s*\\(\\s*<h1"
+        "function\\s+Welcome\\s*\\(\\s*\\)",
+        "return[ \\t]*(?:\\(\\s*)?<h1>\\s*Hello React\\s*</h1>"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -31,9 +31,10 @@
         "function": "the word function",
         "Welcome": "the word Welcome",
         "return": "the word return",
-        "function\\s+Welcome\\s*\\(": "the code that does the task",
-        "return\\s*\\(\\s*<h1": "the code that does the task"
-      }
+        "function\\s+Welcome\\s*\\(\\s*\\)": "Declare Welcome with no parameters",
+        "return[ \\t]*(?:\\(\\s*)?<h1>\\s*Hello React\\s*</h1>": "Return an h1 containing Hello React"
+      },
+      "solution": "function Welcome() {\n  return <h1>Hello React</h1>;\n}"
     },
     {
       "id": "react-02-build-a-parent-and-child",
@@ -66,7 +67,8 @@
         "function\\s+Parent\\s*\\(": "the code that does the task",
         "function\\s+Child\\s*\\(": "the code that does the task",
         "<Child\\s*/>": "the code that does the task"
-      }
+      },
+      "solution": "function Child() {\n  return <span>Hi</span>;\n}\nfunction Parent() {\n  return <div><Child /></div>;\n}"
     },
     {
       "id": "react-03-render-a-fragment",
@@ -81,23 +83,26 @@
         "js": "// Wrap without a DOM node\n// Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
-        "Pair",
-        "Fragment"
+        "Pair"
       ],
       "mustMatch": [
         "function\\s+Pair\\s*\\(",
-        "<>"
+        "<(?:>|(?:React\\.)?Fragment\\s*>)",
+        "<h2\\b",
+        "<p\\b"
       ],
       "mustNotMatch": [],
       "requirements": [],
       "values": [],
       "calls": [],
       "says": {
-        "Pair": "the word Pair",
-        "Fragment": "the word Fragment",
-        "function\\s+Pair\\s*\\(": "the code that does the task",
-        "<>": "the code that does the task"
-      }
+        "function\\s+Pair\\s*\\(": "Declare the Pair component",
+        "<(?:>|(?:React\\.)?Fragment\\s*>)": "Group the elements in a fragment",
+        "<h2\\b": "Include an h2 heading",
+        "<p\\b": "Include a paragraph",
+        "Pair": "the word Pair"
+      },
+      "solution": "function Pair() {\n  return <><h2>Practice</h2><p>Try this exercise.</p></>;\n}"
     },
     {
       "id": "react-04-send-values-with-props",

@@ -82,3 +82,25 @@
   outline: 3px solid #ffdc8a;
   outline-offset: 2px;
 }
+
+.lab-brief .worked-answer {
+  margin-block: 1rem;
+  border-inline-start: 3px solid #82cdb6;
+  background: #152638;
+  color: #e4f3fa;
+  padding-inline: .85rem;
+}
+.worked-answer summary {
+  cursor: pointer;
+  padding-block: .75rem;
+  font-weight: 700;
+}
+.worked-answer pre {
+  max-width: 100%;
+  overflow: auto;
+  margin: 0;
+  padding-block: .4rem 1rem;
+  font: .95rem/1.55 ui-monospace, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

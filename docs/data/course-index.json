@@ -3246,7 +3246,7 @@
       "exercises": [
         {
           "id": "llmops-001-introduction-to-llm-observability-with-l",
-          "title": "Introduction to LLM observability with l",
+          "title": "Introduction to LLM Observability with Langfuse",
           "chapter": "LLMOps",
           "brief": "This hands on lab introduces you to the world of observability of LLM Applications with Langfuse, where an engineer can continuously monitor, trace, and debug problems not only while building but also using it in real time.",
           "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
@@ -3255,7 +3255,7 @@
         },
         {
           "id": "llmops-002-langfuse-prompt-management-and-cost-hand",
-          "title": "Langfuse prompt management and cost hand",
+          "title": "Langfuse Prompt Management and Cost Handling",
           "chapter": "LLMOps",
           "brief": "This lab teaches prompt management for Large Language Models (LLMs) using Langfuse. You will learn how to create, version, test, and optimize prompts in production systems.",
           "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
@@ -3273,7 +3273,7 @@
         },
         {
           "id": "llmops-004-langfuse-experiments-building-and-evalua",
-          "title": "Langfuse Experiments: Building and Evaluating",
+          "title": "Langfuse Experiments: Building and Evaluating LLM Applications",
           "chapter": "LLMOps",
           "brief": "This lab teaches how to use Langfuse's experiment framework to systematically test and evaluate LLM applications. You will create datasets, run controlled experiments with scoring, and version your evaluation data for reproducible testing.",
           "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
