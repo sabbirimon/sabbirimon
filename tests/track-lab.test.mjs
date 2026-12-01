@@ -261,3 +261,21 @@ test('the first Java and Kotlin lessons reject the wrong greeting', () => {
   assert.equal(kotlin.check({js: 'val greeting = "Hello, Java"'}).ok, false);
   assert.equal(kotlin.check({js: '// ' + kotlin.solution}).ok, false);
 });
+
+test('Python beginner worked answers run through their checkers', () => {
+  const lessons = toExercises(read('lab-track-python.json'));
+  for (const lesson of lessons.filter(item => /^py-(0[1-9]|[1-4][0-9]|50)-/.test(item.id))) {
+    assert.ok(lesson.solution, lesson.id);
+    assert.ok(lesson.check({js: lesson.solution}).ok, lesson.id);
+    assert.equal(lesson.check({js: '# ' + lesson.solution.replaceAll('\n', '\n# ')}).ok, false, lesson.id);
+  }
+});
+
+test('Python comparison and loop-else exercises accept the requested logic', () => {
+  const lessons = toExercises(read('lab-track-python.json'));
+  const comparison = lessons.find(lesson => lesson.id === 'py-12-comparison');
+  const loop = lessons.find(lesson => lesson.id === 'py-20-loop-else');
+  assert.ok(comparison.check({js: 'age = 18\nprint(age >= 18)'}).ok);
+  assert.ok(loop.check({js: "for i in range(1, 6):\n    print(i)\nelse:\n    print('done')"}).ok);
+  assert.equal(loop.check({js: 'for i in range(1, 6):\n    print(i)'}).ok, false);
+});

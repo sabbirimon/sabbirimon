@@ -193,7 +193,8 @@
         "print": "the word print",
         "Hello World": "the word Hello World",
         "print\\s*\\(\\s*[\"']Hello World[\"']": "the code that does the task"
-      }
+      },
+      "solution": "print('Hello World')"
     },
     {
       "id": "py-02-variables",
@@ -222,7 +223,8 @@
         "name": "the word name",
         "print": "the word print",
         "name\\s*=\\s*[\"']Hello[\"']": "the code that does the task"
-      }
+      },
+      "solution": "name = 'Hello'\nprint(name)"
     },
     {
       "id": "py-03-numbers",
@@ -249,7 +251,8 @@
       "says": {
         "print": "the word print",
         "10\\s*\\+\\s*5": "the code that does the task"
-      }
+      },
+      "solution": "print(10 + 5)"
     },
     {
       "id": "py-04-float",
@@ -278,7 +281,8 @@
         "price": "the word price",
         "print": "the word print",
         "price\\s*=\\s*2\\.5": "the code that does the task"
-      }
+      },
+      "solution": "price = 2.5\nprint(price)"
     },
     {
       "id": "py-05-multiple-assignment",
@@ -307,7 +311,8 @@
         "x": "the word x",
         "y": "the word y",
         "x\\s*,\\s*y\\s*=\\s*1\\s*,\\s*2": "the code that does the task"
-      }
+      },
+      "solution": "x, y = 1, 2"
     },
     {
       "id": "py-06-strings",
@@ -340,7 +345,8 @@
         "print": "the word print",
         "language\\s*=\\s*[\"']Python[\"']": "the code that does the task",
         "len\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "language = 'Python'\nprint(len(language))"
     },
     {
       "id": "py-07-string-index",
@@ -369,7 +375,8 @@
         "word": "the word word",
         "print": "the word print",
         "word\\s*\\[\\s*0\\s*\\]": "the code that does the task"
-      }
+      },
+      "solution": "word = 'Python'\nprint(word[0])"
     },
     {
       "id": "py-08-string-slice",
@@ -398,7 +405,8 @@
         "word": "the word word",
         "print": "the word print",
         "word\\s*\\[\\s*0\\s*:\\s*3\\s*\\]": "the code that does the task"
-      }
+      },
+      "solution": "word = 'Python'\nprint(word[0:3])"
     },
     {
       "id": "py-09-string-methods",
@@ -429,7 +437,8 @@
         "upper": "the word upper",
         "print": "the word print",
         "word\\.upper\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "word = 'python'\nprint(word.upper())"
     },
     {
       "id": "py-10-fstring",
@@ -456,7 +465,8 @@
       "says": {
         "name": "the word name",
         "f[\"'][^\"']*\\{name\\}[^\"']*[\"']": "the code that does the task"
-      }
+      },
+      "solution": "name = 'Sara'\nprint(f'Hello, {name}')"
     },
     {
       "id": "py-11-boolean",
@@ -487,7 +497,8 @@
         "True": "the word True",
         "print": "the word print",
         "is_ready\\s*=\\s*True": "the code that does the task"
-      }
+      },
+      "solution": "is_ready = True\nprint(is_ready)"
     },
     {
       "id": "py-12-comparison",
@@ -502,8 +513,7 @@
         "js": "# Compare two values\n// Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
-        "age",
-        "True"
+        "age"
       ],
       "mustMatch": [
         "age\\s*>=\\s*18"
@@ -514,9 +524,9 @@
       "calls": [],
       "says": {
         "age": "the word age",
-        "True": "the word True",
         "age\\s*>=\\s*18": "the code that does the task"
-      }
+      },
+      "solution": "age = 18\nprint(age >= 18)"
     },
     {
       "id": "py-13-if-statement",
@@ -547,7 +557,8 @@
         "age": "the word age",
         "Adult": "the word Adult",
         "if\\s+\\w+\\s*>=\\s*18": "the code that does the task"
-      }
+      },
+      "solution": "age = 18\nif age >= 18:\n    print('Adult')"
     },
     {
       "id": "py-14-elif",
@@ -576,7 +587,8 @@
         "if": "the word if",
         "elif": "the word elif",
         "elif\\s+\\w+": "the code that does the task"
-      }
+      },
+      "solution": "age = 15\nif age < 13:\n    print('Child')\nelif age < 18:\n    print('Teen')"
     },
     {
       "id": "py-15-else",
@@ -609,7 +621,8 @@
         "else": "the word else",
         "Adult": "the word Adult",
         "else\\s*:": "the code that does the task"
-      }
+      },
+      "solution": "age = 20\nif age < 13:\n    print('Child')\nelif age < 18:\n    print('Teen')\nelse:\n    print('Adult')"
     },
     {
       "id": "py-16-ternary",
@@ -640,7 +653,8 @@
         "yes": "the word yes",
         "no": "the word no",
         "[\"']yes[\"']\\s+if\\s+.*%\\s*2\\s*==\\s*0\\s+else\\s+[\"']no[\"']": "the code that does the task"
-      }
+      },
+      "solution": "n = 4\nresult = 'yes' if n % 2 == 0 else 'no'\nprint(result)"
     },
     {
       "id": "py-17-while-loop",
@@ -669,7 +683,8 @@
         "while": "the word while",
         "i": "the word i",
         "while\\s+\\w+\\s*<\\s*": "the code that does the task"
-      }
+      },
+      "solution": "i = 1\nwhile i < 6:\n    print(i)\n    i += 1"
     },
     {
       "id": "py-18-for-loop",
@@ -700,7 +715,8 @@
         "range": "the word range",
         "print": "the word print",
         "for\\s+\\w+\\s+in\\s+range\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "for number in range(1, 6):\n    print(number)"
     },
     {
       "id": "py-19-range",
@@ -731,7 +747,8 @@
         "range": "the word range",
         "print": "the word print",
         "for\\s+\\w+\\s+in\\s+range\\s*\\(\\s*1\\s*,\\s*6\\s*\\)": "the code that does the task"
-      }
+      },
+      "solution": "for number in range(1, 6):\n    print(number)"
     },
     {
       "id": "py-20-loop-else",
@@ -752,7 +769,7 @@
         "done"
       ],
       "mustMatch": [
-        "for\\s+.*:\\s*\\n(?:\\s+.*\\n)*?\\s+else\\s*:"
+        "for\\s+\\w+\\s+in\\s+range\\s*\\(\\s*1\\s*,\\s*6\\s*\\)\\s*:\\s*\\n(?:[ \\t]+[^\\n]+\\n)+else\\s*:"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -764,7 +781,8 @@
         "else": "the word else",
         "done": "the word done",
         "for\\s+.*:\\s*\\n(?:\\s+.*\\n)*?\\s+else\\s*:": "the code that does the task"
-      }
+      },
+      "solution": "for number in range(1, 6):\n    print(number)\nelse:\n    print('done')"
     },
     {
       "id": "py-21-list",
@@ -793,7 +811,8 @@
         "fruits": "the word fruits",
         "print": "the word print",
         "fruits\\s*=\\s*\\[": "the code that does the task"
-      }
+      },
+      "solution": "fruits = ['apple', 'pear', 'plum']\nprint(fruits)"
     },
     {
       "id": "py-22-list-index",
@@ -822,7 +841,8 @@
         "fruits": "the word fruits",
         "print": "the word print",
         "fruits\\s*\\[\\s*0\\s*\\]": "the code that does the task"
-      }
+      },
+      "solution": "fruits = ['apple', 'pear', 'plum']\nprint(fruits[0])"
     },
     {
       "id": "py-23-list-slice",
@@ -851,7 +871,8 @@
         "numbers": "the word numbers",
         "print": "the word print",
         "numbers\\s*\\[\\s*:\\s*2\\s*\\]": "the code that does the task"
-      }
+      },
+      "solution": "numbers = [1, 2, 3, 4, 5]\nprint(numbers[:2])"
     },
     {
       "id": "py-24-list-methods",
@@ -882,7 +903,8 @@
         "len": "the word len",
         "print": "the word print",
         "len\\s*\\(\\s*numbers\\s*\\)": "the code that does the task"
-      }
+      },
+      "solution": "numbers = [3, 1, 2]\nprint(len(numbers))"
     },
     {
       "id": "py-25-list-append",
@@ -911,7 +933,8 @@
         "fruits": "the word fruits",
         "append": "the word append",
         "fruits\\.append\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "fruits = ['apple']\nfruits.append('pear')"
     },
     {
       "id": "py-26-list-comprehension",
@@ -938,7 +961,8 @@
       "says": {
         "squares": "the word squares",
         "\\[[^\\]]*for\\s+\\w+\\s+in\\s+range\\s*\\([^\\]]*\\]": "the code that does the task"
-      }
+      },
+      "solution": "squares = [number * number for number in range(5)]"
     },
     {
       "id": "py-27-dictionary",
@@ -973,7 +997,8 @@
         "age": "the word age",
         "person\\s*=\\s*\\{": "the code that does the task",
         "[\"']name[\"']\\s*:": "the code that does the task"
-      }
+      },
+      "solution": "person = {'name': 'Sara', 'age': 30}"
     },
     {
       "id": "py-28-dictionary-access",
@@ -1004,7 +1029,8 @@
         "name": "the word name",
         "print": "the word print",
         "person\\s*\\[\\s*[\"']name[\"']\\s*\\]": "the code that does the task"
-      }
+      },
+      "solution": "person = {'name': 'Sara'}\nprint(person['name'])"
     },
     {
       "id": "py-29-dictionary-loop",
@@ -1035,7 +1061,8 @@
         "for": "the word for",
         "print": "the word print",
         "for\\s+\\w+\\s*,\\s*\\w+\\s+in\\s+\\w+\\.items\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "person = {'name': 'Sara', 'age': 30}\nfor key, value in person.items():\n    print(key, value)"
     },
     {
       "id": "py-30-function",
@@ -1068,7 +1095,8 @@
         "name": "the word name",
         "return": "the word return",
         "def\\s+greet\\s*\\(\\s*name\\s*\\)\\s*:": "the code that does the task"
-      }
+      },
+      "solution": "def greet(name):\n    return 'Hello, ' + name"
     },
     {
       "id": "py-31-function-default",
@@ -1103,7 +1131,8 @@
         "Hello": "the word Hello",
         "return": "the word return",
         "def\\s+greet\\s*\\(\\s*name\\s*,\\s*greeting\\s*=\\s*[\"']Hello[\"']": "the code that does the task"
-      }
+      },
+      "solution": "def greet(name, greeting='Hello'):\n    return greeting + ', ' + name"
     },
     {
       "id": "py-32-function-keyword",
@@ -1134,7 +1163,8 @@
         "greet": "the word greet",
         "greeting": "the word greeting",
         "greeting\\s*=\\s*[\"']Hi[\"']": "the code that does the task"
-      }
+      },
+      "solution": "def greet(name, greeting):\n    return greeting + ', ' + name\n\nprint(greet('Sara', greeting='Hi'))"
     },
     {
       "id": "py-33-function-args",
@@ -1167,7 +1197,8 @@
         "numbers": "the word numbers",
         "return": "the word return",
         "def\\s+total\\s*\\(\\s*\\*numbers\\s*\\)": "the code that does the task"
-      }
+      },
+      "solution": "def total(*numbers):\n    return sum(numbers)"
     },
     {
       "id": "py-34-function-kwargs",
@@ -1200,7 +1231,8 @@
         "options": "the word options",
         "return": "the word return",
         "def\\s+build\\s*\\(\\s*\\*\\*options\\s*\\)": "the code that does the task"
-      }
+      },
+      "solution": "def build(**options):\n    return options"
     },
     {
       "id": "py-35-lambda",
@@ -1229,7 +1261,8 @@
         "lambda": "the word lambda",
         "x": "the word x",
         "lambda\\s+\\w+\\s*:\\s*\\w+\\s*\\*\\s*2": "the code that does the task"
-      }
+      },
+      "solution": "double = lambda x: x * 2"
     },
     {
       "id": "py-36-module-import",
@@ -1264,7 +1297,8 @@
         "print": "the word print",
         "import\\s+math": "the code that does the task",
         "math\\.sqrt\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "import math\n\nprint(math.sqrt(16))"
     },
     {
       "id": "py-37-class",
@@ -1303,7 +1337,8 @@
         "return": "the word return",
         "class\\s+Dog\\s*:": "the code that does the task",
         "def\\s+__init__\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return 'Woof'"
     },
     {
       "id": "py-38-object",
@@ -1334,7 +1369,8 @@
         "rex": "the word rex",
         "print": "the word print",
         "rex\\s*=\\s*Dog\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return 'Woof'\n\nrex = Dog('Rex')\nprint(rex.speak())"
     },
     {
       "id": "py-39-class-attribute",
@@ -1365,7 +1401,8 @@
         "Dog": "the word Dog",
         "species": "the word species",
         "class\\s+Dog\\s*:\\s*\\n\\s+species\\s*=": "the code that does the task"
-      }
+      },
+      "solution": "class Dog:\n    species = 'Canis familiaris'"
     },
     {
       "id": "py-40-inheritance",
@@ -1402,7 +1439,8 @@
         "Yip": "the word Yip",
         "return": "the word return",
         "class\\s+Puppy\\s*\\(Dog\\s*\\):": "the code that does the task"
-      }
+      },
+      "solution": "class Dog:\n    def speak(self):\n        return 'Woof'\n\nclass Puppy(Dog):\n    def speak(self):\n        return 'Yip'"
     },
     {
       "id": "py-41-file-write",
@@ -1435,7 +1473,8 @@
         "notes.txt": "the word notes.txt",
         "write": "the word write",
         "with\\s+open\\s*\\(\\s*[\"']notes\\.txt[\"']\\s*,\\s*[\"']w[\"']": "the code that does the task"
-      }
+      },
+      "solution": "with open('notes.txt', 'w', encoding='utf-8') as file:\n    file.write('Hello\\n')"
     },
     {
       "id": "py-42-file-read",
@@ -1470,7 +1509,8 @@
         "read": "the word read",
         "print": "the word print",
         "with\\s+open\\s*\\(\\s*[\"']notes\\.txt[\"']\\s*,\\s*[\"']r[\"']": "the code that does the task"
-      }
+      },
+      "solution": "with open('notes.txt', 'r', encoding='utf-8') as file:\n    print(file.read())"
     },
     {
       "id": "py-43-json",

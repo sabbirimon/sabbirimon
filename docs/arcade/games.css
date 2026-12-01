@@ -82,8 +82,8 @@ button:disabled{opacity:.5}#play,.pad button:active{color:#152a26;background:var
   .arcade-page .cabinet .screen,.arcade-page .cabinet.hh-expanded .screen { width:min(100%,calc((100dvh - 5.2rem) * var(--hh-ratio,1.777778))) }
 }
 
-.breaker-difficulty { display:inline-flex;align-items:center;gap:.4rem;font:700 .85rem/1.25 system-ui,sans-serif;color:#e7deff }
-.breaker-difficulty select { min-height:44px;padding:.35rem .6rem }
+.breaker-difficulty,.breaker-stage { display:inline-flex;align-items:center;gap:.4rem;font:700 .85rem/1.25 system-ui,sans-serif;color:#e7deff }
+.breaker-difficulty select,.breaker-stage select { min-height:44px;padding:.35rem .6rem }
 .arcade-page .cabinet[data-cartridge="breaker"] { background:linear-gradient(155deg,#253153,#141b38 60%,#2c2345);border-color:#9e8ac9 }
 .arcade-page .cabinet[data-cartridge="breaker"] .screen { border-color:#b3a2e4;box-shadow:0 0 0 3px #15152b,0 0 22px #4e47964f }
 .arcade-page .cabinet[data-cartridge="breaker"] .start-panel { border-radius:1rem;border-color:#bbacf3;background:linear-gradient(145deg,#262449ef,#17223ef7) }

@@ -12,6 +12,7 @@ const themes=[['#112c36','#245250','#70dcac'],['#22253c','#454168','#bda3ff'],['
 let state, game, mode='ready', best=0, frame=0, last=0, accumulator=0;
 const totalStages=()=>game==='breaker'?BREAKER_STAGES:STAGES;
 const difficultyControl=el('difficulty');
+const stageControl=el('stage-select');
 let difficulty='standard';
 try {
   const saved=localStorage.getItem('imon-prism-difficulty');
@@ -28,6 +29,18 @@ function checkpoint(){
 }
 function saveCheckpoint(stage){
   try {localStorage.setItem(checkpointKey(),String(Math.max(checkpoint(),Math.min(stage,BREAKER_STAGES))));} catch {}
+}
+function updateStageSelector(){
+  const selected=state.level;
+  stageControl.replaceChildren();
+  const unlocked=checkpoint();
+  for(let stage=1;stage<=unlocked;stage++){
+    const option=document.createElement('option');
+    option.value=String(stage);
+    option.textContent='Stage '+stage;
+    stageControl.append(option);
+  }
+  stageControl.value=String(Math.min(selected,unlocked));
 }
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const effectsEnabled=()=>!reducedMotion.matches && document.documentElement.dataset.motion!=='off' && document.body.dataset.motion!=='off';
@@ -228,7 +241,7 @@ function tick(time){
   if(state.status==='lost'){stop('over','Game over','Play again');return;}
   if(state.status==='cleared'){
     playSound('win');
-    if(game==='breaker')saveCheckpoint(state.level+1);
+    if(game==='breaker'){saveCheckpoint(state.level+1);updateStageSelector();}
     if(state.level===totalStages())stop('over','Campaign complete','Play again');
     else stop('advance','Stage '+state.level+' cleared','Next stage');
     return;
@@ -240,6 +253,7 @@ function play(){
   if(mode==='ready'||mode==='over')document.dispatchEvent(new CustomEvent('imon:metric',{detail:'game_start'}));
   if(mode==='over')state=newStage(game,game==='breaker'&&state.status==='lost'?checkpoint():1,0,undefined,difficulty);
   if(mode==='advance')state=newStage(game,state.level+1,state.score,state.lives,difficulty);
+  if(game==='breaker')updateStageSelector();
   document.dispatchEvent(new CustomEvent('imon:quest-find',{detail:game}));
   mode='playing';overlay.hidden=true;el('pause').disabled=false;last=0;accumulator=0;
   canvas.focus({preventScroll:true});
@@ -254,7 +268,9 @@ function load(value){
   game=Object.hasOwn(CARTRIDGES,value)?value:'runner';
   document.querySelector('.cabinet').dataset.cartridge=game;
   difficultyControl.closest('label').hidden=game!=='breaker';
+  stageControl.closest('label').hidden=game!=='breaker';
   state=newStage(game,game==='breaker'?checkpoint():1,0,undefined,difficulty);best=readBest();el('cartridge').value=game;
+  if(game==='breaker')updateStageSelector();
   const info=CARTRIDGES[game];el('title').textContent=info.name;document.title=info.name+' · IMON Arcade';
   el('brief').textContent=info.brief;el('help').textContent=info.help;
   document.querySelector('[data-key=jump]').hidden=game!=='runner';
@@ -282,6 +298,10 @@ el('music').onclick=async()=>{
   button.textContent=on?'Music on':'Music off';
   button.setAttribute('aria-pressed',String(on));
   button.disabled=false;
+};
+stageControl.onchange=()=>{
+  state=newStage(game,Number(stageControl.value),0,undefined,difficulty);
+  stop('ready',CARTRIDGES[game].name,'Start stage '+state.level);
 };
 difficultyControl.onchange=()=>{
   difficulty=difficultyControl.value;
