@@ -254,6 +254,38 @@ async function writeKv(env, key, value) {
   }
 }
 
+/** Serve a single byte range for the small local field recordings. */
+async function recordingResponse(asset, request) {
+  if (asset.status !== 200) return asset;
+
+  const headers = new Headers(asset.headers);
+  headers.set('Accept-Ranges', 'bytes');
+  const match = /^bytes=(\d*)-(\d*)$/i.exec(request.headers.get('Range') || '');
+  const ifRange = request.headers.get('If-Range');
+  const matchesValidator = !ifRange
+    || (!ifRange.startsWith('W/') && ifRange === headers.get('ETag'))
+    || ifRange === headers.get('Last-Modified');
+  if (request.method !== 'GET' || !match || (!match[1] && !match[2]) || !matchesValidator) {
+    return new Response(asset.body, { headers });
+  }
+
+  // The asset binding can answer with the complete MP3 even when Range is set.
+  // These bundled samples are all under 300 KB.
+  const bytes = await asset.arrayBuffer();
+  const total = bytes.byteLength;
+  const start = match[1] ? Number(match[1]) : Math.max(0, total - Number(match[2]));
+  const end = match[1] && match[2] ? Math.min(total - 1, Number(match[2])) : total - 1;
+  headers.delete('Content-Encoding');
+  if (start >= total || start > end) {
+    headers.set('Content-Range', 'bytes */' + total);
+    headers.set('Content-Length', '0');
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set('Content-Range', 'bytes ' + start + '-' + end + '/' + total);
+  headers.set('Content-Length', String(end - start + 1));
+  return new Response(bytes.slice(start, end + 1), { status: 206, headers });
+}
+
 /**
  * The entry point.
  *
@@ -318,7 +350,9 @@ export default {
     }
 
     const asset = await env.ASSETS.fetch(request);
-    return withHeaders(asset, url, request);
+    const response = /^\/sounds\/[^/]+\.mp3$/.test(url.pathname)
+      ? await recordingResponse(asset, request) : asset;
+    return withHeaders(response, url, request);
   }
 };
 
@@ -340,7 +374,7 @@ function withHeaders(response, url, request) {
   // The content of a page that is under a login must never be kept by
   // a shared cache, and neither must a response that depends on who
   // asked for it.
-  if (response.status >= 400 || request?.headers.has('Authorization')) {
+  if (response.status === 206 || response.status >= 400 || request?.headers.has('Authorization')) {
     headers.set('Cache-Control', 'private, no-store');
   }
 

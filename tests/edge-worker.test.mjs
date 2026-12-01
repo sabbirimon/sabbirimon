@@ -284,3 +284,33 @@ test('legacy links preserve the selected lesson', async () => {
   );
   assert.equal(new URL(response.headers.get('location')).search, '?exercise=demo');
 });
+
+test('field recordings return the requested byte range when the asset store sends the whole MP3', async () => {
+  const env = {
+    ASSETS: { fetch: async () => new Response('abcdef', { headers: {
+      'Content-Type': 'audio/mpeg', 'Content-Length': '6', ETag: '"recording"'
+    }}) }
+  };
+  const audio = 'https://imon.com.bd/sounds/rain.mp3';
+  const range = (Range, validator = {}) => worker.default.fetch(new Request(audio, {
+    headers: { Range, ...validator }
+  }), env);
+  for (const [spec, body, expected] of [
+    ['bytes=0-1', 'ab', 'bytes 0-1/6'],
+    ['bytes=3-', 'def', 'bytes 3-5/6'],
+    ['bytes=-2', 'ef', 'bytes 4-5/6']
+  ]) {
+    const response = await range(spec);
+    assert.equal(response.status, 206);
+    assert.equal(response.headers.get('Content-Range'), expected);
+    assert.equal(response.headers.get('Accept-Ranges'), 'bytes');
+    assert.equal(response.headers.get('Content-Length'), String(body.length));
+    assert.equal(await response.text(), body);
+  }
+  const bad = await range('bytes=10-14');
+  assert.equal(bad.status, 416);
+  assert.equal(bad.headers.get('Content-Range'), 'bytes */6');
+  const changed = await range('bytes=0-1', { 'If-Range': '"older"' });
+  assert.equal(changed.status, 200);
+  assert.equal(await changed.text(), 'abcdef');
+});

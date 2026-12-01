@@ -65,7 +65,7 @@ self.addEventListener('fetch', event => {
             cache: 'reload'
           });
       response = await fetch(request);
-      if (response.ok && (FILES.some(file => new URL(file,SCOPE).pathname === url.pathname) || event.request.mode === 'navigate')) await (await caches.open(CACHE)).put(event.request,response.clone());
+      if (response.status === 200 && (FILES.some(file => new URL(file,SCOPE).pathname === url.pathname) || event.request.mode === 'navigate')) await (await caches.open(CACHE)).put(event.request,response.clone());
       return response;
     } catch {
       if (response) return response;
