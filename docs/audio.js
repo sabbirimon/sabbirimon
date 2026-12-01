@@ -1,27 +1,92 @@
-// One master switch. Audio always starts OFF; activation only follows a user gesture.
-let enabled = false, context;
-export const isSoundEnabled = () => enabled;
-export function setSound(value) {
-  enabled = Boolean(value);
-  if (enabled) {
-    try { context ||= new (window.AudioContext || window.webkitAudioContext)(); context.resume().then(() => { if (enabled) playSound('enabled'); }).catch(() => {}); } catch { enabled = false; }
-  } else if (context) context.suspend().catch(() => {});
-  document.dispatchEvent(new CustomEvent('imon:sound', { detail: { enabled } }));
+// Output stays silent until the user opts in and the browser accepts a gesture.
+let enabled=false,context,music=false,musicTimer=null,musicStep=0;
+try {enabled=localStorage.getItem('imon-ui-sound')==='on';} catch {}
+export const isSoundEnabled=()=>enabled;
+
+async function resumeAudio(){
+  try {
+    const AudioContext=window.AudioContext || window.webkitAudioContext;
+    if(!AudioContext)return false;
+    context ||= new AudioContext();
+    if(context.state!=='running')await context.resume();
+    return context.state==='running';
+  } catch {return false;}
+}
+
+export function setSound(value){
+  enabled=Boolean(value);
+  try {localStorage.setItem('imon-ui-sound',enabled?'on':'off');} catch {}
+  if(enabled)void resumeAudio().then(ready=>{if(ready&&enabled)playSound('enabled');});
+  document.dispatchEvent(new CustomEvent('imon:sound',{detail:{enabled}}));
   return enabled;
 }
-export function playSound(kind = 'click') {
-  if (!enabled || !context || context.state !== 'running') return;
-  soundEffect(context,kind);
+
+export function playSound(kind='click'){
+  if(enabled&&context?.state==='running')soundEffect(context,kind);
 }
-export const effectNotes = { pulse: [208, 132], enabled: [392, 523], lesson: [392, 494], run: [294, 440], correct: [523, 659, 784], retry: [330, 294], bookmark: [740, 880], portal: [392, 587, 784], clock: [660], click: [440], move: [310], roll: [270, 380, 490], start: [330, 440, 660], coin: [660, 990], eat: [570, 760], merge: [440, 660], hit: [150, 90], crash: [190, 100, 45], win: [440, 550, 660, 880], coast: [196, 247, 294, 370], raindrop: [980, 620], beacon: [392, 392, 587], charge: [185, 277, 415, 622] };
+
+// Resume an opted-in context after a browser interrupts audio. A click works
+// with touch, a mouse or an assistive input. Keyboard play also unlocks sound.
+if(typeof document!=='undefined'){
+  function unlock(){
+    if((enabled||music)&&context?.state!=='running')void resumeAudio();
+  }
+  document.addEventListener('click',unlock,true);
+  document.addEventListener('keydown',unlock,true);
+}
+
+const melody=[392,0,494,587,523,494,0,440,349,0,440,523,494,440,0,392];
+const bass=[98,110,87.31,98];
+function musicNote(frequency,at,length,volume){
+  if(frequency===0)return;
+  const oscillator=context.createOscillator();
+  const gain=context.createGain();
+  oscillator.type='triangle';
+  oscillator.frequency.value=frequency;
+  gain.gain.setValueAtTime(.001,at);
+  gain.gain.exponentialRampToValueAtTime(volume,at+.02);
+  gain.gain.exponentialRampToValueAtTime(.001,at+length);
+  oscillator.connect(gain);
+  gain.connect(context.destination);
+  oscillator.start(at);
+  oscillator.stop(at+length+.01);
+}
+
+function playMusicBeat(){
+  if(!music||context.state!=='running'||document.hidden)return;
+  const at=context.currentTime+.025;
+  musicNote(melody[musicStep%melody.length],at,.14,.018);
+  if(musicStep%4===0)musicNote(bass[Math.floor(musicStep/4)%bass.length],at,.35,.024);
+  musicStep++;
+}
+
+export async function setArcadeMusic(value){
+  if(!value){
+    music=false;
+    clearInterval(musicTimer);
+    musicTimer=null;
+    return false;
+  }
+  music=await resumeAudio();
+  if(music&&musicTimer===null){
+    playMusicBeat();
+    musicTimer=setInterval(playMusicBeat,190);
+  }
+  return music;
+}
+
+export const effectNotes = { brick: [740, 520], power: [440, 587, 740, 988], pulse: [208, 132], enabled: [392, 523], lesson: [392, 494], run: [294, 440], correct: [523, 659, 784], retry: [330, 294], bookmark: [740, 880], portal: [392, 587, 784], clock: [660], click: [440], move: [310], roll: [270, 380, 490], start: [330, 440, 660], coin: [660, 990], eat: [570, 760], merge: [440, 660], hit: [150, 90], crash: [190, 100, 45], win: [440, 550, 660, 880], coast: [196, 247, 294, 370], raindrop: [980, 620], beacon: [392, 392, 587], charge: [185, 277, 415, 622] };
 export function soundEffect(context,kind) {
   const notes=effectNotes[kind] || effectNotes.click;
   try {
     for (let i = 0; i < notes.length; i++) {
       const oscillator = context.createOscillator(), gain = context.createGain();
       const at = context.currentTime + i * .065;
-      oscillator.type = ['correct','retry','run','lesson','bookmark','enabled','portal','clock','coast','raindrop','beacon','charge'].includes(kind) ? 'sine' : 'square'; oscillator.frequency.setValueAtTime(notes[i], at);
-      gain.gain.setValueAtTime(.022, at); gain.gain.exponentialRampToValueAtTime(.001, at + .075);
+      oscillator.type = ['pulse','crash','roll'].includes(kind) ? 'square' : 'triangle';
+      oscillator.frequency.setValueAtTime(notes[i], at);
+      gain.gain.setValueAtTime(.001, at);
+      gain.gain.exponentialRampToValueAtTime(oscillator.type==='square'?.012:.027, at+.009);
+      gain.gain.exponentialRampToValueAtTime(.001, at+.075);
       oscillator.connect(gain); gain.connect(context.destination); oscillator.start(at); oscillator.stop(at + .08);
     }
   } catch { /* Audio is a nonessential enhancement. */ }

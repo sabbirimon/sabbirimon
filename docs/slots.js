@@ -102,13 +102,13 @@ export function initSlots() {
   dialog.id = 'imon-slots-dialog'; dialog.className = 'slots-dialog';
   dialog.setAttribute('aria-labelledby', 'slots-title'); dialog.setAttribute('aria-describedby', 'slots-disclaimer');
   dialog.innerHTML = `<div class="slots-shell">
-    <header class="slots-header"><div><p class="slots-eyebrow">IMON ARCADE / BONUS ROOM</p><h2 id="slots-title">IMON DEV SLOTS</h2></div><button class="slots-close" type="button" aria-label="Close developer slots">×</button></header>
+    <header class="slots-header"><div><p class="slots-eyebrow">PIXEL VAULT</p><h2 id="slots-title">IMON DEV SLOTS</h2></div><button class="slots-close" type="button" aria-label="Close developer slots">×</button></header>
     <p id="slots-disclaimer" class="slots-disclaimer">Free play · Virtual rewards only</p>
     <p class="slots-intro">Pull the lever. Roll three cylinders. Every visible row earns XP, and every spin unlocks a useful developer fact.</p>
     <div class="slots-stats"><div><span>PLAY XP</span><strong data-slots-xp>0</strong></div><div><span>SPINS</span><strong data-slots-spins>0</strong></div><div><span>COLLECTION</span><strong data-slots-count>0 / 12</strong></div></div>
     <div class="slots-line-selector"><label for="slots-row-count">VISIBLE PAY LINES</label><select id="slots-row-count"><option value="3">3 rows</option><option value="5">5 rows</option></select><span>Every row is a real result</span></div>
-    <div class="slots-machine-wrap"><div class="slots-machine"><div class="slots-machine-top"><i></i><i></i><span>SHIP A LITTLE LUCK</span><i></i><i></i></div><div class="slots-reels" role="img" aria-label="Ready to spin"></div><div class="slots-machine-bottom"><span>ALL ROWS COUNT</span><span class="slots-led" aria-hidden="true"></span></div></div><button type="button" class="slots-lever" aria-label="Pull lever to spin all reels"><span class="slots-lever-knob"></span><span class="slots-lever-arm"></span><span class="slots-lever-base"></span><span class="slots-lever-label">PULL</span></button></div>
-    <div class="slots-action"><button type="button" class="slots-spin">SPIN · FREE <span aria-hidden="true">↻</span></button><span>No bets. No purchases. Just play.</span></div>
+    <div class="slots-machine-wrap"><div class="slots-machine"><div class="slots-machine-top"><i></i><i></i><span>REEL CHAMBER</span><i></i><i></i></div><div class="slots-reels" role="img" aria-label="Ready to spin"></div><div class="slots-machine-bottom"><span>ALL ROWS SCORE</span><span class="slots-led" aria-hidden="true"></span></div></div><button type="button" class="slots-lever" aria-label="Pull lever to spin all reels"><span class="slots-lever-knob"></span><span class="slots-lever-arm"></span><span class="slots-lever-base"></span><span class="slots-lever-label">PULL</span></button></div>
+    <div class="slots-action"><button type="button" class="slots-spin">Spin reels</button></div>
     <div class="slots-announcement" role="status" aria-live="polite" aria-atomic="true">Ready when you are. Every spin earns a tech reward.</div>
     <div class="slots-line-results" aria-label="Results for every row" hidden></div>
     <section class="slots-reward" aria-label="Your latest reward" hidden></section>
@@ -121,6 +121,7 @@ export function initSlots() {
   const spinButton = $('.slots-spin'), lever = $('.slots-lever'), reels = $('.slots-reels'), announcement = $('.slots-announcement'), rowSelect = $('#slots-row-count');
   function cell(symbol) { return `<div class="slots-cell">${icon(symbol)}<span>${symbol.toUpperCase()}</span></div>`; }
   function renderReels(grid, result = null) {
+    dialog.dataset.reelResult=result?.tier || '';
     reels.style.setProperty('--rows', String(grid.length));
     reels.innerHTML = [0,1,2].map(col=>`<div class="slots-reel"><div class="slots-strip">${grid.map(row=>cell(row[col])).join('')}</div></div>`).join('') + (result ? result.winningRows.map(row=>`<span class="slots-payline slots-payline-${result.rowResults[row].prizeTier}" style="--row:${row}" aria-hidden="true"></span>`).join('') : '');
     reels.setAttribute('aria-label', grid.map((row,i)=>`Row ${i+1}: ${row.join(', ')}`).join('. '));
@@ -146,11 +147,11 @@ export function initSlots() {
     const reward=$('.slots-reward');reward.hidden=false;reward.className=`slots-reward slots-tier-${award.result.tier}`;
     reward.innerHTML=`<div class="slots-reward-art">${icon(award.card.icon)}<span>${award.result.prizeTier.toUpperCase()}</span></div><div class="slots-reward-copy"><p class="slots-reward-label">${award.result.prizeTier.toUpperCase()} TECH REWARD · +${award.result.xp} XP</p><h3>${award.card.name}</h3><strong>${award.card.title}</strong><p>${award.card.tip}</p><code>${award.card.code.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}</code><small>${award.isNew?'New fact added to your collection.':'Already discovered. Your collection count grows.'}</small></div>`;
     announcement.textContent=`${award.result.label} ${rowCount} rows earned ${award.result.xp} XP. ${award.isNew?'New fact':'Collected again'}: ${award.card.name}.`;
-    playSound(award.result.tier==='triple'?'win':'coin');
+    playSound(award.result.tier==='triple'?'win':award.result.tier==='pair'?'power':'coin');
   }
   function spin() {
     if(busy)return;
-    const outcome=createSpin(Math.random,rowCount);busy=true;spinButton.disabled=true;lever.disabled=true;rowSelect.disabled=true;
+    const outcome=createSpin(Math.random,rowCount);busy=true;dialog.dataset.reelResult='';spinButton.disabled=true;lever.disabled=true;rowSelect.disabled=true;
     announcement.textContent='Reels rolling… Every row has its own result.';reels.setAttribute('aria-busy','true');$('.slots-line-results').hidden=true;
     const noMotion=matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.dataset.motion==='off'||document.documentElement.dataset.motion==='off';
     playSound('roll');

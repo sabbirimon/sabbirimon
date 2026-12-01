@@ -231,42 +231,50 @@ const exercises = [
   exercise({
     id: 'py-43-json', title: 'Work with JSON', chapter: C + 'Modules', language: L, xp: 25,
     brief: 'JSON becomes Python with `json.loads`. Write a statement that decodes the string `{"a": 1}` into a variable named `data`.',
+    solution: "import json\n\ndata = json.loads('{\"a\": 1}')\nprint(data)",
     words: ['json', 'loads', 'data'], shapes: ['json\\.loads\\s*\\(']
   }),
   exercise({
     id: 'py-44-numpy-array', title: 'Make an array with NumPy', chapter: 'Data · NumPy', language: L, xp: 20,
     brief: 'NumPy holds numbers in an array. Write a statement that makes an array called `values` holding 1, 2 and 3 with `np.array`.',
-    words: ['np', 'array', 'values'], shapes: ['np\\.array\\s*\\(']
+    solution: "import numpy as np\n\nvalues = np.array([1, 2, 3])\nprint(values)",
+    words: ['np', 'array', 'values'], shapes: ["\\bvalues\\s*=\\s*np\\.array\\s*\\(\\s*\\[\\s*1\\s*,\\s*2\\s*,\\s*3\\s*,?\\s*\\]"]
   }),
   exercise({
     id: 'py-45-numpy-mean', title: 'Take the mean of an array', chapter: 'Data · NumPy', language: L, xp: 20,
     brief: 'NumPy finds the mean of an array. Write a statement that makes an array `values` of 1, 2 and 3 and prints its mean with `np.mean`.',
+    solution: "import numpy as np\n\nvalues = np.array([1, 2, 3])\nprint(np.mean(values))",
     words: ['np', 'mean', 'print'], shapes: ['np\\.mean\\s*\\(']
   }),
   exercise({
     id: 'py-46-pandas-series', title: 'Make a pandas Series', chapter: 'Data · pandas', language: L, xp: 20,
     brief: 'A pandas Series is a column of values with a label. Write a statement that makes a Series called `scores` from the list 80, 90 and 70 with `pd.Series`.',
-    words: ['pd', 'Series', 'scores'], shapes: ['pd\\.Series\\s*\\(']
+    solution: "import pandas as pd\n\nscores = pd.Series([80, 90, 70])\nprint(scores)",
+    words: ['pd', 'Series', 'scores'], shapes: ["\\bscores\\s*=\\s*pd\\.Series\\s*\\(\\s*\\[\\s*80\\s*,\\s*90\\s*,\\s*70\\s*,?\\s*\\]"]
   }),
   exercise({
     id: 'py-47-pandas-dataframe', title: 'Make a DataFrame', chapter: 'Data · pandas', language: L, xp: 25,
     brief: 'A DataFrame holds rows and columns. Write a statement that makes a DataFrame called `df` from a dictionary of lists with `pd.DataFrame`.',
+    solution: "import pandas as pd\n\ndf = pd.DataFrame({\"name\": [\"Mina\", \"Sara\"], \"score\": [72, 91]})\nprint(df)",
     words: ['pd', 'DataFrame', 'df'], shapes: ['pd\\.DataFrame\\s*\\(']
   }),
   exercise({
     id: 'py-48-pandas-filter', title: 'Filter the rows of a DataFrame', chapter: 'Data · pandas', language: L, xp: 25,
     brief: 'A boolean condition picks the rows that match it. Write a statement that keeps only the rows of `df` where the column "score" is at least 80.',
-    words: ['df', 'score'], shapes: ['df\\s*\\[\\s*df\\s*\\[\s*["\']score["\']\\s*\\]>=\\s*80']
+    solution: "import pandas as pd\n\ndf = pd.DataFrame({\"name\": [\"Mina\", \"Sara\", \"Noah\"], \"score\": [72, 91, 80]})\npassing = df.loc[df[\"score\"] >= 80]\nprint(passing)",
+    words: ['df', 'score'], shapes: ["\\bdf(?:\\.loc)?\\s*\\[\\s*df\\s*\\[\\s*(['\"])score\\1\\s*\\]\\s*>=\\s*80\\b"]
   }),
   exercise({
     id: 'py-49-matplotlib-plot', title: 'Draw a plot with Matplotlib', chapter: 'Data · Matplotlib', language: L, xp: 25,
     brief: 'Matplotlib draws a figure. Write a statement that imports `matplotlib.pyplot` as `plt`, makes a plot of the list 1, 2 and 3 with `plt.plot` and shows it with `plt.show`.',
+    solution: "import matplotlib.pyplot as plt\n\nplt.plot([1, 2, 3])\nplt.show()",
     words: ['matplotlib', 'plt', 'plot', 'show'], shapes: ['import\\s+matplotlib\\.pyplot\\s+as\\s+plt', 'plt\\.plot\\s*\\(']
   }),
   exercise({
     id: 'py-50-matplotlib-labels', title: 'Label the axes', chapter: 'Data · Matplotlib', language: L, xp: 25,
     brief: 'A plot is easier to read when it has labels. Write a statement that draws a plot and then labels the x axis with `plt.xlabel("x")` and the y axis with `plt.ylabel("y")`.',
-    words: ['plt', 'xlabel', 'ylabel'], shapes: ['plt\\.xlabel\\s*\\(', 'plt\\.ylabel\\s*\\(']
+    solution: "import matplotlib.pyplot as plt\n\nplt.plot([1, 2, 3])\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.show()",
+    words: ['plt', 'xlabel', 'ylabel'], shapes: ["plt\\.xlabel\\s*\\(\\s*(['\"])x\\1","plt\\.ylabel\\s*\\(\\s*(['\"])y\\1"]
   })
 ];
 

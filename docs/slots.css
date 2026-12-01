@@ -65,3 +65,28 @@ body[data-motion="off"] .is-spinning .slots-reel .slots-icon,html[data-motion="o
 @media(max-width:560px){.slots-machine-wrap{grid-template-columns:minmax(0,1fr) 38px;gap:1px}.slots-lever{width:38px;transform:scale(.85);transform-origin:left center}.slots-reels{--cell-size:58px;gap:5px;padding:5px;border-radius:12px}.slots-cell .slots-icon{height:33px;width:33px}.slots-cell>span{font-size:8px}.slots-line-selector{gap:8px}.slots-line-selector label{font-size:9px}.slots-line-selector select{font-size:14px;padding:6px 9px}.slots-line-selector>span{font-size:11px;margin-left:0}.slots-machine-top{font-size:8px;gap:3px}.slots-machine-top i:nth-child(2),.slots-machine-top i:nth-last-child(2){display:none}.slots-machine-bottom{font-size:8px}.slots-payline{left:6px;right:6px;top:calc(7px + var(--row)*var(--cell-size))}.slots-reward-art>span{font-size:8px}.slots-line-results>span{font-size:11px;padding:5px}.slots-spin{min-width:220px}.slots-action>span{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.slots-strip,.slots-lever-arm,.slots-lever-knob{animation:none!important;transition:none!important}}
 .slots-stats>div:nth-child(1) strong{color:#facc15}.slots-stats>div:nth-child(2) strong{color:#8ecbff}.slots-stats>div:nth-child(3) strong{color:#9ee7bd}.slots-line-results .slots-line-mini{border-color:#608dbb;color:#b2d9ff;background:#152b45}.slots-tier-pair{border-color:#75b6ed;box-shadow:0 3px #2b4e79}.slots-tier-pair .slots-reward-label{color:#a9d7ff}.slots-tier-build{border-color:#7abf9a}.slots-tier-build .slots-reward-label{color:#a8e9bf}.slots-tier-triple{border-image:linear-gradient(110deg,#ff9fc8,#ffe486,#a9edbc,#8bd9ff,#c1a8ff) 1}.slots-tier-triple .slots-reward-art>span{padding:4px;background:linear-gradient(110deg,#ff9fc8,#ffe486,#a9edbc,#8bd9ff,#c1a8ff);color:#1b233b;font-weight:bold}.slots-tier-pair .slots-reward-art>span{color:#9ccfff}.slots-tier-build .slots-reward-art>span{color:#a8e9bf}
+
+/* A brushed cabinet and bright pay lines make the final result easy to scan. */
+.slots-dialog .slots-shell { background:radial-gradient(ellipse at 40% 0%,#342349,transparent 55%),#111327 }
+.slots-dialog .slots-machine { border-color:#b879db;box-shadow:inset 0 0 0 2px #3b2a60,0 3px #090a16;background:linear-gradient(145deg,#373155,#151a31 65%) }
+.slots-dialog .slots-machine-top { color:#f4cfac;letter-spacing:.11em }
+.slots-dialog .slots-reels { background:#090d22;border-color:#796298 }
+.slots-dialog .slots-reel { background:linear-gradient(90deg,#19142c,#352447 32%,#332a52 54%,#151429);border-color:#76598e }
+.slots-dialog .slots-machine-top i { background:#e2b7ff;box-shadow:0 0 8px #e2b7ff80 }
+.slots-dialog .slots-action { padding:.35rem;margin:.65rem auto;width:max-content;max-width:100%;border-radius:999px }
+.slots-dialog .slots-spin { min-width:8rem;min-height:44px;padding:.5rem .9rem;font:800 .9rem/1.3 system-ui,sans-serif }
+.slots-dialog .slots-announcement { margin:.4rem 0 .65rem }
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-motion="off"]) body:not([data-motion="off"]) .slots-dialog.is-spinning .slots-machine-top i { animation:vault-lamps .65s steps(2,end) infinite }
+  :root:not([data-motion="off"]) body:not([data-motion="off"]) .slots-dialog:is([data-reel-result="pair"],[data-reel-result="triple"]) .slots-payline { animation:vault-win .42s ease-out both }
+}
+@keyframes vault-lamps { 50% { opacity:.45 } }
+@keyframes vault-win { from { opacity:.4;scale:.97 } to { opacity:1;scale:1 } }
+@media(max-width:650px){
+  .slots-dialog .slots-shell { padding:.65rem .5rem }
+  .slots-dialog .slots-close,.slots-dialog .slots-lever { min-width:44px;min-height:44px }
+  .slots-dialog .slots-machine-wrap { grid-template-columns:minmax(0,1fr) 44px;gap:.2rem }
+  .slots-dialog .slots-lever { transform:none }
+  .slots-dialog .slots-intro { margin:.4rem 0 .65rem }
+  .slots-dialog .slots-stats>div { padding:.38rem .45rem }
+}

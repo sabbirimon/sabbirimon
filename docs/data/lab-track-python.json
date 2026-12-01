@@ -1501,7 +1501,8 @@
         "loads": "the word loads",
         "data": "the word data",
         "json\\.loads\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "import json\n\ndata = json.loads('{\"a\": 1}')\nprint(data)"
     },
     {
       "id": "py-44-numpy-array",
@@ -1521,7 +1522,7 @@
         "values"
       ],
       "mustMatch": [
-        "np\\.array\\s*\\("
+        "\\bvalues\\s*=\\s*np\\.array\\s*\\(\\s*\\[\\s*1\\s*,\\s*2\\s*,\\s*3\\s*,?\\s*\\]"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1530,9 +1531,9 @@
       "says": {
         "np": "the word np",
         "array": "the word array",
-        "values": "the word values",
-        "np\\.array\\s*\\(": "the code that does the task"
-      }
+        "values": "the word values"
+      },
+      "solution": "import numpy as np\n\nvalues = np.array([1, 2, 3])\nprint(values)"
     },
     {
       "id": "py-45-numpy-mean",
@@ -1563,7 +1564,8 @@
         "mean": "the word mean",
         "print": "the word print",
         "np\\.mean\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "import numpy as np\n\nvalues = np.array([1, 2, 3])\nprint(np.mean(values))"
     },
     {
       "id": "py-46-pandas-series",
@@ -1583,7 +1585,7 @@
         "scores"
       ],
       "mustMatch": [
-        "pd\\.Series\\s*\\("
+        "\\bscores\\s*=\\s*pd\\.Series\\s*\\(\\s*\\[\\s*80\\s*,\\s*90\\s*,\\s*70\\s*,?\\s*\\]"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1592,9 +1594,9 @@
       "says": {
         "pd": "the word pd",
         "Series": "the word Series",
-        "scores": "the word scores",
-        "pd\\.Series\\s*\\(": "the code that does the task"
-      }
+        "scores": "the word scores"
+      },
+      "solution": "import pandas as pd\n\nscores = pd.Series([80, 90, 70])\nprint(scores)"
     },
     {
       "id": "py-47-pandas-dataframe",
@@ -1625,7 +1627,8 @@
         "DataFrame": "the word DataFrame",
         "df": "the word df",
         "pd\\.DataFrame\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "import pandas as pd\n\ndf = pd.DataFrame({\"name\": [\"Mina\", \"Sara\"], \"score\": [72, 91]})\nprint(df)"
     },
     {
       "id": "py-48-pandas-filter",
@@ -1644,7 +1647,7 @@
         "score"
       ],
       "mustMatch": [
-        "df\\s*\\[\\s*df\\s*\\[s*[\"']score[\"']\\s*\\]>=\\s*80"
+        "\\bdf(?:\\.loc)?\\s*\\[\\s*df\\s*\\[\\s*(['\"])score\\1\\s*\\]\\s*>=\\s*80\\b"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1652,9 +1655,9 @@
       "calls": [],
       "says": {
         "df": "the word df",
-        "score": "the word score",
-        "df\\s*\\[\\s*df\\s*\\[s*[\"']score[\"']\\s*\\]>=\\s*80": "the code that does the task"
-      }
+        "score": "the word score"
+      },
+      "solution": "import pandas as pd\n\ndf = pd.DataFrame({\"name\": [\"Mina\", \"Sara\", \"Noah\"], \"score\": [72, 91, 80]})\npassing = df.loc[df[\"score\"] >= 80]\nprint(passing)"
     },
     {
       "id": "py-49-matplotlib-plot",
@@ -1689,7 +1692,8 @@
         "show": "the word show",
         "import\\s+matplotlib\\.pyplot\\s+as\\s+plt": "the code that does the task",
         "plt\\.plot\\s*\\(": "the code that does the task"
-      }
+      },
+      "solution": "import matplotlib.pyplot as plt\n\nplt.plot([1, 2, 3])\nplt.show()"
     },
     {
       "id": "py-50-matplotlib-labels",
@@ -1709,8 +1713,8 @@
         "ylabel"
       ],
       "mustMatch": [
-        "plt\\.xlabel\\s*\\(",
-        "plt\\.ylabel\\s*\\("
+        "plt\\.xlabel\\s*\\(\\s*(['\"])x\\1",
+        "plt\\.ylabel\\s*\\(\\s*(['\"])y\\1"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1719,10 +1723,9 @@
       "says": {
         "plt": "the word plt",
         "xlabel": "the word xlabel",
-        "ylabel": "the word ylabel",
-        "plt\\.xlabel\\s*\\(": "the code that does the task",
-        "plt\\.ylabel\\s*\\(": "the code that does the task"
-      }
+        "ylabel": "the word ylabel"
+      },
+      "solution": "import matplotlib.pyplot as plt\n\nplt.plot([1, 2, 3])\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.show()"
     }
   ]
 }

@@ -81,3 +81,20 @@ button:disabled{opacity:.5}#play,.pad button:active{color:#152a26;background:var
   .arcade-page .cabinet .pad button:is([data-key="jump"],[data-key="fire"]) { width:44px;height:44px }
   .arcade-page .cabinet .screen,.arcade-page .cabinet.hh-expanded .screen { width:min(100%,calc((100dvh - 8.15rem) * var(--hh-ratio,1.777778))) }
 }
+
+.breaker-difficulty { display:inline-flex;align-items:center;gap:.4rem;font:700 .85rem/1.25 system-ui,sans-serif;color:#e7deff }
+.breaker-difficulty select { min-height:44px;padding:.35rem .6rem }
+.arcade-page .cabinet[data-cartridge="breaker"] { background:linear-gradient(155deg,#253153,#141b38 60%,#2c2345);border-color:#9e8ac9 }
+.arcade-page .cabinet[data-cartridge="breaker"] .screen { border-color:#b3a2e4;box-shadow:0 0 0 3px #15152b,0 0 22px #4e47964f }
+.arcade-page .cabinet[data-cartridge="breaker"] .start-panel { border-radius:1rem;border-color:#bbacf3;background:linear-gradient(145deg,#262449ef,#17223ef7) }
+.arcade-page #power-hud { color:#b3ffe9 }
+@media (max-width:650px){
+  .arcade-page .hud span { padding:.2rem .4rem }
+  .arcade-page .hud #power-hud { flex-basis:100%;text-align:center;border-inline-start:0 }
+  .arcade-page .toolbar button { padding:.25rem .45rem }
+  .arcade-page .cabinet .hh-view button { font-size:.75rem }
+}
+@media (prefers-reduced-motion:no-preference) {
+  body:not([data-motion="off"]) .arcade-page .start-panel { animation:arcade-panel-in .18s ease-out both }
+}
+@keyframes arcade-panel-in { from { opacity:.65;transform:translateY(4px) } to { opacity:1;transform:translateY(0) } }

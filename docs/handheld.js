@@ -1,3 +1,5 @@
+import { playSound } from './audio.js';
+
 // Keep the playfield's input coordinates independent of the surrounding display.
 const games = [
   {host: '.cabinet', board: '.screen', type: 'canvas'},
@@ -9,8 +11,12 @@ const games = [
   {host: '.quiz-modal', board: '.quiz-main', type: 'panel'},
   {host: '.brain-cabinet', board: '.brain-display', type: 'panel'}
 ];
-let preferred = 'wide';
-try { if (localStorage.getItem('imon-game-screen') === 'classic') preferred = 'classic'; } catch {}
+const screenShapes = new Set(['fit', 'classic', 'wide']);
+let preferred = 'fit';
+try {
+  const saved = localStorage.getItem('imon-game-screen');
+  if (screenShapes.has(saved)) preferred = saved;
+} catch {}
 let expanded = null;
 let locked = false;
 let nativeHost = null;
@@ -28,7 +34,7 @@ function button(text, action) {
 
 function updateView(host) {
   host.dataset.hhRatio = preferred;
-  host.querySelectorAll('[data-hh-action="classic"],[data-hh-action="wide"]').forEach(el => {
+  host.querySelectorAll('.hh-ratios button').forEach(el => {
     el.setAttribute('aria-pressed', String(el.dataset.hhAction === preferred));
   });
 }
@@ -115,8 +121,8 @@ function attach(host) {
       if (frame.style.getPropertyValue('--hh-native') !== ratio) frame.style.setProperty('--hh-native', ratio);
     };
     measure();
-    // Snake and Surf share a canvas whose dimensions change at cartridge selection.
-    if (host.matches('.arcade-modal')) new MutationObserver(measure).observe(host, {attributes:true, attributeFilter:['data-game']});
+    // Shared canvases can change size when a player switches games.
+    new MutationObserver(measure).observe(canvas, {attributes:true, attributeFilter:['width','height']});
   }
   const bar = document.createElement('div');
   bar.className = 'hh-view';
@@ -126,7 +132,7 @@ function attach(host) {
   ratio.className = 'hh-ratios';
   ratio.setAttribute('role', 'group');
   ratio.setAttribute('aria-label', 'Screen shape');
-  ratio.append(button('4:3', 'classic'), button('Landscape', 'wide'));
+  ratio.append(button('Fit', 'fit'), button('4:3', 'classic'), button('16:9', 'wide'));
   const full = button('Full screen', 'full');
   const turn = button('Rotate', 'rotate');
   full.setAttribute('aria-pressed','false');
@@ -144,9 +150,10 @@ function attach(host) {
     const el = event.target.closest('button');
     if (!el) return;
     const action = el.dataset.hhAction;
+    playSound('click');
     if (action === 'full') { if (expanded === host) leave(host); else enter(host); }
     else if (action === 'rotate') rotate(host, el, note);
-    else {
+    else if (screenShapes.has(action)) {
       preferred = action;
       try { localStorage.setItem('imon-game-screen', preferred); } catch {}
       document.querySelectorAll('[data-hh-ratio]').forEach(updateView);
