@@ -79,7 +79,7 @@ button:disabled{opacity:.5}#play,.pad button:active{color:#152a26;background:var
   .arcade-page .cabinet .pad { grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;gap:3px;padding:.24rem;justify-items:center }
   .arcade-page .cabinet .pad button[data-key] { grid-column:auto;grid-row:auto;min-width:44px;min-height:44px;width:100% }
   .arcade-page .cabinet .pad button:is([data-key="jump"],[data-key="fire"]) { width:44px;height:44px }
-  .arcade-page .cabinet .screen,.arcade-page .cabinet.hh-expanded .screen { width:min(100%,calc((100dvh - 8.15rem) * var(--hh-ratio,1.777778))) }
+  .arcade-page .cabinet .screen,.arcade-page .cabinet.hh-expanded .screen { width:min(100%,calc((100dvh - 5.2rem) * var(--hh-ratio,1.777778))) }
 }
 
 .breaker-difficulty { display:inline-flex;align-items:center;gap:.4rem;font:700 .85rem/1.25 system-ui,sans-serif;color:#e7deff }
