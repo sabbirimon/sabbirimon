@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https: 'self'; media-src https: 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Music and podcasts · IMON World</title>
+<link rel="icon" href="../../icon.svg"><link rel="stylesheet" href="../player.css"><script type="module" src="audio.js"></script></head>
+<body><main>
+<nav aria-label="Audio navigation"><a href="../">Video library</a><a href="../../">IMON World</a></nav>
+<h1>Music and podcasts</h1>
+<p>Keep this window or tab open to listen while browsing IMON World.</p>
+<section aria-labelledby="now-playing"><h2 id="now-playing">Choose something to play</h2>
+<audio id="audio" controls preload="none"></audio>
+<p><a id="audio-source" target="_blank" rel="noopener" hidden>Open the source</a></p>
+<button id="audio-next" type="button" disabled>Play next</button>
+<label><input type="checkbox" id="repeat-track"> Repeat track</label>
+</section>
+<section><h2>Browse audio</h2><label for="audio-topic">Topic</label>
+<select id="audio-topic"><option value="">All topics</option><option>Focus music</option><option>Technology</option><option>Science</option></select>
+<ul id="audio-library"></ul></section>
+<section><h2>Import from the web</h2>
+<form id="audio-import"><label for="audio-url">Direct audio URL or podcast RSS feed</label>
+<div class="video-search-controls"><input type="url" id="audio-url" placeholder="https://…" required><button type="submit">Import</button></div>
+<label for="audio-import-type">Link type</label><select id="audio-import-type"><option value="track">Audio track</option><option value="feed">Podcast RSS feed</option></select>
+</form><p id="audio-status" role="status"></p></section>
+<section><h2>My audio playlist</h2><ol id="audio-queue"></ol><p id="audio-empty">Save a track or import a link to start a playlist.</p></section>
+</main></body></html>

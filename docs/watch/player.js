@@ -1,28 +1,57 @@
 import {parseVideo} from './video.js';
+import {tutorials} from './tutorials.js';
 const get = id => document.getElementById(id);
 const input=get('video-url'), status=get('status');
+const params = new URLSearchParams(location.search);
+const compact = params.get('compact') === '1';
+document.body.classList.toggle('compact-player',compact);
+function attachPopout(anchor) {
+  anchor.addEventListener('click',event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    // Let the normal link open a tab when the browser declines a popup.
+    const player = window.open(anchor.href,anchor.target,'popup,width=620,height=660');
+    if (player) {
+      event.preventDefault();
+      player.opener = null;
+      player.focus();
+    }
+  });
+}
+attachPopout(get('audio-popout'));
+attachPopout(get('video-popout'));
 
 function closePlayer() {
-  get('screen').querySelector('iframe')?.remove();
+  get('screen').querySelector('iframe, video')?.remove();
   get('cover').hidden=false;
   get('actions').hidden=get('fallback').hidden=true;
   get('external').removeAttribute('href');
+  get('video-popout').removeAttribute('href');
 }
 get('choose').addEventListener('submit', event => {
   event.preventDefault();
   const video=parseVideo(input.value);
   if (!video) {
-    status.textContent='Enter a full YouTube or Bilibili video link, or a Bilibili BV or av number.';
+    status.textContent='Enter a YouTube, Bilibili, Vimeo or direct HTTPS video link.';
     input.setAttribute('aria-invalid','true'); input.focus(); return;
   }
   closePlayer(); input.removeAttribute('aria-invalid');
-  const frame=document.createElement('iframe');
+  const frame=document.createElement(video.media ? 'video' : 'iframe');
   frame.title=video.provider+' video player';
-  frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
-  frame.allowFullscreen=true; frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.src=video.embed;
+  if (video.media) {
+    frame.controls = true;
+    frame.playsInline = true;
+    frame.preload = 'metadata';
+    frame.src = video.media;
+  } else {
+    frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
+    frame.allowFullscreen=true;
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    frame.src=video.embed;
+  }
   get('cover').hidden=true; get('screen').append(frame);
-  get('external').href=video.original; get('external').textContent='Watch on '+video.provider+' ↗';
+  get('external').href=video.original;
+  get('external').textContent=video.media ? 'Open video source ↗' : 'Watch on '+video.provider+' ↗';
+  get('video-popout').href='?'+new URLSearchParams({compact:'1',video:video.original});
   get('actions').hidden=get('fallback').hidden=false;
   status.textContent=video.provider+' selected.';
 });
@@ -81,18 +110,39 @@ function playButton(title,url,by){
   if(by){const author=document.createElement('small');author.textContent=by;button.append(author)}
   button.onclick=()=>{input.value=url;get('choose').requestSubmit();get('screen').scrollIntoView({block:'nearest'})};return button;
 }
-let library = picks.map(([title, topic, url]) => ({title, url, topics:[topic], provider:parseVideo(url)?.provider}));
+let library = [...tutorials];
+for (const [title,author,url] of picks) {
+  const video = parseVideo(url);
+  if (!library.some(item => item.url === video.original)) {
+    library.push({title, author, url:video.original, topics:[], provider:video.provider});
+  }
+}
 const search = get('find-video');
+const topic = get('video-topic');
+const addTopic = get('add-topic');
+let requestedTopic = params.get('topic');
+
+function updateTopics() {
+  const selected = topic.value || requestedTopic;
+  const names = [...new Set(library.flatMap(item => item.topics))].sort((a,b) => a.localeCompare(b));
+  topic.replaceChildren(new Option('All topics', ''), ...names.map(name => new Option(name, name)));
+  if (names.includes(selected)) {
+    topic.value = selected;
+    requestedTopic = null;
+  }
+}
+
 function showLibrary() {
   const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const matches = library.filter(item => {
-    const description = [item.title, item.provider, ...item.topics].join(' ').toLowerCase();
-    return words.every(word => description.includes(word));
+    const description = [item.title, item.author, item.provider, ...item.topics].join(' ').toLowerCase();
+    return (!topic.value || item.topics.includes(topic.value)) && words.every(word => description.includes(word));
   });
+  addTopic.disabled = !topic.value;
   get('video-count').textContent = matches.length+' '+(matches.length === 1 ? 'video' : 'videos');
   get('picks').replaceChildren(...matches.map(item => {
     const card = document.createElement('div');
-    card.append(playButton(item.title,item.url,[item.provider,...item.topics].filter(Boolean).join(' · ')));
+    card.append(playButton(item.title,item.url,[item.author,...item.topics].filter(Boolean).join(' · ') || item.provider));
     const share = document.createElement('a');
     share.href = '?video='+encodeURIComponent(item.url);
     share.textContent = 'Open video page';
@@ -101,16 +151,42 @@ function showLibrary() {
   }));
 }
 search.addEventListener('input',showLibrary);
+topic.addEventListener('change',() => {
+  requestedTopic = null;
+  get('topic-status').textContent = '';
+  showLibrary();
+});
+get('video-search').addEventListener('submit',event => {
+  event.preventDefault();
+  showLibrary();
+});
+addTopic.addEventListener('click',() => {
+  const existing = new Set(queue.map(url => parseVideo(url).original));
+  const entries = library.filter(item => item.topics.includes(topic.value) && !existing.has(item.url));
+  const additions = entries.slice(0,50-queue.length);
+  queue.push(...additions.map(item => item.url));
+  save();
+  showQueue();
+  get('topic-status').textContent = additions.length
+    ? 'Added '+additions.length+' to your playlist.'+(additions.length < entries.length ? ' Your playlist is full.' : '')
+    : entries.length ? 'Your playlist is full.' : 'This topic is already in your playlist.';
+});
+updateTopics();
 showLibrary();
 fetch('../data/study-videos.json').then(response => {
   if (!response.ok) throw new Error('Video catalog unavailable');
   return response.json();
 }).then(records => {
-  const seen = new Set(library.map(item => parseVideo(item.url)?.original));
-  library = library.concat(records.filter(item => !seen.has(item.url)));
+  for (const record of records) {
+    const existing = library.find(item => item.url === record.url);
+    if (existing) existing.topics = [...new Set([...existing.topics,...record.topics])];
+    else library.push(record);
+  }
+  updateTopics();
   showLibrary();
+  showQueue();
 }).catch(() => {});
-const selected = new URLSearchParams(location.search).get('video');
+const selected = params.get('video');
 if (selected && parseVideo(selected)) {
   input.value = selected;
   get('choose').requestSubmit();
@@ -122,10 +198,7 @@ function showQueue(){
     const video=parseVideo(url),item=document.createElement('li'),remove=document.createElement('button');
     const original=new URL(video.original);
     const shortId=original.searchParams.get('v') || original.pathname.split('/').pop();
-    const title=picks.find(p=>{
-      const pick=new URL(parseVideo(p[2]).original);
-      return pick.pathname===original.pathname && pick.searchParams.get('v')===original.searchParams.get('v');
-    })?.[0] || video.provider+' · '+shortId;
+    const title=library.find(entry=>entry.url===video.original)?.title || video.provider+' · '+shortId;
     const parts=[title];
     if(original.searchParams.has('p'))parts.push('part '+original.searchParams.get('p'));
     if(original.searchParams.has('t'))parts.push('at '+parseInt(original.searchParams.get('t'),10)+'s');

@@ -254,7 +254,7 @@ async function writeKv(env, key, value) {
   }
 }
 
-/** Serve a single byte range for the small local field recordings. */
+/** Serve a single byte range for the small local audio files. */
 async function recordingResponse(asset, request) {
   if (asset.status !== 200) return asset;
 
@@ -350,7 +350,7 @@ export default {
     }
 
     const asset = await env.ASSETS.fetch(request);
-    const response = /^\/sounds\/[^/]+\.mp3$/.test(url.pathname)
+    const response = /^\/(?:sounds|watch\/audio)\/[^/]+\.mp3$/.test(url.pathname)
       ? await recordingResponse(asset, request) : asset;
     return withHeaders(response, url, request);
   }

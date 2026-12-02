@@ -26,3 +26,17 @@ test('unsupported domains, paths, credentials and non-video IDs never become ifr
     assert.equal(parseVideo(link),null,link);
   }
 });
+
+test('Vimeo unlisted links retain their playback hash on the official player', () => {
+  const video = parseVideo('https://vimeo.com/76979871/a1b2c3d4');
+  assert.equal(video.embed, 'https://player.vimeo.com/video/76979871?h=a1b2c3d4');
+  assert.equal(video.original, 'https://vimeo.com/76979871/a1b2c3d4');
+  assert.equal(parseVideo('https://player.vimeo.com.example.net/video/76979871'), null);
+});
+
+test('direct HTTPS video files use native playback and keep query parameters', () => {
+  const url = 'https://media.example/sample.webm?token=abc';
+  assert.deepEqual(parseVideo(url), {provider:'Video file',media:url,original:url});
+  assert.equal(parseVideo('http://media.example/sample.mp4'), null);
+  assert.equal(parseVideo('https://media.example/sample.html?src=movie.mp4'), null);
+});

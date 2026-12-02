@@ -25,6 +25,11 @@ function save(path, html) {
   fs.mkdirSync(new URL('./', location), {recursive:true});
   fs.writeFileSync(location, html);
 }
+const tutorialTopics = {
+  ai:'Math and AI', code:'Web development', 'data-engineering':'SQL and data',
+  devops:'Containers and DevOps', java:'Java', kubernetes:'Kubernetes',
+  python:'Python', sql:'SQL and data', 'systems-c':'C and C++', tooling:'Git'
+};
 const lessons = new Map();
 const videos = new Map();
 for (const course of read('syllabus').courses) {
@@ -48,7 +53,9 @@ for (const course of read('syllabus').courses) {
   const lab = new URL(course.url).pathname.slice(1);
   const contents = course.modules.map(module => `<section><h2>${escape(module.name)}</h2><ol>${module.chapters.map(chapter => `<li>${link(paths.get(chapter.name), chapter.name)}<p>${escape(chapter.goal)}</p></li>`).join('')}</ol></section>`).join('');
   const cover = course.id === 'systems' ? 'waterfall-valley' : 'lab-'+course.id;
-  const header = `<img width="900" height="300" class="cover" src="../../art/${cover}.webp" alt=""><h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p><p>${escape(course.outcome)}</p><nav aria-label="Course actions">${link(paths.get(chapters[0].name),'Start learning')}${link('../../'+lab,'Open lab')}${link('../../exams/?track='+listing.exam,'Take practical exam')}</nav>`;
+  const tutorialTopic = tutorialTopics[course.id] || course.title;
+  const tutorials = link('../../watch/?topic='+encodeURIComponent(tutorialTopic),'Video tutorials');
+  const header = `<img width="900" height="300" class="cover" src="../../art/${cover}.webp" alt=""><h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p><p>${escape(course.outcome)}</p><nav aria-label="Course actions">${link(paths.get(chapters[0].name),'Start learning')}${link('../../'+lab,'Open lab')}${tutorials}${link('../../exams/?track='+listing.exam,'Take practical exam')}</nav>`;
   save(folder+'index.html',page(course.title,header+contents,'../../'));
   for (const [index, chapter] of chapters.entries()) {
     const material = bank[chapter.name]?.material;

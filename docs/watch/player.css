@@ -42,3 +42,19 @@ html.full-window{overflow:hidden}
 .watch-layout:is(.expanded,:fullscreen) #screen {min-height:0;height:auto;flex:1}
 .watch-layout:is(.expanded,:fullscreen) #fallback {display:none}
 .watch-layout:is(.expanded,:fullscreen) #actions {margin-top:.5rem}
+
+#video-search {display:grid;gap:.4rem;margin-bottom:.7rem}
+#video-topic {width:100%;min-width:0;font:inherit;padding:.5rem;border-radius:.35rem}
+.video-search-controls {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem}
+.video-search-controls input {min-width:0;width:100%}
+#picks {max-height:28rem;overflow:auto}
+#picks > div {padding:.35rem 0 .55rem}
+#picks > div > a {display:inline-block;margin:.25rem 0 0;font-size:.85rem}
+
+#screen video {display:block;width:100%;height:100%;object-fit:contain}
+#audio {display:block;width:100%;max-width:38rem}
+#audio-library, #audio-queue {padding-left:1.3rem}
+#audio-library li, #audio-queue li {display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.4rem}
+.compact-player #choose, .compact-player .watch-side, .compact-player #wide,
+.compact-player #video-popout, .compact-player details, .compact-player footer {display:none}
+.compact-player .watch-layout {display:block}

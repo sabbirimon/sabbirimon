@@ -35,7 +35,24 @@ export function parseVideo(input) {
     if (start) { embed.searchParams.set('start',String(start)); original.searchParams.set('t',start+'s'); }
     return {provider:'YouTube',embed:embed.href,original:original.href};
   }
-  if (!bilibiliHosts.has(host)) return null;
+  if (['vimeo.com','www.vimeo.com','player.vimeo.com'].includes(host)) {
+    const id = host === 'player.vimeo.com' && parts[0] === 'video' ? parts[1] : parts[0];
+    if (!positive.test(id || '')) return null;
+    const hash = params.get('h') || (host !== 'player.vimeo.com' ? parts[1] : '');
+    const embed = new URL('https://player.vimeo.com/video/'+id);
+    const original = new URL('https://vimeo.com/'+id);
+    if (/^[a-f0-9]{6,32}$/i.test(hash || '')) {
+      embed.searchParams.set('h',hash);
+      original.pathname += '/'+hash;
+    }
+    return {provider:'Vimeo',embed:embed.href,original:original.href};
+  }
+  if (!bilibiliHosts.has(host)) {
+    if (url.protocol === 'https:' && /\.(mp4|webm|ogv|m4v)$/i.test(url.pathname)) {
+      return {provider:'Video file',media:url.href,original:url.href};
+    }
+    return null;
+  }
   let id;
   if (parts.length===2 && parts[0]==='video') id=parts[1];
   if (parts.length===3 && parts[0]==='bangumi' && parts[1]==='play') id=parts[2];
