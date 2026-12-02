@@ -43,3 +43,14 @@ body{transition:background-color 1.4s ease,color .5s ease}.site-header nav{gap:2
 .coffee-support { padding: 1.5rem; text-align: center; }
 .coffee-support a { display: inline-grid; justify-items: center; gap: .6rem; font-weight: bold; color: inherit; }
 .coffee-support img { display: block; width: 144px; height: auto; box-sizing: content-box; padding: 14px; background: white; border-radius: 8px; }
+
+.coffee-support a { grid-template-columns: auto auto; align-items: center; gap: .5rem 1rem; padding: 1rem 1.25rem; color: #fff2c5; background: #19132c; border: 2px solid #68e6dc; border-radius: 12px; box-shadow: 0 0 10px #55ead95c, inset 0 0 18px #e74fc51c; }
+.coffee-support img { grid-column: 2; grid-row: 1 / 3; }
+.coffee-support span { grid-column: 1; font-size: 1rem; }
+.coffee-sprite { width: 88px; filter: drop-shadow(0 0 5px #ff71cd88); }
+.coffee-steam { animation: coffee-drift 2.4s steps(4) infinite; }
+.coffee-cup { animation: coffee-bob 2.4s steps(2) infinite; }
+@keyframes coffee-drift { from { transform: translateY(3px); opacity: .9; } to { transform: translateY(-3px); opacity: .2; } }
+@keyframes coffee-bob { 50% { transform: translateY(-1px); } }
+[data-motion="off"] .coffee-sprite * { animation: none; }
+@media(max-width:390px) { .coffee-support a { grid-template-columns: auto; } .coffee-support img { grid-column: 1; grid-row: 2; } }
