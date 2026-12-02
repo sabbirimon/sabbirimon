@@ -115,11 +115,14 @@ export function initLessonControls(root) {
       playSound('lesson');
     }
   });
-  sound.addEventListener('click', () => {
-    const on = setSound(!isSoundEnabled());
+  const syncSound = () => {
+    const on = isSoundEnabled();
     sound.textContent = on ? 'Sound on' : 'Sound off';
     sound.setAttribute('aria-pressed', String(on));
-  });
+  };
+  sound.addEventListener('click', () => setSound(!isSoundEnabled()));
+  document.addEventListener('imon:sound', syncSound);
+  syncSound();
   root.addEventListener('click', event => {
     if (event.target.closest('.lab-run')) playSound('run');
     if (event.target.closest('.lab-rail-star')) playSound('bookmark');

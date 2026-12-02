@@ -25,6 +25,7 @@ import { blueprintLabel, chapterBlueprintFor } from './networking-blueprint.js';
 import * as edgeApi from './edge-api.js';
 import { registerServiceWorker } from './service-worker.js';
 import { versioned } from './build-version.js';
+import { isSoundEnabled,playSound,setSound } from './audio.js';
 
 export { TRACK_PROGRESS_KEY };
 
@@ -278,6 +279,17 @@ export async function initTrackLab(root = document, options = {}) {
   const rail = root$.querySelector('[data-lab-rail]');
   const xpLabel = root$.querySelector('[data-lab-xp]');
   const runButton = root$.querySelector('[data-lab-run]');
+  const soundButton = root$.querySelector('[data-lab-sound]');
+  if (soundButton) {
+    const syncSound = () => {
+      const on = isSoundEnabled();
+      soundButton.textContent = on ? 'Sound on' : 'Sound off';
+      soundButton.setAttribute('aria-pressed', String(on));
+    };
+    soundButton.addEventListener('click', () => setSound(!isSoundEnabled()));
+    document.addEventListener('imon:sound', syncSound);
+    syncSound();
+  }
   const checkButton = root$.querySelector('[data-lab-check]');
   const resetButton = root$.querySelector('[data-lab-reset]');
   const openButton = root$.querySelector('[data-lab-open]');
@@ -859,6 +871,7 @@ export async function initTrackLab(root = document, options = {}) {
       result = { ok: false, message: 'The checker could not read your answer.', hint: String(error?.message || error) };
     }
     report(result, source);
+    playSound(result.ok ? 'correct' : 'retry');
     if (result.ok && !solved.has(exercise.id)) {
       solved.add(exercise.id);
       const xp = Number.isFinite(exercise.xp) ? exercise.xp : 20;
@@ -955,6 +968,7 @@ export async function initTrackLab(root = document, options = {}) {
   }
 
   runButton?.addEventListener('click', () => {
+    playSound('run');
     const exercise = state.exercise;
     const source = editor?.value || '';
     let result;

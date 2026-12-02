@@ -1,38 +1,62 @@
 // Output stays silent until the user opts in and the browser accepts a gesture.
 let enabled=false,context,music=false,musicTimer=null,musicStep=0;
+let resuming=null, queuedEffect=null;
 try {enabled=localStorage.getItem('imon-ui-sound')==='on';} catch {}
 export const isSoundEnabled=()=>enabled;
 
-async function resumeAudio(){
+function resumeAudio(){
   try {
     const AudioContext=window.AudioContext || window.webkitAudioContext;
-    if(!AudioContext)return false;
+    if(!AudioContext)return Promise.resolve(false);
     context ||= new AudioContext();
-    if(context.state!=='running')await context.resume();
-    return context.state==='running';
-  } catch {return false;}
+    if(context.state==='running')return Promise.resolve(true);
+    if(resuming)return resuming;
+    // Start resume inside the gesture, then flush one cue once audio is running.
+    resuming=context.resume().then(()=>{
+      const ready=context.state==='running';
+      if(ready&&enabled&&queuedEffect)soundEffect(context,queuedEffect);
+      return ready;
+    }).catch(()=>false).finally(()=>{
+      queuedEffect=null;
+      resuming=null;
+    });
+    return resuming;
+  } catch {return Promise.resolve(false);}
 }
 
 export function setSound(value){
   enabled=Boolean(value);
   try {localStorage.setItem('imon-ui-sound',enabled?'on':'off');} catch {}
   if(enabled)void resumeAudio().then(ready=>{if(ready&&enabled)playSound('enabled');});
+  else queuedEffect=null;
   document.dispatchEvent(new CustomEvent('imon:sound',{detail:{enabled}}));
   return enabled;
 }
 
 export function playSound(kind='click'){
-  if(enabled&&context?.state==='running')soundEffect(context,kind);
+  if(!enabled)return;
+  if(context?.state==='running')soundEffect(context,kind);
+  else if(resuming || globalThis.navigator?.userActivation?.isActive){
+    queuedEffect=kind;
+    if(!resuming)void resumeAudio();
+  }
 }
 
 // Resume an opted-in context after a browser interrupts audio. A click works
 // with touch, a mouse or an assistive input. Keyboard play also unlocks sound.
 if(typeof document!=='undefined'){
-  function unlock(){
-    if((enabled||music)&&context?.state!=='running')void resumeAudio();
+  function unlock(event){
+    if(event.isTrusted && (enabled||music)&&context?.state!=='running')void resumeAudio();
   }
+  document.addEventListener('pointerup',unlock,true);
   document.addEventListener('click',unlock,true);
   document.addEventListener('keydown',unlock,true);
+  window.addEventListener('storage',event=>{
+    if(event.key!=='imon-ui-sound')return;
+    enabled=event.newValue==='on';
+    if(!enabled)queuedEffect=null;
+    document.dispatchEvent(new CustomEvent('imon:sound',{detail:{enabled}}));
+  });
 }
 
 const melody=[392,0,494,587,523,494,0,440,349,0,440,523,494,440,0,392];

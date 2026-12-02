@@ -1,3 +1,4 @@
+import {isSoundEnabled,playSound,setSound} from './audio.js';
 import {scenarios} from './systems-models.js';
 
 const queue = scenarios.find(scenario => scenario.id === 'system-queue');
@@ -19,6 +20,19 @@ if (queue && workers) {
     }
   };
   workers.addEventListener('input', update);
+  workers.addEventListener('change', () => playSound('move'));
   workers.closest('.lab-demo-control').hidden = false;
   update();
+}
+
+const effects = document.querySelector('[data-site-effects]');
+if (effects) {
+  const sync = () => effects.setAttribute('aria-pressed', String(isSoundEnabled()));
+  effects.hidden = false;
+  effects.addEventListener('click', () => setSound(!isSoundEnabled()));
+  document.addEventListener('imon:sound', sync);
+  sync();
+  document.querySelectorAll('[data-nav-toggle], [data-command-palette-open]').forEach(button => {
+    button.addEventListener('click', () => playSound('click'));
+  });
 }
