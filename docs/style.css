@@ -39,3 +39,7 @@ body{transition:background-color 1.4s ease,color .5s ease}.site-header nav{gap:2
 .auth-button{padding:9px 12px;font-size:9px;letter-spacing:.5px}
 .github-link{padding:8px 12px;gap:8px;font-size:12px}
 @media(max-width:900px){.site-header nav{gap:18px}.auth-button{padding:8px 10px}.github-link{padding:7px 10px}}
+
+.coffee-support { padding: 1.5rem; text-align: center; }
+.coffee-support a { display: inline-grid; justify-items: center; gap: .6rem; font-weight: bold; color: inherit; }
+.coffee-support img { display: block; width: 144px; height: auto; box-sizing: content-box; padding: 14px; background: white; border-radius: 8px; }
