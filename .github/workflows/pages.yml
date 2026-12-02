@@ -73,6 +73,8 @@ jobs:
         run: node scripts/build-search-index.mjs
       - name: Check the published course catalog matches the labs
         run: node scripts/course-catalog.mjs --check
+      - name: Check language practice pages match the problem lists
+        run: node scripts/build-interview-practice.mjs --check
       - name: Check the source credits match the published courses
         # The credits page lists how many exercises each source family
         # covers. Those counts are generated from the same course data

@@ -171,3 +171,5 @@ Pick a game from the reel. Steer [Snake](https://imon.com.bd/#arcade) toward its
 [LinkedIn](https://linkedin.com/in/sabbirimon) · [Facebook](https://www.facebook.com/mr.sabbirimon/) · [Medium](https://medium.com/@sabbirimon) · [YouTube](https://youtube.com/@sabbirimon) · [X](https://x.com/sabbirimon) · [Buy me a coffee](https://buymeacoffee.com/sabbirimon)
 
 WhatsApp · **@imons**
+
+The [learning requirements](REQUIREMENTS.md), [build progress](BUILD-PROGRESS.md) and [development guide](DEVELOPMENT.md) track the course redesign, interview practice and release checks.

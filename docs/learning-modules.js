@@ -168,6 +168,13 @@ export function chapterPlacement(track, chapter) {
   return {module:'Additional studies', level:'Unclassified'};
 }
 
+export function orderedChapters(track, chapters) {
+  const modules = [...(curriculum[track] || []), ...(trackModules[track] || [])];
+  const sequence = modules.flatMap(([, ...bands]) => bands.flat());
+  const present = new Set(chapters);
+  return [...new Set([...sequence.filter(name => present.has(name)), ...chapters])];
+}
+
 export function courseModules(track, chapters) {
   const available = new Set(chapters.map(chapter => chapterPlacement(track, chapter).module));
   const named = (curriculum[track] || []).map(([name]) => name)

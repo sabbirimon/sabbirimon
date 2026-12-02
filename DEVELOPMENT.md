@@ -236,3 +236,9 @@ The Python practice studio uses selected MIT-licensed canonical cases from Exerc
 Apply `scripts/site-management.sql` after the administration and learning-board migrations to enable the member directory, course authoring, storage reports, audit log and editorial backups. The editor can stage a member by email. Authentication is established by the matching provider sign-in. Snapshots restore the authored library, notices and public site settings in one transaction after validating the previous site version. A reset pauses metrics. Logs, identities, player saves and version-controlled assets have separate lifecycles.
 
 Apply `scripts/course-content.sql` after `scripts/site-management.sql` to add the curriculum to the admin panel. It creates the `course_tracks`, `course_chapters`, `course_exercises`, `course_questions` and `course_cases` tables, plus the `manage_course` function that the Curriculum studio calls. Every table carries a revision number and a published flag, and every change goes through the `course_content_log`. The studio edits the same shapes the course modules and exam papers use on disk, so a track file can be imported and exported without conversion.
+
+## Language interview practice
+
+Edit the language mappings, core-learning notes and provider problem lists in `scripts/build-interview-practice.mjs`. Run `node scripts/build-interview-practice.mjs` to regenerate the static pages under `docs/practice/`. Run the same command with `--check` to detect stale generated pages, then run `node scripts/course-catalog.mjs --check` and `python3 scripts/check-site.py`. The problem lists are learning resources. Completion checkboxes are local self-assessments and never award exam credit.
+
+See [learning requirements](REQUIREMENTS.md) for acceptance criteria and [build progress](BUILD-PROGRESS.md) for the last verified status.

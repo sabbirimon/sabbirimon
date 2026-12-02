@@ -16,7 +16,7 @@
 
 import fs from 'node:fs';
 import {TRACKS} from '../docs/lab-tracks.js';
-import {chapterPlacement, courseModules, levels as LEVELS} from '../docs/learning-modules.js';
+import {chapterPlacement, courseModules, orderedChapters, levels as LEVELS} from '../docs/learning-modules.js';
 import {SYLLABUS_NOTES, DEFAULT_LEVEL, spreadHours} from '../docs/syllabus-data.js';
 import {TRACK_CURRICULUM, toExercises} from '../docs/lab-curriculum.js';
 
@@ -154,7 +154,7 @@ function chaptersOf(bank, track, exercises) {
       }
     }
   }
-  return Object.entries(bank).map(([name, chapter]) => ({
+  return orderedChapters(track.id, Object.keys(bank)).map(name => [name, bank[name]]).map(([name, chapter]) => ({
     name,
     goal: chapter.goal || '',
     outcome: chapter.outcome || '',
@@ -297,11 +297,11 @@ function courseCards(module) {
 async function syllabusFor(track) {
   const module = await importFresh('../docs/' + track.chapters);
   const bank = chapterBank(module);
-  const card = courseCard(module);
+  const card = track.id === 'code' ? module.HTML_COURSE : courseCard(module);
   if (!bank) return null;
 
   const notes = SYLLABUS_NOTES[track.id] || {};
-  const cards = courseCards(module);
+  const cards = track.id === 'code' ? [module.HTML_COURSE, module.CSS_COURSE, module.JS_COURSE] : courseCards(module);
   const exercises = await exercisesFor(track);
   const chapters = chaptersOf(bank, track, exercises);
   const moduleNames = courseModules(track.id, chapters.map(chapter => chapter.name));

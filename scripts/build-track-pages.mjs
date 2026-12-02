@@ -28,6 +28,8 @@ function scriptName(track) {
   return OWN_PAGE.has(track.id) ? 'track-lab.js' : 'track-lab.js';
 }
 
+const practicePath = {'python': 'python', 'typescript': 'typescript', 'node': 'javascript', 'react': 'javascript', 'django': 'python', 'frontend': 'javascript', 'systems-c': 'index', 'mobile': 'index', 'java': 'java', 'php': 'php', 'sql': 'sql', 'linux': 'bash', 'cloudflare': 'javascript', 'tooling': 'bash'};
+
 const page = (track, name) => `<!doctype html>
 <html lang="en">
 <head>
@@ -56,7 +58,7 @@ const page = (track, name) => `<!doctype html>
     <span class="lab-brand-mark" aria-hidden="true">I</span>
     <span class="lab-brand-text" data-wordmark>IMON.WORLD</span>
   </a>
-  <nav class="lab-topnav" aria-label="Learning">
+  <nav class="lab-topnav" aria-label="Learning">${practicePath[track.id] ? `<a href="practice/${practicePath[track.id]}.html">Interview practice</a>` : ''}
     <a href="./#learn">All labs</a>
     <a href="courses.html">Course catalog</a>
     <a href="syllabus.html#${track.id}">Syllabus</a>

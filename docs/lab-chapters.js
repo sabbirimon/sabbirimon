@@ -79,8 +79,8 @@ export const CHAPTERS = {
         code: '<p>Hello</p>\n│    │    └─ closing tag\n│    └──── content\n└───────── opening tag'
       },
       {
-        title: 'Self-closing elements have no content',
-        body: 'An image or a line break holds nothing, so it has no closing tag. In HTML5 the slash is optional.',
+        title: 'Void elements have no closing tag',
+        body: 'Elements such as img and br cannot contain text or child elements. Write an opening tag only.',
         code: '<img src="cat.png" alt="A cat">\n<br>'
       },
       {

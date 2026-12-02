@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-02",
   "totals": {
     "courses": 27,
     "modules": 87,
@@ -14,9 +14,9 @@
       "summary": "Build real pages in the browser. HTML for structure, CSS for layout, JavaScript for behaviour.",
       "level": "Beginner",
       "hours": 75.1,
-      "courseName": "The Origins II: CSS · The Origins I: HTML · The Origins III: JavaScript",
+      "courseName": "The Origins I: HTML · The Origins II: CSS · The Origins III: JavaScript",
       "outcome": "You can write a page from scratch: mark it up so it is accessible, style it so it holds together at every width, and make it behave the way a person expects a button to behave.",
-      "needs": "Some HTML is helpful, but the CSS chapters each explain the tags they use.",
+      "needs": "No prior coding experience needed.",
       "prerequisites": [
         "A browser and a text editor. That is the whole list.",
         "Nothing about programming is assumed — the first module starts from what a web page is."
@@ -34,16 +34,16 @@
       ],
       "tools": [],
       "topics": [
-        "CSS selectors and properties",
-        "Colors and fonts",
-        "Sizing and spacing",
-        "Layouts and positioning",
-        "Responsive design",
         "HTML fundamentals",
         "HTML tags and elements",
         "Web page structure",
         "Forms and inputs",
         "Semantic HTML",
+        "CSS selectors and properties",
+        "Colors and fonts",
+        "Sizing and spacing",
+        "Layouts and positioning",
+        "Responsive design",
         "Syntax and comments",
         "Variables and types",
         "Operators",
@@ -110,37 +110,6 @@
           "level": "Advanced",
           "hours": 14.2,
           "chapters": [
-            {
-              "name": "HTML · Tables & media",
-              "goal": "Learn the elements that carry data, pictures, sound and video.",
-              "outcome": "You can present data in a table and put pictures, sound and video on a page.",
-              "exam": "The checker looks for the elements and attributes the exercise names, such as table, thead, th, td, colspan, img, video or audio.",
-              "blocks": 5,
-              "exercises": 8,
-              "exerciseIds": [
-                "w3-html-tables-01-table",
-                "w3-html-tables-02-rowspan",
-                "w3-html-lists-01-ordered",
-                "w3-html-lists-02-nested",
-                "w3-html-media-01-image",
-                "w3-html-media-02-video",
-                "w3-html-media-03-audio",
-                "w3-css-responsive-01-viewport"
-              ]
-            },
-            {
-              "name": "HTML · Form engineering",
-              "goal": "Make data-entry constraints executable in the browser and keep controls labeled and submittable.",
-              "outcome": "You can ship an accessible form whose acceptance rules and serialized values agree.",
-              "exam": "The checker parses your markup, changes the field through several boundary cases and calls the browser’s native constraint-validation API. It reads FormData to check submitted values.",
-              "blocks": 3,
-              "exercises": 3,
-              "exerciseIds": [
-                "html-telemetry-step",
-                "html-batch-id",
-                "html-remote-date"
-              ]
-            },
             {
               "name": "HTML · Elements",
               "goal": "Learn the elements a page is built from, and how to write them correctly.",
@@ -210,6 +179,37 @@
                 "cx-4-semantic-html-25-figures",
                 "cx-4-semantic-html-26-final-touches"
               ]
+            },
+            {
+              "name": "HTML · Tables & media",
+              "goal": "Learn the elements that carry data, pictures, sound and video.",
+              "outcome": "You can present data in a table and put pictures, sound and video on a page.",
+              "exam": "The checker looks for the elements and attributes the exercise names, such as table, thead, th, td, colspan, img, video or audio.",
+              "blocks": 5,
+              "exercises": 8,
+              "exerciseIds": [
+                "w3-html-tables-01-table",
+                "w3-html-tables-02-rowspan",
+                "w3-html-lists-01-ordered",
+                "w3-html-lists-02-nested",
+                "w3-html-media-01-image",
+                "w3-html-media-02-video",
+                "w3-html-media-03-audio",
+                "w3-css-responsive-01-viewport"
+              ]
+            },
+            {
+              "name": "HTML · Form engineering",
+              "goal": "Make data-entry constraints executable in the browser and keep controls labeled and submittable.",
+              "outcome": "You can ship an accessible form whose acceptance rules and serialized values agree.",
+              "exam": "The checker parses your markup, changes the field through several boundary cases and calls the browser’s native constraint-validation API. It reads FormData to check submitted values.",
+              "blocks": 3,
+              "exercises": 3,
+              "exerciseIds": [
+                "html-telemetry-step",
+                "html-batch-id",
+                "html-remote-date"
+              ]
             }
           ]
         },
@@ -218,21 +218,6 @@
           "level": "Intermediate",
           "hours": 14.2,
           "chapters": [
-            {
-              "name": "CSS · Grid",
-              "goal": "Learn to lay a page out in rows and columns, and to rearrange it for a small screen.",
-              "outcome": "You can lay a page out in a grid and rearrange it when the screen gets narrow.",
-              "exam": "The checker looks for the grid properties the exercise names — display: grid, grid-template-columns, gap, grid-area or @media.",
-              "blocks": 5,
-              "exercises": 5,
-              "exerciseIds": [
-                "w3-css-grid-01-container",
-                "w3-css-grid-02-columns",
-                "w3-css-grid-03-gap",
-                "w3-css-grid-04-area",
-                "w3-css-responsive-02-media"
-              ]
-            },
             {
               "name": "CSS · Selectors",
               "goal": "Learn how to pick out the exact elements you want to change.",
@@ -321,6 +306,21 @@
                 "cx-5-flexbox-30-flexible-sizing",
                 "cx-5-flexbox-31-pokemon-cards"
               ]
+            },
+            {
+              "name": "CSS · Grid",
+              "goal": "Learn to lay a page out in rows and columns, and to rearrange it for a small screen.",
+              "outcome": "You can lay a page out in a grid and rearrange it when the screen gets narrow.",
+              "exam": "The checker looks for the grid properties the exercise names — display: grid, grid-template-columns, gap, grid-area or @media.",
+              "blocks": 5,
+              "exercises": 5,
+              "exerciseIds": [
+                "w3-css-grid-01-container",
+                "w3-css-grid-02-columns",
+                "w3-css-grid-03-gap",
+                "w3-css-grid-04-area",
+                "w3-css-responsive-02-media"
+              ]
             }
           ]
         },
@@ -329,6 +329,22 @@
           "level": "Advanced",
           "hours": 26.4,
           "chapters": [
+            {
+              "name": "JavaScript · The Basics",
+              "goal": "Learn the core of JavaScript: values, variables, functions and the way it reaches into the page.",
+              "outcome": "You can reach into a page and change it in response to what a person does.",
+              "exam": "The checker reads your script as text and looks for the constructs the exercise names — the variable, the function, the selector, the event.",
+              "blocks": 5,
+              "exercises": 6,
+              "exerciseIds": [
+                "cx-js-1-calculator",
+                "cx-js-2-dom",
+                "cx-js-3-event",
+                "cx-js-4-object",
+                "cx-js-5-storage",
+                "cx-js-6-format"
+              ]
+            },
             {
               "name": "JavaScript · Variables & types",
               "goal": "Learn how to name a value, how to pick the keyword that declares it, and how to ask what type it is.",
@@ -471,22 +487,6 @@
               "exerciseIds": [
                 "w3-js-errors-01-try",
                 "w3-js-errors-02-throw"
-              ]
-            },
-            {
-              "name": "JavaScript · The Basics",
-              "goal": "Learn the core of JavaScript: values, variables, functions and the way it reaches into the page.",
-              "outcome": "You can reach into a page and change it in response to what a person does.",
-              "exam": "The checker reads your script as text and looks for the constructs the exercise names — the variable, the function, the selector, the event.",
-              "blocks": 5,
-              "exercises": 6,
-              "exerciseIds": [
-                "cx-js-1-calculator",
-                "cx-js-2-dom",
-                "cx-js-3-event",
-                "cx-js-4-object",
-                "cx-js-5-storage",
-                "cx-js-6-format"
               ]
             }
           ]
@@ -670,23 +670,6 @@
           "hours": 1.5,
           "chapters": [
             {
-              "name": "Working with APIs",
-              "goal": "Call an HTTP API safely: check the status, read the body, page the results and fail in a controlled way.",
-              "outcome": "You can write API code that handles failure deliberately instead of crashing on it.",
-              "exam": "You write Python that calls the API and prints something. The checker runs it and compares the printed output.",
-              "blocks": 7,
-              "exercises": 7,
-              "exerciseIds": [
-                "ai-api-first-call",
-                "ai-api-read-json",
-                "ai-api-check-status",
-                "ai-api-search",
-                "ai-api-pagination",
-                "ai-api-retry",
-                "ai-api-timeout"
-              ]
-            },
-            {
               "name": "Working with data",
               "goal": "Store and query data in SQL — create, insert, select, update, delete and aggregate.",
               "outcome": "You can shape and query the data a model is built on, and you know why the filtering belongs in SQL.",
@@ -702,6 +685,23 @@
                 "ai-db-delete",
                 "ai-db-aggregate"
               ]
+            },
+            {
+              "name": "Working with APIs",
+              "goal": "Call an HTTP API safely: check the status, read the body, page the results and fail in a controlled way.",
+              "outcome": "You can write API code that handles failure deliberately instead of crashing on it.",
+              "exam": "You write Python that calls the API and prints something. The checker runs it and compares the printed output.",
+              "blocks": 7,
+              "exercises": 7,
+              "exerciseIds": [
+                "ai-api-first-call",
+                "ai-api-read-json",
+                "ai-api-check-status",
+                "ai-api-search",
+                "ai-api-pagination",
+                "ai-api-retry",
+                "ai-api-timeout"
+              ]
             }
           ]
         },
@@ -710,19 +710,6 @@
           "level": "Advanced",
           "hours": 1.8,
           "chapters": [
-            {
-              "name": "Model evaluation studio",
-              "goal": "Use labeled examples to measure decision cost, choose a threshold and score a ranked retrieval result.",
-              "outcome": "You can compare decision thresholds and diagnose whether a retrieval change helped users reach a relevant item sooner.",
-              "exam": "The local Python interpreter runs each function on multiple inputs, including ties, repeated documents and empty lists.",
-              "blocks": 3,
-              "exercises": 3,
-              "exerciseIds": [
-                "ai-eval-cost",
-                "ai-eval-operating-point",
-                "ai-eval-ranking"
-              ]
-            },
             {
               "name": "AI safety",
               "goal": "Recognise the ways an AI system can be attacked, and put a guard in front of each one.",
@@ -739,6 +726,19 @@
                 "ai-design-hallucination",
                 "ai-design-privacy",
                 "ai-design-eval"
+              ]
+            },
+            {
+              "name": "Model evaluation studio",
+              "goal": "Use labeled examples to measure decision cost, choose a threshold and score a ranked retrieval result.",
+              "outcome": "You can compare decision thresholds and diagnose whether a retrieval change helped users reach a relevant item sooner.",
+              "exam": "The local Python interpreter runs each function on multiple inputs, including ties, repeated documents and empty lists.",
+              "blocks": 3,
+              "exercises": 3,
+              "exerciseIds": [
+                "ai-eval-cost",
+                "ai-eval-operating-point",
+                "ai-eval-ranking"
               ]
             }
           ]
@@ -1377,6 +1377,32 @@
           "hours": 9.6,
           "chapters": [
             {
+              "name": "Diodes and rectification",
+              "goal": "Turn an alternating signal into a steady one and know what a diode will not do.",
+              "outcome": "You know how a linear power supply works and what limits it.",
+              "exam": "You are asked for a smoothed output voltage, a ripple figure, or the average of a rectified waveform.",
+              "blocks": 4,
+              "exercises": 3,
+              "exerciseIds": [
+                "circuit-rectifier-average",
+                "circuit-ripple",
+                "circuit-diode-equation"
+              ]
+            },
+            {
+              "name": "LEDs and light",
+              "goal": "Size the resistor that keeps an LED alive and put out the right light.",
+              "outcome": "You can pick a resistor that keeps an LED safe and bright enough.",
+              "exam": "You are asked for a limiting resistor, or for the current through a given circuit.",
+              "blocks": 4,
+              "exercises": 3,
+              "exerciseIds": [
+                "circuit-led-current",
+                "circuit-led-efficiency",
+                "circuit-build-led"
+              ]
+            },
+            {
               "name": "Capacitors and the RC circuit",
               "goal": "Work out how fast a capacitor charges and discharges, and pick the values to suit.",
               "outcome": "You can say how long a circuit takes to settle, and why it does not settle instantly.",
@@ -1414,32 +1440,6 @@
                 "circuit-filter-cutoff",
                 "circuit-resonance",
                 "circuit-filter-choice"
-              ]
-            },
-            {
-              "name": "Diodes and rectification",
-              "goal": "Turn an alternating signal into a steady one and know what a diode will not do.",
-              "outcome": "You know how a linear power supply works and what limits it.",
-              "exam": "You are asked for a smoothed output voltage, a ripple figure, or the average of a rectified waveform.",
-              "blocks": 4,
-              "exercises": 3,
-              "exerciseIds": [
-                "circuit-rectifier-average",
-                "circuit-ripple",
-                "circuit-diode-equation"
-              ]
-            },
-            {
-              "name": "LEDs and light",
-              "goal": "Size the resistor that keeps an LED alive and put out the right light.",
-              "outcome": "You can pick a resistor that keeps an LED safe and bright enough.",
-              "exam": "You are asked for a limiting resistor, or for the current through a given circuit.",
-              "blocks": 4,
-              "exercises": 3,
-              "exerciseIds": [
-                "circuit-led-current",
-                "circuit-led-efficiency",
-                "circuit-build-led"
               ]
             },
             {
@@ -1609,6 +1609,20 @@
           "hours": 10.5,
           "chapters": [
             {
+              "name": "Cloud usage",
+              "goal": "Turn a running workload into instance-hours, and a retention policy into stored bytes you can defend.",
+              "outcome": "You can take a cloud bill apart into instance-hours and stored bytes, and make a retention or shutdown decision you can justify on the numbers.",
+              "exam": "Calculate the instance-hours for a fleet running a job for a given number of hours, and say which charges survive stopping an instance. Calculate the stored volume for a retention window and state the recovery cost of shortening it.",
+              "blocks": 7,
+              "exercises": 4,
+              "exerciseIds": [
+                "cloud-runtime",
+                "cloud-retention",
+                "cloud-storage-cost",
+                "cloud-reserved"
+              ]
+            },
+            {
               "name": "System design",
               "goal": "Work out what happens to a backlog and to a database when a single control changes.",
               "outcome": "You can size a worker pool and a cache from two numbers each, and say which lever to pull when a service is under pressure.",
@@ -1621,20 +1635,6 @@
                 "system-population",
                 "system-breakdown",
                 "system-retries"
-              ]
-            },
-            {
-              "name": "Cloud usage",
-              "goal": "Turn a running workload into instance-hours, and a retention policy into stored bytes you can defend.",
-              "outcome": "You can take a cloud bill apart into instance-hours and stored bytes, and make a retention or shutdown decision you can justify on the numbers.",
-              "exam": "Calculate the instance-hours for a fleet running a job for a given number of hours, and say which charges survive stopping an instance. Calculate the stored volume for a retention window and state the recovery cost of shortening it.",
-              "blocks": 7,
-              "exercises": 4,
-              "exerciseIds": [
-                "cloud-runtime",
-                "cloud-retention",
-                "cloud-storage-cost",
-                "cloud-reserved"
               ]
             },
             {
@@ -1681,6 +1681,19 @@
           "hours": 6,
           "chapters": [
             {
+              "name": "Electronics",
+              "goal": "Predict a voltage divider output from the two resistances and see how sensitive it is.",
+              "outcome": "You can design a divider for a target ratio, predict what a meter will read on it, and know when loading will change your answer.",
+              "exam": "Calculate the midpoint voltage of a divider from the supply and the two resistances, explain what a voltmeter across the lower resistor reads, and say why a high-impedance meter gives a more accurate result on a high-resistance divider.",
+              "blocks": 7,
+              "exercises": 3,
+              "exerciseIds": [
+                "electronics-divider",
+                "electronics-power",
+                "electronics-thevenin"
+              ]
+            },
+            {
               "name": "Digital signals",
               "goal": "Read the bits of a sample and work out how many readings a cycle really gets.",
               "outcome": "You can read a sample bit by bit and sanity-check a capture by asking what the sample rate should have been.",
@@ -1692,19 +1705,6 @@
                 "signals-sampling",
                 "signals-quantise",
                 "signals-nyquist"
-              ]
-            },
-            {
-              "name": "Electronics",
-              "goal": "Predict a voltage divider output from the two resistances and see how sensitive it is.",
-              "outcome": "You can design a divider for a target ratio, predict what a meter will read on it, and know when loading will change your answer.",
-              "exam": "Calculate the midpoint voltage of a divider from the supply and the two resistances, explain what a voltmeter across the lower resistor reads, and say why a high-impedance meter gives a more accurate result on a high-resistance divider.",
-              "blocks": 7,
-              "exercises": 3,
-              "exerciseIds": [
-                "electronics-divider",
-                "electronics-power",
-                "electronics-thevenin"
               ]
             },
             {
@@ -2014,26 +2014,6 @@
               ]
             },
             {
-              "name": "Networking · Packet Tracer and Wireshark",
-              "goal": "Build the network in a simulator, then look at the real packets on the wire.",
-              "outcome": "You can build a network in Packet Tracer and read the packets it produces in Wireshark, and you know which one to trust when they disagree.",
-              "exam": "Name the two tools, say what each one shows that the other cannot, and describe how you would use a display filter to find every packet to one host.",
-              "blocks": 9,
-              "exercises": 10,
-              "exerciseIds": [
-                "ccna-tools-01-capture-filter",
-                "ccna-tools-02-display-filter",
-                "ccna-tools-03-tcp-port-filter",
-                "ccna-tools-04-tcp-handshake",
-                "ccna-tools-05-dns-transaction",
-                "ccna-tools-06-nxdomain",
-                "ccna-tools-07-packet-tracer-interface",
-                "ccna-tools-08-three-panes",
-                "ccna-tools-09-follow-stream",
-                "ccna-tools-10-server-side-capture"
-              ]
-            },
-            {
               "name": "Networking · IPv6",
               "goal": "Configure and route IPv6, and understand how it differs from IPv4 at every layer.",
               "outcome": "You can configure an IPv6 interface, subnet it, route it and read the addresses on an interface without guessing.",
@@ -2061,6 +2041,26 @@
                 "ccna-ipv6-18-eui64",
                 "ccna-ipv6-19-dual-stack",
                 "ccna-ipv6-20-privacy-address"
+              ]
+            },
+            {
+              "name": "Networking · Packet Tracer and Wireshark",
+              "goal": "Build the network in a simulator, then look at the real packets on the wire.",
+              "outcome": "You can build a network in Packet Tracer and read the packets it produces in Wireshark, and you know which one to trust when they disagree.",
+              "exam": "Name the two tools, say what each one shows that the other cannot, and describe how you would use a display filter to find every packet to one host.",
+              "blocks": 9,
+              "exercises": 10,
+              "exerciseIds": [
+                "ccna-tools-01-capture-filter",
+                "ccna-tools-02-display-filter",
+                "ccna-tools-03-tcp-port-filter",
+                "ccna-tools-04-tcp-handshake",
+                "ccna-tools-05-dns-transaction",
+                "ccna-tools-06-nxdomain",
+                "ccna-tools-07-packet-tracer-interface",
+                "ccna-tools-08-three-panes",
+                "ccna-tools-09-follow-stream",
+                "ccna-tools-10-server-side-capture"
               ]
             },
             {
@@ -2374,22 +2374,6 @@
           "hours": 12.6,
           "chapters": [
             {
-              "name": "Device support · The diagnostic workflow",
-              "goal": "Work in a fixed order so the fault is found once.",
-              "outcome": "You find faults in a fixed order and can hand over a ticket that another person can pick up and finish.",
-              "exam": "Describe the layered method in order and say why you change one thing at a time. Give three reasons to escalate rather than continue.",
-              "blocks": 6,
-              "exercises": 6,
-              "exerciseIds": [
-                "aplus-workflow-01-question",
-                "aplus-workflow-02-backup-first",
-                "aplus-workflow-03-reproduce",
-                "aplus-workflow-04-escalate",
-                "aplus-workflow-05-document",
-                "aplus-workflow-06-verify"
-              ]
-            },
-            {
               "name": "Device support · The tools on the bench",
               "goal": "Know what each tool on the bench is for, and get it working before you need it.",
               "outcome": "You can put a working tool on the bench, use it to turn a guess into a fact, and say which tool answers the question in front of you.",
@@ -2412,6 +2396,22 @@
                 "aplus-tools-13-multimeter-rails",
                 "aplus-tools-14-cable-tester",
                 "aplus-tools-15-fact-not-guess"
+              ]
+            },
+            {
+              "name": "Device support · The diagnostic workflow",
+              "goal": "Work in a fixed order so the fault is found once.",
+              "outcome": "You find faults in a fixed order and can hand over a ticket that another person can pick up and finish.",
+              "exam": "Describe the layered method in order and say why you change one thing at a time. Give three reasons to escalate rather than continue.",
+              "blocks": 6,
+              "exercises": 6,
+              "exerciseIds": [
+                "aplus-workflow-01-question",
+                "aplus-workflow-02-backup-first",
+                "aplus-workflow-03-reproduce",
+                "aplus-workflow-04-escalate",
+                "aplus-workflow-05-document",
+                "aplus-workflow-06-verify"
               ]
             }
           ]
@@ -2613,17 +2613,6 @@
               ]
             },
             {
-              "name": "Data services · Watching for changes",
-              "goal": "Notice that a file changed without reading the whole directory, and send only what changed.",
-              "outcome": "You can watch a directory for changes and send only the files whose contents actually changed.",
-              "exam": "Explain why a watcher event on its own cannot be trusted, and describe what the client does after the watcher fires that makes the change real.",
-              "blocks": 4,
-              "exercises": 1,
-              "exerciseIds": [
-                "metadatasync-004-watch-the-directory-and-hash-what-changed"
-              ]
-            },
-            {
               "name": "Data services · Authentication",
               "goal": "Know who is calling the API, and keep the password out of the database in a form that cannot be reversed.",
               "outcome": "You can authenticate an API call, keep passwords in a form that cannot be reversed, and know what a token carries.",
@@ -2632,6 +2621,17 @@
               "exercises": 1,
               "exerciseIds": [
                 "metadatasync-006-protect-the-api-with-jwt-and-bcrypt"
+              ]
+            },
+            {
+              "name": "Data services · Watching for changes",
+              "goal": "Notice that a file changed without reading the whole directory, and send only what changed.",
+              "outcome": "You can watch a directory for changes and send only the files whose contents actually changed.",
+              "exam": "Explain why a watcher event on its own cannot be trusted, and describe what the client does after the watcher fires that makes the change real.",
+              "blocks": 4,
+              "exercises": 1,
+              "exerciseIds": [
+                "metadatasync-004-watch-the-directory-and-hash-what-changed"
               ]
             }
           ]
@@ -2840,6 +2840,20 @@
               ]
             },
             {
+              "name": "TypeScript · Functions",
+              "goal": "Type the parameters, the return and the optional parts of a function.",
+              "outcome": "You can give any function a precise signature, so callers are guided and mistakes are caught at the call site.",
+              "exam": "Write a function with an optional parameter, a rest parameter and a union parameter, and say how you narrow the union inside it.",
+              "blocks": 6,
+              "exercises": 4,
+              "exerciseIds": [
+                "ts-21-function-typing",
+                "ts-22-optional-parameter",
+                "ts-23-rest-parameter",
+                "ts-24-overloaded-signatures"
+              ]
+            },
+            {
               "name": "TypeScript · Classes",
               "goal": "Write classes with types, access rules and inheritance that the compiler checks.",
               "outcome": "You can model a domain object with types that keep it from being built in a broken state.",
@@ -2852,20 +2866,6 @@
                 "ts-18-access-modifiers",
                 "ts-19-implements-interface",
                 "ts-20-abstract-class"
-              ]
-            },
-            {
-              "name": "TypeScript · Functions",
-              "goal": "Type the parameters, the return and the optional parts of a function.",
-              "outcome": "You can give any function a precise signature, so callers are guided and mistakes are caught at the call site.",
-              "exam": "Write a function with an optional parameter, a rest parameter and a union parameter, and say how you narrow the union inside it.",
-              "blocks": 6,
-              "exercises": 4,
-              "exerciseIds": [
-                "ts-21-function-typing",
-                "ts-22-optional-parameter",
-                "ts-23-rest-parameter",
-                "ts-24-overloaded-signatures"
               ]
             },
             {
@@ -3505,19 +3505,6 @@
               ]
             },
             {
-              "name": "React · Forms",
-              "goal": "Build a form whose values live in state and are validated before use.",
-              "outcome": "You can build a form whose values live in one place, are validated before they are sent, and are announced properly.",
-              "exam": "Write a controlled form with two fields and one state object, and say how the error message is tied to its input.",
-              "blocks": 6,
-              "exercises": 3,
-              "exerciseIds": [
-                "react-13-handle-a-change-event",
-                "react-14-control-an-input-value",
-                "react-15-submit-a-form"
-              ]
-            },
-            {
               "name": "React · Conditional Rendering",
               "goal": "Show one thing or another, and show nothing at all when there is nothing to show.",
               "outcome": "You can render any branch of a UI from state without the special cases surprising you.",
@@ -3541,6 +3528,19 @@
                 "react-19-give-list-items-a-key",
                 "react-20-filter-a-list-before-mapping",
                 "react-21-sort-a-list-without-changing-the-original"
+              ]
+            },
+            {
+              "name": "React · Forms",
+              "goal": "Build a form whose values live in state and are validated before use.",
+              "outcome": "You can build a form whose values live in one place, are validated before they are sent, and are announced properly.",
+              "exam": "Write a controlled form with two fields and one state object, and say how the error message is tied to its input.",
+              "blocks": 6,
+              "exercises": 3,
+              "exerciseIds": [
+                "react-13-handle-a-change-event",
+                "react-14-control-an-input-value",
+                "react-15-submit-a-form"
               ]
             },
             {
@@ -3745,19 +3745,6 @@
               ]
             },
             {
-              "name": "Django · Forms",
-              "goal": "Collect input safely, with validation on both sides.",
-              "outcome": "You can collect input through a form that validates it and writes it to the database in one safe step.",
-              "exam": "Write a ModelForm with a custom clean method, say when you must call is_valid, and explain what a widget is.",
-              "blocks": 6,
-              "exercises": 3,
-              "exerciseIds": [
-                "django-22-write-a-form",
-                "django-23-write-a-model-form",
-                "django-24-validate-a-form"
-              ]
-            },
-            {
               "name": "Django · Views",
               "goal": "Handle a request and produce a response.",
               "outcome": "You can turn a URL into a response and choose the right style of view for the job.",
@@ -3792,6 +3779,19 @@
               "exercises": 1,
               "exerciseIds": [
                 "django-31-map-a-url"
+              ]
+            },
+            {
+              "name": "Django · Forms",
+              "goal": "Collect input safely, with validation on both sides.",
+              "outcome": "You can collect input through a form that validates it and writes it to the database in one safe step.",
+              "exam": "Write a ModelForm with a custom clean method, say when you must call is_valid, and explain what a widget is.",
+              "blocks": 6,
+              "exercises": 3,
+              "exerciseIds": [
+                "django-22-write-a-form",
+                "django-23-write-a-model-form",
+                "django-24-validate-a-form"
               ]
             },
             {
@@ -3987,6 +3987,28 @@
               ]
             },
             {
+              "name": "Containers · Docker in Action",
+              "goal": "Use Docker for the job it does well: running the same thing everywhere.",
+              "outcome": "You can run a whole stack of containers from one file and know how they find each other.",
+              "exam": "Write a compose file with a database and an application, name the host the application uses to reach the database, and say why `latest` is a bad tag.",
+              "blocks": 17,
+              "exercises": 12,
+              "exerciseIds": [
+                "dockerold-014-deploying-a-monitored-nginx-web-server-u",
+                "dockerold-015-setting-up-a-host-like-environment-using",
+                "dockerold-016-automatic-restart-of-docker-containers",
+                "dockerold-017-keeping-containers-running-with-supervis",
+                "dockerold-018-docker-bind-mounts",
+                "dockerold-019-in-memory-storage",
+                "dockerold-020-working-with-docker-volumes",
+                "dockerold-021-log-sharing-between-containers",
+                "dockerold-022-communication-between-containers-in-a-cu",
+                "dockerold-023-exploring-bridge-networks-in-docker",
+                "dockerold-024-exploring-docker-image-layers-and-size-m",
+                "docker-new-030-compose-services-and-dependencies"
+              ]
+            },
+            {
               "name": "Containers · Docker Deep Dive",
               "goal": "Go past the first run: networking, storage and debugging.",
               "outcome": "You can build an image that is small and debuggable, and wire several containers together.",
@@ -4011,28 +4033,6 @@
                 "docker-new-028-image-and-volume-commands",
                 "docker-new-029-dockerfile-instructions"
               ]
-            },
-            {
-              "name": "Containers · Docker in Action",
-              "goal": "Use Docker for the job it does well: running the same thing everywhere.",
-              "outcome": "You can run a whole stack of containers from one file and know how they find each other.",
-              "exam": "Write a compose file with a database and an application, name the host the application uses to reach the database, and say why `latest` is a bad tag.",
-              "blocks": 17,
-              "exercises": 12,
-              "exerciseIds": [
-                "dockerold-014-deploying-a-monitored-nginx-web-server-u",
-                "dockerold-015-setting-up-a-host-like-environment-using",
-                "dockerold-016-automatic-restart-of-docker-containers",
-                "dockerold-017-keeping-containers-running-with-supervis",
-                "dockerold-018-docker-bind-mounts",
-                "dockerold-019-in-memory-storage",
-                "dockerold-020-working-with-docker-volumes",
-                "dockerold-021-log-sharing-between-containers",
-                "dockerold-022-communication-between-containers-in-a-cu",
-                "dockerold-023-exploring-bridge-networks-in-docker",
-                "dockerold-024-exploring-docker-image-layers-and-size-m",
-                "docker-new-030-compose-services-and-dependencies"
-              ]
             }
           ]
         },
@@ -4041,6 +4041,142 @@
           "level": "Intermediate",
           "hours": 20.5,
           "chapters": [
+            {
+              "name": "CI/CD",
+              "goal": "Get the code from a commit to a running service, the same way every time.",
+              "outcome": "You can describe how a change reaches production and how you undo it when it goes wrong.",
+              "exam": "Name the four stages of a pipeline, say what should be built once and promoted, and describe how a rollback works.",
+              "blocks": 25,
+              "exercises": 26,
+              "exerciseIds": [
+                "argocd-001-automating-kubernetes-application-deploy",
+                "argocd-002-gitops-ci-cd-pipeline-with-github-action",
+                "argocd-003-argocd-multi-cluster-deployment-in-aws-w",
+                "argocd-004-argocd-image-updater-for-automated-appli",
+                "jenkins-001-getting-started-with-jenkins",
+                "jenkins-002-creating-and-managing-your-first-jenkins",
+                "jenkins-003-setting-up-a-jenkins-agent-using-ssh-key",
+                "jenkins-004-configuring-docker-containers-as-build-a",
+                "jenkins-005-building-a-java-application-with-maven-u",
+                "jenkins-006-build-a-java-application-with-maven-usin",
+                "jenkins-007-hosting-jenkins-on-kubernetes-a-comprehe",
+                "jenkins-008-ci-cd-pipeline-using-jenkins",
+                "jenkins-009-ci-cd-pipeline-using-jenkins-and-monitor",
+                "jenkins-010-automating-docker-image-builds-and-pushe",
+                "ghactions-001-introduction-to-github-actions",
+                "ghactions-002-github-actions-multiple-jobs-with-depend",
+                "ghactions-003-github-actions-with-docker-and-nginx",
+                "ghactions-004-self-hosted-github-actions-runner-setup",
+                "ghactions-005-self-hosted-runner-in-kubernetes",
+                "ghactions-006-git-runner-aws",
+                "ghactions-007-self-hosted-runner-in-k3s-cluster-runnin",
+                "ghactions-008-documentation-setting-up-k3s-using-ansib",
+                "ghactions-009-building-a-ci-cd-pipeline-for-e-commerce",
+                "ghactions-010-building-a-ci-cd-pipeline-for-crud-appli",
+                "ghactions-011-self-hosted-runner-in-kubernetes",
+                "ghactions-012-automated-deployment-of-k3s-on-aws"
+              ]
+            },
+            {
+              "name": "Automation",
+              "goal": "Make the machine do the same thing every time.",
+              "outcome": "You can describe the state of a machine and let the tool make it so, repeatedly and safely.",
+              "exam": "Write an Ansible play with two tasks, say what idempotent means and why a timer is better than a cron entry.",
+              "blocks": 23,
+              "exercises": 14,
+              "exerciseIds": [
+                "ansible-001-getting-started-with-ansible",
+                "ansible-002-installing-nginx-using-ansible",
+                "ansible-003-installing-jenkins-on-an-ec2-instance-us",
+                "ansible-004-installing-docker-using-ansible",
+                "ansible-005-installing-redis-on-an-ec2-instance-usin",
+                "ansible-006-automating-nginx-website-deployment-with",
+                "ansible-007-installing-and-configuring-postgresql-on",
+                "ansible-008-automating-aws-infrastructure-deployment",
+                "ansible-009-aws-infrastructure-deployment-with-ansib",
+                "ansible-010-aws-infrastructure-deployment-with-ansib",
+                "ansible-011-automating-multi-os-ec2-deployments-with",
+                "ansible-012-automating-github-runner-setup-on-a-publ",
+                "ansible-013-installing-mysql-on-an-ec2-instance-usin",
+                "ansible-014-automating-mysql-installation-on-an-ec2-"
+              ]
+            },
+            {
+              "name": "Secrets",
+              "goal": "Keep credentials out of the code and out of the images.",
+              "outcome": "You know where a credential belongs and how to change one without leaving the old one working.",
+              "exam": "Create a Kubernetes secret without putting the value in the repository, and say what base64 is and is not.",
+              "blocks": 18,
+              "exercises": 4,
+              "exerciseIds": [
+                "vault-001-introduction-to-hashicorp-vault-installa",
+                "vault-002-what-you-will-learn",
+                "vault-003-vault-policies-access-control",
+                "vault-004-authentication-methods-tokens-userpass-a"
+              ]
+            },
+            {
+              "name": "Infrastructure as code",
+              "goal": "Write the environment down instead of clicking it into existence.",
+              "outcome": "You can describe an environment as code and apply it without clicking.",
+              "exam": "Write a Terraform resource, say what the four commands do and why the state file must not be committed.",
+              "blocks": 24,
+              "exercises": 37,
+              "exerciseIds": [
+                "terraform-001-updating-and-destroying-infrastructure-u",
+                "terraform-002-providers-in-terraform",
+                "terraform-003-input-variables-and-variable-blocks-in-t",
+                "terraform-004-using-variables-in-terraform",
+                "terraform-005-resource-dependencies-and-interpolation-",
+                "terraform-006-output-variables-in-terraform",
+                "terraform-007-managing-terraform-state",
+                "terraform-008-exploring-terraform-commands",
+                "terraform-009-managing-resource-lifecycle-in-terraform",
+                "terraform-010-understanding-data-sources-in-terraform",
+                "terraform-011-creating-an-s3-bucket-in-aws-with-terraf",
+                "terraform-012-creating-an-iam-role-and-policy-in-aws-w",
+                "terraform-013-remote-state-remote-backends-with-terraf",
+                "terraform-014-deploying-an-ec2-instance-on-aws-using-t",
+                "terraform-015-understanding-terraform-provisioners",
+                "terraform-016-terraform-modules-with-the-local-provide",
+                "terraform-017-multi-environment-infrastructure-with-sh",
+                "terraform-018-aws-network-infrastructure-using-terrafo",
+                "terraform-019-exploring-and-using-terraform-built-in-f",
+                "terraform-020-securing-private-subnet-access-with-a-ba",
+                "terraform-021-aws-3-tier-architecture-using-terraform-",
+                "terraform-022-vpc-peering-using-terraform",
+                "terraform-023-automating-aws-vpc-deployment-with-ec2-u",
+                "terraform-024-application-load-balancer-in-aws-using-t",
+                "terraform-025-aws-autoscaling-ec2-instance-using-terra",
+                "terraform-026-deploying-a-simple-aws-lambda-function-u",
+                "terraform-027-terraform-remote-state-state-locking-wit",
+                "pulumi-001-lab-1-vpc-public-subnet-public-route-tab",
+                "pulumi-002-lab-2-vpc-with-public-and-private-subnet",
+                "pulumi-003-lab-3-launch-ec2-instances-in-public-and",
+                "pulumi-004-configure-aws-cli",
+                "pulumi-005-setting-up-a-vpc-with-a-public-subnet-ro",
+                "pulumi-006-vpc-with-public-and-private-subnets-rout",
+                "pulumi-007-launch-ec2-instances-in-public-and-priva",
+                "pulumi-008-aws-infrastructure-with-github-actions-a",
+                "pulumi-009-ssh-key-based-authentication-to-access-m",
+                "pulumi-010-aws-network-infrastructure-setup-with-pu"
+              ]
+            },
+            {
+              "name": "Orchestration",
+              "goal": "Understand what an orchestrator actually does.",
+              "outcome": "You know what an orchestrator is for and why the declarative style is the one that won.",
+              "exam": "Name the four jobs an orchestrator does, say what a control loop is and how Compose differs from Kubernetes.",
+              "blocks": 14,
+              "exercises": 5,
+              "exerciseIds": [
+                "nomad-001-setting-up-nomad-with-ui-on-ubuntu",
+                "nomad-002-nomad-cluster-setup-on-aws-ec2",
+                "nomad-003-automated-nomad-cluster-setup-in-aws-wit",
+                "nomad-004-deploying-applications-on-nomad-cluster",
+                "nomad-005-deploying-application-using-nomad-and-co"
+              ]
+            },
             {
               "name": "Kubernetes",
               "goal": "Run containers at scale and let the cluster do the work.",
@@ -4164,142 +4300,6 @@
               ]
             },
             {
-              "name": "Orchestration",
-              "goal": "Understand what an orchestrator actually does.",
-              "outcome": "You know what an orchestrator is for and why the declarative style is the one that won.",
-              "exam": "Name the four jobs an orchestrator does, say what a control loop is and how Compose differs from Kubernetes.",
-              "blocks": 14,
-              "exercises": 5,
-              "exerciseIds": [
-                "nomad-001-setting-up-nomad-with-ui-on-ubuntu",
-                "nomad-002-nomad-cluster-setup-on-aws-ec2",
-                "nomad-003-automated-nomad-cluster-setup-in-aws-wit",
-                "nomad-004-deploying-applications-on-nomad-cluster",
-                "nomad-005-deploying-application-using-nomad-and-co"
-              ]
-            },
-            {
-              "name": "Infrastructure as code",
-              "goal": "Write the environment down instead of clicking it into existence.",
-              "outcome": "You can describe an environment as code and apply it without clicking.",
-              "exam": "Write a Terraform resource, say what the four commands do and why the state file must not be committed.",
-              "blocks": 24,
-              "exercises": 37,
-              "exerciseIds": [
-                "terraform-001-updating-and-destroying-infrastructure-u",
-                "terraform-002-providers-in-terraform",
-                "terraform-003-input-variables-and-variable-blocks-in-t",
-                "terraform-004-using-variables-in-terraform",
-                "terraform-005-resource-dependencies-and-interpolation-",
-                "terraform-006-output-variables-in-terraform",
-                "terraform-007-managing-terraform-state",
-                "terraform-008-exploring-terraform-commands",
-                "terraform-009-managing-resource-lifecycle-in-terraform",
-                "terraform-010-understanding-data-sources-in-terraform",
-                "terraform-011-creating-an-s3-bucket-in-aws-with-terraf",
-                "terraform-012-creating-an-iam-role-and-policy-in-aws-w",
-                "terraform-013-remote-state-remote-backends-with-terraf",
-                "terraform-014-deploying-an-ec2-instance-on-aws-using-t",
-                "terraform-015-understanding-terraform-provisioners",
-                "terraform-016-terraform-modules-with-the-local-provide",
-                "terraform-017-multi-environment-infrastructure-with-sh",
-                "terraform-018-aws-network-infrastructure-using-terrafo",
-                "terraform-019-exploring-and-using-terraform-built-in-f",
-                "terraform-020-securing-private-subnet-access-with-a-ba",
-                "terraform-021-aws-3-tier-architecture-using-terraform-",
-                "terraform-022-vpc-peering-using-terraform",
-                "terraform-023-automating-aws-vpc-deployment-with-ec2-u",
-                "terraform-024-application-load-balancer-in-aws-using-t",
-                "terraform-025-aws-autoscaling-ec2-instance-using-terra",
-                "terraform-026-deploying-a-simple-aws-lambda-function-u",
-                "terraform-027-terraform-remote-state-state-locking-wit",
-                "pulumi-001-lab-1-vpc-public-subnet-public-route-tab",
-                "pulumi-002-lab-2-vpc-with-public-and-private-subnet",
-                "pulumi-003-lab-3-launch-ec2-instances-in-public-and",
-                "pulumi-004-configure-aws-cli",
-                "pulumi-005-setting-up-a-vpc-with-a-public-subnet-ro",
-                "pulumi-006-vpc-with-public-and-private-subnets-rout",
-                "pulumi-007-launch-ec2-instances-in-public-and-priva",
-                "pulumi-008-aws-infrastructure-with-github-actions-a",
-                "pulumi-009-ssh-key-based-authentication-to-access-m",
-                "pulumi-010-aws-network-infrastructure-setup-with-pu"
-              ]
-            },
-            {
-              "name": "Secrets",
-              "goal": "Keep credentials out of the code and out of the images.",
-              "outcome": "You know where a credential belongs and how to change one without leaving the old one working.",
-              "exam": "Create a Kubernetes secret without putting the value in the repository, and say what base64 is and is not.",
-              "blocks": 18,
-              "exercises": 4,
-              "exerciseIds": [
-                "vault-001-introduction-to-hashicorp-vault-installa",
-                "vault-002-what-you-will-learn",
-                "vault-003-vault-policies-access-control",
-                "vault-004-authentication-methods-tokens-userpass-a"
-              ]
-            },
-            {
-              "name": "Automation",
-              "goal": "Make the machine do the same thing every time.",
-              "outcome": "You can describe the state of a machine and let the tool make it so, repeatedly and safely.",
-              "exam": "Write an Ansible play with two tasks, say what idempotent means and why a timer is better than a cron entry.",
-              "blocks": 23,
-              "exercises": 14,
-              "exerciseIds": [
-                "ansible-001-getting-started-with-ansible",
-                "ansible-002-installing-nginx-using-ansible",
-                "ansible-003-installing-jenkins-on-an-ec2-instance-us",
-                "ansible-004-installing-docker-using-ansible",
-                "ansible-005-installing-redis-on-an-ec2-instance-usin",
-                "ansible-006-automating-nginx-website-deployment-with",
-                "ansible-007-installing-and-configuring-postgresql-on",
-                "ansible-008-automating-aws-infrastructure-deployment",
-                "ansible-009-aws-infrastructure-deployment-with-ansib",
-                "ansible-010-aws-infrastructure-deployment-with-ansib",
-                "ansible-011-automating-multi-os-ec2-deployments-with",
-                "ansible-012-automating-github-runner-setup-on-a-publ",
-                "ansible-013-installing-mysql-on-an-ec2-instance-usin",
-                "ansible-014-automating-mysql-installation-on-an-ec2-"
-              ]
-            },
-            {
-              "name": "CI/CD",
-              "goal": "Get the code from a commit to a running service, the same way every time.",
-              "outcome": "You can describe how a change reaches production and how you undo it when it goes wrong.",
-              "exam": "Name the four stages of a pipeline, say what should be built once and promoted, and describe how a rollback works.",
-              "blocks": 25,
-              "exercises": 26,
-              "exerciseIds": [
-                "argocd-001-automating-kubernetes-application-deploy",
-                "argocd-002-gitops-ci-cd-pipeline-with-github-action",
-                "argocd-003-argocd-multi-cluster-deployment-in-aws-w",
-                "argocd-004-argocd-image-updater-for-automated-appli",
-                "jenkins-001-getting-started-with-jenkins",
-                "jenkins-002-creating-and-managing-your-first-jenkins",
-                "jenkins-003-setting-up-a-jenkins-agent-using-ssh-key",
-                "jenkins-004-configuring-docker-containers-as-build-a",
-                "jenkins-005-building-a-java-application-with-maven-u",
-                "jenkins-006-build-a-java-application-with-maven-usin",
-                "jenkins-007-hosting-jenkins-on-kubernetes-a-comprehe",
-                "jenkins-008-ci-cd-pipeline-using-jenkins",
-                "jenkins-009-ci-cd-pipeline-using-jenkins-and-monitor",
-                "jenkins-010-automating-docker-image-builds-and-pushe",
-                "ghactions-001-introduction-to-github-actions",
-                "ghactions-002-github-actions-multiple-jobs-with-depend",
-                "ghactions-003-github-actions-with-docker-and-nginx",
-                "ghactions-004-self-hosted-github-actions-runner-setup",
-                "ghactions-005-self-hosted-runner-in-kubernetes",
-                "ghactions-006-git-runner-aws",
-                "ghactions-007-self-hosted-runner-in-k3s-cluster-runnin",
-                "ghactions-008-documentation-setting-up-k3s-using-ansib",
-                "ghactions-009-building-a-ci-cd-pipeline-for-e-commerce",
-                "ghactions-010-building-a-ci-cd-pipeline-for-crud-appli",
-                "ghactions-011-self-hosted-runner-in-kubernetes",
-                "ghactions-012-automated-deployment-of-k3s-on-aws"
-              ]
-            },
-            {
               "name": "Custom",
               "goal": "The free-form exercises, kept as they were.",
               "outcome": "You can take a brief on your own terms and finish it.",
@@ -4372,6 +4372,19 @@
               ]
             },
             {
+              "name": "Kubernetes · Old Labs",
+              "goal": "The earlier orchestration exercises, kept as they were.",
+              "outcome": "You can tidy a cluster up and read its state when something has gone wrong.",
+              "exam": "Delete the resources an earlier exercise left behind, run a Job to completion and read the events of a namespace.",
+              "blocks": 5,
+              "exercises": 3,
+              "exerciseIds": [
+                "helm-013-helm-fundamentals-creating-your-first-ch",
+                "helm-014-helm-chart-validation-testing-multi-envi",
+                "helm-015-deploy-upgrade-manage-helm-releases-in-p"
+              ]
+            },
+            {
               "name": "Kubernetes · Configuration, Secrets & Runtime Settings",
               "goal": "Give a workload its settings without rebuilding the image.",
               "outcome": "You can change how a workload behaves without rebuilding the image, and keep the credentials out of it.",
@@ -4436,74 +4449,26 @@
               ]
             },
             {
-              "name": "Kubernetes · Old Labs",
-              "goal": "The earlier orchestration exercises, kept as they were.",
-              "outcome": "You can tidy a cluster up and read its state when something has gone wrong.",
-              "exam": "Delete the resources an earlier exercise left behind, run a Job to completion and read the events of a namespace.",
-              "blocks": 5,
-              "exercises": 3,
-              "exerciseIds": [
-                "helm-013-helm-fundamentals-creating-your-first-ch",
-                "helm-014-helm-chart-validation-testing-multi-envi",
-                "helm-015-deploy-upgrade-manage-helm-releases-in-p"
-              ]
-            },
-            {
-              "name": "Operations",
-              "goal": "Keep a running system healthy and be ready when it is not.",
-              "outcome": "You can tell whether a service is healthy and know what to do when it is not.",
-              "exam": "Name the four golden signals, write a runbook for one alert and say why a backup is not proven until it is restored.",
-              "blocks": 16,
-              "exercises": 4,
-              "exerciseIds": [
-                "ops-001-measure-the-four-golden-signals",
-                "ops-002-write-the-runbook",
-                "ops-003-set-the-two-health-probes",
-                "ops-004-back-it-up-and-prove-the-restore"
-              ]
-            },
-            {
-              "name": "Operations · Container-snapshoot-labs",
-              "goal": "Snapshot a container that has gone wrong, before you replace it.",
-              "outcome": "You can keep the evidence of a failure instead of deleting it with the pod.",
-              "exam": "Save the state of a broken container before you replace it, and say what the previous log is for.",
-              "blocks": 17,
+              "name": "Custom · Docker",
+              "goal": "The free-form Docker exercises.",
+              "outcome": "You can containerise a service so that it starts the same way on any machine.",
+              "exam": "Write a Dockerfile and a compose file that start the service from nothing, and say how you made the image smaller.",
+              "blocks": 14,
               "exercises": 1,
               "exerciseIds": [
-                "criu-001-docker-container-checkpoint-restore"
+                "custom-001-a-deeper-look-into-node-js-docker-images"
               ]
             },
             {
-              "name": "Networking",
-              "goal": "Let the pods talk to each other, and to the outside, correctly.",
-              "outcome": "You can wire the services in a cluster together and keep the traffic that should not be there out.",
-              "exam": "Name the four service types, write an ingress rule and write a network policy that only lets one pod talk to another.",
-              "blocks": 33,
-              "exercises": 23,
+              "name": "Custom · Kubernetes",
+              "goal": "The free-form Kubernetes exercises.",
+              "outcome": "You can take a service into Kubernetes and keep it running through a bad release.",
+              "exam": "Deploy a service to a cluster with health checks and a rolling strategy, and say what each one is for.",
+              "blocks": 16,
+              "exercises": 2,
               "exerciseIds": [
-                "vxlan-001-multi-host-container-networking-with-vxl",
-                "vxlan-002-multi-tenant-vxlan",
-                "socketlabs-001-introduction-to-socket-io",
-                "socketlabs-002-chat-app-with-socket-io",
-                "socketlabs-003-chat-app-with-socket-io-and-redis",
-                "socketlabs-004-session-sharing-across-multiple-servers-",
-                "ratelimit-001-fixed-window-rate-limiter-in-node-js",
-                "ratelimit-002-sliding-window-rate-limiter-in-node-js",
-                "ratelimit-003-token-bucket-rate-limiter-in-node-js",
-                "ratelimit-004-user-session-based-rate-limiter-in-node-",
-                "ratelimit-005-scalable-user-session-based-rate-limiter",
-                "mininet-001-simulating-a-simple-network-with-mininet",
-                "mininet-002-configure-and-manage-network-flows-at-di",
-                "mininet-003-layer-2-traffic-forwarding-setup-in-mini",
-                "mininet-004-layer-3-traffic-forwarding-setup-in-mini",
-                "mininet-005-layer-4-traffic-forwarding-setup-in-mini",
-                "mininet-006-simulating-a-two-subnet-network-topology",
-                "mininet-007-arp-fundamentals-and-advanced-topologies",
-                "mininet-008-simulating-vlan-networks-with-mininet",
-                "mininet-009-mininet-network-topologies",
-                "mininet-010-mininet-custom-network-topologies",
-                "mininet-011-two-subnet-network-topology-with-routing",
-                "mininet-012-configuring-a-nat-gateway-in-mininet"
+                "custom-002-nginx-log-monitoring-with-sidecar-contai",
+                "custom-003-kubernetes-network-traffic-path"
               ]
             },
             {
@@ -4528,50 +4493,6 @@
                 "observability-024-context-propagation-in-microservices",
                 "observability-025-opentelemetry-logging-and-tracing",
                 "observability-026-opentelemetry-metrics"
-              ]
-            },
-            {
-              "name": "Observability · Prometheus Labs",
-              "goal": "Collect metrics and query them with PromQL.",
-              "outcome": "You can collect metrics from a service and ask it questions with PromQL.",
-              "exam": "Name the three metric types, write a PromQL query for the request rate and write an alerting rule.",
-              "blocks": 18,
-              "exercises": 20,
-              "exerciseIds": [
-                "observability-027-prometheus-authentication-setup-and-conf",
-                "observability-028-prometheus-https-setup-for-secure-scrapi",
-                "observability-029-introduction-to-prometheus-metrics",
-                "observability-030-prometheus-in-docker-and-monitoring-cont",
-                "observability-031-aggregation-and-vector-matching-in-promq",
-                "observability-032-monitoring-requests-and-errors-with-coun",
-                "observability-033-tracking-app-performance-with-gauges",
-                "observability-034-recording-rules-in-prometheus",
-                "observability-035-understanding-application-instrumentatio",
-                "observability-036-application-instrumentation-using-histog",
-                "observability-037-service-discovery-and-relabeling-in-prom",
-                "observability-038-introduction-to-push-gateway",
-                "observability-039-pushing-metrics-to-push-gateway",
-                "observability-040-alertmanager-configuration",
-                "observability-041-monitoring-ec2-instances",
-                "observability-042-introduction-to-monitoring-kubernetes",
-                "observability-043-deploying-demo-applications-and-service-",
-                "observability-044-building-a-prometheus-mcp-server-for-cla",
-                "observability-045-prometheus-monitoring-with-claude-mcp-in",
-                "observability-046-monitor-rabbitmq-messaging-with-promethe"
-              ]
-            },
-            {
-              "name": "Observability · Loki Labs",
-              "goal": "Collect and search logs without indexing every line.",
-              "outcome": "You can collect logs from a cluster and search them without paying to index every line.",
-              "exam": "Explain why Loki indexes the labels and not the text, and write a LogQL query that finds the error lines.",
-              "blocks": 14,
-              "exercises": 4,
-              "exerciseIds": [
-                "observability-018-server-log-collection-using-grafana-loki",
-                "observability-019-kubernetes-log-aggregation-with-loki-pro",
-                "observability-020-investigating-logs-with-loki-and-claude-",
-                "observability-021-github-ci-cd-observability-with-loki-log"
               ]
             },
             {
@@ -4613,6 +4534,50 @@
               ]
             },
             {
+              "name": "Observability · Loki Labs",
+              "goal": "Collect and search logs without indexing every line.",
+              "outcome": "You can collect logs from a cluster and search them without paying to index every line.",
+              "exam": "Explain why Loki indexes the labels and not the text, and write a LogQL query that finds the error lines.",
+              "blocks": 14,
+              "exercises": 4,
+              "exerciseIds": [
+                "observability-018-server-log-collection-using-grafana-loki",
+                "observability-019-kubernetes-log-aggregation-with-loki-pro",
+                "observability-020-investigating-logs-with-loki-and-claude-",
+                "observability-021-github-ci-cd-observability-with-loki-log"
+              ]
+            },
+            {
+              "name": "Observability · Prometheus Labs",
+              "goal": "Collect metrics and query them with PromQL.",
+              "outcome": "You can collect metrics from a service and ask it questions with PromQL.",
+              "exam": "Name the three metric types, write a PromQL query for the request rate and write an alerting rule.",
+              "blocks": 18,
+              "exercises": 20,
+              "exerciseIds": [
+                "observability-027-prometheus-authentication-setup-and-conf",
+                "observability-028-prometheus-https-setup-for-secure-scrapi",
+                "observability-029-introduction-to-prometheus-metrics",
+                "observability-030-prometheus-in-docker-and-monitoring-cont",
+                "observability-031-aggregation-and-vector-matching-in-promq",
+                "observability-032-monitoring-requests-and-errors-with-coun",
+                "observability-033-tracking-app-performance-with-gauges",
+                "observability-034-recording-rules-in-prometheus",
+                "observability-035-understanding-application-instrumentatio",
+                "observability-036-application-instrumentation-using-histog",
+                "observability-037-service-discovery-and-relabeling-in-prom",
+                "observability-038-introduction-to-push-gateway",
+                "observability-039-pushing-metrics-to-push-gateway",
+                "observability-040-alertmanager-configuration",
+                "observability-041-monitoring-ec2-instances",
+                "observability-042-introduction-to-monitoring-kubernetes",
+                "observability-043-deploying-demo-applications-and-service-",
+                "observability-044-building-a-prometheus-mcp-server-for-cla",
+                "observability-045-prometheus-monitoring-with-claude-mcp-in",
+                "observability-046-monitor-rabbitmq-messaging-with-promethe"
+              ]
+            },
+            {
               "name": "Observability · Tempo for K8s",
               "goal": "Follow one request through every service it touches.",
               "outcome": "You can instrument a service and follow one request through the whole system.",
@@ -4621,6 +4586,81 @@
               "exercises": 1,
               "exerciseIds": [
                 "observability-047-distributed-tracing-on-k3s-with-grafana-"
+              ]
+            },
+            {
+              "name": "Networking",
+              "goal": "Let the pods talk to each other, and to the outside, correctly.",
+              "outcome": "You can wire the services in a cluster together and keep the traffic that should not be there out.",
+              "exam": "Name the four service types, write an ingress rule and write a network policy that only lets one pod talk to another.",
+              "blocks": 33,
+              "exercises": 23,
+              "exerciseIds": [
+                "vxlan-001-multi-host-container-networking-with-vxl",
+                "vxlan-002-multi-tenant-vxlan",
+                "socketlabs-001-introduction-to-socket-io",
+                "socketlabs-002-chat-app-with-socket-io",
+                "socketlabs-003-chat-app-with-socket-io-and-redis",
+                "socketlabs-004-session-sharing-across-multiple-servers-",
+                "ratelimit-001-fixed-window-rate-limiter-in-node-js",
+                "ratelimit-002-sliding-window-rate-limiter-in-node-js",
+                "ratelimit-003-token-bucket-rate-limiter-in-node-js",
+                "ratelimit-004-user-session-based-rate-limiter-in-node-",
+                "ratelimit-005-scalable-user-session-based-rate-limiter",
+                "mininet-001-simulating-a-simple-network-with-mininet",
+                "mininet-002-configure-and-manage-network-flows-at-di",
+                "mininet-003-layer-2-traffic-forwarding-setup-in-mini",
+                "mininet-004-layer-3-traffic-forwarding-setup-in-mini",
+                "mininet-005-layer-4-traffic-forwarding-setup-in-mini",
+                "mininet-006-simulating-a-two-subnet-network-topology",
+                "mininet-007-arp-fundamentals-and-advanced-topologies",
+                "mininet-008-simulating-vlan-networks-with-mininet",
+                "mininet-009-mininet-network-topologies",
+                "mininet-010-mininet-custom-network-topologies",
+                "mininet-011-two-subnet-network-topology-with-routing",
+                "mininet-012-configuring-a-nat-gateway-in-mininet"
+              ]
+            },
+            {
+              "name": "AWS and the VPC simulator",
+              "goal": "Build an AWS network, watch what the gates do to your traffic, and write the commands that would make it real.",
+              "outcome": "You can design an AWS network on paper, predict where a packet is dropped, and write the commands that would build it.",
+              "exam": "Name the three gates outbound traffic passes through, say which one a public subnet routes to and which one a private subnet routes to, and explain what the NAT gateway is for.",
+              "blocks": 6,
+              "exercises": 7,
+              "exerciseIds": [
+                "awssim-001-create-a-vpc-and-two-subnets",
+                "awssim-002-attach-the-internet-gateway-and-a-nat-gateway",
+                "awssim-003-write-the-route-tables-and-the-default-routes",
+                "awssim-004-open-the-ports-with-security-groups",
+                "awssim-005-choose-the-ec2-instance-and-its-key-pair",
+                "awssim-006-point-the-cli-at-a-local-emulator",
+                "awssim-007-read-the-cost-of-the-network-you-built"
+              ]
+            },
+            {
+              "name": "Operations",
+              "goal": "Keep a running system healthy and be ready when it is not.",
+              "outcome": "You can tell whether a service is healthy and know what to do when it is not.",
+              "exam": "Name the four golden signals, write a runbook for one alert and say why a backup is not proven until it is restored.",
+              "blocks": 16,
+              "exercises": 4,
+              "exerciseIds": [
+                "ops-001-measure-the-four-golden-signals",
+                "ops-002-write-the-runbook",
+                "ops-003-set-the-two-health-probes",
+                "ops-004-back-it-up-and-prove-the-restore"
+              ]
+            },
+            {
+              "name": "Operations · Container-snapshoot-labs",
+              "goal": "Snapshot a container that has gone wrong, before you replace it.",
+              "outcome": "You can keep the evidence of a failure instead of deleting it with the pod.",
+              "exam": "Save the state of a broken container before you replace it, and say what the previous log is for.",
+              "blocks": 17,
+              "exercises": 1,
+              "exerciseIds": [
+                "criu-001-docker-container-checkpoint-restore"
               ]
             },
             {
@@ -4673,23 +4713,6 @@
                 "lambda-002-user-data-that-installs-and-secures-mysql",
                 "lambda-003-lambda-that-writes-to-mysql",
                 "lambda-004-lambda-that-writes-to-postgresql"
-              ]
-            },
-            {
-              "name": "AWS and the VPC simulator",
-              "goal": "Build an AWS network, watch what the gates do to your traffic, and write the commands that would make it real.",
-              "outcome": "You can design an AWS network on paper, predict where a packet is dropped, and write the commands that would build it.",
-              "exam": "Name the three gates outbound traffic passes through, say which one a public subnet routes to and which one a private subnet routes to, and explain what the NAT gateway is for.",
-              "blocks": 6,
-              "exercises": 7,
-              "exerciseIds": [
-                "awssim-001-create-a-vpc-and-two-subnets",
-                "awssim-002-attach-the-internet-gateway-and-a-nat-gateway",
-                "awssim-003-write-the-route-tables-and-the-default-routes",
-                "awssim-004-open-the-ports-with-security-groups",
-                "awssim-005-choose-the-ec2-instance-and-its-key-pair",
-                "awssim-006-point-the-cli-at-a-local-emulator",
-                "awssim-007-read-the-cost-of-the-network-you-built"
               ]
             },
             {
@@ -4763,6 +4786,28 @@
               ]
             },
             {
+              "name": "Cloud · A three-tier network",
+              "goal": "Split a VPC into an internet tier, an application tier and a data tier, and route between them.",
+              "outcome": "You can build a three-tier network and explain the traffic rules that hold it together.",
+              "exam": "Describe the three tiers of a VPC network, say which way traffic is allowed to flow between them, and explain why the data tier has no route to the internet.",
+              "blocks": 4,
+              "exercises": 1,
+              "exerciseIds": [
+                "awsnet-012-build-a-three-tier-vpc"
+              ]
+            },
+            {
+              "name": "Cloud · Peering two networks",
+              "goal": "Join two VPCs so they can talk, and know that the route tables on both sides have to agree.",
+              "outcome": "You can connect two networks with a peering connection and know that routing on both sides is what makes it work.",
+              "exam": "Peer two VPCs, name the route entries that have to exist on both sides, and say why the traffic does not flow until they do.",
+              "blocks": 4,
+              "exercises": 1,
+              "exerciseIds": [
+                "awsnet-013-peer-two-vpcs"
+              ]
+            },
+            {
               "name": "Cloud · Running a service under systemd",
               "goal": "Hand a long-running program to systemd, so it starts at boot, restarts when it fails and stops cleanly.",
               "outcome": "You can hand a program to systemd so it starts at boot and survives a failure.",
@@ -4789,25 +4834,81 @@
               ]
             },
             {
-              "name": "Cloud · A three-tier network",
-              "goal": "Split a VPC into an internet tier, an application tier and a data tier, and route between them.",
-              "outcome": "You can build a three-tier network and explain the traffic rules that hold it together.",
-              "exam": "Describe the three tiers of a VPC network, say which way traffic is allowed to flow between them, and explain why the data tier has no route to the internet.",
-              "blocks": 4,
-              "exercises": 1,
+              "name": "System design",
+              "goal": "Design the service around the model.",
+              "outcome": "You can start a design from numbers rather than from a diagram.",
+              "exam": "Given a number of users, work out the peak requests per second and the machines they need, and say what makes a service stateless.",
+              "blocks": 24,
+              "exercises": 22,
               "exerciseIds": [
-                "awsnet-012-build-a-three-tier-vpc"
+                "sysdesignaws-001-building-a-distributed-task-processing-s",
+                "sysdesignaws-002-automating-mysql-backups-on-aws-ec2-to-s",
+                "sysdesignaws-003-database-replication-using-postgresql",
+                "sysdesignaws-004-master-slave-db-replication-with-health-",
+                "sysdesignaws-005-postgresql-on-aws",
+                "sysdesignaws-006-understanding-connection-pooling-in-node",
+                "sysdesignaws-007-pgbouncer-enhancing-postgresql-performan",
+                "sysdesignaws-008-citus-scaling-postgresql",
+                "sysdesign-001-understanding-recursive-dns-queries-with",
+                "sysdesign-002-compute-layer-contention",
+                "sysdesign-003-single-postgresql-instance-with-node-js",
+                "sysdesign-004-read-replicas-with-postgresql-streaming-",
+                "sysdesign-005-pgbouncer-postgresql-connection-pooling",
+                "sysdesign-006-database-sharding",
+                "sysdesign-007-scaling-postgresql-with-citus",
+                "sysdesign-008-caching-understanding-cache-layers-and-s",
+                "ecom-001-e-commerce-microservices-testing-guide-a",
+                "ecom-002-inventory-service-breakdown",
+                "ecom-003-order-service-breakdown",
+                "ecom-004-product-service-breakdown",
+                "ecom-005-user-service-breakdown",
+                "ecom-006-e-commerce-microservices-with-docker"
               ]
             },
             {
-              "name": "Cloud · Peering two networks",
-              "goal": "Join two VPCs so they can talk, and know that the route tables on both sides have to agree.",
-              "outcome": "You can connect two networks with a peering connection and know that routing on both sides is what makes it work.",
-              "exam": "Peer two VPCs, name the route entries that have to exist on both sides, and say why the traffic does not flow until they do.",
-              "blocks": 4,
-              "exercises": 1,
+              "name": "System design · Design Problems",
+              "goal": "Work through the design problems that come up again and again.",
+              "outcome": "You can start a familiar design problem with the right shape rather than from nothing.",
+              "exam": "Describe the design for a URL shortener and for a rate limiter, and say which of the two rate limiting approaches you would use.",
+              "blocks": 16,
+              "exercises": 3,
               "exerciseIds": [
-                "awsnet-013-peer-two-vpcs"
+                "sysdesign-009-building-a-kafka-like-message-broker-in-",
+                "sysdesign-010-designing-a-url-shortener",
+                "sysdesign-011-designing-a-chat-application-like-whatsa"
+              ]
+            },
+            {
+              "name": "System design · Introduction",
+              "goal": "Know the vocabulary a design conversation uses.",
+              "outcome": "You can join a design conversation and use its words correctly.",
+              "exam": "Say what latency and throughput are, work out how much downtime three nives allows and name the six parts of a typical design.",
+              "blocks": 15,
+              "exercises": 5,
+              "exerciseIds": [
+                "sysdesign-012-abstraction-in-system-design",
+                "sysdesign-013-network-abstractions-with-remote-procedu",
+                "sysdesign-014-understanding-consistency-models-in-dist",
+                "sysdesign-015-non-functional-system-characteristics",
+                "sysdesign-016-node-js-application-performance-monitori"
+              ]
+            },
+            {
+              "name": "System design · Merkle tree file sync",
+              "goal": "Build a file sync service that compares two directory trees without reading every file.",
+              "outcome": "You can build a sync service that moves only the bytes that changed, and keep the store behind it shut.",
+              "exam": "Say how the Merkle tree tells you which files differ without hashing every file, and name the two things you lock down at the end.",
+              "blocks": 9,
+              "exercises": 8,
+              "exerciseIds": [
+                "filesync-001-merkle-tree-leaf-and-root-hash",
+                "filesync-002-compare-two-trees-and-list-the-differences",
+                "filesync-003-file-watcher-and-hash-queue",
+                "filesync-004-upload-to-minio-and-store-a-permanent-key",
+                "filesync-005-postgres-schema-for-files-and-trees",
+                "filesync-006-express-api-for-auth-files-and-trees",
+                "filesync-007-provision-the-sync-service-infrastructure",
+                "filesync-008-secure-the-ports-and-lock-down-the-database"
               ]
             },
             {
@@ -4869,107 +4970,6 @@
                 "gotemporal-001-building-resilient-workflows-with-retry-",
                 "gotemporal-002-interactive-workflow-control-with-signal",
                 "gotemporal-003-building-scalable-workflows-with-parent-"
-              ]
-            },
-            {
-              "name": "System design",
-              "goal": "Design the service around the model.",
-              "outcome": "You can start a design from numbers rather than from a diagram.",
-              "exam": "Given a number of users, work out the peak requests per second and the machines they need, and say what makes a service stateless.",
-              "blocks": 24,
-              "exercises": 22,
-              "exerciseIds": [
-                "sysdesignaws-001-building-a-distributed-task-processing-s",
-                "sysdesignaws-002-automating-mysql-backups-on-aws-ec2-to-s",
-                "sysdesignaws-003-database-replication-using-postgresql",
-                "sysdesignaws-004-master-slave-db-replication-with-health-",
-                "sysdesignaws-005-postgresql-on-aws",
-                "sysdesignaws-006-understanding-connection-pooling-in-node",
-                "sysdesignaws-007-pgbouncer-enhancing-postgresql-performan",
-                "sysdesignaws-008-citus-scaling-postgresql",
-                "sysdesign-001-understanding-recursive-dns-queries-with",
-                "sysdesign-002-compute-layer-contention",
-                "sysdesign-003-single-postgresql-instance-with-node-js",
-                "sysdesign-004-read-replicas-with-postgresql-streaming-",
-                "sysdesign-005-pgbouncer-postgresql-connection-pooling",
-                "sysdesign-006-database-sharding",
-                "sysdesign-007-scaling-postgresql-with-citus",
-                "sysdesign-008-caching-understanding-cache-layers-and-s",
-                "ecom-001-e-commerce-microservices-testing-guide-a",
-                "ecom-002-inventory-service-breakdown",
-                "ecom-003-order-service-breakdown",
-                "ecom-004-product-service-breakdown",
-                "ecom-005-user-service-breakdown",
-                "ecom-006-e-commerce-microservices-with-docker"
-              ]
-            },
-            {
-              "name": "System design · Introduction",
-              "goal": "Know the vocabulary a design conversation uses.",
-              "outcome": "You can join a design conversation and use its words correctly.",
-              "exam": "Say what latency and throughput are, work out how much downtime three nives allows and name the six parts of a typical design.",
-              "blocks": 15,
-              "exercises": 5,
-              "exerciseIds": [
-                "sysdesign-012-abstraction-in-system-design",
-                "sysdesign-013-network-abstractions-with-remote-procedu",
-                "sysdesign-014-understanding-consistency-models-in-dist",
-                "sysdesign-015-non-functional-system-characteristics",
-                "sysdesign-016-node-js-application-performance-monitori"
-              ]
-            },
-            {
-              "name": "System design · Design Problems",
-              "goal": "Work through the design problems that come up again and again.",
-              "outcome": "You can start a familiar design problem with the right shape rather than from nothing.",
-              "exam": "Describe the design for a URL shortener and for a rate limiter, and say which of the two rate limiting approaches you would use.",
-              "blocks": 16,
-              "exercises": 3,
-              "exerciseIds": [
-                "sysdesign-009-building-a-kafka-like-message-broker-in-",
-                "sysdesign-010-designing-a-url-shortener",
-                "sysdesign-011-designing-a-chat-application-like-whatsa"
-              ]
-            },
-            {
-              "name": "System design · Merkle tree file sync",
-              "goal": "Build a file sync service that compares two directory trees without reading every file.",
-              "outcome": "You can build a sync service that moves only the bytes that changed, and keep the store behind it shut.",
-              "exam": "Say how the Merkle tree tells you which files differ without hashing every file, and name the two things you lock down at the end.",
-              "blocks": 9,
-              "exercises": 8,
-              "exerciseIds": [
-                "filesync-001-merkle-tree-leaf-and-root-hash",
-                "filesync-002-compare-two-trees-and-list-the-differences",
-                "filesync-003-file-watcher-and-hash-queue",
-                "filesync-004-upload-to-minio-and-store-a-permanent-key",
-                "filesync-005-postgres-schema-for-files-and-trees",
-                "filesync-006-express-api-for-auth-files-and-trees",
-                "filesync-007-provision-the-sync-service-infrastructure",
-                "filesync-008-secure-the-ports-and-lock-down-the-database"
-              ]
-            },
-            {
-              "name": "Custom · Docker",
-              "goal": "The free-form Docker exercises.",
-              "outcome": "You can containerise a service so that it starts the same way on any machine.",
-              "exam": "Write a Dockerfile and a compose file that start the service from nothing, and say how you made the image smaller.",
-              "blocks": 14,
-              "exercises": 1,
-              "exerciseIds": [
-                "custom-001-a-deeper-look-into-node-js-docker-images"
-              ]
-            },
-            {
-              "name": "Custom · Kubernetes",
-              "goal": "The free-form Kubernetes exercises.",
-              "outcome": "You can take a service into Kubernetes and keep it running through a bad release.",
-              "exam": "Deploy a service to a cluster with health checks and a rolling strategy, and say what each one is for.",
-              "blocks": 16,
-              "exercises": 2,
-              "exerciseIds": [
-                "custom-002-nginx-log-monitoring-with-sidecar-contai",
-                "custom-003-kubernetes-network-traffic-path"
               ]
             }
           ]
@@ -6290,6 +6290,20 @@
           "hours": 20,
           "chapters": [
             {
+              "name": "Frontend · Sass",
+              "goal": "Write a stylesheet that stays readable as it grows.",
+              "outcome": "You can write a stylesheet with variables, nesting and mixins that still compiles to plain CSS.",
+              "exam": "Write a mixin with an argument, say what the `&` does inside a nested rule, and explain what a partial is.",
+              "blocks": 6,
+              "exercises": 4,
+              "exerciseIds": [
+                "frontend-09-sass-variables",
+                "frontend-10-sass-nesting",
+                "frontend-11-sass-mixin",
+                "frontend-12-sass-extend"
+              ]
+            },
+            {
               "name": "Frontend · Bootstrap",
               "goal": "Build a responsive page with the grid and the components.",
               "outcome": "You can lay a page out with the grid and style it with the components without writing much CSS at all.",
@@ -6315,20 +6329,6 @@
                 "frontend-06-tailwind-utility",
                 "frontend-07-tailwind-spacing",
                 "frontend-08-tailwind-responsive"
-              ]
-            },
-            {
-              "name": "Frontend · Sass",
-              "goal": "Write a stylesheet that stays readable as it grows.",
-              "outcome": "You can write a stylesheet with variables, nesting and mixins that still compiles to plain CSS.",
-              "exam": "Write a mixin with an argument, say what the `&` does inside a nested rule, and explain what a partial is.",
-              "blocks": 6,
-              "exercises": 4,
-              "exerciseIds": [
-                "frontend-09-sass-variables",
-                "frontend-10-sass-nesting",
-                "frontend-11-sass-mixin",
-                "frontend-12-sass-extend"
               ]
             }
           ]
@@ -6456,6 +6456,22 @@
           "hours": 10.9,
           "chapters": [
             {
+              "name": "Tooling · The shell",
+              "goal": "Move around a machine from the command line with confidence.",
+              "outcome": "You can move around a machine from the command line and combine commands to get what you need.",
+              "exam": "Match every .json file in a folder with a glob, recall an earlier command from the history and pipe one command into another.",
+              "blocks": 6,
+              "exercises": 6,
+              "exerciseIds": [
+                "tooling-14-shell-glob",
+                "tooling-15-shell-brace",
+                "tooling-16-shell-history",
+                "tooling-17-shell-alias",
+                "tooling-18-shell-env",
+                "tooling-19-shell-quoting"
+              ]
+            },
+            {
               "name": "Tooling · Version control",
               "goal": "Use Git properly: record what changed, and read the history back.",
               "outcome": "You can use Git to record your work, branch safely and read back what happened.",
@@ -6476,22 +6492,6 @@
                 "tooling-11-git-clone",
                 "tooling-12-git-stash",
                 "tooling-13-git-tag"
-              ]
-            },
-            {
-              "name": "Tooling · The shell",
-              "goal": "Move around a machine from the command line with confidence.",
-              "outcome": "You can move around a machine from the command line and combine commands to get what you need.",
-              "exam": "Match every .json file in a folder with a glob, recall an earlier command from the history and pipe one command into another.",
-              "blocks": 6,
-              "exercises": 6,
-              "exerciseIds": [
-                "tooling-14-shell-glob",
-                "tooling-15-shell-brace",
-                "tooling-16-shell-history",
-                "tooling-17-shell-alias",
-                "tooling-18-shell-env",
-                "tooling-19-shell-quoting"
               ]
             }
           ]
@@ -6817,6 +6817,34 @@
               ]
             },
             {
+              "name": "Linux · Staying safe",
+              "goal": "Work on a server without losing data or leaving a door open.",
+              "outcome": "You can log in with keys, keep the firewall tight, keep the machine updated and know that your backups would actually restore.",
+              "exam": "Set up a key pair, check the ssh config with `sshd -t`, allow only the ports that are needed in the firewall, and confirm that the updates are set to install themselves.",
+              "blocks": 7,
+              "exercises": 18,
+              "exerciseIds": [
+                "ssh-001-introduction-to-secure-shell-ssh",
+                "ssh-002-ssh-authentication-methods",
+                "ssh-003-linux-user-creation-ssh-authentication-o",
+                "ssh-004-secure-server-communication-and-file-man",
+                "sshtunnel-001-local-port-forwarding-using-ssh-tunnel-i",
+                "sshtunnel-002-local-port-forwarding-with-bastion-host",
+                "sshtunnel-003-remote-port-forwarding-using-ssh-tunnel-",
+                "sshtunnel-004-ssh-dynamic-port-forwarding-socks-proxy-",
+                "linux-77-ssh-keygen",
+                "linux-78-ssh-copy-id",
+                "linux-79-sshd-config",
+                "linux-80-sshd-test",
+                "linux-81-disable-passwords",
+                "linux-82-unattended-upgrades",
+                "linux-83-backup-with-rsync",
+                "linux-84-verify-backup",
+                "linux-85-journal-auth",
+                "linux-86-failed-logins"
+              ]
+            },
+            {
               "name": "Linux · The shell in earnest",
               "goal": "Combine small commands, handle text, and write a script that does the work.",
               "outcome": "You can join commands together, work on text, and write a script that does a job on its own.",
@@ -6847,34 +6875,6 @@
                 "linux-74-script-arguments",
                 "linux-75-script-if",
                 "linux-76-script-loop"
-              ]
-            },
-            {
-              "name": "Linux · Staying safe",
-              "goal": "Work on a server without losing data or leaving a door open.",
-              "outcome": "You can log in with keys, keep the firewall tight, keep the machine updated and know that your backups would actually restore.",
-              "exam": "Set up a key pair, check the ssh config with `sshd -t`, allow only the ports that are needed in the firewall, and confirm that the updates are set to install themselves.",
-              "blocks": 7,
-              "exercises": 18,
-              "exerciseIds": [
-                "ssh-001-introduction-to-secure-shell-ssh",
-                "ssh-002-ssh-authentication-methods",
-                "ssh-003-linux-user-creation-ssh-authentication-o",
-                "ssh-004-secure-server-communication-and-file-man",
-                "sshtunnel-001-local-port-forwarding-using-ssh-tunnel-i",
-                "sshtunnel-002-local-port-forwarding-with-bastion-host",
-                "sshtunnel-003-remote-port-forwarding-using-ssh-tunnel-",
-                "sshtunnel-004-ssh-dynamic-port-forwarding-socks-proxy-",
-                "linux-77-ssh-keygen",
-                "linux-78-ssh-copy-id",
-                "linux-79-sshd-config",
-                "linux-80-sshd-test",
-                "linux-81-disable-passwords",
-                "linux-82-unattended-upgrades",
-                "linux-83-backup-with-rsync",
-                "linux-84-verify-backup",
-                "linux-85-journal-auth",
-                "linux-86-failed-logins"
               ]
             }
           ]
@@ -7129,6 +7129,22 @@
               ]
             },
             {
+              "name": "Cloudflare · DNS & the zone",
+              "goal": "Wire the names to the right place and know what the proxy changes.",
+              "outcome": "You can add and change the records yourself and you know what the proxy switch actually does.",
+              "exam": "Say the difference between a proxied record and a DNS-only record, and say why the zone id and the account id are not interchangeable.",
+              "blocks": 5,
+              "exercises": 6,
+              "exerciseIds": [
+                "cf-99-proxied-record",
+                "cf-100-dns-only-record",
+                "cf-101-dns-list",
+                "cf-102-dns-create",
+                "cf-103-zone-id",
+                "cf-104-custom-domain-worker"
+              ]
+            },
+            {
               "name": "Cloudflare · Edge security",
               "goal": "Put the rules in front of the site.",
               "outcome": "You can write the rules that stand in front of a site and you know which product each family of rules belongs to.",
@@ -7160,22 +7176,6 @@
                 "cf-96-gateway-dns-policy",
                 "cf-97-warp-policy",
                 "cf-98-tunnel-authenticated-pulls"
-              ]
-            },
-            {
-              "name": "Cloudflare · DNS & the zone",
-              "goal": "Wire the names to the right place and know what the proxy changes.",
-              "outcome": "You can add and change the records yourself and you know what the proxy switch actually does.",
-              "exam": "Say the difference between a proxied record and a DNS-only record, and say why the zone id and the account id are not interchangeable.",
-              "blocks": 5,
-              "exercises": 6,
-              "exerciseIds": [
-                "cf-99-proxied-record",
-                "cf-100-dns-only-record",
-                "cf-101-dns-list",
-                "cf-102-dns-create",
-                "cf-103-zone-id",
-                "cf-104-custom-domain-worker"
               ]
             },
             {
