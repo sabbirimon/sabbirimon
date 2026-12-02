@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { toExercises, loadTrackCurriculum, TRACK_CURRICULUM } from '../docs/lab-curriculum.js';
+import { toExercise, toExercises, loadTrackCurriculum, TRACK_CURRICULUM } from '../docs/lab-curriculum.js';
 import { makeLanguageChecker, hasWord, stripComments, matchesPattern } from '../docs/lab-checker.js';
 import { TRACKS, trackById, TRACK_IDS } from '../docs/lab-tracks.js';
 
@@ -278,4 +278,14 @@ test('Python comparison and loop-else exercises accept the requested logic', () 
   assert.ok(comparison.check({js: 'age = 18\nprint(age >= 18)'}).ok);
   assert.ok(loop.check({js: "for i in range(1, 6):\n    print(i)\nelse:\n    print('done')"}).ok);
   assert.equal(loop.check({js: 'for i in range(1, 6):\n    print(i)'}).ok, false);
+});
+
+test('frontend practice checks the submitted editor and rejects a near miss', () => {
+  const entries = read('lab-track-frontend.json').exercises;
+  for (const [number, from, to] of [[1,'container','typo'], [18,'theme','typo'], [30,'localhost:8080','localhost:8000'], [31,'display: grid','display: flex']]) {
+    const entry = entries[number - 1];
+    const task = toExercise(entry);
+    assert.ok(task.check({[task.buffer]:entry.solution}).ok);
+    assert.equal(task.check({[task.buffer]:entry.solution.replace(from,to)}).ok,false);
+  }
 });

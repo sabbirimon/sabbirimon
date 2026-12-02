@@ -8,7 +8,8 @@
       "chapter": "Mobile · Swift basics",
       "title": "Hold a value with a constant binding",
       "xp": 15,
-      "brief": "Swift uses let for a value that never changes and var for one that does. Declare a let named greeting holding the string \"Hello, Swift\" and a var named count holding 0.",
+      "brief": "Swift uses `let` for a value that never changes and `var` for one that does. Declare a `let` named `greeting` holding the string \"Hello, Swift\" and a `var` named `count` holding 0.",
+      "solution": "let greeting: String = \"Hello, Swift\"\nvar count: Int = 0",
       "starter": {
         "html": "",
         "css": "",
@@ -43,7 +44,8 @@
       "chapter": "Mobile · Swift basics",
       "title": "Put a value inside a string",
       "xp": 20,
-      "brief": "Swift builds a string from other values with interpolation, writing the value inside backslash and parentheses. Declare a let named message holding \"Hello, Sara\" where Sara comes from a let named who.",
+      "brief": "Swift builds a string from other values with interpolation, writing the value inside backslash and parentheses. Declare a `let` named `message` holding \"Hello, Sara\" where Sara comes from a `let` named `who`.",
+      "solution": "let who: String = \"Sara\"\nlet message: String = \"Hello, \\(who)\"",
       "starter": {
         "html": "",
         "css": "",
@@ -76,7 +78,8 @@
       "chapter": "Mobile · Swift basics",
       "title": "Collect values in an ordered list",
       "xp": 20,
-      "brief": "An array holds values in order. Declare a var named fruits of type [String] holding \"apple\", \"pear\" and \"plum\", then append \"fig\" to it with the append method.",
+      "brief": "An array holds values in order. Declare a `var` named `fruits` of type `[String]` holding \"apple\", \"pear\" and \"plum\", then append \"fig\" to it with the `append` method.",
+      "solution": "var fruits: [String] = [\"apple\", \"pear\", \"plum\"]\nfruits.append(\"fig\")",
       "starter": {
         "html": "",
         "css": "",
@@ -109,7 +112,8 @@
       "chapter": "Mobile · Swift basics",
       "title": "Look values up by key",
       "xp": 20,
-      "brief": "A dictionary holds pairs of a key and a value. Declare a let named ages of type [String: Int] with the key \"Sara\" set to 21 and the key \"Tom\" set to 19.",
+      "brief": "A dictionary holds pairs of a key and a value. Declare a `let` named `ages` of type `[String: Int]` with the key \"Sara\" set to 21 and the key \"Tom\" set to 19.",
+      "solution": "let ages: [String: Int] = [\"Sara\": 21, \"Tom\": 19]",
       "starter": {
         "html": "",
         "css": "",
@@ -144,7 +148,8 @@
       "chapter": "Mobile · Swift basics",
       "title": "Walk through the items",
       "xp": 20,
-      "brief": "A for-in loop walks through the items of a sequence. Write a for loop over an array named names that prints each name inside the loop body.",
+      "brief": "A `for-in` loop walks through the items of a sequence. Write a `for` loop over an array named `names` that prints each name inside the loop body.",
+      "solution": "let names = [\"Sara\", \"Tom\"]\nfor name in names {\n    print(name)\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -177,7 +182,8 @@
       "chapter": "Mobile · Swift basics",
       "title": "Branch on a condition",
       "xp": 25,
-      "brief": "An if statement runs its block only when the condition holds, and a switch compares one value against several case values. Write an if that checks whether an Int named score is at least 50 and prints \"Pass\" when it does, and a switch on a String named day with a case \"Monday\" and a default case.",
+      "brief": "An `if` statement runs its block only when the condition holds, and a `switch` compares one value against several `case` values. Write an `if` that checks whether an `Int` named `score` is at least 50 and prints \"Pass\" when it does, and a `switch` on a `String` named `day` with a `case \"Monday\"` and a `default` case.",
+      "solution": "let score: Int = 62\nlet day: String = \"Monday\"\nif score >= 50 { print(\"Pass\") }\nswitch day {\ncase \"Monday\": print(\"Start of week\")\ndefault: print(\"Another day\")\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -185,7 +191,6 @@
       },
       "mustContain": [
         "if",
-        "else",
         "score",
         "Pass",
         "switch",
@@ -204,7 +209,6 @@
       "calls": [],
       "says": {
         "if": "the word if",
-        "else": "the word else",
         "score": "the word score",
         "Pass": "the word Pass",
         "switch": "the word switch",
@@ -222,7 +226,8 @@
       "chapter": "Mobile · Swift basics",
       "title": "Build a type and set it up",
       "xp": 25,
-      "brief": "A Swift class holds values and an init puts the first ones in place. Write a class called Car with a var named brand of type String and an init that takes a String named brand and assigns it to the property.",
+      "brief": "A Swift `class` holds values and an `init` puts the first ones in place. Write a `class` called `Car` with a `var` named `brand` of type `String` and an `init` that takes a `String` named `brand` and assigns it to the property.",
+      "solution": "class Car {\n    var brand: String\n    init(brand: String) { self.brand = brand }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -263,7 +268,8 @@
       "chapter": "Mobile · Swift basics",
       "title": "Write a function that gives a value back",
       "xp": 20,
-      "brief": "A Swift function names its parameter types and its return type. Write a func called greet that takes a String named who and returns a String saying \"Hello, \" followed by the name.",
+      "brief": "A Swift function names its parameter types and its return type. Write a `func` called `greet` that takes a `String` named `who` and returns a `String` saying \"Hello, \" followed by the name.",
+      "solution": "func greet(who: String) -> String {\n    return \"Hello, \" + who\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -300,7 +306,8 @@
       "chapter": "Mobile · Swift basics",
       "title": "Handle a value that may be missing",
       "xp": 25,
-      "brief": "An optional type ends with a question mark and may hold no value at all. Write a func called describe that takes a String? named nickname and uses a guard to leave the function early when the value is nil.",
+      "brief": "An optional type ends with a question mark and may hold no value at all. Write a `func` called `describe` that takes a `String?` named `nickname` and uses a `guard` to leave the function early when the value is nil.",
+      "solution": "func describe(nickname: String?) -> String {\n    guard let nickname = nickname else { return \"Unknown\" }\n    return nickname\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -337,7 +344,8 @@
       "chapter": "Mobile · Swift basics",
       "title": "Group values into a type",
       "xp": 25,
-      "brief": "A struct groups values into one type and an enum lists the cases that type allows. Write a struct called Point with a var named x of type Int, and an enum called Direction with the cases north, south and east.",
+      "brief": "A `struct` groups values into one type and an `enum` lists the cases that type allows. Write a `struct` called `Point` with a `var` named `x` of type `Int`, and an `enum` called `Direction` with the cases `north`, `south` and `east`.",
+      "solution": "struct Point { var x: Int }\nenum Direction { case north, south, east }",
       "starter": {
         "html": "",
         "css": "",
@@ -386,7 +394,8 @@
       "chapter": "Mobile · SwiftUI",
       "title": "Make the first screen",
       "xp": 20,
-      "brief": "A SwiftUI screen is a struct that conforms to View and gives a body. Write a struct called HomeScreen that conforms to View, has a var body: some View, and returns a Text reading \"Home\".",
+      "brief": "A SwiftUI screen is a `struct` that conforms to `View` and gives a `body`. Write a `struct` called `HomeScreen` that conforms to `View`, has a `var body: some View`, and returns a `Text` reading \"Home\".",
+      "solution": "import SwiftUI\nstruct HomeScreen: View {\n    var body: some View { Text(\"Home\") }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -429,7 +438,8 @@
       "chapter": "Mobile · SwiftUI",
       "title": "Show a label and a tappable control",
       "xp": 20,
-      "brief": "SwiftUI draws a line of text with Text and a tappable control with Button. Write a struct called HomeScreen conforming to View whose body returns a VStack holding a Text and a Button whose action calls toggle.",
+      "brief": "SwiftUI draws a line of text with `Text` and a tappable control with `Button`. Write a `struct` called `HomeScreen` conforming to `View` whose `body` returns a `VStack` holding a `Text` and a `Button` whose action calls `toggle`.",
+      "solution": "import SwiftUI\nstruct HomeScreen: View {\n    @State private var enabled = false\n    func toggle() { enabled.toggle() }\n    var body: some View {\n        VStack {\n            Text(enabled ? \"On\" : \"Off\")\n            Button(\"Toggle\") { toggle() }\n        }\n    }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -466,7 +476,8 @@
       "chapter": "Mobile · SwiftUI",
       "title": "Keep a value that can change",
       "xp": 25,
-      "brief": "A value the user can change is held in @State inside the view that owns it. Write a struct called CounterScreen conforming to View with a @State named count of type Int and a Button whose action changes it.",
+      "brief": "A value the user can change is held in `@State` inside the view that owns it. Write a `struct` called `CounterScreen` conforming to `View` with a `@State` named `count` of type `Int` and a `Button` whose action changes it.",
+      "solution": "import SwiftUI\nstruct CounterScreen: View {\n    @State private var count: Int = 0\n    var body: some View { Button(\"Count: \\(count)\") { count += 1 } }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -479,7 +490,7 @@
         "body"
       ],
       "mustMatch": [
-        "@State\\s+var\\s+count\\s*:\\s*Int",
+        "@State\\s+(?:private\\s+)?var\\s+count\\s*:\\s*Int",
         "struct\\s+CounterScreen\\s*:\\s*View"
       ],
       "mustNotMatch": [],
@@ -491,7 +502,7 @@
         "count": "the word count",
         "Button": "the word Button",
         "body": "the word body",
-        "@State\\s+var\\s+count\\s*:\\s*Int": "the code that does the task",
+        "@State\\s+(?:private\\s+)?var\\s+count\\s*:\\s*Int": "the code that does the task",
         "struct\\s+CounterScreen\\s*:\\s*View": "the code that does the task"
       }
     },
@@ -501,7 +512,8 @@
       "chapter": "Mobile · SwiftUI",
       "title": "Hand a value down to a child",
       "xp": 25,
-      "brief": "A @Binding gives a child view a way to change the value its parent owns. Write a struct called NameField conforming to View with a @Binding named name of type String and a TextField bound to it.",
+      "brief": "A `@Binding` gives a child view a way to change the value its parent owns. Write a `struct` called `NameField` conforming to `View` with a `@Binding` named `name` of type `String` and a `TextField` bound to it.",
+      "solution": "import SwiftUI\nstruct NameField: View {\n    @Binding var name: String\n    var body: some View { TextField(\"Name\", text: $name) }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -534,7 +546,8 @@
       "chapter": "Mobile · SwiftUI",
       "title": "Show repeating rows",
       "xp": 25,
-      "brief": "SwiftUI draws repeating rows with a List and a ForEach. Write a struct called ItemsScreen conforming to View with a let named items of type [String] whose body holds a List with a ForEach over items.",
+      "brief": "SwiftUI draws repeating rows with a `List` and a `ForEach`. Write a `struct` called `ItemsScreen` conforming to `View` with a `let` named `items` of type `[String]` whose `body` holds a `List` with a `ForEach` over `items`.",
+      "solution": "import SwiftUI\nstruct ItemsScreen: View {\n    let items: [String]\n    var body: some View {\n        List { ForEach(items.indices, id: \\.self) { i in Text(items[i]) } }\n    }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -569,7 +582,8 @@
       "chapter": "Mobile · SwiftUI",
       "title": "Move between screens",
       "xp": 25,
-      "brief": "A NavigationStack holds the screens a user moves between. Write a struct called RootScreen conforming to View whose body returns a NavigationStack with a Text and a NavigationLink to DetailScreen.",
+      "brief": "A `NavigationStack` holds the screens a user moves between. Write a `struct` called `RootScreen` conforming to `View` whose `body` returns a `NavigationStack` with a `Text` and a `NavigationLink` to `DetailScreen`.",
+      "solution": "import SwiftUI\nstruct DetailScreen: View { var body: some View { Text(\"Details\") } }\nstruct RootScreen: View {\n    var body: some View {\n        NavigationStack {\n            VStack {\n                Text(\"Home\")\n                NavigationLink(\"Details\") { DetailScreen() }\n            }\n        }\n    }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -602,9 +616,10 @@
       "id": "mobile-17-kotlin-val-var",
       "language": "kotlin",
       "chapter": "Mobile · Android",
-      "title": "Kotlin val var",
+      "title": "Hold a value in Kotlin",
       "xp": 15,
-      "brief": "Kotlin has val for a value that does not change and var for one that does. Declare a val named greeting holding the string \"Hello, Kotlin\" and a var named count holding 0.",
+      "brief": "Kotlin has `val` for a value that does not change and `var` for one that does. Declare a `val` named `greeting` holding the string \"Hello, Kotlin\" and a `var` named `count` holding 0.",
+      "solution": "val greeting: String = \"Hello, Kotlin\"\nvar count: Int = 0",
       "starter": {
         "html": "",
         "css": "",
@@ -637,9 +652,10 @@
       "id": "mobile-18-kotlin-string-template",
       "language": "kotlin",
       "chapter": "Mobile · Android",
-      "title": "Put a value inside a string (part 2)",
+      "title": "Put a value inside a string",
       "xp": 20,
-      "brief": "A Kotlin string template writes a value inside the string with a dollar sign. Declare a val named who holding \"Sara\" and a val named message holding \"Hello, \" followed by who.",
+      "brief": "A Kotlin string template writes a value inside the string with a dollar sign. Declare a `val` named `who` holding \"Sara\" and a `val` named `message` holding \"Hello, \" followed by `who`.",
+      "solution": "val who = \"Sara\"\nval message = \"Hello, $who\"",
       "starter": {
         "html": "",
         "css": "",
@@ -670,9 +686,10 @@
       "id": "mobile-19-kotlin-function",
       "language": "kotlin",
       "chapter": "Mobile · Android",
-      "title": "Kotlin function",
+      "title": "Write a Kotlin function",
       "xp": 20,
-      "brief": "A Kotlin function names its parameter types and its return type after the parentheses. Write a fun called add that takes two Int values and returns their sum as an Int.",
+      "brief": "A Kotlin function names its parameter types and its return type after the parentheses. Write a `fun` called `add` that takes two `Int` values and returns their sum as an `Int`.",
+      "solution": "fun add(a: Int, b: Int): Int { return a + b }",
       "starter": {
         "html": "",
         "css": "",
@@ -707,7 +724,8 @@
       "chapter": "Mobile · Android",
       "title": "Give a parameter a default",
       "xp": 20,
-      "brief": "A Kotlin parameter can carry a default value, so the caller may leave it out. Write a fun called greet that takes a String named who and a String named greeting whose default is \"Hello\" and returns them joined.",
+      "brief": "A Kotlin parameter can carry a default value, so the caller may leave it out. Write a `fun` called `greet` that takes a `String` named `who` and a `String` named `greeting` whose default is \"Hello\" and returns them joined.",
+      "solution": "fun greet(who: String, greeting: String = \"Hello\"): String {\n    return \"$greeting, $who\"\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -744,7 +762,8 @@
       "chapter": "Mobile · Android",
       "title": "Work with a list of values",
       "xp": 20,
-      "brief": "Kotlin makes lists with listOf and transforms them with map. Write a fun called lengths that takes a List<String> named words and returns the List<Int> of each word length.",
+      "brief": "Kotlin makes lists with `listOf` and transforms them with `map`. Write a `fun` called `lengths` that takes a `List<String>` named `words` and returns the `List<Int>` of each word length.",
+      "solution": "fun lengths(words: List<String>): List<Int> { return words.map { it.length } }",
       "starter": {
         "html": "",
         "css": "",
@@ -781,7 +800,8 @@
       "chapter": "Mobile · Android",
       "title": "Give a type its own setup step",
       "xp": 25,
-      "brief": "A Kotlin class takes its values through a constructor. Write a class called Car with a constructor that takes a String named brand and holds it in a property named brand.",
+      "brief": "A Kotlin class takes its values through a `constructor`. Write a `class` called `Car` with a `constructor` that takes a `String` named `brand` and holds it in a property named `brand`.",
+      "solution": "class Car constructor(val brand: String)",
       "starter": {
         "html": "",
         "css": "",
@@ -790,13 +810,11 @@
       "mustContain": [
         "class",
         "Car",
-        "constructor",
         "brand",
         "String"
       ],
       "mustMatch": [
-        "class\\s+Car\\s*\\(",
-        "constructor\\s*\\(",
+        "class\\s+Car\\s*(?:constructor\\s*)?\\(",
         "(var|val)\\s+brand\\s*:\\s*String"
       ],
       "mustNotMatch": [],
@@ -806,11 +824,9 @@
       "says": {
         "class": "the word class",
         "Car": "the word Car",
-        "constructor": "the word constructor",
         "brand": "the word brand",
         "String": "the word String",
-        "class\\s+Car\\s*\\(": "the code that does the task",
-        "constructor\\s*\\(": "the code that does the task",
+        "class\\s+Car\\s*(?:constructor\\s*)?\\(": "the code that does the task",
         "(var|val)\\s+brand\\s*:\\s*String": "the code that does the task"
       }
     },
@@ -820,7 +836,8 @@
       "chapter": "Mobile · Android",
       "title": "Compare whole objects easily",
       "xp": 25,
-      "brief": "A Kotlin data class is written for holding values, and the compiler writes the comparison and copy methods for it. Write a data class called User with a val named name of type String and a val named age of type Int.",
+      "brief": "A Kotlin `data class` is written for holding values, and the compiler writes the comparison and copy methods for it. Write a `data class` called `User` with a `val` named `name` of type `String` and a `val` named `age` of type `Int`.",
+      "solution": "data class User(val name: String, val age: Int)",
       "starter": {
         "html": "",
         "css": "",
@@ -861,7 +878,8 @@
       "chapter": "Mobile · Android",
       "title": "Hold one shared instance",
       "xp": 25,
-      "brief": "A Kotlin object is made once and shared everywhere, and a companion object inside a class holds members that belong to the class itself. Write an object called Config with a val named apiUrl holding the string \"https://example.com/api\", and a class called Counter with a companion object holding a var named total of type Int.",
+      "brief": "A Kotlin `object` is made once and shared everywhere, and a `companion object` inside a class holds members that belong to the class itself. Write an `object` called `Config` with a `val` named `apiUrl` holding the string \"https://example.com/api\", and a `class` called `Counter` with a `companion object` holding a `var` named `total` of type `Int`.",
+      "solution": "object Config { val apiUrl = \"https://example.com/api\" }\nclass Counter { companion object { var total: Int = 0 } }",
       "starter": {
         "html": "",
         "css": "",
@@ -908,7 +926,8 @@
       "chapter": "Mobile · Android",
       "title": "Say what may hold no value",
       "xp": 25,
-      "brief": "A Kotlin type that may hold no value ends with a question mark. Write a fun called describe that takes a String? named nickname and returns a String saying \"Unknown\" when it is null.",
+      "brief": "A Kotlin type that may hold no value ends with a question mark. Write a `fun` called `describe` that takes a `String?` named `nickname` and returns a `String` saying \"Unknown\" when it is null.",
+      "solution": "fun describe(nickname: String?): String { return if (nickname == null) \"Unknown\" else nickname }",
       "starter": {
         "html": "",
         "css": "",
@@ -947,7 +966,8 @@
       "chapter": "Mobile · Android",
       "title": "Choose a value from several branches",
       "xp": 25,
-      "brief": "A Kotlin when expression picks one of several branches and gives back the value of the branch it took. Write a fun called label that takes an Int named score and uses a when expression to return \"High\" for 80 and above.",
+      "brief": "A Kotlin `when` expression picks one of several branches and gives back the value of the branch it took. Write a `fun` called `label` that takes an `Int` named `score` and uses a `when` expression to return \"High\" for 80 and above.",
+      "solution": "fun label(score: Int): String {\n    return when {\n        score >= 80 -> \"High\"\n        else -> \"Normal\"\n    }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -986,7 +1006,8 @@
       "chapter": "Mobile · Android",
       "title": "Count through a range",
       "xp": 20,
-      "brief": "A Kotlin for loop counts through a range. Write a for loop over 1..5 that prints each number, and add the numbers up into a var named sum of type Int.",
+      "brief": "A Kotlin `for` loop counts through a range. Write a `for` loop over `1..5` that prints each number, and add the numbers up into a `var` named `sum` of type `Int`.",
+      "solution": "fun main() {\n    var sum: Int = 0\n    for (number in 1..5) { println(number); sum += number }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -1017,9 +1038,10 @@
       "id": "mobile-28-kotlin-when-type-check",
       "language": "kotlin",
       "chapter": "Mobile · Android",
-      "title": "Kotlin when type check",
+      "title": "Check the type inside a branch",
       "xp": 25,
-      "brief": "A Kotlin when branch can test the type of a value with is. Write a fun called describe that takes a value named input of type Any and uses a when branch with an is Int test returning \"Number\" and an is String test returning \"Text\".",
+      "brief": "A Kotlin `when` branch can test the type of a value with `is`. Write a `fun` called `describe` that takes a value named `input` of type `Any` and uses a `when` branch with an `is Int` test returning \"Number\" and an `is String` test returning \"Text\".",
+      "solution": "fun describe(input: Any): String = when (input) {\n    is Int -> \"Number\"\n    is String -> \"Text\"\n    else -> \"Other\"\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -1060,9 +1082,10 @@
       "id": "mobile-29-flutter-stateless-widget",
       "language": "dart",
       "chapter": "Mobile · Flutter",
-      "title": "Make the first screen (part 2)",
+      "title": "Make the first screen",
       "xp": 20,
-      "brief": "A Flutter screen is a class that extends StatelessWidget and builds its widgets. Write a class called HomePage extending StatelessWidget with a Widget build(BuildContext context) method returning a Scaffold.",
+      "brief": "A Flutter screen is a `class` that extends `StatelessWidget` and builds its widgets. Write a `class` called `HomePage` extending `StatelessWidget` with a `Widget build(BuildContext context)` method returning a `Scaffold`.",
+      "solution": "import 'package:flutter/material.dart';\nclass HomePage extends StatelessWidget {\n  @override\n  Widget build(BuildContext context) => Scaffold(body: Text('Welcome'));\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -1109,7 +1132,8 @@
       "chapter": "Mobile · Flutter",
       "title": "Give the screen a bar and some words",
       "xp": 20,
-      "brief": "A Scaffold holds an AppBar and the body of the screen. Write a class called HomePage extending StatelessWidget whose build method returns a Scaffold with an AppBar titled \"Home\" and a body holding a Text.",
+      "brief": "A `Scaffold` holds an `AppBar` and the body of the screen. Write a `class` called `HomePage` extending `StatelessWidget` whose `build` method returns a `Scaffold` with an `AppBar` titled \"Home\" and a body holding a `Text`.",
+      "solution": "import 'package:flutter/material.dart';\nclass HomePage extends StatelessWidget {\n  @override\n  Widget build(BuildContext context) => Scaffold(\n    appBar: AppBar(title: Text('Home')),\n    body: Text('Welcome'),\n  );\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -1152,7 +1176,8 @@
       "chapter": "Mobile · Flutter",
       "title": "Stack widgets one under the other",
       "xp": 20,
-      "brief": "A Column places its children one under the other, and a Container wraps a child with padding and colour. Write a class called HomePage extending StatelessWidget whose build method returns a Scaffold whose body holds a Column with a Text and a Container.",
+      "brief": "A `Column` places its children one under the other, and a `Container` wraps a child with padding and colour. Write a `class` called `HomePage` extending `StatelessWidget` whose `build` method returns a `Scaffold` whose body holds a `Column` with a `Text` and a `Container`.",
+      "solution": "import 'package:flutter/material.dart';\nclass HomePage extends StatelessWidget {\n  @override\n  Widget build(BuildContext context) => Scaffold(body: Column(children: [\n    Text('Lessons'), Container(padding: EdgeInsets.all(8), color: Colors.amber, child: Text('Start')),\n  ]));\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -1193,9 +1218,10 @@
       "id": "mobile-32-flutter-stateful-widget",
       "language": "dart",
       "chapter": "Mobile · Flutter",
-      "title": "Keep a value that can change (part 2)",
+      "title": "Keep a value that can change",
       "xp": 25,
-      "brief": "A widget that changes over time extends StatefulWidget and keeps its state in a State class. Write a class called CounterPage extending StatefulWidget with a State class and a count field of type int.",
+      "brief": "A widget that changes over time extends `StatefulWidget` and keeps its state in a `State` class. Write a `class` called `CounterPage` extending `StatefulWidget` with a `State` class and a `count` field of type `int`.",
+      "solution": "import 'package:flutter/material.dart';\nclass CounterPage extends StatefulWidget {\n  @override\n  State<CounterPage> createState() => _CounterState();\n}\nclass _CounterState extends State<CounterPage> {\n  int count = 0;\n  @override\n  Widget build(BuildContext context) => Text('$count');\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -1236,7 +1262,8 @@
       "chapter": "Mobile · Flutter",
       "title": "Redraw the screen after a change",
       "xp": 25,
-      "brief": "A setState call tells Flutter that something changed and the screen must be drawn again. Write a void method called increment inside the State class that raises the count field and then calls setState.",
+      "brief": "A `setState` call tells Flutter that something changed and the screen must be drawn again. Write a `void` method called `increment` inside the `State` class that raises the `count` field and then calls `setState`.",
+      "solution": "import 'package:flutter/material.dart';\nclass CounterPage extends StatefulWidget {\n  @override\n  State<CounterPage> createState() => _CounterState();\n}\nclass _CounterState extends State<CounterPage> {\n  int count = 0;\n  void increment() { setState(() { count++; }); }\n  @override\n  Widget build(BuildContext context) => ElevatedButton(onPressed: increment, child: Text('$count'));\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -1273,7 +1300,8 @@
       "chapter": "Mobile · Flutter",
       "title": "React to a tap",
       "xp": 25,
-      "brief": "A Flutter Button takes an onPressed callback that runs when the user taps it. Write a class called HomePage extending StatelessWidget whose build method returns a Scaffold holding a Text and a Button with an onPressed that calls greet.",
+      "brief": "A Flutter `Button` takes an `onPressed` callback that runs when the user taps it. Write a `class` called `HomePage` extending `StatelessWidget` whose `build` method returns a `Scaffold` holding a `Text` and a `Button` with an `onPressed` that calls `greet`.",
+      "solution": "import 'package:flutter/material.dart';\nclass HomePage extends StatelessWidget {\n  void greet() { debugPrint('Hello'); }\n  @override\n  Widget build(BuildContext context) => Scaffold(body: Column(children: [\n    Text('Welcome'), ElevatedButton(onPressed: greet, child: Text('Say hello')),\n  ]));\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -1286,7 +1314,6 @@
         "build",
         "Scaffold",
         "Text",
-        "Button",
         "onPressed",
         "greet"
       ],
@@ -1305,7 +1332,6 @@
         "build": "the word build",
         "Scaffold": "the word Scaffold",
         "Text": "the word Text",
-        "Button": "the word Button",
         "onPressed": "the word onPressed",
         "greet": "the word greet",
         "onPressed\\s*:": "the code that does the task",
@@ -1316,9 +1342,10 @@
       "id": "mobile-35-react-native-component",
       "language": "react",
       "chapter": "Mobile · React Native",
-      "title": "React native component",
+      "title": "Make the first React Native screen",
       "xp": 20,
-      "brief": "A React Native screen is a component function that returns View and Text elements. Write a component function called HomeScreen that returns a View holding a Text reading \"Home\".",
+      "brief": "A React Native screen is a component function that returns `View` and `Text` elements. Write a component function called `HomeScreen` that returns a `View` holding a `Text` reading \"Home\".",
+      "solution": "import { View, Text } from 'react-native';\nexport function HomeScreen() { return <View><Text>Home</Text></View>; }",
       "starter": {
         "html": "",
         "css": "",
@@ -1334,7 +1361,7 @@
       "mustMatch": [
         "import\\s*\\{[^}]*View[^}]*\\}\\s*from\\s*['\"]react-native['\"]",
         "function\\s+HomeScreen\\s*\\(",
-        "return\\s*\\("
+        "return\\s*(?:\\(\\s*)?<"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1348,7 +1375,7 @@
         "return": "the word return",
         "import\\s*\\{[^}]*View[^}]*\\}\\s*from\\s*['\"]react-native['\"]": "the code that does the task",
         "function\\s+HomeScreen\\s*\\(": "the code that does the task",
-        "return\\s*\\(": "the code that does the task"
+        "return\\s*(?:\\(\\s*)?<": "the code that does the task"
       }
     },
     {
@@ -1357,7 +1384,8 @@
       "chapter": "Mobile · React Native",
       "title": "Give the screen its own look",
       "xp": 25,
-      "brief": "React Native styles are written with StyleSheet.create and then applied through a style prop. Write a const named styles built with StyleSheet.create holding a container style, and apply it to a View in a component called HomeScreen.",
+      "brief": "React Native styles are written with `StyleSheet.create` and then applied through a `style` prop. Write a `const` named `styles` built with `StyleSheet.create` holding a `container` style, and apply it to a `View` in a component called `HomeScreen`.",
+      "solution": "import { StyleSheet, Text, View } from 'react-native';\nconst styles = StyleSheet.create({ container: { padding: 16 } });\nexport function HomeScreen() { return <View style={styles.container}><Text>Home</Text></View>; }",
       "starter": {
         "html": "",
         "css": "",

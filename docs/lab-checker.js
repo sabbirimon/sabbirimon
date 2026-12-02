@@ -137,6 +137,11 @@ LANGUAGE_RULES.kotlin = LANGUAGE_RULES.java;
 export function stripComments(source, language) {
   const rules = LANGUAGE_RULES[language === 'tsx' ? 'react' : language];
   let text = String(source || '');
+  if (language === 'js') {
+    // Preserve literals such as 'http://localhost' while discarding comments.
+    return text.replace(/"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|`(?:\\[\s\S]|[^`\\])*`|\/\*[\s\S]*?(?:\*\/|$)|\/\/[^\n]*/g,
+      token => token.startsWith('/') ? ' ' : token);
+  }
   if (!rules) return text;
   if (rules.block) {
     const [open, close] = rules.block.split(' ');

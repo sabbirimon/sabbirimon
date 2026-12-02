@@ -405,8 +405,14 @@ export function toExercise(entry) {
   const language = typeof entry.language === 'string' && entry.language ? entry.language : 'html';
   const hasLanguageRules = Array.isArray(entry?.mustContain) && entry.mustContain.length > 0;
   const usesWebRules = (language === 'html' || language === 'css' || language === 'js') && !hasLanguageRules;
+  const buffer = entry.buffer || (usesWebRules ? language : 'js');
+  const primary = usesWebRules ? makeChecker(entry) : makeLanguageChecker(entry);
+  const patterns = usesWebRules && entry.mustMatch?.length
+    ? makeLanguageChecker({ language, buffer, mustMatch: entry.mustMatch, says: entry.says })
+    : null;
   return {
     id: entry.id,
+    buffer,
     language,
     title,
     chapter: typeof entry.chapter === 'string' && entry.chapter ? entry.chapter : 'Imported',
@@ -418,7 +424,10 @@ export function toExercise(entry) {
       js: typeof starter.js === 'string' ? starter.js : ''
     },
     solution: typeof entry.solution === 'string' ? entry.solution : '',
-    check: usesWebRules ? makeChecker(entry) : makeLanguageChecker(entry),
+    check: patterns ? buffers => {
+      const result = primary(buffers);
+      return result.ok ? patterns(buffers) : result;
+    } : primary,
     // The requirements name the tags, properties and APIs the exercise is
     // about. They drive the notes panel and the documentation lookup, so
     // they have to survive the import.

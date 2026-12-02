@@ -14,6 +14,7 @@
  * Check: node scripts/build-syllabus.mjs --check
  */
 
+import { studyCases } from '../docs/course-study-cases.js';
 import fs from 'node:fs';
 import {TRACKS} from '../docs/lab-tracks.js';
 import {chapterPlacement, courseModules, orderedChapters, levels as LEVELS} from '../docs/learning-modules.js';
@@ -408,6 +409,7 @@ function syllabusHtml() {
   ).join('');
 
   const body = courses.map(course => {
+    const [topic, theory, example, question] = studyCases[course.id];
     const modules = course.modules.map(module => `
       <section class="syllabus-module">
         <header class="syllabus-module-head">
@@ -438,6 +440,7 @@ function syllabusHtml() {
           <span>${course.chapterCount} chapters</span>
           <span>${course.exerciseCount} exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · ${escape(topic)}</summary><p>${escape(theory)}</p><p><strong>Worked example.</strong> ${escape(example)}</p><p><strong>Check your understanding.</strong> ${escape(question)}</p></details>
         <p class="syllabus-course-name">${escape(course.courseName)}</p>
         <p><a class="syllabus-start" href="${course.url.replace(origin, '')}">Start the ${escape(course.title)} →</a></p>
       </header>

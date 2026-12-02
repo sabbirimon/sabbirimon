@@ -6,13 +6,14 @@
       "id": "django-01-create-a-project",
       "language": "python",
       "chapter": "Django · Setup",
-      "title": "Create a startproject",
+      "title": "Create a Django project",
       "xp": 15,
-      "brief": "A Django project starts with the django-admin startproject command. Write the command that creates a project named mysite in the current directory, using the django-admin program and the startproject subcommand.",
+      "brief": "A Django project starts with the `django-admin startproject` command. Write the command that creates a project named `mysite` in the current directory, using the `django-admin` program and the `startproject` subcommand.",
+      "solution": "django-admin startproject mysite .",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Create a Django project\n// Write the code that completes this exercise.\n\n"
+        "js": "# Create a Django project\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "django-admin",
@@ -39,18 +40,19 @@
       "chapter": "Django · Setup",
       "title": "List the installed apps",
       "xp": 20,
-      "brief": "Django only knows about the apps named in INSTALLED_APPS. Add an entry called blog to the INSTALLED_APPS list in settings.py, so the blog application is loaded when the project starts.",
+      "brief": "Django only knows about the apps named in `INSTALLED_APPS`. Add an entry called `blog` to the `INSTALLED_APPS` list in `settings.py`, so the `blog` application is loaded when the project starts.",
+      "solution": "INSTALLED_APPS += [\"blog\"]",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# List the installed apps\n// Write the code that completes this exercise.\n\n"
+        "js": "# List the installed apps\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "INSTALLED_APPS",
         "blog"
       ],
       "mustMatch": [
-        "INSTALLED_APPS\\s*="
+        "INSTALLED_APPS\\s*\\+?="
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -59,20 +61,21 @@
       "says": {
         "INSTALLED_APPS": "the word INSTALLED_APPS",
         "blog": "the word blog",
-        "INSTALLED_APPS\\s*=": "the code that does the task"
+        "INSTALLED_APPS\\s*\\+?=": "the code that does the task"
       }
     },
     {
       "id": "django-03-set-the-database",
       "language": "python",
       "chapter": "Django · Setup",
-      "title": "Set the DATABASES",
+      "title": "Point the project at a database",
       "xp": 20,
-      "brief": "The database a project uses is named in the DATABASES setting. Write the DATABASES dictionary in settings.py with an ENGINE of django.db.backends.sqlite3 and a NAME of db.sqlite3.",
+      "brief": "The database a project uses is named in the `DATABASES` setting. Write the `DATABASES` dictionary in `settings.py` with an `ENGINE` of `django.db.backends.sqlite3` and a `NAME` of `db.sqlite3`.",
+      "solution": "DATABASES = {\"default\": {\"ENGINE\": \"django.db.backends.sqlite3\", \"NAME\": \"db.sqlite3\"}}",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Point the project at a database\n// Write the code that completes this exercise.\n\n"
+        "js": "# Point the project at a database\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "DATABASES",
@@ -101,13 +104,14 @@
       "id": "django-04-create-an-app",
       "language": "python",
       "chapter": "Django · Apps",
-      "title": "Create an startapp",
+      "title": "Create an app",
       "xp": 20,
-      "brief": "Every piece of a Django project lives in an app. Write the command that uses manage.py to create an app named blog, using the startapp management command.",
+      "brief": "Every piece of a Django project lives in an app. Write the command that uses `manage.py` to create an app named `blog`, using the `startapp` management command.",
+      "solution": "python manage.py startapp blog",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Create an app\n// Write the code that completes this exercise.\n\n"
+        "js": "# Create an app\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "manage",
@@ -132,13 +136,14 @@
       "id": "django-05-write-the-app-config",
       "language": "python",
       "chapter": "Django · Apps",
-      "title": "Write the app AppConfig",
+      "title": "Name the app in its config",
       "xp": 20,
-      "brief": "Every app has an AppConfig class that gives it a readable name. Write a class called BlogConfig in apps.py that inherits from AppConfig, and set its name to blog.",
+      "brief": "Every app has an `AppConfig` class that gives it a readable name. Write a class called `BlogConfig` in `apps.py` that inherits from `AppConfig`, and set its `name` to `blog`.",
+      "solution": "from django.apps import AppConfig\n\nclass BlogConfig(AppConfig):\n    name = \"blog\"",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Name the app in its config\n// Write the code that completes this exercise.\n\n"
+        "js": "# Name the app in its config\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "BlogConfig",
@@ -167,13 +172,14 @@
       "id": "django-06-create-a-model",
       "language": "python",
       "chapter": "Django · Models",
-      "title": "Create a models",
+      "title": "Create a model",
       "xp": 20,
-      "brief": "A model is a class that inherits from models.Model. Write a class called Post in models.py that inherits from models.Model and gives it a title field made with CharField of length 200.",
+      "brief": "A model is a class that inherits from `models.Model`. Write a class called `Post` in `models.py` that inherits from `models.Model` and gives it a `title` field made with `CharField` of length 200.",
+      "solution": "from django.db import models\n\nclass Post(models.Model):\n    title = models.CharField(max_length=200)",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Create a model\n// Write the code that completes this exercise.\n\n"
+        "js": "# Create a model\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "Post",
@@ -202,13 +208,14 @@
       "id": "django-07-add-a-foreign-key",
       "language": "python",
       "chapter": "Django · Models",
-      "title": "Add a foreign ForeignKey",
+      "title": "Add a foreign key",
       "xp": 25,
-      "brief": "A comment belongs to a post, so it holds a ForeignKey to it. Write a class called Comment in models.py that inherits from models.Model and has a post field made with models.ForeignKey pointing at Post.",
+      "brief": "A comment belongs to a post, so it holds a `ForeignKey` to it. Write a class called `Comment` in `models.py` that inherits from `models.Model` and has a `post` field made with `models.ForeignKey` pointing at `Post`.",
+      "solution": "from django.db import models\n\nclass Comment(models.Model):\n    post = models.ForeignKey(\"Post\", on_delete=models.CASCADE)",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Add a foreign key\n// Write the code that completes this exercise.\n\n"
+        "js": "# Add a foreign key\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "Comment",
@@ -237,13 +244,14 @@
       "id": "django-08-add-a-many-to-many-field",
       "language": "python",
       "chapter": "Django · Models",
-      "title": "Add a many to many ManyToManyField",
+      "title": "Add a many to many field",
       "xp": 25,
-      "brief": "Many posts can carry many tags, which is a many to many relation. Add a tags field to the Post model, built with models.ManyToManyField and pointing at the Tag model.",
+      "brief": "Many posts can carry many tags, which is a many to many relation. Add a `tags` field to the `Post` model, built with `models.ManyToManyField` and pointing at the `Tag` model.",
+      "solution": "from django.db import models\n\nclass Post(models.Model):\n    tags = models.ManyToManyField(\"Tag\")",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Add a many to many field\n// Write the code that completes this exercise.\n\n"
+        "js": "# Add a many to many field\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "Post",
@@ -272,11 +280,12 @@
       "chapter": "Django · Models",
       "title": "Set the string representation",
       "xp": 20,
-      "brief": "The str method decides what a model looks like in the shell and the admin. Add a str method to the Post model that returns the title attribute of the post.",
+      "brief": "The `__str__` method decides what a model looks like in the shell and the admin. Add a `__str__` method to the `Post` model that returns the `title` attribute of the post.",
+      "solution": "from django.db import models\n\nclass Post(models.Model):\n    title = models.CharField(max_length=200)\n\n    def __str__(self):\n        return self.title",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Set the string representation\n// Write the code that completes this exercise.\n\n"
+        "js": "# Set the string representation\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "Post",
@@ -303,13 +312,14 @@
       "id": "django-10-get-every-row",
       "language": "python",
       "chapter": "Django · ORM",
-      "title": "Get every rows",
+      "title": "Get every row",
       "xp": 15,
-      "brief": "Every model has a manager called objects. Write the queryset expression that asks the Post model for all of its rows, using Post.objects.all() and assigning it to a variable named posts.",
+      "brief": "Every model has a manager called `objects`. Write the queryset expression that asks the `Post` model for all of its rows, using `Post.objects.all()` and assigning it to a variable named `posts`.",
+      "solution": "posts = Post.objects.all()",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Get every row\n// Write the code that completes this exercise.\n\n"
+        "js": "# Get every row\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "Post",
@@ -338,11 +348,12 @@
       "chapter": "Django · ORM",
       "title": "Filter rows",
       "xp": 20,
-      "brief": "filter keeps only the rows that match. Write the queryset that returns the Post rows whose is_published field is True, using Post.objects.filter and assigning it to published.",
+      "brief": "`filter` keeps only the rows that match. Write the queryset that returns the `Post` rows whose `is_published` field is `True`, using `Post.objects.filter` and assigning it to `published`.",
+      "solution": "published = Post.objects.filter(is_published=True)",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Filter rows\n// Write the code that completes this exercise.\n\n"
+        "js": "# Filter rows\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "Post",
@@ -371,11 +382,12 @@
       "chapter": "Django · ORM",
       "title": "Get one row",
       "xp": 20,
-      "brief": "get returns exactly one row and raises an error when there is more than one. Write the expression that fetches the Post row with the primary key pk=1, using Post.objects.get.",
+      "brief": "`get` returns exactly one row and raises an error when there is more than one. Write the expression that fetches the `Post` row with the primary key `pk=1`, using `Post.objects.get`.",
+      "solution": "post = Post.objects.get(pk=1)",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Get one row\n// Write the code that completes this exercise.\n\n"
+        "js": "# Get one row\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "Post",
@@ -404,11 +416,12 @@
       "chapter": "Django · ORM",
       "title": "Create a row",
       "xp": 20,
-      "brief": "The manager can create a row and save it in one step. Write the expression that creates a Post whose title is Hello Django, using Post.objects.create and assigning it to post.",
+      "brief": "The manager can create a row and save it in one step. Write the expression that creates a `Post` whose `title` is `Hello Django`, using `Post.objects.create` and assigning it to `post`.",
+      "solution": "post = Post.objects.create(title=\"Hello Django\")",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Create a row\n// Write the code that completes this exercise.\n\n"
+        "js": "# Create a row\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "Post",
@@ -437,11 +450,12 @@
       "chapter": "Django · ORM",
       "title": "Update a row",
       "xp": 25,
-      "brief": "Changing a field and calling save writes the change. Write the code that fetches the Post row with pk=1, sets its title to Updated title, and calls save on it.",
+      "brief": "Changing a field and calling `save` writes the change. Write the code that fetches the `Post` row with `pk=1`, sets its `title` to `Updated title`, and calls `save` on it.",
+      "solution": "post = Post.objects.get(pk=1)\npost.title = \"Updated title\"\npost.save()",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Update a row\n// Write the code that completes this exercise.\n\n"
+        "js": "# Update a row\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "Post",
@@ -470,11 +484,12 @@
       "chapter": "Django · ORM",
       "title": "Delete a row",
       "xp": 20,
-      "brief": "A row goes away with the delete method on its instance. Write the code that fetches the Post row with pk=1 and calls the delete method on it.",
+      "brief": "A row goes away with the `delete` method on its instance. Write the code that fetches the `Post` row with `pk=1` and calls the `delete` method on it.",
+      "solution": "post = Post.objects.get(pk=1)\npost.delete()",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Delete a row\n// Write the code that completes this exercise.\n\n"
+        "js": "# Delete a row\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "Post",
@@ -501,11 +516,12 @@
       "chapter": "Django · ORM",
       "title": "Order the rows",
       "xp": 20,
-      "brief": "order_by sorts the rows of a queryset. Write the queryset that returns the Post rows ordered by title in reverse, using Post.objects.order_by and assigning it to posts.",
+      "brief": "`order_by` sorts the rows of a queryset. Write the queryset that returns the `Post` rows ordered by `title` in reverse, using `Post.objects.order_by` and assigning it to `posts`.",
+      "solution": "posts = Post.objects.order_by(\"-title\")",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Order the rows\n// Write the code that completes this exercise.\n\n"
+        "js": "# Order the rows\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "Post",
@@ -534,11 +550,12 @@
       "chapter": "Django · ORM",
       "title": "Count the rows",
       "xp": 20,
-      "brief": "The manager counts rows without fetching them. Write the expression that counts the Post rows with Post.objects.count() and assigns the number to total.",
+      "brief": "The manager counts rows without fetching them. Write the expression that counts the `Post` rows with `Post.objects.count()` and assigns the number to `total`.",
+      "solution": "total = Post.objects.count()",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Count the rows\n// Write the code that completes this exercise.\n\n"
+        "js": "# Count the rows\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "Post",
@@ -567,11 +584,12 @@
       "chapter": "Django · ORM",
       "title": "Aggregate a field",
       "xp": 25,
-      "brief": "aggregate rolls a column up with Sum, Avg, Min or Max. Write the expression that works out the average comment_count of the Post rows, using Post.objects.aggregate and Avg from django.db.models.",
+      "brief": "`aggregate` rolls a column up with `Sum`, `Avg`, `Min` or `Max`. Write the expression that works out the average `comment_count` of the `Post` rows, using `Post.objects.aggregate` and `Avg` from `django.db.models`.",
+      "solution": "from django.db.models import Avg\nresult = Post.objects.aggregate(Avg(\"comment_count\"))",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Aggregate a field\n// Write the code that completes this exercise.\n\n"
+        "js": "# Aggregate a field\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "Post",
@@ -604,11 +622,12 @@
       "chapter": "Django · ORM",
       "title": "Look up a value",
       "xp": 25,
-      "brief": "A queryset can be looked up with __. Write the queryset that returns the Comment rows whose related post has a title equal to Hello Django, using Comment.objects.filter and the double underscore lookup.",
+      "brief": "A queryset can be looked up with `__`. Write the queryset that returns the `Comment` rows whose related `post` has a `title` equal to `Hello Django`, using `Comment.objects.filter` and the double underscore lookup.",
+      "solution": "comments = Comment.objects.filter(post__title=\"Hello Django\")",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Look up a value\n// Write the code that completes this exercise.\n\n"
+        "js": "# Look up a value\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "Comment",
@@ -635,11 +654,12 @@
       "chapter": "Django · ORM",
       "title": "Write a raw query",
       "xp": 25,
-      "brief": "When the ORM cannot say it, Django can run the SQL itself. Write the call that runs the raw query SELECT * FROM blog_post with Post.objects.raw and assigns the rows to rows.",
+      "brief": "When the ORM cannot say it, Django can run the SQL itself. Write the call that runs the raw query `SELECT * FROM blog_post` with `Post.objects.raw` and assigns the rows to `rows`.",
+      "solution": "rows = Post.objects.raw(\"SELECT * FROM blog_post\")",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Write a raw query\n// Write the code that completes this exercise.\n\n"
+        "js": "# Write a raw query\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "Post",
@@ -668,11 +688,12 @@
       "chapter": "Django · Admin",
       "title": "Register a model",
       "xp": 20,
-      "brief": "A model appears in the admin site once it is registered. Write the line that registers the Post model with the admin module, calling admin.site.register on the Post class.",
+      "brief": "A model appears in the admin site once it is registered. Write the line that registers the `Post` model with the `admin` module, calling `admin.site.register` on the `Post` class.",
+      "solution": "from django.contrib import admin\nfrom .models import Post\n\nadmin.site.register(Post)",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Register a model\n// Write the code that completes this exercise.\n\n"
+        "js": "# Register a model\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "Post",
@@ -699,13 +720,14 @@
       "id": "django-22-write-a-form",
       "language": "python",
       "chapter": "Django · Forms",
-      "title": "Write a forms",
+      "title": "Write a form",
       "xp": 20,
-      "brief": "A plain Django form is a class that inherits from forms.Form. Write a class called ContactForm in forms.py that inherits from forms.Form and holds a name field made with forms.CharField.",
+      "brief": "A plain Django form is a class that inherits from `forms.Form`. Write a class called `ContactForm` in `forms.py` that inherits from `forms.Form` and holds a `name` field made with `forms.CharField`.",
+      "solution": "from django import forms\n\nclass ContactForm(forms.Form):\n    name = forms.CharField()",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Write a form\n// Write the code that completes this exercise.\n\n"
+        "js": "# Write a form\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "ContactForm",
@@ -736,13 +758,14 @@
       "id": "django-23-write-a-model-form",
       "language": "python",
       "chapter": "Django · Forms",
-      "title": "Write a model forms",
+      "title": "Write a model form",
       "xp": 25,
-      "brief": "A ModelForm builds the fields from a model. Write a class called PostForm that inherits from forms.ModelForm, names Post in its Meta model attribute and sets fields to all.",
+      "brief": "A `ModelForm` builds the fields from a model. Write a class called `PostForm` that inherits from `forms.ModelForm`, names `Post` in its `Meta` model attribute and sets `fields` to `__all__`.",
+      "solution": "from django import forms\nfrom .models import Post\n\nclass PostForm(forms.ModelForm):\n    class Meta:\n        model = Post\n        fields = \"__all__\"",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Write a model form\n// Write the code that completes this exercise.\n\n"
+        "js": "# Write a model form\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "PostForm",
@@ -775,13 +798,14 @@
       "id": "django-24-validate-a-form",
       "language": "python",
       "chapter": "Django · Forms",
-      "title": "Validate a ContactForm",
+      "title": "Validate a form",
       "xp": 25,
-      "brief": "A form is only trusted once is_valid says so. Write a view function called contact that builds a ContactForm from the POST data of request, checks the is_valid method on it, and returns an HttpResponse.",
+      "brief": "A form is only trusted once `is_valid` says so. Write a view function called `contact` that builds a `ContactForm` from the POST data of `request`, checks the `is_valid` method on it, and returns an `HttpResponse`.",
+      "solution": "from django.http import HttpResponse\nfrom .forms import ContactForm\n\ndef contact(request):\n    form = ContactForm(request.POST)\n    if form.is_valid():\n        return HttpResponse(\"Received\")\n    return HttpResponse(\"Invalid contact details\", status=400)",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Validate a form\n// Write the code that completes this exercise.\n\n"
+        "js": "# Validate a form\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "contact",
@@ -814,13 +838,14 @@
       "id": "django-25-write-a-function-view",
       "language": "python",
       "chapter": "Django · Views",
-      "title": "Write a function views",
+      "title": "Write a function view",
       "xp": 20,
-      "brief": "A function view takes a request and returns a response. Write a function called home in views.py that takes a request and returns an HttpResponse with the text Hello Django.",
+      "brief": "A function view takes a request and returns a response. Write a function called `home` in `views.py` that takes a `request` and returns an `HttpResponse` with the text `Hello Django`.",
+      "solution": "from django.http import HttpResponse\n\ndef home(request):\n    return HttpResponse(\"Hello Django\")",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Write a function view\n// Write the code that completes this exercise.\n\n"
+        "js": "# Write a function view\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "home",
@@ -849,13 +874,14 @@
       "id": "django-26-write-a-class-based-view",
       "language": "python",
       "chapter": "Django · Views",
-      "title": "Write a class based PostListView",
+      "title": "Write a class based view",
       "xp": 25,
-      "brief": "A class based view inherits from View and names the template in template_name. Write a class called PostListView that inherits from View and sets template_name to blog/post_list.html.",
+      "brief": "A class based view inherits from `View` and names the template in `template_name`. Write a class called `PostListView` that inherits from `View` and sets `template_name` to `blog/post_list.html`.",
+      "solution": "from django.shortcuts import render\nfrom django.views import View\nfrom .models import Post\n\nclass PostListView(View):\n    template_name = \"blog/post_list.html\"\n\n    def get(self, request):\n        return render(request, self.template_name, {\"posts\": Post.objects.all()})",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Write a class based view\n// Write the code that completes this exercise.\n\n"
+        "js": "# Write a class based view\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "PostListView",
@@ -884,13 +910,14 @@
       "id": "django-27-use-a-template-view",
       "language": "python",
       "chapter": "Django · Views",
-      "title": "Use a template TemplateView",
+      "title": "Use a template view",
       "xp": 25,
-      "brief": "TemplateView is the class based view for a page that only renders a template. Write a class called AboutView that inherits from TemplateView and sets template_name to blog/about.html.",
+      "brief": "`TemplateView` is the class based view for a page that only renders a template. Write a class called `AboutView` that inherits from `TemplateView` and sets `template_name` to `blog/about.html`.",
+      "solution": "from django.views.generic import TemplateView\n\nclass AboutView(TemplateView):\n    template_name = \"blog/about.html\"",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Use a template view\n// Write the code that completes this exercise.\n\n"
+        "js": "# Use a template view\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "AboutView",
@@ -919,13 +946,14 @@
       "id": "django-28-redirect-after-a-post",
       "language": "python",
       "chapter": "Django · Views",
-      "title": "Redirect after a POST",
+      "title": "Redirect after a post",
       "xp": 25,
-      "brief": "After a successful form post the browser should be sent somewhere else. Write a view called submit that takes a request and returns the result of redirect pointing at the URL name post_list.",
+      "brief": "After a successful form post the browser should be sent somewhere else. Write a view called `submit` that takes a `request` and returns the result of `redirect` pointing at the URL name `post_list`.",
+      "solution": "from django.shortcuts import redirect\n\ndef submit(request):\n    return redirect(\"post_list\")",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Redirect after a post\n// Write the code that completes this exercise.\n\n"
+        "js": "# Redirect after a post\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "submit",
@@ -956,11 +984,12 @@
       "chapter": "Django · Templates",
       "title": "Loop over a list",
       "xp": 25,
-      "brief": "The for tag walks a list in a template. Write the template block that loops over posts and prints the title of each one, using {% for post in posts %} and {% endfor %}.",
+      "brief": "The `for` tag walks a list in a template. Write the template block that loops over `posts` and prints the `title` of each one, using `{% for post in posts %}` and `{% endfor %}.",
+      "solution": "{% for post in posts %}<p>{{ post.title }}</p>{% endfor %}",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Loop over a list\n// Write the code that completes this exercise.\n\n"
+        "js": "# Loop over a list\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "posts",
@@ -991,11 +1020,12 @@
       "chapter": "Django · Templates",
       "title": "Inherit a base template",
       "xp": 25,
-      "brief": "A child template extends a base one and fills its blocks. Write the template line that extends base.html and opens a content block, using the {% extends %} tag and the {% block content %} tag.",
+      "brief": "A child template extends a base one and fills its blocks. Write the template line that extends `base.html` and opens a `content` block, using the `{% extends %}` tag and the `{% block content %}` tag.",
+      "solution": "{% extends \"base.html\" %}\n{% block content %}<h1>Posts</h1>{% endblock %}",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Inherit a base template\n// Write the code that completes this exercise.\n\n"
+        "js": "# Inherit a base template\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "base",
@@ -1024,13 +1054,14 @@
       "id": "django-31-map-a-url",
       "language": "python",
       "chapter": "Django · URLs",
-      "title": "Map a urls",
+      "title": "Map a URL",
       "xp": 20,
-      "brief": "A URL pattern is built with path in urls.py. Write the urlpatterns list that maps the path posts/ to the view named post_list, importing path from django.urls and the view from the blog module.",
+      "brief": "A URL pattern is built with `path` in `urls.py`. Write the `urlpatterns` list that maps the path `posts/` to the view named `post_list`, importing `path` from `django.urls` and the view from the `blog` module.",
+      "solution": "from django.urls import path\nfrom blog.views import post_list\n\nurlpatterns = [path(\"posts/\", post_list, name=\"post_list\")]",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Map a URL\n// Write the code that completes this exercise.\n\n"
+        "js": "# Map a URL\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "urlpatterns",
@@ -1061,13 +1092,14 @@
       "id": "django-32-add-middleware",
       "language": "python",
       "chapter": "Django · Middleware",
-      "title": "Add SecurityMiddleware",
+      "title": "Add middleware",
       "xp": 25,
-      "brief": "Middleware wraps every request and response. Write the MIDDLEWARE list in settings.py with the django.middleware.security.SecurityMiddleware entry as the first item.",
+      "brief": "Middleware wraps every request and response. Write the `MIDDLEWARE` list in `settings.py` with the `django.middleware.security.SecurityMiddleware` entry as the first item.",
+      "solution": "MIDDLEWARE = [\"django.middleware.security.SecurityMiddleware\"]",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Add middleware\n// Write the code that completes this exercise.\n\n"
+        "js": "# Add middleware\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "MIDDLEWARE",
@@ -1092,13 +1124,14 @@
       "id": "django-33-write-a-test",
       "language": "python",
       "chapter": "Django · Testing",
-      "title": "Write a TestCase",
+      "title": "Write a test",
       "xp": 25,
-      "brief": "A TestCase checks that the code keeps working. Write a class called PostModelTests that inherits from django.test.TestCase, with a test method that creates a Post and saves it.",
+      "brief": "A `TestCase` checks that the code keeps working. Write a class called `PostModelTests` that inherits from `django.test.TestCase`, with a `test` method that creates a `Post` and saves it.",
+      "solution": "from django.test import TestCase\nfrom .models import Post\n\nclass PostModelTests(TestCase):\n    def test_saved_title(self):\n        post = Post(title=\"First\")\n        post.save()\n        self.assertEqual(Post.objects.get(pk=post.pk).title, \"First\")",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Write a test\n// Write the code that completes this exercise.\n\n"
+        "js": "# Write a test\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "PostModelTests",
@@ -1131,13 +1164,14 @@
       "id": "django-34-write-a-serializer",
       "language": "python",
       "chapter": "Django · REST framework",
-      "title": "Write a serializers",
+      "title": "Write a serializer",
       "xp": 25,
-      "brief": "A serializer turns a model into JSON. Write a class called PostSerializer that inherits from serializers.ModelSerializer, names Post in its Meta model attribute and sets fields to all.",
+      "brief": "A serializer turns a model into JSON. Write a class called `PostSerializer` that inherits from `serializers.ModelSerializer`, names `Post` in its `Meta` model attribute and sets `fields` to `__all__`.",
+      "solution": "from rest_framework import serializers\nfrom .models import Post\n\nclass PostSerializer(serializers.ModelSerializer):\n    class Meta:\n        model = Post\n        fields = \"__all__\"",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Write a serializer\n// Write the code that completes this exercise.\n\n"
+        "js": "# Write a serializer\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "PostSerializer",
@@ -1170,13 +1204,14 @@
       "id": "django-35-write-an-api-view",
       "language": "python",
       "chapter": "Django · REST framework",
-      "title": "Write an API ListAPIView",
+      "title": "Write an API view",
       "xp": 25,
-      "brief": "A ListAPIView returns a list of objects as JSON. Write a class called PostListView that inherits from generics.ListAPIView and points at the PostSerializer in its serializer_class attribute.",
+      "brief": "A `ListAPIView` returns a list of objects as JSON. Write a class called `PostListView` that inherits from `generics.ListAPIView` and points at the `PostSerializer` in its `serializer_class` attribute.",
+      "solution": "from rest_framework import generics\nfrom .models import Post\nfrom .serializers import PostSerializer\n\nclass PostListView(generics.ListAPIView):\n    queryset = Post.objects.all()\n    serializer_class = PostSerializer",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Write an API view\n// Write the code that completes this exercise.\n\n"
+        "js": "# Write an API view\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "PostListView",
@@ -1209,11 +1244,12 @@
       "chapter": "Django · REST framework",
       "title": "Route the API",
       "xp": 25,
-      "brief": "The API gets its own router in urls.py. Write the urlpatterns list that builds a router with DefaultRouter from rest_framework and registers the Post viewset under the prefix posts.",
+      "brief": "The API gets its own router in `urls.py`. Write the `urlpatterns` list that builds a router with `DefaultRouter` from `rest_framework` and registers the `Post` viewset under the prefix `posts`.",
+      "solution": "from rest_framework.routers import DefaultRouter\nfrom .views import PostViewSet\n\nrouter = DefaultRouter()\nrouter.register(\"posts\", PostViewSet)\nurlpatterns = router.urls",
       "starter": {
         "html": "",
         "css": "",
-        "js": "# Route the API\n// Write the code that completes this exercise.\n\n"
+        "js": "# Route the API\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "urlpatterns",

@@ -10716,9 +10716,9 @@
       "exercises": [
         {
           "id": "django-01-create-a-project",
-          "title": "Create a startproject",
+          "title": "Create a Django project",
           "chapter": "Django · Setup",
-          "brief": "A Django project starts with the django-admin startproject command. Write the command that creates a project named mysite in the current directory, using the django-admin program and the startproject subcommand.",
+          "brief": "A Django project starts with the `django-admin startproject` command. Write the command that creates a project named `mysite` in the current directory, using the `django-admin` program and the `startproject` subcommand.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-01-create-a-project"
@@ -10727,61 +10727,61 @@
           "id": "django-02-list-the-installed-apps",
           "title": "List the installed apps",
           "chapter": "Django · Setup",
-          "brief": "Django only knows about the apps named in INSTALLED_APPS. Add an entry called blog to the INSTALLED_APPS list in settings.py, so the blog application is loaded when the project starts.",
+          "brief": "Django only knows about the apps named in `INSTALLED_APPS`. Add an entry called `blog` to the `INSTALLED_APPS` list in `settings.py`, so the `blog` application is loaded when the project starts.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-02-list-the-installed-apps"
         },
         {
           "id": "django-03-set-the-database",
-          "title": "Set the DATABASES",
+          "title": "Point the project at a database",
           "chapter": "Django · Setup",
-          "brief": "The database a project uses is named in the DATABASES setting. Write the DATABASES dictionary in settings.py with an ENGINE of django.db.backends.sqlite3 and a NAME of db.sqlite3.",
+          "brief": "The database a project uses is named in the `DATABASES` setting. Write the `DATABASES` dictionary in `settings.py` with an `ENGINE` of `django.db.backends.sqlite3` and a `NAME` of `db.sqlite3`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-03-set-the-database"
         },
         {
           "id": "django-04-create-an-app",
-          "title": "Create an startapp",
+          "title": "Create an app",
           "chapter": "Django · Apps",
-          "brief": "Every piece of a Django project lives in an app. Write the command that uses manage.py to create an app named blog, using the startapp management command.",
+          "brief": "Every piece of a Django project lives in an app. Write the command that uses `manage.py` to create an app named `blog`, using the `startapp` management command.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-04-create-an-app"
         },
         {
           "id": "django-05-write-the-app-config",
-          "title": "Write the app AppConfig",
+          "title": "Name the app in its config",
           "chapter": "Django · Apps",
-          "brief": "Every app has an AppConfig class that gives it a readable name. Write a class called BlogConfig in apps.py that inherits from AppConfig, and set its name to blog.",
+          "brief": "Every app has an `AppConfig` class that gives it a readable name. Write a class called `BlogConfig` in `apps.py` that inherits from `AppConfig`, and set its `name` to `blog`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-05-write-the-app-config"
         },
         {
           "id": "django-06-create-a-model",
-          "title": "Create a models",
+          "title": "Create a model",
           "chapter": "Django · Models",
-          "brief": "A model is a class that inherits from models.Model. Write a class called Post in models.py that inherits from models.Model and gives it a title field made with CharField of length 200.",
+          "brief": "A model is a class that inherits from `models.Model`. Write a class called `Post` in `models.py` that inherits from `models.Model` and gives it a `title` field made with `CharField` of length 200.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-06-create-a-model"
         },
         {
           "id": "django-07-add-a-foreign-key",
-          "title": "Add a foreign ForeignKey",
+          "title": "Add a foreign key",
           "chapter": "Django · Models",
-          "brief": "A comment belongs to a post, so it holds a ForeignKey to it. Write a class called Comment in models.py that inherits from models.Model and has a post field made with models.ForeignKey pointing at Post.",
+          "brief": "A comment belongs to a post, so it holds a `ForeignKey` to it. Write a class called `Comment` in `models.py` that inherits from `models.Model` and has a `post` field made with `models.ForeignKey` pointing at `Post`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-07-add-a-foreign-key"
         },
         {
           "id": "django-08-add-a-many-to-many-field",
-          "title": "Add a many to many ManyToManyField",
+          "title": "Add a many to many field",
           "chapter": "Django · Models",
-          "brief": "Many posts can carry many tags, which is a many to many relation. Add a tags field to the Post model, built with models.ManyToManyField and pointing at the Tag model.",
+          "brief": "Many posts can carry many tags, which is a many to many relation. Add a `tags` field to the `Post` model, built with `models.ManyToManyField` and pointing at the `Tag` model.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-08-add-a-many-to-many-field"
@@ -10790,16 +10790,16 @@
           "id": "django-09-set-the-string-representation",
           "title": "Set the string representation",
           "chapter": "Django · Models",
-          "brief": "The str method decides what a model looks like in the shell and the admin. Add a str method to the Post model that returns the title attribute of the post.",
+          "brief": "The `__str__` method decides what a model looks like in the shell and the admin. Add a `__str__` method to the `Post` model that returns the `title` attribute of the post.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-09-set-the-string-representation"
         },
         {
           "id": "django-10-get-every-row",
-          "title": "Get every rows",
+          "title": "Get every row",
           "chapter": "Django · ORM",
-          "brief": "Every model has a manager called objects. Write the queryset expression that asks the Post model for all of its rows, using Post.objects.all() and assigning it to a variable named posts.",
+          "brief": "Every model has a manager called `objects`. Write the queryset expression that asks the `Post` model for all of its rows, using `Post.objects.all()` and assigning it to a variable named `posts`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-10-get-every-row"
@@ -10808,7 +10808,7 @@
           "id": "django-11-filter-rows",
           "title": "Filter rows",
           "chapter": "Django · ORM",
-          "brief": "filter keeps only the rows that match. Write the queryset that returns the Post rows whose is_published field is True, using Post.objects.filter and assigning it to published.",
+          "brief": "`filter` keeps only the rows that match. Write the queryset that returns the `Post` rows whose `is_published` field is `True`, using `Post.objects.filter` and assigning it to `published`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-11-filter-rows"
@@ -10817,7 +10817,7 @@
           "id": "django-12-get-one-row",
           "title": "Get one row",
           "chapter": "Django · ORM",
-          "brief": "get returns exactly one row and raises an error when there is more than one. Write the expression that fetches the Post row with the primary key pk=1, using Post.objects.get.",
+          "brief": "`get` returns exactly one row and raises an error when there is more than one. Write the expression that fetches the `Post` row with the primary key `pk=1`, using `Post.objects.get`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-12-get-one-row"
@@ -10826,7 +10826,7 @@
           "id": "django-13-create-a-row",
           "title": "Create a row",
           "chapter": "Django · ORM",
-          "brief": "The manager can create a row and save it in one step. Write the expression that creates a Post whose title is Hello Django, using Post.objects.create and assigning it to post.",
+          "brief": "The manager can create a row and save it in one step. Write the expression that creates a `Post` whose `title` is `Hello Django`, using `Post.objects.create` and assigning it to `post`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-13-create-a-row"
@@ -10835,7 +10835,7 @@
           "id": "django-14-update-a-row",
           "title": "Update a row",
           "chapter": "Django · ORM",
-          "brief": "Changing a field and calling save writes the change. Write the code that fetches the Post row with pk=1, sets its title to Updated title, and calls save on it.",
+          "brief": "Changing a field and calling `save` writes the change. Write the code that fetches the `Post` row with `pk=1`, sets its `title` to `Updated title`, and calls `save` on it.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-14-update-a-row"
@@ -10844,7 +10844,7 @@
           "id": "django-15-delete-a-row",
           "title": "Delete a row",
           "chapter": "Django · ORM",
-          "brief": "A row goes away with the delete method on its instance. Write the code that fetches the Post row with pk=1 and calls the delete method on it.",
+          "brief": "A row goes away with the `delete` method on its instance. Write the code that fetches the `Post` row with `pk=1` and calls the `delete` method on it.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-15-delete-a-row"
@@ -10853,7 +10853,7 @@
           "id": "django-16-order-the-rows",
           "title": "Order the rows",
           "chapter": "Django · ORM",
-          "brief": "order_by sorts the rows of a queryset. Write the queryset that returns the Post rows ordered by title in reverse, using Post.objects.order_by and assigning it to posts.",
+          "brief": "`order_by` sorts the rows of a queryset. Write the queryset that returns the `Post` rows ordered by `title` in reverse, using `Post.objects.order_by` and assigning it to `posts`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-16-order-the-rows"
@@ -10862,7 +10862,7 @@
           "id": "django-17-count-the-rows",
           "title": "Count the rows",
           "chapter": "Django · ORM",
-          "brief": "The manager counts rows without fetching them. Write the expression that counts the Post rows with Post.objects.count() and assigns the number to total.",
+          "brief": "The manager counts rows without fetching them. Write the expression that counts the `Post` rows with `Post.objects.count()` and assigns the number to `total`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-17-count-the-rows"
@@ -10871,7 +10871,7 @@
           "id": "django-18-aggregate-a-field",
           "title": "Aggregate a field",
           "chapter": "Django · ORM",
-          "brief": "aggregate rolls a column up with Sum, Avg, Min or Max. Write the expression that works out the average comment_count of the Post rows, using Post.objects.aggregate and Avg from django.db.models.",
+          "brief": "`aggregate` rolls a column up with `Sum`, `Avg`, `Min` or `Max`. Write the expression that works out the average `comment_count` of the `Post` rows, using `Post.objects.aggregate` and `Avg` from `django.db.models`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-18-aggregate-a-field"
@@ -10880,7 +10880,7 @@
           "id": "django-19-look-up-a-value",
           "title": "Look up a value",
           "chapter": "Django · ORM",
-          "brief": "A queryset can be looked up with __. Write the queryset that returns the Comment rows whose related post has a title equal to Hello Django, using Comment.objects.filter and the double underscore lookup.",
+          "brief": "A queryset can be looked up with `__`. Write the queryset that returns the `Comment` rows whose related `post` has a `title` equal to `Hello Django`, using `Comment.objects.filter` and the double underscore lookup.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-19-look-up-a-value"
@@ -10889,7 +10889,7 @@
           "id": "django-20-write-a-raw-query",
           "title": "Write a raw query",
           "chapter": "Django · ORM",
-          "brief": "When the ORM cannot say it, Django can run the SQL itself. Write the call that runs the raw query SELECT * FROM blog_post with Post.objects.raw and assigns the rows to rows.",
+          "brief": "When the ORM cannot say it, Django can run the SQL itself. Write the call that runs the raw query `SELECT * FROM blog_post` with `Post.objects.raw` and assigns the rows to `rows`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-20-write-a-raw-query"
@@ -10898,70 +10898,70 @@
           "id": "django-21-register-a-model",
           "title": "Register a model",
           "chapter": "Django · Admin",
-          "brief": "A model appears in the admin site once it is registered. Write the line that registers the Post model with the admin module, calling admin.site.register on the Post class.",
+          "brief": "A model appears in the admin site once it is registered. Write the line that registers the `Post` model with the `admin` module, calling `admin.site.register` on the `Post` class.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-21-register-a-model"
         },
         {
           "id": "django-22-write-a-form",
-          "title": "Write a forms",
+          "title": "Write a form",
           "chapter": "Django · Forms",
-          "brief": "A plain Django form is a class that inherits from forms.Form. Write a class called ContactForm in forms.py that inherits from forms.Form and holds a name field made with forms.CharField.",
+          "brief": "A plain Django form is a class that inherits from `forms.Form`. Write a class called `ContactForm` in `forms.py` that inherits from `forms.Form` and holds a `name` field made with `forms.CharField`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-22-write-a-form"
         },
         {
           "id": "django-23-write-a-model-form",
-          "title": "Write a model forms",
+          "title": "Write a model form",
           "chapter": "Django · Forms",
-          "brief": "A ModelForm builds the fields from a model. Write a class called PostForm that inherits from forms.ModelForm, names Post in its Meta model attribute and sets fields to all.",
+          "brief": "A `ModelForm` builds the fields from a model. Write a class called `PostForm` that inherits from `forms.ModelForm`, names `Post` in its `Meta` model attribute and sets `fields` to `__all__`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-23-write-a-model-form"
         },
         {
           "id": "django-24-validate-a-form",
-          "title": "Validate a ContactForm",
+          "title": "Validate a form",
           "chapter": "Django · Forms",
-          "brief": "A form is only trusted once is_valid says so. Write a view function called contact that builds a ContactForm from the POST data of request, checks the is_valid method on it, and returns an HttpResponse.",
+          "brief": "A form is only trusted once `is_valid` says so. Write a view function called `contact` that builds a `ContactForm` from the POST data of `request`, checks the `is_valid` method on it, and returns an `HttpResponse`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-24-validate-a-form"
         },
         {
           "id": "django-25-write-a-function-view",
-          "title": "Write a function views",
+          "title": "Write a function view",
           "chapter": "Django · Views",
-          "brief": "A function view takes a request and returns a response. Write a function called home in views.py that takes a request and returns an HttpResponse with the text Hello Django.",
+          "brief": "A function view takes a request and returns a response. Write a function called `home` in `views.py` that takes a `request` and returns an `HttpResponse` with the text `Hello Django`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-25-write-a-function-view"
         },
         {
           "id": "django-26-write-a-class-based-view",
-          "title": "Write a class based PostListView",
+          "title": "Write a class based view",
           "chapter": "Django · Views",
-          "brief": "A class based view inherits from View and names the template in template_name. Write a class called PostListView that inherits from View and sets template_name to blog/post_list.html.",
+          "brief": "A class based view inherits from `View` and names the template in `template_name`. Write a class called `PostListView` that inherits from `View` and sets `template_name` to `blog/post_list.html`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-26-write-a-class-based-view"
         },
         {
           "id": "django-27-use-a-template-view",
-          "title": "Use a template TemplateView",
+          "title": "Use a template view",
           "chapter": "Django · Views",
-          "brief": "TemplateView is the class based view for a page that only renders a template. Write a class called AboutView that inherits from TemplateView and sets template_name to blog/about.html.",
+          "brief": "`TemplateView` is the class based view for a page that only renders a template. Write a class called `AboutView` that inherits from `TemplateView` and sets `template_name` to `blog/about.html`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-27-use-a-template-view"
         },
         {
           "id": "django-28-redirect-after-a-post",
-          "title": "Redirect after a POST",
+          "title": "Redirect after a post",
           "chapter": "Django · Views",
-          "brief": "After a successful form post the browser should be sent somewhere else. Write a view called submit that takes a request and returns the result of redirect pointing at the URL name post_list.",
+          "brief": "After a successful form post the browser should be sent somewhere else. Write a view called `submit` that takes a `request` and returns the result of `redirect` pointing at the URL name `post_list`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-28-redirect-after-a-post"
@@ -10970,7 +10970,7 @@
           "id": "django-29-loop-over-a-list",
           "title": "Loop over a list",
           "chapter": "Django · Templates",
-          "brief": "The for tag walks a list in a template. Write the template block that loops over posts and prints the title of each one, using {% for post in posts %} and {% endfor %}.",
+          "brief": "The `for` tag walks a list in a template. Write the template block that loops over `posts` and prints the `title` of each one, using `{% for post in posts %}` and `{% endfor %}.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-29-loop-over-a-list"
@@ -10979,52 +10979,52 @@
           "id": "django-30-inherit-a-base-template",
           "title": "Inherit a base template",
           "chapter": "Django · Templates",
-          "brief": "A child template extends a base one and fills its blocks. Write the template line that extends base.html and opens a content block, using the {% extends %} tag and the {% block content %} tag.",
+          "brief": "A child template extends a base one and fills its blocks. Write the template line that extends `base.html` and opens a `content` block, using the `{% extends %}` tag and the `{% block content %}` tag.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-30-inherit-a-base-template"
         },
         {
           "id": "django-31-map-a-url",
-          "title": "Map a urls",
+          "title": "Map a URL",
           "chapter": "Django · URLs",
-          "brief": "A URL pattern is built with path in urls.py. Write the urlpatterns list that maps the path posts/ to the view named post_list, importing path from django.urls and the view from the blog module.",
+          "brief": "A URL pattern is built with `path` in `urls.py`. Write the `urlpatterns` list that maps the path `posts/` to the view named `post_list`, importing `path` from `django.urls` and the view from the `blog` module.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-31-map-a-url"
         },
         {
           "id": "django-32-add-middleware",
-          "title": "Add SecurityMiddleware",
+          "title": "Add middleware",
           "chapter": "Django · Middleware",
-          "brief": "Middleware wraps every request and response. Write the MIDDLEWARE list in settings.py with the django.middleware.security.SecurityMiddleware entry as the first item.",
+          "brief": "Middleware wraps every request and response. Write the `MIDDLEWARE` list in `settings.py` with the `django.middleware.security.SecurityMiddleware` entry as the first item.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-32-add-middleware"
         },
         {
           "id": "django-33-write-a-test",
-          "title": "Write a TestCase",
+          "title": "Write a test",
           "chapter": "Django · Testing",
-          "brief": "A TestCase checks that the code keeps working. Write a class called PostModelTests that inherits from django.test.TestCase, with a test method that creates a Post and saves it.",
+          "brief": "A `TestCase` checks that the code keeps working. Write a class called `PostModelTests` that inherits from `django.test.TestCase`, with a `test` method that creates a `Post` and saves it.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-33-write-a-test"
         },
         {
           "id": "django-34-write-a-serializer",
-          "title": "Write a serializers",
+          "title": "Write a serializer",
           "chapter": "Django · REST framework",
-          "brief": "A serializer turns a model into JSON. Write a class called PostSerializer that inherits from serializers.ModelSerializer, names Post in its Meta model attribute and sets fields to all.",
+          "brief": "A serializer turns a model into JSON. Write a class called `PostSerializer` that inherits from `serializers.ModelSerializer`, names `Post` in its `Meta` model attribute and sets `fields` to `__all__`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-34-write-a-serializer"
         },
         {
           "id": "django-35-write-an-api-view",
-          "title": "Write an API ListAPIView",
+          "title": "Write an API view",
           "chapter": "Django · REST framework",
-          "brief": "A ListAPIView returns a list of objects as JSON. Write a class called PostListView that inherits from generics.ListAPIView and points at the PostSerializer in its serializer_class attribute.",
+          "brief": "A `ListAPIView` returns a list of objects as JSON. Write a class called `PostListView` that inherits from `generics.ListAPIView` and points at the `PostSerializer` in its `serializer_class` attribute.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-35-write-an-api-view"
@@ -11033,7 +11033,7 @@
           "id": "django-36-route-the-api",
           "title": "Route the API",
           "chapter": "Django · REST framework",
-          "brief": "The API gets its own router in urls.py. Write the urlpatterns list that builds a router with DefaultRouter from rest_framework and registers the Post viewset under the prefix posts.",
+          "brief": "The API gets its own router in `urls.py`. Write the `urlpatterns` list that builds a router with `DefaultRouter` from `rest_framework` and registers the `Post` viewset under the prefix `posts`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/django.html?exercise=django-36-route-the-api"
@@ -16571,7 +16571,7 @@
           "id": "mobile-01-swift-let-binding",
           "title": "Hold a value with a constant binding",
           "chapter": "Mobile · Swift basics",
-          "brief": "Swift uses let for a value that never changes and var for one that does. Declare a let named greeting holding the string \"Hello, Swift\" and a var named count holding 0.",
+          "brief": "Swift uses `let` for a value that never changes and `var` for one that does. Declare a `let` named `greeting` holding the string \"Hello, Swift\" and a `var` named `count` holding 0.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-01-swift-let-binding"
@@ -16580,7 +16580,7 @@
           "id": "mobile-02-swift-string-interpolation",
           "title": "Put a value inside a string",
           "chapter": "Mobile · Swift basics",
-          "brief": "Swift builds a string from other values with interpolation, writing the value inside backslash and parentheses. Declare a let named message holding \"Hello, Sara\" where Sara comes from a let named who.",
+          "brief": "Swift builds a string from other values with interpolation, writing the value inside backslash and parentheses. Declare a `let` named `message` holding \"Hello, Sara\" where Sara comes from a `let` named `who`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-02-swift-string-interpolation"
@@ -16589,7 +16589,7 @@
           "id": "mobile-03-swift-array",
           "title": "Collect values in an ordered list",
           "chapter": "Mobile · Swift basics",
-          "brief": "An array holds values in order. Declare a var named fruits of type [String] holding \"apple\", \"pear\" and \"plum\", then append \"fig\" to it with the append method.",
+          "brief": "An array holds values in order. Declare a `var` named `fruits` of type `[String]` holding \"apple\", \"pear\" and \"plum\", then append \"fig\" to it with the `append` method.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-03-swift-array"
@@ -16598,7 +16598,7 @@
           "id": "mobile-04-swift-dictionary",
           "title": "Look values up by key",
           "chapter": "Mobile · Swift basics",
-          "brief": "A dictionary holds pairs of a key and a value. Declare a let named ages of type [String: Int] with the key \"Sara\" set to 21 and the key \"Tom\" set to 19.",
+          "brief": "A dictionary holds pairs of a key and a value. Declare a `let` named `ages` of type `[String: Int]` with the key \"Sara\" set to 21 and the key \"Tom\" set to 19.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-04-swift-dictionary"
@@ -16607,7 +16607,7 @@
           "id": "mobile-05-swift-for-in-loop",
           "title": "Walk through the items",
           "chapter": "Mobile · Swift basics",
-          "brief": "A for-in loop walks through the items of a sequence. Write a for loop over an array named names that prints each name inside the loop body.",
+          "brief": "A `for-in` loop walks through the items of a sequence. Write a `for` loop over an array named `names` that prints each name inside the loop body.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-05-swift-for-in-loop"
@@ -16616,7 +16616,7 @@
           "id": "mobile-06-swift-conditionals",
           "title": "Branch on a condition",
           "chapter": "Mobile · Swift basics",
-          "brief": "An if statement runs its block only when the condition holds, and a switch compares one value against several case values. Write an if that checks whether an Int named score is at least 50 and prints \"Pass\" when it does, and a switch on a String named day with a case \"Monday\" and a default case.",
+          "brief": "An `if` statement runs its block only when the condition holds, and a `switch` compares one value against several `case` values. Write an `if` that checks whether an `Int` named `score` is at least 50 and prints \"Pass\" when it does, and a `switch` on a `String` named `day` with a `case \"Monday\"` and a `default` case.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-06-swift-conditionals"
@@ -16625,7 +16625,7 @@
           "id": "mobile-07-swift-class-initializer",
           "title": "Build a type and set it up",
           "chapter": "Mobile · Swift basics",
-          "brief": "A Swift class holds values and an init puts the first ones in place. Write a class called Car with a var named brand of type String and an init that takes a String named brand and assigns it to the property.",
+          "brief": "A Swift `class` holds values and an `init` puts the first ones in place. Write a `class` called `Car` with a `var` named `brand` of type `String` and an `init` that takes a `String` named `brand` and assigns it to the property.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-07-swift-class-initializer"
@@ -16634,7 +16634,7 @@
           "id": "mobile-08-swift-function-return",
           "title": "Write a function that gives a value back",
           "chapter": "Mobile · Swift basics",
-          "brief": "A Swift function names its parameter types and its return type. Write a func called greet that takes a String named who and returns a String saying \"Hello, \" followed by the name.",
+          "brief": "A Swift function names its parameter types and its return type. Write a `func` called `greet` that takes a `String` named `who` and returns a `String` saying \"Hello, \" followed by the name.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-08-swift-function-return"
@@ -16643,7 +16643,7 @@
           "id": "mobile-09-swift-optionals",
           "title": "Handle a value that may be missing",
           "chapter": "Mobile · Swift basics",
-          "brief": "An optional type ends with a question mark and may hold no value at all. Write a func called describe that takes a String? named nickname and uses a guard to leave the function early when the value is nil.",
+          "brief": "An optional type ends with a question mark and may hold no value at all. Write a `func` called `describe` that takes a `String?` named `nickname` and uses a `guard` to leave the function early when the value is nil.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-09-swift-optionals"
@@ -16652,7 +16652,7 @@
           "id": "mobile-10-swift-struct-and-enum",
           "title": "Group values into a type",
           "chapter": "Mobile · Swift basics",
-          "brief": "A struct groups values into one type and an enum lists the cases that type allows. Write a struct called Point with a var named x of type Int, and an enum called Direction with the cases north, south and east.",
+          "brief": "A `struct` groups values into one type and an `enum` lists the cases that type allows. Write a `struct` called `Point` with a `var` named `x` of type `Int`, and an `enum` called `Direction` with the cases `north`, `south` and `east`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-10-swift-struct-and-enum"
@@ -16661,7 +16661,7 @@
           "id": "mobile-11-swiftui-view-struct",
           "title": "Make the first screen",
           "chapter": "Mobile · SwiftUI",
-          "brief": "A SwiftUI screen is a struct that conforms to View and gives a body. Write a struct called HomeScreen that conforms to View, has a var body: some View, and returns a Text reading \"Home\".",
+          "brief": "A SwiftUI screen is a `struct` that conforms to `View` and gives a `body`. Write a `struct` called `HomeScreen` that conforms to `View`, has a `var body: some View`, and returns a `Text` reading \"Home\".",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-11-swiftui-view-struct"
@@ -16670,7 +16670,7 @@
           "id": "mobile-12-swiftui-text-and-button",
           "title": "Show a label and a tappable control",
           "chapter": "Mobile · SwiftUI",
-          "brief": "SwiftUI draws a line of text with Text and a tappable control with Button. Write a struct called HomeScreen conforming to View whose body returns a VStack holding a Text and a Button whose action calls toggle.",
+          "brief": "SwiftUI draws a line of text with `Text` and a tappable control with `Button`. Write a `struct` called `HomeScreen` conforming to `View` whose `body` returns a `VStack` holding a `Text` and a `Button` whose action calls `toggle`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-12-swiftui-text-and-button"
@@ -16679,7 +16679,7 @@
           "id": "mobile-13-swiftui-state",
           "title": "Keep a value that can change",
           "chapter": "Mobile · SwiftUI",
-          "brief": "A value the user can change is held in @State inside the view that owns it. Write a struct called CounterScreen conforming to View with a @State named count of type Int and a Button whose action changes it.",
+          "brief": "A value the user can change is held in `@State` inside the view that owns it. Write a `struct` called `CounterScreen` conforming to `View` with a `@State` named `count` of type `Int` and a `Button` whose action changes it.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-13-swiftui-state"
@@ -16688,7 +16688,7 @@
           "id": "mobile-14-swiftui-binding",
           "title": "Hand a value down to a child",
           "chapter": "Mobile · SwiftUI",
-          "brief": "A @Binding gives a child view a way to change the value its parent owns. Write a struct called NameField conforming to View with a @Binding named name of type String and a TextField bound to it.",
+          "brief": "A `@Binding` gives a child view a way to change the value its parent owns. Write a `struct` called `NameField` conforming to `View` with a `@Binding` named `name` of type `String` and a `TextField` bound to it.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-14-swiftui-binding"
@@ -16697,7 +16697,7 @@
           "id": "mobile-15-swiftui-list-foreach",
           "title": "Show repeating rows",
           "chapter": "Mobile · SwiftUI",
-          "brief": "SwiftUI draws repeating rows with a List and a ForEach. Write a struct called ItemsScreen conforming to View with a let named items of type [String] whose body holds a List with a ForEach over items.",
+          "brief": "SwiftUI draws repeating rows with a `List` and a `ForEach`. Write a `struct` called `ItemsScreen` conforming to `View` with a `let` named `items` of type `[String]` whose `body` holds a `List` with a `ForEach` over `items`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-15-swiftui-list-foreach"
@@ -16706,34 +16706,34 @@
           "id": "mobile-16-swiftui-navigationstack",
           "title": "Move between screens",
           "chapter": "Mobile · SwiftUI",
-          "brief": "A NavigationStack holds the screens a user moves between. Write a struct called RootScreen conforming to View whose body returns a NavigationStack with a Text and a NavigationLink to DetailScreen.",
+          "brief": "A `NavigationStack` holds the screens a user moves between. Write a `struct` called `RootScreen` conforming to `View` whose `body` returns a `NavigationStack` with a `Text` and a `NavigationLink` to `DetailScreen`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-16-swiftui-navigationstack"
         },
         {
           "id": "mobile-17-kotlin-val-var",
-          "title": "Kotlin val var",
+          "title": "Hold a value in Kotlin",
           "chapter": "Mobile · Android",
-          "brief": "Kotlin has val for a value that does not change and var for one that does. Declare a val named greeting holding the string \"Hello, Kotlin\" and a var named count holding 0.",
+          "brief": "Kotlin has `val` for a value that does not change and `var` for one that does. Declare a `val` named `greeting` holding the string \"Hello, Kotlin\" and a `var` named `count` holding 0.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-17-kotlin-val-var"
         },
         {
           "id": "mobile-18-kotlin-string-template",
-          "title": "Put a value inside a string (part 2)",
+          "title": "Put a value inside a string",
           "chapter": "Mobile · Android",
-          "brief": "A Kotlin string template writes a value inside the string with a dollar sign. Declare a val named who holding \"Sara\" and a val named message holding \"Hello, \" followed by who.",
+          "brief": "A Kotlin string template writes a value inside the string with a dollar sign. Declare a `val` named `who` holding \"Sara\" and a `val` named `message` holding \"Hello, \" followed by `who`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-18-kotlin-string-template"
         },
         {
           "id": "mobile-19-kotlin-function",
-          "title": "Kotlin function",
+          "title": "Write a Kotlin function",
           "chapter": "Mobile · Android",
-          "brief": "A Kotlin function names its parameter types and its return type after the parentheses. Write a fun called add that takes two Int values and returns their sum as an Int.",
+          "brief": "A Kotlin function names its parameter types and its return type after the parentheses. Write a `fun` called `add` that takes two `Int` values and returns their sum as an `Int`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-19-kotlin-function"
@@ -16742,7 +16742,7 @@
           "id": "mobile-20-kotlin-default-arguments",
           "title": "Give a parameter a default",
           "chapter": "Mobile · Android",
-          "brief": "A Kotlin parameter can carry a default value, so the caller may leave it out. Write a fun called greet that takes a String named who and a String named greeting whose default is \"Hello\" and returns them joined.",
+          "brief": "A Kotlin parameter can carry a default value, so the caller may leave it out. Write a `fun` called `greet` that takes a `String` named `who` and a `String` named `greeting` whose default is \"Hello\" and returns them joined.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-20-kotlin-default-arguments"
@@ -16751,7 +16751,7 @@
           "id": "mobile-21-kotlin-collections",
           "title": "Work with a list of values",
           "chapter": "Mobile · Android",
-          "brief": "Kotlin makes lists with listOf and transforms them with map. Write a fun called lengths that takes a List<String> named words and returns the List<Int> of each word length.",
+          "brief": "Kotlin makes lists with `listOf` and transforms them with `map`. Write a `fun` called `lengths` that takes a `List<String>` named `words` and returns the `List<Int>` of each word length.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-21-kotlin-collections"
@@ -16760,7 +16760,7 @@
           "id": "mobile-22-kotlin-class-constructor",
           "title": "Give a type its own setup step",
           "chapter": "Mobile · Android",
-          "brief": "A Kotlin class takes its values through a constructor. Write a class called Car with a constructor that takes a String named brand and holds it in a property named brand.",
+          "brief": "A Kotlin class takes its values through a `constructor`. Write a `class` called `Car` with a `constructor` that takes a `String` named `brand` and holds it in a property named `brand`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-22-kotlin-class-constructor"
@@ -16769,7 +16769,7 @@
           "id": "mobile-23-kotlin-data-class",
           "title": "Compare whole objects easily",
           "chapter": "Mobile · Android",
-          "brief": "A Kotlin data class is written for holding values, and the compiler writes the comparison and copy methods for it. Write a data class called User with a val named name of type String and a val named age of type Int.",
+          "brief": "A Kotlin `data class` is written for holding values, and the compiler writes the comparison and copy methods for it. Write a `data class` called `User` with a `val` named `name` of type `String` and a `val` named `age` of type `Int`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-23-kotlin-data-class"
@@ -16778,7 +16778,7 @@
           "id": "mobile-24-kotlin-object",
           "title": "Hold one shared instance",
           "chapter": "Mobile · Android",
-          "brief": "A Kotlin object is made once and shared everywhere, and a companion object inside a class holds members that belong to the class itself. Write an object called Config with a val named apiUrl holding the string \"https://example.com/api\", and a class called Counter with a companion object holding a var named total of type Int.",
+          "brief": "A Kotlin `object` is made once and shared everywhere, and a `companion object` inside a class holds members that belong to the class itself. Write an `object` called `Config` with a `val` named `apiUrl` holding the string \"https://example.com/api\", and a `class` called `Counter` with a `companion object` holding a `var` named `total` of type `Int`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-24-kotlin-object"
@@ -16787,7 +16787,7 @@
           "id": "mobile-25-kotlin-nullable-type",
           "title": "Say what may hold no value",
           "chapter": "Mobile · Android",
-          "brief": "A Kotlin type that may hold no value ends with a question mark. Write a fun called describe that takes a String? named nickname and returns a String saying \"Unknown\" when it is null.",
+          "brief": "A Kotlin type that may hold no value ends with a question mark. Write a `fun` called `describe` that takes a `String?` named `nickname` and returns a `String` saying \"Unknown\" when it is null.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-25-kotlin-nullable-type"
@@ -16796,7 +16796,7 @@
           "id": "mobile-26-kotlin-when-expression",
           "title": "Choose a value from several branches",
           "chapter": "Mobile · Android",
-          "brief": "A Kotlin when expression picks one of several branches and gives back the value of the branch it took. Write a fun called label that takes an Int named score and uses a when expression to return \"High\" for 80 and above.",
+          "brief": "A Kotlin `when` expression picks one of several branches and gives back the value of the branch it took. Write a `fun` called `label` that takes an `Int` named `score` and uses a `when` expression to return \"High\" for 80 and above.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-26-kotlin-when-expression"
@@ -16805,25 +16805,25 @@
           "id": "mobile-27-kotlin-for-loop",
           "title": "Count through a range",
           "chapter": "Mobile · Android",
-          "brief": "A Kotlin for loop counts through a range. Write a for loop over 1..5 that prints each number, and add the numbers up into a var named sum of type Int.",
+          "brief": "A Kotlin `for` loop counts through a range. Write a `for` loop over `1..5` that prints each number, and add the numbers up into a `var` named `sum` of type `Int`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-27-kotlin-for-loop"
         },
         {
           "id": "mobile-28-kotlin-when-type-check",
-          "title": "Kotlin when type check",
+          "title": "Check the type inside a branch",
           "chapter": "Mobile · Android",
-          "brief": "A Kotlin when branch can test the type of a value with is. Write a fun called describe that takes a value named input of type Any and uses a when branch with an is Int test returning \"Number\" and an is String test returning \"Text\".",
+          "brief": "A Kotlin `when` branch can test the type of a value with `is`. Write a `fun` called `describe` that takes a value named `input` of type `Any` and uses a `when` branch with an `is Int` test returning \"Number\" and an `is String` test returning \"Text\".",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-28-kotlin-when-type-check"
         },
         {
           "id": "mobile-29-flutter-stateless-widget",
-          "title": "Make the first screen (part 2)",
+          "title": "Make the first screen",
           "chapter": "Mobile · Flutter",
-          "brief": "A Flutter screen is a class that extends StatelessWidget and builds its widgets. Write a class called HomePage extending StatelessWidget with a Widget build(BuildContext context) method returning a Scaffold.",
+          "brief": "A Flutter screen is a `class` that extends `StatelessWidget` and builds its widgets. Write a `class` called `HomePage` extending `StatelessWidget` with a `Widget build(BuildContext context)` method returning a `Scaffold`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-29-flutter-stateless-widget"
@@ -16832,7 +16832,7 @@
           "id": "mobile-30-flutter-appbar-and-text",
           "title": "Give the screen a bar and some words",
           "chapter": "Mobile · Flutter",
-          "brief": "A Scaffold holds an AppBar and the body of the screen. Write a class called HomePage extending StatelessWidget whose build method returns a Scaffold with an AppBar titled \"Home\" and a body holding a Text.",
+          "brief": "A `Scaffold` holds an `AppBar` and the body of the screen. Write a `class` called `HomePage` extending `StatelessWidget` whose `build` method returns a `Scaffold` with an `AppBar` titled \"Home\" and a body holding a `Text`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-30-flutter-appbar-and-text"
@@ -16841,16 +16841,16 @@
           "id": "mobile-31-flutter-column-layout",
           "title": "Stack widgets one under the other",
           "chapter": "Mobile · Flutter",
-          "brief": "A Column places its children one under the other, and a Container wraps a child with padding and colour. Write a class called HomePage extending StatelessWidget whose build method returns a Scaffold whose body holds a Column with a Text and a Container.",
+          "brief": "A `Column` places its children one under the other, and a `Container` wraps a child with padding and colour. Write a `class` called `HomePage` extending `StatelessWidget` whose `build` method returns a `Scaffold` whose body holds a `Column` with a `Text` and a `Container`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-31-flutter-column-layout"
         },
         {
           "id": "mobile-32-flutter-stateful-widget",
-          "title": "Keep a value that can change (part 2)",
+          "title": "Keep a value that can change",
           "chapter": "Mobile · Flutter",
-          "brief": "A widget that changes over time extends StatefulWidget and keeps its state in a State class. Write a class called CounterPage extending StatefulWidget with a State class and a count field of type int.",
+          "brief": "A widget that changes over time extends `StatefulWidget` and keeps its state in a `State` class. Write a `class` called `CounterPage` extending `StatefulWidget` with a `State` class and a `count` field of type `int`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-32-flutter-stateful-widget"
@@ -16859,7 +16859,7 @@
           "id": "mobile-33-flutter-setstate",
           "title": "Redraw the screen after a change",
           "chapter": "Mobile · Flutter",
-          "brief": "A setState call tells Flutter that something changed and the screen must be drawn again. Write a void method called increment inside the State class that raises the count field and then calls setState.",
+          "brief": "A `setState` call tells Flutter that something changed and the screen must be drawn again. Write a `void` method called `increment` inside the `State` class that raises the `count` field and then calls `setState`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-33-flutter-setstate"
@@ -16868,16 +16868,16 @@
           "id": "mobile-34-flutter-button-action",
           "title": "React to a tap",
           "chapter": "Mobile · Flutter",
-          "brief": "A Flutter Button takes an onPressed callback that runs when the user taps it. Write a class called HomePage extending StatelessWidget whose build method returns a Scaffold holding a Text and a Button with an onPressed that calls greet.",
+          "brief": "A Flutter `Button` takes an `onPressed` callback that runs when the user taps it. Write a `class` called `HomePage` extending `StatelessWidget` whose `build` method returns a `Scaffold` holding a `Text` and a `Button` with an `onPressed` that calls `greet`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-34-flutter-button-action"
         },
         {
           "id": "mobile-35-react-native-component",
-          "title": "React native component",
+          "title": "Make the first React Native screen",
           "chapter": "Mobile · React Native",
-          "brief": "A React Native screen is a component function that returns View and Text elements. Write a component function called HomeScreen that returns a View holding a Text reading \"Home\".",
+          "brief": "A React Native screen is a component function that returns `View` and `Text` elements. Write a component function called `HomeScreen` that returns a `View` holding a `Text` reading \"Home\".",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-35-react-native-component"
@@ -16886,7 +16886,7 @@
           "id": "mobile-36-react-native-stylesheet",
           "title": "Give the screen its own look",
           "chapter": "Mobile · React Native",
-          "brief": "React Native styles are written with StyleSheet.create and then applied through a style prop. Write a const named styles built with StyleSheet.create holding a container style, and apply it to a View in a component called HomeScreen.",
+          "brief": "React Native styles are written with `StyleSheet.create` and then applied through a `style` prop. Write a `const` named `styles` built with `StyleSheet.create` holding a `container` style, and apply it to a `View` in a component called `HomeScreen`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/mobile.html?exercise=mobile-36-react-native-stylesheet"
@@ -18076,36 +18076,36 @@
       "exercises": [
         {
           "id": "frontend-01-bootstrap-container",
-          "title": "Bootstrap container",
+          "title": "Use a Bootstrap container",
           "chapter": "Frontend · Bootstrap",
-          "brief": "Bootstrap lays the page out with a grid. Write a <div> with the class container that holds a <div> with the class row.",
+          "brief": "Bootstrap lays the page out with a grid. Write a `<div>` with the class `container` that holds a `<div>` with the class `row`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-01-bootstrap-container"
         },
         {
           "id": "frontend-02-bootstrap-grid",
-          "title": "Bootstrap grid",
+          "title": "Place a column in the grid",
           "chapter": "Frontend · Bootstrap",
-          "brief": "A Bootstrap row holds columns. Write a <div> with the class row that contains a <div> with the class col-md-6.",
+          "brief": "A Bootstrap row holds columns. Write a `<div>` with the class `row` that contains a `<div>` with the class `col-md-6`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-02-bootstrap-grid"
         },
         {
           "id": "frontend-03-bootstrap-components",
-          "title": "Bootstrap components",
+          "title": "Add a Bootstrap button",
           "chapter": "Frontend · Bootstrap",
-          "brief": "A Bootstrap button is a <button> or an <a> with the class btn. Write a <button> with the class btn btn-primary and the text \"Save\".",
+          "brief": "A Bootstrap button is a `<button>` or an `<a>` with the class `btn`. Write a `<button>` with the class `btn btn-primary` and the text \"Save\".",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-03-bootstrap-components"
         },
         {
           "id": "frontend-04-bootstrap-navbar",
-          "title": "Bootstrap navbar",
+          "title": "Build a navbar",
           "chapter": "Frontend · Bootstrap",
-          "brief": "A Bootstrap navbar is a <nav> with the class navbar. Write a <nav> with the class navbar navbar-expand-lg that contains an <a> with the class navbar-brand.",
+          "brief": "A Bootstrap navbar is a `<nav>` with the class `navbar`. Write a `<nav>` with the class `navbar navbar-expand-lg` that contains an `<a>` with the class `navbar-brand`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-04-bootstrap-navbar"
@@ -18114,25 +18114,25 @@
           "id": "frontend-05-bootstrap-grid-system",
           "title": "Use the twelve column grid",
           "chapter": "Frontend · Bootstrap",
-          "brief": "The Bootstrap grid has twelve columns. Write a <div> with the class row holding a <div> with the class col-lg-4 and another with the class col-lg-8.",
+          "brief": "The Bootstrap grid has twelve columns. Write a `<div>` with the class `row` holding a `<div>` with the class `col-lg-4` and another with the class `col-lg-8`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-05-bootstrap-grid-system"
         },
         {
           "id": "frontend-06-tailwind-utility",
-          "title": "Tailwind utility",
+          "title": "Style with a Tailwind class",
           "chapter": "Frontend · Tailwind",
-          "brief": "Tailwind puts the styling in the class attribute. Write a <div> with the class flex items-center justify-between that holds two <p> elements.",
+          "brief": "Tailwind puts the styling in the class attribute. Write a `<div>` with the class `flex items-center justify-between` that holds two `<p>` elements.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-06-tailwind-utility"
         },
         {
           "id": "frontend-07-tailwind-spacing",
-          "title": "Tailwind spacing",
+          "title": "Set the spacing",
           "chapter": "Frontend · Tailwind",
-          "brief": "Tailwind has a spacing scale. Write a <div> with the class p-6 mb-4 and a <p> inside it with the class text-lg.",
+          "brief": "Tailwind has a spacing scale. Write a `<div>` with the class `p-6 mb-4` and a `<p>` inside it with the class `text-lg`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-07-tailwind-spacing"
@@ -18141,16 +18141,16 @@
           "id": "frontend-08-tailwind-responsive",
           "title": "Style for a wider screen",
           "chapter": "Frontend · Tailwind",
-          "brief": "A responsive class changes at a screen size. Write a <div> with the class grid grid-cols-1 md:grid-cols-3 that holds three <div> elements.",
+          "brief": "A responsive class changes at a screen size. Write a `<div>` with the class `grid grid-cols-1 md:grid-cols-3` that holds three `<div>` elements.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-08-tailwind-responsive"
         },
         {
           "id": "frontend-09-sass-variables",
-          "title": "Sass variables",
+          "title": "Make a Sass variable",
           "chapter": "Frontend · Sass",
-          "brief": "Sass variables hold a value that is used more than once. Write a Sass variable $primary holding the colour #4f46e5, then a rule.btn that uses it with color: $primary.",
+          "brief": "Sass variables hold a value that is used more than once. Write a Sass variable `$primary` holding the colour `#4f46e5`, then a rule `.btn` that uses it with `color: $primary`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-09-sass-variables"
@@ -18159,106 +18159,106 @@
           "id": "frontend-10-sass-nesting",
           "title": "Nest the rules",
           "chapter": "Frontend · Sass",
-          "brief": "Sass lets a rule sit inside another. Write a rule.card with a padding and, nested inside it, a rule &:hover with a box-shadow.",
+          "brief": "Sass lets a rule sit inside another. Write a rule `.card` with a `padding` and, nested inside it, a rule `&:hover` with a `box-shadow`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-10-sass-nesting"
         },
         {
           "id": "frontend-11-sass-mixin",
-          "title": "Sass mixin",
+          "title": "Write a mixin",
           "chapter": "Frontend · Sass",
-          "brief": "A mixin is a block of styles that can be used again. Write a mixin called rounded that takes a $radius and sets border-radius, then use it in.box.",
+          "brief": "A mixin is a block of styles that can be used again. Write a mixin called `rounded` that takes a `$radius` and sets `border-radius`, then use it in `.box`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-11-sass-mixin"
         },
         {
           "id": "frontend-12-sass-extend",
-          "title": "Sass extended",
+          "title": "Extend a rule",
           "chapter": "Frontend · Sass",
-          "brief": "A placeholder can be shared and extended. Write a %message rule with a padding and a.notice rule that uses @extend %message.",
+          "brief": "A placeholder can be shared and extended. Write a `%message` rule with a `padding` and a `.notice` rule that uses `@extend %message`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-12-sass-extend"
         },
         {
           "id": "frontend-13-jquery-select",
-          "title": "Jquery selector",
+          "title": "Find an element with jQuery",
           "chapter": "Frontend · jQuery",
-          "brief": "jQuery finds elements with a selector. Write a script that uses $ to select every element with the class item and stores it in a variable named $items.",
+          "brief": "jQuery finds elements with a selector. Write a script that uses `$` to select every element with the class `item` and stores it in a variable named `$items`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-13-jquery-select"
         },
         {
           "id": "frontend-14-jquery-event",
-          "title": "Jquery events",
+          "title": "Handle a click with jQuery",
           "chapter": "Frontend · jQuery",
-          "brief": "jQuery listens for events with.on. Write a script that handles a click on the button with the id save and calls a function named saveItem.",
+          "brief": "jQuery listens for events with `.on`. Write a script that handles a `click` on the button with the id `save` and calls a function named `saveItem`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-14-jquery-event"
         },
         {
           "id": "frontend-15-jquery-ajax",
-          "title": "Jquery ajax",
+          "title": "Make a request with jQuery",
           "chapter": "Frontend · jQuery",
-          "brief": "jQuery makes requests with $.get. Write a script that calls $.get for the URL /api/items and handles the answer in a function named showItems.",
+          "brief": "jQuery makes requests with `$.get`. Write a script that calls `$.get` for the URL `/api/items` and handles the answer in a `function` named `showItems`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-15-jquery-ajax"
         },
         {
           "id": "frontend-16-jquery-dom",
-          "title": "Jquery dom",
+          "title": "Change the page with jQuery",
           "chapter": "Frontend · jQuery",
-          "brief": "jQuery changes the text of an element with.text. Write a script that sets the text of the element with the id status to \"Saved\".",
+          "brief": "jQuery changes the text of an element with `.text`. Write a script that sets the text of the element with the id `status` to \"Saved\".",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-16-jquery-dom"
         },
         {
           "id": "frontend-17-fetch-request",
-          "title": "Fetch request",
+          "title": "Fetch data from the network",
           "chapter": "Frontend · Browser APIs",
-          "brief": "The fetch function asks the network for something. Write an async function called loadUsers that calls fetch for the URL /api/users and awaits the answer.",
+          "brief": "The `fetch` function asks the network for something. Write an `async` function called `loadUsers` that calls `fetch` for the URL `/api/users` and awaits the answer.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-17-fetch-request"
         },
         {
           "id": "frontend-18-local-storage",
-          "title": "Local storage",
+          "title": "Keep a value in local storage",
           "chapter": "Frontend · Browser APIs",
-          "brief": "Local storage keeps a value between visits. Write a script that puts the string \"dark\" into local storage under the key theme with setItem.",
+          "brief": "Local storage keeps a value between visits. Write a script that puts the string \"dark\" into local storage under the key `theme` with `setItem`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-18-local-storage"
         },
         {
           "id": "frontend-19-session-storage",
-          "title": "Session sessionStorage",
+          "title": "Use session storage",
           "chapter": "Frontend · Browser APIs",
-          "brief": "Session storage lasts until the tab is closed. Write a script that stores the number of items under the key count with sessionStorage.setItem.",
+          "brief": "Session storage lasts until the tab is closed. Write a script that stores the number of items under the key `count` with `sessionStorage.setItem`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-19-session-storage"
         },
         {
           "id": "frontend-20-intersection-observer",
-          "title": "Intersection IntersectionObserver",
+          "title": "Watch an element with the observer",
           "chapter": "Frontend · Browser APIs",
-          "brief": "The IntersectionObserver tells you when an element comes into view. Write a script that creates an IntersectionObserver named observer that watches the element with the id card.",
+          "brief": "The `IntersectionObserver` tells you when an element comes into view. Write a script that creates an `IntersectionObserver` named `observer` that watches the element with the id `card`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-20-intersection-observer"
         },
         {
           "id": "frontend-21-canvas-draw",
-          "title": "Canvas drawn",
+          "title": "Draw on a canvas",
           "chapter": "Frontend · Browser APIs",
-          "brief": "A canvas is drawn on with its context. Write a script that gets the element with the id board, takes its 2d context and fills a rectangle with fillRect.",
+          "brief": "A canvas is drawn on with its context. Write a script that gets the element with the id `board`, takes its `2d` context and fills a rectangle with `fillRect`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-21-canvas-draw"
@@ -18267,7 +18267,7 @@
           "id": "frontend-22-geolocation",
           "title": "Ask where the user is",
           "chapter": "Frontend · Browser APIs",
-          "brief": "The geolocation API asks the browser where the user is. Write a script that calls navigator.geolocation.getCurrentPosition and handles the position in a function called showPosition.",
+          "brief": "The `geolocation` API asks the browser where the user is. Write a script that calls `navigator.geolocation.getCurrentPosition` and handles the position in a `function` called `showPosition`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-22-geolocation"
@@ -18276,16 +18276,16 @@
           "id": "frontend-23-history-api",
           "title": "Change the address without a page load",
           "chapter": "Frontend · Browser APIs",
-          "brief": "The History API changes the address of the page without loading a new one. Write a script that calls history.pushState with the state null, the title \"\" and the URL /profile.",
+          "brief": "The History API changes the address of the page without loading a new one. Write a script that calls `history.pushState` with the state `null`, the title `\"\"` and the URL `/profile`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-23-history-api"
         },
         {
           "id": "frontend-24-service-worker",
-          "title": "Service serviceWorker",
+          "title": "Register a service worker",
           "chapter": "Frontend · Browser APIs",
-          "brief": "A service worker runs in the background of the page. Write a script that registers the file sw.js with navigator.serviceWorker.register.",
+          "brief": "A service worker runs in the background of the page. Write a script that registers the file `sw.js` with `navigator.serviceWorker.register`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-24-service-worker"
@@ -18294,7 +18294,7 @@
           "id": "frontend-25-web-components",
           "title": "Write a custom element",
           "chapter": "Frontend · Browser APIs",
-          "brief": "A custom element is a tag of your own. Write a class called MyElement that extends HTMLElement and register it with customElements.define under the name my-element.",
+          "brief": "A custom element is a tag of your own. Write a class called `MyElement` that extends `HTMLElement` and register it with `customElements.define` under the name `my-element`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-25-web-components"
@@ -18303,7 +18303,7 @@
           "id": "frontend-26-dom-query",
           "title": "Find an element in the page",
           "chapter": "Frontend · Browser APIs",
-          "brief": "The DOM can be searched with querySelector. Write a script that finds the first <li> element inside the element with the id list and stores it in a variable named firstItem.",
+          "brief": "The DOM can be searched with `querySelector`. Write a script that finds the first `<li>` element inside the element with the id `list` and stores it in a variable named `firstItem`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-26-dom-query"
@@ -18312,7 +18312,7 @@
           "id": "frontend-27-dom-create",
           "title": "Build an element in the page",
           "chapter": "Frontend · Browser APIs",
-          "brief": "An element is made with createElement and added with appendChild. Write a script that creates a <li> with the text \"New\" and appends it to the element with the id list.",
+          "brief": "An element is made with `createElement` and added with `appendChild`. Write a script that creates a `<li>` with the text \"New\" and appends it to the element with the id `list`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-27-dom-create"
@@ -18321,43 +18321,43 @@
           "id": "frontend-28-dom-events",
           "title": "Listen for an event",
           "chapter": "Frontend · Browser APIs",
-          "brief": "An event listener is added with addEventListener. Write a script that listens for the submit event on the form with the id signup and stops the default with preventDefault.",
+          "brief": "An event listener is added with `addEventListener`. Write a script that listens for the `submit` event on the form with the id `signup` and stops the default with `preventDefault`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-28-dom-events"
         },
         {
           "id": "frontend-29-webpack-config",
-          "title": "webpack configuration",
+          "title": "Write a build configuration",
           "chapter": "Frontend · Build tools",
-          "brief": "A build tool reads a configuration file. Write a module.exports that exports an object with an entry of./src/index.js and an output object with a filename of bundle.js.",
+          "brief": "A build tool reads a configuration file. Write a `module.exports` that exports an object with an `entry` of `./src/index.js` and an `output` object with a `filename` of `bundle.js`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-29-webpack-config"
         },
         {
           "id": "frontend-30-vite-config",
-          "title": "Vite configuration",
+          "title": "Configure a dev server",
           "chapter": "Frontend · Build tools",
-          "brief": "Vite reads a configuration file. Write an export default object with a server object that has a port of 3000 and a proxy object pointing /api at http://localhost:8080.",
+          "brief": "Vite reads a configuration file. Write an `export default` object with a `server` object that has a `port` of 3000 and a `proxy` object pointing `/api` at `http://localhost:8080`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-30-vite-config"
         },
         {
           "id": "frontend-31-css-grid",
-          "title": "CSS grid",
+          "title": "Lay out with CSS grid",
           "chapter": "Frontend · Modern CSS",
-          "brief": "CSS grid lays the page out in rows and columns. Write a rule for.gallery that sets display to grid and grid-template-columns to repeat(3, 1fr).",
+          "brief": "CSS grid lays the page out in rows and columns. Write a rule for `.gallery` that sets `display` to `grid` and `grid-template-columns` to `repeat(3, 1fr)`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-31-css-grid"
         },
         {
           "id": "frontend-32-css-flexbox",
-          "title": "CSS flexbox",
+          "title": "Lay out with flexbox",
           "chapter": "Frontend · Modern CSS",
-          "brief": "Flexbox lines the children up in a row or a column. Write a rule for.row that sets display to flex and justify-content to space-between.",
+          "brief": "Flexbox lines the children up in a row or a column. Write a rule for `.row` that sets `display` to `flex` and `justify-content` to `space-between`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-32-css-flexbox"
@@ -18366,7 +18366,7 @@
           "id": "frontend-33-css-variables",
           "title": "Use a custom property",
           "chapter": "Frontend · Modern CSS",
-          "brief": "A custom property holds a value for the whole page. Write a rule for:root that sets --brand to #4f46e5, then a rule for.btn that uses it in color.",
+          "brief": "A custom property holds a value for the whole page. Write a rule for `:root` that sets `--brand` to `#4f46e5`, then a rule for `.btn` that uses it in `color`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-33-css-variables"
@@ -18375,16 +18375,16 @@
           "id": "frontend-34-css-media-query",
           "title": "Change the style for a wide screen",
           "chapter": "Frontend · Modern CSS",
-          "brief": "A media query applies a style only at a certain width. Write a media query for min-width: 768px that sets the padding of.container to 2rem.",
+          "brief": "A media query applies a style only at a certain width. Write a media query for `min-width: 768px` that sets the `padding` of `.container` to `2rem`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-34-css-media-query"
         },
         {
           "id": "frontend-35-dark-mode",
-          "title": "Dark mode",
+          "title": "Support a dark colour scheme",
           "chapter": "Frontend · Modern CSS",
-          "brief": "The browser can say whether the reader wants a dark page. Write a prefers-color-scheme media query for dark that sets the background of body to #111 and the color to #eee.",
+          "brief": "The browser can say whether the reader wants a dark page. Write a `prefers-color-scheme` media query for `dark` that sets the `background` of `body` to `#111` and the `color` to `#eee`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-35-dark-mode"
@@ -18393,7 +18393,7 @@
           "id": "frontend-36-form-validation",
           "title": "Mark a field as required",
           "chapter": "Frontend · Forms",
-          "brief": "The browser checks a field before the form is sent. Write an <input> with the id email, the type email, the attribute required and the attribute pattern for an email address.",
+          "brief": "The browser checks a field before the form is sent. Write an `<input>` with the id `email`, the type `email`, the attribute `required` and the attribute `pattern` for an email address.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/frontend.html?exercise=frontend-36-form-validation"
@@ -18412,7 +18412,7 @@
           "id": "tooling-01-git-init",
           "title": "Start a repository",
           "chapter": "Tooling · Version control",
-          "brief": "A repository is a directory that git watches. Make a repository in the current directory with git init.",
+          "brief": "A repository is a directory that git watches. Make a repository in the current directory with `git init`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-01-git-init"
@@ -18421,7 +18421,7 @@
           "id": "tooling-02-git-status",
           "title": "See what has changed",
           "chapter": "Tooling · Version control",
-          "brief": "The git status command shows the files that are changed, the files that are staged and the files that are new. Show the status.",
+          "brief": "The `git status` command shows the files that are changed, the files that are staged and the files that are new. Show the status.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-02-git-status"
@@ -18430,14 +18430,14 @@
           "id": "tooling-03-git-add",
           "title": "Stage a file",
           "chapter": "Tooling · Version control",
-          "brief": "Staging says which changes go into the next commit. Stage the file notes.md with git add.",
+          "brief": "Staging says which changes go into the next commit. Stage the file `notes.md` with `git add`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-03-git-add"
         },
         {
           "id": "tooling-04-git-commit",
-          "title": "Git commit",
+          "title": "Make a commit",
           "chapter": "Tooling · Version control",
           "brief": "A commit records the staged changes with a message. Commit the staged changes with the message \"first commit\".",
           "origin": "",
@@ -18448,43 +18448,43 @@
           "id": "tooling-05-git-log",
           "title": "Read the history",
           "chapter": "Tooling · Version control",
-          "brief": "The git log command shows the commits, newest first. Show the history with one line per commit.",
+          "brief": "The `git log` command shows the commits, newest first. Show the history with one line per commit.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-05-git-log"
         },
         {
           "id": "tooling-06-git-diff",
-          "title": "Git difference",
+          "title": "See the difference",
           "chapter": "Tooling · Version control",
-          "brief": "The git diff command shows what has changed since the last commit. Show the difference for the file notes.md.",
+          "brief": "The `git diff` command shows what has changed since the last commit. Show the difference for the file `notes.md`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-06-git-diff"
         },
         {
           "id": "tooling-07-git-branch",
-          "title": "Git branch",
+          "title": "Make a branch",
           "chapter": "Tooling · Version control",
-          "brief": "A branch is a line of work that can be moved and merged. Make a branch called feature from the current branch.",
+          "brief": "A branch is a line of work that can be moved and merged. Make a branch called `feature` from the current branch.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-07-git-branch"
         },
         {
           "id": "tooling-08-git-merge",
-          "title": "Git merge",
+          "title": "Merge a branch",
           "chapter": "Tooling · Version control",
-          "brief": "Merging brings the work of another branch into the current one. Switch to main and merge the branch feature into it.",
+          "brief": "Merging brings the work of another branch into the current one. Switch to `main` and merge the branch `feature` into it.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-08-git-merge"
         },
         {
           "id": "tooling-09-git-remote",
-          "title": "Git remotes",
+          "title": "Look at the remotes",
           "chapter": "Tooling · Version control",
-          "brief": "A remote is the other place the repository lives. Show the remotes with git remote -v.",
+          "brief": "A remote is the other place the repository lives. Show the remotes with `git remote -v`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-09-git-remote"
@@ -18493,7 +18493,7 @@
           "id": "tooling-10-git-push",
           "title": "Send the work up",
           "chapter": "Tooling · Version control",
-          "brief": "Pushing sends the commits to the remote. Push the current branch to the remote origin.",
+          "brief": "Pushing sends the commits to the remote. Push the current branch to the remote `origin`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-10-git-push"
@@ -18502,7 +18502,7 @@
           "id": "tooling-11-git-clone",
           "title": "Copy a repository",
           "chapter": "Tooling · Version control",
-          "brief": "Cloning makes a copy of a remote repository. Clone the repository at https://github.com/example/project.git.",
+          "brief": "Cloning makes a copy of a remote repository. Clone the repository at `https://github.com/example/project.git`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-11-git-clone"
@@ -18520,16 +18520,16 @@
           "id": "tooling-13-git-tag",
           "title": "Mark a version",
           "chapter": "Tooling · Version control",
-          "brief": "A tag names a particular commit so you can come back to it. Tag the current commit as v1.0.0.",
+          "brief": "A tag names a particular commit so you can come back to it. Tag the current commit as `v1.0.0`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-13-git-tag"
         },
         {
           "id": "tooling-14-shell-glob",
-          "title": "Shell glob",
+          "title": "Match names with a glob",
           "chapter": "Tooling · The shell",
-          "brief": "The shell expands a pattern before the command sees it. List every file that ends in.log by writing the pattern yourself.",
+          "brief": "The shell expands a pattern before the command sees it. List every file that ends in `.log` by writing the pattern yourself.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-14-shell-glob"
@@ -18538,7 +18538,7 @@
           "id": "tooling-15-shell-brace",
           "title": "Expand a range",
           "chapter": "Tooling · The shell",
-          "brief": "The brace expansion makes several words out of one. Echo the words a1 through a3 by writing {1..3}.",
+          "brief": "The brace expansion makes several words out of one. Echo the words `a1` through `a3` by writing `{1..3}`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-15-shell-brace"
@@ -18547,25 +18547,25 @@
           "id": "tooling-16-shell-history",
           "title": "Recall the earlier commands",
           "chapter": "Tooling · The shell",
-          "brief": "The shell remembers the commands you have run. Show the list of them with the history command.",
+          "brief": "The shell remembers the commands you have run. Show the list of them with the `history` command.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-16-shell-history"
         },
         {
           "id": "tooling-17-shell-alias",
-          "title": "Shell alias",
+          "title": "Make an alias",
           "chapter": "Tooling · The shell",
-          "brief": "An alias is another name for a command. Make an alias called ll that runs ls -la.",
+          "brief": "An alias is another name for a command. Make an alias called `ll` that runs `ls -la`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-17-shell-alias"
         },
         {
           "id": "tooling-18-shell-env",
-          "title": "Shell environment",
+          "title": "Read the environment",
           "chapter": "Tooling · The shell",
-          "brief": "The environment holds the variables the programs read. Show the value of PATH.",
+          "brief": "The environment holds the variables the programs read. Show the value of `PATH`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-18-shell-env"
@@ -18574,7 +18574,7 @@
           "id": "tooling-19-shell-quoting",
           "title": "Quote the spaces",
           "chapter": "Tooling · The shell",
-          "brief": "Without quotes the shell splits a name at every space. List the files in a directory called my documents by quoting the path.",
+          "brief": "Without quotes the shell splits a name at every space. List the files in a directory called `my documents` by quoting the path.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-19-shell-quoting"
@@ -18583,16 +18583,16 @@
           "id": "tooling-20-regex-character-class",
           "title": "Match one of several characters",
           "chapter": "Tooling · Regular expressions",
-          "brief": "A character class matches any one of the characters inside it. Use grep with a pattern that matches a single letter a, e, i, o or u in /etc/passwd.",
+          "brief": "A character class matches any one of the characters inside it. Use `grep` with a pattern that matches a single letter `a`, `e`, `i`, `o` or `u` in `/etc/passwd`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-20-regex-character-class"
         },
         {
           "id": "tooling-21-regex-anchor",
-          "title": "regex anchors",
+          "title": "Anchor the pattern",
           "chapter": "Tooling · Regular expressions",
-          "brief": "The ^ anchors a pattern to the start of a line. Find the lines in /etc/passwd that start with the word root.",
+          "brief": "The `^` anchors a pattern to the start of a line. Find the lines in `/etc/passwd` that start with the word `root`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-21-regex-anchor"
@@ -18601,16 +18601,16 @@
           "id": "tooling-22-regex-quantifier",
           "title": "Say how many times",
           "chapter": "Tooling · Regular expressions",
-          "brief": "A quantifier says how many times the thing before it appears. Find the lines in /etc/passwd where the shell field is exactly /bin/bash by using grep -E and a pattern with {1}.",
+          "brief": "A quantifier says how many times the thing before it appears. Find the lines in `/etc/passwd` where the shell field is exactly `/bin/bash` by using `grep -E` and a pattern with `{1}`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-22-regex-quantifier"
         },
         {
           "id": "tooling-23-regex-extended",
-          "title": "regex extended",
+          "title": "Use the extended syntax",
           "chapter": "Tooling · Regular expressions",
-          "brief": "The -E flag turns on the extended syntax, where | means \"or\" and + means \"one or more\". Find the lines in /etc/passwd that contain either root or nobody.",
+          "brief": "The `-E` flag turns on the extended syntax, where `|` means \"or\" and `+` means \"one or more\". Find the lines in `/etc/passwd` that contain either `root` or `nobody`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-23-regex-extended"
@@ -18619,34 +18619,34 @@
           "id": "tooling-24-regex-inverted",
           "title": "Match what is not there",
           "chapter": "Tooling · Regular expressions",
-          "brief": "A caret at the start of a character class inverts it. Find the lines in /etc/passwd that do not contain the letter n.",
+          "brief": "A caret at the start of a character class inverts it. Find the lines in `/etc/passwd` that do not contain the letter `n`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-24-regex-inverted"
         },
         {
           "id": "tooling-25-regex-capture",
-          "title": "regex captured",
+          "title": "Capture a group",
           "chapter": "Tooling · Regular expressions",
-          "brief": "A group in parentheses is captured and can be pulled out. Use grep -oE to pull out the shell path from each line of /etc/passwd.",
+          "brief": "A group in parentheses is captured and can be pulled out. Use `grep -oE` to pull out the shell path from each line of `/etc/passwd`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-25-regex-capture"
         },
         {
           "id": "tooling-26-regex-sed",
-          "title": "regex sed",
+          "title": "Change the text with sed",
           "chapter": "Tooling · Regular expressions",
-          "brief": "The sed command rewrites lines. Replace every occurrence of the word root with admin in a copy of /etc/passwd and write the result to passwd.new.",
+          "brief": "The `sed` command rewrites lines. Replace every occurrence of the word `root` with `admin` in a copy of `/etc/passwd` and write the result to `passwd.new`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-26-regex-sed"
         },
         {
           "id": "tooling-27-test-assert",
-          "title": "Test assert",
+          "title": "Write an assertion",
           "chapter": "Tooling · Testing",
-          "brief": "A test checks that a result is what it should be. Write a shell test that fails unless the file notes.md exists, using test -f and &&.",
+          "brief": "A test checks that a result is what it should be. Write a shell test that fails unless the file `notes.md` exists, using `test -f` and `&&`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-27-test-assert"
@@ -18655,25 +18655,25 @@
           "id": "tooling-28-test-exit-code",
           "title": "Check the exit status",
           "chapter": "bashTesting",
-          "brief": "A command reports success with the exit status 0. Write a check that runs git diff --quiet and prints \"clean\" only when the status is 0.",
+          "brief": "A command reports success with the exit status 0. Write a check that runs `git diff --quiet` and prints \"clean\" only when the status is 0.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-28-test-exit-code"
         },
         {
           "id": "tooling-29-test-runner",
-          "title": "Test runner",
+          "title": "Run the test suite",
           "chapter": "Tooling · Testing",
-          "brief": "A test suite is run with one command. Run the test suite of the project with npm test.",
+          "brief": "A test suite is run with one command. Run the test suite of the project with `npm test`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-29-test-runner"
         },
         {
           "id": "tooling-30-test-coverage",
-          "title": "Test coverage",
+          "title": "Measure the coverage",
           "chapter": "Tooling · Testing",
-          "brief": "Coverage says how much of the code the tests actually reach. Run the tests with coverage using npm test -- --coverage.",
+          "brief": "Coverage says how much of the code the tests actually reach. Run the tests with coverage using `npm test -- --coverage`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-30-test-coverage"
@@ -18682,16 +18682,16 @@
           "id": "tooling-31-ci-workflow-file",
           "title": "Write a pipeline definition",
           "chapter": "Tooling · Pipelines",
-          "brief": "A pipeline is defined in a file. Write a GitHub Actions workflow at.github/workflows/ci.yml that runs on push and runs the tests.",
+          "brief": "A pipeline is defined in a file. Write a GitHub Actions workflow at `.github/workflows/ci.yml` that runs on `push` and runs the tests.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-31-ci-workflow-file"
         },
         {
           "id": "tooling-32-ci-trigger",
-          "title": "CI trigger",
+          "title": "Choose what triggers the run",
           "chapter": "Tooling · Pipelines",
-          "brief": "A pipeline can run on a push, on a pull request or on a schedule. Write the on block of a workflow that runs on pull_request.",
+          "brief": "A pipeline can run on a push, on a pull request or on a schedule. Write the `on` block of a workflow that runs on `pull_request`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-32-ci-trigger"
@@ -18700,16 +18700,16 @@
           "id": "tooling-33-ci-matrix",
           "title": "Run against several versions",
           "chapter": "Tooling · Pipelines",
-          "brief": "A matrix runs the same job against several versions. Write a workflow with a strategy and a matrix over the node-version values 18, 20 and 22.",
+          "brief": "A matrix runs the same job against several versions. Write a workflow with a `strategy` and a `matrix` over the `node-version` values 18, 20 and 22.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-33-ci-matrix"
         },
         {
           "id": "tooling-34-ci-cache",
-          "title": "CI cache",
+          "title": "Cache the dependencies",
           "chapter": "Tooling · Pipelines",
-          "brief": "Caching the dependencies makes the run faster. Write a workflow step that uses actions/cache with a key built from hashFiles over package-lock.json.",
+          "brief": "Caching the dependencies makes the run faster. Write a workflow step that uses `actions/cache` with a key built from `hashFiles` over `package-lock.json`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-34-ci-cache"
@@ -18718,7 +18718,7 @@
           "id": "tooling-35-ci-artifact",
           "title": "Keep the build output",
           "chapter": "Tooling · Pipelines",
-          "brief": "An artifact is a file the run keeps after it finishes. Write a workflow step that uploads the dist folder with actions/upload-artifact.",
+          "brief": "An artifact is a file the run keeps after it finishes. Write a workflow step that uploads the `dist` folder with `actions/upload-artifact`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-35-ci-artifact"
@@ -18727,7 +18727,7 @@
           "id": "tooling-36-ci-lint",
           "title": "Check the style in the pipeline",
           "chapter": "Tooling · Pipelines",
-          "brief": "A linter catches the mistakes a compiler will not. Write a workflow step that runs the linter with npm run lint.",
+          "brief": "A linter catches the mistakes a compiler will not. Write a workflow step that runs the linter with `npm run lint`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/tooling.html?exercise=tooling-36-ci-lint"

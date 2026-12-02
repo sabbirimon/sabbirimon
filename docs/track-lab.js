@@ -854,7 +854,7 @@ export async function initTrackLab(root = document, options = {}) {
     const source = editor?.value || '';
     let result;
     try {
-      result = exercise.check({ html: '', css: '', js: source });
+      result = exercise.check({ [exercise.buffer || 'js']: source });
     } catch (error) {
       result = { ok: false, message: 'The checker could not read your answer.', hint: String(error?.message || error) };
     }
@@ -959,7 +959,7 @@ export async function initTrackLab(root = document, options = {}) {
     const source = editor?.value || '';
     let result;
     try {
-      result = exercise.check({ html: '', css: '', js: source });
+      result = exercise.check({ [exercise.buffer || 'js']: source });
     } catch {
       result = { ok: false, message: 'The checker could not read your answer.' };
     }

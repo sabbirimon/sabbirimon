@@ -50,6 +50,7 @@
           <span>29 chapters</span>
           <span>172 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · What happens when someone submits a form?</summary><p>HTML gives an input its role, CSS changes its presentation, and JavaScript can respond to a submit event. A label linked to the input ID lets someone focus the control by tapping its label. The name attribute supplies the key sent with the form.</p><p><strong>Worked example.</strong> A field with id=&quot;visitor&quot; and name=&quot;guest&quot; submits guest=Sara when Sara is entered. Changing only the ID leaves the submitted key alone, but breaks the label unless its for attribute changes too.</p><p><strong>Check your understanding.</strong> Predict what reaches the server if the input has an ID but no name.</p></details>
         <p class="syllabus-course-name">The Origins I: HTML · The Origins II: CSS · The Origins III: JavaScript</p>
         <p><a class="syllabus-start" href="lab.html">Start the Code Lab →</a></p>
       </header>
@@ -320,6 +321,7 @@
           <span>7 chapters</span>
           <span>69 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Why hold back examples?</summary><p>A model learns patterns from training data. Reusing those same examples to estimate future performance rewards memorization. Separate examples before fitting preprocessing steps so measurements reflect decisions made without seeing the answers.</p><p><strong>Worked example.</strong> A vocabulary learned from every document includes words unique to the test set. Fit it on training documents and handle unseen words when transforming test documents.</p><p><strong>Check your understanding.</strong> How would splitting by patient rather than by visit change a medical dataset evaluation?</p></details>
         <p class="syllabus-course-name">AI &amp; Systems</p>
         <p><a class="syllabus-start" href="ai-lab.html">Start the AI Lab →</a></p>
       </header>
@@ -440,6 +442,7 @@
           <span>9 chapters</span>
           <span>115 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · What must travel with a trained model?</summary><p>A prediction depends on both the learned parameters and the transformations that produce their inputs. Save and version them together. Training-serving skew occurs when inference computes a feature differently from training.</p><p><strong>Worked example.</strong> Training standardizes minutes using mean 20 and scale 5. A request with 30 minutes must produce 2 at serving time. Recomputing the mean from that single request destroys the signal.</p><p><strong>Check your understanding.</strong> Design one example request that would detect a unit conversion from minutes to seconds.</p></details>
         <p class="syllabus-course-name">The ML Bench: Training, Pipelines &amp; Deployment</p>
         <p><a class="syllabus-start" href="ml-engineering.html">Start the ML Engineering Lab →</a></p>
       </header>
@@ -554,6 +557,7 @@
           <span>6 chapters</span>
           <span>96 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Where did a retrieval answer go wrong?</summary><p>A retrieval system selects passages before a model drafts an answer. Evaluate whether the supporting passage was retrieved separately from whether the answer follows that passage.</p><p><strong>Worked example.</strong> A handbook says refunds take seven days. If retrieval returns only shipping policies, changing the writing prompt cannot supply the missing evidence. If it returns the refund page and the answer says three days, investigate the generation step.</p><p><strong>Check your understanding.</strong> What should the application display when no retrieved passage supports an answer?</p></details>
         <p class="syllabus-course-name">The LLM Bench: The Claude API, Retrieval &amp; Agents</p>
         <p><a class="syllabus-start" href="llm-engineering.html">Start the LLM Engineering Lab →</a></p>
       </header>
@@ -659,6 +663,7 @@
           <span>13 chapters</span>
           <span>42 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Predict a voltage before measuring it</summary><p>For two resistors in series the same current flows through both. Across an ideal 6 V source, 1 kΩ and 2 kΩ in series draw 2 mA. The drop across the 2 kΩ resistor is therefore 4 V.</p><p><strong>Worked example.</strong> If the lower resistor is 2 kΩ and you connect another 2 kΩ across it, their parallel equivalent is 1 kΩ. The divider now has equal upper and lower resistances and its midpoint falls to 3 V.</p><p><strong>Check your understanding.</strong> In the simulator, predict the midpoint after removing the added load, then measure it.</p></details>
         <p class="syllabus-course-name">Circuits &amp; Signals</p>
         <p><a class="syllabus-start" href="circuits.html">Start the Circuits &amp; Signals →</a></p>
       </header>
@@ -815,6 +820,7 @@
           <span>9 chapters</span>
           <span>36 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · How much work can a service handle?</summary><p>Throughput counts completed requests per second. Latency measures time per request. In steady state, average concurrency equals throughput multiplied by average time spent in the system.</p><p><strong>Worked example.</strong> At 100 requests per second and 0.2 seconds per request, about 20 requests are in flight on average. If the database slows to 0.5 seconds at the same throughput, that becomes 50.</p><p><strong>Check your understanding.</strong> Which metrics would reveal that requests are waiting for database connections?</p></details>
         <p class="syllabus-course-name">Keeping Systems Running</p>
         <p><a class="syllabus-start" href="systems.html">Start the Systems Lab →</a></p>
       </header>
@@ -947,6 +953,7 @@
           <span>14 chapters</span>
           <span>181 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Choose a route by prefix length</summary><p>An IP route describes a set of destination addresses. When several routes match, the longest matching prefix is the most specific. A default route covers destinations that have no more specific match.</p><p><strong>Worked example.</strong> For 10.2.3.8, both 10.0.0.0/8 and 10.2.0.0/16 match. The router uses the /16 route. A packet for 10.7.3.8 matches only the /8 of those two.</p><p><strong>Check your understanding.</strong> Add a default route. Trace the choice for 192.0.2.9.</p></details>
         <p class="syllabus-course-name">The Network Path: CCNA</p>
         <p><a class="syllabus-start" href="networking.html">Start the Networking Lab →</a></p>
       </header>
@@ -1109,6 +1116,7 @@
           <span>10 chapters</span>
           <span>79 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Isolate one variable at a time</summary><p>A symptom usually has several possible causes. Start with an observation, write a hypothesis and make one reversible change. Repeat the original test so the comparison has meaning.</p><p><strong>Worked example.</strong> A display shows no signal. Its menu appears when you press its own menu button. That observation supports checking input selection and the signal cable before replacing the display.</p><p><strong>Check your understanding.</strong> What would you learn by testing the same cable and input with a known working laptop?</p></details>
         <p class="syllabus-course-name">The Support Bench: A+</p>
         <p><a class="syllabus-start" href="support.html">Start the Device Support Lab →</a></p>
       </header>
@@ -1238,6 +1246,7 @@
           <span>16 chapters</span>
           <span>48 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Why does a join change the row count?</summary><p>A join produces one result for every matching pair of rows. A left join also preserves left-side rows that have no match, filling the right-side columns with NULL.</p><p><strong>Worked example.</strong> Ada has two orders and Ben has none. A left join from customers to orders returns three rows. Grouping by customer and counting the order ID yields two for Ada and zero for Ben. COUNT(*) would count Ben’s preserved row.</p><p><strong>Check your understanding.</strong> Predict the counts after adding a second customer with no orders.</p></details>
         <p class="syllabus-course-name">The SQL Bench: Databases</p>
         <p><a class="syllabus-start" href="sql.html">Start the SQL Lab →</a></p>
       </header>
@@ -1403,6 +1412,7 @@
           <span>7 chapters</span>
           <span>36 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Narrow a value before using it</summary><p>A union type describes several possible shapes. A runtime check removes impossible alternatives within the branch. This lets the compiler check operations that would otherwise work for only some inputs.</p><p><strong>Worked example.</strong> For string | null, testing value !== null allows value.length even when value is an empty string. A truthiness check would skip that valid input.</p><p><strong>Check your understanding.</strong> Write down the branches taken by null, an empty string and the text hello.</p></details>
         <p class="syllabus-course-name">The TypeScript Bench</p>
         <p><a class="syllabus-start" href="typescript.html">Start the TypeScript Lab →</a></p>
       </header>
@@ -1514,6 +1524,7 @@
           <span>11 chapters</span>
           <span>266 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Where does asynchronous work pause?</summary><p>An async function returns a promise. Await pauses that function until a result is available. Other callbacks can still run, but a long synchronous calculation blocks the event loop.</p><p><strong>Worked example.</strong> Two independent 100 ms reads awaited one after another take roughly 200 ms. Starting both and awaiting Promise.all can approach 100 ms if the underlying operations can overlap.</p><p><strong>Check your understanding.</strong> Explain why the same change would be incorrect if read two needs a filename from read one.</p></details>
         <p class="syllabus-course-name">The Node Bench: Server-Side JavaScript</p>
         <p><a class="syllabus-start" href="node.html">Start the Node.js Lab →</a></p>
       </header>
@@ -1649,6 +1660,7 @@
           <span>12 chapters</span>
           <span>36 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Why use a state updater?</summary><p>A render sees a snapshot of state. Calling its setter requests another render. When an update depends on the previous value, an updater function receives the pending value in the queue.</p><p><strong>Worked example.</strong> With count initially zero, two setCount(count + 1) calls in one click both request one. Two setCount(n =&gt; n + 1) calls compose into two increments.</p><p><strong>Check your understanding.</strong> Predict the result of setting a value to five and then applying one increment updater.</p></details>
         <p class="syllabus-course-name">The React Bench: Components</p>
         <p><a class="syllabus-start" href="react.html">Start the React Lab →</a></p>
       </header>
@@ -1790,6 +1802,7 @@
           <span>12 chapters</span>
           <span>36 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Follow one request from URL to row</summary><p>The URL configuration selects a view. The view can construct a queryset, choose a template and supply context. Constructing a filtered queryset normally delays the database read until its rows are needed.</p><p><strong>Worked example.</strong> A posts view passes Post.objects.filter(is_published=True) into a template. Iterating it fetches published posts. An empty queryset gives the template no rows, which is different from a URL with no matching route.</p><p><strong>Check your understanding.</strong> Where would you test the distinction between an empty list and a 404 response?</p></details>
         <p class="syllabus-course-name">The Django Bench: Web Applications</p>
         <p><a class="syllabus-start" href="django.html">Start the Django Lab →</a></p>
       </header>
@@ -1931,6 +1944,7 @@
           <span>46 chapters</span>
           <span>556 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · What makes a rollout repeatable?</summary><p>Build one artifact and promote the same version through environments. Keep configuration outside the artifact. A readiness check determines when a replacement can receive traffic.</p><p><strong>Worked example.</strong> If a deployment fetches a mutable latest tag, two replicas created at different times can run different code. Pinning the image digest identifies the exact bytes that passed the tests.</p><p><strong>Check your understanding.</strong> Which version and configuration details would you record before rolling back?</p></details>
         <p class="syllabus-course-name">The Shipping Bench: Containers, Kubernetes &amp; Cloud</p>
         <p><a class="syllabus-start" href="devops.html">Start the DevOps Lab →</a></p>
       </header>
@@ -2276,6 +2290,7 @@
           <span>15 chapters</span>
           <span>55 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Trace a mutable value through two names</summary><p>Assignment binds a name to an object. Two names can refer to the same list, so changing that list through either name changes what both names observe. Rebinding a name selects a different object.</p><p><strong>Worked example.</strong> After scores = [2, 5] and saved = scores, running saved.append(8) makes sum(scores) equal 15. If saved had been assigned scores.copy(), the original sum would remain 7.</p><p><strong>Check your understanding.</strong> Predict both lists after saved = scores followed by saved = saved + [8].</p></details>
         <p class="syllabus-course-name">The Data Bench: Python, NumPy, pandas &amp; Matplotlib</p>
         <p><a class="syllabus-start" href="python.html">Start the Python &amp; Data Lab →</a></p>
       </header>
@@ -2435,6 +2450,7 @@
           <span>12 chapters</span>
           <span>55 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Keep screen state separate from its presentation</summary><p>A mobile view can be rebuilt many times. Values that must survive a redraw belong to state with an appropriate lifetime. A child can receive the value and a way to report a change to the owner.</p><p><strong>Worked example.</strong> A quantity picker displays two. A tap updates the owner to three. Both the picker and the total price redraw from three. If each view keeps its own quantity, one can still show two.</p><p><strong>Check your understanding.</strong> Should the current quantity survive rotation, app termination, or both? Explain the storage choice.</p></details>
         <p class="syllabus-course-name">The Phone Bench: Swift, Kotlin &amp; Cross-Platform</p>
         <p><a class="syllabus-start" href="mobile.html">Start the Mobile Lab →</a></p>
       </header>
@@ -2576,6 +2592,7 @@
           <span>11 chapters</span>
           <span>36 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Distinguish missing input from a valid zero</summary><p>HTTP form values usually arrive as strings. Existence, format and business constraints are separate checks. The string zero is a valid quantity in some workflows even though it is false in a PHP truthiness test.</p><p><strong>Worked example.</strong> For an optional count, read the field, validate it as an integer, then compare the validation result strictly against false. Handle a missing field separately before deciding whether zero is allowed.</p><p><strong>Check your understanding.</strong> Trace an absent field, the string 0 and the string cat through your checks.</p></details>
         <p class="syllabus-course-name">The PHP Bench: Server-Side Web</p>
         <p><a class="syllabus-start" href="php.html">Start the PHP Lab →</a></p>
       </header>
@@ -2711,6 +2728,7 @@
           <span>12 chapters</span>
           <span>36 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · When do two objects count as equal?</summary><p>Reference equality compares object identity. Value equality uses equals. Hash-based collections use hashCode to find candidate buckets and equals to identify matching keys.</p><p><strong>Worked example.</strong> Two separately allocated String objects containing Ada can be distinct references and still compare equal by value. A HashMap lookup using the second string can retrieve a value stored using the first.</p><p><strong>Check your understanding.</strong> Why can changing a field used by hashCode after insertion make a key hard to find?</p></details>
         <p class="syllabus-course-name">The JVM Bench: Java &amp; Kotlin</p>
         <p><a class="syllabus-start" href="java.html">Start the Java &amp; Kotlin Lab →</a></p>
       </header>
@@ -2852,6 +2870,7 @@
           <span>6 chapters</span>
           <span>36 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Trace the lifetime of a local variable</summary><p>A pointer stores an address. It does not keep the addressed object alive. A local array with automatic storage ends its lifetime when its block exits, even when a pointer to it has been returned.</p><p><strong>Worked example.</strong> A function that fills a caller-provided array can safely return to the caller because that array belongs to the caller. Pass its capacity along with the pointer so a write can respect the boundary.</p><p><strong>Check your understanding.</strong> For a four-byte array used as a C string, how many one-byte characters fit before the terminator?</p></details>
         <p class="syllabus-course-name">The Machine Bench: C &amp; C++</p>
         <p><a class="syllabus-start" href="c.html">Start the C &amp; C++ Lab →</a></p>
       </header>
@@ -2957,6 +2976,7 @@
           <span>8 chapters</span>
           <span>36 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Choose a layout from the relationships between items</summary><p>Flexbox distributes space along one primary axis. Grid defines shared rows and columns. Choose based on whether items need to align with siblings along a line or across multiple rows.</p><p><strong>Worked example.</strong> A toolbar with a title at one end and a save button at the other fits a flex row. A gallery with several rows of equal-width cards fits a three-column grid. At narrow widths the gallery can use one column without changing document order.</p><p><strong>Check your understanding.</strong> Resize the two layouts. Which change improves touch use without reordering keyboard focus?</p></details>
         <p class="syllabus-course-name">The Frontend Bench: CSS and the Browser</p>
         <p><a class="syllabus-start" href="frontend.html">Start the Frontend Lab →</a></p>
       </header>
@@ -3074,6 +3094,7 @@
           <span>6 chapters</span>
           <span>36 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Follow content through a Git commit</summary><p>Git distinguishes the working tree, the index and the last commit. Adding a file stages its current contents. Later edits stay in the working tree until staged again.</p><p><strong>Worked example.</strong> Start with a line A, edit it to B and stage it, then edit it to C. A commit now records B. The unstaged diff compares B with C and the staged diff before the commit compared A with B.</p><p><strong>Check your understanding.</strong> Which command shows the change that would enter the next commit?</p></details>
         <p class="syllabus-course-name">The Workbench: Git, Shell, Regex &amp; Pipelines</p>
         <p><a class="syllabus-start" href="tooling.html">Start the Tooling Lab →</a></p>
       </header>
@@ -3179,6 +3200,7 @@
           <span>10 chapters</span>
           <span>128 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Read permissions along a whole path</summary><p>Regular files and directories interpret execute permission differently. A directory needs search permission for a process to traverse it. Reading a file also requires access through every parent directory.</p><p><strong>Worked example.</strong> A report can be readable by everyone yet inaccessible to a colleague if its parent directory permits only the owner to traverse it. Inspect the parent permissions before changing the report itself.</p><p><strong>Check your understanding.</strong> How would you allow traversal of a known filename without allowing directory listing?</p></details>
         <p class="syllabus-course-name">The Linux Bench: Ubuntu &amp; Open Source</p>
         <p><a class="syllabus-start" href="linux.html">Start the Linux Lab →</a></p>
       </header>
@@ -3308,6 +3330,7 @@
           <span>12 chapters</span>
           <span>112 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Separate immutable assets from personalized responses</summary><p>A shared cache can reuse a response for multiple requests matching its cache key. This helps public assets but requires care for user-specific pages. Decide what the key represents before enabling reuse.</p><p><strong>Worked example.</strong> A versioned stylesheet can be cached for a long time because an edit gets a new URL. A dashboard with a user name and private state needs a policy that prevents another visitor receiving that response.</p><p><strong>Check your understanding.</strong> Which headers and URLs would you inspect when a page loads yesterday’s stylesheet?</p></details>
         <p class="syllabus-course-name">The Cloudflare Bench</p>
         <p><a class="syllabus-start" href="cloudflare.html">Start the Cloudflare Lab →</a></p>
       </header>
@@ -3449,6 +3472,7 @@
           <span>5 chapters</span>
           <span>45 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · What happens when a batch runs twice?</summary><p>An idempotent load produces the same logical result when the same input is retried. Use stable record identifiers and a clear rule for choosing the authoritative version.</p><p><strong>Worked example.</strong> Appending orders 71 and 72 twice creates four rows and doubles a revenue sum. Merging by order ID yields two rows. A version or event timestamp can resolve later corrections for the same order.</p><p><strong>Check your understanding.</strong> How would you handle two records with the same ID and timestamp but different amounts?</p></details>
         <p class="syllabus-course-name">The Data Engineering Bench: Pipelines and Warehouses</p>
         <p><a class="syllabus-start" href="data-engineering.html">Start the Data Engineering Lab →</a></p>
       </header>
@@ -3548,6 +3572,7 @@
           <span>6 chapters</span>
           <span>58 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Trace availability across a failure boundary</summary><p>Replicas improve availability only when the failure you expect cannot take all of them down together. Follow the request from entry point to storage, checking shared dependencies at each step.</p><p><strong>Worked example.</strong> Two app instances across zones can survive one instance failure. If both require a single database in the failed zone, neither can finish a checkout. Database recovery design must match the application objective.</p><p><strong>Check your understanding.</strong> Which experiment would distinguish an instance failure from loss of a shared dependency?</p></details>
         <p class="syllabus-course-name">The Cloud Bench: AWS, Azure and GCP</p>
         <p><a class="syllabus-start" href="cloud.html">Start the Cloud Lab →</a></p>
       </header>
@@ -3653,6 +3678,7 @@
           <span>6 chapters</span>
           <span>54 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Separate desired state from observed state</summary><p>A Deployment declares how many application replicas should exist. Controllers observe actual state and act to reconcile the difference. A Service selects matching Pods so clients can use a stable endpoint.</p><p><strong>Worked example.</strong> With three desired replicas, deleting one Pod causes a replacement to be created. It may receive a different IP. A correctly configured Service can route traffic to it once it becomes ready.</p><p><strong>Check your understanding.</strong> If all Pods are ready but the Service has no endpoints, which labels and selectors would you compare?</p></details>
         <p class="syllabus-course-name">The Kubernetes Bench: Containers and Orchestration</p>
         <p><a class="syllabus-start" href="kubernetes.html">Start the Kubernetes &amp; Containers Lab →</a></p>
       </header>
@@ -3758,6 +3784,7 @@
           <span>7 chapters</span>
           <span>56 exercises</span>
         </p>
+        <details class="course-study-case"><summary>Study guide · Decide authorization for each resource</summary><p>Authentication identifies a caller. Authorization decides whether that caller may perform an operation on a particular resource. Apply that decision on the server for each request.</p><p><strong>Worked example.</strong> A signed-in student can view their own submission. The server fetches it within the student’s permitted scope and checks the requested operation. The same account may have read access after the deadline but no edit access.</p><p><strong>Check your understanding.</strong> Write three expected outcomes for an owner before the deadline, an owner after it, and another student.</p></details>
         <p class="syllabus-course-name">The Security Bench: Defending the Systems</p>
         <p><a class="syllabus-start" href="security.html">Start the Cybersecurity Lab →</a></p>
       </header>
