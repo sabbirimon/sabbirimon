@@ -460,7 +460,8 @@
       "chapter": "Data Engineering · Pipelines",
       "title": "Make the task safe to rerun",
       "xp": 40,
-      "brief": "A task that writes rows must be safe to run twice. Write a task called `load_rows` that writes into a table using a merge on the `id` column, so a second run updates rather than duplicates.",
+      "brief": "Write load_rows(connection) to merge rows from staged_events into events on id, using PostgreSQL 15 or later. Assume stage IDs are unique and both tables have id and payload columns. Insert new rows and update the payload for existing IDs.",
+      "solution": "def load_rows(connection):\n    connection.execute(\"\"\"\n        MERGE INTO events AS target\n        USING staged_events AS source\n        ON target.id = source.id\n        WHEN MATCHED THEN UPDATE SET payload = source.payload\n        WHEN NOT MATCHED THEN INSERT (id, payload) VALUES (source.id, source.payload)\n    \"\"\")",
       "starter": {
         "html": "",
         "css": "",
@@ -471,7 +472,10 @@
         "id"
       ],
       "mustMatch": [
-        "def\\s+load_rows"
+        "def\\s+load_rows\\s*\\(",
+        "MERGE\\s+INTO",
+        "WHEN\\s+MATCHED",
+        "WHEN\\s+NOT\\s+MATCHED"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -480,7 +484,10 @@
       "says": {
         "load_rows": "the word load_rows",
         "id": "the word id",
-        "def\\s+load_rows": "the code that does the task"
+        "def\\s+load_rows\\s*\\(": "the code that does the task",
+        "MERGE\\s+INTO": "the code that does the task",
+        "WHEN\\s+MATCHED": "the code that does the task",
+        "WHEN\\s+NOT\\s+MATCHED": "the code that does the task"
       }
     },
     {
@@ -524,6 +531,7 @@
       "title": "Run it on a schedule",
       "xp": 30,
       "brief": "The pipeline runs every hour. Write the Airflow schedule argument as a string holding `0 * * * *`, which is the cron expression for every hour on the hour.",
+      "solution": "schedule = \"0 * * * *\"",
       "starter": {
         "html": "",
         "css": "",
@@ -533,7 +541,7 @@
         "0 * * * *"
       ],
       "mustMatch": [
-        "schedule"
+        "schedule\\s*=\\s*[\"']0\\s+\\*\\s+\\*\\s+\\*\\s+\\*[\"']"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -541,7 +549,7 @@
       "calls": [],
       "says": {
         "0 * * * *": "the word 0 * * * *",
-        "schedule": "the code that does the task"
+        "schedule\\s*=\\s*[\"']0\\s+\\*\\s+\\*\\s+\\*\\s+\\*[\"']": "the code that does the task"
       }
     },
     {
@@ -625,6 +633,7 @@
       "title": "Write the staging model",
       "xp": 30,
       "brief": "A dbt model renames and cleans the raw columns. Write a dbt model named `stg_customers.sql` that selects `id`, `full_name` and `created_at` from the raw table `raw_customers`, renaming `id` to `customer_id`.",
+      "solution": "WITH stg_customers AS (\n  SELECT id AS customer_id, full_name, created_at\n  FROM raw_customers\n)\nSELECT customer_id, full_name, created_at\nFROM stg_customers",
       "starter": {
         "html": "",
         "css": "",
@@ -657,7 +666,8 @@
       "chapter": "Data Engineering · Transformation",
       "title": "Configure the model",
       "xp": 35,
-      "brief": "The model is materialised as a table and given a description. Write the dbt configuration block for a model named `stg_customers` with `materialized` set to `table` and a `description` for it.",
+      "brief": "In a dbt properties YAML file, define a model entry named stg_customers with a description and config.materialized set to table.",
+      "solution": "version: 2\nmodels:\n  - name: stg_customers\n    description: Customer identifiers, names, and creation timestamps.\n    config:\n      materialized: table",
       "starter": {
         "html": "",
         "css": "",
@@ -669,7 +679,8 @@
         "description"
       ],
       "mustMatch": [
-        "materialized\\s*:\\s*['\"]table"
+        "materialized\\s*:\\s*[\"\\']?table\\b",
+        "description\\s*:"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -679,7 +690,8 @@
         "materialized": "the word materialized",
         "table": "the word table",
         "description": "the word description",
-        "materialized\\s*:\\s*['\"]table": "the code that does the task"
+        "materialized\\s*:\\s*[\"\\']?table\\b": "the code that does the task",
+        "description\\s*:": "the code that does the task"
       }
     },
     {
@@ -924,7 +936,8 @@
       "chapter": "Data Engineering · Streaming",
       "title": "Join a consumer group",
       "xp": 35,
-      "brief": "Several consumers share the partitions of a topic. Write the code that subscribes to the topic `orders` with a consumer group id of `processors`.",
+      "brief": "With kafka-python, connect to a practice broker at localhost:9092 using group_id processors, then subscribe to the orders topic.",
+      "solution": "from kafka import KafkaConsumer\n\nconsumer = KafkaConsumer(bootstrap_servers=[\"localhost:9092\"], group_id=\"processors\")\nconsumer.subscribe([\"orders\"])",
       "starter": {
         "html": "",
         "css": "",
@@ -1021,28 +1034,32 @@
       "chapter": "Data Engineering · Streaming",
       "title": "Write the partitioned dataset",
       "xp": 40,
-      "brief": "The lakehouse stores columnar Parquet files partitioned by date. Write the code that writes the `events` DataFrame to the path `s3://lake/events`, with `partition_col` set to `occurred_date` and the format set to `parquet`.",
+      "brief": "Using pandas and PyArrow, write the events DataFrame as Parquet to s3://lake/events, partitioned by occurred_date. The target requires configured cloud access in a real run.",
+      "solution": "events.to_parquet(\"s3://lake/events\", engine=\"pyarrow\", partition_cols=[\"occurred_date\"], index=False)",
       "starter": {
         "html": "",
         "css": "",
         "js": "# Write the partitioned dataset\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
-        "partition_col",
-        "parquet",
-        "events"
+        "to_parquet",
+        "partition_cols",
+        "occurred_date"
       ],
       "mustMatch": [
-        "partition_col"
+        "\\.to_parquet\\s*\\(",
+        "partition_cols\\s*=\\s*\\[[^\\]]*occurred_date"
       ],
       "mustNotMatch": [],
       "requirements": [],
       "values": [],
       "calls": [],
       "says": {
-        "partition_col": "the code that does the task",
-        "parquet": "the word parquet",
-        "events": "the word events"
+        "to_parquet": "the word to_parquet",
+        "partition_cols": "the word partition_cols",
+        "occurred_date": "the word occurred_date",
+        "\\.to_parquet\\s*\\(": "the code that does the task",
+        "partition_cols\\s*=\\s*\\[[^\\]]*occurred_date": "the code that does the task"
       }
     },
     {
@@ -1051,26 +1068,32 @@
       "chapter": "Data Engineering · Streaming",
       "title": "Bucket the hot key",
       "xp": 40,
-      "brief": "One customer sends a third of the traffic and skews every partition. Write the code that writes the `events` DataFrame to `s3://lake/bucketed` using `bucket_by` with the field `customer_id`.",
+      "brief": "Write the Spark events DataFrame to a bucketed Parquet table named bucketed_events under s3://lake/bucketed. Use bucketBy with 16 buckets and customer_id. A heavily skewed key can still overload one bucket.",
+      "solution": "(events.write\n    .format(\"parquet\")\n    .option(\"path\", \"s3://lake/bucketed\")\n    .bucketBy(16, \"customer_id\")\n    .saveAsTable(\"bucketed_events\"))",
       "starter": {
         "html": "",
         "css": "",
         "js": "# Bucket the hot key\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
-        "bucket_by",
-        "customer_id"
+        "bucketBy",
+        "customer_id",
+        "saveAsTable"
       ],
       "mustMatch": [
-        "bucket_by"
+        "\\.bucketBy\\s*\\(\\s*16\\s*,",
+        "\\.saveAsTable\\s*\\("
       ],
       "mustNotMatch": [],
       "requirements": [],
       "values": [],
       "calls": [],
       "says": {
-        "bucket_by": "the code that does the task",
-        "customer_id": "the word customer_id"
+        "bucketBy": "the word bucketBy",
+        "customer_id": "the word customer_id",
+        "saveAsTable": "the word saveAsTable",
+        "\\.bucketBy\\s*\\(\\s*16\\s*,": "the code that does the task",
+        "\\.saveAsTable\\s*\\(": "the code that does the task"
       }
     },
     {
@@ -1079,7 +1102,8 @@
       "chapter": "Data Engineering · Streaming",
       "title": "Aggregate in a sliding window",
       "xp": 45,
-      "brief": "A sliding window counts the events in the last ten minutes. Write the code that applies `window` with a ten minute duration and slides every minute, then sums the count as `event_count`.",
+      "brief": "With PySpark, group events by a ten-minute window on event_time that slides every minute. Count the rows in each window as event_count.",
+      "solution": "from pyspark.sql.functions import count, window\n\nsummary = events.groupBy(window(\"event_time\", \"10 minutes\", \"1 minute\")).agg(count(\"*\").alias(\"event_count\"))",
       "starter": {
         "html": "",
         "css": "",
@@ -1110,28 +1134,34 @@
       "chapter": "Data Engineering · Streaming",
       "title": "Pick the right trigger",
       "xp": 40,
-      "brief": "A report must run every minute and include the last minute of data. Write the trigger definition with a processing time of one minute and a sliding window of one minute, using the `SlidingTrigger` constructor.",
+      "brief": "Use Spark Structured Streaming to count events in one-minute event-time windows and set a processing-time trigger of one minute. Write the results to the console for this demonstration.",
+      "solution": "from pyspark.sql.functions import count, window\n\nsummary = events.groupBy(window(\"event_time\", \"1 minute\")).agg(count(\"*\").alias(\"event_count\"))\nquery = (summary.writeStream\n    .outputMode(\"complete\")\n    .format(\"console\")\n    .trigger(processingTime=\"1 minute\")\n    .start())",
       "starter": {
         "html": "",
         "css": "",
         "js": "# Pick the right trigger\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
-        "SlidingTrigger",
-        "processing_time",
-        "slide"
+        "window",
+        "processingTime",
+        "trigger",
+        "event_count"
       ],
       "mustMatch": [
-        "SlidingTrigger"
+        "window\\s*\\([^)]*1 minute",
+        "\\.trigger\\s*\\(\\s*processingTime"
       ],
       "mustNotMatch": [],
       "requirements": [],
       "values": [],
       "calls": [],
       "says": {
-        "SlidingTrigger": "the code that does the task",
-        "processing_time": "the word processing_time",
-        "slide": "the word slide"
+        "window": "the word window",
+        "processingTime": "the word processingTime",
+        "trigger": "the word trigger",
+        "event_count": "the word event_count",
+        "window\\s*\\([^)]*1 minute": "the code that does the task",
+        "\\.trigger\\s*\\(\\s*processingTime": "the code that does the task"
       }
     },
     {
@@ -1270,7 +1300,8 @@
       "chapter": "Data Engineering · Operations",
       "title": "Run the pipeline from the command line",
       "xp": 30,
-      "brief": "Airflow triggers a backfill from the command line. Write the command that triggers the DAG named `daily_load` for the logical date `2026-01-01`, using `airflow dags trigger`.",
+      "brief": "Create an Airflow run for the daily_load DAG with the logical date 2026-01-01T00:00:00Z. Use airflow dags trigger with --logical-date. This triggers one run.",
+      "solution": "airflow dags trigger daily_load --logical-date \"2026-01-01T00:00:00Z\"",
       "starter": {
         "html": "",
         "css": "",
@@ -1283,8 +1314,8 @@
         "daily_load"
       ],
       "mustMatch": [
-        "airflow\\s+dags\\s+trigger",
-        "daily_load"
+        "airflow\\s+dags\\s+trigger\\s+daily_load\\b",
+        "--logical-date\\s+[\"\\']?2026-01-01T00:00:00Z"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1294,8 +1325,9 @@
         "airflow": "the word airflow",
         "dags": "the word dags",
         "trigger": "the word trigger",
-        "daily_load": "the code that does the task",
-        "airflow\\s+dags\\s+trigger": "the code that does the task"
+        "daily_load": "the word daily_load",
+        "airflow\\s+dags\\s+trigger\\s+daily_load\\b": "the code that does the task",
+        "--logical-date\\s+[\"\\']?2026-01-01T00:00:00Z": "the code that does the task"
       }
     },
     {
@@ -1304,7 +1336,8 @@
       "chapter": "Data Engineering · Operations",
       "title": "Find the failed runs",
       "xp": 30,
-      "brief": "The morning check finds out which runs failed overnight. Write the Airflow command that lists the failed task runs for the DAG `daily_load` in the last day, using `airflow tasks states-for-dag-run`.",
+      "brief": "Use airflow tasks states-for-dag-run to list task states as JSON for daily_load at the logical date 2026-01-01T00:00:00Z.",
+      "solution": "airflow tasks states-for-dag-run -o json daily_load \"2026-01-01T00:00:00Z\"",
       "starter": {
         "html": "",
         "css": "",
@@ -1316,7 +1349,8 @@
         "daily_load"
       ],
       "mustMatch": [
-        "airflow\\s+tasks"
+        "airflow\\s+tasks\\s+states-for-dag-run\\b",
+        "(?:-o|--output)\\s+json\\b"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1326,7 +1360,8 @@
         "airflow": "the word airflow",
         "tasks": "the word tasks",
         "daily_load": "the word daily_load",
-        "airflow\\s+tasks": "the code that does the task"
+        "airflow\\s+tasks\\s+states-for-dag-run\\b": "the code that does the task",
+        "(?:-o|--output)\\s+json\\b": "the code that does the task"
       }
     },
     {
@@ -1336,6 +1371,7 @@
       "title": "Run the model tests",
       "xp": 30,
       "brief": "The models are tested before they are deployed. Write the dbt command that runs the tests for the `staging` models only, using `dbt test` with the `--select` flag.",
+      "solution": "dbt test --select staging",
       "starter": {
         "html": "",
         "css": "",

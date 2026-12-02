@@ -164,8 +164,9 @@ const exercises = [
   }),
   exercise({
     id: 'php-26-file-upload', title: 'Handle an upload', chapter: C + 'Files', language: L, xp: 25,
-    brief: 'An uploaded file is found in `$_FILES`. Write a script that reads `$_FILES["upload"]["tmp_name"]` and copies the file to "uploads/".',
-    words: ["$_FILES","upload","tmp_name","copy"], shapes: ['\\$_FILES\\s*\\[']
+    solution: "<?php\n$upload = $_FILES[\"upload\"] ?? null;\nif (!is_array($upload) || ($upload[\"error\"] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {\n    http_response_code(400);\n    exit(\"Upload failed\");\n}\n$target = \"/srv/course-uploads/\" . bin2hex(random_bytes(16));\nif (!move_uploaded_file($upload[\"tmp_name\"], $target)) {\n    http_response_code(500);\n    exit(\"Could not save the upload\");\n}\necho \"Upload saved\";",
+    brief: "Read the upload field in $_FILES. If the upload succeeded, save the temporary file using move_uploaded_file and generate the stored filename on the server. Assume /srv/course-uploads is a writable directory outside the public web root.",
+    words: ["$_FILES","upload","tmp_name","move_uploaded_file"], shapes: ['\\$_FILES\\s*\\[']
   }),
   exercise({
     id: 'php-27-json', title: 'Work with JSON', chapter: C + 'JSON and dates', language: L, xp: 20,

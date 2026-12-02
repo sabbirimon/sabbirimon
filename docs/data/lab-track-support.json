@@ -27,7 +27,8 @@
       "says": {
         "def\\s+tool_for\\s*\\([^)]*\\)\\s*:": "a function called tool_for"
       },
-      "title": "A+: Hardware — Toolkit"
+      "title": "A+: Hardware — Toolkit",
+      "solution": "def tool_for(task):\n    return {\"psu\": \"multimeter\", \"cable\": \"crimper\", \"drive\": \"antistatic wrist strap\", \"screen\": \"screwdriver\"}[task]"
     },
     {
       "id": "aplus-hardware-02-esd",
@@ -54,7 +55,8 @@
         "any": "any",
         "def\\s+esd_safe\\s*\\([^)]*\\)\\s*:": "a function called esd_safe"
       },
-      "title": "A+: Hardware — ESD"
+      "title": "A+: Hardware — ESD",
+      "solution": "def esd_safe(steps):\n    return any(step == \"wrist strap\" for step in steps)"
     },
     {
       "id": "aplus-hardware-03-safety",
@@ -80,7 +82,8 @@
       "says": {
         "def\\s+safe_first_step\\s*\\([^)]*\\)\\s*:": "a function called safe_first_step"
       },
-      "title": "A+: Hardware — Safety"
+      "title": "A+: Hardware — Safety",
+      "solution": "def safe_first_step():\n    return [\"turn off the machine\", \"disconnect the power cord\"]"
     },
     {
       "id": "aplus-hardware-04-labels",
@@ -107,7 +110,8 @@
         "for": "for",
         "def\\s+label_ports\\s*\\([^)]*\\)\\s*:": "a function called label_ports"
       },
-      "title": "A+: Hardware — Labels"
+      "title": "A+: Hardware — Labels",
+      "solution": "def label_ports(ports):\n    return [\"label:\" + port for port in ports]"
     },
     {
       "id": "aplus-boot-01-post",
@@ -133,7 +137,8 @@
       "says": {
         "def\\s+post_stage\\s*\\([^)]*\\)\\s*:": "a function called post_stage"
       },
-      "title": "A+: Boot and Firmware — POST"
+      "title": "A+: Boot and Firmware — POST",
+      "solution": "def post_stage(stage):\n    return {\"post\": \"firmware\", \"boot\": \"operating system\"}[stage.lower()]"
     },
     {
       "id": "aplus-boot-02-bios",
@@ -161,7 +166,8 @@
         "tpm": "tpm",
         "def\\s+bios_setting\\s*\\([^)]*\\)\\s*:": "a function called bios_setting"
       },
-      "title": "A+: Boot and Firmware — BIOS"
+      "title": "A+: Boot and Firmware — BIOS",
+      "solution": "def bios_setting(name):\n    return {\"boot\": \"disk\", \"clock\": \"time\", \"tpm\": \"on\"}[name]"
     },
     {
       "id": "aplus-boot-03-boot-order",
@@ -188,14 +194,15 @@
         "key": "key",
         "def\\s+boot_order\\s*\\([^)]*\\)\\s*:": "a function called boot_order"
       },
-      "title": "A+: Boot and Firmware — Boot order"
+      "title": "A+: Boot and Firmware — Boot order",
+      "solution": "def boot_order(devices):\n    ordered = list(devices)\n    ordered.sort(key=lambda device: {\"hard drive\": 0, \"network\": 2}.get(device, 1))\n    return ordered"
     },
     {
       "id": "aplus-boot-04-uefi-secure",
       "language": "python",
       "chapter": "Device support · Booting and firmware",
       "xp": 20,
-      "brief": "Secure Boot only loads software that is signed by a trusted authority. Write a function secure_boot_allows that takes a signature status and returns True when the image may load.",
+      "brief": "Secure Boot relies on trusted signatures. Write secure_boot_allows(signature). In this model, return True only for the status \"trusted signed\".",
       "starter": {
         "html": "",
         "css": "",
@@ -213,14 +220,15 @@
       "says": {
         "def\\s+secure_boot_allows\\s*\\([^)]*\\)\\s*:": "a function called secure_boot_allows"
       },
-      "title": "A+: Boot and Firmware — UEFI secure"
+      "title": "A+: Boot and Firmware — UEFI secure",
+      "solution": "def secure_boot_allows(signature):\n    return signature == \"trusted signed\""
     },
     {
       "id": "aplus-boot-05-no-post",
       "language": "python",
       "chapter": "Device support · Booting and firmware",
       "xp": 25,
-      "brief": "No display at all suggests the fault is before the graphics driver loads. Write a function fault_stage that takes a list of symptoms and returns \"power\", \"post\" or \"os\".",
+      "brief": "Model a simple diagnosis with fault_stage(symptoms). Return \"power\" for \"no power\", \"post\" for \"no POST\", or \"os\" otherwise. Treat power as the first check.",
       "starter": {
         "html": "",
         "css": "",
@@ -241,14 +249,15 @@
         "os": "os",
         "def\\s+fault_stage\\s*\\([^)]*\\)\\s*:": "a function called fault_stage"
       },
-      "title": "A+: Boot and Firmware — No POST found"
+      "title": "A+: Boot and Firmware — No POST found",
+      "solution": "def fault_stage(symptoms):\n    if \"no power\" in symptoms:\n        return \"power\"\n    if \"no POST\" in symptoms:\n        return \"post\"\n    return \"os\""
     },
     {
       "id": "aplus-boot-06-firmware-update",
       "language": "python",
       "chapter": "Device support · Booting and firmware",
       "xp": 20,
-      "brief": "A firmware update must not be interrupted by a power cut. Write a function safe_to_update that takes a battery percentage and an AC connected flag and returns True when it is safe.",
+      "brief": "For this lab, assume the vendor requires AC connected and at least 50 percent battery. Write safe_to_update(battery, connected) for those conditions.",
       "starter": {
         "html": "",
         "css": "",
@@ -267,7 +276,8 @@
         "and": "and",
         "def\\s+safe_to_update\\s*\\([^)]*\\)\\s*:": "a function called safe_to_update"
       },
-      "title": "A+: Boot and Firmware — Firmware update"
+      "title": "A+: Boot and Firmware — Firmware update",
+      "solution": "def safe_to_update(battery, connected):\n    return connected and battery >= 50"
     },
     {
       "id": "aplus-power-01-watts",
@@ -293,7 +303,8 @@
         "*": "*",
         "def\\s+watts\\s*\\([^)]*\\)\\s*:": "a function called watts"
       },
-      "title": "A+: Power Supply — Watts"
+      "title": "A+: Power Supply — Watts",
+      "solution": "def watts(voltage, current):\n    return voltage * current"
     },
     {
       "id": "aplus-power-02-psu-headroom",
@@ -319,7 +330,8 @@
         ">": ">",
         "def\\s+has_headroom\\s*\\([^)]*\\)\\s*:": "a function called has_headroom"
       },
-      "title": "A+: Power Supply — PSU headroom"
+      "title": "A+: Power Supply — PSU headroom",
+      "solution": "def has_headroom(rating, draw):\n    return rating > draw"
     },
     {
       "id": "aplus-power-03-psu-rail",
@@ -349,14 +361,15 @@
         "3.3": "3.3",
         "def\\s+rail_voltage\\s*\\([^)]*\\)\\s*:": "a function called rail_voltage"
       },
-      "title": "A+: Power Supply — PSU Rails"
+      "title": "A+: Power Supply — PSU Rails",
+      "solution": "def rail_voltage(rail):\n    return {\"12V\": 12, \"5V\": 5, \"3.3V\": 3.3}[rail]"
     },
     {
       "id": "aplus-power-04-fan",
       "language": "python",
       "chapter": "Device support · Power and cooling",
       "xp": 25,
-      "brief": "A fan that runs constantly or not at all is usually a sensor fault rather than a motor fault. Write a function fan_fault that takes the temperature and the fan speed and returns \"sensor\", \"fan\" or \"ok\".",
+      "brief": "Write fan_fault(temperature, fan_speed) for a simulated monitor. Return \"sensor\" if a temperature reading is missing, \"fan\" if the temperature is at least 80 C and the fan speed is zero, and \"ok\" otherwise.",
       "starter": {
         "html": "",
         "css": "",
@@ -378,7 +391,8 @@
         "ok": "ok",
         "def\\s+fan_fault\\s*\\([^)]*\\)\\s*:": "a function called fan_fault"
       },
-      "title": "A+: Power Supply — Fan"
+      "title": "A+: Power Supply — Fan",
+      "solution": "def fan_fault(temperature, fan_speed):\n    if temperature is None:\n        return \"sensor\"\n    if temperature >= 80 and fan_speed == 0:\n        return \"fan\"\n    return \"ok\""
     },
     {
       "id": "aplus-power-05-thermal",
@@ -404,7 +418,8 @@
         "max": "max",
         "def\\s+thermal_shutdown\\s*\\([^)]*\\)\\s*:": "a function called thermal_shutdown"
       },
-      "title": "A+: Power Supply — Thermal"
+      "title": "A+: Power Supply — Thermal",
+      "solution": "def thermal_shutdown(temperatures):\n    return max(temperatures)"
     },
     {
       "id": "aplus-power-06-celsius-fahrenheit",
@@ -433,7 +448,8 @@
         "9": "9",
         "def\\s+to_fahrenheit\\s*\\([^)]*\\)\\s*:": "a function called to_fahrenheit"
       },
-      "title": "A+: Power Supply — Celsius Fahrenheit"
+      "title": "A+: Power Supply — Celsius Fahrenheit",
+      "solution": "def to_fahrenheit(celsius):\n    return round(celsius * 9 / 5 + 32, 1)"
     },
     {
       "id": "aplus-storage-01-drive-types",
@@ -461,7 +477,8 @@
         "ssd": "ssd",
         "def\\s+has_moving_parts\\s*\\([^)]*\\)\\s*:": "a function called has_moving_parts"
       },
-      "title": "A+: Storage — Drive types"
+      "title": "A+: Storage — Drive types",
+      "solution": "def has_moving_parts(drive_type):\n    return {\"hdd\": True, \"ssd\": False}[drive_type.lower()]"
     },
     {
       "id": "aplus-storage-02-raid-levels",
@@ -486,14 +503,15 @@
       "says": {
         "def\\s+min_disks\\s*\\([^)]*\\)\\s*:": "a function called min_disks"
       },
-      "title": "A+: Storage — RAID levels"
+      "title": "A+: Storage — RAID levels",
+      "solution": "def min_disks(raid):\n    return {0: 2, 1: 2, 5: 3, 10: 4}[raid]"
     },
     {
       "id": "aplus-storage-03-raid-health",
       "language": "python",
       "chapter": "Device support · Storage and memory",
       "xp": 25,
-      "brief": "RAID 5 keeps working with one failed disk, but RAID 0 and RAID 1 with a failed disk lose data. Write a function survives_failure that takes a RAID level and returns True when it can survive one disk failing.",
+      "brief": "RAID 1 mirrors and RAID 5 uses parity. For healthy RAID levels 0, 1, 5 and 10, write survives_failure(raid) to report whether the array can tolerate a single disk failure.",
       "starter": {
         "html": "",
         "css": "",
@@ -511,7 +529,8 @@
       "says": {
         "def\\s+survives_failure\\s*\\([^)]*\\)\\s*:": "a function called survives_failure"
       },
-      "title": "A+: Storage — RAID health"
+      "title": "A+: Storage — RAID health",
+      "solution": "def survives_failure(raid):\n    return raid in {1, 5, 10}"
     },
     {
       "id": "aplus-storage-04-disk-format",
@@ -541,7 +560,8 @@
         "not": "not",
         "def\\s+needs_format\\s*\\([^)]*\\)\\s*:": "a function called needs_format"
       },
-      "title": "A+: Storage — Disk formatting"
+      "title": "A+: Storage — Disk formatting",
+      "solution": "def needs_format(volumes):\n    return [volume for volume in volumes if not volume.get(\"filesystem\")]"
     },
     {
       "id": "aplus-storage-05-bad-sectors",
@@ -569,14 +589,15 @@
         "if": "if",
         "def\\s+bad_blocks\\s*\\([^)]*\\)\\s*:": "a function called bad_blocks"
       },
-      "title": "A+: Storage — Bad sectors"
+      "title": "A+: Storage — Bad sectors",
+      "solution": "def bad_blocks(sectors):\n    return sum(1 for status in sectors if status == \"failed\")"
     },
     {
       "id": "aplus-storage-06-clone",
       "language": "python",
       "chapter": "Device support · Storage and memory",
       "xp": 20,
-      "brief": "Cloning copies the whole disk, while imaging copies the files. Write a function copy_method that takes a task and returns \"clone\" for a full disk copy and \"image\" for a file copy.",
+      "brief": "For this exercise, use the term clone for a direct full-disk copy and image for a file-based copy. Write copy_method(task) for the labels \"full disk\" and \"file copy\".",
       "starter": {
         "html": "",
         "css": "",
@@ -595,7 +616,8 @@
       "says": {
         "def\\s+copy_method\\s*\\([^)]*\\)\\s*:": "a function called copy_method"
       },
-      "title": "A+: Storage — Clone"
+      "title": "A+: Storage — Clone",
+      "solution": "def copy_method(task):\n    return {\"full disk\": \"clone\", \"file copy\": \"image\"}[task]"
     },
     {
       "id": "aplus-memory-01-ram-types",
@@ -621,7 +643,8 @@
         "DDR": "DDR",
         "def\\s+memory_generation\\s*\\([^)]*\\)\\s*:": "a function called memory_generation"
       },
-      "title": "A+: Memory — RAM types"
+      "title": "A+: Memory — RAM types",
+      "solution": "def memory_generation(name):\n    return int(name.upper().removeprefix(\"DDR\"))"
     },
     {
       "id": "aplus-memory-02-channel",
@@ -649,7 +672,8 @@
         "2": "2",
         "def\\s+channels\\s*\\([^)]*\\)\\s*:": "a function called channels"
       },
-      "title": "A+: Memory — Channels"
+      "title": "A+: Memory — Channels",
+      "solution": "def channels(slots_used):\n    return 2 if slots_used == 2 else 1"
     },
     {
       "id": "aplus-memory-03-virtual-memory",
@@ -675,7 +699,8 @@
         "/": "/",
         "def\\s+paging_ratio\\s*\\([^)]*\\)\\s*:": "a function called paging_ratio"
       },
-      "title": "A+: Memory — Virtual memory"
+      "title": "A+: Memory — Virtual memory",
+      "solution": "def paging_ratio(page_file, physical_memory):\n    return page_file / physical_memory"
     },
     {
       "id": "aplus-memory-04-memory-error",
@@ -703,7 +728,8 @@
         "for": "for",
         "def\\s+suspect_memory\\s*\\([^)]*\\)\\s*:": "a function called suspect_memory"
       },
-      "title": "A+: Memory — Memory error testing"
+      "title": "A+: Memory — Memory error testing",
+      "solution": "def suspect_memory(tests):\n    return any(result == \"failed\" for result in tests)"
     },
     {
       "id": "aplus-memory-05-cmos-battery",
@@ -731,7 +757,8 @@
         "for": "for",
         "def\\s+loses_settings\\s*\\([^)]*\\)\\s*:": "a function called loses_settings"
       },
-      "title": "A+: Memory — CMOS battery"
+      "title": "A+: Memory — CMOS battery",
+      "solution": "def loses_settings(symptoms):\n    return any(symptom in {\"date resets\", \"settings lost\"} for symptom in symptoms)"
     },
     {
       "id": "aplus-network-01-cabling",
@@ -757,7 +784,8 @@
       "says": {
         "def\\s+pin_order\\s*\\([^)]*\\)\\s*:": "a function called pin_order"
       },
-      "title": "A+: Networking — Cabling"
+      "title": "A+: Networking — Cabling",
+      "solution": "def pin_order(pin):\n    colors = {1: \"white-orange\", 2: \"orange\", 3: \"white-green\", 4: \"blue\", 5: \"white-blue\", 6: \"green\", 7: \"white-brown\", 8: \"brown\"}\n    return colors[pin]"
     },
     {
       "id": "aplus-network-02-loopback",
@@ -782,7 +810,8 @@
       "says": {
         "def\\s+is_loopback\\s*\\([^)]*\\)\\s*:": "a function called is_loopback"
       },
-      "title": "A+: Networking — Loopback"
+      "title": "A+: Networking — Loopback",
+      "solution": "def is_loopback(test):\n    return test.lower() == \"loopback\""
     },
     {
       "id": "aplus-network-03-ip-config",
@@ -808,14 +837,15 @@
         "{": "{",
         "def\\s+ip_config\\s*\\([^)]*\\)\\s*:": "a function called ip_config"
       },
-      "title": "A+: Networking — IP configuration"
+      "title": "A+: Networking — IP configuration",
+      "solution": "def ip_config(address, mask, gateway):\n    return {\"address\": address, \"mask\": mask, \"gateway\": gateway}"
     },
     {
       "id": "aplus-network-04-ping-test",
       "language": "python",
       "chapter": "Device support · Cabling and networking basics",
       "xp": 25,
-      "brief": "Pinging the loopback address tests the TCP/IP stack without touching the network. Write a function test_order that returns the addresses to test in order: the loopback, then the default gateway, then the outside address.",
+      "brief": "Write test_order(gateway, outside) to return a list with the IPv4 loopback address, the default gateway, and the outside test address in that order.",
       "starter": {
         "html": "",
         "css": "",
@@ -834,7 +864,8 @@
       "says": {
         "def\\s+test_order\\s*\\([^)]*\\)\\s*:": "a function called test_order"
       },
-      "title": "A+: Networking — Ping test"
+      "title": "A+: Networking — Ping test",
+      "solution": "def test_order(gateway, outside):\n    return [\"127.0.0.1\", gateway, outside]"
     },
     {
       "id": "aplus-network-05-dhcp-conflict",
@@ -862,14 +893,15 @@
         "len": "len",
         "def\\s+has_conflict\\s*\\([^)]*\\)\\s*:": "a function called has_conflict"
       },
-      "title": "A+: Networking — DHCP conflict"
+      "title": "A+: Networking — DHCP conflict",
+      "solution": "def has_conflict(addresses):\n    return len(set(addresses)) < len(addresses)"
     },
     {
       "id": "aplus-network-06-wifi-standard",
       "language": "python",
       "chapter": "Device support · Cabling and networking basics",
       "xp": 20,
-      "brief": "The 802.11 standards gave the bands their names: 802.11b and g use 2.4 GHz, 802.11a uses 5 GHz and 802.11n uses both. Write a function band_for that takes a standard and returns the band it uses.",
+      "brief": "Write band_for(standard) for \"802.11a\", \"802.11b\", \"802.11g\" and \"802.11n\". Return \"5\", \"2.4\", or \"2.4 or 5\" in GHz as text. Actual 802.11n radios may support only one band.",
       "starter": {
         "html": "",
         "css": "",
@@ -890,7 +922,8 @@
         "2.4": "2.4",
         "def\\s+band_for\\s*\\([^)]*\\)\\s*:": "a function called band_for"
       },
-      "title": "A+: Networking — Wi-Fi standards"
+      "title": "A+: Networking — Wi-Fi standards",
+      "solution": "def band_for(standard):\n    return {\"802.11a\": \"5\", \"802.11b\": \"2.4\", \"802.11g\": \"2.4\", \"802.11n\": \"2.4 or 5\"}[standard]"
     },
     {
       "id": "aplus-display-01-resolution",
@@ -916,7 +949,8 @@
         "*": "*",
         "def\\s+pixel_count\\s*\\([^)]*\\)\\s*:": "a function called pixel_count"
       },
-      "title": "A+: Displays — Resolution"
+      "title": "A+: Displays — Resolution",
+      "solution": "def pixel_count(width, height):\n    return width * height"
     },
     {
       "id": "aplus-display-02-blank-screen",
@@ -942,14 +976,15 @@
       "says": {
         "def\\s+test_display\\s*\\([^)]*\\)\\s*:": "a function called test_display"
       },
-      "title": "A+: Displays — Blank screen"
+      "title": "A+: Displays — Blank screen",
+      "solution": "def test_display():\n    return [\"check cable\", \"try external display\", \"power off before reseating graphics card\"]"
     },
     {
       "id": "aplus-display-03-backlight",
       "language": "python",
       "chapter": "Device support · Displays and printers",
       "xp": 25,
-      "brief": "A backlight fault shows a faint image where there should be a bright one. Write a function is_backlight that takes a symptom and returns True when the image is visible but dim.",
+      "brief": "Write is_backlight(symptom) to recognize the labels \"dim image\" and \"faint image\" as possible backlight problems.",
       "starter": {
         "html": "",
         "css": "",
@@ -970,14 +1005,15 @@
         "or": "or",
         "def\\s+is_backlight\\s*\\([^)]*\\)\\s*:": "a function called is_backlight"
       },
-      "title": "A+: Displays — Backlight"
+      "title": "A+: Displays — Backlight",
+      "solution": "def is_backlight(symptom):\n    return symptom.lower() == \"dim image\" or symptom.lower() == \"faint image\""
     },
     {
       "id": "aplus-printer-01-queue",
       "language": "python",
       "chapter": "Device support · Displays and printers",
       "xp": 20,
-      "brief": "A printer that does not print may have a stuck job in the queue. Write a function clear_queue that takes a list of jobs and returns the list with the stuck one removed.",
+      "brief": "In a simulated print queue, write clear_queue(jobs) to return a new list with items labeled \"stuck\" removed. Keep other jobs in their original order.",
       "starter": {
         "html": "",
         "css": "",
@@ -986,8 +1022,7 @@
       "mustContain": [
         "return",
         "for",
-        "if",
-        "append"
+        "if"
       ],
       "mustMatch": [
         "def\\s+clear_queue\\s*\\([^)]*\\)\\s*:"
@@ -999,7 +1034,8 @@
         "if": "if",
         "def\\s+clear_queue\\s*\\([^)]*\\)\\s*:": "a function called clear_queue"
       },
-      "title": "A+: Printers — Queue"
+      "title": "A+: Printers — Queue",
+      "solution": "def clear_queue(jobs):\n    remaining = []\n    for job in jobs:\n        if job != \"stuck\":\n            remaining.append(job)\n    return remaining"
     },
     {
       "id": "aplus-printer-02-toner",
@@ -1028,7 +1064,8 @@
         "or": "or",
         "def\\s+consumable\\s*\\([^)]*\\)\\s*:": "a function called consumable"
       },
-      "title": "A+: Printers — Toner"
+      "title": "A+: Printers — Toner",
+      "solution": "def consumable(printer_type, symptom):\n    if symptom != \"faint\" or printer_type not in {\"laser\", \"inkjet\"}:\n        return None\n    return \"toner\" if printer_type == \"laser\" else \"ink\""
     },
     {
       "id": "aplus-printer-03-network-print",
@@ -1054,7 +1091,8 @@
       "says": {
         "def\\s+print_diagnosis\\s*\\([^)]*\\)\\s*:": "a function called print_diagnosis"
       },
-      "title": "A+: Printers — Network printer"
+      "title": "A+: Printers — Network printer",
+      "solution": "def print_diagnosis(address_works, driver_installed):\n    if not address_works:\n        return \"address\"\n    if not driver_installed:\n        return \"driver\"\n    return \"ok\""
     },
     {
       "id": "aplus-mobile-01-battery-health",
@@ -1083,7 +1121,8 @@
         "*": "*",
         "def\\s+battery_health\\s*\\([^)]*\\)\\s*:": "a function called battery_health"
       },
-      "title": "A+: Mobile Devices — Battery health"
+      "title": "A+: Mobile Devices — Battery health",
+      "solution": "def battery_health(design_capacity, full_charge):\n    return round(full_charge / design_capacity * 100, 1)"
     },
     {
       "id": "aplus-mobile-02-airplane-mode",
@@ -1109,14 +1148,15 @@
         "all": "all",
         "def\\s+airplane_mode\\s*\\([^)]*\\)\\s*:": "a function called airplane_mode"
       },
-      "title": "A+: Mobile Devices — Airplane mode"
+      "title": "A+: Mobile Devices — Airplane mode",
+      "solution": "def airplane_mode(radios):\n    return all(state == \"off\" for state in radios)"
     },
     {
       "id": "aplus-mobile-03-laptop-battery",
       "language": "python",
       "chapter": "Device support · Mobile and laptops",
       "xp": 25,
-      "brief": "A laptop that will not charge may have a worn battery or a bad charger. Write a function charge_fault that takes the charger voltage and the battery voltage and returns the cause.",
+      "brief": "Write charge_fault(charger_voltage, battery_voltage) for a simulated diagnostic. Report \"charger\" for a non-positive charger reading, \"battery\" for a non-positive battery reading, and \"undetermined\" otherwise. These simplified rules are for practice data.",
       "starter": {
         "html": "",
         "css": "",
@@ -1135,14 +1175,15 @@
       "says": {
         "def\\s+charge_fault\\s*\\([^)]*\\)\\s*:": "a function called charge_fault"
       },
-      "title": "A+: Mobile Devices — Laptop battery"
+      "title": "A+: Mobile Devices — Laptop battery",
+      "solution": "def charge_fault(charger_voltage, battery_voltage):\n    if charger_voltage <= 0:\n        return \"charger\"\n    if battery_voltage <= 0:\n        return \"battery\"\n    return \"undetermined\""
     },
     {
       "id": "aplus-mobile-04-dock",
       "language": "python",
       "chapter": "Device support · Mobile and laptops",
       "xp": 20,
-      "brief": "A dock that does not bring the network up is usually a driver or a firmware fault. Write a function dock_fault that takes a list of checks and returns the first one that failed.",
+      "brief": "Write dock_fault(checks) for a list of (check name, passed) pairs. Return the first failed check name or None if they all pass.",
       "starter": {
         "html": "",
         "css": "",
@@ -1163,7 +1204,8 @@
         "if": "if",
         "def\\s+dock_fault\\s*\\([^)]*\\)\\s*:": "a function called dock_fault"
       },
-      "title": "A+: Mobile Devices — Dock"
+      "title": "A+: Mobile Devices — Dock",
+      "solution": "def dock_fault(checks):\n    for name, passed in checks:\n        if not passed:\n            return name\n    return None"
     },
     {
       "id": "aplus-workflow-01-question",
@@ -1189,14 +1231,15 @@
         "[": "[",
         "def\\s+first_questions\\s*\\([^)]*\\)\\s*:": "a function called first_questions"
       },
-      "title": "A+: Troubleshooting — Ask the right questions"
+      "title": "A+: Troubleshooting — Ask the right questions",
+      "solution": "def first_questions():\n    return [\"What did you expect?\", \"What actually happened?\", \"When did it start?\", \"What changed?\"]"
     },
     {
       "id": "aplus-workflow-02-backup-first",
       "language": "python",
       "chapter": "Device support · The diagnostic workflow",
       "xp": 20,
-      "brief": "Before replacing a drive, the data on it is copied off. Write a function backup_first that takes the steps and returns True when the backup comes before the replacement.",
+      "brief": "Write backup_first(steps) for a list of step names. Return True only when both \"backup\" and \"replace\" occur and the first backup comes before the first replacement.",
       "starter": {
         "html": "",
         "css": "",
@@ -1215,14 +1258,15 @@
       "says": {
         "def\\s+backup_first\\s*\\([^)]*\\)\\s*:": "a function called backup_first"
       },
-      "title": "A+: Troubleshooting — Back up first"
+      "title": "A+: Troubleshooting — Back up first",
+      "solution": "def backup_first(steps):\n    return \"backup\" in steps and \"replace\" in steps and steps.index(\"backup\") < steps.index(\"replace\")"
     },
     {
       "id": "aplus-workflow-03-reproduce",
       "language": "python",
       "chapter": "Device support · The diagnostic workflow",
       "xp": 25,
-      "brief": "A fault that cannot be reproduced is hard to fix. Write a function is_reproducible that takes a list of attempts and returns True when the fault appeared every time.",
+      "brief": "Write is_reproducible(attempts) for a list of Booleans indicating whether the fault appeared. Return True only when there was at least one attempt and every attempt reproduced the fault.",
       "starter": {
         "html": "",
         "css": "",
@@ -1230,8 +1274,7 @@
       },
       "mustContain": [
         "return",
-        "all",
-        "for"
+        "all"
       ],
       "mustMatch": [
         "def\\s+is_reproducible\\s*\\([^)]*\\)\\s*:"
@@ -1243,7 +1286,8 @@
         "for": "for",
         "def\\s+is_reproducible\\s*\\([^)]*\\)\\s*:": "a function called is_reproducible"
       },
-      "title": "A+: Troubleshooting — Reproduce the fault"
+      "title": "A+: Troubleshooting — Reproduce the fault",
+      "solution": "def is_reproducible(attempts):\n    return bool(attempts) and all(appeared for appeared in attempts)"
     },
     {
       "id": "aplus-workflow-04-escalate",
@@ -1271,7 +1315,8 @@
         "for": "for",
         "def\\s+should_escalate\\s*\\([^)]*\\)\\s*:": "a function called should_escalate"
       },
-      "title": "A+: Troubleshooting — Know when to escalate"
+      "title": "A+: Troubleshooting — Know when to escalate",
+      "solution": "def should_escalate(reasons):\n    return any(reason == \"out of scope\" for reason in reasons)"
     },
     {
       "id": "aplus-workflow-05-document",
@@ -1297,14 +1342,15 @@
         "{": "{",
         "def\\s+ticket\\s*\\([^)]*\\)\\s*:": "a function called ticket"
       },
-      "title": "A+: Troubleshooting — Document the work"
+      "title": "A+: Troubleshooting — Document the work",
+      "solution": "def ticket(fault, action):\n    return {\"fault\": fault, \"action\": action}"
     },
     {
       "id": "aplus-workflow-06-verify",
       "language": "python",
       "chapter": "Device support · The diagnostic workflow",
       "xp": 20,
-      "brief": "The job is not done until the fault is gone and the machine works. Write a function verified that takes the test results and returns True when every test passed.",
+      "brief": "Write verified(results) for a list of test results. Return True only when there was at least one result and every result is labeled \"passed\".",
       "starter": {
         "html": "",
         "css": "",
@@ -1312,8 +1358,7 @@
       },
       "mustContain": [
         "return",
-        "all",
-        "for"
+        "all"
       ],
       "mustMatch": [
         "def\\s+verified\\s*\\([^)]*\\)\\s*:"
@@ -1325,7 +1370,8 @@
         "for": "for",
         "def\\s+verified\\s*\\([^)]*\\)\\s*:": "a function called verified"
       },
-      "title": "A+: Troubleshooting — Verify the fix"
+      "title": "A+: Troubleshooting — Verify the fix",
+      "solution": "def verified(results):\n    return bool(results) and all(test == \"passed\" for test in results)"
     },
     {
       "id": "aplus-tools-01-capture-filter",
@@ -1351,7 +1397,8 @@
         "def\\s+capture_filter\\s*\\([^)]*\\)\\s*:": "a function called capture_filter",
         "host ": "host "
       },
-      "title": "A+: Tools on the Bench — Capture filters"
+      "title": "A+: Tools on the Bench — Capture filters",
+      "solution": "def capture_filter(address):\n    return f\"host {address}\""
     },
     {
       "id": "aplus-tools-02-arp-filter",
@@ -1421,7 +1468,8 @@
         "def\\s+arp_filter\\s*\\([^)]*\\)\\s*:": "a function called arp_filter",
         "arp": "arp"
       },
-      "title": "A+: Tools on the Bench — ARP filters"
+      "title": "A+: Tools on the Bench — ARP filters",
+      "solution": "def arp_filter():\n    return \"arp\""
     },
     {
       "id": "aplus-tools-03-dhcp-filter",
@@ -1492,7 +1540,8 @@
         "def\\s+dhcp_filter\\s*\\([^)]*\\)\\s*:": "a function called dhcp_filter",
         "dhcp": "dhcp"
       },
-      "title": "A+: Tools on the Bench — DHCP filters"
+      "title": "A+: Tools on the Bench — DHCP filters",
+      "solution": "def dhcp_filter():\n    return \"dhcp\""
     },
     {
       "id": "aplus-tools-04-dns-filter",
@@ -1562,7 +1611,8 @@
         "def\\s+dns_filter\\s*\\([^)]*\\)\\s*:": "a function called dns_filter",
         "dns": "dns"
       },
-      "title": "A+: Tools on the Bench — DNS filters"
+      "title": "A+: Tools on the Bench — DNS filters",
+      "solution": "def dns_filter():\n    return \"dns\""
     },
     {
       "id": "aplus-tools-05-self-assigned",
@@ -1633,7 +1683,8 @@
         "def\\s+is_self_assigned\\s*\\([^)]*\\)\\s*:": "a function called is_self_assigned",
         "169.254": "169.254"
       },
-      "title": "A+: Tools on the Bench — Self-assigned addresses"
+      "title": "A+: Tools on the Bench — Self-assigned addresses",
+      "solution": "def is_self_assigned(address):\n    return address.startswith(\"169.254.\")"
     },
     {
       "id": "aplus-tools-06-arp-no-reply",
@@ -1744,7 +1795,8 @@
         "def\\s+arp_is_unanswered\\s*\\([^)]*\\)\\s*:": "a function called arp_is_unanswered",
         "and": "and"
       },
-      "title": "A+: Tools on the Bench — An unanswered ARP"
+      "title": "A+: Tools on the Bench — An unanswered ARP",
+      "solution": "def arp_is_unanswered(requests, replies):\n    return requests > 0 and replies == 0"
     },
     {
       "id": "aplus-tools-07-ipconfig",
@@ -1826,14 +1878,15 @@
         "def\\s+ipconfig_command\\s*\\([^)]*\\)\\s*:": "a function called ipconfig_command",
         "ipconfig": "ipconfig"
       },
-      "title": "A+: Tools on the Bench — Reading ipconfig"
+      "title": "A+: Tools on the Bench — Reading ipconfig",
+      "solution": "def ipconfig_command():\n    return \"ipconfig /all\""
     },
     {
       "id": "aplus-tools-08-tracert",
       "language": "python",
       "chapter": "Device support · The tools on the bench",
       "xp": 20,
-      "brief": "A traceroute command shows every hop a packet takes. Write a function traceroute_command that returns the Windows command that shows the path to a host.",
+      "brief": "Write traceroute_command(host) to return a Windows tracert command for the given test host.",
       "starter": {
         "html": "",
         "css": "",
@@ -1928,7 +1981,8 @@
         "def\\s+traceroute_command\\s*\\([^)]*\\)\\s*:": "a function called traceroute_command",
         "tracert": "tracert"
       },
-      "title": "A+: Tools on the Bench — Reading a traceroute"
+      "title": "A+: Tools on the Bench — Reading a traceroute",
+      "solution": "def traceroute_command(host):\n    return f\"tracert {host}\""
     },
     {
       "id": "aplus-tools-09-cpu-z-memory",
@@ -2036,7 +2090,8 @@
         "82": ".",
         "def\\s+memory_channel\\s*\\([^)]*\\)\\s*:": "a function called memory_channel"
       },
-      "title": "A+: Tools on the Bench — Reading CPU-Z memory"
+      "title": "A+: Tools on the Bench — Reading CPU-Z memory",
+      "solution": "def memory_channel(display):\n    return {\"single\": 1, \"dual\": 2, \"1\": 1, \"2\": 2}[display.strip().lower()]"
     },
     {
       "id": "aplus-tools-10-temperature-rise",
@@ -2122,7 +2177,8 @@
         "def\\s+temperature_rise\\s*\\([^)]*\\)\\s*:": "a function called temperature_rise",
         "-": "-"
       },
-      "title": "A+: Tools on the Bench — Temperature rise under load"
+      "title": "A+: Tools on the Bench — Temperature rise under load",
+      "solution": "def temperature_rise(idle, load):\n    return load - idle"
     },
     {
       "id": "aplus-tools-11-bootable-usb",
@@ -2202,7 +2258,8 @@
         "def\\s+rescue_tools\\s*\\([^)]*\\)\\s*:": "a function called rescue_tools",
         "Memtest86": "Memtest86"
       },
-      "title": "A+: Tools on the Bench — What a rescue USB carries"
+      "title": "A+: Tools on the Bench — What a rescue USB carries",
+      "solution": "def rescue_tools():\n    return \"Memtest86\""
     },
     {
       "id": "aplus-tools-12-crystaldiskinfo",
@@ -2303,14 +2360,15 @@
         "def\\s+health_tool\\s*\\([^)]*\\)\\s*:": "a function called health_tool",
         "CrystalDiskInfo": "CrystalDiskInfo"
       },
-      "title": "A+: Tools on the Bench — Reading S.M.A.R.T. health"
+      "title": "A+: Tools on the Bench — Reading S.M.A.R.T. health",
+      "solution": "def health_tool():\n    return \"CrystalDiskInfo\""
     },
     {
       "id": "aplus-tools-13-multimeter-rails",
       "language": "python",
       "chapter": "Device support · The tools on the bench",
       "xp": 20,
-      "brief": "A power supply test means reading each rail. Write a function rail_reading that takes the 12 volt rail reading and returns True when it is within 10 percent of 12.",
+      "brief": "Write rail_reading(voltage) to check a simulated 12 V reading against a teaching range of 10.8 to 13.2 V inclusive. Use the manufacturer’s specifications for actual hardware.",
       "starter": {
         "html": "",
         "css": "",
@@ -2405,7 +2463,8 @@
         "10.8": "10.8",
         "13.2": "13.2"
       },
-      "title": "A+: Tools on the Bench — Reading PSU rails"
+      "title": "A+: Tools on the Bench — Reading PSU rails",
+      "solution": "def rail_reading(voltage):\n    return voltage >= 10.8 and voltage <= 13.2"
     },
     {
       "id": "aplus-tools-14-cable-tester",
@@ -2492,14 +2551,15 @@
         "def\\s+cable_is_good\\s*\\([^)]*\\)\\s*:": "a function called cable_is_good",
         "OK": "OK"
       },
-      "title": "A+: Tools on the Bench — Using a cable tester"
+      "title": "A+: Tools on the Bench — Using a cable tester",
+      "solution": "def cable_is_good(result):\n    return result.strip().upper() == \"OK\""
     },
     {
       "id": "aplus-tools-15-fact-not-guess",
       "language": "python",
       "chapter": "Device support · The tools on the bench",
       "xp": 20,
-      "brief": "The tools turn a guess into a fact. Write a function is_fact that takes a diagnosis as a string and returns True when it names a measurement rather than a part.",
+      "brief": "Write is_fact(diagnosis) for simulated ticket notes. A note counts as a measurement in this lab when it contains the word \"reads\" and at least one digit.",
       "starter": {
         "html": "",
         "css": "",
@@ -2507,7 +2567,6 @@
       },
       "mustContain": [
         "return",
-        "and",
         "reads"
       ],
       "mustMatch": [
@@ -2613,7 +2672,8 @@
         "and": "and",
         "reads": "reads"
       },
-      "title": "A+: Tools on the Bench — Fact, not guess"
+      "title": "A+: Tools on the Bench — Fact, not guess",
+      "solution": "def is_fact(diagnosis):\n    return \" reads \" in diagnosis.lower() and any(character.isdigit() for character in diagnosis)"
     },
     {
       "id": "aplus-memory-01-dimm-vs-sodimm",
@@ -2638,7 +2698,8 @@
       "says": {
         "def\\s+memory_form_factor\\s*\\([^)]*\\)\\s*:": "a function called memory_form_factor"
       },
-      "title": "A+: Memory — DIMM or SO-DIMM"
+      "title": "A+: Memory — DIMM or SO-DIMM",
+      "solution": "def memory_form_factor(device):\n    return {\"desktop\": \"DIMM\", \"laptop\": \"SO-DIMM\"}[device.lower()]"
     },
     {
       "id": "aplus-memory-02-ddr-generation-key",
@@ -2653,7 +2714,8 @@
       },
       "mustContain": [
         "return",
-        "and"
+        "board",
+        "module"
       ],
       "mustMatch": [
         "def\\s+fits_slot\\s*\\([^)]*\\)\\s*:"
@@ -2663,7 +2725,8 @@
       "says": {
         "def\\s+fits_slot\\s*\\([^)]*\\)\\s*:": "a function called fits_slot"
       },
-      "title": "A+: Memory — The DDR generation key"
+      "title": "A+: Memory — The DDR generation key",
+      "solution": "def fits_slot(board, module):\n    return bool(board) and board == module"
     },
     {
       "id": "aplus-memory-03-ecc-needs-support",
@@ -2688,7 +2751,8 @@
       "says": {
         "def\\s+ecc_supported\\s*\\([^)]*\\)\\s*:": "a function called ecc_supported"
       },
-      "title": "A+: Memory — ECC needs a board that supports it"
+      "title": "A+: Memory — ECC needs a board that supports it",
+      "solution": "def ecc_supported(support, module_type):\n    return support and module_type.upper() == \"ECC\""
     },
     {
       "id": "aplus-memory-04-channel-bandwidth",
@@ -2713,14 +2777,15 @@
       "says": {
         "def\\s+bandwidth\\s*\\([^)]*\\)\\s*:": "a function called bandwidth"
       },
-      "title": "A+: Memory — Channels and bandwidth"
+      "title": "A+: Memory — Channels and bandwidth",
+      "solution": "def bandwidth(channels, per_channel):\n    return channels * per_channel"
     },
     {
       "id": "aplus-memory-05-fill-the-pairs",
       "language": "python",
       "chapter": "Device support · Memory",
       "xp": 20,
-      "brief": "Dual channel needs both slots of a pair filled. Write a function `channels_in_use` that takes the number of populated slots and the number of slots per pair and returns the number of channels in use.",
+      "brief": "Use a simplified model of populated slot groups. Write channels_in_use(populated_slots, slots_per_pair) to return the number of complete groups using floor division.",
       "starter": {
         "html": "",
         "css": "",
@@ -2738,7 +2803,8 @@
       "says": {
         "def\\s+channels_in_use\\s*\\([^)]*\\)\\s*:": "a function called channels_in_use"
       },
-      "title": "A+: Memory — Filling the channel pairs"
+      "title": "A+: Memory — Filling the channel pairs",
+      "solution": "def channels_in_use(populated_slots, slots_per_pair):\n    return populated_slots // slots_per_pair"
     },
     {
       "id": "aplus-memory-06-memtest-error-is-fatal",
@@ -2763,7 +2829,8 @@
       "says": {
         "def\\s+memory_is_faulty\\s*\\([^)]*\\)\\s*:": "a function called memory_is_faulty"
       },
-      "title": "A+: Memory — A single Memtest86 error"
+      "title": "A+: Memory — A single Memtest86 error",
+      "solution": "def memory_is_faulty(errors):\n    return errors > 0"
     },
     {
       "id": "aplus-memory-07-memory-symptom",
@@ -2778,7 +2845,7 @@
       },
       "mustContain": [
         "return",
-        "or"
+        "symptom"
       ],
       "mustMatch": [
         "def\\s+is_memory_symptom\\s*\\([^)]*\\)\\s*:"
@@ -2788,7 +2855,8 @@
       "says": {
         "def\\s+is_memory_symptom\\s*\\([^)]*\\)\\s*:": "a function called is_memory_symptom"
       },
-      "title": "A+: Memory — The classic memory symptoms"
+      "title": "A+: Memory — The classic memory symptoms",
+      "solution": "def is_memory_symptom(symptom):\n    return symptom in {\"random restarts\", \"blue screens\", \"boot failures\", \"corrupted files\"}"
     },
     {
       "id": "aplus-memory-08-test-one-module",
@@ -2813,7 +2881,8 @@
       "says": {
         "def\\s+test_plan\\s*\\([^)]*\\)\\s*:": "a function called test_plan"
       },
-      "title": "A+: Memory — Test one module at a time"
+      "title": "A+: Memory — Test one module at a time",
+      "solution": "def test_plan(modules):\n    return min(modules, 1)"
     },
     {
       "id": "aplus-memory-09-mixed-speed",
@@ -2838,7 +2907,8 @@
       "says": {
         "def\\s+effective_speed\\s*\\([^)]*\\)\\s*:": "a function called effective_speed"
       },
-      "title": "A+: Memory — The slowest module wins"
+      "title": "A+: Memory — The slowest module wins",
+      "solution": "def effective_speed(speeds):\n    return min(speeds)"
     },
     {
       "id": "aplus-memory-10-mixed-capacity",
@@ -2863,14 +2933,15 @@
       "says": {
         "def\\s+usable_capacity\\s*\\([^)]*\\)\\s*:": "a function called usable_capacity"
       },
-      "title": "A+: Memory — The smaller capacity is used"
+      "title": "A+: Memory — The smaller capacity is used",
+      "solution": "def usable_capacity(capacities):\n    return min(capacities)"
     },
     {
       "id": "aplus-memory-11-mixed-brands-unstable",
       "language": "python",
       "chapter": "Device support · Memory",
       "xp": 20,
-      "brief": "Mixing brands and timings is a common source of instability that looks like a fault. Write a function `mixed_modules_unstable` that takes the brand list and returns True when more than one brand is present.",
+      "brief": "Write mixed_modules_unstable(brands) to flag a list with more than one distinct brand for manual compatibility review. Treat the result as a review flag.",
       "starter": {
         "html": "",
         "css": "",
@@ -2889,7 +2960,8 @@
       "says": {
         "def\\s+mixed_modules_unstable\\s*\\([^)]*\\)\\s*:": "a function called mixed_modules_unstable"
       },
-      "title": "A+: Memory — Mixed brands and instability"
+      "title": "A+: Memory — Mixed brands and instability",
+      "solution": "def mixed_modules_unstable(brands):\n    return len(set(brands)) > 1"
     },
     {
       "id": "aplus-memory-12-page-file-is-not-ram",
@@ -2914,14 +2986,15 @@
       "says": {
         "def\\s+is_page_file_substitute\\s*\\([^)]*\\)\\s*:": "a function called is_page_file_substitute"
       },
-      "title": "A+: Memory — The page file is not RAM"
+      "title": "A+: Memory — The page file is not RAM",
+      "solution": "def is_page_file_substitute(page_file_size):\n    return False"
     },
     {
       "id": "aplus-memory-13-page-file-on-fast-disk",
       "language": "python",
       "chapter": "Device support · Memory",
       "xp": 20,
-      "brief": "A large page file on a fast SSD is reasonable. Write a function `page_file_recommendation` that takes the page file size and the disk type and returns the recommended page file size, which is the same size on an SSD and zero on a slow disk.",
+      "brief": "For this simplified lab scenario, write page_file_recommendation(size, disk_type) to use the requested size on an SSD or zero on a slow disk. Use OS guidance for real page file settings.",
       "starter": {
         "html": "",
         "css": "",
@@ -2939,7 +3012,8 @@
       "says": {
         "def\\s+page_file_recommendation\\s*\\([^)]*\\)\\s*:": "a function called page_file_recommendation"
       },
-      "title": "A+: Memory — A page file on an SSD"
+      "title": "A+: Memory — A page file on an SSD",
+      "solution": "def page_file_recommendation(size, disk_type):\n    return size if disk_type.upper() == \"SSD\" else 0"
     },
     {
       "id": "aplus-memory-14-capacity-above-installed",
@@ -2964,14 +3038,15 @@
       "says": {
         "def\\s+usable_above\\s*\\([^)]*\\)\\s*:": "a function called usable_above"
       },
-      "title": "A+: Memory — Only the fitted memory counts"
+      "title": "A+: Memory — Only the fitted memory counts",
+      "solution": "def usable_above(installed, workload):\n    return min(installed, workload)"
     },
     {
       "id": "aplus-memory-15-rank-does-not-change-size",
       "language": "python",
       "chapter": "Device support · Memory",
       "xp": 20,
-      "brief": "The rank changes which boards accept a module but not the physical size of the slot. Write a function `rank_changes_fit` that takes the rank and returns True when the rank affects which board accepts the module.",
+      "brief": "Rank can affect motherboard compatibility without changing a memory module’s physical form. Write rank_changes_fit(rank) to return True to indicate that the rank should be checked for any module.",
       "starter": {
         "html": "",
         "css": "",
@@ -2989,7 +3064,8 @@
       "says": {
         "def\\s+rank_changes_fit\\s*\\([^)]*\\)\\s*:": "a function called rank_changes_fit"
       },
-      "title": "A+: Memory — What the rank changes"
+      "title": "A+: Memory — What the rank changes",
+      "solution": "def rank_changes_fit(rank):\n    return True"
     }
   ]
 }

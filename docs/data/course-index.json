@@ -4862,7 +4862,7 @@
           "id": "ccna-layers-03-encapsulation",
           "title": "CCNA: Network Layers — Encapsulation",
           "chapter": "Networking · The protocol stack",
-          "brief": "As data travels down the stack it is encapsulated: each layer adds its own header. Write a function called encapsulate that takes a payload and returns the payload with a header in front of it.",
+          "brief": "Write encapsulate(payload) to return a text payload with the example header \"HDR:\" prepended.",
           "origin": "Original for this site, topic list from the CCNA 200-301 network fundamentals",
           "source": "ccna#encapsulation",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-layers-03-encapsulation"
@@ -4871,7 +4871,7 @@
           "id": "ccna-layers-04-port-vs-socket",
           "title": "CCNA: Network Layers — Port vs socket",
           "chapter": "Networking · The protocol stack",
-          "brief": "A socket is a protocol, an IP address and a port together. Write a function socket_name that takes a protocol, an address and a port and returns them joined by a colon.",
+          "brief": "A socket endpoint includes an address and port and is used with a transport protocol. Write socket_name(protocol, address, port) for an IPv4 endpoint, joining those three values with colons.",
           "origin": "Original for this site, topic list from the CCNA 200-301 network fundamentals",
           "source": "ccna#sockets",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-layers-04-port-vs-socket"
@@ -4880,7 +4880,7 @@
           "id": "ccna-ip-01-classful",
           "title": "CCNA: IP Addressing — Classful addresses",
           "chapter": "Networking · IP addressing",
-          "brief": "A classful IPv4 address is split into four octets. Write a function octets that takes a dotted address as a string and returns the four octets as numbers.",
+          "brief": "An IPv4 address has four octets. Write octets(address) to return the four octets of a valid dotted IPv4 address as integers.",
           "origin": "Original for this site, topic list from the CCNA 200-301 IP addressing",
           "source": "ccna#ipv4",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-ip-01-classful"
@@ -4907,7 +4907,7 @@
           "id": "ccna-ip-04-usable-hosts",
           "title": "CCNA: IP Addressing — Usable hosts",
           "chapter": "Networking · IP addressing",
-          "brief": "A subnet of 2 raised to the power of the host bits holds that many addresses, and two of them are reserved. Write a function usable_hosts that takes a prefix length and returns the number of usable host addresses.",
+          "brief": "Write usable_hosts(prefix) for IPv4. Exclude the network and broadcast addresses for prefixes from 0 to 30. A /31 point-to-point subnet has two usable addresses and a /32 host route has one.",
           "origin": "Original for this site, topic list from the CCNA 200-301 IP addressing",
           "source": "ccna#subnetting",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-ip-04-usable-hosts"
@@ -4925,7 +4925,7 @@
           "id": "ccna-ip-06-divide",
           "title": "CCNA: IP Addressing — Borrowing bits for subnets",
           "chapter": "Networking · IP addressing",
-          "brief": "To split a network into equal subnets, borrow enough bits for the number of subnets you want, and the rest stay as host bits. Write a function prefix_for that takes the current prefix and the number of subnets wanted, and returns the new prefix length.",
+          "brief": "Write prefix_for(prefix, subnets) to return the smallest new prefix length that provides at least the requested number of equally sized IPv4 subnets. Reject impossible requests.",
           "origin": "Original for this site, topic list from the CCNA 200-301 IP addressing",
           "source": "ccna#subnetting",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-ip-06-divide"
@@ -4952,7 +4952,7 @@
           "id": "ccna-ip-09-public-private",
           "title": "CCNA: IP Addressing — Public and private addresses",
           "chapter": "Networking · IP addressing",
-          "brief": "A public address can be routed on the internet. Write a function is_public that takes a dotted address and returns True when it is not in any of the private or special ranges.",
+          "brief": "Write is_public(address) to identify globally scoped IPv4 unicast addresses. Exclude multicast, private, link-local, and shared address space.",
           "origin": "Original for this site, topic list from the CCNA 200-301 IP addressing",
           "source": "ccna#public-addresses",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-ip-09-public-private"
@@ -4961,7 +4961,7 @@
           "id": "ccna-ip-10-ipv6-short",
           "title": "CCNA: IP Addressing — The eight groups of an IPv6 address",
           "chapter": "Networking · IP addressing",
-          "brief": "An IPv6 address has eight groups of sixteen bits. Write a function groups that takes an IPv6 address and returns its eight groups.",
+          "brief": "Write groups(address) to return eight lowercase four-digit hexadecimal groups from an IPv6 address, expanding any compressed groups.",
           "origin": "Original for this site, topic list from the CCNA 200-301 IP addressing",
           "source": "ccna#ipv6",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-ip-10-ipv6-short"
@@ -4970,7 +4970,7 @@
           "id": "ccna-routing-01-longest-prefix",
           "title": "CCNA: Routing — Longest prefix match",
           "chapter": "Networking · Routing",
-          "brief": "A router sends a packet to the route with the longest prefix match, because that route is the most specific. Write a function best_route that takes a list of routes as pairs of prefix and next hop, and returns the next hop with the longest prefix.",
+          "brief": "Write best_route(routes, destination) for IPv4. Each route is a pair of CIDR prefix and next hop. Return the next hop for the longest matching prefix or None if no route matches.",
           "origin": "Original for this site, topic list from the CCNA 200-301 routing",
           "source": "ccna#longest-prefix-match",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-routing-01-longest-prefix"
@@ -5015,7 +5015,7 @@
           "id": "ccna-routing-06-neighbor-state",
           "title": "CCNA: Routing — Neighbor state",
           "chapter": "Networking · Routing",
-          "brief": "Two OSPF routers only exchange routes once they reach the FULL neighbour state, which needs the exchange of hello, database description, link state request and link state update packets. Write a function states_needed that returns the four packet names in order.",
+          "brief": "During OSPF adjacency formation, routers exchange several packet types. Write states_needed() to return the names of these four types in the order introduced in this lesson: Hello, Database Description, Link State Request, and Link State Update.",
           "origin": "Original for this site, topic list from the CCNA 200-301 routing",
           "source": "ccna#ospf-neighbors",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-routing-06-neighbor-state"
@@ -5024,7 +5024,7 @@
           "id": "ccna-routing-07-bgp-as",
           "title": "CCNA: Routing — BGP ASN",
           "chapter": "Networking · Routing",
-          "brief": "BGP exchanges routes between autonomous systems, and it uses the ASN as its neighbour identifier. Write a function bgp_peer that takes a local ASN and a peer ASN and returns a dictionary describing the session.",
+          "brief": "Write bgp_peer(local_asn, peer_asn) to return the two AS numbers and a session type. Equal AS numbers indicate iBGP, and different numbers indicate eBGP.",
           "origin": "Original for this site, topic list from the CCNA 200-301 routing",
           "source": "ccna#bgp",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-routing-07-bgp-as"
@@ -5042,7 +5042,7 @@
           "id": "ccna-routing-09-metric",
           "title": "CCNA: Routing — OSPF cost",
           "chapter": "Networking · Routing",
-          "brief": "OSPF costs are based on bandwidth, and a cost of 100 Mbps or more is the reference bandwidth. Write a function ospf_cost that takes a link bandwidth in Mbps and returns the cost, using 100 as the reference and rounding down.",
+          "brief": "Write ospf_cost(mbps) using a reference bandwidth of 100 Mbps. Divide by the positive link bandwidth and round down, with a minimum cost of 1.",
           "origin": "Original for this site, topic list from the CCNA 200-301 routing",
           "source": "ccna#ospf-cost",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-routing-09-metric"
@@ -5051,7 +5051,7 @@
           "id": "ccna-routing-10-forwarding-table",
           "title": "CCNA: Routing — Forwarding table",
           "chapter": "Networking · Routing",
-          "brief": "A forwarding table maps a destination network to an outgoing interface and a next hop. Write a function lookup that takes the table and a destination address, and returns the entry that matches, or None when nothing matches.",
+          "brief": "Write lookup(table, destination) to return the longest matching entry from a list of routing dictionaries. Each dictionary includes an IPv4 CIDR string under \"prefix\". Return None if no entry matches.",
           "origin": "Original for this site, topic list from the CCNA 200-301 routing",
           "source": "ccna#forwarding-table",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-routing-10-forwarding-table"
@@ -5087,7 +5087,7 @@
           "id": "ccna-switching-04-stp-root",
           "title": "CCNA: Switching — Blocking ports in STP",
           "chapter": "Networking · Switching",
-          "brief": "Spanning Tree Protocol blocks loops by choosing one bridge as the root and putting the rest of the ports into a blocking state. Write a function is_blocked that takes a port state and returns True when it is blocking or disabled.",
+          "brief": "Spanning Tree Protocol elects a root bridge and blocks redundant paths. Write is_blocked(state) to return True for the simplified port states \"blocking\" and \"disabled\".",
           "origin": "Original for this site, topic list from the CCNA 200-301 switching",
           "source": "ccna#spanning-tree",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-switching-04-stp-root"
@@ -5105,7 +5105,7 @@
           "id": "ccna-switching-06-etherchannel",
           "title": "CCNA: Switching — EtherChannel",
           "chapter": "Networking · Switching",
-          "brief": "Link aggregation bundles several physical links into one logical link. Write a function bundle_ports that takes a list of port names and returns the bundle name and the number of ports in it.",
+          "brief": "Write bundle_ports(ports) to return a pair of the bundle name \"port-channel1\" and the number of listed interfaces.",
           "origin": "Original for this site, topic list from the CCNA 200-301 switching",
           "source": "ccna#etherchannel",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-switching-06-etherchannel"
@@ -5114,7 +5114,7 @@
           "id": "ccna-switching-07-mac-table",
           "title": "CCNA: Switching — MAC table",
           "chapter": "Networking · Switching",
-          "brief": "A switch forwards by MAC address using a table it learns from the source addresses of the frames it sees. Write a function learn that takes the table and a frame, and returns the table with the source address added.",
+          "brief": "Write learn(table, frame) to return a copy of a MAC-to-port dictionary updated with frame[\"source\"] on frame[\"port\"].",
           "origin": "Original for this site, topic list from the CCNA 200-301 switching",
           "source": "ccna#mac-address-table",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-switching-07-mac-table"
@@ -5123,7 +5123,7 @@
           "id": "ccna-switching-08-arp-table",
           "title": "CCNA: Switching — ARP table",
           "chapter": "Networking · Switching",
-          "brief": "ARP resolves an IP address to a MAC address. Write a function resolve that takes the ARP table and an IP address, and returns the matching MAC address or None.",
+          "brief": "Write resolve(table, address) for a sequence of IP and MAC pairs. Return the matching MAC address or None.",
           "origin": "Original for this site, topic list from the CCNA 200-301 switching",
           "source": "ccna#arp",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-switching-08-arp-table"
@@ -5141,7 +5141,7 @@
           "id": "ccna-switching-10-stp-convergence",
           "title": "CCNA: Switching — STP convergence",
           "chapter": "Networking · Switching",
-          "brief": "When the root bridge fails, the switches elect a new one and reconverge. Write a function reconverge that takes the number of switches and the time each one takes to reconverge, and returns the total time.",
+          "brief": "For a simplified sequential model, write reconverge(switches, seconds) to calculate the total time when each switch takes the same time and they finish one after another. Real network convergence need not be sequential.",
           "origin": "Original for this site, topic list from the CCNA 200-301 switching",
           "source": "ccna#spanning-tree",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-switching-10-stp-convergence"
@@ -5186,7 +5186,7 @@
           "id": "ccna-services-05-nat-table",
           "title": "CCNA: Network Services — NAT table",
           "chapter": "Networking · Network services",
-          "brief": "A NAT table maps an inside local address to the outside address it was translated to. Write a function nat_lookup that takes the table and an inside address and returns the outside address.",
+          "brief": "Write nat_lookup(table, inside) for a sequence of inside and outside IP pairs. Return the translated address or None if it is absent.",
           "origin": "Original for this site, topic list from the CCNA 200-301 network services",
           "source": "ccna#nat",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-services-05-nat-table"
@@ -5195,7 +5195,7 @@
           "id": "ccna-services-06-port-forwarding",
           "title": "CCNA: Network Services — Port forwarding",
           "chapter": "Networking · Network services",
-          "brief": "Port forwarding sends traffic that arrives on a public port to a host and port inside the network. Write a function forward that takes the rules and an incoming port, and returns the inside host and port or None.",
+          "brief": "Write forward(rules, incoming_port) for a list of (external port, inside host, inside port) tuples. Return a pair of inside host and port for the first matching rule, or None.",
           "origin": "Original for this site, topic list from the CCNA 200-301 network services",
           "source": "ccna#port-forwarding",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-services-06-port-forwarding"
@@ -5231,7 +5231,7 @@
           "id": "ccna-services-10-load-balancer",
           "title": "CCNA: Network Services — Load balancer",
           "chapter": "Networking · Network services",
-          "brief": "A load balancer spreads requests across a pool of servers. Write a function next_server that takes a list of servers and a request counter and returns the server that should take the next request, using round robin.",
+          "brief": "Write next_server(servers, request_number) to choose the server for a zero-based request number using round robin. Return None if the server list is empty.",
           "origin": "Original for this site, topic list from the CCNA 200-301 network services",
           "source": "ccna#load-balancing",
           "url": "https://imon.com.bd/networking.html?exercise=ccna-services-10-load-balancer"
@@ -6546,7 +6546,7 @@
           "id": "aplus-boot-04-uefi-secure",
           "title": "A+: Boot and Firmware — UEFI secure",
           "chapter": "Device support · Booting and firmware",
-          "brief": "Secure Boot only loads software that is signed by a trusted authority. Write a function secure_boot_allows that takes a signature status and returns True when the image may load.",
+          "brief": "Secure Boot relies on trusted signatures. Write secure_boot_allows(signature). In this model, return True only for the status \"trusted signed\".",
           "origin": "Original for this site, topic list from the CompTIA A+ objectives",
           "source": "aplus#secure-boot",
           "url": "https://imon.com.bd/support.html?exercise=aplus-boot-04-uefi-secure"
@@ -6555,7 +6555,7 @@
           "id": "aplus-boot-05-no-post",
           "title": "A+: Boot and Firmware — No POST found",
           "chapter": "Device support · Booting and firmware",
-          "brief": "No display at all suggests the fault is before the graphics driver loads. Write a function fault_stage that takes a list of symptoms and returns \"power\", \"post\" or \"os\".",
+          "brief": "Model a simple diagnosis with fault_stage(symptoms). Return \"power\" for \"no power\", \"post\" for \"no POST\", or \"os\" otherwise. Treat power as the first check.",
           "origin": "Original for this site, topic list from the CompTIA A+ objectives",
           "source": "aplus#boot-failure",
           "url": "https://imon.com.bd/support.html?exercise=aplus-boot-05-no-post"
@@ -6564,7 +6564,7 @@
           "id": "aplus-boot-06-firmware-update",
           "title": "A+: Boot and Firmware — Firmware update",
           "chapter": "Device support · Booting and firmware",
-          "brief": "A firmware update must not be interrupted by a power cut. Write a function safe_to_update that takes a battery percentage and an AC connected flag and returns True when it is safe.",
+          "brief": "For this lab, assume the vendor requires AC connected and at least 50 percent battery. Write safe_to_update(battery, connected) for those conditions.",
           "origin": "Original for this site, topic list from the CompTIA A+ objectives",
           "source": "aplus#firmware-update",
           "url": "https://imon.com.bd/support.html?exercise=aplus-boot-06-firmware-update"
@@ -6600,7 +6600,7 @@
           "id": "aplus-power-04-fan",
           "title": "A+: Power Supply — Fan",
           "chapter": "Device support · Power and cooling",
-          "brief": "A fan that runs constantly or not at all is usually a sensor fault rather than a motor fault. Write a function fan_fault that takes the temperature and the fan speed and returns \"sensor\", \"fan\" or \"ok\".",
+          "brief": "Write fan_fault(temperature, fan_speed) for a simulated monitor. Return \"sensor\" if a temperature reading is missing, \"fan\" if the temperature is at least 80 C and the fan speed is zero, and \"ok\" otherwise.",
           "origin": "Original for this site, topic list from the CompTIA A+ objectives",
           "source": "aplus#cooling",
           "url": "https://imon.com.bd/support.html?exercise=aplus-power-04-fan"
@@ -6645,7 +6645,7 @@
           "id": "aplus-storage-03-raid-health",
           "title": "A+: Storage — RAID health",
           "chapter": "Device support · Storage and memory",
-          "brief": "RAID 5 keeps working with one failed disk, but RAID 0 and RAID 1 with a failed disk lose data. Write a function survives_failure that takes a RAID level and returns True when it can survive one disk failing.",
+          "brief": "RAID 1 mirrors and RAID 5 uses parity. For healthy RAID levels 0, 1, 5 and 10, write survives_failure(raid) to report whether the array can tolerate a single disk failure.",
           "origin": "Original for this site, topic list from the CompTIA A+ objectives",
           "source": "aplus#raid",
           "url": "https://imon.com.bd/support.html?exercise=aplus-storage-03-raid-health"
@@ -6672,7 +6672,7 @@
           "id": "aplus-storage-06-clone",
           "title": "A+: Storage — Clone",
           "chapter": "Device support · Storage and memory",
-          "brief": "Cloning copies the whole disk, while imaging copies the files. Write a function copy_method that takes a task and returns \"clone\" for a full disk copy and \"image\" for a file copy.",
+          "brief": "For this exercise, use the term clone for a direct full-disk copy and image for a file-based copy. Write copy_method(task) for the labels \"full disk\" and \"file copy\".",
           "origin": "Original for this site, topic list from the CompTIA A+ objectives",
           "source": "aplus#cloning",
           "url": "https://imon.com.bd/support.html?exercise=aplus-storage-06-clone"
@@ -6753,7 +6753,7 @@
           "id": "aplus-network-04-ping-test",
           "title": "A+: Networking — Ping test",
           "chapter": "Device support · Cabling and networking basics",
-          "brief": "Pinging the loopback address tests the TCP/IP stack without touching the network. Write a function test_order that returns the addresses to test in order: the loopback, then the default gateway, then the outside address.",
+          "brief": "Write test_order(gateway, outside) to return a list with the IPv4 loopback address, the default gateway, and the outside test address in that order.",
           "origin": "Original for this site, topic list from the CompTIA A+ objectives",
           "source": "aplus#testing-network",
           "url": "https://imon.com.bd/support.html?exercise=aplus-network-04-ping-test"
@@ -6771,7 +6771,7 @@
           "id": "aplus-network-06-wifi-standard",
           "title": "A+: Networking — Wi-Fi standards",
           "chapter": "Device support · Cabling and networking basics",
-          "brief": "The 802.11 standards gave the bands their names: 802.11b and g use 2.4 GHz, 802.11a uses 5 GHz and 802.11n uses both. Write a function band_for that takes a standard and returns the band it uses.",
+          "brief": "Write band_for(standard) for \"802.11a\", \"802.11b\", \"802.11g\" and \"802.11n\". Return \"5\", \"2.4\", or \"2.4 or 5\" in GHz as text. Actual 802.11n radios may support only one band.",
           "origin": "Original for this site, topic list from the CompTIA A+ objectives",
           "source": "aplus#wireless",
           "url": "https://imon.com.bd/support.html?exercise=aplus-network-06-wifi-standard"
@@ -6798,7 +6798,7 @@
           "id": "aplus-display-03-backlight",
           "title": "A+: Displays — Backlight",
           "chapter": "Device support · Displays and printers",
-          "brief": "A backlight fault shows a faint image where there should be a bright one. Write a function is_backlight that takes a symptom and returns True when the image is visible but dim.",
+          "brief": "Write is_backlight(symptom) to recognize the labels \"dim image\" and \"faint image\" as possible backlight problems.",
           "origin": "Original for this site, topic list from the CompTIA A+ objectives",
           "source": "aplus#display",
           "url": "https://imon.com.bd/support.html?exercise=aplus-display-03-backlight"
@@ -6807,7 +6807,7 @@
           "id": "aplus-printer-01-queue",
           "title": "A+: Printers — Queue",
           "chapter": "Device support · Displays and printers",
-          "brief": "A printer that does not print may have a stuck job in the queue. Write a function clear_queue that takes a list of jobs and returns the list with the stuck one removed.",
+          "brief": "In a simulated print queue, write clear_queue(jobs) to return a new list with items labeled \"stuck\" removed. Keep other jobs in their original order.",
           "origin": "Original for this site, topic list from the CompTIA A+ objectives",
           "source": "aplus#printing",
           "url": "https://imon.com.bd/support.html?exercise=aplus-printer-01-queue"
@@ -6852,7 +6852,7 @@
           "id": "aplus-mobile-03-laptop-battery",
           "title": "A+: Mobile Devices — Laptop battery",
           "chapter": "Device support · Mobile and laptops",
-          "brief": "A laptop that will not charge may have a worn battery or a bad charger. Write a function charge_fault that takes the charger voltage and the battery voltage and returns the cause.",
+          "brief": "Write charge_fault(charger_voltage, battery_voltage) for a simulated diagnostic. Report \"charger\" for a non-positive charger reading, \"battery\" for a non-positive battery reading, and \"undetermined\" otherwise. These simplified rules are for practice data.",
           "origin": "Original for this site, topic list from the CompTIA A+ objectives",
           "source": "aplus#laptop",
           "url": "https://imon.com.bd/support.html?exercise=aplus-mobile-03-laptop-battery"
@@ -6861,7 +6861,7 @@
           "id": "aplus-mobile-04-dock",
           "title": "A+: Mobile Devices — Dock",
           "chapter": "Device support · Mobile and laptops",
-          "brief": "A dock that does not bring the network up is usually a driver or a firmware fault. Write a function dock_fault that takes a list of checks and returns the first one that failed.",
+          "brief": "Write dock_fault(checks) for a list of (check name, passed) pairs. Return the first failed check name or None if they all pass.",
           "origin": "Original for this site, topic list from the CompTIA A+ objectives",
           "source": "aplus#laptop",
           "url": "https://imon.com.bd/support.html?exercise=aplus-mobile-04-dock"
@@ -6879,7 +6879,7 @@
           "id": "aplus-workflow-02-backup-first",
           "title": "A+: Troubleshooting — Back up first",
           "chapter": "Device support · The diagnostic workflow",
-          "brief": "Before replacing a drive, the data on it is copied off. Write a function backup_first that takes the steps and returns True when the backup comes before the replacement.",
+          "brief": "Write backup_first(steps) for a list of step names. Return True only when both \"backup\" and \"replace\" occur and the first backup comes before the first replacement.",
           "origin": "Original for this site, topic list from the CompTIA A+ objectives",
           "source": "aplus#troubleshooting-process",
           "url": "https://imon.com.bd/support.html?exercise=aplus-workflow-02-backup-first"
@@ -6888,7 +6888,7 @@
           "id": "aplus-workflow-03-reproduce",
           "title": "A+: Troubleshooting — Reproduce the fault",
           "chapter": "Device support · The diagnostic workflow",
-          "brief": "A fault that cannot be reproduced is hard to fix. Write a function is_reproducible that takes a list of attempts and returns True when the fault appeared every time.",
+          "brief": "Write is_reproducible(attempts) for a list of Booleans indicating whether the fault appeared. Return True only when there was at least one attempt and every attempt reproduced the fault.",
           "origin": "Original for this site, topic list from the CompTIA A+ objectives",
           "source": "aplus#troubleshooting-process",
           "url": "https://imon.com.bd/support.html?exercise=aplus-workflow-03-reproduce"
@@ -6915,7 +6915,7 @@
           "id": "aplus-workflow-06-verify",
           "title": "A+: Troubleshooting — Verify the fix",
           "chapter": "Device support · The diagnostic workflow",
-          "brief": "The job is not done until the fault is gone and the machine works. Write a function verified that takes the test results and returns True when every test passed.",
+          "brief": "Write verified(results) for a list of test results. Return True only when there was at least one result and every result is labeled \"passed\".",
           "origin": "Original for this site, topic list from the CompTIA A+ objectives",
           "source": "aplus#verification",
           "url": "https://imon.com.bd/support.html?exercise=aplus-workflow-06-verify"
@@ -6987,7 +6987,7 @@
           "id": "aplus-tools-08-tracert",
           "title": "A+: Tools on the Bench — Reading a traceroute",
           "chapter": "Device support · The tools on the bench",
-          "brief": "A traceroute command shows every hop a packet takes. Write a function traceroute_command that returns the Windows command that shows the path to a host.",
+          "brief": "Write traceroute_command(host) to return a Windows tracert command for the given test host.",
           "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
           "source": "aplus#tools",
           "url": "https://imon.com.bd/support.html?exercise=aplus-tools-08-tracert"
@@ -7032,7 +7032,7 @@
           "id": "aplus-tools-13-multimeter-rails",
           "title": "A+: Tools on the Bench — Reading PSU rails",
           "chapter": "Device support · The tools on the bench",
-          "brief": "A power supply test means reading each rail. Write a function rail_reading that takes the 12 volt rail reading and returns True when it is within 10 percent of 12.",
+          "brief": "Write rail_reading(voltage) to check a simulated 12 V reading against a teaching range of 10.8 to 13.2 V inclusive. Use the manufacturer’s specifications for actual hardware.",
           "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
           "source": "aplus#tools",
           "url": "https://imon.com.bd/support.html?exercise=aplus-tools-13-multimeter-rails"
@@ -7050,7 +7050,7 @@
           "id": "aplus-tools-15-fact-not-guess",
           "title": "A+: Tools on the Bench — Fact, not guess",
           "chapter": "Device support · The tools on the bench",
-          "brief": "The tools turn a guess into a fact. Write a function is_fact that takes a diagnosis as a string and returns True when it names a measurement rather than a part.",
+          "brief": "Write is_fact(diagnosis) for simulated ticket notes. A note counts as a measurement in this lab when it contains the word \"reads\" and at least one digit.",
           "origin": "Original for this site, topic list from the CompTIA A+ tools and networking objectives",
           "source": "aplus#tools",
           "url": "https://imon.com.bd/support.html?exercise=aplus-tools-15-fact-not-guess"
@@ -7095,7 +7095,7 @@
           "id": "aplus-memory-05-fill-the-pairs",
           "title": "A+: Memory — Filling the channel pairs",
           "chapter": "Device support · Memory",
-          "brief": "Dual channel needs both slots of a pair filled. Write a function `channels_in_use` that takes the number of populated slots and the number of slots per pair and returns the number of channels in use.",
+          "brief": "Use a simplified model of populated slot groups. Write channels_in_use(populated_slots, slots_per_pair) to return the number of complete groups using floor division.",
           "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
           "source": "aplus#memory",
           "url": "https://imon.com.bd/support.html?exercise=aplus-memory-05-fill-the-pairs"
@@ -7149,7 +7149,7 @@
           "id": "aplus-memory-11-mixed-brands-unstable",
           "title": "A+: Memory — Mixed brands and instability",
           "chapter": "Device support · Memory",
-          "brief": "Mixing brands and timings is a common source of instability that looks like a fault. Write a function `mixed_modules_unstable` that takes the brand list and returns True when more than one brand is present.",
+          "brief": "Write mixed_modules_unstable(brands) to flag a list with more than one distinct brand for manual compatibility review. Treat the result as a review flag.",
           "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
           "source": "aplus#memory",
           "url": "https://imon.com.bd/support.html?exercise=aplus-memory-11-mixed-brands-unstable"
@@ -7167,7 +7167,7 @@
           "id": "aplus-memory-13-page-file-on-fast-disk",
           "title": "A+: Memory — A page file on an SSD",
           "chapter": "Device support · Memory",
-          "brief": "A large page file on a fast SSD is reasonable. Write a function `page_file_recommendation` that takes the page file size and the disk type and returns the recommended page file size, which is the same size on an SSD and zero on a slow disk.",
+          "brief": "For this simplified lab scenario, write page_file_recommendation(size, disk_type) to use the requested size on an SSD or zero on a slow disk. Use OS guidance for real page file settings.",
           "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
           "source": "aplus#memory",
           "url": "https://imon.com.bd/support.html?exercise=aplus-memory-13-page-file-on-fast-disk"
@@ -7185,7 +7185,7 @@
           "id": "aplus-memory-15-rank-does-not-change-size",
           "title": "A+: Memory — What the rank changes",
           "chapter": "Device support · Memory",
-          "brief": "The rank changes which boards accept a module but not the physical size of the slot. Write a function `rank_changes_fit` that takes the rank and returns True when the rank affects which board accepts the module.",
+          "brief": "Rank can affect motherboard compatibility without changing a memory module’s physical form. Write rank_changes_fit(rank) to return True to indicate that the rank should be checked for any module.",
           "origin": "Original for this site, topic list from the CompTIA A+ memory objectives",
           "source": "aplus#memory",
           "url": "https://imon.com.bd/support.html?exercise=aplus-memory-15-rank-does-not-change-size"
@@ -17076,7 +17076,7 @@
           "id": "php-01-hello-world",
           "title": "Write your first script",
           "chapter": "PHP · Basics",
-          "brief": "A PHP script starts with an opening tag and can print a line with echo. Write a script that opens the PHP tag and prints the text \"Hello World\".",
+          "brief": "A PHP script starts with an opening tag and can print a line with `echo`. Write a script that opens the PHP tag and prints the text \"Hello World\".",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-01-hello-world"
@@ -17085,14 +17085,14 @@
           "id": "php-02-variables",
           "title": "Hold a value in a variable",
           "chapter": "PHP · Basics",
-          "brief": "A variable holds a value and its name always starts with a dollar sign. Write a script that assigns the string \"Hello\" to a variable named $name and prints it with echo.",
+          "brief": "A variable holds a value and its name always starts with a dollar sign. Write a script that assigns the string \"Hello\" to a variable named `$name` and prints it with `echo`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-02-variables"
         },
         {
           "id": "php-03-string-concatenation",
-          "title": "String concatenation",
+          "title": "Join two strings",
           "chapter": "PHP · Basics",
           "brief": "Join the strings \"Hello \" and \"World\" with the dot operator, then print the result with echo.",
           "origin": "",
@@ -17103,7 +17103,7 @@
           "id": "php-04-numbers",
           "title": "Do some arithmetic",
           "chapter": "PHP · Basics",
-          "brief": "PHP can do arithmetic on plain numbers. Write a script that adds 10 and 5 and prints the result with echo.",
+          "brief": "PHP can do arithmetic on plain numbers. Write a script that adds 10 and 5 and prints the result with `echo`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-04-numbers"
@@ -17112,7 +17112,7 @@
           "id": "php-05-if-statement",
           "title": "Branch on a condition",
           "chapter": "PHP · Control flow",
-          "brief": "An if statement runs its block only when the condition holds. Write a script that checks whether a variable named $age is at least 18 and prints \"Adult\" when it is.",
+          "brief": "An `if` statement runs its block only when the condition holds. Write a script that checks whether a variable named `$age` is at least 18 and prints \"Adult\" when it is.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-05-if-statement"
@@ -17121,7 +17121,7 @@
           "id": "php-06-if-else",
           "title": "Add the other branch",
           "chapter": "PHP · Control flow",
-          "brief": "An else runs when the if condition does not hold. Write a script that prints \"Adult\" when $age is at least 18 and \"Minor\" otherwise.",
+          "brief": "An `else` runs when the `if` condition does not hold. Write a script that prints \"Adult\" when `$age` is at least 18 and \"Minor\" otherwise.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-06-if-else"
@@ -17130,34 +17130,34 @@
           "id": "php-07-elseif",
           "title": "Chain the conditions",
           "chapter": "PHP · Control flow",
-          "brief": "An elseif is checked when the first condition failed. Write a script that prints \"Child\" when $age is under 13, \"Teen\" when it is under 18, and \"Adult\" otherwise.",
+          "brief": "An `elseif` is checked when the first condition failed. Write a script that prints \"Child\" when `$age` is under 13, \"Teen\" when it is under 18, and \"Adult\" otherwise.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-07-elseif"
         },
         {
           "id": "php-08-switch",
-          "title": "The switch statement in PHP",
+          "title": "Choose with a switch",
           "chapter": "PHP · Control flow",
-          "brief": "A switch compares one value against several cases. Write a switch on $day that prints \"Monday\" for the case \"Monday\" and has a default case that prints \"Unknown day\".",
+          "brief": "A `switch` compares one value against several cases. Write a `switch` on `$day` that prints \"Monday\" for the case \"Monday\" and has a `default` case that prints \"Unknown day\".",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-08-switch"
         },
         {
           "id": "php-09-while-loop",
-          "title": "While loop",
+          "title": "Repeat with a while loop",
           "chapter": "PHP · Loops",
-          "brief": "A while loop runs as long as its condition holds. Write a loop that starts a counter at 1 and counts up to 5, printing each number.",
+          "brief": "A `while` loop runs as long as its condition holds. Write a loop that starts a counter at 1 and counts up to 5, printing each number.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-09-while-loop"
         },
         {
           "id": "php-10-for-loop",
-          "title": "For loop",
+          "title": "Repeat with a for loop",
           "chapter": "PHP · Loops",
-          "brief": "A for loop has the start, the condition and the step all in one place. Write a for loop that prints the numbers from 1 to 5.",
+          "brief": "A `for` loop has the start, the condition and the step all in one place. Write a `for` loop that prints the numbers from 1 to 5.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-10-for-loop"
@@ -17166,7 +17166,7 @@
           "id": "php-11-foreach-loop",
           "title": "Walk through an array",
           "chapter": "PHP · Loops",
-          "brief": "A foreach loop walks through the items of an array. Write a foreach over $fruits that prints each fruit.",
+          "brief": "A `foreach` loop walks through the items of an array. Write a `foreach` over `$fruits` that prints each fruit.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-11-foreach-loop"
@@ -17175,34 +17175,34 @@
           "id": "php-12-arrays",
           "title": "Make an array",
           "chapter": "PHP · Arrays",
-          "brief": "An array holds a list of values. Write a script that makes an array named $colors holding \"red\", \"green\" and \"blue\".",
+          "brief": "An array holds a list of values. Write a script that makes an array named `$colors` holding \"red\", \"green\" and \"blue\".",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-12-arrays"
         },
         {
           "id": "php-13-associative-array",
-          "title": "Associative array",
+          "title": "Make an associative array",
           "chapter": "PHP · Arrays",
-          "brief": "An associative array uses names as the keys. Write a script that makes an array named $person with the keys \"name\" set to \"Sara\" and \"age\" set to 30.",
+          "brief": "An associative array uses names as the keys. Write a script that makes an array named `$person` with the keys \"name\" set to \"Sara\" and \"age\" set to 30.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-13-associative-array"
         },
         {
           "id": "php-14-array-functions",
-          "title": "Array functions",
+          "title": "Work with the array functions",
           "chapter": "PHP · Arrays",
-          "brief": "PHP has functions that count, sort and add to an array. Write a script that makes an array $numbers, counts it with count, and prints the count.",
+          "brief": "PHP has functions that count, sort and add to an array. Write a script that makes an array `$numbers`, counts it with `count`, and prints the count.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-14-array-functions"
         },
         {
           "id": "php-15-function",
-          "title": "PHP Function",
+          "title": "Write a function",
           "chapter": "PHP · Functions",
-          "brief": "A function takes arguments and returns a value. Write a function called greet that takes a $name and returns \"Hello, $name\".",
+          "brief": "A function takes arguments and returns a value. Write a function called `greet` that takes a `$name` and returns \"Hello, $name\".",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-15-function"
@@ -17211,16 +17211,16 @@
           "id": "php-16-function-arguments",
           "title": "Pass an argument by reference",
           "chapter": "PHP · Functions",
-          "brief": "An argument can be marked with & so the function can change the variable of the caller. Write a function called addOne that takes a &$number and adds 1 to it.",
+          "brief": "An argument can be marked with `&` so the function can change the variable of the caller. Write a function called `addOne` that takes a `&$number` and adds 1 to it.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-16-function-arguments"
         },
         {
           "id": "php-17-return-types",
-          "title": "Return types",
+          "title": "Declare the return type",
           "chapter": "PHP · Functions",
-          "brief": "A function can say what it returns. Write a function called double that takes an int and returns an int, doubling the number.",
+          "brief": "A function can say what it returns. Write a function called `double` that takes an `int` and returns an `int`, doubling the number.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-17-return-types"
@@ -17229,7 +17229,7 @@
           "id": "php-18-superglobal-get",
           "title": "Read a query parameter",
           "chapter": "PHP · Superglobals",
-          "brief": "The $_GET superglobal holds the values from the query string. Write a script that reads $_GET[\"name\"] and prints it with echo.",
+          "brief": "The `$_GET` superglobal holds the values from the query string. Write a script that reads `$_GET[\"name\"]` and prints it with `echo`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-18-superglobal-get"
@@ -17238,34 +17238,34 @@
           "id": "php-19-superglobal-post",
           "title": "Read a form field",
           "chapter": "PHP · Superglobals",
-          "brief": "The $_POST superglobal holds the fields of a submitted form. Write a script that reads $_POST[\"email\"] and prints it.",
+          "brief": "The `$_POST` superglobal holds the fields of a submitted form. Write a script that reads `$_POST[\"email\"]` and prints it.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-19-superglobal-post"
         },
         {
           "id": "php-20-server-variable",
-          "title": "Server variable",
+          "title": "Read a server value",
           "chapter": "PHP · Superglobals",
-          "brief": "The $_SERVER superglobal holds values about the request, such as the method. Write a script that prints $_SERVER[\"REQUEST_METHOD\"].",
+          "brief": "The `$_SERVER` superglobal holds values about the request, such as the method. Write a script that prints `$_SERVER[\"REQUEST_METHOD\"]`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-20-server-variable"
         },
         {
           "id": "php-21-sessions-start",
-          "title": "Sessions start",
+          "title": "Start a session",
           "chapter": "PHP · Sessions and cookies",
-          "brief": "A session keeps values between requests. Write a script that calls session_start and then sets $_SESSION[\"user\"] to \"admin\".",
+          "brief": "A session keeps values between requests. Write a script that calls `session_start` and then sets `$_SESSION[\"user\"]` to \"admin\".",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-21-sessions-start"
         },
         {
           "id": "php-22-session-read",
-          "title": "Session read",
+          "title": "Read a session value",
           "chapter": "PHP · Sessions and cookies",
-          "brief": "Once a session is started its values can be read back. Write a script that starts a session and prints $_SESSION[\"user\"].",
+          "brief": "Once a session is started its values can be read back. Write a script that starts a session and prints `$_SESSION[\"user\"]`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-22-session-read"
@@ -17274,68 +17274,68 @@
           "id": "php-23-cookies",
           "title": "Set a cookie",
           "chapter": "PHP · Sessions and cookies",
-          "brief": "A cookie is set with the setcookie function. Write a script that calls setcookie to set a cookie named theme with the value dark.",
+          "brief": "A cookie is set with the `setcookie` function. Write a script that calls `setcookie` to set a cookie named `theme` with the value `dark`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-23-cookies"
         },
         {
           "id": "php-24-file-handling",
-          "title": "File handling",
+          "title": "Read a file",
           "chapter": "PHP · Files",
-          "brief": "A file is opened with fopen and read with fread or file_get_contents. Write a script that reads the file \"notes.txt\" and prints its contents.",
+          "brief": "A file is opened with `fopen` and read with `fread` or `file_get_contents`. Write a script that reads the file \"notes.txt\" and prints its contents.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-24-file-handling"
         },
         {
           "id": "php-25-file-write",
-          "title": "File writes",
+          "title": "Write to a file",
           "chapter": "PHP · Files",
-          "brief": "A file is written with fwrite. Write a script that opens \"log.txt\" for writing and writes the line \"Started\" into it.",
+          "brief": "A file is written with `fwrite`. Write a script that opens \"log.txt\" for writing and writes the line \"Started\" into it.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-25-file-write"
         },
         {
           "id": "php-26-file-upload",
-          "title": "File uploaded",
+          "title": "Handle an upload",
           "chapter": "PHP · Files",
-          "brief": "An uploaded file is found in $_FILES. Write a script that reads $_FILES\"upload\" and copies the file to \"uploads/\".",
+          "brief": "Read the upload field in $_FILES. If the upload succeeded, save the temporary file using move_uploaded_file and generate the stored filename on the server. Assume /srv/course-uploads is a writable directory outside the public web root.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-26-file-upload"
         },
         {
           "id": "php-27-json",
-          "title": "JSON in PHP",
+          "title": "Work with JSON",
           "chapter": "PHP · JSON and dates",
-          "brief": "JSON is turned into PHP with json_decode and back with json_encode. Write a script that decodes the JSON string {\"a\":1} into $data with json_decode.",
+          "brief": "JSON is turned into PHP with `json_decode` and back with `json_encode`. Write a script that decodes the JSON string `{\"a\":1}` into `$data` with `json_decode`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-27-json"
         },
         {
           "id": "php-28-date",
-          "title": "Dates and times in PHP",
+          "title": "Read the date",
           "chapter": "PHP · JSON and dates",
-          "brief": "The date function gives the current date in a format you choose. Write a script that prints the current date in the format Y-m-d.",
+          "brief": "The `date` function gives the current date in a format you choose. Write a script that prints the current date in the format `Y-m-d`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-28-date"
         },
         {
           "id": "php-29-include",
-          "title": "PHP Includes",
+          "title": "Include another file",
           "chapter": "PHP · Files",
-          "brief": "The include statement runs another file as part of this one. Write a script that includes \"header.php\".",
+          "brief": "The `include` statement runs another file as part of this one. Write a script that includes \"header.php\".",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-29-include"
         },
         {
           "id": "php-30-database-connect",
-          "title": "Database connection",
+          "title": "Connect to a database",
           "chapter": "PHP · Databases",
           "brief": "Assume a local MySQL database named shop and a least-privilege account named shop_reader. Create a PDO connection named $pdo. Read the password from the SHOP_DB_PASSWORD environment variable.",
           "origin": "",
@@ -17344,27 +17344,27 @@
         },
         {
           "id": "php-31-prepared-statement",
-          "title": "Prepared statement",
+          "title": "Prepare a statement",
           "chapter": "PHP · Databases",
-          "brief": "A prepared statement keeps the values out of the SQL text. Write a script that prepares a statement selecting the users and binds the name admin to it.",
+          "brief": "A prepared statement keeps the values out of the SQL text. Write a script that prepares a statement selecting the users and binds the name `admin` to it.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-31-prepared-statement"
         },
         {
           "id": "php-32-fetch-result",
-          "title": "Fetch result",
+          "title": "Fetch the rows",
           "chapter": "PHP · Databases",
-          "brief": "The rows of a result set are fetched with fetch or fetchAll. Write a script that runs a query with $pdo->query and fetches all the rows from it.",
+          "brief": "The rows of a result set are fetched with `fetch` or `fetchAll`. Write a script that runs a query with `$pdo->query` and fetches all the rows from it.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-32-fetch-result"
         },
         {
           "id": "php-33-class",
-          "title": "Classes in PHP",
+          "title": "Write a class",
           "chapter": "PHP · Object oriented PHP",
-          "brief": "A class holds data and the functions that work on it. Write a class called Car with a public property $brand and a constructor that sets it.",
+          "brief": "A class holds data and the functions that work on it. Write a class called `Car` with a public property `$brand` and a constructor that sets it.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-33-class"
@@ -17373,25 +17373,25 @@
           "id": "php-34-inheritance",
           "title": "Extend a class",
           "chapter": "PHP · Object oriented PHP",
-          "brief": "A child class inherits from its parent. Write a class called ElectricCar that extends Car and calls the parent constructor.",
+          "brief": "A child class inherits from its parent. Write a class called `ElectricCar` that extends `Car` and calls the parent constructor.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-34-inheritance"
         },
         {
           "id": "php-35-abstract-class",
-          "title": "Abstract class",
+          "title": "Write an abstract class",
           "chapter": "PHP · Object oriented PHP",
-          "brief": "An abstract class cannot be made on its own. Write an abstract class called Shape with an abstract method area that returns a float.",
+          "brief": "An abstract class cannot be made on its own. Write an abstract class called `Shape` with an abstract method `area` that returns a `float`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-35-abstract-class"
         },
         {
           "id": "php-36-interface",
-          "title": "Interfaces in PHP",
+          "title": "Implement an interface",
           "chapter": "PHP · Object oriented PHP",
-          "brief": "A class can promise to match an interface. Write an interface called Payable with a method pay that takes a float, then write a class called Card that implements it.",
+          "brief": "A class can promise to match an interface. Write an interface called `Payable` with a method `pay` that takes a `float`, then write a class called `Card` that implements it.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/php.html?exercise=php-36-interface"
@@ -19122,27 +19122,27 @@
         },
         {
           "id": "linux-01-find-the-kernel",
-          "title": "Find the kernel",
+          "title": "Find the kernel version",
           "chapter": "Linux · What Linux is",
-          "brief": "The uname command with the -a flag prints the kernel version, the architecture and the hostname all at once. Run it and show the result.",
+          "brief": "The `uname` command with the `-a` flag prints the kernel version, the architecture and the hostname all at once. Run it and show the result.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-01-find-the-kernel"
         },
         {
           "id": "linux-02-find-the-release",
-          "title": "Find the release",
+          "title": "Read the release file",
           "chapter": "Linux · What Linux is",
-          "brief": "The file /etc/os-release says which distribution and release this is. Show it with cat.",
+          "brief": "The file `/etc/os-release` says which distribution and release this is. Show it with `cat`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-02-find-the-release"
         },
         {
           "id": "linux-03-who-am-i",
-          "title": "Who whoami i",
+          "title": "Say who you are",
           "chapter": "Linux · What Linux is",
-          "brief": "The whoami command prints the account you are running as, and id prints it with every group you belong to. Show both.",
+          "brief": "The `whoami` command prints the account you are running as, and `id` prints it with every group you belong to. Show both.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-03-who-am-i"
@@ -19151,7 +19151,7 @@
           "id": "linux-04-hostname",
           "title": "Read the machine name",
           "chapter": "Linux · What Linux is",
-          "brief": "The hostname command prints the name of the machine. Run it and show the result.",
+          "brief": "The `hostname` command prints the name of the machine. Run it and show the result.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-04-hostname"
@@ -19160,61 +19160,61 @@
           "id": "linux-05-where-am-i",
           "title": "Print the current directory",
           "chapter": "Linux · The shell",
-          "brief": "The pwd command prints the directory you are standing in. Run it and show the result.",
+          "brief": "The `pwd` command prints the directory you are standing in. Run it and show the result.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-05-where-am-i"
         },
         {
           "id": "linux-06-change-directory",
-          "title": "Change directory",
+          "title": "Move to a directory",
           "chapter": "Linux · The shell",
-          "brief": "The cd command changes directory and ~ is your home directory. Change into your home directory and print where you ended up.",
+          "brief": "The `cd` command changes directory and `~` is your home directory. Change into your home directory and print where you ended up.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-06-change-directory"
         },
         {
           "id": "linux-07-go-back",
-          "title": "Go back",
+          "title": "Go back to the previous directory",
           "chapter": "Linux · The shell",
-          "brief": "The cd - shortcut returns to the directory you were in before the last cd. Use it and print where you are.",
+          "brief": "The `cd -` shortcut returns to the directory you were in before the last `cd`. Use it and print where you are.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-07-go-back"
         },
         {
           "id": "linux-08-list-files",
-          "title": "List files",
+          "title": "List the files",
           "chapter": "Linux · The shell",
-          "brief": "The ls command lists what is in a directory. List the files with the long format so the permissions and sizes show.",
+          "brief": "The `ls` command lists what is in a directory. List the files with the long format so the permissions and sizes show.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-08-list-files"
         },
         {
           "id": "linux-09-hidden-files",
-          "title": "Hidden files",
+          "title": "Show the hidden files too",
           "chapter": "Linux · The shell",
-          "brief": "A file whose name starts with a dot is hidden, and ls -a shows them. List every file including the hidden ones with the long format.",
+          "brief": "A file whose name starts with a dot is hidden, and `ls -a` shows them. List every file including the hidden ones with the long format.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-09-hidden-files"
         },
         {
           "id": "linux-10-list-a-directory",
-          "title": "List a directory",
+          "title": "List another directory",
           "chapter": "Linux · The shell",
-          "brief": "The ls command takes the directory to list. List the contents of /etc and show the result.",
+          "brief": "The `ls` command takes the directory to list. List the contents of `/etc` and show the result.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-10-list-a-directory"
         },
         {
           "id": "linux-11-cat-a-file",
-          "title": "Cat a file",
+          "title": "Read a file",
           "chapter": "Linux · The shell",
-          "brief": "The cat command prints the whole of a file. Show the contents of /etc/hostname.",
+          "brief": "The `cat` command prints the whole of a file. Show the contents of `/etc/hostname`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-11-cat-a-file"
@@ -19223,16 +19223,16 @@
           "id": "linux-12-head-and-tail",
           "title": "Read the first and last lines",
           "chapter": "Linux · The shell",
-          "brief": "The head command prints the first lines of a file and tail the last. Show the first five lines of /etc/passwd.",
+          "brief": "The `head` command prints the first lines of a file and `tail` the last. Show the first five lines of `/etc/passwd`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-12-head-and-tail"
         },
         {
           "id": "linux-13-man-page",
-          "title": "Man page",
+          "title": "Open the manual page",
           "chapter": "Linux · The shell",
-          "brief": "The man command opens the manual page for a command. Open the manual page for ls and show the first section of it.",
+          "brief": "The `man` command opens the manual page for a command. Open the manual page for `ls` and show the first section of it.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-13-man-page"
@@ -19241,7 +19241,7 @@
           "id": "linux-14-copy-a-file",
           "title": "Copy a file",
           "chapter": "Linux · The shell",
-          "brief": "The cp command copies a file and takes the source and the target. Copy /etc/hostname to a file called hostname.copy in the current directory.",
+          "brief": "The `cp` command copies a file and takes the source and the target. Copy `/etc/hostname` to a file called `hostname.copy` in the current directory.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-14-copy-a-file"
@@ -19250,16 +19250,16 @@
           "id": "linux-15-move-and-rename",
           "title": "Rename a file",
           "chapter": "Linux · The shell",
-          "brief": "The mv command renames a file when the target is a new name. Rename hostname.copy to hostname.bak.",
+          "brief": "The `mv` command renames a file when the target is a new name. Rename `hostname.copy` to `hostname.bak`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-15-move-and-rename"
         },
         {
           "id": "linux-16-copy-a-directory",
-          "title": "Copy a directory",
+          "title": "Copy a whole directory",
           "chapter": "Linux · The shell",
-          "brief": "Copying a directory needs the -r flag. Copy the directory /etc/ssl into a new directory called ssl-backup in the current directory.",
+          "brief": "Copying a directory needs the `-r` flag. Copy the directory `/etc/ssl` into a new directory called `ssl-backup` in the current directory.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-16-copy-a-directory"
@@ -19268,7 +19268,7 @@
           "id": "linux-17-remove-a-file",
           "title": "Remove a file",
           "chapter": "Linux · The shell",
-          "brief": "The rm command removes a file and there is no undo. Remove the file hostname.bak that you made.",
+          "brief": "The `rm` command removes a file and there is no undo. Remove the file `hostname.bak` that you made.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-17-remove-a-file"
@@ -19277,16 +19277,16 @@
           "id": "linux-18-remove-a-directory",
           "title": "Remove a directory",
           "chapter": "Linux · The shell",
-          "brief": "Removing a directory needs the -r flag. Remove the directory ssl-backup and everything in it.",
+          "brief": "Removing a directory needs the `-r` flag. Remove the directory `ssl-backup` and everything in it.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-18-remove-a-directory"
         },
         {
           "id": "linux-19-ls-permissions",
-          "title": "Ls permissions",
+          "title": "Read the permissions of a file",
           "chapter": "Linux · Files and permissions",
-          "brief": "The permissions of a file are shown by ls -l. Show the long listing of /etc/passwd and point out the permissions.",
+          "brief": "The permissions of a file are shown by `ls -l`. Show the long listing of `/etc/passwd` and point out the permissions.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-19-ls-permissions"
@@ -19295,7 +19295,7 @@
           "id": "linux-20-chmod-numeric",
           "title": "Set permissions with numbers",
           "chapter": "Linux · Files and permissions",
-          "brief": "A mode of 644 gives the owner read and write and everyone else read. Set the file notes.txt to mode 644.",
+          "brief": "A mode of 644 gives the owner read and write and everyone else read. Set the file `notes.txt` to mode 644.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-20-chmod-numeric"
@@ -19304,25 +19304,25 @@
           "id": "linux-21-chmod-symbolic",
           "title": "Set permissions with letters",
           "chapter": "Linux · Files and permissions",
-          "brief": "The symbolic form adds or removes rights for the owner, the group or others. Add the execute right for the owner only on the file deploy.sh.",
+          "brief": "The symbolic form adds or removes rights for the owner, the group or others. Add the execute right for the owner only on the file `deploy.sh`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-21-chmod-symbolic"
         },
         {
           "id": "linux-22-private-key-permissions",
-          "title": "Private key permissions",
+          "title": "Protect a private key",
           "chapter": "Linux · Files and permissions",
-          "brief": "A private key must not be readable by anyone else. Set the file id_ed25519 to mode 600.",
+          "brief": "A private key must not be readable by anyone else. Set the file `id_ed25519` to mode 600.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-22-private-key-permissions"
         },
         {
           "id": "linux-23-private-directory",
-          "title": "Private directory",
+          "title": "Make a private directory",
           "chapter": "Linux · Files and permissions",
-          "brief": "The.ssh directory holds the keys and must be reachable only by its owner. Set the directory ~/.ssh to mode 700.",
+          "brief": "The `.ssh` directory holds the keys and must be reachable only by its owner. Set the directory `~/.ssh` to mode 700.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-23-private-directory"
@@ -19331,34 +19331,34 @@
           "id": "linux-24-chown",
           "title": "Change the owner of a file",
           "chapter": "Linux · Files and permissions",
-          "brief": "The chown command changes the owner of a file. Give the file report.txt to the user sara and the group devs.",
+          "brief": "The `chown` command changes the owner of a file. Give the file `report.txt` to the user `sara` and the group `devs`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-24-chown"
         },
         {
           "id": "linux-25-find-by-name",
-          "title": "Find by name",
+          "title": "Find a file by name",
           "chapter": "Linux · Files and permissions",
-          "brief": "The find command walks the tree and matches on the name. Find every file under /var/log whose name ends in.log.",
+          "brief": "The `find` command walks the tree and matches on the name. Find every file under `/var/log` whose name ends in `.log`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-25-find-by-name"
         },
         {
           "id": "linux-26-find-by-size",
-          "title": "Find by size",
+          "title": "Find a file by size",
           "chapter": "Linux · Files and permissions",
-          "brief": "The -size flag of find matches on the size in blocks. Find every file under /home that is bigger than 100 megabytes.",
+          "brief": "The `-size` flag of `find` matches on the size in blocks. Find every file under `/home` that is bigger than 100 megabytes.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-26-find-by-size"
         },
         {
           "id": "linux-27-grep-in-file",
-          "title": "grep in file",
+          "title": "Search inside a file",
           "chapter": "Linux · Files and permissions",
-          "brief": "The grep command searches the contents of a file. Find every line in /etc/passwd that mentions the user root.",
+          "brief": "The `grep` command searches the contents of a file. Find every line in `/etc/passwd` that mentions the user `root`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-27-grep-in-file"
@@ -19367,25 +19367,25 @@
           "id": "linux-28-grep-recursive",
           "title": "Search a whole tree",
           "chapter": "Linux · Files and permissions",
-          "brief": "The -r flag of grep searches every file under a directory. Find every file under /etc whose contents mention PermitRootLogin.",
+          "brief": "The `-r` flag of `grep` searches every file under a directory. Find every file under `/etc` whose contents mention `PermitRootLogin`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-28-grep-recursive"
         },
         {
           "id": "linux-29-read-passwd",
-          "title": "Read passwd",
+          "title": "Read the account database",
           "chapter": "Linux · Users and groups",
-          "brief": "The accounts live in /etc/passwd. Show the line for the user root with grep.",
+          "brief": "The accounts live in `/etc/passwd`. Show the line for the user `root` with `grep`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-29-read-passwd"
         },
         {
           "id": "linux-30-read-groups",
-          "title": "Read groups",
+          "title": "Read the group database",
           "chapter": "Linux · Users and groups",
-          "brief": "The groups live in /etc/group. Show the contents of that file.",
+          "brief": "The groups live in `/etc/group`. Show the contents of that file.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-30-read-groups"
@@ -19394,16 +19394,16 @@
           "id": "linux-31-id-command",
           "title": "Show the groups you are in",
           "chapter": "Linux · Users and groups",
-          "brief": "The id command prints your account and every group you belong to. Run it and show the result.",
+          "brief": "The `id` command prints your account and every group you belong to. Run it and show the result.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-31-id-command"
         },
         {
           "id": "linux-32-add-a-user",
-          "title": "Add a useradd",
+          "title": "Add an account",
           "chapter": "Linux · Users and groups",
-          "brief": "The useradd command makes an account and the -m flag gives it a home directory. Create the user tom with a home directory.",
+          "brief": "The `useradd` command makes an account and the `-m` flag gives it a home directory. Create the user `tom` with a home directory.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-32-add-a-user"
@@ -19412,7 +19412,7 @@
           "id": "linux-33-add-to-group",
           "title": "Give an account a group",
           "chapter": "Linux · Users and groups",
-          "brief": "The usermod command changes an account, and the -G flag adds it to a group. Add the user sara to the sudo group.",
+          "brief": "The `usermod` command changes an account, and the `-G` flag adds it to a group. Add the user `sara` to the `sudo` group.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-33-add-to-group"
@@ -19421,7 +19421,7 @@
           "id": "linux-34-sudo-list",
           "title": "See what you may run as root",
           "chapter": "Linux · Users and groups",
-          "brief": "The sudo -l command lists the commands you are allowed to run as root. Show that list.",
+          "brief": "The `sudo -l` command lists the commands you are allowed to run as root. Show that list.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-34-sudo-list"
@@ -19430,61 +19430,61 @@
           "id": "linux-35-apt-update",
           "title": "Refresh the package lists",
           "chapter": "Linux · Packages",
-          "brief": "Before apt can install anything it needs an up to date list of the packages that are available. Refresh the lists with apt update.",
+          "brief": "Before apt can install anything it needs an up to date list of the packages that are available. Refresh the lists with `apt update`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-35-apt-update"
         },
         {
           "id": "linux-36-apt-install",
-          "title": "Apt installs",
+          "title": "Install a package",
           "chapter": "Linux · Packages",
-          "brief": "The apt install command installs a package and everything it needs. Install the package htop.",
+          "brief": "The `apt install` command installs a package and everything it needs. Install the package `htop`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-36-apt-install"
         },
         {
           "id": "linux-37-apt-remove",
-          "title": "Apt remove",
+          "title": "Remove a package",
           "chapter": "Linux · Packages",
-          "brief": "The apt remove command takes a package off the machine but leaves its configuration files in place. Remove the package htop.",
+          "brief": "The `apt remove` command takes a package off the machine but leaves its configuration files in place. Remove the package `htop`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-37-apt-remove"
         },
         {
           "id": "linux-38-apt-search",
-          "title": "Apt search",
+          "title": "Search for a package",
           "chapter": "Linux · Packages",
-          "brief": "The apt search command looks through the package lists. Search for a package whose name is nginx.",
+          "brief": "The `apt search` command looks through the package lists. Search for a package whose name is `nginx`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-38-apt-search"
         },
         {
           "id": "linux-39-dpkg-list",
-          "title": "Dpkg lists",
+          "title": "List the installed packages",
           "chapter": "Linux · Packages",
-          "brief": "The dpkg -l command lists everything that is installed. Show the list.",
+          "brief": "The `dpkg -l` command lists everything that is installed. Show the list.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-39-dpkg-list"
         },
         {
           "id": "linux-40-dpkg-files",
-          "title": "Dpkg files",
+          "title": "Find the files of a package",
           "chapter": "Linux · Packages",
-          "brief": "The dpkg -L command lists every file a package owns. Show the files that the package bash owns.",
+          "brief": "The `dpkg -L` command lists every file a package owns. Show the files that the package `bash` owns.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-40-dpkg-files"
         },
         {
           "id": "linux-41-ps-list",
-          "title": "Ps lists",
+          "title": "List the running processes",
           "chapter": "Linux · Processes and services",
-          "brief": "The ps aux command lists every process on the machine with the user that owns it. Show the list.",
+          "brief": "The `ps aux` command lists every process on the machine with the user that owns it. Show the list.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-41-ps-list"
@@ -19493,34 +19493,34 @@
           "id": "linux-42-top",
           "title": "Watch the processes live",
           "chapter": "Linux · Processes and services",
-          "brief": "The top command shows the processes live, updating as you watch. Run it and show the output.",
+          "brief": "The `top` command shows the processes live, updating as you watch. Run it and show the output.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-42-top"
         },
         {
           "id": "linux-43-systemctl-status",
-          "title": "Check a Service",
+          "title": "Check a service",
           "chapter": "Linux · Processes and services",
-          "brief": "The systemctl status command says whether a service is running and shows the last few lines of its log. Check the status of ssh.",
+          "brief": "The `systemctl status` command says whether a service is running and shows the last few lines of its log. Check the status of `ssh`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-43-systemctl-status"
         },
         {
           "id": "linux-44-systemctl-restart",
-          "title": "Systemctl restarted",
+          "title": "Restart a service",
           "chapter": "Linux · Processes and services",
-          "brief": "A service picks up a change to its configuration when it is restarted. Restart the ssh service.",
+          "brief": "A service picks up a change to its configuration when it is restarted. Restart the `ssh` service.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-44-systemctl-restart"
         },
         {
           "id": "linux-45-systemctl-enable",
-          "title": "Start a Service at boot",
+          "title": "Start a service at boot",
           "chapter": "Linux · Processes and services",
-          "brief": "A service that is enabled starts when the machine boots. Enable the ssh service so it starts on its own.",
+          "brief": "A service that is enabled starts when the machine boots. Enable the `ssh` service so it starts on its own.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-45-systemctl-enable"
@@ -19529,34 +19529,34 @@
           "id": "linux-46-daemon-reload",
           "title": "Reread the unit files",
           "chapter": "Linux · Processes and services",
-          "brief": "systemd reads the unit files at boot, so a change to one needs telling. Reload the unit files and then restart ssh.",
+          "brief": "systemd reads the unit files at boot, so a change to one needs telling. Reload the unit files and then restart `ssh`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-46-daemon-reload"
         },
         {
           "id": "linux-47-journalctl",
-          "title": "Read the Service log",
+          "title": "Read the service log",
           "chapter": "Linux · Processes and services",
-          "brief": "The journalctl command reads what a service has written. Show the log of the ssh service with the -u flag.",
+          "brief": "The `journalctl` command reads what a service has written. Show the log of the `ssh` service with the `-u` flag.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-47-journalctl"
         },
         {
           "id": "linux-48-journalctl-follow",
-          "title": "Journalctl follow",
+          "title": "Follow a log as it grows",
           "chapter": "Linux · Processes and services",
-          "brief": "The -f flag of journalctl keeps showing new lines as they arrive. Follow the log of the ssh service.",
+          "brief": "The `-f` flag of `journalctl` keeps showing new lines as they arrive. Follow the log of the `ssh` service.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-48-journalctl-follow"
         },
         {
           "id": "linux-49-ip-addresses",
-          "title": "IP addresses",
+          "title": "Show the addresses of this machine",
           "chapter": "Linux · Networking",
-          "brief": "The ip -br addr command shows every interface and its address on one line each. Show the addresses.",
+          "brief": "The `ip -br addr` command shows every interface and its address on one line each. Show the addresses.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-49-ip-addresses"
@@ -19565,7 +19565,7 @@
           "id": "linux-50-ip-route",
           "title": "Show the routing table",
           "chapter": "Linux · Networking",
-          "brief": "The ip route command shows where the traffic goes, and the first line is the default route. Show the table.",
+          "brief": "The `ip route` command shows where the traffic goes, and the first line is the default route. Show the table.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-50-ip-route"
@@ -19574,25 +19574,25 @@
           "id": "linux-51-ping",
           "title": "Check that a host answers",
           "chapter": "Linux · Networking",
-          "brief": "The ping command sends a packet and waits for the answer. Ping the gateway 192.168.1.1 four times.",
+          "brief": "The `ping` command sends a packet and waits for the answer. Ping the gateway `192.168.1.1` four times.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-51-ping"
         },
         {
           "id": "linux-52-traceroute",
-          "title": "See the path a Packet takes",
+          "title": "See the path a packet takes",
           "chapter": "Linux · Networking",
-          "brief": "The traceroute command shows every hop a packet goes through. Trace the path to example.com.",
+          "brief": "The `traceroute` command shows every hop a packet goes through. Trace the path to `example.com`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-52-traceroute"
         },
         {
           "id": "linux-53-listening-ports",
-          "title": "Listening ports",
+          "title": "Find the listening ports",
           "chapter": "Linux · Networking",
-          "brief": "The ss -tulpn command shows every port something is listening on and which process owns it. Show the list.",
+          "brief": "The `ss -tulpn` command shows every port something is listening on and which process owns it. Show the list.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-53-listening-ports"
@@ -19601,16 +19601,16 @@
           "id": "linux-54-dns-lookup",
           "title": "Resolve a name",
           "chapter": "Linux · Networking",
-          "brief": "The dig command asks a nameserver a question and shows the answer. Look up the address of example.com with the +short flag.",
+          "brief": "The `dig` command asks a nameserver a question and shows the answer. Look up the address of `example.com` with the `+short` flag.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-54-dns-lookup"
         },
         {
           "id": "linux-55-hosts-file",
-          "title": "Hosts file",
+          "title": "Read the local name file",
           "chapter": "Linux · Networking",
-          "brief": "The /etc/hosts file maps names to addresses for this machine only, and it wins over the resolver. Show its contents.",
+          "brief": "The `/etc/hosts` file maps names to addresses for this machine only, and it wins over the resolver. Show its contents.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-55-hosts-file"
@@ -19619,7 +19619,7 @@
           "id": "linux-56-ufw-status",
           "title": "Check the firewall",
           "chapter": "Linux · Networking",
-          "brief": "The ufw status command shows the rules and the default policy of the firewall. Show the status.",
+          "brief": "The `ufw status` command shows the rules and the default policy of the firewall. Show the status.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-56-ufw-status"
@@ -19637,7 +19637,7 @@
           "id": "linux-58-lsblk",
           "title": "List the disks and partitions",
           "chapter": "Linux · Storage",
-          "brief": "The lsblk command shows the block devices, their partitions and what is on them. Show the list.",
+          "brief": "The `lsblk` command shows the block devices, their partitions and what is on them. Show the list.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-58-lsblk"
@@ -19646,16 +19646,16 @@
           "id": "linux-59-df-h",
           "title": "Show the space on each filesystem",
           "chapter": "Linux · Storage",
-          "brief": "The df -h command shows how much space is used on each filesystem in a form a human can read. Show it.",
+          "brief": "The `df -h` command shows how much space is used on each filesystem in a form a human can read. Show it.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-59-df-h"
         },
         {
           "id": "linux-60-df-inodes",
-          "title": "Df inodes",
+          "title": "Check the free inodes",
           "chapter": "Linux · Storage",
-          "brief": "A filesystem can run out of inodes before it runs out of bytes. The df -i command shows the inodes. Show it.",
+          "brief": "A filesystem can run out of inodes before it runs out of bytes. The `df -i` command shows the inodes. Show it.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-60-df-inodes"
@@ -19664,7 +19664,7 @@
           "id": "linux-61-du-largest",
           "title": "Find where the space went",
           "chapter": "Linux · Storage",
-          "brief": "The du command adds up the size of everything under a directory. Show the size of each thing under /var with du -sh.",
+          "brief": "The `du` command adds up the size of everything under a directory. Show the size of each thing under `/var` with `du -sh`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-61-du-largest"
@@ -19673,7 +19673,7 @@
           "id": "linux-62-mkfs",
           "title": "Make a filesystem",
           "chapter": "Linux · Storage",
-          "brief": "The mkfs.ext4 command makes an ext4 filesystem on a partition. Make one on /dev/sdb1.",
+          "brief": "In a disposable Linux VM, verify that /dev/sdb1 is the unmounted practice partition and contains no data you want to keep. Write the mkfs.ext4 command that formats that partition.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-62-mkfs"
@@ -19682,7 +19682,7 @@
           "id": "linux-63-fsck",
           "title": "Check a filesystem",
           "chapter": "Linux · Storage",
-          "brief": "The fsck.ext4 command checks a filesystem and repairs what it can. Check /dev/sdb1.",
+          "brief": "In the Linux lab VM, check the unmounted practice partition /dev/sdb1 without making changes. Use fsck.ext4 with the -n flag.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-63-fsck"
@@ -19691,7 +19691,7 @@
           "id": "linux-64-fstab",
           "title": "Read the mount table",
           "chapter": "Linux · Storage",
-          "brief": "The /etc/fstab file says which filesystem is mounted where at boot. Show its contents.",
+          "brief": "The `/etc/fstab` file says which filesystem is mounted where at boot. Show its contents.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-64-fstab"
@@ -19700,16 +19700,16 @@
           "id": "linux-65-pipe-grep-wc",
           "title": "Join three commands together",
           "chapter": "Linux · The shell in earnest",
-          "brief": "A pipe sends the output of one command into the next. Count the lines of /var/log/syslog that contain the word error by piping cat into grep into wc -l.",
+          "brief": "A pipe sends the output of one command into the next. Count the lines of `/var/log/syslog` that contain the word `error` by piping `cat` into `grep` into `wc -l`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-65-pipe-grep-wc"
         },
         {
           "id": "linux-66-redirect-output",
-          "title": "Redirect output",
+          "title": "Send the output to a file",
           "chapter": "Linux · The shell in earnest",
-          "brief": "The > operator sends the output of a command into a file instead of the screen. Write the output of ls /etc into a file called etc-listing.txt.",
+          "brief": "The `>` operator sends the output of a command into a file instead of the screen. Write the output of `ls /etc` into a file called `etc-listing.txt`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-66-redirect-output"
@@ -19718,7 +19718,7 @@
           "id": "linux-67-append-output",
           "title": "Add to a file",
           "chapter": "Linux · The shell in earnest",
-          "brief": "The >> operator adds to the end of a file rather than replacing it. Append the output of date to a file called log.txt.",
+          "brief": "The `>>` operator adds to the end of a file rather than replacing it. Append the output of `date` to a file called `log.txt`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-67-append-output"
@@ -19727,43 +19727,43 @@
           "id": "linux-68-cut-and-sort",
           "title": "Take columns and order them",
           "chapter": "Linux · The shell in earnest",
-          "brief": "The cut command takes columns apart and sort orders the lines. Take the first field of each line of /etc/passwd with cut -d: -f1 and sort the result.",
+          "brief": "The `cut` command takes columns apart and `sort` orders the lines. Take the first field of each line of `/etc/passwd` with `cut -d: -f1` and sort the result.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-68-cut-and-sort"
         },
         {
           "id": "linux-69-uniq-count",
-          "title": "Uniq counts",
+          "title": "Count the repeated lines",
           "chapter": "Linux · The shell in earnest",
-          "brief": "The uniq -c command counts how many times each line appears, but it only sees lines that are next to each other. Sort the shells from /etc/passwd and count each one with uniq -c.",
+          "brief": "The `uniq -c` command counts how many times each line appears, but it only sees lines that are next to each other. Sort the shells from `/etc/passwd` and count each one with `uniq -c`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-69-uniq-count"
         },
         {
           "id": "linux-70-awk-field",
-          "title": "awk field",
+          "title": "Pull a field out with awk",
           "chapter": "Linux · The shell in earnest",
-          "brief": "The awk command reads a line at a time and can print one field of it. Print the first field of every line of /etc/passwd with awk -F: '{print $1}'.",
+          "brief": "The `awk` command reads a line at a time and can print one field of it. Print the first field of every line of `/etc/passwd` with `awk -F: '{print $1}'`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-70-awk-field"
         },
         {
           "id": "linux-71-write-a-script",
-          "title": "Write a script",
+          "title": "Write your first script",
           "chapter": "Linux · The shell in earnest",
-          "brief": "A script is a file of commands with a shebang line at the top. Write a script called hello.sh that starts with #!/bin/bash and prints \"Hello from a script\".",
+          "brief": "A script is a file of commands with a shebang line at the top. Write a script called `hello.sh` that starts with `#!/bin/bash` and prints \"Hello from a script\".",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-71-write-a-script"
         },
         {
           "id": "linux-72-make-executable",
-          "title": "Make executable",
+          "title": "Make the script runnable",
           "chapter": "Linux · The shell in earnest",
-          "brief": "A script needs the execute bit before it can be run directly. Give hello.sh the mode 755.",
+          "brief": "A script needs the execute bit before it can be run directly. Give `hello.sh` the mode 755.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-72-make-executable"
@@ -19772,34 +19772,34 @@
           "id": "linux-73-run-the-script",
           "title": "Run the script",
           "chapter": "Linux · The shell in earnest",
-          "brief": "A script in the current directory is run with./ in front of its name. Run hello.sh and show the output.",
+          "brief": "A script in the current directory is run with `./` in front of its name. Run `hello.sh` and show the output.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-73-run-the-script"
         },
         {
           "id": "linux-74-script-arguments",
-          "title": "Script arguments",
+          "title": "Take an argument in a script",
           "chapter": "Linux · The shell in earnest",
-          "brief": "A script reads its arguments as $1 and $2. Write a script called greet.sh that prints the first argument it was given.",
+          "brief": "A script reads its arguments as `$1` and `$2`. Write a script called `greet.sh` that prints the first argument it was given.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-74-script-arguments"
         },
         {
           "id": "linux-75-script-if",
-          "title": "Script if",
+          "title": "Branch inside a script",
           "chapter": "Linux · The shell in earnest",
-          "brief": "A script can make a decision with if and a test in square brackets. Write a script called check.sh that tests whether the first argument is \"yes\" and prints \"confirmed\" when it is.",
+          "brief": "A script can make a decision with `if` and a test in square brackets. Write a script called `check.sh` that tests whether the first argument is \"yes\" and prints \"confirmed\" when it is.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-75-script-if"
         },
         {
           "id": "linux-76-script-loop",
-          "title": "Script loops",
+          "title": "Loop inside a script",
           "chapter": "Linux · The shell in earnest",
-          "brief": "A for loop walks through a list. Write a script called count.sh that loops over range style numbers 1 2 3 4 5 and prints each one.",
+          "brief": "A `for` loop walks through a list. Write a script called `count.sh` that loops over `range` style numbers 1 2 3 4 5 and prints each one.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-76-script-loop"
@@ -19808,7 +19808,7 @@
           "id": "linux-77-ssh-keygen",
           "title": "Make a key pair",
           "chapter": "Linux · Staying safe",
-          "brief": "The ssh-keygen command makes the key pair that is the way into a server. Make an ed25519 key pair with a comment saying it belongs to sara.",
+          "brief": "The `ssh-keygen` command makes the key pair that is the way into a server. Make an ed25519 key pair with a comment saying it belongs to sara.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-77-ssh-keygen"
@@ -19817,25 +19817,25 @@
           "id": "linux-78-ssh-copy-id",
           "title": "Put the public key on the server",
           "chapter": "Linux · Staying safe",
-          "brief": "The ssh-copy-id command puts your public key into the authorized keys file on the server. Copy your key to the account sara on the host server.",
+          "brief": "The `ssh-copy-id` command puts your public key into the authorized keys file on the server. Copy your key to the account `sara` on the host `server`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-78-ssh-copy-id"
         },
         {
           "id": "linux-79-sshd-config",
-          "title": "Sshd configured",
+          "title": "Change the ssh configuration",
           "chapter": "Linux · Staying safe",
-          "brief": "The ssh daemon is configured in /etc/ssh/sshd_config. Show the current settings and change PermitRootLogin to no.",
+          "brief": "The ssh daemon is configured in `/etc/ssh/sshd_config`. Show the current settings and change `PermitRootLogin` to `no`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-79-sshd-config"
         },
         {
           "id": "linux-80-sshd-test",
-          "title": "Sshd test",
+          "title": "Test the configuration before reloading",
           "chapter": "Linux · Staying safe",
-          "brief": "A broken ssh configuration locks you out of the machine. The sshd -t command checks the file without applying it. Test the configuration and show that it is good.",
+          "brief": "A broken ssh configuration locks you out of the machine. The `sshd -t` command checks the file without applying it. Test the configuration and show that it is good.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-80-sshd-test"
@@ -19844,7 +19844,7 @@
           "id": "linux-81-disable-passwords",
           "title": "Turn off password login",
           "chapter": "Linux · Staying safe",
-          "brief": "Once the keys work, the passwords can be turned off so they cannot be guessed. Set PasswordAuthentication to no in /etc/ssh/sshd_config and reload the service.",
+          "brief": "Once the keys work, the passwords can be turned off so they cannot be guessed. Set `PasswordAuthentication` to `no` in `/etc/ssh/sshd_config` and reload the service.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-81-disable-passwords"
@@ -19853,7 +19853,7 @@
           "id": "linux-82-unattended-upgrades",
           "title": "Let the updates install themselves",
           "chapter": "Linux · Staying safe",
-          "brief": "The unattended-upgrades package installs the security updates without being asked. Install it and then reconfigure it with dpkg-reconfigure.",
+          "brief": "The `unattended-upgrades` package installs the security updates without being asked. Install it and then reconfigure it with `dpkg-reconfigure`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-82-unattended-upgrades"
@@ -19862,16 +19862,16 @@
           "id": "linux-83-backup-with-rsync",
           "title": "Back a tree up",
           "chapter": "Linux · Staying safe",
-          "brief": "The rsync command copies a tree and only moves what changed. Back up /home/sara into /backup/sara with rsync -avz.",
+          "brief": "The `rsync` command copies a tree and only moves what changed. Back up `/home/sara` into `/backup/sara` with `rsync -avz`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-83-backup-with-rsync"
         },
         {
           "id": "linux-84-verify-backup",
-          "title": "Verify backup",
+          "title": "Prove the backup works",
           "chapter": "Linux · Staying safe",
-          "brief": "A backup that has never been restored is only a hope. List the contents of the archive backup-2026-01-12.tar.gz with tar -tzf and show the first few entries.",
+          "brief": "A backup that has never been restored is only a hope. List the contents of the archive `backup-2026-01-12.tar.gz` with `tar -tzf` and show the first few entries.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-84-verify-backup"
@@ -19880,16 +19880,16 @@
           "id": "linux-85-journal-auth",
           "title": "Read the login history",
           "chapter": "Linux · Staying safe",
-          "brief": "The last command shows who logged in and when. Show the login history.",
+          "brief": "The `last` command shows who logged in and when. Show the login history.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-85-journal-auth"
         },
         {
           "id": "linux-86-failed-logins",
-          "title": "Failed logins",
+          "title": "Look for the failed logins",
           "chapter": "Linux · Staying safe",
-          "brief": "The lastb command shows the logins that failed. Show the failed login history, which is where a brute force attempt shows up.",
+          "brief": "The `lastb` command shows the logins that failed. Show the failed login history, which is where a brute force attempt shows up.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/linux.html?exercise=linux-86-failed-logins"
@@ -20052,7 +20052,7 @@
           "id": "cf-17-vars-and-secrets",
           "title": "Separate the vars from the secrets",
           "chapter": "Cloudflare · Configuration",
-          "brief": "Plaintext values go in `vars` and secret values are set with the Wrangler command. Write a config with a `vars` object holding `ENVIRONMENT` set to `production`, and list the required secret `API_TOKEN` under `secrets`.",
+          "brief": "Plaintext values go in `vars` and secret values are set with the Wrangler command. Write a config with a `vars` object holding `ENVIRONMENT` set to `production`, and list the required secret `API_TOKEN` under `secrets.required`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/cloudflare.html?exercise=cf-17-vars-and-secrets"
@@ -20223,7 +20223,7 @@
           "id": "cf-36-kv-list",
           "title": "List the keys",
           "chapter": "Cloudflare · Workers KV",
-          "brief": "Listing returns a map of keys to values. Write a handler that lists the keys in `env.KV` with a `prefix` of `user:` and returns the count as the body.",
+          "brief": "Listing returns a page of key descriptors and may include a cursor for the next page. Write a handler that lists the keys in `env.KV` with a `prefix` of `user:` and returns the count for the first page as the body.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/cloudflare.html?exercise=cf-36-kv-list"
@@ -20232,7 +20232,7 @@
           "id": "cf-37-kv-cache-ttl",
           "title": "Set the read cache time",
           "chapter": "Cloudflare · Workers KV",
-          "brief": "A read can ask for the value to be held at the edge for a number of seconds, and the smallest is 30. Write a handler that reads a key with `cacheTtl` set to 600.",
+          "brief": "A read can ask for the value to be held at the edge for a number of seconds, and shorter TTLs may still be constrained by the platform minimum. Write a handler that reads a key with `cacheTtl` set to 600.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/cloudflare.html?exercise=cf-37-kv-cache-ttl"
@@ -20457,7 +20457,7 @@
           "id": "cf-62-r2-presigned",
           "title": "Give out a presigned URL",
           "chapter": "Cloudflare · R2",
-          "brief": "A presigned URL authorises one operation on one object for a limited time. Write a handler that returns a Response whose body is a presigned URL string held in a variable named `presignedUrl`.",
+          "brief": "A presigned URL authorises one operation on one object for a limited time. Write a handler that returns a Response whose body is a presigned URL string held in a variable named `presignedUrl`. For this exercise, assume a trusted signer binding provides `env.SIGNER.getDownloadUrl(key)`.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/cloudflare.html?exercise=cf-62-r2-presigned"
@@ -20556,7 +20556,7 @@
           "id": "cf-73-do-single-threaded",
           "title": "Reason about the single thread",
           "chapter": "Cloudflare · Durable Objects",
-          "brief": "One object handles its events one at a time, so a counter is safe without a lock. Write a method `increment` that reads the count, adds one and writes it back.",
+          "brief": "Use a storage transaction to make the read and write atomic even if a request overlaps another one. Write a method `increment` that reads the count, adds one and writes it back.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/cloudflare.html?exercise=cf-73-do-single-threaded"
@@ -20583,7 +20583,7 @@
           "id": "cf-76-cf-cache-status",
           "title": "Read the cache status",
           "chapter": "Cloudflare · CDN & caching",
-          "brief": "The edge reports what it did in the `cf-cache-status` header. Write a handler that reads the `cf-cache-status` header off the request and returns its value as the body.",
+          "brief": "The edge reports what it did in the `cf-cache-status` header. Write a handler that reads the `cf-cache-status` header off a fetched response and returns its value as the body.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/cloudflare.html?exercise=cf-76-cf-cache-status"
@@ -20842,7 +20842,7 @@
         },
         {
           "id": "cf-105-page-rules-deprecated",
-          "title": "Know that page rules are deprecated",
+          "title": "Migrate legacy rules",
           "chapter": "Cloudflare · CDN & caching",
           "brief": "Page Rules still work but they are deprecated in favour of the modern rules. Write a comment line that says page rules are deprecated.",
           "origin": "",
@@ -21043,7 +21043,7 @@
           "id": "de-14-idempotent-task",
           "title": "Make the task safe to rerun",
           "chapter": "Data Engineering · Pipelines",
-          "brief": "A task that writes rows must be safe to run twice. Write a task called `load_rows` that writes into a table using a merge on the `id` column, so a second run updates rather than duplicates.",
+          "brief": "Write load_rows(connection) to merge rows from staged_events into events on id, using PostgreSQL 15 or later. Assume stage IDs are unique and both tables have id and payload columns. Insert new rows and update the payload for existing IDs.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/data-engineering.html?exercise=de-14-idempotent-task"
@@ -21097,7 +21097,7 @@
           "id": "de-20-dbt-model-config",
           "title": "Configure the model",
           "chapter": "Data Engineering · Transformation",
-          "brief": "The model is materialised as a table and given a description. Write the dbt configuration block for a model named `stg_customers` with `materialized` set to `table` and a `description` for it.",
+          "brief": "In a dbt properties YAML file, define a model entry named stg_customers with a description and config.materialized set to table.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/data-engineering.html?exercise=de-20-dbt-model-config"
@@ -21169,7 +21169,7 @@
           "id": "de-28-kafka-consumer-group",
           "title": "Join a consumer group",
           "chapter": "Data Engineering · Streaming",
-          "brief": "Several consumers share the partitions of a topic. Write the code that subscribes to the topic `orders` with a consumer group id of `processors`.",
+          "brief": "With kafka-python, connect to a practice broker at localhost:9092 using group_id processors, then subscribe to the orders topic.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/data-engineering.html?exercise=de-28-kafka-consumer-group"
@@ -21196,7 +21196,7 @@
           "id": "de-31-parquet-partition",
           "title": "Write the partitioned dataset",
           "chapter": "Data Engineering · Streaming",
-          "brief": "The lakehouse stores columnar Parquet files partitioned by date. Write the code that writes the `events` DataFrame to the path `s3://lake/events`, with `partition_col` set to `occurred_date` and the format set to `parquet`.",
+          "brief": "Using pandas and PyArrow, write the events DataFrame as Parquet to s3://lake/events, partitioned by occurred_date. The target requires configured cloud access in a real run.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/data-engineering.html?exercise=de-31-parquet-partition"
@@ -21205,7 +21205,7 @@
           "id": "de-32-bucket-by-key",
           "title": "Bucket the hot key",
           "chapter": "Data Engineering · Streaming",
-          "brief": "One customer sends a third of the traffic and skews every partition. Write the code that writes the `events` DataFrame to `s3://lake/bucketed` using `bucket_by` with the field `customer_id`.",
+          "brief": "Write the Spark events DataFrame to a bucketed Parquet table named bucketed_events under s3://lake/bucketed. Use bucketBy with 16 buckets and customer_id. A heavily skewed key can still overload one bucket.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/data-engineering.html?exercise=de-32-bucket-by-key"
@@ -21214,7 +21214,7 @@
           "id": "de-33-spark-window",
           "title": "Aggregate in a sliding window",
           "chapter": "Data Engineering · Streaming",
-          "brief": "A sliding window counts the events in the last ten minutes. Write the code that applies `window` with a ten minute duration and slides every minute, then sums the count as `event_count`.",
+          "brief": "With PySpark, group events by a ten-minute window on event_time that slides every minute. Count the rows in each window as event_count.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/data-engineering.html?exercise=de-33-spark-window"
@@ -21223,7 +21223,7 @@
           "id": "de-34-batch-vs-stream",
           "title": "Pick the right trigger",
           "chapter": "Data Engineering · Streaming",
-          "brief": "A report must run every minute and include the last minute of data. Write the trigger definition with a processing time of one minute and a sliding window of one minute, using the `SlidingTrigger` constructor.",
+          "brief": "Use Spark Structured Streaming to count events in one-minute event-time windows and set a processing-time trigger of one minute. Write the results to the console for this demonstration.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/data-engineering.html?exercise=de-34-batch-vs-stream"
@@ -21268,7 +21268,7 @@
           "id": "de-39-run-the-dag",
           "title": "Run the pipeline from the command line",
           "chapter": "Data Engineering · Operations",
-          "brief": "Airflow triggers a backfill from the command line. Write the command that triggers the DAG named `daily_load` for the logical date `2026-01-01`, using `airflow dags trigger`.",
+          "brief": "Create an Airflow run for the daily_load DAG with the logical date 2026-01-01T00:00:00Z. Use airflow dags trigger with --logical-date. This triggers one run.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/data-engineering.html?exercise=de-39-run-the-dag"
@@ -21277,7 +21277,7 @@
           "id": "de-40-list-the-failures",
           "title": "Find the failed runs",
           "chapter": "Data Engineering · Operations",
-          "brief": "The morning check finds out which runs failed overnight. Write the Airflow command that lists the failed task runs for the DAG `daily_load` in the last day, using `airflow tasks states-for-dag-run`.",
+          "brief": "Use airflow tasks states-for-dag-run to list task states as JSON for daily_load at the logical date 2026-01-01T00:00:00Z.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/data-engineering.html?exercise=de-40-list-the-failures"
@@ -21909,7 +21909,7 @@
           "id": "k8s-05-image-digest",
           "title": "Pin the image by digest",
           "chapter": "Kubernetes · Containers",
-          "brief": "A tag can be moved, so a production deployment pins the digest. Write the `kubectl` command that sets the image of the deployment `api` to the digest `registry.example.com/api@sha256:abc123`.",
+          "brief": "Assume the deployment and its container are both named api. For this exercise, use a placeholder SHA-256 digest of 64 lowercase a characters with the image registry.example.com/api. Replace the placeholder with a real image digest in a live cluster.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-05-image-digest"
@@ -22062,7 +22062,7 @@
           "id": "k8s-22-hpa",
           "title": "Scale it on the load",
           "chapter": "Kubernetes · Workloads",
-          "brief": "A horizontal pod autoscaler scales on a metric. Write a HorizontalPodAutoscaler named `api` with `minReplicas: 2`, `maxReplicas: 10` and a CPU target of `70`.",
+          "brief": "Write an autoscaling/v2 HorizontalPodAutoscaler named api targeting the api Deployment. Set minReplicas to 2, maxReplicas to 10, and target 70 percent average CPU utilization using a Resource metric.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-22-hpa"
@@ -22251,7 +22251,7 @@
           "id": "k8s-43-debug-pod",
           "title": "Get a shell in the failed pod",
           "chapter": "Kubernetes · Operations",
-          "brief": "The container will not start and the logs are empty. Write the `kubectl` command that gets a shell in the pod `api-7d9f` in the namespace `production`, overriding the command with `/bin/sh`.",
+          "brief": "Assume the container in the api-7d9f pod is running and has /bin/sh. Write the kubectl command that opens an interactive shell in that pod in the production namespace.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-43-debug-pod"
@@ -22296,7 +22296,7 @@
           "id": "k8s-48-apply-manifest",
           "title": "Apply the manifest",
           "chapter": "Kubernetes · Operations",
-          "brief": "The whole application is one file. Write the `kubectl` command that applies the file `manifests/` to the namespace `production`.",
+          "brief": "Apply all the manifest files directly inside manifests/ in the production namespace of your lab cluster.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-48-apply-manifest"
@@ -22314,7 +22314,7 @@
           "id": "k8s-50-drain-node",
           "title": "Take the node out of service",
           "chapter": "Kubernetes · Operations",
-          "brief": "A node needs maintenance and its pods have to move. Write the `kubectl` command that drains the node `worker-2` so the workloads are moved elsewhere.",
+          "brief": "In the lab cluster, write the command to drain worker-2, allowing DaemonSet pods to remain. Respect disruption budgets and stop if any other safety checks fail.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-50-drain-node"
@@ -22341,7 +22341,7 @@
           "id": "k8s-53-cost-aware-scheduling",
           "title": "Ask for the cheaper node",
           "chapter": "Kubernetes · Operations",
-          "brief": "Spot nodes cost a fraction of on-demand nodes. Write a function called `choose_nodes` that takes a list of node labels and returns the nodes that carry the label `capacity=spot`.",
+          "brief": "Write choose_nodes(nodes) for a list of label collections. Return only the collections containing the exact label \"capacity=spot\", keeping their original order.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/kubernetes.html?exercise=k8s-53-cost-aware-scheduling"

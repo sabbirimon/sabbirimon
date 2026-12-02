@@ -105,8 +105,9 @@ const exercises = [
   }),
   exercise({
     id: 'de-14-idempotent-task', title: 'Make the task safe to rerun', chapter: C + 'Pipelines', language: PY, xp: 40,
-    brief: 'A task that writes rows must be safe to run twice. Write a task called `load_rows` that writes into a table using a merge on the `id` column, so a second run updates rather than duplicates.',
-    words: ['load_rows', 'id'], shapes: ['def\\s+load_rows']
+    solution: "def load_rows(connection):\n    connection.execute(\"\"\"\n        MERGE INTO events AS target\n        USING staged_events AS source\n        ON target.id = source.id\n        WHEN MATCHED THEN UPDATE SET payload = source.payload\n        WHEN NOT MATCHED THEN INSERT (id, payload) VALUES (source.id, source.payload)\n    \"\"\")",
+    brief: "Write load_rows(connection) to merge rows from staged_events into events on id, using PostgreSQL 15 or later. Assume stage IDs are unique and both tables have id and payload columns. Insert new rows and update the payload for existing IDs.",
+    words: ['load_rows', 'id'], shapes: ["def\\s+load_rows\\s*\\(", "MERGE\\s+INTO", "WHEN\\s+MATCHED", "WHEN\\s+NOT\\s+MATCHED"]
   }),
   exercise({
     id: 'de-15-backfill-window',
@@ -116,8 +117,9 @@ const exercises = [
   }),
   exercise({
     id: 'de-16-schedule-interval', title: 'Run it on a schedule', chapter: C + 'Pipelines', language: PY, xp: 30,
+    solution: "schedule = \"0 * * * *\"",
     brief: 'The pipeline runs every hour. Write the Airflow schedule argument as a string holding `0 * * * *`, which is the cron expression for every hour on the hour.',
-    words: ['0 * * * *'], shapes: ['schedule']
+    words: ['0 * * * *'], shapes: ["schedule\\s*=\\s*[\"']0\\s+\\*\\s+\\*\\s+\\*\\s+\\*[\"']"]
   }),
   exercise({
     id: 'de-17-data-quality-check',
@@ -135,13 +137,15 @@ const exercises = [
   /* -- The transformation -------------------------------------------- */
   exercise({
     id: 'de-19-staging-model', title: 'Write the staging model', chapter: C + 'Transformation', language: SQL, xp: 30,
+    solution: "WITH stg_customers AS (\n  SELECT id AS customer_id, full_name, created_at\n  FROM raw_customers\n)\nSELECT customer_id, full_name, created_at\nFROM stg_customers",
     brief: 'A dbt model renames and cleans the raw columns. Write a dbt model named `stg_customers.sql` that selects `id`, `full_name` and `created_at` from the raw table `raw_customers`, renaming `id` to `customer_id`.',
     words: ['stg_customers', 'raw_customers', 'customer_id', 'full_name'], shapes: ['AS\\s+customer_id']
   }),
   exercise({
     id: 'de-20-dbt-model-config', title: 'Configure the model', chapter: C + 'Transformation', language: SQL, xp: 35,
-    brief: 'The model is materialised as a table and given a description. Write the dbt configuration block for a model named `stg_customers` with `materialized` set to `table` and a `description` for it.',
-    words: ['materialized', 'table', 'description'], shapes: ['materialized\\s*:\\s*[\'"]table']
+    solution: "version: 2\nmodels:\n  - name: stg_customers\n    description: Customer identifiers, names, and creation timestamps.\n    config:\n      materialized: table",
+    brief: "In a dbt properties YAML file, define a model entry named stg_customers with a description and config.materialized set to table.",
+    words: ['materialized', 'table', 'description'], shapes: ["materialized\\s*:\\s*[\"\\']?table\\b", "description\\s*:"]
   }),
   exercise({
     id: 'de-21-dbt-test',
@@ -189,7 +193,8 @@ const exercises = [
   }),
   exercise({
     id: 'de-28-kafka-consumer-group', title: 'Join a consumer group', chapter: C + 'Streaming', language: PY, xp: 35,
-    brief: 'Several consumers share the partitions of a topic. Write the code that subscribes to the topic `orders` with a consumer group id of `processors`.',
+    solution: "from kafka import KafkaConsumer\n\nconsumer = KafkaConsumer(bootstrap_servers=[\"localhost:9092\"], group_id=\"processors\")\nconsumer.subscribe([\"orders\"])",
+    brief: "With kafka-python, connect to a practice broker at localhost:9092 using group_id processors, then subscribe to the orders topic.",
     words: ['subscribe', 'orders', 'group_id'], shapes: ['subscribe\\s*\\(']
   }),
   exercise({
@@ -206,23 +211,27 @@ const exercises = [
   }),
   exercise({
     id: 'de-31-parquet-partition', title: 'Write the partitioned dataset', chapter: C + 'Streaming', language: PY, xp: 40,
-    brief: 'The lakehouse stores columnar Parquet files partitioned by date. Write the code that writes the `events` DataFrame to the path `s3://lake/events`, with `partition_col` set to `occurred_date` and the format set to `parquet`.',
-    words: ['partition_col', 'parquet', 'events'], shapes: ['partition_col']
+    solution: "events.to_parquet(\"s3://lake/events\", engine=\"pyarrow\", partition_cols=[\"occurred_date\"], index=False)",
+    brief: "Using pandas and PyArrow, write the events DataFrame as Parquet to s3://lake/events, partitioned by occurred_date. The target requires configured cloud access in a real run.",
+    words: ["to_parquet", "partition_cols", "occurred_date"], shapes: ["\\.to_parquet\\s*\\(", "partition_cols\\s*=\\s*\\[[^\\]]*occurred_date"]
   }),
   exercise({
     id: 'de-32-bucket-by-key', title: 'Bucket the hot key', chapter: C + 'Streaming', language: PY, xp: 40,
-    brief: 'One customer sends a third of the traffic and skews every partition. Write the code that writes the `events` DataFrame to `s3://lake/bucketed` using `bucket_by` with the field `customer_id`.',
-    words: ['bucket_by', 'customer_id'], shapes: ['bucket_by']
+    solution: "(events.write\n    .format(\"parquet\")\n    .option(\"path\", \"s3://lake/bucketed\")\n    .bucketBy(16, \"customer_id\")\n    .saveAsTable(\"bucketed_events\"))",
+    brief: "Write the Spark events DataFrame to a bucketed Parquet table named bucketed_events under s3://lake/bucketed. Use bucketBy with 16 buckets and customer_id. A heavily skewed key can still overload one bucket.",
+    words: ["bucketBy", "customer_id", "saveAsTable"], shapes: ["\\.bucketBy\\s*\\(\\s*16\\s*,", "\\.saveAsTable\\s*\\("]
   }),
   exercise({
     id: 'de-33-spark-window', title: 'Aggregate in a sliding window', chapter: C + 'Streaming', language: PY, xp: 45,
-    brief: 'A sliding window counts the events in the last ten minutes. Write the code that applies `window` with a ten minute duration and slides every minute, then sums the count as `event_count`.',
+    solution: "from pyspark.sql.functions import count, window\n\nsummary = events.groupBy(window(\"event_time\", \"10 minutes\", \"1 minute\")).agg(count(\"*\").alias(\"event_count\"))",
+    brief: "With PySpark, group events by a ten-minute window on event_time that slides every minute. Count the rows in each window as event_count.",
     words: ['window', 'event_count', 'count'], shapes: ['window\\s*\\(']
   }),
   exercise({
     id: 'de-34-batch-vs-stream', title: 'Pick the right trigger', chapter: C + 'Streaming', language: PY, xp: 40,
-    brief: 'A report must run every minute and include the last minute of data. Write the trigger definition with a processing time of one minute and a sliding window of one minute, using the `SlidingTrigger` constructor.',
-    words: ['SlidingTrigger', 'processing_time', 'slide'], shapes: ['SlidingTrigger']
+    solution: "from pyspark.sql.functions import count, window\n\nsummary = events.groupBy(window(\"event_time\", \"1 minute\")).agg(count(\"*\").alias(\"event_count\"))\nquery = (summary.writeStream\n    .outputMode(\"complete\")\n    .format(\"console\")\n    .trigger(processingTime=\"1 minute\")\n    .start())",
+    brief: "Use Spark Structured Streaming to count events in one-minute event-time windows and set a processing-time trigger of one minute. Write the results to the console for this demonstration.",
+    words: ["window", "processingTime", "trigger", "event_count"], shapes: ["window\\s*\\([^)]*1 minute", "\\.trigger\\s*\\(\\s*processingTime"]
   }),
   exercise({
     id: 'de-35-schema-registry', title: 'Register the schema', chapter: C + 'Streaming', language: PY, xp: 35,
@@ -250,16 +259,19 @@ const exercises = [
   }),
   exercise({
     id: 'de-39-run-the-dag', title: 'Run the pipeline from the command line', chapter: C + 'Operations', language: SH, xp: 30,
-    brief: 'Airflow triggers a backfill from the command line. Write the command that triggers the DAG named `daily_load` for the logical date `2026-01-01`, using `airflow dags trigger`.',
-    words: ['airflow', 'dags', 'trigger', 'daily_load'], shapes: ['airflow\\s+dags\\s+trigger', 'daily_load']
+    solution: "airflow dags trigger daily_load --logical-date \"2026-01-01T00:00:00Z\"",
+    brief: "Create an Airflow run for the daily_load DAG with the logical date 2026-01-01T00:00:00Z. Use airflow dags trigger with --logical-date. This triggers one run.",
+    words: ['airflow', 'dags', 'trigger', 'daily_load'], shapes: ["airflow\\s+dags\\s+trigger\\s+daily_load\\b", "--logical-date\\s+[\"\\']?2026-01-01T00:00:00Z"]
   }),
   exercise({
     id: 'de-40-list-the-failures', title: 'Find the failed runs', chapter: C + 'Operations', language: SH, xp: 30,
-    brief: 'The morning check finds out which runs failed overnight. Write the Airflow command that lists the failed task runs for the DAG `daily_load` in the last day, using `airflow tasks states-for-dag-run`.',
-    words: ['airflow', 'tasks', 'daily_load'], shapes: ['airflow\\s+tasks']
+    solution: "airflow tasks states-for-dag-run -o json daily_load \"2026-01-01T00:00:00Z\"",
+    brief: "Use airflow tasks states-for-dag-run to list task states as JSON for daily_load at the logical date 2026-01-01T00:00:00Z.",
+    words: ['airflow', 'tasks', 'daily_load'], shapes: ["airflow\\s+tasks\\s+states-for-dag-run\\b", "(?:-o|--output)\\s+json\\b"]
   }),
   exercise({
     id: 'de-41-run-the-tests', title: 'Run the model tests', chapter: C + 'Operations', language: SH, xp: 30,
+    solution: "dbt test --select staging",
     brief: 'The models are tested before they are deployed. Write the dbt command that runs the tests for the `staging` models only, using `dbt test` with the `--select` flag.',
     words: ['dbt', 'test', '--select', 'staging'], shapes: ['dbt\\s+test', '--select']
   }),

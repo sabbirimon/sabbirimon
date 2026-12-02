@@ -153,7 +153,8 @@ export function stripComments(source, language) {
     }
   }
   if (rules.line) {
-    text = text.split('\n').map(line => {
+    text = text.split('\n').map((line, index) => {
+      if (language === 'bash' && index === 0 && /^#!\s*\//.test(line)) return line;
       const at = line.indexOf(rules.line);
       return at === -1 ? line : line.slice(0, at);
     }).join('\n');

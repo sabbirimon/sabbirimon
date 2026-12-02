@@ -1392,9 +1392,10 @@
       "id": "linux-01-find-the-kernel",
       "language": "bash",
       "chapter": "Linux · What Linux is",
-      "title": "Find the kernel",
+      "title": "Find the kernel version",
       "xp": 15,
-      "brief": "The uname command with the -a flag prints the kernel version, the architecture and the hostname all at once. Run it and show the result.",
+      "brief": "The `uname` command with the `-a` flag prints the kernel version, the architecture and the hostname all at once. Run it and show the result.",
+      "solution": "uname -a",
       "starter": {
         "html": "",
         "css": "",
@@ -1419,9 +1420,10 @@
       "id": "linux-02-find-the-release",
       "language": "bash",
       "chapter": "Linux · What Linux is",
-      "title": "Find the release",
+      "title": "Read the release file",
       "xp": 15,
-      "brief": "The file /etc/os-release says which distribution and release this is. Show it with cat.",
+      "brief": "The file `/etc/os-release` says which distribution and release this is. Show it with `cat`.",
+      "solution": "cat /etc/os-release",
       "starter": {
         "html": "",
         "css": "",
@@ -1448,9 +1450,10 @@
       "id": "linux-03-who-am-i",
       "language": "bash",
       "chapter": "Linux · What Linux is",
-      "title": "Who whoami i",
+      "title": "Say who you are",
       "xp": 15,
-      "brief": "The whoami command prints the account you are running as, and id prints it with every group you belong to. Show both.",
+      "brief": "The `whoami` command prints the account you are running as, and `id` prints it with every group you belong to. Show both.",
+      "solution": "whoami\nid",
       "starter": {
         "html": "",
         "css": "",
@@ -1461,17 +1464,18 @@
         "id"
       ],
       "mustMatch": [
-        "whoami",
-        "^id\\s*$|\\sid\\s"
+        "(?:^|[\\n;])\\s*whoami(?:[ \\t]*$|[ \\t]*[\\n;])",
+        "(?:^|[\\n;])\\s*id(?:[ \\t]*$|[ \\t]*[\\n;])"
       ],
       "mustNotMatch": [],
       "requirements": [],
       "values": [],
       "calls": [],
       "says": {
-        "whoami": "the code that does the task",
+        "whoami": "the word whoami",
         "id": "the word id",
-        "^id\\s*$|\\sid\\s": "the code that does the task"
+        "(?:^|[\\n;])\\s*whoami(?:[ \\t]*$|[ \\t]*[\\n;])": "the code that does the task",
+        "(?:^|[\\n;])\\s*id(?:[ \\t]*$|[ \\t]*[\\n;])": "the code that does the task"
       }
     },
     {
@@ -1480,7 +1484,8 @@
       "chapter": "Linux · What Linux is",
       "title": "Read the machine name",
       "xp": 15,
-      "brief": "The hostname command prints the name of the machine. Run it and show the result.",
+      "brief": "The `hostname` command prints the name of the machine. Run it and show the result.",
+      "solution": "hostname",
       "starter": {
         "html": "",
         "css": "",
@@ -1506,7 +1511,8 @@
       "chapter": "Linux · The shell",
       "title": "Print the current directory",
       "xp": 15,
-      "brief": "The pwd command prints the directory you are standing in. Run it and show the result.",
+      "brief": "The `pwd` command prints the directory you are standing in. Run it and show the result.",
+      "solution": "pwd",
       "starter": {
         "html": "",
         "css": "",
@@ -1530,9 +1536,10 @@
       "id": "linux-06-change-directory",
       "language": "bash",
       "chapter": "Linux · The shell",
-      "title": "Change directory",
+      "title": "Move to a directory",
       "xp": 15,
-      "brief": "The cd command changes directory and ~ is your home directory. Change into your home directory and print where you ended up.",
+      "brief": "The `cd` command changes directory and `~` is your home directory. Change into your home directory and print where you ended up.",
+      "solution": "cd ~ && pwd",
       "starter": {
         "html": "",
         "css": "",
@@ -1560,9 +1567,10 @@
       "id": "linux-07-go-back",
       "language": "bash",
       "chapter": "Linux · The shell",
-      "title": "Go back",
+      "title": "Go back to the previous directory",
       "xp": 20,
-      "brief": "The cd - shortcut returns to the directory you were in before the last cd. Use it and print where you are.",
+      "brief": "The `cd -` shortcut returns to the directory you were in before the last `cd`. Use it and print where you are.",
+      "solution": "cd - && pwd",
       "starter": {
         "html": "",
         "css": "",
@@ -1589,9 +1597,10 @@
       "id": "linux-08-list-files",
       "language": "bash",
       "chapter": "Linux · The shell",
-      "title": "List files",
+      "title": "List the files",
       "xp": 15,
-      "brief": "The ls command lists what is in a directory. List the files with the long format so the permissions and sizes show.",
+      "brief": "The `ls` command lists what is in a directory. List the files with the long format so the permissions and sizes show.",
+      "solution": "ls -l",
       "starter": {
         "html": "",
         "css": "",
@@ -1616,9 +1625,10 @@
       "id": "linux-09-hidden-files",
       "language": "bash",
       "chapter": "Linux · The shell",
-      "title": "Hidden files",
+      "title": "Show the hidden files too",
       "xp": 20,
-      "brief": "A file whose name starts with a dot is hidden, and ls -a shows them. List every file including the hidden ones with the long format.",
+      "brief": "A file whose name starts with a dot is hidden, and `ls -a` shows them. List every file including the hidden ones with the long format.",
+      "solution": "ls -la",
       "starter": {
         "html": "",
         "css": "",
@@ -1643,9 +1653,10 @@
       "id": "linux-10-list-a-directory",
       "language": "bash",
       "chapter": "Linux · The shell",
-      "title": "List a directory",
+      "title": "List another directory",
       "xp": 20,
-      "brief": "The ls command takes the directory to list. List the contents of /etc and show the result.",
+      "brief": "The `ls` command takes the directory to list. List the contents of `/etc` and show the result.",
+      "solution": "ls /etc",
       "starter": {
         "html": "",
         "css": "",
@@ -1672,9 +1683,10 @@
       "id": "linux-11-cat-a-file",
       "language": "bash",
       "chapter": "Linux · The shell",
-      "title": "Cat a file",
+      "title": "Read a file",
       "xp": 15,
-      "brief": "The cat command prints the whole of a file. Show the contents of /etc/hostname.",
+      "brief": "The `cat` command prints the whole of a file. Show the contents of `/etc/hostname`.",
+      "solution": "cat /etc/hostname",
       "starter": {
         "html": "",
         "css": "",
@@ -1703,7 +1715,8 @@
       "chapter": "Linux · The shell",
       "title": "Read the first and last lines",
       "xp": 20,
-      "brief": "The head command prints the first lines of a file and tail the last. Show the first five lines of /etc/passwd.",
+      "brief": "The `head` command prints the first lines of a file and `tail` the last. Show the first five lines of `/etc/passwd`.",
+      "solution": "head -n 5 /etc/passwd",
       "starter": {
         "html": "",
         "css": "",
@@ -1714,7 +1727,7 @@
         "/etc/passwd"
       ],
       "mustMatch": [
-        "head\\s+(-\\w+\\s+)*\\d*\\s*/etc/passwd|head\\s+-n\\s*5\\s+/etc/passwd"
+        "\\bhead\\s+(?:-n\\s*5|-5)\\s+/etc/passwd\\b"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1723,16 +1736,17 @@
       "says": {
         "head": "the word head",
         "/etc/passwd": "the word /etc/passwd",
-        "head\\s+(-\\w+\\s+)*\\d*\\s*/etc/passwd|head\\s+-n\\s*5\\s+/etc/passwd": "the code that does the task"
+        "\\bhead\\s+(?:-n\\s*5|-5)\\s+/etc/passwd\\b": "the code that does the task"
       }
     },
     {
       "id": "linux-13-man-page",
       "language": "bash",
       "chapter": "Linux · The shell",
-      "title": "Man page",
+      "title": "Open the manual page",
       "xp": 20,
-      "brief": "The man command opens the manual page for a command. Open the manual page for ls and show the first section of it.",
+      "brief": "The `man` command opens the manual page for a command. Open the manual page for `ls` and show the first section of it.",
+      "solution": "man ls",
       "starter": {
         "html": "",
         "css": "",
@@ -1761,7 +1775,8 @@
       "chapter": "Linux · The shell",
       "title": "Copy a file",
       "xp": 20,
-      "brief": "The cp command copies a file and takes the source and the target. Copy /etc/hostname to a file called hostname.copy in the current directory.",
+      "brief": "The `cp` command copies a file and takes the source and the target. Copy `/etc/hostname` to a file called `hostname.copy` in the current directory.",
+      "solution": "cp /etc/hostname hostname.copy",
       "starter": {
         "html": "",
         "css": "",
@@ -1792,7 +1807,8 @@
       "chapter": "Linux · The shell",
       "title": "Rename a file",
       "xp": 20,
-      "brief": "The mv command renames a file when the target is a new name. Rename hostname.copy to hostname.bak.",
+      "brief": "The `mv` command renames a file when the target is a new name. Rename `hostname.copy` to `hostname.bak`.",
+      "solution": "mv hostname.copy hostname.bak",
       "starter": {
         "html": "",
         "css": "",
@@ -1821,9 +1837,10 @@
       "id": "linux-16-copy-a-directory",
       "language": "bash",
       "chapter": "Linux · The shell",
-      "title": "Copy a directory",
+      "title": "Copy a whole directory",
       "xp": 25,
-      "brief": "Copying a directory needs the -r flag. Copy the directory /etc/ssl into a new directory called ssl-backup in the current directory.",
+      "brief": "Copying a directory needs the `-r` flag. Copy the directory `/etc/ssl` into a new directory called `ssl-backup` in the current directory.",
+      "solution": "cp -r /etc/ssl ssl-backup",
       "starter": {
         "html": "",
         "css": "",
@@ -1856,7 +1873,8 @@
       "chapter": "Linux · The shell",
       "title": "Remove a file",
       "xp": 20,
-      "brief": "The rm command removes a file and there is no undo. Remove the file hostname.bak that you made.",
+      "brief": "The `rm` command removes a file and there is no undo. Remove the file `hostname.bak` that you made.",
+      "solution": "rm -- hostname.bak",
       "starter": {
         "html": "",
         "css": "",
@@ -1867,7 +1885,7 @@
         "hostname.bak"
       ],
       "mustMatch": [
-        "rm\\s+(-[a-zA-Z]+\\s+)*hostname\\.bak"
+        "rm\\s+(?:-[a-zA-Z]+\\s+)*(?:--\\s+)?hostname\\.bak\\b"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1876,7 +1894,7 @@
       "says": {
         "rm": "the word rm",
         "hostname.bak": "the word hostname.bak",
-        "rm\\s+(-[a-zA-Z]+\\s+)*hostname\\.bak": "the code that does the task"
+        "rm\\s+(?:-[a-zA-Z]+\\s+)*(?:--\\s+)?hostname\\.bak\\b": "the code that does the task"
       }
     },
     {
@@ -1885,7 +1903,8 @@
       "chapter": "Linux · The shell",
       "title": "Remove a directory",
       "xp": 25,
-      "brief": "Removing a directory needs the -r flag. Remove the directory ssl-backup and everything in it.",
+      "brief": "Removing a directory needs the `-r` flag. Remove the directory `ssl-backup` and everything in it.",
+      "solution": "rm -r -- ssl-backup",
       "starter": {
         "html": "",
         "css": "",
@@ -1897,7 +1916,7 @@
         "ssl-backup"
       ],
       "mustMatch": [
-        "rm\\s+-[a-zA-Z]*r[a-zA-Z]*\\s+ssl-backup"
+        "rm\\s+-[a-zA-Z]*r[a-zA-Z]*\\s+(?:--\\s+)?ssl-backup\\b"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1907,16 +1926,17 @@
         "rm": "the word rm",
         "-r": "the word -r",
         "ssl-backup": "the word ssl-backup",
-        "rm\\s+-[a-zA-Z]*r[a-zA-Z]*\\s+ssl-backup": "the code that does the task"
+        "rm\\s+-[a-zA-Z]*r[a-zA-Z]*\\s+(?:--\\s+)?ssl-backup\\b": "the code that does the task"
       }
     },
     {
       "id": "linux-19-ls-permissions",
       "language": "bash",
       "chapter": "Linux · Files and permissions",
-      "title": "Ls permissions",
+      "title": "Read the permissions of a file",
       "xp": 20,
-      "brief": "The permissions of a file are shown by ls -l. Show the long listing of /etc/passwd and point out the permissions.",
+      "brief": "The permissions of a file are shown by `ls -l`. Show the long listing of `/etc/passwd` and point out the permissions.",
+      "solution": "ls -l /etc/passwd",
       "starter": {
         "html": "",
         "css": "",
@@ -1947,7 +1967,8 @@
       "chapter": "Linux · Files and permissions",
       "title": "Set permissions with numbers",
       "xp": 25,
-      "brief": "A mode of 644 gives the owner read and write and everyone else read. Set the file notes.txt to mode 644.",
+      "brief": "A mode of 644 gives the owner read and write and everyone else read. Set the file `notes.txt` to mode 644.",
+      "solution": "chmod 644 notes.txt",
       "starter": {
         "html": "",
         "css": "",
@@ -1978,7 +1999,8 @@
       "chapter": "Linux · Files and permissions",
       "title": "Set permissions with letters",
       "xp": 25,
-      "brief": "The symbolic form adds or removes rights for the owner, the group or others. Add the execute right for the owner only on the file deploy.sh.",
+      "brief": "The symbolic form adds or removes rights for the owner, the group or others. Add the execute right for the owner only on the file `deploy.sh`.",
+      "solution": "chmod u+x deploy.sh",
       "starter": {
         "html": "",
         "css": "",
@@ -2007,9 +2029,10 @@
       "id": "linux-22-private-key-permissions",
       "language": "bash",
       "chapter": "Linux · Files and permissions",
-      "title": "Private key permissions",
+      "title": "Protect a private key",
       "xp": 25,
-      "brief": "A private key must not be readable by anyone else. Set the file id_ed25519 to mode 600.",
+      "brief": "A private key must not be readable by anyone else. Set the file `id_ed25519` to mode 600.",
+      "solution": "chmod 600 id_ed25519",
       "starter": {
         "html": "",
         "css": "",
@@ -2038,9 +2061,10 @@
       "id": "linux-23-private-directory",
       "language": "bash",
       "chapter": "Linux · Files and permissions",
-      "title": "Private directory",
+      "title": "Make a private directory",
       "xp": 25,
-      "brief": "The.ssh directory holds the keys and must be reachable only by its owner. Set the directory ~/.ssh to mode 700.",
+      "brief": "The `.ssh` directory holds the keys and must be reachable only by its owner. Set the directory `~/.ssh` to mode 700.",
+      "solution": "chmod 700 ~/.ssh",
       "starter": {
         "html": "",
         "css": "",
@@ -2071,7 +2095,8 @@
       "chapter": "Linux · Files and permissions",
       "title": "Change the owner of a file",
       "xp": 25,
-      "brief": "The chown command changes the owner of a file. Give the file report.txt to the user sara and the group devs.",
+      "brief": "The `chown` command changes the owner of a file. Give the file `report.txt` to the user `sara` and the group `devs`.",
+      "solution": "sudo chown sara:devs report.txt",
       "starter": {
         "html": "",
         "css": "",
@@ -2102,9 +2127,10 @@
       "id": "linux-25-find-by-name",
       "language": "bash",
       "chapter": "Linux · Files and permissions",
-      "title": "Find by name",
+      "title": "Find a file by name",
       "xp": 25,
-      "brief": "The find command walks the tree and matches on the name. Find every file under /var/log whose name ends in.log.",
+      "brief": "The `find` command walks the tree and matches on the name. Find every file under `/var/log` whose name ends in `.log`.",
+      "solution": "find /var/log -type f -name '*.log'",
       "starter": {
         "html": "",
         "css": "",
@@ -2135,9 +2161,10 @@
       "id": "linux-26-find-by-size",
       "language": "bash",
       "chapter": "Linux · Files and permissions",
-      "title": "Find by size",
+      "title": "Find a file by size",
       "xp": 25,
-      "brief": "The -size flag of find matches on the size in blocks. Find every file under /home that is bigger than 100 megabytes.",
+      "brief": "The `-size` flag of `find` matches on the size in blocks. Find every file under `/home` that is bigger than 100 megabytes.",
+      "solution": "find /home -type f -size +100M",
       "starter": {
         "html": "",
         "css": "",
@@ -2168,9 +2195,10 @@
       "id": "linux-27-grep-in-file",
       "language": "bash",
       "chapter": "Linux · Files and permissions",
-      "title": "grep in file",
+      "title": "Search inside a file",
       "xp": 25,
-      "brief": "The grep command searches the contents of a file. Find every line in /etc/passwd that mentions the user root.",
+      "brief": "The `grep` command searches the contents of a file. Find every line in `/etc/passwd` that mentions the user `root`.",
+      "solution": "grep 'root' /etc/passwd",
       "starter": {
         "html": "",
         "css": "",
@@ -2182,7 +2210,7 @@
         "root"
       ],
       "mustMatch": [
-        "grep\\s+(-[a-zA-Z]+\\s+)*root\\s+/etc/passwd|grep\\s+(-[a-zA-Z]+\\s+)*/etc/passwd\\s+root"
+        "grep\\s+(?:-[a-zA-Z]+\\s+)*[\"']?root[\"']?\\s+/etc/passwd\\b"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -2192,7 +2220,7 @@
         "grep": "the word grep",
         "/etc/passwd": "the word /etc/passwd",
         "root": "the word root",
-        "grep\\s+(-[a-zA-Z]+\\s+)*root\\s+/etc/passwd|grep\\s+(-[a-zA-Z]+\\s+)*/etc/passwd\\s+root": "the code that does the task"
+        "grep\\s+(?:-[a-zA-Z]+\\s+)*[\"']?root[\"']?\\s+/etc/passwd\\b": "the code that does the task"
       }
     },
     {
@@ -2201,7 +2229,8 @@
       "chapter": "Linux · Files and permissions",
       "title": "Search a whole tree",
       "xp": 25,
-      "brief": "The -r flag of grep searches every file under a directory. Find every file under /etc whose contents mention PermitRootLogin.",
+      "brief": "The `-r` flag of `grep` searches every file under a directory. Find every file under `/etc` whose contents mention `PermitRootLogin`.",
+      "solution": "sudo grep -rl 'PermitRootLogin' /etc",
       "starter": {
         "html": "",
         "css": "",
@@ -2209,12 +2238,11 @@
       },
       "mustContain": [
         "grep",
-        "-r",
         "/etc",
         "PermitRootLogin"
       ],
       "mustMatch": [
-        "grep\\s+(-[a-zA-Z]+\\s+)*-r\\w*\\s+.*PermitRootLogin|grep\\s+-r\\w*\\s+/etc"
+        "grep\\s+(?:-[a-zA-Z]+\\s+)*-[a-zA-Z]*r[a-zA-Z]*\\s+.*PermitRootLogin.*\\s+/etc\\b"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -2222,19 +2250,19 @@
       "calls": [],
       "says": {
         "grep": "the word grep",
-        "-r": "the word -r",
         "/etc": "the word /etc",
         "PermitRootLogin": "the word PermitRootLogin",
-        "grep\\s+(-[a-zA-Z]+\\s+)*-r\\w*\\s+.*PermitRootLogin|grep\\s+-r\\w*\\s+/etc": "the code that does the task"
+        "grep\\s+(?:-[a-zA-Z]+\\s+)*-[a-zA-Z]*r[a-zA-Z]*\\s+.*PermitRootLogin.*\\s+/etc\\b": "the code that does the task"
       }
     },
     {
       "id": "linux-29-read-passwd",
       "language": "bash",
       "chapter": "Linux · Users and groups",
-      "title": "Read passwd",
+      "title": "Read the account database",
       "xp": 20,
-      "brief": "The accounts live in /etc/passwd. Show the line for the user root with grep.",
+      "brief": "The accounts live in `/etc/passwd`. Show the line for the user `root` with `grep`.",
+      "solution": "grep '^root:' /etc/passwd",
       "starter": {
         "html": "",
         "css": "",
@@ -2246,7 +2274,7 @@
         "root"
       ],
       "mustMatch": [
-        "grep\\s+(-[a-zA-Z]+\\s+)*root\\s+/etc/passwd|grep\\s+(-[a-zA-Z]+\\s+)*/etc/passwd\\s+root"
+        "grep\\s+(?:-[a-zA-Z]+\\s+)*[\"']\\^root:[\"']\\s+/etc/passwd\\b"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -2256,16 +2284,17 @@
         "grep": "the word grep",
         "/etc/passwd": "the word /etc/passwd",
         "root": "the word root",
-        "grep\\s+(-[a-zA-Z]+\\s+)*root\\s+/etc/passwd|grep\\s+(-[a-zA-Z]+\\s+)*/etc/passwd\\s+root": "the code that does the task"
+        "grep\\s+(?:-[a-zA-Z]+\\s+)*[\"']\\^root:[\"']\\s+/etc/passwd\\b": "the code that does the task"
       }
     },
     {
       "id": "linux-30-read-groups",
       "language": "bash",
       "chapter": "Linux · Users and groups",
-      "title": "Read groups",
+      "title": "Read the group database",
       "xp": 20,
-      "brief": "The groups live in /etc/group. Show the contents of that file.",
+      "brief": "The groups live in `/etc/group`. Show the contents of that file.",
+      "solution": "cat /etc/group",
       "starter": {
         "html": "",
         "css": "",
@@ -2294,7 +2323,8 @@
       "chapter": "Linux · Users and groups",
       "title": "Show the groups you are in",
       "xp": 20,
-      "brief": "The id command prints your account and every group you belong to. Run it and show the result.",
+      "brief": "The `id` command prints your account and every group you belong to. Run it and show the result.",
+      "solution": "id",
       "starter": {
         "html": "",
         "css": "",
@@ -2319,9 +2349,10 @@
       "id": "linux-32-add-a-user",
       "language": "bash",
       "chapter": "Linux · Users and groups",
-      "title": "Add a useradd",
+      "title": "Add an account",
       "xp": 25,
-      "brief": "The useradd command makes an account and the -m flag gives it a home directory. Create the user tom with a home directory.",
+      "brief": "The `useradd` command makes an account and the `-m` flag gives it a home directory. Create the user `tom` with a home directory.",
+      "solution": "sudo useradd -m tom",
       "starter": {
         "html": "",
         "css": "",
@@ -2354,7 +2385,8 @@
       "chapter": "Linux · Users and groups",
       "title": "Give an account a group",
       "xp": 25,
-      "brief": "The usermod command changes an account, and the -G flag adds it to a group. Add the user sara to the sudo group.",
+      "brief": "The `usermod` command changes an account, and the `-G` flag adds it to a group. Add the user `sara` to the `sudo` group.",
+      "solution": "sudo usermod -aG sudo sara",
       "starter": {
         "html": "",
         "css": "",
@@ -2388,7 +2420,8 @@
       "chapter": "Linux · Users and groups",
       "title": "See what you may run as root",
       "xp": 25,
-      "brief": "The sudo -l command lists the commands you are allowed to run as root. Show that list.",
+      "brief": "The `sudo -l` command lists the commands you are allowed to run as root. Show that list.",
+      "solution": "sudo -l",
       "starter": {
         "html": "",
         "css": "",
@@ -2417,7 +2450,8 @@
       "chapter": "Linux · Packages",
       "title": "Refresh the package lists",
       "xp": 20,
-      "brief": "Before apt can install anything it needs an up to date list of the packages that are available. Refresh the lists with apt update.",
+      "brief": "Before apt can install anything it needs an up to date list of the packages that are available. Refresh the lists with `apt update`.",
+      "solution": "sudo apt update",
       "starter": {
         "html": "",
         "css": "",
@@ -2446,9 +2480,10 @@
       "id": "linux-36-apt-install",
       "language": "bash",
       "chapter": "Linux · Packages",
-      "title": "Apt installs",
+      "title": "Install a package",
       "xp": 25,
-      "brief": "The apt install command installs a package and everything it needs. Install the package htop.",
+      "brief": "The `apt install` command installs a package and everything it needs. Install the package `htop`.",
+      "solution": "sudo apt install htop",
       "starter": {
         "html": "",
         "css": "",
@@ -2479,9 +2514,10 @@
       "id": "linux-37-apt-remove",
       "language": "bash",
       "chapter": "Linux · Packages",
-      "title": "Apt remove",
+      "title": "Remove a package",
       "xp": 25,
-      "brief": "The apt remove command takes a package off the machine but leaves its configuration files in place. Remove the package htop.",
+      "brief": "The `apt remove` command takes a package off the machine but leaves its configuration files in place. Remove the package `htop`.",
+      "solution": "sudo apt remove htop",
       "starter": {
         "html": "",
         "css": "",
@@ -2512,9 +2548,10 @@
       "id": "linux-38-apt-search",
       "language": "bash",
       "chapter": "Linux · Packages",
-      "title": "Apt search",
+      "title": "Search for a package",
       "xp": 25,
-      "brief": "The apt search command looks through the package lists. Search for a package whose name is nginx.",
+      "brief": "The `apt search` command looks through the package lists. Search for a package whose name is `nginx`.",
+      "solution": "apt search nginx",
       "starter": {
         "html": "",
         "css": "",
@@ -2543,9 +2580,10 @@
       "id": "linux-39-dpkg-list",
       "language": "bash",
       "chapter": "Linux · Packages",
-      "title": "Dpkg lists",
+      "title": "List the installed packages",
       "xp": 25,
-      "brief": "The dpkg -l command lists everything that is installed. Show the list.",
+      "brief": "The `dpkg -l` command lists everything that is installed. Show the list.",
+      "solution": "dpkg -l",
       "starter": {
         "html": "",
         "css": "",
@@ -2572,9 +2610,10 @@
       "id": "linux-40-dpkg-files",
       "language": "bash",
       "chapter": "Linux · Packages",
-      "title": "Dpkg files",
+      "title": "Find the files of a package",
       "xp": 25,
-      "brief": "The dpkg -L command lists every file a package owns. Show the files that the package bash owns.",
+      "brief": "The `dpkg -L` command lists every file a package owns. Show the files that the package `bash` owns.",
+      "solution": "dpkg -L bash",
       "starter": {
         "html": "",
         "css": "",
@@ -2603,9 +2642,10 @@
       "id": "linux-41-ps-list",
       "language": "bash",
       "chapter": "Linux · Processes and services",
-      "title": "Ps lists",
+      "title": "List the running processes",
       "xp": 20,
-      "brief": "The ps aux command lists every process on the machine with the user that owns it. Show the list.",
+      "brief": "The `ps aux` command lists every process on the machine with the user that owns it. Show the list.",
+      "solution": "ps aux",
       "starter": {
         "html": "",
         "css": "",
@@ -2634,7 +2674,8 @@
       "chapter": "Linux · Processes and services",
       "title": "Watch the processes live",
       "xp": 20,
-      "brief": "The top command shows the processes live, updating as you watch. Run it and show the output.",
+      "brief": "The `top` command shows the processes live, updating as you watch. Run it and show the output.",
+      "solution": "top",
       "starter": {
         "html": "",
         "css": "",
@@ -2658,16 +2699,16 @@
       "id": "linux-43-systemctl-status",
       "language": "bash",
       "chapter": "Linux · Processes and services",
-      "title": "Check a Service",
+      "title": "Check a service",
       "xp": 25,
-      "brief": "The systemctl status command says whether a service is running and shows the last few lines of its log. Check the status of ssh.",
+      "brief": "The `systemctl status` command says whether a service is running and shows the last few lines of its log. Check the status of `ssh`.",
+      "solution": "systemctl status ssh",
       "starter": {
         "html": "",
         "css": "",
         "js": "# Check a service\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
-        "sudo",
         "systemctl",
         "status",
         "ssh"
@@ -2680,7 +2721,6 @@
       "values": [],
       "calls": [],
       "says": {
-        "sudo": "the word sudo",
         "systemctl": "the word systemctl",
         "status": "the word status",
         "ssh": "the word ssh",
@@ -2691,9 +2731,10 @@
       "id": "linux-44-systemctl-restart",
       "language": "bash",
       "chapter": "Linux · Processes and services",
-      "title": "Systemctl restarted",
+      "title": "Restart a service",
       "xp": 25,
-      "brief": "A service picks up a change to its configuration when it is restarted. Restart the ssh service.",
+      "brief": "A service picks up a change to its configuration when it is restarted. Restart the `ssh` service.",
+      "solution": "sudo systemctl restart ssh",
       "starter": {
         "html": "",
         "css": "",
@@ -2724,9 +2765,10 @@
       "id": "linux-45-systemctl-enable",
       "language": "bash",
       "chapter": "Linux · Processes and services",
-      "title": "Start a Service at boot",
+      "title": "Start a service at boot",
       "xp": 25,
-      "brief": "A service that is enabled starts when the machine boots. Enable the ssh service so it starts on its own.",
+      "brief": "A service that is enabled starts when the machine boots. Enable the `ssh` service so it starts on its own.",
+      "solution": "sudo systemctl enable ssh",
       "starter": {
         "html": "",
         "css": "",
@@ -2759,7 +2801,8 @@
       "chapter": "Linux · Processes and services",
       "title": "Reread the unit files",
       "xp": 25,
-      "brief": "systemd reads the unit files at boot, so a change to one needs telling. Reload the unit files and then restart ssh.",
+      "brief": "systemd reads the unit files at boot, so a change to one needs telling. Reload the unit files and then restart `ssh`.",
+      "solution": "sudo systemctl daemon-reload\nsudo systemctl restart ssh",
       "starter": {
         "html": "",
         "css": "",
@@ -2788,9 +2831,10 @@
       "id": "linux-47-journalctl",
       "language": "bash",
       "chapter": "Linux · Processes and services",
-      "title": "Read the Service log",
+      "title": "Read the service log",
       "xp": 25,
-      "brief": "The journalctl command reads what a service has written. Show the log of the ssh service with the -u flag.",
+      "brief": "The `journalctl` command reads what a service has written. Show the log of the `ssh` service with the `-u` flag.",
+      "solution": "sudo journalctl -u ssh",
       "starter": {
         "html": "",
         "css": "",
@@ -2821,9 +2865,10 @@
       "id": "linux-48-journalctl-follow",
       "language": "bash",
       "chapter": "Linux · Processes and services",
-      "title": "Journalctl follow",
+      "title": "Follow a log as it grows",
       "xp": 25,
-      "brief": "The -f flag of journalctl keeps showing new lines as they arrive. Follow the log of the ssh service.",
+      "brief": "The `-f` flag of `journalctl` keeps showing new lines as they arrive. Follow the log of the `ssh` service.",
+      "solution": "sudo journalctl -u ssh -f",
       "starter": {
         "html": "",
         "css": "",
@@ -2854,9 +2899,10 @@
       "id": "linux-49-ip-addresses",
       "language": "bash",
       "chapter": "Linux · Networking",
-      "title": "IP addresses",
+      "title": "Show the addresses of this machine",
       "xp": 25,
-      "brief": "The ip -br addr command shows every interface and its address on one line each. Show the addresses.",
+      "brief": "The `ip -br addr` command shows every interface and its address on one line each. Show the addresses.",
+      "solution": "ip -br addr",
       "starter": {
         "html": "",
         "css": "",
@@ -2887,7 +2933,8 @@
       "chapter": "Linux · Networking",
       "title": "Show the routing table",
       "xp": 25,
-      "brief": "The ip route command shows where the traffic goes, and the first line is the default route. Show the table.",
+      "brief": "The `ip route` command shows where the traffic goes, and the first line is the default route. Show the table.",
+      "solution": "ip route",
       "starter": {
         "html": "",
         "css": "",
@@ -2916,7 +2963,8 @@
       "chapter": "Linux · Networking",
       "title": "Check that a host answers",
       "xp": 20,
-      "brief": "The ping command sends a packet and waits for the answer. Ping the gateway 192.168.1.1 four times.",
+      "brief": "The `ping` command sends a packet and waits for the answer. Ping the gateway `192.168.1.1` four times.",
+      "solution": "ping -c 4 192.168.1.1",
       "starter": {
         "html": "",
         "css": "",
@@ -2947,9 +2995,10 @@
       "id": "linux-52-traceroute",
       "language": "bash",
       "chapter": "Linux · Networking",
-      "title": "See the path a Packet takes",
+      "title": "See the path a packet takes",
       "xp": 25,
-      "brief": "The traceroute command shows every hop a packet goes through. Trace the path to example.com.",
+      "brief": "The `traceroute` command shows every hop a packet goes through. Trace the path to `example.com`.",
+      "solution": "traceroute example.com",
       "starter": {
         "html": "",
         "css": "",
@@ -2976,9 +3025,10 @@
       "id": "linux-53-listening-ports",
       "language": "bash",
       "chapter": "Linux · Networking",
-      "title": "Listening ports",
+      "title": "Find the listening ports",
       "xp": 25,
-      "brief": "The ss -tulpn command shows every port something is listening on and which process owns it. Show the list.",
+      "brief": "The `ss -tulpn` command shows every port something is listening on and which process owns it. Show the list.",
+      "solution": "sudo ss -tulpn",
       "starter": {
         "html": "",
         "css": "",
@@ -3007,7 +3057,8 @@
       "chapter": "Linux · Networking",
       "title": "Resolve a name",
       "xp": 25,
-      "brief": "The dig command asks a nameserver a question and shows the answer. Look up the address of example.com with the +short flag.",
+      "brief": "The `dig` command asks a nameserver a question and shows the answer. Look up the address of `example.com` with the `+short` flag.",
+      "solution": "dig example.com +short",
       "starter": {
         "html": "",
         "css": "",
@@ -3036,9 +3087,10 @@
       "id": "linux-55-hosts-file",
       "language": "bash",
       "chapter": "Linux · Networking",
-      "title": "Hosts file",
+      "title": "Read the local name file",
       "xp": 20,
-      "brief": "The /etc/hosts file maps names to addresses for this machine only, and it wins over the resolver. Show its contents.",
+      "brief": "The `/etc/hosts` file maps names to addresses for this machine only, and it wins over the resolver. Show its contents.",
+      "solution": "cat /etc/hosts",
       "starter": {
         "html": "",
         "css": "",
@@ -3067,7 +3119,8 @@
       "chapter": "Linux · Networking",
       "title": "Check the firewall",
       "xp": 25,
-      "brief": "The ufw status command shows the rules and the default policy of the firewall. Show the status.",
+      "brief": "The `ufw status` command shows the rules and the default policy of the firewall. Show the status.",
+      "solution": "sudo ufw status",
       "starter": {
         "html": "",
         "css": "",
@@ -3099,6 +3152,7 @@
       "title": "Open a port in the firewall",
       "xp": 25,
       "brief": "A port has to be allowed before the firewall will pass the traffic. Allow port 80 over TCP.",
+      "solution": "sudo ufw allow 80/tcp",
       "starter": {
         "html": "",
         "css": "",
@@ -3131,7 +3185,8 @@
       "chapter": "Linux · Storage",
       "title": "List the disks and partitions",
       "xp": 25,
-      "brief": "The lsblk command shows the block devices, their partitions and what is on them. Show the list.",
+      "brief": "The `lsblk` command shows the block devices, their partitions and what is on them. Show the list.",
+      "solution": "lsblk",
       "starter": {
         "html": "",
         "css": "",
@@ -3157,7 +3212,8 @@
       "chapter": "Linux · Storage",
       "title": "Show the space on each filesystem",
       "xp": 20,
-      "brief": "The df -h command shows how much space is used on each filesystem in a form a human can read. Show it.",
+      "brief": "The `df -h` command shows how much space is used on each filesystem in a form a human can read. Show it.",
+      "solution": "df -h",
       "starter": {
         "html": "",
         "css": "",
@@ -3184,9 +3240,10 @@
       "id": "linux-60-df-inodes",
       "language": "bash",
       "chapter": "Linux · Storage",
-      "title": "Df inodes",
+      "title": "Check the free inodes",
       "xp": 25,
-      "brief": "A filesystem can run out of inodes before it runs out of bytes. The df -i command shows the inodes. Show it.",
+      "brief": "A filesystem can run out of inodes before it runs out of bytes. The `df -i` command shows the inodes. Show it.",
+      "solution": "df -i",
       "starter": {
         "html": "",
         "css": "",
@@ -3215,7 +3272,8 @@
       "chapter": "Linux · Storage",
       "title": "Find where the space went",
       "xp": 25,
-      "brief": "The du command adds up the size of everything under a directory. Show the size of each thing under /var with du -sh.",
+      "brief": "The `du` command adds up the size of everything under a directory. Show the size of each thing under `/var` with `du -sh`.",
+      "solution": "sudo du -sh /var/*",
       "starter": {
         "html": "",
         "css": "",
@@ -3246,7 +3304,8 @@
       "chapter": "Linux · Storage",
       "title": "Make a filesystem",
       "xp": 30,
-      "brief": "The mkfs.ext4 command makes an ext4 filesystem on a partition. Make one on /dev/sdb1.",
+      "brief": "In a disposable Linux VM, verify that /dev/sdb1 is the unmounted practice partition and contains no data you want to keep. Write the mkfs.ext4 command that formats that partition.",
+      "solution": "sudo mkfs.ext4 /dev/sdb1",
       "starter": {
         "html": "",
         "css": "",
@@ -3277,7 +3336,8 @@
       "chapter": "Linux · Storage",
       "title": "Check a filesystem",
       "xp": 30,
-      "brief": "The fsck.ext4 command checks a filesystem and repairs what it can. Check /dev/sdb1.",
+      "brief": "In the Linux lab VM, check the unmounted practice partition /dev/sdb1 without making changes. Use fsck.ext4 with the -n flag.",
+      "solution": "sudo fsck.ext4 -n /dev/sdb1",
       "starter": {
         "html": "",
         "css": "",
@@ -3286,10 +3346,11 @@
       "mustContain": [
         "sudo",
         "fsck.ext4",
+        "-n",
         "/dev/sdb1"
       ],
       "mustMatch": [
-        "fsck\\.ext4\\s+/dev/sdb1"
+        "fsck\\.ext4\\s+-n\\s+/dev/sdb1\\b"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -3298,8 +3359,9 @@
       "says": {
         "sudo": "the word sudo",
         "fsck.ext4": "the word fsck.ext4",
+        "-n": "the word -n",
         "/dev/sdb1": "the word /dev/sdb1",
-        "fsck\\.ext4\\s+/dev/sdb1": "the code that does the task"
+        "fsck\\.ext4\\s+-n\\s+/dev/sdb1\\b": "the code that does the task"
       }
     },
     {
@@ -3308,7 +3370,8 @@
       "chapter": "Linux · Storage",
       "title": "Read the mount table",
       "xp": 25,
-      "brief": "The /etc/fstab file says which filesystem is mounted where at boot. Show its contents.",
+      "brief": "The `/etc/fstab` file says which filesystem is mounted where at boot. Show its contents.",
+      "solution": "cat /etc/fstab",
       "starter": {
         "html": "",
         "css": "",
@@ -3337,7 +3400,8 @@
       "chapter": "Linux · The shell in earnest",
       "title": "Join three commands together",
       "xp": 30,
-      "brief": "A pipe sends the output of one command into the next. Count the lines of /var/log/syslog that contain the word error by piping cat into grep into wc -l.",
+      "brief": "A pipe sends the output of one command into the next. Count the lines of `/var/log/syslog` that contain the word `error` by piping `cat` into `grep` into `wc -l`.",
+      "solution": "cat /var/log/syslog | grep 'error' | wc -l",
       "starter": {
         "html": "",
         "css": "",
@@ -3368,9 +3432,10 @@
       "id": "linux-66-redirect-output",
       "language": "bash",
       "chapter": "Linux · The shell in earnest",
-      "title": "Redirect output",
+      "title": "Send the output to a file",
       "xp": 25,
-      "brief": "The > operator sends the output of a command into a file instead of the screen. Write the output of ls /etc into a file called etc-listing.txt.",
+      "brief": "The `>` operator sends the output of a command into a file instead of the screen. Write the output of `ls /etc` into a file called `etc-listing.txt`.",
+      "solution": "ls /etc > etc-listing.txt",
       "starter": {
         "html": "",
         "css": "",
@@ -3403,7 +3468,8 @@
       "chapter": "Linux · The shell in earnest",
       "title": "Add to a file",
       "xp": 25,
-      "brief": "The >> operator adds to the end of a file rather than replacing it. Append the output of date to a file called log.txt.",
+      "brief": "The `>>` operator adds to the end of a file rather than replacing it. Append the output of `date` to a file called `log.txt`.",
+      "solution": "date >> log.txt",
       "starter": {
         "html": "",
         "css": "",
@@ -3434,7 +3500,8 @@
       "chapter": "Linux · The shell in earnest",
       "title": "Take columns and order them",
       "xp": 30,
-      "brief": "The cut command takes columns apart and sort orders the lines. Take the first field of each line of /etc/passwd with cut -d: -f1 and sort the result.",
+      "brief": "The `cut` command takes columns apart and `sort` orders the lines. Take the first field of each line of `/etc/passwd` with `cut -d: -f1` and sort the result.",
+      "solution": "cut -d: -f1 /etc/passwd | sort",
       "starter": {
         "html": "",
         "css": "",
@@ -3465,9 +3532,10 @@
       "id": "linux-69-uniq-count",
       "language": "bash",
       "chapter": "Linux · The shell in earnest",
-      "title": "Uniq counts",
+      "title": "Count the repeated lines",
       "xp": 30,
-      "brief": "The uniq -c command counts how many times each line appears, but it only sees lines that are next to each other. Sort the shells from /etc/passwd and count each one with uniq -c.",
+      "brief": "The `uniq -c` command counts how many times each line appears, but it only sees lines that are next to each other. Sort the shells from `/etc/passwd` and count each one with `uniq -c`.",
+      "solution": "cut -d: -f7 /etc/passwd | sort | uniq -c",
       "starter": {
         "html": "",
         "css": "",
@@ -3498,9 +3566,10 @@
       "id": "linux-70-awk-field",
       "language": "bash",
       "chapter": "Linux · The shell in earnest",
-      "title": "awk field",
+      "title": "Pull a field out with awk",
       "xp": 30,
-      "brief": "The awk command reads a line at a time and can print one field of it. Print the first field of every line of /etc/passwd with awk -F: '{print $1}'.",
+      "brief": "The `awk` command reads a line at a time and can print one field of it. Print the first field of every line of `/etc/passwd` with `awk -F: '{print $1}'`.",
+      "solution": "awk -F: '{print $1}' /etc/passwd",
       "starter": {
         "html": "",
         "css": "",
@@ -3529,42 +3598,40 @@
       "id": "linux-71-write-a-script",
       "language": "bash",
       "chapter": "Linux · The shell in earnest",
-      "title": "Write a script",
+      "title": "Write your first script",
       "xp": 30,
-      "brief": "A script is a file of commands with a shebang line at the top. Write a script called hello.sh that starts with #!/bin/bash and prints \"Hello from a script\".",
+      "brief": "A script is a file of commands with a shebang line at the top. Write a script called `hello.sh` that starts with `#!/bin/bash` and prints \"Hello from a script\".",
+      "solution": "#!/bin/bash\nprintf '%s\\n' 'Hello from a script'",
       "starter": {
         "html": "",
         "css": "",
         "js": "# Write your first script\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
-        "#!/bin/bash",
-        "echo",
         "Hello from a script"
       ],
       "mustMatch": [
-        "#!\\s*/bin/bash",
-        "echo\\s+[\"']Hello from a script"
+        "^#!\\s*/bin/bash\\b",
+        "\\b(?:echo|printf)\\s+[^\\n]*Hello from a script"
       ],
       "mustNotMatch": [],
       "requirements": [],
       "values": [],
       "calls": [],
       "says": {
-        "#!/bin/bash": "the word #!/bin/bash",
-        "echo": "the word echo",
         "Hello from a script": "the word Hello from a script",
-        "#!\\s*/bin/bash": "the code that does the task",
-        "echo\\s+[\"']Hello from a script": "the code that does the task"
+        "^#!\\s*/bin/bash\\b": "the code that does the task",
+        "\\b(?:echo|printf)\\s+[^\\n]*Hello from a script": "the code that does the task"
       }
     },
     {
       "id": "linux-72-make-executable",
       "language": "bash",
       "chapter": "Linux · The shell in earnest",
-      "title": "Make executable",
+      "title": "Make the script runnable",
       "xp": 25,
-      "brief": "A script needs the execute bit before it can be run directly. Give hello.sh the mode 755.",
+      "brief": "A script needs the execute bit before it can be run directly. Give `hello.sh` the mode 755.",
+      "solution": "chmod 755 hello.sh",
       "starter": {
         "html": "",
         "css": "",
@@ -3595,7 +3662,8 @@
       "chapter": "Linux · The shell in earnest",
       "title": "Run the script",
       "xp": 25,
-      "brief": "A script in the current directory is run with./ in front of its name. Run hello.sh and show the output.",
+      "brief": "A script in the current directory is run with `./` in front of its name. Run `hello.sh` and show the output.",
+      "solution": "./hello.sh",
       "starter": {
         "html": "",
         "css": "",
@@ -3620,106 +3688,102 @@
       "id": "linux-74-script-arguments",
       "language": "bash",
       "chapter": "Linux · The shell in earnest",
-      "title": "Script arguments",
+      "title": "Take an argument in a script",
       "xp": 30,
-      "brief": "A script reads its arguments as $1 and $2. Write a script called greet.sh that prints the first argument it was given.",
+      "brief": "A script reads its arguments as `$1` and `$2`. Write a script called `greet.sh` that prints the first argument it was given.",
+      "solution": "#!/bin/bash\nprintf '%s\\n' \"$1\"",
       "starter": {
         "html": "",
         "css": "",
         "js": "# Take an argument in a script\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
-        "#!/bin/bash",
-        "$1",
-        "echo"
+        "$1"
       ],
       "mustMatch": [
-        "#!\\s*/bin/bash",
-        "\\$1"
+        "^#!\\s*/bin/bash\\b",
+        "\\b(?:echo|printf)\\s+[^\\n]*\"\\$1\""
       ],
       "mustNotMatch": [],
       "requirements": [],
       "values": [],
       "calls": [],
       "says": {
-        "#!/bin/bash": "the word #!/bin/bash",
         "$1": "the word $1",
-        "echo": "the word echo",
-        "#!\\s*/bin/bash": "the code that does the task",
-        "\\$1": "the code that does the task"
+        "^#!\\s*/bin/bash\\b": "the code that does the task",
+        "\\b(?:echo|printf)\\s+[^\\n]*\"\\$1\"": "the code that does the task"
       }
     },
     {
       "id": "linux-75-script-if",
       "language": "bash",
       "chapter": "Linux · The shell in earnest",
-      "title": "Script if",
+      "title": "Branch inside a script",
       "xp": 30,
-      "brief": "A script can make a decision with if and a test in square brackets. Write a script called check.sh that tests whether the first argument is \"yes\" and prints \"confirmed\" when it is.",
+      "brief": "A script can make a decision with `if` and a test in square brackets. Write a script called `check.sh` that tests whether the first argument is \"yes\" and prints \"confirmed\" when it is.",
+      "solution": "#!/bin/bash\nif [ \"$1\" = \"yes\" ]; then\n  printf '%s\\n' 'confirmed'\nfi",
       "starter": {
         "html": "",
         "css": "",
         "js": "# Branch inside a script\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
-        "#!/bin/bash",
         "if",
         "[",
         "\"$1\"",
         "confirmed"
       ],
       "mustMatch": [
-        "#!\\s*/bin/bash",
-        "if\\s+\\[",
-        "confirmed"
+        "^#!\\s*/bin/bash\\b",
+        "if\\s+\\[\\s*\"\\$1\"\\s*=\\s*[\"\\']?yes",
+        "\\b(?:echo|printf)\\s+[^\\n]*confirmed"
       ],
       "mustNotMatch": [],
       "requirements": [],
       "values": [],
       "calls": [],
       "says": {
-        "#!/bin/bash": "the word #!/bin/bash",
         "if": "the word if",
         "[": "the word [",
         "\"$1\"": "the word \"$1\"",
-        "confirmed": "the code that does the task",
-        "#!\\s*/bin/bash": "the code that does the task",
-        "if\\s+\\[": "the code that does the task"
+        "confirmed": "the word confirmed",
+        "^#!\\s*/bin/bash\\b": "the code that does the task",
+        "if\\s+\\[\\s*\"\\$1\"\\s*=\\s*[\"\\']?yes": "the code that does the task",
+        "\\b(?:echo|printf)\\s+[^\\n]*confirmed": "the code that does the task"
       }
     },
     {
       "id": "linux-76-script-loop",
       "language": "bash",
       "chapter": "Linux · The shell in earnest",
-      "title": "Script loops",
+      "title": "Loop inside a script",
       "xp": 30,
-      "brief": "A for loop walks through a list. Write a script called count.sh that loops over range style numbers 1 2 3 4 5 and prints each one.",
+      "brief": "A `for` loop walks through a list. Write a script called `count.sh` that loops over `range` style numbers 1 2 3 4 5 and prints each one.",
+      "solution": "#!/bin/bash\nfor number in 1 2 3 4 5; do\n  printf '%s\\n' \"$number\"\ndone",
       "starter": {
         "html": "",
         "css": "",
         "js": "# Loop inside a script\n# Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
-        "#!/bin/bash",
         "for",
-        "in",
-        "echo"
+        "in"
       ],
       "mustMatch": [
-        "#!\\s*/bin/bash",
-        "for\\s+\\w+\\s+in\\s+"
+        "^#!\\s*/bin/bash\\b",
+        "for\\s+\\w+\\s+in\\s+1\\s+2\\s+3\\s+4\\s+5\\b",
+        "\\b(?:echo|printf)\\s+"
       ],
       "mustNotMatch": [],
       "requirements": [],
       "values": [],
       "calls": [],
       "says": {
-        "#!/bin/bash": "the word #!/bin/bash",
         "for": "the word for",
         "in": "the word in",
-        "echo": "the word echo",
-        "#!\\s*/bin/bash": "the code that does the task",
-        "for\\s+\\w+\\s+in\\s+": "the code that does the task"
+        "^#!\\s*/bin/bash\\b": "the code that does the task",
+        "for\\s+\\w+\\s+in\\s+1\\s+2\\s+3\\s+4\\s+5\\b": "the code that does the task",
+        "\\b(?:echo|printf)\\s+": "the code that does the task"
       }
     },
     {
@@ -3728,7 +3792,8 @@
       "chapter": "Linux · Staying safe",
       "title": "Make a key pair",
       "xp": 30,
-      "brief": "The ssh-keygen command makes the key pair that is the way into a server. Make an ed25519 key pair with a comment saying it belongs to sara.",
+      "brief": "The `ssh-keygen` command makes the key pair that is the way into a server. Make an ed25519 key pair with a comment saying it belongs to sara.",
+      "solution": "ssh-keygen -t ed25519 -C 'sara'",
       "starter": {
         "html": "",
         "css": "",
@@ -3763,7 +3828,8 @@
       "chapter": "Linux · Staying safe",
       "title": "Put the public key on the server",
       "xp": 30,
-      "brief": "The ssh-copy-id command puts your public key into the authorized keys file on the server. Copy your key to the account sara on the host server.",
+      "brief": "The `ssh-copy-id` command puts your public key into the authorized keys file on the server. Copy your key to the account `sara` on the host `server`.",
+      "solution": "ssh-copy-id -i ~/.ssh/id_ed25519.pub sara@server",
       "starter": {
         "html": "",
         "css": "",
@@ -3774,7 +3840,7 @@
         "sara@server"
       ],
       "mustMatch": [
-        "ssh-copy-id\\s+sara@server"
+        "ssh-copy-id\\s+(?:-i\\s+\\S+\\s+)?sara@server\\b"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -3783,16 +3849,17 @@
       "says": {
         "ssh-copy-id": "the word ssh-copy-id",
         "sara@server": "the word sara@server",
-        "ssh-copy-id\\s+sara@server": "the code that does the task"
+        "ssh-copy-id\\s+(?:-i\\s+\\S+\\s+)?sara@server\\b": "the code that does the task"
       }
     },
     {
       "id": "linux-79-sshd-config",
       "language": "bash",
       "chapter": "Linux · Staying safe",
-      "title": "Sshd configured",
+      "title": "Change the ssh configuration",
       "xp": 30,
-      "brief": "The ssh daemon is configured in /etc/ssh/sshd_config. Show the current settings and change PermitRootLogin to no.",
+      "brief": "The ssh daemon is configured in `/etc/ssh/sshd_config`. Show the current settings and change `PermitRootLogin` to `no`.",
+      "solution": "sudo cat /etc/ssh/sshd_config\nprintf '%s\\n' 'Set the global directive to: PermitRootLogin no'\nsudoedit /etc/ssh/sshd_config\nsudo sshd -t",
       "starter": {
         "html": "",
         "css": "",
@@ -3804,27 +3871,31 @@
         "no"
       ],
       "mustMatch": [
-        "/etc/ssh/sshd_config",
-        "PermitRootLogin\\s+no"
+        "cat\\s+/etc/ssh/sshd_config",
+        "sudoedit\\s+/etc/ssh/sshd_config",
+        "PermitRootLogin\\s+no\\b"
       ],
       "mustNotMatch": [],
       "requirements": [],
       "values": [],
       "calls": [],
       "says": {
-        "/etc/ssh/sshd_config": "the code that does the task",
+        "/etc/ssh/sshd_config": "the word /etc/ssh/sshd_config",
         "PermitRootLogin": "the word PermitRootLogin",
         "no": "the word no",
-        "PermitRootLogin\\s+no": "the code that does the task"
+        "cat\\s+/etc/ssh/sshd_config": "the code that does the task",
+        "sudoedit\\s+/etc/ssh/sshd_config": "the code that does the task",
+        "PermitRootLogin\\s+no\\b": "the code that does the task"
       }
     },
     {
       "id": "linux-80-sshd-test",
       "language": "bash",
       "chapter": "Linux · Staying safe",
-      "title": "Sshd test",
+      "title": "Test the configuration before reloading",
       "xp": 30,
-      "brief": "A broken ssh configuration locks you out of the machine. The sshd -t command checks the file without applying it. Test the configuration and show that it is good.",
+      "brief": "A broken ssh configuration locks you out of the machine. The `sshd -t` command checks the file without applying it. Test the configuration and show that it is good.",
+      "solution": "sudo sshd -t",
       "starter": {
         "html": "",
         "css": "",
@@ -3855,7 +3926,8 @@
       "chapter": "Linux · Staying safe",
       "title": "Turn off password login",
       "xp": 30,
-      "brief": "Once the keys work, the passwords can be turned off so they cannot be guessed. Set PasswordAuthentication to no in /etc/ssh/sshd_config and reload the service.",
+      "brief": "Once the keys work, the passwords can be turned off so they cannot be guessed. Set `PasswordAuthentication` to `no` in `/etc/ssh/sshd_config` and reload the service.",
+      "solution": "printf '%s\\n' 'Set the global directive to: PasswordAuthentication no'\nsudoedit /etc/ssh/sshd_config\nsudo sshd -t && sudo systemctl reload ssh",
       "starter": {
         "html": "",
         "css": "",
@@ -3868,8 +3940,9 @@
         "reload"
       ],
       "mustMatch": [
-        "PasswordAuthentication\\s+no",
-        "systemctl\\s+reload\\s+ssh"
+        "PasswordAuthentication\\s+no\\b",
+        "sudoedit\\s+/etc/ssh/sshd_config",
+        "systemctl\\s+reload\\s+ssh\\b"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -3880,8 +3953,9 @@
         "no": "the word no",
         "systemctl": "the word systemctl",
         "reload": "the word reload",
-        "PasswordAuthentication\\s+no": "the code that does the task",
-        "systemctl\\s+reload\\s+ssh": "the code that does the task"
+        "PasswordAuthentication\\s+no\\b": "the code that does the task",
+        "sudoedit\\s+/etc/ssh/sshd_config": "the code that does the task",
+        "systemctl\\s+reload\\s+ssh\\b": "the code that does the task"
       }
     },
     {
@@ -3890,7 +3964,8 @@
       "chapter": "Linux · Staying safe",
       "title": "Let the updates install themselves",
       "xp": 30,
-      "brief": "The unattended-upgrades package installs the security updates without being asked. Install it and then reconfigure it with dpkg-reconfigure.",
+      "brief": "The `unattended-upgrades` package installs the security updates without being asked. Install it and then reconfigure it with `dpkg-reconfigure`.",
+      "solution": "sudo apt install unattended-upgrades\nsudo dpkg-reconfigure unattended-upgrades",
       "starter": {
         "html": "",
         "css": "",
@@ -3926,7 +4001,8 @@
       "chapter": "Linux · Staying safe",
       "title": "Back a tree up",
       "xp": 30,
-      "brief": "The rsync command copies a tree and only moves what changed. Back up /home/sara into /backup/sara with rsync -avz.",
+      "brief": "The `rsync` command copies a tree and only moves what changed. Back up `/home/sara` into `/backup/sara` with `rsync -avz`.",
+      "solution": "sudo rsync -avz /home/sara/ /backup/sara/",
       "starter": {
         "html": "",
         "css": "",
@@ -3939,7 +4015,7 @@
         "/backup/sara"
       ],
       "mustMatch": [
-        "rsync\\s+(-[a-zA-Z]+\\s+)*-avz\\s+/home/sara\\s+/backup/sara"
+        "rsync\\s+(?:-[a-zA-Z]+\\s+)*-avz\\s+/home/sara/?\\s+/backup/sara/?"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -3950,16 +4026,17 @@
         "-avz": "the word -avz",
         "/home/sara": "the word /home/sara",
         "/backup/sara": "the word /backup/sara",
-        "rsync\\s+(-[a-zA-Z]+\\s+)*-avz\\s+/home/sara\\s+/backup/sara": "the code that does the task"
+        "rsync\\s+(?:-[a-zA-Z]+\\s+)*-avz\\s+/home/sara/?\\s+/backup/sara/?": "the code that does the task"
       }
     },
     {
       "id": "linux-84-verify-backup",
       "language": "bash",
       "chapter": "Linux · Staying safe",
-      "title": "Verify backup",
+      "title": "Prove the backup works",
       "xp": 30,
-      "brief": "A backup that has never been restored is only a hope. List the contents of the archive backup-2026-01-12.tar.gz with tar -tzf and show the first few entries.",
+      "brief": "A backup that has never been restored is only a hope. List the contents of the archive `backup-2026-01-12.tar.gz` with `tar -tzf` and show the first few entries.",
+      "solution": "tar -tzf backup-2026-01-12.tar.gz | head",
       "starter": {
         "html": "",
         "css": "",
@@ -3990,7 +4067,8 @@
       "chapter": "Linux · Staying safe",
       "title": "Read the login history",
       "xp": 25,
-      "brief": "The last command shows who logged in and when. Show the login history.",
+      "brief": "The `last` command shows who logged in and when. Show the login history.",
+      "solution": "last",
       "starter": {
         "html": "",
         "css": "",
@@ -4014,9 +4092,10 @@
       "id": "linux-86-failed-logins",
       "language": "bash",
       "chapter": "Linux · Staying safe",
-      "title": "Failed logins",
+      "title": "Look for the failed logins",
       "xp": 25,
-      "brief": "The lastb command shows the logins that failed. Show the failed login history, which is where a brute force attempt shows up.",
+      "brief": "The `lastb` command shows the logins that failed. Show the failed login history, which is where a brute force attempt shows up.",
+      "solution": "sudo lastb",
       "starter": {
         "html": "",
         "css": "",

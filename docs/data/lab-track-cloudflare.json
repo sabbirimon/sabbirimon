@@ -9,6 +9,7 @@
       "title": "Write the fetch handler",
       "xp": 20,
       "brief": "A Worker answers a request. Write a `fetch` handler that returns a `Response` whose body is the text \"Hello\".",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(\"Hello\");\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -44,6 +45,7 @@
       "title": "Read the method off the request",
       "xp": 20,
       "brief": "The handler receives the request. Write a handler that reads the `method` property of the request and returns a Response saying \"GET\" or \"POST\".",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(request.method);\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -73,6 +75,7 @@
       "title": "Parse the request URL",
       "xp": 20,
       "brief": "The request URL can be parsed with the standard `URL` class. Write a handler that reads the pathname of the request URL and returns it as the body.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(new URL(request.url).pathname);\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -102,6 +105,7 @@
       "title": "Answer with JSON",
       "xp": 20,
       "brief": "An API answers with JSON. Write a handler that returns a Response whose body is the JSON string `{\"ok\":true}`, with the content type header set to `application/json`.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(JSON.stringify({ok: true}), {\n      headers: {\"Content-Type\": \"application/json\"}\n    });\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -131,6 +135,7 @@
       "title": "Set the status code",
       "xp": 20,
       "brief": "A Response is built with a body, a status and optional headers. Write a handler that returns a Response with the body \"Not found\" and the status 404.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(\"Not found\", {status: 404});\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -158,6 +163,7 @@
       "title": "Read a binding",
       "xp": 25,
       "brief": "Configuration arrives in the `env` argument as bindings. Write a handler that reads `env.MY_VAR` and returns its value as the body.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(env.MY_VAR);\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -185,6 +191,7 @@
       "title": "Do not count in a global variable",
       "xp": 30,
       "brief": "A Worker runs on many machines and a module-level variable is not shared between them. Write a handler that keeps its counter inside the handler function instead of at module scope, using a local `let count` that starts at 1.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    let count = 1;\n    return new Response(String(count));\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -217,6 +224,7 @@
       "title": "Make a subrequest",
       "xp": 25,
       "brief": "A Worker can fetch another URL with the standard `fetch`. Write a handler that fetches `https://example.com` and returns the response status as the body.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const upstream = await fetch(\"https://example.com\");\n    return new Response(String(upstream.status));\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -246,6 +254,7 @@
       "title": "Finish work after the response",
       "xp": 30,
       "brief": "`ctx.waitUntil` keeps the Worker alive after the response is sent. Write a handler that returns \"queued\" and passes a promise to `ctx.waitUntil`.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const work = Promise.resolve().then(() => console.log(\"Queued work finished\"));\n    ctx.waitUntil(work);\n    return new Response(\"queued\");\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -275,6 +284,7 @@
       "title": "Set response headers",
       "xp": 20,
       "brief": "A header is set on a `Headers` object. Write a handler that returns a Response with the header `x-course` set to `cloudflare`.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const headers = new Headers();\n    headers.set(\"x-course\", \"cloudflare\");\n    return new Response(\"Hello\", {headers});\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -304,6 +314,7 @@
       "title": "Stream the response",
       "xp": 30,
       "brief": "A Response body can be a stream. Write a handler that builds a `ReadableStream` and returns a Response whose body is that stream.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const stream = new ReadableStream({\n      start(controller) {\n        controller.enqueue(new TextEncoder().encode(\"Hello\"));\n        controller.close();\n      }\n    });\n    return new Response(stream, {headers: {\"Content-Type\": \"text/plain\"}});\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -331,6 +342,7 @@
       "title": "Handle a scheduled run",
       "xp": 25,
       "brief": "A Worker can run on a schedule. Write a `scheduled` handler that takes the `controller` argument and returns nothing.",
+      "solution": "export default {\n  async scheduled(controller) {\n    console.log(controller.cron);\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -360,6 +372,7 @@
       "title": "Rewrite the HTML on the way past",
       "xp": 35,
       "brief": "`HTMLRewriter` rewrites a stream of HTML without holding it all in memory. Write a handler that passes the response body through `new HTMLRewriter().on(...)` and returns the transformed response.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const response = new Response(\"<h1>Old title</h1>\", {headers: {\"Content-Type\": \"text/html\"}});\n    return new HTMLRewriter().on(\"h1\", {\n      element(element) { element.setInnerContent(\"New title\"); }\n    }).transform(response);\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -387,6 +400,7 @@
       "title": "Route a path to the Worker",
       "xp": 30,
       "brief": "A route sends a hostname and a path pattern to a Worker. Write the route configuration for a Worker named `api` that matches the path `/api/*` on the zone `example.com`.",
+      "solution": "{\n  \"name\": \"api\",\n  \"routes\": [\n    {\n      \"pattern\": \"example.com/api/*\",\n      \"zone_name\": \"example.com\"\n    }\n  ]\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -397,8 +411,8 @@
         "example.com"
       ],
       "mustMatch": [
-        "\"/api/\\*\"",
-        "zone_name"
+        "\"pattern\"\\s*:\\s*\"example\\.com/api/\\*\"",
+        "\"zone_name\"\\s*:\\s*\"example\\.com\""
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -407,8 +421,8 @@
       "says": {
         "pattern": "the word pattern",
         "example.com": "the word example.com",
-        "\"/api/\\*\"": "the code that does the task",
-        "zone_name": "the code that does the task"
+        "\"pattern\"\\s*:\\s*\"example\\.com/api/\\*\"": "the code that does the task",
+        "\"zone_name\"\\s*:\\s*\"example\\.com\"": "the code that does the task"
       }
     },
     {
@@ -418,6 +432,7 @@
       "title": "Write the Wrangler config",
       "xp": 25,
       "brief": "The config file names the Worker, the entry point and the compatibility date. Write a `wrangler.jsonc` object with `name` set to `my-worker`, `main` set to `src/index.js` and a `compatibility_date` of `2026-11-28`.",
+      "solution": "{\n  \"name\": \"my-worker\",\n  \"main\": \"src/index.js\",\n  \"compatibility_date\": \"2026-11-28\"\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -453,6 +468,7 @@
       "title": "Pin the compatibility date",
       "xp": 25,
       "brief": "The compatibility date decides which runtime behaviour applies, and it is required. Write a config with `compatibility_date` set to `2026-11-28` and a `compatibility_flags` array holding the string `nodejs_compat`.",
+      "solution": "{\n  \"compatibility_date\": \"2026-11-28\",\n  \"compatibility_flags\": [\n    \"nodejs_compat\"\n  ]\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -483,7 +499,8 @@
       "chapter": "Cloudflare · Configuration",
       "title": "Separate the vars from the secrets",
       "xp": 25,
-      "brief": "Plaintext values go in `vars` and secret values are set with the Wrangler command. Write a config with a `vars` object holding `ENVIRONMENT` set to `production`, and list the required secret `API_TOKEN` under `secrets`.",
+      "brief": "Plaintext values go in `vars` and secret values are set with the Wrangler command. Write a config with a `vars` object holding `ENVIRONMENT` set to `production`, and list the required secret `API_TOKEN` under `secrets.required`.",
+      "solution": "{\n  \"vars\": {\n    \"ENVIRONMENT\": \"production\"\n  },\n  \"secrets\": {\n    \"required\": [\n      \"API_TOKEN\"\n    ]\n  }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -496,8 +513,8 @@
         "API_TOKEN"
       ],
       "mustMatch": [
-        "\"vars\"\\s*:\\s*\\{",
-        "\"secrets\"\\s*:\\s*\\[[^\\]]*API_TOKEN"
+        "\"ENVIRONMENT\"\\s*:\\s*\"production\"",
+        "\"secrets\"\\s*:\\s*\\{\\s*\"required\"\\s*:\\s*\\[[^\\]]*\"API_TOKEN\""
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -508,8 +525,8 @@
         "ENVIRONMENT": "the word ENVIRONMENT",
         "secrets": "the word secrets",
         "API_TOKEN": "the word API_TOKEN",
-        "\"vars\"\\s*:\\s*\\{": "the code that does the task",
-        "\"secrets\"\\s*:\\s*\\[[^\\]]*API_TOKEN": "the code that does the task"
+        "\"ENVIRONMENT\"\\s*:\\s*\"production\"": "the code that does the task",
+        "\"secrets\"\\s*:\\s*\\{\\s*\"required\"\\s*:\\s*\\[[^\\]]*\"API_TOKEN\"": "the code that does the task"
       }
     },
     {
@@ -519,6 +536,7 @@
       "title": "Serve static assets from the Worker",
       "xp": 30,
       "brief": "A Worker can serve a folder of static files. Write an `assets` object with `directory` set to `./dist` and `not_found_handling` set to `single-page-application`.",
+      "solution": "{\n  \"assets\": {\n    \"directory\": \"./dist\",\n    \"not_found_handling\": \"single-page-application\"\n  }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -556,6 +574,7 @@
       "title": "Run the Worker before the assets",
       "xp": 30,
       "brief": "By default an asset is served without running the Worker. Write an `assets` object with `run_worker_first` set to the array `[\"/api/*\"]`.",
+      "solution": "{\n  \"assets\": {\n    \"directory\": \"./dist\",\n    \"run_worker_first\": [\n      \"/api/*\"\n    ]\n  }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -585,6 +604,7 @@
       "title": "Declare a named environment",
       "xp": 30,
       "brief": "A named environment is a block in the config with its own `name` and its own bindings. Write an `env` block named `staging` with a `vars` object holding `ENVIRONMENT` set to `staging`.",
+      "solution": "{\n  \"env\": {\n    \"staging\": {\n      \"name\": \"my-worker-staging\",\n      \"vars\": {\n        \"ENVIRONMENT\": \"staging\"\n      }\n    }\n  }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -618,6 +638,7 @@
       "title": "Keep the local secrets out of git",
       "xp": 25,
       "brief": "Local development reads its values from a `.dev.vars` file beside the config. Write the `.gitignore` entry that keeps that file out of the repository.",
+      "solution": ".dev.vars",
       "starter": {
         "html": "",
         "css": "",
@@ -645,6 +666,7 @@
       "title": "Run the Worker locally",
       "xp": 20,
       "brief": "The development server runs on port 8787 by default. Write the command that starts it locally.",
+      "solution": "npx wrangler dev",
       "starter": {
         "html": "",
         "css": "",
@@ -674,6 +696,7 @@
       "title": "Deploy the Worker",
       "xp": 20,
       "brief": "The deploy command uploads the Worker and its assets. Write the command that deploys it.",
+      "solution": "npx wrangler deploy",
       "starter": {
         "html": "",
         "css": "",
@@ -703,6 +726,7 @@
       "title": "Check the build without deploying",
       "xp": 25,
       "brief": "A dry run compiles and bundles the Worker without uploading it. Write the command that does a dry run.",
+      "solution": "npx wrangler deploy --dry-run",
       "starter": {
         "html": "",
         "css": "",
@@ -733,6 +757,7 @@
       "title": "Set a secret",
       "xp": 25,
       "brief": "A secret is set with the command that prompts for its value. Write the command that sets the secret named `API_TOKEN`.",
+      "solution": "npx wrangler secret put API_TOKEN",
       "starter": {
         "html": "",
         "css": "",
@@ -766,6 +791,7 @@
       "title": "Watch the live logs",
       "xp": 25,
       "brief": "The tail command streams the logs from the deployed Worker. Write the command that tails it in the pretty format.",
+      "solution": "npx wrangler tail --format pretty",
       "starter": {
         "html": "",
         "css": "",
@@ -797,6 +823,7 @@
       "title": "Generate the types",
       "xp": 25,
       "brief": "The types command writes the type definitions for the bindings. Write the command that writes them to `worker-configuration.d.ts`.",
+      "solution": "npx wrangler types worker-configuration.d.ts",
       "starter": {
         "html": "",
         "css": "",
@@ -828,6 +855,7 @@
       "title": "Keep the remote variables on deploy",
       "xp": 30,
       "brief": "By default a deploy can replace the variables on the remote Worker. Write the deploy command that keeps the remote variables instead.",
+      "solution": "npx wrangler deploy --keep-vars",
       "starter": {
         "html": "",
         "css": "",
@@ -858,6 +886,7 @@
       "title": "Deploy to a named environment",
       "xp": 25,
       "brief": "The `--env` flag picks the named environment from the config. Write the deploy command that targets the `staging` environment.",
+      "solution": "npx wrangler deploy --env staging",
       "starter": {
         "html": "",
         "css": "",
@@ -891,6 +920,7 @@
       "title": "Start a new Worker",
       "xp": 20,
       "brief": "The init command scaffolds a new Worker from the template. Write the command that creates one named `my-api`.",
+      "solution": "npx wrangler init my-api",
       "starter": {
         "html": "",
         "css": "",
@@ -922,6 +952,7 @@
       "title": "Read a value from KV",
       "xp": 25,
       "brief": "A KV namespace is a binding named on `env`. Write a handler that reads the key `greeting` from `env.KV` and returns the value as the body.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const value = await env.KV.get(\"greeting\");\n    return new Response(value ?? \"Not found\", {status: value === null ? 404 : 200});\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -953,6 +984,7 @@
       "title": "Write a value to KV",
       "xp": 25,
       "brief": "Writing a key is a `put` with the key and the value. Write a handler that stores the string \"hello\" under the key `greeting` in `env.KV`.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    await env.KV.put(\"greeting\", \"hello\");\n    return new Response(null, {status: 204});\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -984,6 +1016,7 @@
       "title": "Handle a missing key",
       "xp": 25,
       "brief": "A key that is not there reads as `null`. Write a handler that reads `env.KV.get(\"missing\")` and returns the body \"not found\" when the value is null.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const value = await env.KV.get(\"missing\");\n    if (value === null) return new Response(\"not found\", {status: 404});\n    return new Response(value);\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1013,6 +1046,7 @@
       "title": "Expire a value",
       "xp": 30,
       "brief": "A KV write can set a relative time to live in seconds, and the smallest value allowed is 60. Write a handler that stores a value with `expirationTtl` set to 3600.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    await env.KV.put(\"greeting\", \"hello\", {expirationTtl: 3600});\n    return new Response(null, {status: 204});\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1042,6 +1076,7 @@
       "title": "Store metadata with the value",
       "xp": 30,
       "brief": "A KV write can carry a metadata object, and it is limited to 1024 bytes. Write a handler that stores a value with a `metadata` object holding `version` set to 2.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    await env.KV.put(\"greeting\", \"hello\", {metadata: {version: 2}});\n    return new Response(null, {status: 204});\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1070,7 +1105,8 @@
       "chapter": "Cloudflare · Workers KV",
       "title": "List the keys",
       "xp": 30,
-      "brief": "Listing returns a map of keys to values. Write a handler that lists the keys in `env.KV` with a `prefix` of `user:` and returns the count as the body.",
+      "brief": "Listing returns a page of key descriptors and may include a cursor for the next page. Write a handler that lists the keys in `env.KV` with a `prefix` of `user:` and returns the count for the first page as the body.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const page = await env.KV.list({prefix: \"user:\"});\n    return new Response(String(page.keys.length));\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1103,7 +1139,8 @@
       "chapter": "Cloudflare · Workers KV",
       "title": "Set the read cache time",
       "xp": 30,
-      "brief": "A read can ask for the value to be held at the edge for a number of seconds, and the smallest is 30. Write a handler that reads a key with `cacheTtl` set to 600.",
+      "brief": "A read can ask for the value to be held at the edge for a number of seconds, and shorter TTLs may still be constrained by the platform minimum. Write a handler that reads a key with `cacheTtl` set to 600.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const value = await env.KV.get(\"greeting\", {cacheTtl: 600});\n    return new Response(value ?? \"Not found\", {status: value === null ? 404 : 200});\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1133,6 +1170,7 @@
       "title": "Create a KV namespace",
       "xp": 25,
       "brief": "A namespace is created with the command that writes the binding into the config. Write the command that creates one named `SESSIONS` with the binding `SESSIONS`.",
+      "solution": "npx wrangler kv namespace create SESSIONS --update-config --binding SESSIONS",
       "starter": {
         "html": "",
         "css": "",
@@ -1170,6 +1208,7 @@
       "title": "Write a key from the command line",
       "xp": 25,
       "brief": "A key can be written without running any code. Write the command that writes the value `hello` to the key `greeting` in the local KV.",
+      "solution": "npx wrangler kv key put greeting hello --binding KV --local",
       "starter": {
         "html": "",
         "css": "",
@@ -1207,6 +1246,7 @@
       "title": "Plan for the eventual consistency",
       "xp": 30,
       "brief": "A write to KV may take up to 60 seconds or more to show up at another location. Write a handler that writes a value and then reads it back, returning the value it read.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    await env.KV.put(\"greeting\", \"hello\");\n    const current = await env.KV.get(\"greeting\");\n    return new Response(current);\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1236,6 +1276,7 @@
       "title": "Prepare a statement",
       "xp": 25,
       "brief": "A D1 query is prepared first and then bound to its values. Write a handler that prepares `SELECT * FROM customers WHERE id = ?` against `env.DB`.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const statement = env.DB.prepare(\"SELECT * FROM customers WHERE id = ?\");\n    return Response.json(await statement.bind(1).first());\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1267,6 +1308,7 @@
       "title": "Bind a value",
       "xp": 25,
       "brief": "The `?` in the statement is filled by a bound value. Write a handler that binds the value 7 to the prepared statement and runs it.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const result = await env.DB.prepare(\"INSERT INTO counters (value) VALUES (?)\").bind(7).run();\n    return Response.json(result);\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1296,6 +1338,7 @@
       "title": "Read the rows back",
       "xp": 25,
       "brief": "The `all` call returns every row the statement matched. Write a handler that runs a query and returns the number of rows as the body.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const {results} = await env.DB.prepare(\"SELECT id FROM customers\").all();\n    return new Response(String(results.length));\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1323,6 +1366,7 @@
       "title": "Read a single row",
       "xp": 25,
       "brief": "The `first` call returns one row or null. Write a handler that runs a query with `first()` and returns the body \"none\" when the result is null.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const customer = await env.DB.prepare(\"SELECT name FROM customers WHERE id = ?\").bind(1).first();\n    return new Response(customer === null ? \"none\" : customer.name);\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1352,6 +1396,7 @@
       "title": "Read the write result",
       "xp": 30,
       "brief": "A write returns a result object with a `success` flag and a `meta` object. Write a handler that runs an insert and returns the value of `meta.changes` as the body.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const result = await env.DB.prepare(\"INSERT INTO customers (name) VALUES (?)\").bind(\"Ada\").run();\n    return new Response(String(result.meta.changes));\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1383,6 +1428,7 @@
       "title": "Run a batch of statements",
       "xp": 30,
       "brief": "Several statements can run together in one batch. Write a handler that calls `env.DB.batch` with an array holding two prepared statements.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const first = env.DB.prepare(\"SELECT id FROM customers WHERE id = ?\").bind(1);\n    const second = env.DB.prepare(\"SELECT id FROM customers WHERE id = ?\").bind(2);\n    return Response.json(await env.DB.batch([first, second]));\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1410,6 +1456,7 @@
       "title": "Write a migration",
       "xp": 30,
       "brief": "A migration is a numbered SQL file. Write the command that creates a migration named `add customers table` for the database `shop`.",
+      "solution": "npx wrangler d1 migrations create shop \"add customers table\"",
       "starter": {
         "html": "",
         "css": "",
@@ -1445,6 +1492,7 @@
       "title": "Apply the migrations",
       "xp": 30,
       "brief": "The apply command runs the pending migrations. Write the command that applies them to the remote database `shop`.",
+      "solution": "npx wrangler d1 migrations apply shop --remote",
       "starter": {
         "html": "",
         "css": "",
@@ -1483,6 +1531,7 @@
       "title": "Create the database",
       "xp": 25,
       "brief": "A database is created with a command that names it and the binding. Write the command that creates a database named `shop` with the binding `DB`.",
+      "solution": "npx wrangler d1 create shop --update-config --binding DB",
       "starter": {
         "html": "",
         "css": "",
@@ -1497,8 +1546,8 @@
         "DB"
       ],
       "mustMatch": [
-        "wrangler\\s+d1\\s+create\\s+shop",
-        "--binding\\s+DB"
+        "wrangler\\s+d1\\s+create\\s+shop\\b",
+        "--binding\\s+DB\\b"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1511,8 +1560,8 @@
         "shop": "the word shop",
         "--binding": "the word --binding",
         "DB": "the word DB",
-        "wrangler\\s+d1\\s+create\\s+shop": "the code that does the task",
-        "--binding\\s+DB": "the code that does the task"
+        "wrangler\\s+d1\\s+create\\s+shop\\b": "the code that does the task",
+        "--binding\\s+DB\\b": "the code that does the task"
       }
     },
     {
@@ -1522,6 +1571,7 @@
       "title": "Write a strict table",
       "xp": 35,
       "brief": "A SQLite table can be declared STRICT, which refuses a value of the wrong type. Write a `CREATE TABLE customers` statement with an `id` column of type INTEGER, a `name` column of type TEXT and the table marked `STRICT`.",
+      "solution": "CREATE TABLE customers (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL\n) STRICT;",
       "starter": {
         "html": "",
         "css": "",
@@ -1561,6 +1611,7 @@
       "title": "Respect the parameter limit",
       "xp": 30,
       "brief": "A query can bind at most 100 values. Write a handler that binds 100 values to a statement with `new Array(100).fill(0)` and runs it.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const values = new Array(100).fill(0);\n    const placeholders = values.map(() => \"?\").join(\", \");\n    const rows = await env.DB.prepare(`SELECT id FROM customers WHERE id IN (${placeholders})`).bind(...values).all();\n    return Response.json(rows.results);\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1592,6 +1643,7 @@
       "title": "Keep the numbers in range",
       "xp": 30,
       "brief": "D1 does not support the BigInt type. Write a handler that binds the number 42 and returns it, using a plain number rather than a BigInt.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const result = await env.DB.prepare(\"SELECT ? AS value\").bind(42).first();\n    return new Response(String(result.value));\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1622,6 +1674,7 @@
       "title": "Run raw SQL from the command line",
       "xp": 25,
       "brief": "The execute command runs a statement without deploying any code. Write the command that runs `SELECT 1` against the remote database `shop`.",
+      "solution": "npx wrangler d1 execute shop --remote --command \"SELECT 1\"",
       "starter": {
         "html": "",
         "css": "",
@@ -1661,6 +1714,7 @@
       "title": "Put an object",
       "xp": 25,
       "brief": "An R2 bucket is a binding named on `env`. Write a handler that stores the string \"hello\" under the key `greeting.txt` in `env.BUCKET`.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    await env.BUCKET.put(\"greeting.txt\", \"hello\");\n    return new Response(null, {status: 204});\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1692,6 +1746,7 @@
       "title": "Get an object",
       "xp": 25,
       "brief": "A `get` on a key that is not there returns null. Write a handler that gets `greeting.txt` from `env.BUCKET` and returns the body \"missing\" when the result is null.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const object = await env.BUCKET.get(\"greeting.txt\");\n    return object === null ? new Response(\"missing\", {status: 404}) : new Response(object.body);\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1725,6 +1780,7 @@
       "title": "Read the object body",
       "xp": 30,
       "brief": "An object with a body exposes a `body` property that is a stream. Write a handler that gets an object and returns a Response whose body is `object.body`.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const object = await env.BUCKET.get(\"greeting.txt\");\n    return object ? new Response(object.body) : new Response(\"missing\", {status: 404});\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1734,7 +1790,7 @@
         "body"
       ],
       "mustMatch": [
-        "body\\s*:\\s*object\\.body"
+        "new\\s+Response\\s*\\(\\s*object\\.body\\b"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1742,7 +1798,7 @@
       "calls": [],
       "says": {
         "body": "the word body",
-        "body\\s*:\\s*object\\.body": "the code that does the task"
+        "new\\s+Response\\s*\\(\\s*object\\.body\\b": "the code that does the task"
       }
     },
     {
@@ -1752,6 +1808,7 @@
       "title": "Copy the stored metadata into the headers",
       "xp": 35,
       "brief": "The stored HTTP metadata is copied into the response headers with `writeHttpMetadata`. Write a handler that gets an object, makes a Headers object and calls `writeHttpMetadata` on it.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const object = await env.BUCKET.get(\"greeting.txt\");\n    if (!object) return new Response(\"missing\", {status: 404});\n    const headers = new Headers();\n    object.writeHttpMetadata(headers);\n    headers.set(\"ETag\", object.httpEtag);\n    return new Response(object.body, {headers});\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1781,6 +1838,7 @@
       "title": "Delete an object",
       "xp": 25,
       "brief": "Deleting an object that is not there is not an error. Write a handler that deletes the key `old.txt` from `env.BUCKET`.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    await env.BUCKET.delete(\"old.txt\");\n    return new Response(null, {status: 204});\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1812,6 +1870,7 @@
       "title": "List the objects",
       "xp": 30,
       "brief": "A bucket can be listed with a prefix. Write a handler that lists the objects in `env.BUCKET` whose key starts with `images/` and returns the count as the body.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const page = await env.BUCKET.list({prefix: \"images/\"});\n    return new Response(String(page.objects.length));\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1841,6 +1900,7 @@
       "title": "Create a bucket",
       "xp": 25,
       "brief": "A bucket is created with a command that names it and the binding. Write the command that creates a bucket named `uploads` with the binding `BUCKET`.",
+      "solution": "npx wrangler r2 bucket create uploads --update-config --binding BUCKET",
       "starter": {
         "html": "",
         "css": "",
@@ -1856,8 +1916,8 @@
         "BUCKET"
       ],
       "mustMatch": [
-        "wrangler\\s+r2\\s+bucket\\s+create\\s+uploads",
-        "--binding\\s+BUCKET"
+        "wrangler\\s+r2\\s+bucket\\s+create\\s+uploads\\b",
+        "--binding\\s+BUCKET\\b"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -1871,8 +1931,8 @@
         "uploads": "the word uploads",
         "--binding": "the word --binding",
         "BUCKET": "the word BUCKET",
-        "wrangler\\s+r2\\s+bucket\\s+create\\s+uploads": "the code that does the task",
-        "--binding\\s+BUCKET": "the code that does the task"
+        "wrangler\\s+r2\\s+bucket\\s+create\\s+uploads\\b": "the code that does the task",
+        "--binding\\s+BUCKET\\b": "the code that does the task"
       }
     },
     {
@@ -1882,6 +1942,7 @@
       "title": "Upload an object from the command line",
       "xp": 25,
       "brief": "An object can be uploaded without running any code. Write the command that uploads the local file `note.txt` to the object `notes/note.txt` in the local bucket `uploads`.",
+      "solution": "npx wrangler r2 object put uploads/notes/note.txt --file note.txt --local",
       "starter": {
         "html": "",
         "css": "",
@@ -1916,7 +1977,8 @@
       "chapter": "Cloudflare · R2",
       "title": "Give out a presigned URL",
       "xp": 35,
-      "brief": "A presigned URL authorises one operation on one object for a limited time. Write a handler that returns a Response whose body is a presigned URL string held in a variable named `presignedUrl`.",
+      "brief": "A presigned URL authorises one operation on one object for a limited time. Write a handler that returns a Response whose body is a presigned URL string held in a variable named `presignedUrl`. For this exercise, assume a trusted signer binding provides `env.SIGNER.getDownloadUrl(key)`.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const presignedUrl = await env.SIGNER.getDownloadUrl(\"greeting.txt\");\n    return new Response(presignedUrl);\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -1997,6 +2059,7 @@
       "title": "Write the Durable Object class",
       "xp": 30,
       "brief": "A Durable Object extends the base class and takes the context and the environment. Write a class `Counter` that extends `DurableObject` and calls `super(ctx, env)` in its constructor.",
+      "solution": "import {DurableObject} from \"cloudflare:workers\";\n\nexport class Counter extends DurableObject {\n  constructor(ctx, env) {\n    super(ctx, env);\n  }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -2032,6 +2095,7 @@
       "title": "Call the object over RPC",
       "xp": 35,
       "brief": "A public method on the class becomes an RPC method. Write a class `Counter` with a public method `increment` that returns the number 1, and a handler that calls `stub.increment()` on the stub from `env.COUNTER.getByName(\"room-1\")`.",
+      "solution": "import {DurableObject} from \"cloudflare:workers\";\n\nexport class Counter extends DurableObject {\n  increment() { return 1; }\n}\n\nexport default {\n  async fetch(request, env, ctx) {\n    const stub = env.COUNTER.getByName(\"room-1\");\n    return new Response(String(await stub.increment()));\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -2063,6 +2127,7 @@
       "title": "Read the state with SQL",
       "xp": 35,
       "brief": "The SQLite-backed storage is reached through `this.ctx.storage.sql`. Write a method that runs `SELECT count FROM visitors` and returns the count.",
+      "solution": "import {DurableObject} from \"cloudflare:workers\";\n\nexport class Counter extends DurableObject {\n  count() {\n    return this.ctx.storage.sql.exec(\"SELECT count FROM visitors\").one().count;\n  }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -2092,6 +2157,7 @@
       "title": "Take the first row",
       "xp": 35,
       "brief": "A cursor returns the rows one at a time, and `one` takes the first. Write a method that runs a query and returns the greeting from the first row.",
+      "solution": "import {DurableObject} from \"cloudflare:workers\";\n\nexport class Greetings extends DurableObject {\n  firstGreeting() {\n    return this.ctx.storage.sql.exec(\"SELECT greeting FROM messages ORDER BY id LIMIT 1\").one().greeting;\n  }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -2119,6 +2185,7 @@
       "title": "Accept a WebSocket",
       "xp": 40,
       "brief": "A WebSocket pair is made with `WebSocketPair` and the server side is handed to the context with `acceptWebSocket`. Write a method that creates a pair, accepts the server side and returns a Response with the client side.",
+      "solution": "import {DurableObject} from \"cloudflare:workers\";\n\nexport class Chat extends DurableObject {\n  async fetch(request) {\n    if (request.headers.get(\"Upgrade\")?.toLowerCase() !== \"websocket\") {\n      return new Response(\"WebSocket required\", {status: 426});\n    }\n    const [client, server] = Object.values(new WebSocketPair());\n    this.ctx.acceptWebSocket(server);\n    return new Response(null, {status: 101, webSocket: client});\n  }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -2150,6 +2217,7 @@
       "title": "Turn on WebSocket hibernation",
       "xp": 40,
       "brief": "Hibernation lets an idle object be evicted without losing the connections. Write the handler method `webSocketMessage` that takes `ws` and `message` and sends a reply with `ws.send`.",
+      "solution": "import {DurableObject} from \"cloudflare:workers\";\n\nexport class Chat extends DurableObject {\n  webSocketMessage(ws, message) {\n    ws.send(message);\n  }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -2183,6 +2251,7 @@
       "title": "Keep state on the connection",
       "xp": 40,
       "brief": "An attachment holds per-connection state across hibernation, and it is limited to 16384 bytes. Write a handler that calls `server.serializeAttachment` with an object holding `userId`.",
+      "solution": "import {DurableObject} from \"cloudflare:workers\";\n\nexport class Chat extends DurableObject {\n  attach(server, userId) {\n    server.serializeAttachment({userId});\n  }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -2212,6 +2281,7 @@
       "title": "Declare the Durable Object",
       "xp": 35,
       "brief": "The config names the binding, the class and the storage backend. Write the `durable_objects` and `exports` objects for a class `Counter` with SQLite storage.",
+      "solution": "{\n  \"durable_objects\": {\n    \"bindings\": [\n      {\n        \"name\": \"COUNTER\",\n        \"class_name\": \"Counter\"\n      }\n    ]\n  },\n  \"exports\": {\n    \"Counter\": {\n      \"type\": \"durable-object\",\n      \"storage\": \"sqlite\"\n    }\n  }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -2252,7 +2322,8 @@
       "chapter": "Cloudflare · Durable Objects",
       "title": "Reason about the single thread",
       "xp": 35,
-      "brief": "One object handles its events one at a time, so a counter is safe without a lock. Write a method `increment` that reads the count, adds one and writes it back.",
+      "brief": "Use a storage transaction to make the read and write atomic even if a request overlaps another one. Write a method `increment` that reads the count, adds one and writes it back.",
+      "solution": "import {DurableObject} from \"cloudflare:workers\";\n\nexport class Counter extends DurableObject {\n  async increment() {\n    return this.ctx.storage.transaction(async txn => {\n      const count = (await txn.get(\"count\") ?? 0) + 1;\n      await txn.put(\"count\", count);\n      return count;\n    });\n  }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -2280,6 +2351,7 @@
       "title": "Set an alarm",
       "xp": 35,
       "brief": "An alarm fires once at a time. Write a method that schedules an alarm for one hour from now with `setAlarm`.",
+      "solution": "import {DurableObject} from \"cloudflare:workers\";\n\nexport class Reminder extends DurableObject {\n  async schedule() {\n    await this.ctx.storage.setAlarm(Date.now() + 60 * 60 * 1000);\n  }\n  async alarm() {\n    console.log(\"Reminder due\");\n  }\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -2307,6 +2379,7 @@
       "title": "Set the cache header",
       "xp": 25,
       "brief": "A response tells the edge how long it may be kept. Write a handler that returns a Response with the header `cache-control` set to `public, max-age=3600`.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const headers = new Headers();\n    headers.set(\"cache-control\", \"public, max-age=3600\");\n    return new Response(\"Public content\", {headers});\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -2335,7 +2408,8 @@
       "chapter": "Cloudflare · CDN & caching",
       "title": "Read the cache status",
       "xp": 30,
-      "brief": "The edge reports what it did in the `cf-cache-status` header. Write a handler that reads the `cf-cache-status` header off the request and returns its value as the body.",
+      "brief": "The edge reports what it did in the `cf-cache-status` header. Write a handler that reads the `cf-cache-status` header off a fetched response and returns its value as the body.",
+      "solution": "export default {\n  async fetch() {\n    const upstream = await fetch(\"https://example.com/\");\n    return new Response(upstream.headers.get(\"cf-cache-status\") ?? \"unavailable\");\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -2345,14 +2419,15 @@
         "cf-cache-status"
       ],
       "mustMatch": [
-        "cf-cache-status"
+        "\\.headers\\.get\\(\\s*[\"\\']cf-cache-status[\"\\']"
       ],
       "mustNotMatch": [],
       "requirements": [],
       "values": [],
       "calls": [],
       "says": {
-        "cf-cache-status": "the code that does the task"
+        "cf-cache-status": "the word cf-cache-status",
+        "\\.headers\\.get\\(\\s*[\"\\']cf-cache-status[\"\\']": "the code that does the task"
       }
     },
     {
@@ -2362,6 +2437,7 @@
       "title": "Use the Cache API",
       "xp": 35,
       "brief": "A Worker can read and write the edge cache directly. Write a handler that opens the cache with `caches.open` and matches the request against it.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const cache = await caches.open(\"course-cache\");\n    return (await cache.match(request)) ?? new Response(\"Cache miss\", {status: 404});\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -2395,6 +2471,7 @@
       "title": "Set the edge TTL apart from the browser TTL",
       "xp": 30,
       "brief": "`s-maxage` sets the shared cache time and leaves the browser time alone. Write a handler that sets the header `cache-control` to `public, max-age=60, s-maxage=3600`.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(\"Public content\", {\n      headers: {\"cache-control\": \"public, max-age=60, s-maxage=3600\"}\n    });\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -2422,6 +2499,7 @@
       "title": "Serve stale while it refreshes",
       "xp": 35,
       "brief": "`stale-while-revalidate` lets the edge serve the old copy while it fetches a new one. Write a handler that sets the header `cache-control` to `public, max-age=60, stale-while-revalidate=86400`.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(\"Public content\", {\n      headers: {\"cache-control\": \"public, max-age=60, stale-while-revalidate=86400\"}\n    });\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -2673,6 +2751,7 @@
       "title": "Add the security headers",
       "xp": 30,
       "brief": "A Worker can set the headers that tell a browser how to behave. Write a handler that sets the header `x-content-type-options` to `nosniff` and `x-frame-options` to `DENY`.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    return new Response(\"Hello\", {\n      headers: {\"x-content-type-options\": \"nosniff\", \"x-frame-options\": \"DENY\"}\n    });\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -2765,6 +2844,7 @@
       "title": "Answer a cross-origin request",
       "xp": 30,
       "brief": "A browser sends a preflight request before a cross-origin call. Write a handler that answers an `OPTIONS` request with the header `access-control-allow-origin` set to `*`.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    if (request.method === \"OPTIONS\") {\n      return new Response(null, {status: 204, headers: {\"access-control-allow-origin\": \"*\"}});\n    }\n    return new Response(\"Not found\", {status: 404});\n  }\n};",
       "starter": {
         "html": "",
         "css": "",
@@ -2926,6 +3006,7 @@
       "title": "Route the tunnel",
       "xp": 40,
       "brief": "The tunnel config lists the hostname rules and the service each one goes to. Write the `ingress` rule that sends `app.example.com` to the local service `http://localhost:3000`.",
+      "solution": "ingress:\n  - hostname: app.example.com\n    service: \"http://localhost:3000\"\n  - service: http_status:404",
       "starter": {
         "html": "",
         "css": "",
@@ -2938,7 +3019,7 @@
       ],
       "mustMatch": [
         "hostname\\s*:\\s*app\\.example\\.com",
-        "service\\s*:\\s*http://localhost:3000"
+        "service\\s*:\\s*[\"\\']?http://localhost:3000"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -2949,7 +3030,7 @@
         "app.example.com": "the word app.example.com",
         "http://localhost:3000": "the word http://localhost:3000",
         "hostname\\s*:\\s*app\\.example\\.com": "the code that does the task",
-        "service\\s*:\\s*http://localhost:3000": "the code that does the task"
+        "service\\s*:\\s*[\"\\']?http://localhost:3000": "the code that does the task"
       }
     },
     {
@@ -3047,6 +3128,7 @@
       "title": "Point a record at Cloudflare",
       "xp": 30,
       "brief": "A proxied record returns the Cloudflare addresses and hides the origin. Write the DNS record that points `www.example.com` at the origin `203.0.113.10` and turns the proxy on.",
+      "solution": "{\n  \"type\": \"A\",\n  \"name\": \"www.example.com\",\n  \"content\": \"203.0.113.10\",\n  \"proxied\": true\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -3084,6 +3166,7 @@
       "title": "Leave a record unproxied",
       "xp": 30,
       "brief": "A DNS-only record returns the real address of the origin. Write the DNS record that points `mail.example.com` at `203.0.113.20` and turns the proxy off.",
+      "solution": "{\n  \"type\": \"A\",\n  \"name\": \"mail.example.com\",\n  \"content\": \"203.0.113.20\",\n  \"proxied\": false\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -3119,6 +3202,7 @@
       "title": "List the records",
       "xp": 30,
       "brief": "The DNS records of a zone are read with a GET on the zone. Write the request that lists them.",
+      "solution": "GET /zones/$ZONE_ID/dns_records",
       "starter": {
         "html": "",
         "css": "",
@@ -3151,6 +3235,7 @@
       "title": "Add a record",
       "xp": 30,
       "brief": "A record is added with a POST that carries the type, the name, the content and the proxy flag. Write the request that adds an `A` record for `api` pointing at `203.0.113.30`, proxied.",
+      "solution": "POST /zones/$ZONE_ID/dns_records\n\n{\n  \"type\": \"A\",\n  \"name\": \"api\",\n  \"content\": \"203.0.113.30\",\n  \"proxied\": true\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -3191,6 +3276,7 @@
       "title": "Use the zone id, not the account id",
       "xp": 30,
       "brief": "The zone id and the account id are not the same, and using the wrong one gives an authentication error. Write the request that lists the zones of the account so the zone id can be found.",
+      "solution": "GET /zones?account.id=$ACCOUNT_ID",
       "starter": {
         "html": "",
         "css": "",
@@ -3221,6 +3307,7 @@
       "title": "Give the Worker a domain",
       "xp": 30,
       "brief": "A Worker route sends a hostname and a path pattern to the Worker. Write the route that sends `api.example.com/api/*` to the Worker named `my-api`.",
+      "solution": "{\n  \"pattern\": \"api.example.com/api/*\",\n  \"script\": \"my-api\"\n}",
       "starter": {
         "html": "",
         "css": "",
@@ -3251,13 +3338,13 @@
       "id": "cf-105-page-rules-deprecated",
       "language": "js",
       "chapter": "Cloudflare · CDN & caching",
-      "title": "Know that page rules are deprecated",
+      "title": "Migrate legacy rules",
       "xp": 30,
       "brief": "Page Rules still work but they are deprecated in favour of the modern rules. Write a comment line that says page rules are deprecated.",
       "starter": {
         "html": "",
         "css": "",
-        "js": "// Write the comment line the brief asks for.\n// Read the brief above for the words to use.\n\n"
+        "js": "// Migrate legacy rules\n// Write the code that completes this exercise.\n\n"
       },
       "mustContain": [
         "page rules",
@@ -3283,6 +3370,7 @@
       "title": "Deploy from the pipeline",
       "xp": 35,
       "brief": "The deploy needs the account id and the API token in the environment. Write the pipeline step that runs `wrangler deploy` with the account id and the token set as the environment variables.",
+      "solution": "- name: Deploy Worker\n  run: npx wrangler deploy\n  env:\n    CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}\n    CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}",
       "starter": {
         "html": "",
         "css": "",
@@ -3318,6 +3406,7 @@
       "title": "Keep the token out of the repository",
       "xp": 25,
       "brief": "The token is an environment variable and it must never be committed. Write the `.gitignore` entry that keeps a `.env` file out of the repository.",
+      "solution": ".env",
       "starter": {
         "html": "",
         "css": "",
@@ -3345,6 +3434,7 @@
       "title": "Hold the token in the pipeline secret store",
       "xp": 30,
       "brief": "The pipeline reads the token from its own secret store. Write the pipeline step that sets `CLOUDFLARE_API_TOKEN` from the secret named `CLOUDFLARE_API_TOKEN`.",
+      "solution": "- name: Deploy Worker\n  run: npx wrangler deploy\n  env:\n    CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}",
       "starter": {
         "html": "",
         "css": "",
@@ -3411,6 +3501,7 @@
       "title": "Open a preview deploy",
       "xp": 35,
       "brief": "A preview deploy goes to a separate address so it can be checked before the production one. Write the command that deploys to the `preview` environment.",
+      "solution": "npx wrangler deploy --env preview",
       "starter": {
         "html": "",
         "css": "",
@@ -3473,6 +3564,7 @@
       "title": "Add a health check route",
       "xp": 30,
       "brief": "A health check tells the load balancer the service is alive. Write a handler that answers the path `/health` with the body \"ok\" and the status 200.",
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const {pathname} = new URL(request.url);\n    if (pathname === \"/health\") return new Response(\"ok\", {status: 200});\n    return new Response(\"Not found\", {status: 404});\n  }\n};",
       "starter": {
         "html": "",
         "css": "",

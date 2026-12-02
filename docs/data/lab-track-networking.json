@@ -25,7 +25,8 @@
       "says": {
         "3\\s*,\\s*4\\s*,\\s*2": "3,4,2"
       },
-      "title": "CCNA: Network Layers — OSI model"
+      "title": "CCNA: Network Layers — OSI model",
+      "solution": "print(3, 4, 2)"
     },
     {
       "id": "ccna-layers-02-tcpip",
@@ -55,14 +56,15 @@
         "transport": "transport",
         "application": "application"
       },
-      "title": "CCNA: Network Layers — TCP/IP model"
+      "title": "CCNA: Network Layers — TCP/IP model",
+      "solution": "layers = [\"network access\", \"internet\", \"transport\", \"application\"]\nprint(*layers, sep=\"\\n\")"
     },
     {
       "id": "ccna-layers-03-encapsulation",
       "language": "python",
       "chapter": "Networking · The protocol stack",
       "xp": 20,
-      "brief": "As data travels down the stack it is encapsulated: each layer adds its own header. Write a function called encapsulate that takes a payload and returns the payload with a header in front of it.",
+      "brief": "Write encapsulate(payload) to return a text payload with the example header \"HDR:\" prepended.",
       "starter": {
         "html": "",
         "css": "",
@@ -79,14 +81,15 @@
       "says": {
         "def\\s+encapsulate\\s*\\([^)]*\\)\\s*:": "a function called encapsulate"
       },
-      "title": "CCNA: Network Layers — Encapsulation"
+      "title": "CCNA: Network Layers — Encapsulation",
+      "solution": "def encapsulate(payload):\n    return \"HDR:\" + payload"
     },
     {
       "id": "ccna-layers-04-port-vs-socket",
       "language": "python",
       "chapter": "Networking · The protocol stack",
       "xp": 20,
-      "brief": "A socket is a protocol, an IP address and a port together. Write a function socket_name that takes a protocol, an address and a port and returns them joined by a colon.",
+      "brief": "A socket endpoint includes an address and port and is used with a transport protocol. Write socket_name(protocol, address, port) for an IPv4 endpoint, joining those three values with colons.",
       "starter": {
         "html": "",
         "css": "",
@@ -105,14 +108,15 @@
         ":": ":",
         "def\\s+socket_name\\s*\\([^)]*\\)\\s*:": "a function called socket_name"
       },
-      "title": "CCNA: Network Layers — Port vs socket"
+      "title": "CCNA: Network Layers — Port vs socket",
+      "solution": "def socket_name(protocol, address, port):\n    return f\"{protocol}:{address}:{port}\""
     },
     {
       "id": "ccna-ip-01-classful",
       "language": "python",
       "chapter": "Networking · IP addressing",
       "xp": 20,
-      "brief": "A classful IPv4 address is split into four octets. Write a function octets that takes a dotted address as a string and returns the four octets as numbers.",
+      "brief": "An IPv4 address has four octets. Write octets(address) to return the four octets of a valid dotted IPv4 address as integers.",
       "starter": {
         "html": "",
         "css": "",
@@ -130,7 +134,8 @@
       "says": {
         "def\\s+octets\\s*\\([^)]*\\)\\s*:": "a function called octets"
       },
-      "title": "CCNA: IP Addressing — Classful addresses"
+      "title": "CCNA: IP Addressing — Classful addresses",
+      "solution": "def octets(address):\n    return [int(part) for part in address.split(\".\")]"
     },
     {
       "id": "ccna-ip-02-network-broadcast",
@@ -154,7 +159,8 @@
       "says": {
         "def\\s+network_address\\s*\\([^)]*\\)\\s*:": "a function called network_address"
       },
-      "title": "CCNA: IP Addressing — Network broadcast"
+      "title": "CCNA: IP Addressing — Network broadcast",
+      "solution": "from ipaddress import IPv4Network\n\ndef network_address(address, prefix):\n    return str(IPv4Network((address, prefix), strict=False).network_address)"
     },
     {
       "id": "ccna-ip-03-broadcast",
@@ -178,14 +184,15 @@
       "says": {
         "def\\s+broadcast_address\\s*\\([^)]*\\)\\s*:": "a function called broadcast_address"
       },
-      "title": "CCNA: IP Addressing — Broadcast"
+      "title": "CCNA: IP Addressing — Broadcast",
+      "solution": "from ipaddress import IPv4Network\n\ndef broadcast_address(address, prefix):\n    return str(IPv4Network((address, prefix), strict=False).broadcast_address)"
     },
     {
       "id": "ccna-ip-04-usable-hosts",
       "language": "python",
       "chapter": "Networking · IP addressing",
       "xp": 20,
-      "brief": "A subnet of 2 raised to the power of the host bits holds that many addresses, and two of them are reserved. Write a function usable_hosts that takes a prefix length and returns the number of usable host addresses.",
+      "brief": "Write usable_hosts(prefix) for IPv4. Exclude the network and broadcast addresses for prefixes from 0 to 30. A /31 point-to-point subnet has two usable addresses and a /32 host route has one.",
       "starter": {
         "html": "",
         "css": "",
@@ -204,7 +211,8 @@
         "**": "**",
         "def\\s+usable_hosts\\s*\\([^)]*\\)\\s*:": "a function called usable_hosts"
       },
-      "title": "CCNA: IP Addressing — Usable hosts"
+      "title": "CCNA: IP Addressing — Usable hosts",
+      "solution": "def usable_hosts(prefix):\n    if not 0 <= prefix <= 32:\n        raise ValueError(\"IPv4 prefix must be between 0 and 32\")\n    addresses = 2 ** (32 - prefix)\n    return addresses if prefix >= 31 else addresses - 2"
     },
     {
       "id": "ccna-ip-05-subnet-mask",
@@ -228,14 +236,15 @@
       "says": {
         "def\\s+mask_from_prefix\\s*\\([^)]*\\)\\s*:": "a function called mask_from_prefix"
       },
-      "title": "CCNA: IP Addressing — Subnet mask"
+      "title": "CCNA: IP Addressing — Subnet mask",
+      "solution": "from ipaddress import IPv4Network\n\ndef mask_from_prefix(prefix):\n    return str(IPv4Network((\"0.0.0.0\", prefix)).netmask)"
     },
     {
       "id": "ccna-ip-06-divide",
       "language": "python",
       "chapter": "Networking · IP addressing",
       "xp": 25,
-      "brief": "To split a network into equal subnets, borrow enough bits for the number of subnets you want, and the rest stay as host bits. Write a function prefix_for that takes the current prefix and the number of subnets wanted, and returns the new prefix length.",
+      "brief": "Write prefix_for(prefix, subnets) to return the smallest new prefix length that provides at least the requested number of equally sized IPv4 subnets. Reject impossible requests.",
       "starter": {
         "html": "",
         "css": "",
@@ -243,7 +252,7 @@
       },
       "mustContain": [
         "return",
-        "**"
+        "subnets"
       ],
       "mustMatch": [
         "def\\s+prefix_for\\s*\\([^)]*\\)\\s*:"
@@ -254,7 +263,8 @@
         "**": "**",
         "def\\s+prefix_for\\s*\\([^)]*\\)\\s*:": "a function called prefix_for"
       },
-      "title": "CCNA: IP Addressing — Borrowing bits for subnets"
+      "title": "CCNA: IP Addressing — Borrowing bits for subnets",
+      "solution": "def prefix_for(prefix, subnets):\n    if not 0 <= prefix <= 32 or subnets < 1:\n        raise ValueError(\"Invalid prefix or subnet count\")\n    borrowed = (subnets - 1).bit_length()\n    if prefix + borrowed > 32:\n        raise ValueError(\"Too many subnets for this prefix\")\n    return prefix + borrowed"
     },
     {
       "id": "ccna-ip-07-private-ranges",
@@ -269,8 +279,9 @@
       },
       "mustContain": [
         "return",
-        "or",
-        "and"
+        "10.0.0.0/8",
+        "172.16.0.0/12",
+        "192.168.0.0/16"
       ],
       "mustMatch": [
         "def\\s+is_private\\s*\\([^)]*\\)\\s*:"
@@ -282,7 +293,8 @@
         "and": "and",
         "def\\s+is_private\\s*\\([^)]*\\)\\s*:": "a function called is_private"
       },
-      "title": "CCNA: IP Addressing — Private ranges"
+      "title": "CCNA: IP Addressing — Private ranges",
+      "solution": "from ipaddress import IPv4Address, IPv4Network\n\ndef is_private(address):\n    value = IPv4Address(address)\n    networks = (\"10.0.0.0/8\", \"172.16.0.0/12\", \"192.168.0.0/16\")\n    return any(value in IPv4Network(network) for network in networks)"
     },
     {
       "id": "ccna-ip-08-loopback",
@@ -310,14 +322,15 @@
         "169": "169",
         "def\\s+address_kind\\s*\\([^)]*\\)\\s*:": "a function called address_kind"
       },
-      "title": "CCNA: IP Addressing — Loopback"
+      "title": "CCNA: IP Addressing — Loopback",
+      "solution": "from ipaddress import IPv4Address, IPv4Network\n\ndef address_kind(address):\n    host = IPv4Address(address)\n    if host in IPv4Network(\"127.0.0.0/8\"):\n        return \"loopback\"\n    if host in IPv4Network(\"169.254.0.0/16\"):\n        return \"link-local\"\n    return \"normal\""
     },
     {
       "id": "ccna-ip-09-public-private",
       "language": "python",
       "chapter": "Networking · IP addressing",
       "xp": 20,
-      "brief": "A public address can be routed on the internet. Write a function is_public that takes a dotted address and returns True when it is not in any of the private or special ranges.",
+      "brief": "Write is_public(address) to identify globally scoped IPv4 unicast addresses. Exclude multicast, private, link-local, and shared address space.",
       "starter": {
         "html": "",
         "css": "",
@@ -336,14 +349,15 @@
         "not": "not",
         "def\\s+is_public\\s*\\([^)]*\\)\\s*:": "a function called is_public"
       },
-      "title": "CCNA: IP Addressing — Public and private addresses"
+      "title": "CCNA: IP Addressing — Public and private addresses",
+      "solution": "from ipaddress import IPv4Address\n\ndef is_public(address):\n    host = IPv4Address(address)\n    return host.is_global and not host.is_multicast"
     },
     {
       "id": "ccna-ip-10-ipv6-short",
       "language": "python",
       "chapter": "Networking · IP addressing",
       "xp": 20,
-      "brief": "An IPv6 address has eight groups of sixteen bits. Write a function groups that takes an IPv6 address and returns its eight groups.",
+      "brief": "Write groups(address) to return eight lowercase four-digit hexadecimal groups from an IPv6 address, expanding any compressed groups.",
       "starter": {
         "html": "",
         "css": "",
@@ -361,14 +375,15 @@
       "says": {
         "def\\s+groups\\s*\\([^)]*\\)\\s*:": "a function called groups"
       },
-      "title": "CCNA: IP Addressing — The eight groups of an IPv6 address"
+      "title": "CCNA: IP Addressing — The eight groups of an IPv6 address",
+      "solution": "from ipaddress import IPv6Address\n\ndef groups(address):\n    return IPv6Address(address).exploded.split(\":\")"
     },
     {
       "id": "ccna-routing-01-longest-prefix",
       "language": "python",
       "chapter": "Networking · Routing",
       "xp": 25,
-      "brief": "A router sends a packet to the route with the longest prefix match, because that route is the most specific. Write a function best_route that takes a list of routes as pairs of prefix and next hop, and returns the next hop with the longest prefix.",
+      "brief": "Write best_route(routes, destination) for IPv4. Each route is a pair of CIDR prefix and next hop. Return the next hop for the longest matching prefix or None if no route matches.",
       "starter": {
         "html": "",
         "css": "",
@@ -388,7 +403,8 @@
         "max": "max",
         "def\\s+best_route\\s*\\([^)]*\\)\\s*:": "a function called best_route"
       },
-      "title": "CCNA: Routing — Longest prefix match"
+      "title": "CCNA: Routing — Longest prefix match",
+      "solution": "from ipaddress import IPv4Address, IPv4Network\n\ndef best_route(routes, destination):\n    host = IPv4Address(destination)\n    candidates = [(IPv4Network(prefix), hop) for prefix, hop in routes]\n    match = max((pair for pair in candidates if host in pair[0]), key=lambda pair: pair[0].prefixlen, default=None)\n    return match[1] if match else None"
     },
     {
       "id": "ccna-routing-02-static-route",
@@ -414,7 +430,8 @@
         "{": "{",
         "def\\s+static_route\\s*\\([^)]*\\)\\s*:": "a function called static_route"
       },
-      "title": "CCNA: Routing — Static routes"
+      "title": "CCNA: Routing — Static routes",
+      "solution": "def static_route(network, mask, next_hop, distance):\n    return {\"network\": network, \"mask\": mask, \"next_hop\": next_hop, \"distance\": distance}"
     },
     {
       "id": "ccna-routing-03-default-route",
@@ -439,7 +456,8 @@
       "says": {
         "def\\s+default_route\\s*\\([^)]*\\)\\s*:": "a function called default_route"
       },
-      "title": "CCNA: Routing — Default route"
+      "title": "CCNA: Routing — Default route",
+      "solution": "def default_route(next_hop):\n    return {\"network\": \"0.0.0.0\", \"mask\": \"0.0.0.0\", \"next_hop\": next_hop}"
     },
     {
       "id": "ccna-routing-04-administrative-distance",
@@ -464,7 +482,8 @@
       "says": {
         "def\\s+pick_route\\s*\\([^)]*\\)\\s*:": "a function called pick_route"
       },
-      "title": "CCNA: Routing — Administrative distance"
+      "title": "CCNA: Routing — Administrative distance",
+      "solution": "def pick_route(first, second):\n    return first if first[\"distance\"] <= second[\"distance\"] else second"
     },
     {
       "id": "ccna-routing-05-ospf-area",
@@ -491,14 +510,15 @@
         "0": "0",
         "def\\s+area_role\\s*\\([^)]*\\)\\s*:": "a function called area_role"
       },
-      "title": "CCNA: Routing — OSPF areas"
+      "title": "CCNA: Routing — OSPF areas",
+      "solution": "def area_role(area):\n    return \"backbone\" if area == 0 else \"regular\""
     },
     {
       "id": "ccna-routing-06-neighbor-state",
       "language": "python",
       "chapter": "Networking · Routing",
       "xp": 20,
-      "brief": "Two OSPF routers only exchange routes once they reach the FULL neighbour state, which needs the exchange of hello, database description, link state request and link state update packets. Write a function states_needed that returns the four packet names in order.",
+      "brief": "During OSPF adjacency formation, routers exchange several packet types. Write states_needed() to return the names of these four types in the order introduced in this lesson: Hello, Database Description, Link State Request, and Link State Update.",
       "starter": {
         "html": "",
         "css": "",
@@ -519,14 +539,15 @@
       "says": {
         "def\\s+states_needed\\s*\\([^)]*\\)\\s*:": "a function called states_needed"
       },
-      "title": "CCNA: Routing — Neighbor state"
+      "title": "CCNA: Routing — Neighbor state",
+      "solution": "def states_needed():\n    return [\"Hello\", \"Database Description\", \"Link State Request\", \"Link State Update\"]"
     },
     {
       "id": "ccna-routing-07-bgp-as",
       "language": "python",
       "chapter": "Networking · Routing",
       "xp": 20,
-      "brief": "BGP exchanges routes between autonomous systems, and it uses the ASN as its neighbour identifier. Write a function bgp_peer that takes a local ASN and a peer ASN and returns a dictionary describing the session.",
+      "brief": "Write bgp_peer(local_asn, peer_asn) to return the two AS numbers and a session type. Equal AS numbers indicate iBGP, and different numbers indicate eBGP.",
       "starter": {
         "html": "",
         "css": "",
@@ -545,7 +566,8 @@
         "{": "{",
         "def\\s+bgp_peer\\s*\\([^)]*\\)\\s*:": "a function called bgp_peer"
       },
-      "title": "CCNA: Routing — BGP ASN"
+      "title": "CCNA: Routing — BGP ASN",
+      "solution": "def bgp_peer(local_asn, peer_asn):\n    return {\"local_asn\": local_asn, \"peer_asn\": peer_asn, \"type\": \"iBGP\" if local_asn == peer_asn else \"eBGP\"}"
     },
     {
       "id": "ccna-routing-08-eigrp-mask",
@@ -571,14 +593,15 @@
       "says": {
         "def\\s+protocol_type\\s*\\([^)]*\\)\\s*:": "a function called protocol_type"
       },
-      "title": "CCNA: Routing — Distance vector and link state"
+      "title": "CCNA: Routing — Distance vector and link state",
+      "solution": "def protocol_type(name):\n    return {\"RIP\": \"distance-vector\", \"EIGRP\": \"distance-vector\", \"OSPF\": \"link-state\", \"IS-IS\": \"link-state\"}[name.upper()]"
     },
     {
       "id": "ccna-routing-09-metric",
       "language": "python",
       "chapter": "Networking · Routing",
       "xp": 25,
-      "brief": "OSPF costs are based on bandwidth, and a cost of 100 Mbps or more is the reference bandwidth. Write a function ospf_cost that takes a link bandwidth in Mbps and returns the cost, using 100 as the reference and rounding down.",
+      "brief": "Write ospf_cost(mbps) using a reference bandwidth of 100 Mbps. Divide by the positive link bandwidth and round down, with a minimum cost of 1.",
       "starter": {
         "html": "",
         "css": "",
@@ -599,14 +622,15 @@
         "//": "//",
         "def\\s+ospf_cost\\s*\\([^)]*\\)\\s*:": "a function called ospf_cost"
       },
-      "title": "CCNA: Routing — OSPF cost"
+      "title": "CCNA: Routing — OSPF cost",
+      "solution": "def ospf_cost(mbps):\n    if mbps <= 0:\n        raise ValueError(\"Bandwidth must be positive\")\n    return max(1, int(100 // mbps))"
     },
     {
       "id": "ccna-routing-10-forwarding-table",
       "language": "python",
       "chapter": "Networking · Routing",
       "xp": 25,
-      "brief": "A forwarding table maps a destination network to an outgoing interface and a next hop. Write a function lookup that takes the table and a destination address, and returns the entry that matches, or None when nothing matches.",
+      "brief": "Write lookup(table, destination) to return the longest matching entry from a list of routing dictionaries. Each dictionary includes an IPv4 CIDR string under \"prefix\". Return None if no entry matches.",
       "starter": {
         "html": "",
         "css": "",
@@ -627,7 +651,8 @@
         "if": "if",
         "def\\s+lookup\\s*\\([^)]*\\)\\s*:": "a function called lookup"
       },
-      "title": "CCNA: Routing — Forwarding table"
+      "title": "CCNA: Routing — Forwarding table",
+      "solution": "from ipaddress import IPv4Address, IPv4Network\n\ndef lookup(table, destination):\n    host = IPv4Address(destination)\n    best, best_length = None, -1\n    for entry in table:\n        network = IPv4Network(entry[\"prefix\"])\n        if host in network and network.prefixlen > best_length:\n            best, best_length = entry, network.prefixlen\n    return best"
     },
     {
       "id": "ccna-switching-01-vlan-range",
@@ -653,7 +678,8 @@
         "and": "and",
         "def\\s+is_valid_vlan\\s*\\([^)]*\\)\\s*:": "a function called is_valid_vlan"
       },
-      "title": "CCNA: Switching — VLAN range"
+      "title": "CCNA: Switching — VLAN range",
+      "solution": "def is_valid_vlan(number):\n    return number >= 1 and number <= 4094"
     },
     {
       "id": "ccna-switching-02-access-trunk",
@@ -679,7 +705,8 @@
       "says": {
         "def\\s+port_type\\s*\\([^)]*\\)\\s*:": "a function called port_type"
       },
-      "title": "CCNA: Switching — Access trunk"
+      "title": "CCNA: Switching — Access trunk",
+      "solution": "def port_type(vlans):\n    return \"trunk\" if len(vlans) > 1 else \"access\""
     },
     {
       "id": "ccna-switching-03-vlan-database",
@@ -704,14 +731,15 @@
       "says": {
         "def\\s+add_vlan\\s*\\([^)]*\\)\\s*:": "a function called add_vlan"
       },
-      "title": "CCNA: Switching — VLAN database"
+      "title": "CCNA: Switching — VLAN database",
+      "solution": "def add_vlan(database, vlan):\n    result = list(database)\n    result.append(vlan)\n    return result"
     },
     {
       "id": "ccna-switching-04-stp-root",
       "language": "python",
       "chapter": "Networking · Switching",
       "xp": 25,
-      "brief": "Spanning Tree Protocol blocks loops by choosing one bridge as the root and putting the rest of the ports into a blocking state. Write a function is_blocked that takes a port state and returns True when it is blocking or disabled.",
+      "brief": "Spanning Tree Protocol elects a root bridge and blocks redundant paths. Write is_blocked(state) to return True for the simplified port states \"blocking\" and \"disabled\".",
       "starter": {
         "html": "",
         "css": "",
@@ -731,7 +759,8 @@
         "or": "or",
         "def\\s+is_blocked\\s*\\([^)]*\\)\\s*:": "a function called is_blocked"
       },
-      "title": "CCNA: Switching — Blocking ports in STP"
+      "title": "CCNA: Switching — Blocking ports in STP",
+      "solution": "def is_blocked(state):\n    return state == \"blocking\" or state == \"disabled\""
     },
     {
       "id": "ccna-switching-05-stp-cost",
@@ -757,14 +786,15 @@
         "min": "min",
         "def\\s+root_port_cost\\s*\\([^)]*\\)\\s*:": "a function called root_port_cost"
       },
-      "title": "CCNA: Switching — Spanning tree (Part 2)"
+      "title": "CCNA: Switching — Spanning tree (Part 2)",
+      "solution": "def root_port_cost(costs):\n    return min(costs)"
     },
     {
       "id": "ccna-switching-06-etherchannel",
       "language": "python",
       "chapter": "Networking · Switching",
       "xp": 20,
-      "brief": "Link aggregation bundles several physical links into one logical link. Write a function bundle_ports that takes a list of port names and returns the bundle name and the number of ports in it.",
+      "brief": "Write bundle_ports(ports) to return a pair of the bundle name \"port-channel1\" and the number of listed interfaces.",
       "starter": {
         "html": "",
         "css": "",
@@ -783,14 +813,15 @@
         "len": "len",
         "def\\s+bundle_ports\\s*\\([^)]*\\)\\s*:": "a function called bundle_ports"
       },
-      "title": "CCNA: Switching — EtherChannel"
+      "title": "CCNA: Switching — EtherChannel",
+      "solution": "def bundle_ports(ports):\n    return (\"port-channel1\", len(ports))"
     },
     {
       "id": "ccna-switching-07-mac-table",
       "language": "python",
       "chapter": "Networking · Switching",
       "xp": 25,
-      "brief": "A switch forwards by MAC address using a table it learns from the source addresses of the frames it sees. Write a function learn that takes the table and a frame, and returns the table with the source address added.",
+      "brief": "Write learn(table, frame) to return a copy of a MAC-to-port dictionary updated with frame[\"source\"] on frame[\"port\"].",
       "starter": {
         "html": "",
         "css": "",
@@ -808,14 +839,15 @@
       "says": {
         "def\\s+learn\\s*\\([^)]*\\)\\s*:": "a function called learn"
       },
-      "title": "CCNA: Switching — MAC table"
+      "title": "CCNA: Switching — MAC table",
+      "solution": "def learn(table, frame):\n    updated = dict(table)\n    updated[frame[\"source\"]] = frame[\"port\"]\n    return updated"
     },
     {
       "id": "ccna-switching-08-arp-table",
       "language": "python",
       "chapter": "Networking · Switching",
       "xp": 25,
-      "brief": "ARP resolves an IP address to a MAC address. Write a function resolve that takes the ARP table and an IP address, and returns the matching MAC address or None.",
+      "brief": "Write resolve(table, address) for a sequence of IP and MAC pairs. Return the matching MAC address or None.",
       "starter": {
         "html": "",
         "css": "",
@@ -836,7 +868,8 @@
         "if": "if",
         "def\\s+resolve\\s*\\([^)]*\\)\\s*:": "a function called resolve"
       },
-      "title": "CCNA: Switching — ARP table"
+      "title": "CCNA: Switching — ARP table",
+      "solution": "def resolve(table, address):\n    for ip, mac in table:\n        if ip == address:\n            return mac\n    return None"
     },
     {
       "id": "ccna-switching-09-port-security",
@@ -863,14 +896,15 @@
         "ok": "ok",
         "def\\s+port_action\\s*\\([^)]*\\)\\s*:": "a function called port_action"
       },
-      "title": "CCNA: Switching — Port security"
+      "title": "CCNA: Switching — Port security",
+      "solution": "def port_action(learned, maximum):\n    return \"shutdown\" if learned > maximum else \"ok\""
     },
     {
       "id": "ccna-switching-10-stp-convergence",
       "language": "python",
       "chapter": "Networking · Switching",
       "xp": 25,
-      "brief": "When the root bridge fails, the switches elect a new one and reconverge. Write a function reconverge that takes the number of switches and the time each one takes to reconverge, and returns the total time.",
+      "brief": "For a simplified sequential model, write reconverge(switches, seconds) to calculate the total time when each switch takes the same time and they finish one after another. Real network convergence need not be sequential.",
       "starter": {
         "html": "",
         "css": "",
@@ -889,7 +923,8 @@
         "*": "*",
         "def\\s+reconverge\\s*\\([^)]*\\)\\s*:": "a function called reconverge"
       },
-      "title": "CCNA: Switching — STP convergence"
+      "title": "CCNA: Switching — STP convergence",
+      "solution": "def reconverge(switches, seconds):\n    return switches * seconds"
     },
     {
       "id": "ccna-services-01-dhcp-discover",
@@ -918,7 +953,8 @@
         "ACK": "ACK",
         "def\\s+dhcp_exchange\\s*\\([^)]*\\)\\s*:": "a function called dhcp_exchange"
       },
-      "title": "CCNA: Network Services — DHCP discover"
+      "title": "CCNA: Network Services — DHCP discover",
+      "solution": "def dhcp_exchange():\n    return [\"DISCOVER\", \"OFFER\", \"REQUEST\", \"ACK\"]"
     },
     {
       "id": "ccna-services-02-dns-record",
@@ -944,7 +980,8 @@
         "{": "{",
         "def\\s+dns_record\\s*\\([^)]*\\)\\s*:": "a function called dns_record"
       },
-      "title": "CCNA: Network Services — DNS record"
+      "title": "CCNA: Network Services — DNS record",
+      "solution": "def dns_record(name, address):\n    return {\"name\": name, \"address\": address}"
     },
     {
       "id": "ccna-services-03-dns-record-types",
@@ -972,7 +1009,8 @@
         "A": "A",
         "def\\s+record_type\\s*\\([^)]*\\)\\s*:": "a function called record_type"
       },
-      "title": "CCNA: Network Services — DNS record types"
+      "title": "CCNA: Network Services — DNS record types",
+      "solution": "from ipaddress import ip_address\n\ndef record_type(value):\n    try:\n        address = ip_address(value)\n    except ValueError:\n        return \"CNAME\"\n    return \"A\" if address.version == 4 else \"AAAA\""
     },
     {
       "id": "ccna-services-04-nat",
@@ -998,14 +1036,15 @@
         "{": "{",
         "def\\s+translate\\s*\\([^)]*\\)\\s*:": "a function called translate"
       },
-      "title": "CCNA: Network Services — NAT"
+      "title": "CCNA: Network Services — NAT",
+      "solution": "def translate(private, public):\n    return {\"private\": private, \"public\": public}"
     },
     {
       "id": "ccna-services-05-nat-table",
       "language": "python",
       "chapter": "Networking · Network services",
       "xp": 25,
-      "brief": "A NAT table maps an inside local address to the outside address it was translated to. Write a function nat_lookup that takes the table and an inside address and returns the outside address.",
+      "brief": "Write nat_lookup(table, inside) for a sequence of inside and outside IP pairs. Return the translated address or None if it is absent.",
       "starter": {
         "html": "",
         "css": "",
@@ -1026,14 +1065,15 @@
         "if": "if",
         "def\\s+nat_lookup\\s*\\([^)]*\\)\\s*:": "a function called nat_lookup"
       },
-      "title": "CCNA: Network Services — NAT table"
+      "title": "CCNA: Network Services — NAT table",
+      "solution": "def nat_lookup(table, inside):\n    for private, public in table:\n        if private == inside:\n            return public\n    return None"
     },
     {
       "id": "ccna-services-06-port-forwarding",
       "language": "python",
       "chapter": "Networking · Network services",
       "xp": 25,
-      "brief": "Port forwarding sends traffic that arrives on a public port to a host and port inside the network. Write a function forward that takes the rules and an incoming port, and returns the inside host and port or None.",
+      "brief": "Write forward(rules, incoming_port) for a list of (external port, inside host, inside port) tuples. Return a pair of inside host and port for the first matching rule, or None.",
       "starter": {
         "html": "",
         "css": "",
@@ -1054,7 +1094,8 @@
         "if": "if",
         "def\\s+forward\\s*\\([^)]*\\)\\s*:": "a function called forward"
       },
-      "title": "CCNA: Network Services — Port forwarding"
+      "title": "CCNA: Network Services — Port forwarding",
+      "solution": "def forward(rules, incoming_port):\n    for external_port, host, internal_port in rules:\n        if incoming_port == external_port:\n            return (host, internal_port)\n    return None"
     },
     {
       "id": "ccna-services-07-dns-resolution",
@@ -1082,7 +1123,8 @@
         "top": "top",
         "def\\s+resolution_order\\s*\\([^)]*\\)\\s*:": "a function called resolution_order"
       },
-      "title": "CCNA: Network Services — DNS resolution"
+      "title": "CCNA: Network Services — DNS resolution",
+      "solution": "def resolution_order():\n    return [\"root\", \"top level domain\", \"authoritative\"]"
     },
     {
       "id": "ccna-services-08-cdp",
@@ -1108,7 +1150,8 @@
         "len": "len",
         "def\\s+neighbour_count\\s*\\([^)]*\\)\\s*:": "a function called neighbour_count"
       },
-      "title": "CCNA: Network Services — CDP"
+      "title": "CCNA: Network Services — CDP",
+      "solution": "def neighbour_count(table):\n    return len(table)"
     },
     {
       "id": "ccna-services-09-service-port",
@@ -1140,14 +1183,15 @@
         "443": "443",
         "def\\s+service_port\\s*\\([^)]*\\)\\s*:": "a function called service_port"
       },
-      "title": "CCNA: Network Services — The port of a service"
+      "title": "CCNA: Network Services — The port of a service",
+      "solution": "def service_port(service):\n    return {\"ssh\": 22, \"dns\": 53, \"http\": 80, \"https\": 443}[service.lower()]"
     },
     {
       "id": "ccna-services-10-load-balancer",
       "language": "python",
       "chapter": "Networking · Network services",
       "xp": 20,
-      "brief": "A load balancer spreads requests across a pool of servers. Write a function next_server that takes a list of servers and a request counter and returns the server that should take the next request, using round robin.",
+      "brief": "Write next_server(servers, request_number) to choose the server for a zero-based request number using round robin. Return None if the server list is empty.",
       "starter": {
         "html": "",
         "css": "",
@@ -1168,7 +1212,8 @@
         "len": "len",
         "def\\s+next_server\\s*\\([^)]*\\)\\s*:": "a function called next_server"
       },
-      "title": "CCNA: Network Services — Load balancer"
+      "title": "CCNA: Network Services — Load balancer",
+      "solution": "def next_server(servers, request_number):\n    return servers[request_number % len(servers)] if servers else None"
     },
     {
       "id": "ccna-security-01-acl-action",
