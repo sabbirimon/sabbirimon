@@ -30,6 +30,12 @@ const tutorialTopics = {
   devops:'Containers and DevOps', java:'Java', kubernetes:'Kubernetes',
   python:'Python', sql:'SQL and data', 'systems-c':'C and C++', tooling:'Git'
 };
+const interviewLanguages = {
+  code:[['javascript','JavaScript']], java:[['java','Java'],['kotlin','Kotlin']],
+  linux:[['bash','Bash']], mobile:[['swift','Swift'],['kotlin','Kotlin'],['dart','Dart']],
+  php:[['php','PHP']], python:[['python','Python']], sql:[['sql','SQL']],
+  'systems-c':[['c','C'],['cpp','C++']], typescript:[['typescript','TypeScript']]
+};
 const lessons = new Map();
 const videos = new Map();
 for (const course of read('syllabus').courses) {
@@ -51,12 +57,14 @@ for (const course of read('syllabus').courses) {
   }));
   const folder = 'learn/'+course.id+'/';
   const lab = new URL(course.url).pathname.slice(1);
-  const contents = course.modules.map(module => `<section><h2>${escape(module.name)}</h2><ol>${module.chapters.map(chapter => `<li>${link(paths.get(chapter.name), chapter.name)}<p>${escape(chapter.goal)}</p></li>`).join('')}</ol></section>`).join('');
+  const contents = course.modules.map(module => `<section><h3>${escape(module.name)}</h3><ol>${module.chapters.map(chapter => `<li>${link(paths.get(chapter.name), chapter.name)}<p>${escape(chapter.goal)}</p></li>`).join('')}</ol></section>`).join('');
   const cover = course.id === 'systems' ? 'waterfall-valley' : 'lab-'+course.id;
   const tutorialTopic = tutorialTopics[course.id] || course.title;
   const tutorials = link('../../watch/?topic='+encodeURIComponent(tutorialTopic),'Video tutorials');
-  const header = `<img width="900" height="300" class="cover" src="../../art/${cover}.webp" alt=""><h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p><p>${escape(course.outcome)}</p><nav aria-label="Course actions">${link(paths.get(chapters[0].name),'Start learning')}${link('../../'+lab,'Open lab')}${tutorials}${link('../../exams/?track='+listing.exam,'Take practical exam')}</nav>`;
-  save(folder+'index.html',page(course.title,header+contents,'../../'));
+  const header = `<img width="900" height="300" class="cover" src="../../art/${cover}.webp" alt=""><h1>${escape(course.title)}</h1><p>${escape(course.summary)}</p><p>${escape(course.outcome)}</p><nav class="study-actions" aria-label="Course actions">${link(paths.get(chapters[0].name),'Start learning')}${link('../../'+lab,'Open lab')}${tutorials}${link('../../'+lab+'#course-quiz','Course quiz')}${link('../../exams/?track='+listing.exam,'Take practical exam')}</nav>`;
+  const interview = interviewLanguages[course.id]?.map(([id, name]) => link('../../practice/'+id+'.html', name));
+  const practicePaths = interview ? `<section><h2>Interview practice</h2><nav aria-label="Practice languages">${interview.join('')}</nav></section>` : '';
+  save(folder+'index.html',page(course.title,header+'<h2 id="syllabus">Syllabus</h2>'+contents+practicePaths,'../../'));
   for (const [index, chapter] of chapters.entries()) {
     const material = bank[chapter.name]?.material;
     if (!Array.isArray(material)) throw Error('Missing study material for '+chapter.name);

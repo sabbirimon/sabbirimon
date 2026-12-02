@@ -1,5 +1,4 @@
 import fs from 'node:fs';
-import {chapterPlacement,courseModules} from '../docs/learning-modules.js';
 import {allExercises,addImportedExercises} from '../docs/lab.js';
 import {toExercises,TRACK_CURRICULUM,firstSentence} from '../docs/lab-curriculum.js';
 
@@ -47,28 +46,38 @@ const courses=TRACKS.map(track=>{
   };
 }).filter(course=>course.exercises.length);
 const count=courses.reduce((total,c)=>total+c.exercises.length,0);
-function courseSection(course){
-  const chapters=new Map();
-  for(const e of course.exercises){
-    if(!chapters.has(e.chapter))chapters.set(e.chapter,[]);
-    chapters.get(e.chapter).push(e);
-  }
-  const modules=courseModules(course.id,[...chapters.keys()]);
-  const questions=chapters.get('JavaScript · Quiz')?.length || 0;
-  const counts=`${modules.length-(questions?1:0)} modules · ${course.exercises.length-questions} exercises`+(questions?' · '+questions+' quiz questions':'');
-  const navigation=modules.map(module=>{
-    const sections=[...chapters].filter(([name])=>chapterPlacement(course.id,name).module===module);
-    return `<div class="course-module${module==='Quiz & Q&A'?' course-question-bank':''}"><h3>${escape(module)}</h3>${sections.map(([name,list])=>{
-      const level=chapterPlacement(course.id,name).level;
-      return `<details data-level="${escape(level)}"><summary><span>${escape(name)}</span><small>${escape(level)} · ${list.length} ${list.length===1?'lesson':'lessons'}</small></summary><ol>${list.map(e=>`<li data-brief="${escape(e.brief || '')}"><a href="${escape(e.url.slice(origin.length))}">${escape(e.title)}</a></li>`).join('\n')}</ol></details>`;
-    }).join('\n')}</div>`;
-  }).join('\n');
-  return `<section id="${course.id}"><div class="course-cover"><img width="900" height="300" src="art/${course.id==='systems'?'waterfall-valley':'lab-'+course.id}.webp" alt="" loading="lazy"><canvas data-learning-art="${course.id}" width="480" height="160" aria-hidden="true"></canvas></div><div class="catalog-copy"><h2>${escape(course.title)}</h2><p>${escape(course.subject)} · ${counts}</p><div class="track-actions"><a href="learn/${course.id}/">Study chapters</a><a href="${course.url.slice(origin.length)}">Enter workbench</a><a href="exams/?track=${course.exam}">Practical exam</a><a href="${new URL(course.quizUrl).pathname.slice(1)}#course-quiz">Take the ${escape(course.title)} quiz</a></div>
-${navigation}
-</div></section>`;
+const syllabus=new Map(read('syllabus').courses.map(course=>[course.id,course]));
+const subjects={
+  'Programming languages':['python','typescript','php','java','systems-c'],
+  'Web and mobile development':['code','node','react','django','mobile','frontend'],
+  'AI and machine learning':['ai','ml-engineering','llm-engineering'],
+  'Databases and data engineering':['sql','data-engineering'],
+  'Cloud and DevOps':['devops','tooling','linux','cloudflare','cloud','kubernetes'],
+  'Systems and electronics':['circuits','systems','networking','support','security']
+};
+function courseCard(course){
+  const subject=Object.keys(subjects).find(name=>subjects[name].includes(course.id));
+  if(!subject)throw Error('Missing catalog subject for '+course.id);
+  const chapters=syllabus.get(course.id).modules.flatMap(module=>module.chapters);
+  const cover=course.id==='systems'?'waterfall-valley':'lab-'+course.id;
+  const study='learn/'+course.id+'/';
+  return `<section id="${course.id}" class="catalog-card" data-subject="${escape(subject)}" data-topics="${escape(chapters.map(chapter=>chapter.name).join(' '))}" aria-labelledby="${course.id}-title">
+  <div class="course-cover"><img width="900" height="300" src="art/${cover}.webp" alt="" loading="lazy"></div>
+  <div class="catalog-copy">
+    <span class="catalog-subject">${escape(subject)}</span>
+    <h3 id="${course.id}-title"><a href="${study}">${escape(course.title)}</a></h3>
+    <p>${escape(course.subject)}</p>
+    <p class="catalog-meta">${chapters.length} chapters · ${course.exercises.length} practice activities</p>
+    <div class="track-actions">
+      <a href="${study}" aria-label="View course and syllabus for ${escape(course.title)}">View course</a>
+      <a href="${course.url.slice(origin.length)}" aria-label="Open workbench for ${escape(course.title)}">Workbench</a>
+      <a href="exams/?track=${course.exam}" aria-label="Take practical exam for ${escape(course.title)}">Exam</a>
+    </div>
+  </div>
+</section>`;
 }
-const description='Browse '+count+' free browser exercises in web development, AI, electronics and systems, grouped by course and chapter. Open any lesson or take a course quiz.';
-const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'IMON course catalog',url:origin+'courses.html',description,mainEntity:{'@type':'ItemList',itemListElement:courses.map((c,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Course','@id':c.url+'#course',name:c.title,url:c.url,description:c.subject,isAccessibleForFree:true}}))}};
+const description='Explore '+courses.length+' free courses in programming, web development, AI, electronics and systems, with syllabi, browser exercises and practical exams.';
+const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'IMON course catalog',url:origin+'courses.html',description,mainEntity:{'@type':'ItemList',itemListElement:courses.map((c,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Course','@id':origin+'learn/'+c.id+'/',name:c.title,url:origin+'learn/'+c.id+'/',description:c.subject,isAccessibleForFree:true}}))}};
 const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Course catalog · IMON.world</title><meta name="description" content="${description}">
@@ -76,18 +85,34 @@ const html=`<!doctype html>
 <meta property="og:title" content="Course catalog · IMON.world"><meta property="og:description" content="${description}"><meta property="og:image" content="${origin}art/course-valley.webp"><meta property="og:url" content="${origin}courses.html">
 <script type="module" src="learning-art.js"></script><link rel="icon" href="icon.svg"><link rel="stylesheet" href="studio.css"><script type="application/ld+json">${JSON.stringify(schema)}</script><link rel="stylesheet" href="quests.css"><script type="module" src="quests.js" data-quest-page="courses"></script>
 <link rel="stylesheet" href="site-public.css"><script type="module" src="site-public.js" data-public-page="courses"></script><link rel="stylesheet" href="study-nav.css"><link rel="stylesheet" href="course-world.css"><script type="module" src="catalog-filter.js"></script></head>
-<body class="catalog-page"><header class="course-topbar"><a class="course-brand" href="./#learn"><span class="course-brand-mark" aria-hidden="true">I</span>IMON.world</a><nav aria-label="Learning resources"><a href="practice/index.html">Interview practice</a><a href="language-syllabi.html">Language syllabi</a><a href="library.html">Library</a><a href="exams/">Exams</a><a href="progress.html">My progress</a></nav></header><main>
+<body class="catalog-page">
+<a class="skip-link" href="#catalog">Skip to courses</a>
+<header class="course-topbar">
+  <a class="course-brand" href="./#learn"><span class="course-brand-mark" aria-hidden="true">I</span>IMON.world</a>
+  <nav aria-label="Learning navigation"><a href="#catalog" aria-current="page">Courses</a><a href="practice/">Interview practice</a><a href="watch/">Videos</a><a href="exams/">Exams</a><a href="progress.html">My progress</a></nav>
+</header>
+<main>
 <div class="course-valley">
   <canvas data-learning-art="valley" width="540" height="225" aria-hidden="true"></canvas>
-  <div class="valley-copy"><h1><span>Coding</span> <span>Adventure</span></h1><p>Choose a learning track and build something in your browser.</p><a class="valley-cta" href="#catalog">Course catalog</a></div>
+  <div class="valley-copy"><h1><span>Courses</span></h1><p>Follow a syllabus, practise in the browser, and test what you learned.</p><a class="valley-cta" href="#catalog">Browse courses</a></div>
   <button type="button" class="valley-motion" data-cover-motion hidden>Pause animation</button>
 </div>
-<div class="catalog-heading" id="catalog" tabindex="-1"><h2>Course catalog</h2><p>${courses.length} learning tracks · ${count} hands-on exercises</p></div>
-<form role="search" class="course-find"><label>Search lessons <input type="search" id="find-lesson" placeholder="Topic, lesson or chapter"></label><output id="find-count" aria-live="polite"></output></form>
-<details class="track-directory"><summary>Browse all ${courses.length} tracks</summary>
-<nav class="course-track-links" aria-label="Courses">${courses.map(c=>`<a href="#${c.id}">${escape(c.title)}</a>`).join('')}</nav>
-</details>
-<div class="catalog-list">${courses.map(courseSection).join('\n')}</div><section class="catalog-resources"><h2>Open practice materials</h2><p>Try the <a href="ai-lab.html?exercise=exercism-leapyear-leap">Python practice studio</a> or <a href="lab.html?exercise=mdn-spending-caption">HTML table workshop</a>. Each includes worked answers and checks in your browser. See how your results compare on the <a href="leaderboard.html">practice leaderboard</a>.</p><p>Python cases adapted from Exercism (<a href="data/exercism-license.txt">MIT license</a>). Table examples adapted from MDN Learning Area (<a href="data/mdn-license.txt">CC0</a>).</p></section></main><nav class="site-utilities" aria-label="Site information"><a href="sitemap.html">Site map</a><a href="quests.html">Quest journal</a><a href="privacy.html">Privacy policy</a><a href="credits.html">Source credits</a><button type="button" data-open-privacy>Cookie settings</button></nav></body></html>
+<nav class="catalog-shortcuts" aria-label="Learning resources">
+  <a href="language-syllabi.html">Language syllabi</a>
+  <a href="syllabus.html">All course syllabi</a>
+  <a href="search.html">Search study material</a>
+  <a href="watch/">Tutorial playlists</a>
+  <a href="watch/audio/">Music and podcasts</a>
+</nav>
+<div class="catalog-heading" id="catalog" tabindex="-1"><h2>Course catalog</h2><p>${courses.length} courses · ${count.toLocaleString('en')} practice activities</p></div>
+<form role="search" class="course-find" hidden>
+  <label for="find-course">Find a course <input type="search" id="find-course" placeholder="Python, React, Kubernetes…"></label>
+  <label for="course-subject">Subject <select id="course-subject"><option value="">All subjects</option>${Object.keys(subjects).map(subject=>`<option>${escape(subject)}</option>`).join('')}</select></label>
+  <button type="reset" class="catalog-reset">Clear filters</button>
+  <output id="find-count" aria-live="polite"></output>
+</form>
+<div class="catalog-list">${courses.map(courseCard).join('\n')}</div>
+<section class="catalog-resources"><h2>Open practice materials</h2><p>Try the <a href="ai-lab.html?exercise=exercism-leapyear-leap">Python practice studio</a> or <a href="lab.html?exercise=mdn-spending-caption">HTML table workshop</a>. Each includes worked answers and checks in your browser. See how your results compare on the <a href="leaderboard.html">practice leaderboard</a>.</p><p>Python cases adapted from Exercism (<a href="data/exercism-license.txt">MIT license</a>). Table examples adapted from MDN Learning Area (<a href="data/mdn-license.txt">CC0</a>).</p></section></main><nav class="site-utilities" aria-label="Site information"><a href="sitemap.html">Site map</a><a href="quests.html">Quest journal</a><a href="privacy.html">Privacy policy</a><a href="credits.html">Source credits</a><button type="button" data-open-privacy>Cookie settings</button></nav></body></html>
 `;
 for(const [path,content] of [['courses.html',html],['data/course-index.json',JSON.stringify({language:'en',exerciseCount:count,courses},null,2)+'\n']]){
   const url=new URL(path,docs);
