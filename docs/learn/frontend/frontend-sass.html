@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Frontend · Sass · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Frontend Lab</a></p><h1>Frontend · Sass</h1><p>Write a stylesheet that stays readable as it grows.</p><section><h2>The variables</h2><p>A Sass variable holds a value and starts with a dollar sign. It is replaced with that value when the file is compiled, so the browser never sees it. They are used for the colours, the spacing and the breakpoints that appear more than once.</p><pre><code>$brand: #2563eb;
+$brand-dark: #1d4ed8;
+$radius: 12px;
+$font-stack: system-ui, -apple-system, &quot;Segoe UI&quot;, sans-serif;
+
+.button {
+  background: $brand;
+  border-radius: $radius;
+  font-family: $font-stack;
+}</code></pre></section><section><h2>The nesting</h2><p>A rule can go inside another rule and the parent selector is added to the front. It is the feature that saves the most typing, and it keeps the styles for a component in one place. The `&amp;` refers to the parent selector itself.</p><pre><code>.card {
+  padding: 1rem;
+
+  &amp; .title { font-weight: 600; }
+  &amp;.is-active { border-color: #2563eb; }
+  &amp;::after { content: &quot;&quot;; }
+}
+
+/* compiles to:
+.card .title { ... }
+.card.is-active { ... } */</code></pre></section><section><h2>The variables as the scope</h2><p>A variable set inside a rule is local to it and everything nested inside, and it does not leak out. Setting a variable in a block and then using it in a nested rule is how you build a modifier without repeating the whole rule.</p><pre><code>.button {
+  $padding: 0.5rem 1rem;
+
+  padding: $padding;
+
+  &amp;--large {
+    $padding: 0.75rem 1.5rem;
+    padding: $padding;
+  }
+}</code></pre></section><section><h2>The mixins</h2><p>A mixin is a block of CSS you can include wherever you want, and it can take arguments. It is the right tool for a rule that repeats with different values, such as a media query block or a button colour. `@include` puts it in, `@content` lets the caller add to it.</p><pre><code>@mixin respond($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin button-variant($bg, $hover) {
+  background: $bg;
+  &amp;:hover { background: $hover; }
+}
+
+.card {
+  @include respond(768px) { padding: 2rem; }
+}
+
+.btn-primary { @include button-variant(#2563eb, #1d4ed8); }</code></pre></section><section><h2>The extends and the placeholder</h2><p>A placeholder selector is written with a percent sign and nothing is emitted for it. A rule that extends it repeats the placeholder styles, and the shared part is emitted once. It is how a set of buttons shares one base without repeating it.</p><pre><code>%btn-base {
+  display: inline-flex;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+.btn-primary { @extend %btn-base; background: #2563eb; }
+.btn-ghost  { @extend %btn-base; background: transparent; }
+
+/* %btn-base appears once in the output */</code></pre></section><section><h2>The functions, the maps and the modules</h2><p>Sass has functions that work on numbers, colours and strings, so you can do arithmetic in the stylesheet. A map holds key and value pairs and you can look a value up in it. A partial is a file whose name starts with an underscore and is pulled in with `@use`, and it is how a stylesheet is split into parts.</p><pre><code>$spacing: (small: 0.5rem, medium: 1rem, large: 2rem);
+
+.card {
+  padding: spacing(medium);
+  margin-bottom: spacing(small);
+}
+
+@use &quot;variables&quot; as v;
+@use &quot;mixins&quot;;
+
+// _variables.scss
+$v: (
+  &quot;small&quot;: 0.5rem,
+  &quot;medium&quot;: 1rem
+);</code></pre></section><section><h2>Check your understanding</h2><p>Write a mixin with an argument, say what the `&amp;` does inside a nested rule, and explain what a partial is.</p></section><section><h2>Practice</h2><ul><li><a href="../../frontend.html?exercise=frontend-09-sass-variables">Make a Sass variable</a></li><li><a href="../../frontend.html?exercise=frontend-10-sass-nesting">Nest the rules</a></li><li><a href="../../frontend.html?exercise=frontend-11-sass-mixin">Write a mixin</a></li><li><a href="../../frontend.html?exercise=frontend-12-sass-extend">Extend a rule</a></li></ul></section><nav aria-label="Chapter navigation"><a href="frontend-forms.html">Previous chapter</a><a href="frontend-bootstrap.html">Next chapter</a></nav></main></body></html>

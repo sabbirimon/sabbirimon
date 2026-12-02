@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Django · Forms · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Django Lab</a></p><h1>Django · Forms</h1><p>Collect input safely, with validation on both sides.</p><section><h2>A plain form</h2><p>A form is a class that describes the fields and the rules. Each field has a label, a widget and a set of validators, and the form knows how to clean the input into usable values. Declaring the fields in one list is much better than pulling values out of the request by hand.</p><pre><code>from django import forms
+
+class ContactForm(forms.Form):
+    name = forms.CharField(max_length=120, label=&quot;Your name&quot;)
+    email = forms.EmailField()
+    message = forms.CharField(widget=forms.Textarea, min_length=10)</code></pre></section><section><h2>A model form</h2><p>A `ModelForm` builds the fields from a model, so the form and the model cannot drift apart. The `Meta` class names the model and the fields to include, and the save method writes the row and returns the instance.</p><pre><code>class ProductForm(forms.ModelForm):
+    class Meta:
+        model = Product
+        fields = [&quot;name&quot;, &quot;price&quot;, &quot;category&quot;, &quot;in_stock&quot;]
+        widgets = {
+            &quot;name&quot;: forms.TextInput(attrs={&quot;class&quot;: &quot;form-control&quot;}),
+            &quot;price&quot;: forms.NumberInput(attrs={&quot;step&quot;: &quot;0.01&quot;}),
+        }
+
+    def clean_price(self):
+        price = self.cleaned_data[&quot;price&quot;]
+        if price &lt; 0:
+            raise forms.ValidationError(&quot;The price cannot be negative.&quot;)
+        return price</code></pre></section><section><h2>Validating</h2><p>`is_valid` runs every validator and every `clean_&lt;field&gt;` method, and the result is in `cleaned_data`. It has to be called before you read that dict, because until it is, the form has not checked anything. `errors` holds the messages, keyed by field.</p><pre><code>form = ProductForm(request.POST)
+if form.is_valid():
+    product = form.save()
+    return redirect(&quot;product_list&quot;)
+else:
+    return render(request, &quot;shop/product_form.html&quot;, {&quot;form&quot;: form})</code></pre></section><section><h2>Rendering the form</h2><p>The template can walk the fields itself, or you can let Django do it with `{{ form.as_p }}` for a paragraph per field or `{{ form.as_div }}` for the modern default. Writing the loop by hand gives you control over the markup and the error placement.</p><pre><code>{% for field in form %}
+  &lt;div class=&quot;field&quot;&gt;
+    {{ field.label_tag }}
+    {{ field }}
+    {% if field.errors %}&lt;p class=&quot;error&quot;&gt;{{ field.errors }}&lt;/p&gt;{% endif %}
+  &lt;/div&gt;
+{% endfor %}
+
+{# or simply: #}
+{{ form.as_p }}</code></pre></section><section><h2>Widgets and the field classes</h2><p>A widget is how the field is drawn in HTML: `TextInput`, `PasswordInput`, `Textarea`, `Select`, `CheckboxInput`, `HiddenInput`. The `attrs` dictionary adds HTML attributes to it, which is where you put the class and the placeholder. A `ChoiceField` gives a dropdown from a list of choices or from a related model.</p><pre><code>nickname = forms.CharField(
+    widget=forms.TextInput(attrs={&quot;placeholder&quot;: &quot;Your name&quot;, &quot;class&quot;: &quot;input&quot;})
+)
+
+category = forms.ChoiceField(choices=Category.objects.values_list(&quot;id&quot;, &quot;name&quot;))
+
+published = forms.BooleanField(required=False, label=&quot;Publish now&quot;)</code></pre></section><section><h2>Files and the form prefix</h2><p>A `FileField` on the form needs the request to have `FILES` as well as `POST`, so the form is built from both. When more than one form is on a page, the `prefix` argument keeps their submitted values apart.</p><pre><code>class UploadForm(forms.Form):
+    document = forms.FileField()
+
+form = UploadForm(request.POST, request.FILES)
+
+# two forms on one page:
+form = LoginForm(request.POST, prefix=&quot;login&quot;)
+other = SignupForm(request.POST, prefix=&quot;signup&quot;)</code></pre></section><section><h2>Check your understanding</h2><p>Write a ModelForm with a custom clean method, say when you must call is_valid, and explain what a widget is.</p></section><section><h2>Practice</h2><ul><li><a href="../../django.html?exercise=django-22-write-a-form">Write a form</a></li><li><a href="../../django.html?exercise=django-23-write-a-model-form">Write a model form</a></li><li><a href="../../django.html?exercise=django-24-validate-a-form">Validate a form</a></li></ul></section><nav aria-label="Chapter navigation"><a href="django-urls.html">Previous chapter</a><a href="django-middleware.html">Next chapter</a></nav></main></body></html>

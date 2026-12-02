@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AWS and the VPC simulator · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>AWS and the VPC simulator</h1><p>Build an AWS network, watch what the gates do to your traffic, and write the commands that would make it real.</p><section><h2>What the simulator is, and what it is not</h2><p>The simulator is a browser-only model of an AWS network. You draw a VPC, add subnets, gateways and security groups, and then send packets through the result to see which part of it lets the traffic through. Nothing is deployed. There is no AWS account, no credentials, no API key and nothing to be billed. It is a way to see the shape of a network before you pay for one, and it is the same shape the exam asks you to reason about.</p><pre><code>in the simulator:  a model of an AWS network
+not in the simulator:  a real AWS account
+not needed:           credentials, an API key, a credit card
+never charged:        anything, because nothing exists</code></pre></section><section><h2>The pieces and what each one does</h2><p>A VPC is the private network. A subnet is a slice of it, and each subnet lives in one availability zone, which is why you draw more than one. An internet gateway is the door to the public internet. A NAT gateway lets instances in a private subnet reach out to the internet without letting anything in. Route tables decide where traffic goes next. Security groups filter traffic at each instance. Every one of them is on the simulator canvas.</p><pre><code>vpc             the private network itself
+subnet          a slice of it, in one availability zone
+internet gateway  the door out to the internet
+nat gateway      one way out, for private instances
+route table      where traffic goes next
+security group   what is allowed at the instance</code></pre></section><section><h2>The three gates</h2><p>Outbound traffic has to pass three checks, in order. The outbound security group has to allow the port. The route table has to have a route that matches. The destination has to accept it. A packet that fails any one of the three is dropped, and the simulator marks which one it was. That single fact explains most of the &quot;my instance has no internet&quot; problems people hit in real AWS.</p><pre><code>1. outbound security group   does it allow the port?
+2. route table                is there a matching route?
+3. inbound security group    does the far side accept it?
+
+fail any one and the packet is dropped</code></pre></section><section><h2>Public and private subnets</h2><p>A public subnet has a route to the internet gateway, so its instances have a public address and can be reached from outside. A private subnet has a route to the NAT gateway instead, so its instances can reach out but cannot be reached. Databases and internal services belong in the private subnet. Putting them in the public one is the most common and most expensive mistake in a first AWS setup, because it opens them to the internet and leaves them running all month.</p><pre><code>public subnet   route -&gt; internet gateway
+                 instance has a public address
+
+private subnet  route -&gt; nat gateway
+                 instance has no public address
+                 can reach out, cannot be reached</code></pre></section><section><h2>Reading the CLI script</h2><p>Whatever you build, the simulator writes the AWS CLI commands that would create it in a real account. Read them as the order of operations: make the VPC, make the subnets, make the gateway, attach it, then make the route table and put the route in it. The order matters, because each step needs the id the step before produced.</p><pre><code>aws ec2 create-vpc --cidr-block 10.0.0.0/16
+aws ec2 create-subnet --vpc-id vpc-... --cidr-block 10.0.1.0/24
+aws ec2 create-internet-gateway
+aws ec2 attach-internet-gateway --vpc-id vpc-... --internet-gateway-id igw-...
+aws ec2 create-route-table --vpc-id vpc-...
+aws ec2 create-route --route-table-id rtb-... \
+  --destination-cidr-block 0.0.0.0/0 --gateway-id igw-...</code></pre></section><section><h2>Running the real thing locally</h2><p>When you want to run code that talks to the real AWS APIs without an account, two free local emulators do it. LocalStack covers the services applications actually call, such as S3, Lambda, DynamoDB and SQS. localemu is smaller and starts faster, which makes it a good second tool for learning one service properly. Both need Docker, and both are pointed at the same way: the AWS CLI with an endpoint URL.</p><pre><code># localstack
+brew install localstack/tap/localstack-cli
+localstack start -d
+
+# localemu
+localemu up
+
+# both are reached the same way
+aws --endpoint-url=http://localhost:4566 s3 mb s3://demo-bucket
+aws --endpoint-url=http://localhost:4566 sqs list-queues</code></pre></section><section><h2>Check your understanding</h2><p>Name the three gates outbound traffic passes through, say which one a public subnet routes to and which one a private subnet routes to, and explain what the NAT gateway is for.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=awssim-001-create-a-vpc-and-two-subnets">Create a VPC and two subnets</a></li><li><a href="../../devops.html?exercise=awssim-002-attach-the-internet-gateway-and-a-nat-gateway">Attach the internet gateway and a NAT gateway</a></li><li><a href="../../devops.html?exercise=awssim-003-write-the-route-tables-and-the-default-routes">Write the route tables and the default routes</a></li><li><a href="../../devops.html?exercise=awssim-004-open-the-ports-with-security-groups">Open the ports with security groups</a></li><li><a href="../../devops.html?exercise=awssim-005-choose-the-ec2-instance-and-its-key-pair">Choose the EC2 instance and its key pair</a></li><li><a href="../../devops.html?exercise=awssim-006-point-the-cli-at-a-local-emulator">Point the CLI at a local emulator</a></li><li><a href="../../devops.html?exercise=awssim-007-read-the-cost-of-the-network-you-built">Read the cost of the network you built</a></li></ul></section><nav aria-label="Chapter navigation"><a href="networking.html">Previous chapter</a><a href="operations.html">Next chapter</a></nav></main></body></html>

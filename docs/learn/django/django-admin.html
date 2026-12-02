@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Django · Admin · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Django Lab</a></p><h1>Django · Admin</h1><p>Get a working administration interface without writing one.</p><section><h2>What the admin site is</h2><p>The admin site is a Django application that reads your models and builds an interface for them: lists with filters and search, and forms for creating and editing rows. It is the reason the admin chapter comes so early, because it is often the largest thing you get for free.</p><pre><code>INSTALLED_APPS = [
+    &quot;django.contrib.admin&quot;,
+    &quot;django.contrib.auth&quot;,
+    &quot;django.contrib.contenttypes&quot;,
+    &quot;django.contrib.sessions&quot;,
+    &quot;django.contrib.messages&quot;,
+    &quot;django.contrib.staticfiles&quot;,
+]
+
+python manage.py createsuperuser</code></pre></section><section><h2>Registering a model</h2><p>One line makes a model appear in the admin. Registering it in the app's own `admin.py` keeps the admin code with the app it belongs to, and Django finds that file automatically when the app starts.</p><pre><code># shop/admin.py
+from django.contrib import admin
+from .models import Product
+
+admin.site.register(Product)</code></pre></section><section><h2>A custom admin</h2><p>A `ModelAdmin` subclass controls the list page: which columns show, which are searchable, which filter the list, and how the form is laid out. The `list_display`, `list_filter` and `search_fields` attributes do most of the work and cost almost nothing to write.</p><pre><code>@admin.register(Product)
+class ProductAdmin(admin.ModelAdmin):
+    list_display = (&quot;name&quot;, &quot;price&quot;, &quot;in_stock&quot;, &quot;created_at&quot;)
+    list_filter = (&quot;in_stock&quot;, &quot;category&quot;)
+    search_fields = (&quot;name&quot;, &quot;sku&quot;)
+    ordering = (&quot;-created_at&quot;,)
+    list_editable = (&quot;price&quot;, &quot;in_stock&quot;)</code></pre></section><section><h2>Actions and inlines</h2><p>An action is a function that runs over the selected rows, which is how you do a bulk operation. An inline class shows the related rows on the parent's page, so a product and its variants are edited in one place.</p><pre><code>class ProductAdmin(admin.ModelAdmin):
+    actions = [&quot;make_cheap&quot;]
+
+    @admin.action(description=&quot;Mark selected as in stock&quot;)
+    def make_cheap(self, request, queryset):
+        queryset.update(in_stock=True)
+
+class VariantInline(admin.TabularInline):
+    model = Variant
+    extra = 1</code></pre></section><section><h2>The groups and permissions</h2><p>The admin is permission-driven. `has_add_permission`, `has_change_permission` and `has_delete_permission` on the admin class decide what each user may do, and they can check the user as well as the object, so a rule can be per user rather than per group.</p><pre><code>class ProductAdmin(admin.ModelAdmin):
+    def has_delete_permission(self, request, obj=None):
+        return request.user.is_superuser
+
+    def get_readonly_fields(self, request, obj=None):
+        if obj and obj.locked:
+            return (&quot;price&quot;,)
+        return ()</code></pre></section><section><h2>Changing the site</h2><p>The admin templates can be overridden by putting a template with the same path in a `templates/admin` directory. The site header and title come from the template, and the admin URLs are namespaced, so `reverse(&quot;admin:index&quot;)` links to them.</p><pre><code># templates/admin/base_site.html
+{% block title %}{{ title }} · IMON Admin{% endblock %}
+{% block branding %}&lt;h1&gt;IMON Admin&lt;/h1&gt;{% endblock %}
+
+reverse(&quot;admin:index&quot;)   reverse(&quot;admin:shop_product_changelist&quot;)</code></pre></section><section><h2>Check your understanding</h2><p>Register a model, write a ModelAdmin with a search field and a filter, and say how the admin decides what a user may do.</p></section><section><h2>Practice</h2><ul><li><a href="../../django.html?exercise=django-21-register-a-model">Register a model</a></li></ul></section><nav aria-label="Chapter navigation"><a href="django-middleware.html">Previous chapter</a><a href="django-testing.html">Next chapter</a></nav></main></body></html>

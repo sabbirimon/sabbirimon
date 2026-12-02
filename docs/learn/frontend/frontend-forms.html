@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Frontend · Forms · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Frontend Lab</a></p><h1>Frontend · Forms</h1><p>Build a form that works, validates and is accessible.</p><section><h2>The parts</h2><p>A form has an `action`, the URL that receives the data, and a `method`, which is `get` or `post`. Every control needs a `name`, because that is the key the value arrives under. The `id` and the `for` attribute of the label tie the label to the input, which is what makes clicking the label focus the field.</p><pre><code>&lt;form action=&quot;/subscribe&quot; method=&quot;post&quot;&gt;
+  &lt;label for=&quot;email&quot;&gt;Email address&lt;/label&gt;
+  &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; required&gt;
+
+  &lt;label for=&quot;plan&quot;&gt;Plan&lt;/label&gt;
+  &lt;select id=&quot;plan&quot; name=&quot;plan&quot;&gt;
+    &lt;option value=&quot;free&quot;&gt;Free&lt;/option&gt;
+    &lt;option value=&quot;pro&quot; selected&gt;Pro&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;button type=&quot;submit&quot;&gt;Subscribe&lt;/button&gt;
+&lt;/form&gt;</code></pre></section><section><h2>The types</h2><p>The `type` attribute decides what the browser offers: `text`, `email`, `number`, `tel`, `url`, `search`, `date`, `time`, `datetime-local`, `color`, `range`, `file`, `password` and `hidden`. The right type gives the right keyboard on a phone, the right validation for free, and the right picker for a date.</p><pre><code>&lt;input type=&quot;email&quot; name=&quot;email&quot;&gt;
+&lt;input type=&quot;number&quot; name=&quot;qty&quot; min=&quot;1&quot; max=&quot;10&quot; step=&quot;1&quot;&gt;
+&lt;input type=&quot;date&quot; name=&quot;due&quot;&gt;
+&lt;input type=&quot;range&quot; name=&quot;volume&quot; min=&quot;0&quot; max=&quot;100&quot;&gt;
+&lt;input type=&quot;file&quot; name=&quot;doc&quot; accept=&quot;.pdf,image/*&quot;&gt;
+&lt;input type=&quot;hidden&quot; name=&quot;token&quot; value=&quot;abc123&quot;&gt;</code></pre></section><section><h2>The validation attributes</h2><p>The browser validates before the form is sent, and the attributes are `required`, `min`, `max`, `minlength`, `maxlength`, `pattern` and `step`. `pattern` is a regular expression that the whole value has to match. The `novalidate` attribute on the form turns the browser validation off, which is what you do when you are writing your own messages.</p><pre><code>&lt;input name=&quot;username&quot;
+       required
+       minlength=&quot;3&quot;
+       maxlength=&quot;20&quot;
+       pattern=&quot;[A-Za-z0-9_]+&quot;
+       title=&quot;Letters, digits and underscores only&quot;&gt;
+
+&lt;form novalidate&gt;   &lt;!-- the browser messages are off --&gt;</code></pre></section><section><h2>The accessibility</h2><p>Every control needs a label, and the label needs a `for` that matches the input `id`. Groups of related controls go in a `fieldset` with a `legend`. The error message is tied to the input with `aria-describedby` and the input is marked with `aria-invalid`, and the message itself has `role=&quot;alert&quot;` so it is announced.</p><pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Shipping&lt;/legend&gt;
+
+  &lt;label for=&quot;city&quot;&gt;City&lt;/label&gt;
+  &lt;input id=&quot;city&quot; name=&quot;city&quot;
+         aria-invalid=&quot;true&quot;
+         aria-describedby=&quot;city-error&quot;&gt;
+  &lt;p id=&quot;city-error&quot; role=&quot;alert&quot;&gt;Enter a city name.&lt;/p&gt;
+&lt;/fieldset&gt;
+
+&lt;button type=&quot;submit&quot; aria-busy=&quot;false&quot;&gt;Save&lt;/button&gt;</code></pre></section><section><h2>Validating in JavaScript</h2><p>The browser validation is good, but the messages are the browser's and they are in the browser's language. Doing it in JavaScript means the messages are yours, they are in your design and they are in your language. The `setCustomValidity` method attaches a message to a control and the `validity` object says what is wrong.</p><pre><code>function validate(input) {
+  const value = input.value.trim();
+  input.setCustomValidity(&quot;&quot;);
+
+  if (!value) {
+    input.setCustomValidity(&quot;This field is required.&quot;);
+  } else if (!/^[^@]+@[^@]+\.[^@]+$/.test(value)) {
+    input.setCustomValidity(&quot;Enter a valid email address.&quot;);
+  }
+
+  return input.checkValidity();
+}
+
+input.addEventListener(&quot;input&quot;, () =&gt; input.setCustomValidity(&quot;&quot;));</code></pre></section><section><h2>Submitting it</h2><p>A plain form submit sends the data and the page reloads, which is the simplest thing that can happen and it works without any JavaScript. When you want to send it in the background, you take the submit event, prevent the default, gather the values and send them with `fetch`. The button is disabled while the request is in flight so it cannot be sent twice.</p><pre><code>form.addEventListener(&quot;submit&quot;, async (event) =&gt; {
+  event.preventDefault();
+  const button = form.querySelector(&quot;button&quot;);
+  button.disabled = true;
+
+  try {
+    const res = await fetch(form.action, {
+      method: &quot;POST&quot;,
+      body: new FormData(form),
+    });
+    if (!res.ok) throw new Error(&quot;Save failed&quot;);
+    showMessage(&quot;Saved.&quot;);
+  } finally {
+    button.disabled = false;
+  }
+});</code></pre></section><section><h2>Check your understanding</h2><p>Write a form with a label, a required field with a pattern, and an error message tied to the input, and say how the validation is done in JavaScript.</p></section><section><h2>Practice</h2><ul><li><a href="../../frontend.html?exercise=frontend-36-form-validation">Mark a field as required</a></li></ul></section><nav aria-label="Chapter navigation"><a href="frontend-modern-css.html">Previous chapter</a><a href="frontend-sass.html">Next chapter</a></nav></main></body></html>

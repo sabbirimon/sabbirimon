@@ -9,6 +9,7 @@
       "title": "Create the events table",
       "xp": 20,
       "brief": "A warehouse table holds one row per event. Write a `CREATE TABLE` statement for a table named `events` with the columns `event_id` as a `TEXT` primary key, `user_id` as a `TEXT` column and `occurred_at` as a `TIMESTAMP` column.",
+      "solution": "CREATE TABLE events (event_id TEXT PRIMARY KEY, user_id TEXT, occurred_at TIMESTAMP);",
       "starter": {
         "html": "",
         "css": "",
@@ -49,7 +50,8 @@
       "chapter": "Data Engineering · Warehousing",
       "title": "Partition by the event date",
       "xp": 30,
-      "brief": "A large events table is split into partitions so a query only reads the ones it needs. Write a `CREATE TABLE` statement for `events_partitioned` with the same three columns and a `PARTITION BY` clause on `occurred_at`.",
+      "brief": "A large events table is split into partitions so a query only reads the ones it needs. Write a `CREATE TABLE` statement for `events_partitioned` with the same three columns and a PostgreSQL `PARTITION BY RANGE` clause on `occurred_at`. For this parent table, leave the primary key out because a unique constraint must include the partition key.",
+      "solution": "CREATE TABLE events_partitioned (event_id TEXT, user_id TEXT, occurred_at TIMESTAMP NOT NULL) PARTITION BY RANGE (occurred_at);",
       "starter": {
         "html": "",
         "css": "",
@@ -60,7 +62,7 @@
         "occurred_at"
       ],
       "mustMatch": [
-        "PARTITION\\s+BY\\s*\\(?\\s*occurred_at"
+        "PARTITION\\s+BY\\s+RANGE\\s*\\(\\s*occurred_at"
       ],
       "mustNotMatch": [],
       "requirements": [],
@@ -69,7 +71,7 @@
       "says": {
         "PARTITION BY": "the word PARTITION BY",
         "occurred_at": "the word occurred_at",
-        "PARTITION\\s+BY\\s*\\(?\\s*occurred_at": "the code that does the task"
+        "PARTITION\\s+BY\\s+RANGE\\s*\\(\\s*occurred_at": "the code that does the task"
       }
     },
     {
@@ -79,6 +81,7 @@
       "title": "Write the fact and dimension tables",
       "xp": 30,
       "brief": "A star schema has one fact table and several dimension tables. Write the `CREATE TABLE` statement for the fact table `fact_orders` with the columns `order_id`, `customer_key`, `product_key` and `order_date_key`.",
+      "solution": "CREATE TABLE fact_orders (order_id BIGINT PRIMARY KEY, customer_key BIGINT NOT NULL, product_key BIGINT NOT NULL, order_date_key INTEGER NOT NULL);",
       "starter": {
         "html": "",
         "css": "",
@@ -115,6 +118,7 @@
       "title": "Keep the history of a dimension",
       "xp": 35,
       "brief": "A customer changes address and the old address must still be reported. Write a `CREATE TABLE` statement for `dim_customer` with `customer_key`, `customer_id`, `address` and a `valid_from` column, and make `valid_to` nullable.",
+      "solution": "CREATE TABLE dim_customer (customer_key BIGINT PRIMARY KEY, customer_id TEXT NOT NULL, address TEXT, valid_from DATE NOT NULL, valid_to DATE NULL);",
       "starter": {
         "html": "",
         "css": "",
@@ -148,6 +152,7 @@
       "title": "Sum the revenue measure",
       "xp": 25,
       "brief": "Revenue is a measure that is summed over time. Write a query that returns the total revenue per month from the `fact_orders` table, with the month in a column called `month` and the sum in a column called `revenue`.",
+      "solution": "SELECT date_trunc('month', order_date) AS month, SUM(revenue) AS revenue\nFROM fact_orders\nGROUP BY date_trunc('month', order_date)\nORDER BY month;",
       "starter": {
         "html": "",
         "css": "",
@@ -185,6 +190,7 @@
       "title": "Rank the products in a month",
       "xp": 35,
       "brief": "The top three products by revenue in each month are needed. Write a query that computes the revenue per product per month and uses a window function to number the rows within each month, naming the number `revenue_rank`.",
+      "solution": "WITH product_revenue AS (\n  SELECT date_trunc('month', order_date) AS month, product_key, SUM(revenue) AS revenue\n  FROM fact_orders GROUP BY 1, 2\n), ranked AS (\n  SELECT *, ROW_NUMBER() OVER (PARTITION BY month ORDER BY revenue DESC, product_key) AS revenue_rank\n  FROM product_revenue\n)\nSELECT * FROM ranked WHERE revenue_rank <= 3 ORDER BY month, revenue_rank;",
       "starter": {
         "html": "",
         "css": "",
@@ -218,6 +224,7 @@
       "title": "Join the fact to its dimension",
       "xp": 30,
       "brief": "The report needs the customer name, which lives in the dimension table. Write a query that selects the `customer_name` from `dim_customer` together with the `revenue` from `fact_orders`, joining them on `customer_key`.",
+      "solution": "SELECT c.customer_name, f.revenue\nFROM fact_orders AS f JOIN dim_customer AS c ON f.customer_key = c.customer_key;",
       "starter": {
         "html": "",
         "css": "",
@@ -252,6 +259,7 @@
       "title": "Load only the new rows",
       "xp": 35,
       "brief": "A daily load must not re-read the whole table. Write an `INSERT INTO` statement that selects the rows from `stg_events` where `occurred_at` is later than the maximum `occurred_at` already in `events`, using a subquery with `MAX`.",
+      "solution": "INSERT INTO events (event_id, user_id, occurred_at)\nSELECT event_id, user_id, occurred_at FROM stg_events\nWHERE occurred_at > COALESCE((SELECT MAX(occurred_at) FROM events), TIMESTAMP '-infinity');",
       "starter": {
         "html": "",
         "css": "",
@@ -287,6 +295,7 @@
       "title": "Merge new and changed rows",
       "xp": 40,
       "brief": "A row can arrive late and change an existing fact. Write a `MERGE INTO` statement for the target `fact_orders` using the source `stg_orders`, matching on `order_id`, and updating `revenue` when a match is found.",
+      "solution": "MERGE INTO fact_orders AS target\nUSING stg_orders AS source ON target.order_id = source.order_id\nWHEN MATCHED THEN UPDATE SET revenue = source.revenue;",
       "starter": {
         "html": "",
         "css": "",
@@ -324,6 +333,7 @@
       "title": "Stop the duplicates",
       "xp": 30,
       "brief": "A rerun of the load must not create a second copy of an event. Write an `ALTER TABLE` statement for `events` that adds a unique constraint on `event_id`.",
+      "solution": "ALTER TABLE events ADD CONSTRAINT events_event_id_unique UNIQUE (event_id);",
       "starter": {
         "html": "",
         "css": "",
@@ -357,6 +367,7 @@
       "title": "Write the pipeline task",
       "xp": 25,
       "brief": "A pipeline task is a Python function that takes a context and does one unit of work. Write a function called `extract` that takes a parameter named `context` and returns the string \"ok\".",
+      "solution": "def extract(context):\n    return \"ok\"",
       "starter": {
         "html": "",
         "css": "",
@@ -390,6 +401,7 @@
       "title": "Declare the dependency",
       "xp": 30,
       "brief": "The transform task runs only after the extract task has finished. Write the code that sets `transform` to depend on `extract`, using the `>>` operator between the two task objects.",
+      "solution": "extract >> transform",
       "starter": {
         "html": "",
         "css": "",
@@ -415,7 +427,8 @@
       "chapter": "Data Engineering · Pipelines",
       "title": "Retry a flaky task",
       "xp": 35,
-      "brief": "A task that calls a network service needs to be retried. Write a task called `call_api` decorated with the Airflow retry decorator, giving it `retries=3` and a `retry_delay` of five minutes.",
+      "brief": "A task that calls a network service needs to be retried. Write a task called `call_api` decorated with the Airflow TaskFlow task decorator, giving it `retries=3` and a `retry_delay` of five minutes.",
+      "solution": "from datetime import timedelta\nfrom airflow.decorators import task\n\n@task(retries=3, retry_delay=timedelta(minutes=5))\ndef call_api():\n    return fetch_data()",
       "starter": {
         "html": "",
         "css": "",
@@ -477,6 +490,7 @@
       "title": "Backfill the missed window",
       "xp": 35,
       "brief": "A run failed for two days and the data has to be filled in. Write a function called `backfill` that takes `start` and `end` parameters and returns the string \"backfilled\".",
+      "solution": "def backfill(start, end):\n    return \"backfilled\"",
       "starter": {
         "html": "",
         "css": "",
@@ -537,6 +551,7 @@
       "title": "Fail the run on a bad row",
       "xp": 35,
       "brief": "A load must stop when a required column is empty. Write a function called `check_not_null` that takes `rows` and a `column`, and raises a `ValueError` when any row has a null value in that column.",
+      "solution": "def check_not_null(rows, column):\n    for index, row in enumerate(rows):\n        if row.get(column) is None:\n            raise ValueError(f\"Row {index}: {column} must not be null\")",
       "starter": {
         "html": "",
         "css": "",
@@ -574,6 +589,7 @@
       "title": "Check the schema contract",
       "xp": 40,
       "brief": "An upstream change that drops a column must not pass silently. Write a function called `check_schema` that takes `actual` and `expected` as dictionaries and returns a list of the column names that are missing from `actual`.",
+      "solution": "def check_schema(actual, expected):\n    missing = [column for column in expected if column not in actual]\n    return missing",
       "starter": {
         "html": "",
         "css": "",
@@ -673,6 +689,7 @@
       "title": "Write the uniqueness test",
       "xp": 35,
       "brief": "The primary key must be unique. Write a dbt schema test for the model `stg_customers` that asserts the `customer_id` column is unique, using the `unique` test and the `not_null` test.",
+      "solution": "version: 2\nmodels:\n  - name: stg_customers\n    columns:\n      - name: customer_id\n        tests:\n          - unique\n          - not_null",
       "starter": {
         "html": "",
         "css": "",
@@ -704,6 +721,7 @@
       "title": "Write the macro",
       "xp": 40,
       "brief": "A macro is a reusable block of SQL. Write a dbt macro called `cents_to_dollars` that takes an argument `column_name` and returns the column divided by one hundred.",
+      "solution": "{% macro cents_to_dollars(column_name) %}\n  ({{ column_name }} / 100.0)\n{% endmacro %}",
       "starter": {
         "html": "",
         "css": "",
@@ -735,6 +753,7 @@
       "title": "Add the running revenue column",
       "xp": 35,
       "brief": "The revenue to date is needed on every row. Write a query that selects `order_date`, `revenue` and a running total named `revenue_running`, using a window function ordered by `order_date`.",
+      "solution": "SELECT order_date, revenue,\n  SUM(revenue) OVER (ORDER BY order_date, order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS revenue_running\nFROM fact_orders\nORDER BY order_date, order_id;",
       "starter": {
         "html": "",
         "css": "",
@@ -768,6 +787,7 @@
       "title": "Keep the latest row per key",
       "xp": 40,
       "brief": "A table holds several versions of the same customer. Write a query that keeps only the most recent row per `customer_id`, using a window function partitioned by `customer_id` and ordered by `updated_at` descending.",
+      "solution": "WITH ranked AS (\n  SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY updated_at DESC) AS row_rank\n  FROM customer_versions\n)\nSELECT * FROM ranked WHERE row_rank = 1;",
       "starter": {
         "html": "",
         "css": "",
@@ -803,6 +823,7 @@
       "title": "Cast the string column",
       "xp": 25,
       "brief": "The amount arrives as text. Write a query that selects the `order_id` and the `amount` cast to a numeric type using `CAST`, with the result named `amount_num`.",
+      "solution": "SELECT order_id, CAST(amount AS NUMERIC) AS amount_num FROM stg_orders;",
       "starter": {
         "html": "",
         "css": "",
@@ -834,6 +855,7 @@
       "title": "Pivot the category measure",
       "xp": 40,
       "brief": "The report wants one row per month and one column per category. Write a query that groups by `order_month` and uses `SUM` with `CASE` expressions to produce a `books` column and a `toys` column.",
+      "solution": "SELECT order_month,\n  SUM(CASE WHEN category = 'books' THEN revenue ELSE 0 END) AS books,\n  SUM(CASE WHEN category = 'toys' THEN revenue ELSE 0 END) AS toys\nFROM order_items\nGROUP BY order_month ORDER BY order_month;",
       "starter": {
         "html": "",
         "css": "",
@@ -872,7 +894,8 @@
       "chapter": "Data Engineering · Streaming",
       "title": "Publish an event",
       "xp": 30,
-      "brief": "A producer sends a message to a topic. Write the code that sends the record `{\"id\": 1}` to the topic `orders` using the `send` method of the producer object.",
+      "brief": "A producer sends a message to a topic. Write the code that sends the record `{\"id\": 1}` to the topic `orders` using the `send` method of a producer configured with a JSON value serializer.",
+      "solution": "producer.send(\"orders\", value={\"id\": 1})",
       "starter": {
         "html": "",
         "css": "",
@@ -933,6 +956,7 @@
       "title": "Choose the partition key",
       "xp": 35,
       "brief": "Events for the same customer must land in the same partition and stay in order. Write the code that sends a record with the key set to the customer id, using the `key` argument of `send`.",
+      "solution": "producer.send(\"orders\", key=str(record[\"customer_id\"]).encode(\"utf-8\"), value=record)",
       "starter": {
         "html": "",
         "css": "",
@@ -962,6 +986,7 @@
       "title": "Handle a late arrival",
       "xp": 40,
       "brief": "An event can arrive after the window has closed. Write a function called `within_window` that takes `event_time`, `window_end` and `allowed_late_seconds` and returns a boolean saying whether the event is still inside the allowed window.",
+      "solution": "def within_window(event_time, window_end, allowed_late_seconds):\n    from datetime import timedelta\n    return event_time <= window_end + timedelta(seconds=allowed_late_seconds)",
       "starter": {
         "html": "",
         "css": "",
@@ -1175,7 +1200,8 @@
       "chapter": "Data Engineering · Operations",
       "title": "Check the freshness",
       "xp": 35,
-      "brief": "A dashboard is stale when the newest data is older than it should be. Write a function called `check_freshness` that takes `max_timestamp` and `threshold_minutes` and returns a boolean saying whether the data is fresh enough.",
+      "brief": "A dashboard is stale when the newest data is older than it should be. Write a function called `check_freshness` that takes `max_timestamp` and `threshold_minutes` and returns a boolean saying whether the data is fresh enough. Treat timestamps as timezone-aware and reject timestamps in the future.",
+      "solution": "def check_freshness(max_timestamp, threshold_minutes):\n    from datetime import datetime, timedelta, timezone\n    age = datetime.now(timezone.utc) - max_timestamp\n    return timedelta(0) <= age <= timedelta(minutes=threshold_minutes)",
       "starter": {
         "html": "",
         "css": "",
@@ -1209,6 +1235,7 @@
       "title": "Price the full refresh",
       "xp": 40,
       "brief": "A full refresh rewrites the whole table every night and the bill is rising. Write a function called `refresh_cost` that takes `rows`, `bytes_per_row` and `price_per_gb` and returns the cost of writing the whole table in gigabytes.",
+      "solution": "def refresh_cost(rows, bytes_per_row, price_per_gb):\n    return rows * bytes_per_row / 1_000_000_000 * price_per_gb",
       "starter": {
         "html": "",
         "css": "",
@@ -1343,6 +1370,7 @@
       "title": "Read the query cost",
       "xp": 35,
       "brief": "A report reads a whole table because it has no partition filter. Write the query that checks the estimated cost of scanning `events`, using the `EXPLAIN` keyword in front of the select.",
+      "solution": "EXPLAIN SELECT * FROM events;",
       "starter": {
         "html": "",
         "css": "",
@@ -1371,6 +1399,7 @@
       "title": "Log the run details",
       "xp": 30,
       "brief": "A run has to be reproducible, so the row count and the date are logged. Write the code that logs the message `rows=1200` for the table `events` using the logging module.",
+      "solution": "import logging\n\nlogging.getLogger(__name__).info(\"table=events rows=1200\")",
       "starter": {
         "html": "",
         "css": "",
@@ -1399,6 +1428,7 @@
       "title": "Alert when the load fails",
       "xp": 40,
       "brief": "A failed load has to page someone. Write a function called `alert_on_failure` that takes `task` and `error` and sends a message that contains both, using the `send_alert` function.",
+      "solution": "def alert_on_failure(task, error):\n    send_alert(f\"Task {task} failed: {error}\")",
       "starter": {
         "html": "",
         "css": "",
@@ -1434,6 +1464,7 @@
       "title": "Handle the dead letter queue",
       "xp": 45,
       "brief": "A record that fails validation goes to a dead letter queue rather than blocking the stream. Write a function called `route_invalid` that takes `record` and `errors` and returns either the record or a dictionary with the record and the errors when the errors list is not empty.",
+      "solution": "def route_invalid(record, errors):\n    if errors:\n        return {\"record\": record, \"errors\": list(errors)}\n    return record",
       "starter": {
         "html": "",
         "css": "",

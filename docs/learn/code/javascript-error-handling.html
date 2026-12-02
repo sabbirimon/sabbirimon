@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JavaScript · Error handling · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Code Lab</a></p><h1>JavaScript · Error handling</h1><p>Learn what to do when something goes wrong, so the page survives it.</p><section><h2>A try block can fail</h2><p>The catch block receives the error and decides what to do about it.</p><pre><code>try {
+  JSON.parse(text);
+} catch (error) {
+  console.log(&quot;That was not valid JSON&quot;);
+}</code></pre></section><section><h2>Throw an error of your own</h2><p>throw raises an error on purpose, to stop a function that has been given something it cannot work with.</p><pre><code>function withdraw(amount) {
+  if (amount &lt; 0) {
+    throw new Error(&quot;The amount cannot be negative&quot;);
+  }
+}</code></pre></section><section><h2>finally always runs</h2><p>It is the right place for the clean-up that has to happen whether it worked or not.</p><pre><code>try {
+  load();
+} catch (error) {
+  report(error);
+} finally {
+  hideSpinner();
+}</code></pre></section><section><h2>Checking a type before you rely on it</h2><p>typeof tells you what a value is, so you can stop before a mistake turns into a crash.</p><pre><code>if (typeof item === &quot;undefined&quot;) {
+  return;
+}</code></pre></section><section><h2>Check your understanding</h2><p>The checker looks for the keywords the exercise names: try, catch, throw or finally.</p></section><section><h2>Practice</h2><ul><li><a href="../../lab.html?exercise=w3-js-errors-01-try">Catch a failure</a></li><li><a href="../../lab.html?exercise=w3-js-errors-02-throw">Throw your own error</a></li></ul></section><nav aria-label="Chapter navigation"><a href="javascript-timers-storage.html">Previous chapter</a><a href="challenges-freeform.html">Next chapter</a></nav></main></body></html>

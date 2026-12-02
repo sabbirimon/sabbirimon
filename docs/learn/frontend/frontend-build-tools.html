@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Frontend · Build tools · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Frontend Lab</a></p><h1>Frontend · Build tools</h1><p>Set up a repeatable build and keep the code tidy.</p><section><h2>The package manager</h2><p>npm is the package manager that comes with Node, and it reads `package.json`. The `dependencies` are what the application needs to run and the `devDependencies` are what is only needed while building. A lock file records the exact version of every package, and committing it is what makes the build repeatable.</p><pre><code>npm install express        add a dependency
+npm install -D vitest      add a dev dependency
+npm ci                       install exactly what the lock file says
+npm run build                run the script in package.json
+npm outdated                 what is behind
+npm audit                    what has a known problem</code></pre></section><section><h2>The bundler</h2><p>A bundler takes the modules you wrote and produces files the browser can load. Vite is the modern one: in development it serves the files as they are and does not bundle at all, and in production it bundles and minifies. The entry point and the output directory are named in the config file.</p><pre><code>// vite.config.js
+export default {
+  build: {
+    outDir: &quot;dist&quot;,
+    sourcemap: true,
+  },
+  server: {
+    proxy: { &quot;/api&quot;: &quot;http://localhost:3000&quot; },
+  },
+};
+
+npm run build   -&gt;  dist/</code></pre></section><section><h2>The import map</h2><p>An import map tells the browser where a bare specifier comes from, which is what lets you use a package name in the code without a bundler. The `imports` key maps the names, and the browser resolves them. This is how a page can use a library from a CDN with a proper import statement.</p><pre><code>&lt;script type=&quot;importmap&quot;&gt;
+{
+  &quot;imports&quot;: {
+    &quot;lodash&quot;: &quot;https://cdn.jsdelivr.net/npm/lodash@4.17.21/+esm&quot;,
+    &quot;date-fns/&quot;: &quot;https://cdn.jsdelivr.net/npm/date-fns@3.6.0/&quot;
+  }
+}
+&lt;/script&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import debounce from &quot;lodash&quot;;
+&lt;/script&gt;</code></pre></section><section><h2>The transpiler and the target</h2><p>A transpiler turns newer syntax into older syntax so more browsers can run it. Babel was the original; esbuild and SWC are the fast ones, and most bundlers use one of them under the hood. The browser targets go in the config, and they decide which syntax is allowed and how much is transformed.</p><pre><code>// babel.config.json
+{
+  &quot;presets&quot;: [
+    [&quot;@babel/preset-env&quot;, { &quot;targets&quot;: { &quot;esmodules&quot;: true } }]
+  ]
+}
+
+// the result is still readable:
+const add = (a, b) =&gt; a + b;   -&gt;   function add(a, b) { return a + b; }</code></pre></section><section><h2>The linter and the formatter</h2><p>A linter finds the problems the compiler will not: unused variables, unreachable code, a promise with no catch. A formatter fixes the layout so nobody argues about it. ESLint with the standard rules and Prettier are the usual pair, and both run in the editor as you type.</p><pre><code>// .eslintrc.json
+{
+  &quot;extends&quot;: [&quot;standard&quot;, &quot;plugin:@typescript-eslint/recommended&quot;],
+  &quot;rules&quot;: {
+    &quot;no-unused-vars&quot;: &quot;warn&quot;,
+    &quot;eqeqeq&quot;: [&quot;error&quot;, &quot;smart&quot;]
+  }
+}
+
+// .prettierrc
+{ &quot;semi&quot;: true, &quot;singleQuote&quot;: true, &quot;printWidth&quot;: 100 }
+
+npx eslint . &amp;&amp; npx prettier --check .</code></pre></section><section><h2>The scripts and the CI</h2><p>The scripts in `package.json` are the commands everyone runs, and naming them the same way means the build works on a laptop and on a build server. A continuous integration pipeline runs the same commands on every push, which is what stops a broken build from reaching production.</p><pre><code>{
+  &quot;scripts&quot;: {
+    &quot;dev&quot;: &quot;vite&quot;,
+    &quot;build&quot;: &quot;vite build&quot;,
+    &quot;preview&quot;: &quot;vite preview&quot;,
+    &quot;lint&quot;: &quot;eslint .&quot;,
+    &quot;test&quot;: &quot;vitest run&quot;
+  }
+}
+
+# in CI:
+npm ci
+npm run lint
+npm run test
+npm run build</code></pre></section><section><h2>Check your understanding</h2><p>Say the difference between dependencies and devDependencies, name what a bundler does, and write the npm scripts for a project with a dev server and a build.</p></section><section><h2>Practice</h2><ul><li><a href="../../frontend.html?exercise=frontend-29-webpack-config">Write a build configuration</a></li><li><a href="../../frontend.html?exercise=frontend-30-vite-config">Configure a dev server</a></li></ul></section><nav aria-label="Chapter navigation"><a href="frontend-browser-apis.html">Previous chapter</a><a href="../../exams/?track=frontend">Take practical exam</a></nav></main></body></html>

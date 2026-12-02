@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python · Modules · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Python &amp; Data Lab</a></p><h1>Python · Modules</h1><p>Split a program into files and read and write JSON.</p><section><h2>Importing</h2><p>An import brings names in from another module. A plain import gives you the module, a `from` import gives you the names inside it, and `as` renames what you brought in.</p><pre><code>import math
+math.sqrt(16)            # 4.0
+
+from pathlib import Path
+Path(&quot;notes.txt&quot;).exists()
+
+import numpy as np
+np.array([1, 2, 3])</code></pre></section><section><h2>Your own modules</h2><p>A file of Python code with no extension is a module. Put it beside your script and import it by name, and make sure the name is not one of the standard library.</p><pre><code># topics.py
+TOPICS = [&quot;Classes&quot;, &quot;Lists&quot;]
+
+def summary():
+    return f&quot;{len(TOPICS)} topics&quot;
+
+# main.py
+import topics
+print(topics.summary())
+
+# python3 main.py</code></pre></section><section><h2>The standard library</h2><p>The standard library is large and it ships with Python. These are the ones a data job reaches for: the maths, the dates, the paths, the random numbers and the statistics.</p><pre><code>import math
+import datetime
+import random
+import statistics
+from pathlib import Path
+
+print(math.sqrt(16))
+print(datetime.date.today())
+print(random.choice([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]))
+print(statistics.mean([42, 91, 77]))</code></pre></section><section><h2>JSON</h2><p>JSON is the format APIs and files use for structured text. The `json` module turns it into Python dictionaries and lists and back again.</p><pre><code>import json
+
+data = {&quot;name&quot;: &quot;Imon&quot;, &quot;scores&quot;: [42, 91], &quot;active&quot;: True}
+
+text = json.dumps(data, indent=2)
+print(text)
+
+back = json.loads(text)
+print(back[&quot;scores&quot;][0])      # 42
+
+with open(&quot;data.json&quot;, &quot;w&quot;) as handle:
+    json.dump(data, handle, indent=2)</code></pre></section><section><h2>Check your understanding</h2><p>Import a module and a name from a module, and write a dictionary out as JSON and read it back.</p></section><section><h2>Practice</h2><ul><li><a href="../../python.html?exercise=py-36-module-import">Module imports</a></li><li><a href="../../python.html?exercise=py-43-json">JSON in Python</a></li></ul></section><nav aria-label="Chapter navigation"><a href="python-functions.html">Previous chapter</a><a href="python-classes-and-objects.html">Next chapter</a></nav></main></body></html>

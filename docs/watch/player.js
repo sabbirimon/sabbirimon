@@ -81,7 +81,40 @@ function playButton(title,url,by){
   if(by){const author=document.createElement('small');author.textContent=by;button.append(author)}
   button.onclick=()=>{input.value=url;get('choose').requestSubmit();get('screen').scrollIntoView({block:'nearest'})};return button;
 }
-for(const [title,by,url] of picks)get('picks').append(playButton(title,url,by));
+let library = picks.map(([title, topic, url]) => ({title, url, topics:[topic], provider:parseVideo(url)?.provider}));
+const search = get('find-video');
+function showLibrary() {
+  const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const matches = library.filter(item => {
+    const description = [item.title, item.provider, ...item.topics].join(' ').toLowerCase();
+    return words.every(word => description.includes(word));
+  });
+  get('video-count').textContent = matches.length+' '+(matches.length === 1 ? 'video' : 'videos');
+  get('picks').replaceChildren(...matches.map(item => {
+    const card = document.createElement('div');
+    card.append(playButton(item.title,item.url,[item.provider,...item.topics].filter(Boolean).join(' · ')));
+    const share = document.createElement('a');
+    share.href = '?video='+encodeURIComponent(item.url);
+    share.textContent = 'Open video page';
+    card.append(share);
+    return card;
+  }));
+}
+search.addEventListener('input',showLibrary);
+showLibrary();
+fetch('../data/study-videos.json').then(response => {
+  if (!response.ok) throw new Error('Video catalog unavailable');
+  return response.json();
+}).then(records => {
+  const seen = new Set(library.map(item => parseVideo(item.url)?.original));
+  library = library.concat(records.filter(item => !seen.has(item.url)));
+  showLibrary();
+}).catch(() => {});
+const selected = new URLSearchParams(location.search).get('video');
+if (selected && parseVideo(selected)) {
+  input.value = selected;
+  get('choose').requestSubmit();
+}
 function save(){try{localStorage.setItem(storage,JSON.stringify(queue))}catch{}}
 function showQueue(){
   get('empty').hidden=queue.length>0;get('queue').replaceChildren();

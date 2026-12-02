@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Orchestration · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Orchestration</h1><p>Understand what an orchestrator actually does.</p><section><h2>The jobs an orchestrator does</h2><p>An orchestrator decides where each workload runs, keeps the number of copies right, replaces the ones that fail and rolls out new versions. All of that is the same four jobs, whatever the tool is called.</p><pre><code>scheduling    which machine
+self-healing   replace what died
+scaling        how many copies
+rolling update change the version</code></pre></section><section><h2>Declarative versus imperative</h2><p>An imperative tool is told what to do. A declarative tool is told what should be true and works out the steps. The whole reason the declarative style won is that it can be repeated safely.</p><pre><code># imperative: do these three things
+create pod
+attach volume
+start it
+
+# declarative: this pod should exist
+apiVersion: v1
+kind: Pod
+metadata:
+  name: notes
+spec:
+  containers:
+    - name: notes
+      image: notes:1.4.0</code></pre></section><section><h2>The control loop</h2><p>A controller watches the desired state and the actual state and keeps reconciling them. That loop is the whole idea, and every operator in an orchestrator is one of them.</p><pre><code>desired state  &quot;three pods&quot;
+actual state   &quot;one pod&quot;
+
+controller notices, creates two, watches again</code></pre></section><section><h2>Which one to use</h2><p>Docker Compose runs containers on one machine. Kubernetes runs them across many and heals them. A managed service runs them for you and you only manage the configuration.</p><pre><code>Compose        one machine, you restart what dies
+Kubernetes     many machines, it restarts what dies
+Managed (EKS)  Kubernetes, somebody else runs the machines</code></pre></section><section><h2>What an orchestrator actually manages</h2><p>An orchestrator owns the lifecycle of a workload: it decides where it runs, keeps the number of copies right, replaces the ones that fail and moves traffic when the version changes. Everything else — the image, the configuration, the data — it does not own.</p><pre><code>owns     scheduling, healing, scaling, rollout
+does not own  the image, the config, the data
+
+that split is why an orchestrator can be replaced without rewriting the app</code></pre></section><section><h2>The three kinds of state</h2><p>A workload has three kinds of state, and they need three different answers. Configuration comes from the manifest, ephemeral state belongs in the container and disappears with it, and durable state belongs outside on a volume.</p><pre><code>configuration   in the manifest, changed by a new apply
+ephemeral       in the container, lost on restart
+durable          in a volume or a database
+
+# a database inside a pod is durable state in the wrong place</code></pre></section><section><h2>Reconciliation</h2><p>A controller does not take steps. It compares what should be with what is, and takes one step to close the gap. Then it compares again. The loop runs forever, which is why a cluster heals itself without anybody watching.</p><pre><code>loop {
+  observed = read(actual)
+  if observed != desired {
+    act(desired, observed)
+  }
+  sleep()
+}</code></pre></section><section><h2>The level of the API</h2><p>The API server is the only thing that writes to the cluster state. Every controller, the scheduler and the CLI all go through it, which is why it is the thing that needs authentication, authorisation and audit.</p><pre><code>kubectl  -&gt;  API server  -&gt;  etcd
+                    ^
+         everything goes through here
+
+kubectl get --raw /healthz</code></pre></section><section><h2>Operator patterns</h2><p>An operator is a controller with knowledge of one specific piece of software. It watches for the custom resource it owns and keeps the real thing in line with it — the pattern behind a database operator, a cert-manager and a queue operator.</p><pre><code>kind: DatabaseCluster
+spec:
+  version: &quot;16&quot;
+  replicas: 3
+
+# the operator watches for DatabaseCluster and reconciles it</code></pre></section><section><h2>When not to orchestrate</h2><p>A single machine running one process does not need an orchestrator. The overhead of a control plane, a scheduler and a network is only worth it once there are several machines, several copies or several versions in flight at once.</p><pre><code>one machine, one process   -&gt; systemd, or nothing
+one machine, many services -&gt; compose
+many machines              -&gt; an orchestrator</code></pre></section><section><h2>The cost of orchestration</h2><p>An orchestrator adds a control plane, a network and a state store to operate. Those are three more things that can be down, and the whole system becomes harder to reason about, so the trade is only worth making when the scale demands it.</p><pre><code>you gain  self-healing, scaling, rolling updates
+you lose   simplicity, a smaller failure surface</code></pre></section><section><h2>Compose as an orchestrator</h2><p>Compose is an orchestrator with a very small scope: it starts the containers in the right order and stops them in the reverse. It does not replace what dies, so the difference between Compose and Kubernetes is mostly about who does the healing.</p><pre><code>docker compose up -d
+docker compose ps
+docker compose restart api    # you do this
+
+# in Kubernetes the controller does this</code></pre></section><section><h2>The hand-over</h2><p>Moving from Compose to Kubernetes is not a rewrite of the application. It is the same images with the same environment variables, given a manifest instead of a compose file, and a service in front of them instead of a published port.</p><pre><code>compose:
+  ports: [&quot;8080:8080&quot;]
+  environment:
+    DATABASE_URL: postgres://db:5432/notes
+
+kubernetes:
+  env:
+    - name: DATABASE_URL
+      value: postgres://db:5432/notes
+  # a Service in front of the pods</code></pre></section><section><h2>What the orchestrator tells you</h2><p>The orchestrator exposes its state, and reading it is how you know what it is doing. The desired and ready counts, the conditions and the events are the three things worth checking when a workload is not what you asked for.</p><pre><code>kubectl get deployment notes
+kubectl describe deployment notes
+kubectl get events --sort-by=.lastTimestamp</code></pre></section><section><h2>Check your understanding</h2><p>Name the four jobs an orchestrator does, say what a control loop is and how Compose differs from Kubernetes.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=nomad-001-setting-up-nomad-with-ui-on-ubuntu">Setting up nomad with ui on ubuntu</a></li><li><a href="../../devops.html?exercise=nomad-002-nomad-cluster-setup-on-aws-ec2">Nomad cluster setup on AWS EC2</a></li><li><a href="../../devops.html?exercise=nomad-003-automated-nomad-cluster-setup-in-aws-wit">Automated nomad cluster setup in AWS with</a></li><li><a href="../../devops.html?exercise=nomad-004-deploying-applications-on-nomad-cluster">Deploying applications on nomad cluster</a></li><li><a href="../../devops.html?exercise=nomad-005-deploying-application-using-nomad-and-co">Deploying application using nomad and consul</a></li></ul></section><nav aria-label="Chapter navigation"><a href="infrastructure-as-code.html">Previous chapter</a><a href="kubernetes.html">Next chapter</a></nav></main></body></html>

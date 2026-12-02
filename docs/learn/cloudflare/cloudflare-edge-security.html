@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloudflare · Edge security · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cloudflare Lab</a></p><h1>Cloudflare · Edge security</h1><p>Put the rules in front of the site.</p><section><h2>The order the rules run in</h2><p>For an HTTP request the order is: the custom rulesets first, then the rate limiting rules, then the managed rulesets. For a response the zone custom rules run before the custom errors and the response header transform rules. Bot management and DDoS protection are not in this list, because they are separate products rather than WAF rulesets, and knowing that stops you looking for the bot rule in the wrong place.</p><pre><code>On the request:
+  1  http_request_firewall_custom
+  2  http_ratelimit
+  3  http_request_firewall_managed
+
+On the response:
+  4  http_response_firewall_custom
+
+// DDoS and the bot products are separate.</code></pre></section><section><h2>A custom rule</h2><p>A custom rule matches on the things you can see in a request: the IP address, the URL path, the headers and the body. The advanced options add the WAF attack score and the malicious upload detection. The action is what happens when the rule matches: block, challenge, a redirect, a log, or a rewrite.</p><pre><code>{
+  &quot;action&quot;: &quot;block&quot;,
+  &quot;filter&quot;: [
+    {
+      &quot;expression&quot;: 'http.request.uri.path contains &quot;/admin&quot;'
+    }
+  ]
+}</code></pre></section><section><h2>Rate limiting</h2><p>A rate limiting rule counts the requests that match an expression over a period and acts when the count is passed. The mitigation timeout is how long the action applies for, and it is normally longer than the counting period so a client that keeps going stays limited. Advanced rate limiting, with the finer controls, is an Enterprise add-on.</p><pre><code>{
+  &quot;ratelimit&quot;: {
+    &quot;counting_expression&quot;: 'http.request.uri.path matches &quot;^/api/.*&quot;',
+    &quot;requests_per_period&quot;: 100,
+    &quot;period&quot;: 60,
+    &quot;mitigation_timeout&quot;: 600,
+    &quot;counting_key&quot;: &quot;http.request.ip&quot;
+  }
+}</code></pre></section><section><h2>The managed rulesets</h2><p>The managed rulesets are written by Cloudflare and updated regularly, including for attacks that have never been seen before. The free plan includes only the Free Managed Ruleset, and the higher plans get broader coverage. The behaviour of each rule can be adjusted, and the rules can be scoped to the paths that matter.</p><pre><code>Free plan   -&gt; Free Managed Ruleset only
+Pro         -&gt; a wider set of managed rulesets
+Business    -&gt; a wider set again
+Enterprise  -&gt; the full set
+
+// Adjust the behaviour per rule, or scope a
+// ruleset to a path.</code></pre></section><section><h2>Bot management comes in three levels</h2><p>Bot Fight Mode is a single switch for the whole domain, with no rules and no scores. Super Bot Fight Mode adds the known bot patterns, the actions by bot category and the protection of static resources. Bot Management is the Enterprise version with a score for every request, custom rules on the score and analytics per endpoint. The mistake to avoid is looking for a bot rule in the WAF, because bots are not part of the WAF rulesets.</p><pre><code>Bot Fight Mode        Free, one toggle
+Super Bot Fight Mode  Pro and Business
+Bot Management        Enterprise, per-request scores
+
+// A separate product from the WAF.</code></pre></section><section><h2>The headers a Worker can add</h2><p>A Worker sees every request, so it can set the headers that tell the browser how to behave. The ones worth setting on a static site are `x-content-type-options` against MIME sniffing, `x-frame-options` against being framed, `referrer-policy` and `strict-transport-security`. The security headers set through the dashboard are the same idea applied to every response without a Worker.</p><pre><code>const headers = new Headers();
+headers.set(&quot;x-content-type-options&quot;, &quot;nosniff&quot;);
+headers.set(&quot;x-frame-options&quot;, &quot;DENY&quot;);
+headers.set(&quot;referrer-policy&quot;, &quot;strict-origin-when-cross-origin&quot;);
+
+return new Response(body, { headers });</code></pre></section><section><h2>Cross-origin requests</h2><p>A browser sends a preflight before a cross-origin call that is not a simple one. Answer it with the right headers and the real request follows. A Worker that serves an API usually needs to answer the `OPTIONS` method itself, and the allowed headers have to name the ones the browser is asking about.</p><pre><code>if (request.method === &quot;OPTIONS&quot;) {
+  return new Response(null, {
+    headers: {
+      &quot;access-control-allow-origin&quot;: &quot;*&quot;,
+      &quot;access-control-allow-methods&quot;: &quot;GET,POST,OPTIONS&quot;,
+      &quot;access-control-allow-headers&quot;: &quot;content-type&quot;
+    }
+  });
+}</code></pre></section><section><h2>Check your understanding</h2><p>Say the order the WAF rulesets run in, and write a custom rule that blocks the requests to /admin.</p></section><section><h2>Practice</h2><ul><li><a href="../../cloudflare.html?exercise=cf-85-waf-custom-rule">Write a WAF custom rule</a></li><li><a href="../../cloudflare.html?exercise=cf-86-rate-limit">Set a rate limit</a></li><li><a href="../../cloudflare.html?exercise=cf-87-security-headers">Add the security headers</a></li><li><a href="../../cloudflare.html?exercise=cf-88-bot-fight-mode">Turn on the bot fight</a></li><li><a href="../../cloudflare.html?exercise=cf-89-managed-ruleset">Choose the managed ruleset</a></li><li><a href="../../cloudflare.html?exercise=cf-90-cors">Answer a cross-origin request</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloudflare-dns-the-zone.html">Previous chapter</a><a href="cloudflare-zero-trust.html">Next chapter</a></nav></main></body></html>

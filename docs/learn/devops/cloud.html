@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloud · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Cloud</h1><p>Use a cloud without being surprised by the bill or locked in.</p><section><h2>The three names</h2><p>Every cloud offers the same ideas under different names: compute, storage and a database. AWS calls them EC2, S3 and RDS. Azure calls them Virtual Machines, Blob Storage and Azure SQL. Google calls them Compute Engine, Cloud Storage and Cloud SQL.</p><pre><code>AWS    EC2 | S3 | RDS
+Azure  Virtual Machines | Blob Storage | Azure SQL
+GCP    Compute Engine | Cloud Storage | Cloud SQL</code></pre></section><section><h2>The shared responsibility model</h2><p>The cloud looks after the hardware, the network and the host operating system. You are responsible for the operating system patches, the application, the data and the accounts. The line is the same in every cloud.</p><pre><code>the cloud:  hardware, network, storage, virtualisation
+you:         the guest OS, the runtime, the app, the data, the access</code></pre></section><section><h2>Storage tiers</h2><p>Object storage has three tiers. Standard is cheap and immediately available, Infrequent Access is cheaper and takes a moment to fetch, and Archive is cheapest and takes hours. The tier is a promise about latency and it should be in the design.</p><pre><code>standard   available immediately
+ infrequent access   minutes
+archive   hours
+
+# a lifecycle rule moves objects between tiers</code></pre></section><section><h2>Cost</h2><p>The three things that surprise people are the data transfer, the idle resources and the storage that is never deleted. A budget alarm is the cheapest control there is, and it should be the first thing you set up.</p><pre><code>the bill is:
+  compute      hours x size
+  storage      GB-months x tier
+  requests     per million
+  transfer     GB out of the region
+
++ a budget alarm on every account</code></pre></section><section><h2>Not getting stuck</h2><p>A cloud provider is written to make leaving awkward. The things that keep a project portable are the code, the containers and the data, and they should all be in a place you control.</p><pre><code>portable:  source in git, images in your own registry, data exported
+sticky:    a managed service with no export, a proprietary API</code></pre></section><section><h2>The regions and the availability zones</h2><p>A region is a set of availability zones, and each zone is a separate data centre with its own power and network. Running across two zones in one region is cheap and fast; running across two regions is slower and costs the transfer, and it is the difference between surviving a failure and surviving a region.</p><pre><code>region    eu-west-1
+  zone a  eu-west-1a
+  zone b  eu-west-1b
+  zone c  eu-west-1c
+
+two zones: survives a zone failure
+two regions: survives a region failure</code></pre></section><section><h2>The network building blocks</h2><p>A VPC is the network, a subnet is a slice of it, an internet gateway gives it a door to the internet, a NAT gateway gives the private side a way out, and a route table decides which door each packet uses.</p><pre><code>VPC               10.0.0.0/16
+subnet public     10.0.1.0/24   with an internet gateway
+subnet private    10.0.2.0/24   with a NAT gateway
+route table       which door for which destination</code></pre></section><section><h2>Security groups and network ACLs</h2><p>A security group is attached to an instance and filters what reaches it, and it is stateful: a reply is allowed automatically. A network ACL is attached to a subnet and filters in both directions, and it is stateless, so a reply needs its own rule.</p><pre><code>security group  on the instance   stateful    allow the reply automatically
+network ACL     on the subnet    stateless   rules both ways</code></pre></section><section><h2>The EC2 instance</h2><p>An instance is a virtual machine. The AMI is the template, the instance type is the size, and the key pair is how you get in. The two decisions that matter most are the type and the size of the disk, because they are what the bill follows.</p><pre><code>ami           the template
+instance_type t3.micro
+key_name      notes-key
+
+# the user data runs as root on first boot
+user_data = &lt;&lt;-EOF
+  #!/bin/bash
+  apt-get update &amp;&amp; apt-get install -y nginx
+EOF</code></pre></section><section><h2>User data</h2><p>User data is a script that runs once when the instance boots. It is how an instance installs its software and configures itself, and because it runs on every boot of a fresh instance it has to be written to be safe to run twice.</p><pre><code>#!/bin/bash
+set -euo pipefail
+apt-get update
+apt-get install -y nginx
+systemctl enable --now nginx
+echo &quot;notes up&quot; &gt; /var/www/html/index.html</code></pre></section><section><h2>IAM</h2><p>IAM has four pieces. A user is a person, a role is a set of permissions that something assumes, a policy is the permission document, and a group is for people. The rule of thumb is that a machine should assume a role, never use a long-lived key.</p><pre><code>user    a person
+role    permissions to assume
+policy  the document that says what is allowed
+group   users, for permissions at scale
+
+an EC2 instance gets an instance profile with a role</code></pre></section><section><h2>A policy document</h2><p>A policy is a list of statements. Each statement has an effect, an action and a resource, and the wildcard is how you say &quot;any&quot;. The security meaning of a policy is the intersection of the statements, not the union — the allow list wins.</p><pre><code>{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [
+    {&quot;Effect&quot;: &quot;Allow&quot;,
+     &quot;Action&quot;: [&quot;s3:GetObject&quot;],
+     &quot;Resource&quot;: &quot;arn:aws:s3:::imons-notes/*&quot;}
+  ]
+}</code></pre></section><section><h2>The least privilege rule</h2><p>Give the policy the smallest set of actions on the smallest set of resources that lets the thing work. A policy with `&quot;Action&quot;: &quot;*&quot;` on `&quot;Resource&quot;: &quot;*&quot;` is the same as no policy at all, and it is the most common thing found in a review.</p><pre><code>bad:   Action: &quot;*&quot;    Resource: &quot;*&quot;
+good:  Action: [&quot;s3:GetObject&quot;]
+       Resource: &quot;arn:aws:s3:::imons-notes/prod/*&quot;</code></pre></section><section><h2>The load balancer</h2><p>A load balancer takes the traffic and spreads it over several targets, and it is what lets you replace an instance without the address changing. The three kinds differ in what they understand: layer 4 sees ports, layer 7 sees HTTP.</p><pre><code>Network Load Balancer    layer 4  TCP/UDP  fast, static IPs
+Application Load Balancer layer 7  HTTP   host and path routing
+Gateway Load Balancer     layer 4  inserts a virtual appliance</code></pre></section><section><h2>Listeners, target groups and health checks</h2><p>A listener says what to listen on. A target group says which instances to send to. The health check says how the balancer decides an instance is healthy. A target that fails the health check is taken out of rotation without the balancer being told to stop.</p><pre><code>listener     port 443, TLS, forward to the target group
+target group  the instances behind the service
+health check  GET /healthz every 30s</code></pre></section><section><h2>Serverless with Lambda</h2><p>A Lambda function is a file of code that runs when something happens. You are billed for the time it runs, not for the time it sits waiting, and the function is scaled out for you — which is the whole point and also the whole limit.</p><pre><code>exports.handler = async (event) =&gt; {
+  const body = JSON.parse(event.body);
+  await save(body);
+  return {statusCode: 201, body: JSON.stringify({ok: true})};
+};</code></pre></section><section><h2>What triggers a Lambda</h2><p>An event source calls the function: a timer, an S3 upload, an API Gateway request, a queue message. The function itself is stateless, so anything it needs to remember has to live outside it — usually in a database or in S3.</p><pre><code>timer        every 15 minutes
+S3 event     a file was uploaded
+API Gateway   an HTTP request arrived
+SQS          a message is waiting</code></pre></section><section><h2>Lambda and a database</h2><p>A function that opens a database connection and holds it open is a function that will hit the connection limit. The pattern is to connect inside the handler and close it before it returns, and to reuse the connection across warm invocations only when it is safe.</p><pre><code>let pool;
+
+exports.handler = async () =&gt; {
+  pool ??= await createPool();
+  const rows = await pool.query(&quot;select 1&quot;);
+  return {rows};
+};</code></pre></section><section><h2>API Gateway</h2><p>API Gateway is the front door for the functions. It maps a route to a function, adds authorisation and throttling, and it is where the request id that ties the logs together comes from.</p><pre><code>GET  /orders    -&gt; ordersFunction
+POST /orders    -&gt; createOrderFunction
+
+the gateway adds the auth, the throttle and the request id</code></pre></section><section><h2>S3 and its events</h2><p>Object storage is a bucket of files addressed by key. It has no directory structure — the slashes in a key are just characters — and it notifies a queue or a function when an object appears, which is what turns it into an event source.</p><pre><code>s3://imons-notes/incoming/report.csv
+
+the key is the whole path; the slashes are not folders
+
+bucket notification -&gt; SQS -&gt; a Lambda that processes it</code></pre></section><section><h2>The EKS cluster</h2><p>EKS is managed Kubernetes. AWS runs the control plane and you run the nodes, so the things you learned about Kubernetes still apply and the only thing that changes is where the API server lives.</p><pre><code>aws eks create-cluster --name notes --role-arn &lt;arn&gt; \
+  --resources-vpc-config &lt;arn&gt;
+
+aws eks create-nodegroup --cluster-name notes ...</code></pre></section><section><h2>Node groups and scaling</h2><p>A node group is a set of instances that run the pods. The cluster autoscaler adds nodes when a pod will not fit and removes them when they are empty, and it is the piece that makes the cluster elastic.</p><pre><code>kubectl get nodegroups
+aws eks describe-nodegroup --nodegroup-name notes
+
+the cluster autoscaler adds and removes nodes</code></pre></section><section><h2>The transit gateway</h2><p>A transit gateway is a router in the middle of several VPCs. Each VPC attaches to it and routes to the others through it, which is how a hub-and-spoke network avoids the full mesh of a peering connection between every pair.</p><pre><code>VPC A ---\
+VPC B ----&gt; transit gateway ---- VPC C
+VPC D ---/
+
+one attachment per VPC; routes through the hub</code></pre></section><section><h2>Peering</h2><p>A VPC peering connection is a direct link between two VPCs. It is simpler than a transit gateway and does not scale past a handful of VPCs, because every pair needs its own connection and its own non-overlapping CIDR ranges.</p><pre><code>aws ec2 create-vpc-peering-connection --vpc-id &lt;a&gt; --peer-vpc-id &lt;b&gt;
+
+the two VPCs must not have overlapping CIDR ranges</code></pre></section><section><h2>VPN and Direct Connect</h2><p>A VPN goes over the internet encrypted, which is cheap and has variable latency. Direct Connect is a dedicated network link, which is expensive and predictable. Neither needs the CIDR ranges to not overlap, because the traffic is routed rather than bridged.</p><pre><code>VPN            over the internet, encrypted
+Direct Connect  a dedicated link, predictable
+
+both route, so overlapping CIDRs are fine</code></pre></section><section><h2>Client VPN</h2><p>Client VPN is a managed VPN endpoint that users connect to from their own machines. It is how a remote team reaches a private subnet without exposing anything to the internet.</p><pre><code>aws ec2 create-client-vpn-endpoint ...
+
+the client connects with a certificate and the traffic lands in the VPC</code></pre></section><section><h2>Cost control</h2><p>The three levers are the size of the instances, how long they run and how much they talk to each other. The last one is the one people forget, because a chatty service between two regions is charged on every gigabyte.</p><pre><code>instances:  stop the ones nobody needs at night
+transfer:   keep the traffic inside the region
+storage:    a lifecycle rule that archives what nobody reads
+
++ a budget alarm on every account</code></pre></section><section><h2>The bill, itemised</h2><p>A bill is a list of lines and every line has a service, a region and a usage type. When a bill surprises, the reading that finds it is: group by service, then by usage type, then look for the one line that is far larger than the others.</p><pre><code>group by service:    EC2 ... $1,840   S3 ... $210   NAT ... $980
+group by usage type: DataTransfer-Out ... $900
+
+the NAT gateway is usually the surprise</code></pre></section><section><h2>Tagging</h2><p>Tags are key-value pairs on every resource, and they are what make a bill readable and a cleanup possible. A tag that is missing is a resource nobody can find later, so the tag policy belongs in the account settings rather than in a person's memory.</p><pre><code>Key=Project,    Value=notes
+Key=Env,        Value=prod
+Key=Owner,      Value=imon-team
+Key=CostCentre, Value=eng-42</code></pre></section><section><h2>CloudFormation and CDK</h2><p>CloudFormation is AWS's own infrastructure as code and it works with any resource in the account. CDK is a library that generates CloudFormation, so you write the stack in a language and the template is produced for you.</p><pre><code>Resources:
+  NotesBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: imons-notes
+
+# CDK: the same thing, in a language</code></pre></section><section><h2>What the AWS CLI actually needs</h2><p>The CLI works from a profile, and the profile holds a region and a set of credentials. A named profile is how you keep one account per environment and switch between them without changing a script.</p><pre><code>aws configure --profile prod
+aws sts get-caller-identity --profile prod
+
+# and the environment
+export AWS_PROFILE=prod</code></pre></section><section><h2>Check your understanding</h2><p>Name the three services in each of the three clouds, say where the line between the cloud and you falls and name the three things that make up a bill.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=awseks-001-creating-an-eks-cluster-and-node-group-u">Creating an EKS cluster and Node group u</a></li><li><a href="../../devops.html?exercise=awseks-002-setting-up-an-amazon-eks-cluster-and-nod">Setting up an amazon EKS cluster and Node</a></li><li><a href="../../devops.html?exercise=awseks-003-deploying-an-eks-cluster-and-pac-man-web">Deploying an EKS cluster and pac man web</a></li><li><a href="../../devops.html?exercise=awseks-004-eks-with-aws-load-balancers-classic-load">EKS with AWS load balancers classic load</a></li><li><a href="../../devops.html?exercise=awseks-005-monitoring-aws-eks-using-prometheus-and-">Monitoring AWS EKS using Prometheus and</a></li><li><a href="../../devops.html?exercise=awseks-006-deploying-e-commerce-microservices-on-ek">Deploying e commerce microservices on EKS</a></li><li><a href="../../devops.html?exercise=awseks-007-deploying-a-full-stack-application-on-ek">Deploying a full stack application on EKS</a></li><li><a href="../../devops.html?exercise=awssiam-001-understanding-aws-iam-role-and-instance-">Understanding AWS IAM role and instance</a></li><li><a href="../../devops.html?exercise=awssiam-002-using-iam-policies-to-control-access-for">Using IAM policies to control access for</a></li><li><a href="../../devops.html?exercise=awssiam-003-working-with-aws-managed-policies-custom">Working with AWS managed policies customer</a></li><li><a href="../../devops.html?exercise=awslambda-001-building-a-serverless-application-using-">Building a serverless application using</a></li><li><a href="../../devops.html?exercise=awslambda-002-creating-an-ec2-instance-with-lambda">Creating an EC2 instance with lambda</a></li><li><a href="../../devops.html?exercise=awslambda-003-aws-s3-event-notification-with-lambda-an">AWS S3 event notification with lambda and</a></li><li><a href="../../devops.html?exercise=awslambda-004-mysql-management-with-lambda-api-gateway">MySQL management with lambda API gateway</a></li><li><a href="../../devops.html?exercise=awslambda-005-serverless-application-using-aws-lambda-">Serverless application using AWS lambda</a></li><li><a href="../../devops.html?exercise=awslambda-006-automated-ec2-deployment-mongodb-managem">Automated EC2 Deployment MongoDB managem</a></li><li><a href="../../devops.html?exercise=awslambda-007-postgresql-management-with-lambda-api-ga">PostgreSQL management with lambda API gateway</a></li><li><a href="../../devops.html?exercise=awslambda-008-automating-mongodb-deployment-and-operat">Automating MongoDB Deployment and operat</a></li><li><a href="../../devops.html?exercise=awslambda-009-automating-ec2-instance-deployment-and-m">Automating EC2 instance Deployment and m</a></li><li><a href="../../devops.html?exercise=awslambda-010-automating-ec2-instance-deployment-and-p">Automating EC2 instance Deployment and p</a></li><li><a href="../../devops.html?exercise=awslambda-011-automating-ec2-instance-deployment-with-">Automating EC2 instance Deployment with</a></li><li><a href="../../devops.html?exercise=awslambda-012-lambda-function-to-fetch-data-from-redis">Lambda function to fetch data from Redis</a></li><li><a href="../../devops.html?exercise=awslambda-013-automating-redis-deployment-and-operatio">Automating Redis Deployment and operatio</a></li><li><a href="../../devops.html?exercise=awslambdafn-001-automating-lambda-function-deployment">Automating lambda function Deployment</a></li><li><a href="../../devops.html?exercise=awslambdafn-002-automating-lambda-function-tracing">Automating Lambda function tracing</a></li><li><a href="../../devops.html?exercise=awslb-001-route-traffic-using-load-balancer-listen">Route traffic using load balancer listener</a></li><li><a href="../../devops.html?exercise=awslb-002-routing-multiple-domain-names-using-a-si">Routing multiple domain names using a single</a></li><li><a href="../../devops.html?exercise=awstgw-001-configuring-aws-transit-gateway-using-aw">Configuring AWS transit gateway using AWS</a></li><li><a href="../../devops.html?exercise=awstgw-002-hub-and-spoke-network-topology-with-tran">Hub and spoke network topology with transit</a></li><li><a href="../../devops.html?exercise=awstgw-003-step-1-aws-cli-configuration">Step AWS CLI configuration</a></li><li><a href="../../devops.html?exercise=awstgw-004-aws-transit-gateway-lab-with-pulumi">AWS transit gateway lab with pulumi</a></li><li><a href="../../devops.html?exercise=awstgw-005-centralized-egress-using-aws-transit-gat">Centralized egress using AWS transit gateway</a></li><li><a href="../../devops.html?exercise=awstgw-006-multi-vpc-application-deployment-with-ce">Multi VPC application Deployment with centralized</a></li><li><a href="../../devops.html?exercise=awsvpn-001-aws-client-vpn-secure-and-scalable-remot">AWS client vpn secure and scalable remote</a></li><li><a href="../../devops.html?exercise=ray-001-ray-cluster-on-aws-with-kuberay">Ray cluster on AWS with kuberay</a></li><li><a href="../../devops.html?exercise=ray-002-db-query-with-ray-and-postgresql">Db query with ray and PostgreSQL</a></li><li><a href="../../devops.html?exercise=ray-003-ray-cluster-with-object-storage">Ray cluster with object storage</a></li><li><a href="../../devops.html?exercise=ray-004-distributed-ray-pipeline-postgresql-to-m">Distributed ray pipeline PostgreSQL storage m</a></li><li><a href="../../devops.html?exercise=lambda-001-ec2-with-mysql-from-a-lambda">Automating EC2 with MySQL from a Lambda function</a></li><li><a href="../../devops.html?exercise=lambda-002-user-data-that-installs-and-secures-mysql">User data that installs and secures MySQL</a></li><li><a href="../../devops.html?exercise=lambda-003-lambda-that-writes-to-mysql">Writing to MySQL from a Lambda function</a></li><li><a href="../../devops.html?exercise=lambda-004-lambda-that-writes-to-postgresql">Writing to PostgreSQL from a Lambda function</a></li></ul></section><nav aria-label="Chapter navigation"><a href="operations-container-snapshoot-labs.html">Previous chapter</a><a href="cloud-xgboost.html">Next chapter</a></nav></main></body></html>

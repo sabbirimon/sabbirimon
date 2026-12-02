@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PHP · Superglobals · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">PHP Lab</a></p><h1>PHP · Superglobals</h1><p>Read the request and the server environment.</p><section><h2>The superglobals</h2><p>PHP makes the request available through a set of built-in variables called superglobals. `$_GET` holds the query string, `$_POST` the form body, `$_REQUEST` both, `$_SERVER` the server information, `$_SESSION` the session data and `$_COOKIE` the cookies. They are available in every scope without being declared.</p><pre><code>$_GET       the query string   ?page=2
+$_POST      the form body
+$_REQUEST   both of them
+$_SERVER    information about the request
+$_SESSION   the session data
+$_COOKIE    the cookies sent with the request
+$_FILES     the uploaded files
+$_ENV       the environment variables</code></pre></section><section><h2>GET and POST</h2><p>A GET puts the values in the URL, which means they are visible, remembered by the browser and safe to be cached. A POST puts them in the body, which is right for anything private or long. Neither is safe on its own: both arrive as text and both have to be validated.</p><pre><code>// GET
+&lt;a href=&quot;list.php?page=2&amp;sort=name&quot;&gt;Page 2&lt;/a&gt;
+$page = $_GET[&quot;page&quot;] ?? 1;
+
+// POST
+&lt;form method=&quot;post&quot; action=&quot;save.php&quot;&gt;
+  &lt;input name=&quot;title&quot;&gt;
+  &lt;button type=&quot;submit&quot;&gt;Save&lt;/button&gt;
+&lt;/form&gt;
+$title = $_POST[&quot;title&quot;] ?? &quot;&quot;;</code></pre></section><section><h2>Reading the values safely</h2><p>Reading an array key that is not there raises a warning and gives null, so `??` is the habit worth forming. The `filter_input` family reads a value and applies a filter in one step, which means the raw value never has to be trusted.</p><pre><code>$id = filter_input(INPUT_GET, &quot;id&quot;, FILTER_VALIDATE_INT);
+if ($id === false || $id === null) {
+    http_response_code(400);
+    exit(&quot;Bad id&quot;);
+}
+
+$email = filter_input(INPUT_POST, &quot;email&quot;, FILTER_VALIDATE_EMAIL);
+$name  = trim($_POST[&quot;name&quot;] ?? &quot;&quot;);</code></pre></section><section><h2>Server information</h2><p>`$_SERVER` holds the request method, the path, the host, the user agent and the address of the client. The method is what you check to decide whether a page was asked for or submitted to, and the remote address is what you rate limit on.</p><pre><code>$_SERVER[&quot;REQUEST_METHOD&quot;]   GET or POST
+$_SERVER[&quot;REQUEST_URI&quot;]      /shop/product.php
+$_SERVER[&quot;HTTP_HOST&quot;]        example.com
+$_SERVER[&quot;REMOTE_ADDR&quot;]      203.0.113.5
+$_SERVER[&quot;HTTP_USER_AGENT&quot;]  the browser string
+
+if ($_SERVER[&quot;REQUEST_METHOD&quot;] === &quot;POST&quot;) { ... }</code></pre></section><section><h2>Escaping the output</h2><p>Anything that came from a request is untrusted, and it has to be escaped before it goes into HTML. `htmlspecialchars` turns the characters that mean something in HTML into entities, and it is the difference between a comment and a script tag. Use it on every value you print.</p><pre><code>$name = $_POST[&quot;name&quot;] ?? &quot;&quot;;
+
+echo htmlspecialchars($name, ENT_QUOTES, &quot;UTF-8&quot;);
+
+// without it, a name of &lt;script&gt;alert(1)&lt;/script&gt; runs in the browser
+
+// in a template, use the same function on every echo</code></pre></section><section><h2>Sending a response</h2><p>The functions that build the response are `header`, `http_response_code` and `setcookie`. `header` has to be called before anything is printed, because the headers are sent with the first byte of output. The status code comes from `http_response_code`, and 404 and 302 are the ones you will use most.</p><pre><code>header(&quot;Content-Type: application/json; charset=utf-8&quot;);
+header(&quot;X-Content-Type-Options: nosniff&quot;);
+http_response_code(404);
+
+setcookie(&quot;theme&quot;, &quot;dark&quot;, [
+    &quot;expires&quot; =&gt; time() + 3600,
+    &quot;path&quot; =&gt; &quot;/&quot;,
+    &quot;httponly&quot; =&gt; true,
+    &quot;samesite&quot; =&gt; &quot;Lax&quot;,
+]);</code></pre></section><section><h2>Check your understanding</h2><p>Read a value from the query string with a filter, escape a value for HTML output, and name the two status codes you will use most.</p></section><section><h2>Practice</h2><ul><li><a href="../../php.html?exercise=php-18-superglobal-get">Read a query parameter</a></li><li><a href="../../php.html?exercise=php-19-superglobal-post">Read a form field</a></li><li><a href="../../php.html?exercise=php-20-server-variable">Server variable</a></li></ul></section><nav aria-label="Chapter navigation"><a href="php-functions.html">Previous chapter</a><a href="php-sessions-and-cookies.html">Next chapter</a></nav></main></body></html>

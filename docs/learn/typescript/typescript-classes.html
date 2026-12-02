@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TypeScript · Classes · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">TypeScript Lab</a></p><h1>TypeScript · Classes</h1><p>Write classes with types, access rules and inheritance that the compiler checks.</p><section><h2>A class is a type and a runtime value</h2><p>In TypeScript a class declaration creates both: a type that describes the instances, and a value that is the constructor. That is why you can write `new User()` and also use `User` as a type annotation. The type and the value live in different namespaces and can have the same name.</p><pre><code>class User {
+  constructor(public id: number, public name: string) {}
+}
+
+const u = new User(1, &quot;Sabbir&quot;);   // the value
+function show(user: User): void { /* the type */ }</code></pre></section><section><h2>Parameter properties</h2><p>A parameter with an access modifier becomes a property as well, and the assignment happens for you. It is the shortest way to write a constructor, but it hides the assignment, so when a property needs a default or a transformation you write it out in the body instead.</p><pre><code>class Point {
+  constructor(public x: number, public y: number = 0) {}
+}
+
+// the same, written out:
+class Point2 {
+  x: number;
+  y: number;
+  constructor(x: number, y = 0) {
+    this.x = x;
+    this.y = y;
+  }
+}</code></pre></section><section><h2>Access modifiers</h2><p>`private` means only the class itself may touch it, `protected` also allows subclasses, and `public` is the default. TypeScript enforces these at compile time and, with `private` on a field, it also emits a real `#private` field so the rule holds at runtime. `readonly` stops a property being reassigned after construction.</p><pre><code>class Account {
+  private balance = 0;
+  protected readonly id: string;
+  public owner: string;
+
+  constructor(id: string, owner: string) {
+    this.id = id;
+    this.owner = owner;
+  }
+
+  deposit(amount: number): void {
+    if (amount &lt;= 0) throw new Error(&quot;amount must be positive&quot;);
+    this.balance += amount;
+  }
+}</code></pre></section><section><h2>Fields, constructors and the strictness of initialization</h2><p>Under `strictPropertyInitialization`, a property has to be given a value by the time the constructor finishes, or it has to be marked optional. The compiler will not let a class be built in a half-finished state, which is where a whole family of runtime bugs comes from.</p><pre><code>class Session {
+  token: string;          // error: not definitely assigned
+  userId?: number;       // optional, so it is fine
+
+  constructor(token: string) {
+    this.token = token;
+  }
+}
+
+// or use the definite assignment assertion when a framework assigns it:
+class Row { userId!: number; }</code></pre></section><section><h2>Methods, interfaces and implements</h2><p>A method on a class has a type like anything else, and the class can promise to satisfy an interface with `implements`. The `implements` keyword checks the shape at compile time and emits nothing at runtime, which makes it a contract without a cost.</p><pre><code>interface Serializable {
+  serialize(): string;
+}
+
+class Document implements Serializable {
+  constructor(private title: string) {}
+  serialize(): string { return JSON.stringify({ title: this.title }); }
+}</code></pre></section><section><h2>Inheritance and composition</h2><p>A subclass extends a class with `extends` and calls the parent constructor with `super`. Inheritance is right when the subclass really is a kind of the parent. When it is only using the parent, composition is better: hold the other object as a field instead of extending it.</p><pre><code>class Employee extends Person {
+  constructor(name: string, public role: string) {
+    super(name);
+  }
+
+  greet(): string { return `Hi, I am ${this.name}, a ${this.role}`; }
+}
+
+class Person {
+  constructor(public name: string) {}
+}</code></pre></section><section><h2>Check your understanding</h2><p>Write a class with a private field, a readonly field and a constructor that uses parameter properties, and say what `implements` checks.</p></section><section><h2>Practice</h2><ul><li><a href="../../typescript.html?exercise=ts-16-class-with-types">Type the fields of a class</a></li><li><a href="../../typescript.html?exercise=ts-17-constructor-and-methods">Constructor and methods</a></li><li><a href="../../typescript.html?exercise=ts-18-access-modifiers">Control who can reach a member</a></li><li><a href="../../typescript.html?exercise=ts-19-implements-interface">Implements interface</a></li><li><a href="../../typescript.html?exercise=ts-20-abstract-class">Abstract class</a></li></ul></section><nav aria-label="Chapter navigation"><a href="typescript-functions.html">Previous chapter</a><a href="typescript-modules.html">Next chapter</a></nav></main></body></html>

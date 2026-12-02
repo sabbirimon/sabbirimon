@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Django · Setup · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Django Lab</a></p><h1>Django · Setup</h1><p>Create a project, point it at a database and run it.</p><section><h2>A project and an app</h2><p>A project is the whole site: the settings, the URL list and the management commands. An app is a piece of the site with its own models, views and templates. One project holds many apps, and an app is what you add to it as the site grows.</p><pre><code>django-admin startproject mysite
+cd mysite
+python manage.py startapp blog
+
+# mysite/settings.py
+INSTALLED_APPS = [
+    &quot;django.contrib.admin&quot;,
+    &quot;django.contrib.auth&quot;,
+    &quot;django.contrib.contenttypes&quot;,
+    &quot;django.contrib.sessions&quot;,
+    &quot;django.contrib.messages&quot;,
+    &quot;django.contrib.staticfiles&quot;,
+    &quot;blog&quot;,              # your own app
+]</code></pre></section><section><h2>The settings you will change first</h2><p>Most projects start with SQLite, which is a file and needs nothing installed. `SECRET_KEY` signs things such as sessions and password reset tokens, and it must not be the example one in a real deployment. `DEBUG` is on while you are building and off everywhere else, because it shows the settings and the traceback to anyone who triggers an error.</p><pre><code># settings.py
+SECRET_KEY = os.environ.get(&quot;DJANGO_SECRET_KEY&quot;, &quot;dev-only-not-a-secret&quot;)
+DEBUG = os.environ.get(&quot;DJANGO_DEBUG&quot;, &quot;1&quot;) == &quot;1&quot;
+ALLOWED_HOSTS = [&quot;127.0.0.1&quot;, &quot;localhost&quot;]
+
+DATABASES = {
+    &quot;default&quot;: {
+        &quot;ENGINE&quot;: &quot;django.db.backends.sqlite3&quot;,
+        &quot;NAME&quot;: BASE_DIR / &quot;db.sqlite3&quot;,
+    }
+}</code></pre></section><section><h2>Migrations are the schema history</h2><p>A migration is a file describing a change to the models: a table created, a column added, an index dropped. `makemigrations` reads the models and writes the file; `migrate` reads the file and applies it to the database. They are two steps on purpose, so the change can be reviewed before it runs.</p><pre><code>python manage.py makemigrations blog
+python manage.py migrate
+python manage.py showmigrations
+
+python manage.py sqlmigrate blog 0001_initial   # the SQL it will run</code></pre></section><section><h2>The management commands</h2><p>Django gives you commands for the whole life of the project: `runserver` to work in, `migrate` to set up the database, `createsuperuser` for the admin, `check` for problems and `shell` for the ORM. `check --deploy` runs the production checks, which is worth running before you deploy.</p><pre><code>python manage.py runserver
+python manage.py check
+python manage.py check --deploy
+python manage.py createsuperuser
+python manage.py shell</code></pre></section><section><h2>The project layout</h2><p>The layout Django creates is a convention and every Django project on earth has it. `settings.py` holds the configuration, `urls.py` the root URL list, `wsgi.py` the entry point for a server, and `manage.py` the script you run. Your own code lives in the apps, never in the project package.</p><pre><code>mysite/
+  manage.py
+  mysite/
+    settings.py
+    urls.py
+    wsgi.py
+    asgi.py
+  blog/
+    models.py
+    views.py
+    urls.py
+    templates/
+    static/</code></pre></section><section><h2>Static files and where they go</h2><p>A static file is a file served as it is: CSS, JavaScript, images. In development Django serves them for you. In production the web server does, and the `STATIC_ROOT` setting says where to collect them so a single command gathers everything in one place.</p><pre><code># settings.py
+STATIC_URL = &quot;static/&quot;
+STATICFILES_DIRS = [BASE_DIR / &quot;static&quot;]
+STATIC_ROOT = BASE_DIR / &quot;staticfiles&quot;
+
+python manage.py collectstatic</code></pre></section><section><h2>Check your understanding</h2><p>Create a project and an app, register the app in INSTALLED_APPS, run the migrations and start the development server.</p></section><section><h2>Practice</h2><ul><li><a href="../../django.html?exercise=django-01-create-a-project">Create a Django project</a></li><li><a href="../../django.html?exercise=django-02-list-the-installed-apps">List the installed apps</a></li><li><a href="../../django.html?exercise=django-03-set-the-database">Point the project at a database</a></li></ul></section><nav aria-label="Chapter navigation"><a href="django-apps.html">Next chapter</a></nav></main></body></html>

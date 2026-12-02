@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C · Structs · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">C &amp; C++ Lab</a></p><h1>C · Structs</h1><p>Group related values into one thing.</p><section><h2>A struct holds several values of different types</h2><p>A struct names a group of values. It holds them together under one name, which is what lets a function take one argument instead of five.</p><pre><code>#include &lt;stdio.h&gt;
+
+struct Topic {
+    char title[40];
+    int exercises;
+    double hours;
+};
+
+struct Topic java = {&quot;Classes&quot;, 12, 3.5};
+
+printf(&quot;%s has %d exercises\n&quot;, java.title, java.exercises);</code></pre></section><section><h2>typedef, so the name is shorter</h2><p>Writing `struct Topic` every time is tiring. A typedef gives the struct another name, and the usual convention is to call the struct something like `Topic` and the short form `topic_t`.</p><pre><code>#include &lt;stdio.h&gt;
+
+typedef struct {
+    char title[40];
+    int exercises;
+} Topic;
+
+typedef struct {
+    int x;
+    int y;
+} Point;
+
+Topic java = {&quot;Classes&quot;, 12};
+Point p = {3, 4};</code></pre></section><section><h2>A struct inside a struct</h2><p>A struct can hold another struct as one of its fields, and the inner one is reached with a dot for each level. This is how a small type is built out of smaller ones.</p><pre><code>#include &lt;stdio.h&gt;
+
+typedef struct {
+    int x;
+    int y;
+} Point;
+
+typedef struct {
+    char title[40];
+    Point position;
+    int exercises;
+} Topic;
+
+Topic java = {&quot;Classes&quot;, {3, 4}, 12};
+
+printf(&quot;%d\n&quot;, java.position.x);   // 3
+java.position.y = 9;</code></pre></section><section><h2>Unions share one block of memory</h2><p>A union holds its members in the same place, so it is the size of the largest member rather than the sum. Only one member is meaningful at a time, which is why the tags are checked.</p><pre><code>#include &lt;stdio.h&gt;
+
+union Value {
+    int number;
+    double decimal;
+    char letter;
+};
+
+union Value v;
+v.number = 42;
+
+printf(&quot;%zu\n&quot;, sizeof v);   // 8, the largest member
+
+struct Tagged {
+    int tag;               // 1 number, 2 decimal, 3 letter
+    union Value value;
+};</code></pre></section><section><h2>An enum names a set of choices</h2><p>An enum gives names to a list of whole numbers, which makes the code readable and stops you using a magic number. The values go up by one unless you say otherwise.</p><pre><code>#include &lt;stdio.h&gt;
+
+enum Level {
+    BEGINNER = 1,
+    INTERMEDIATE,
+    ADVANCED
+};
+
+enum Level level = INTERMEDIATE;
+
+printf(&quot;%d\n&quot;, level);   // 2</code></pre></section><section><h2>Check your understanding</h2><p>Define a struct with two fields, nest one struct inside another and define an enum with three values.</p></section><section><h2>Practice</h2><ul><li><a href="../../c.html?exercise=c-27-struct-and-union">Struct and union</a></li><li><a href="../../c.html?exercise=c-28-typedef">Give a struct a shorter name</a></li><li><a href="../../c.html?exercise=c-29-nested-struct">Nested struct</a></li><li><a href="../../c.html?exercise=c-30-enum">Enums in C</a></li></ul></section><nav aria-label="Chapter navigation"><a href="c-pointers.html">Previous chapter</a><a href="c-memory.html">Next chapter</a></nav></main></body></html>

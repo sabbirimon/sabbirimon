@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Schema design · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">SQL Lab</a></p><h1>Schema design</h1><p>Shape the tables so the data is hard to get wrong and easy to change later.</p><section><h2>Normalisation, and when to stop</h2><p>A table is normalised when each fact is stored once. First normal form says no repeating groups, so a list of values belongs in its own table. Second normal form says every non-key column depends on the whole key. Third normal form says no column depends on a column that is not part of the key. The rule of thumb is to normalise until you are sure, and then stop before the joins become the slow part.</p><pre><code>-- Not normalised: the phone number lives in the row
+CREATE TABLE customer (
+  id INT PRIMARY KEY, name VARCHAR(80), phone VARCHAR(20)
+);
+
+-- Normalised: each fact once
+CREATE TABLE phone (
+  customer_id INT REFERENCES customer(id),
+  number VARCHAR(20),
+  PRIMARY KEY (customer_id, number)
+);</code></pre></section><section><h2>The keys and what they promise</h2><p>A primary key identifies a row and is never null. A foreign key points at a row in another table and is what stops the reference from going stale. A unique constraint says no two rows may share the value. The difference between a unique key and a primary key is that the primary key is the identity of the row, and a table has exactly one.</p><pre><code>CREATE TABLE order_item (
+  id          SERIAL PRIMARY KEY,
+  order_id    INTEGER NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+  product_id  INTEGER NOT NULL REFERENCES products(id),
+  quantity    INTEGER NOT NULL CHECK (quantity &gt; 0),
+  unit_price  NUMERIC(10,2) NOT NULL,
+  UNIQUE (order_id, product_id)
+);</code></pre></section><section><h2>The constraints that keep the data honest</h2><p>NOT NULL says a value must be there, UNIQUE says it cannot repeat, CHECK says it must satisfy a rule, and the REFERENCES clause says it must point at a real row. All four are enforced by the database, which means they hold no matter which application writes the row. That is the whole argument for putting them in the schema rather than in the code.</p><pre><code>ALTER TABLE products
+  ADD CONSTRAINT products_price_positive CHECK (price &gt; 0),
+  ADD CONSTRAINT products_sku_unique UNIQUE (sku),
+  ALTER COLUMN name SET NOT NULL;</code></pre></section><section><h2>The types decide what the data can be</h2><p>The type of a column is a promise about what will always be true of its values. An integer column will always be a whole number, a timestamp column will always be a point in time, and a boolean column will never be null unless you say it may be. Choosing `TEXT` for everything loses every one of those promises and pushes the checking into every application that reads the data.</p><pre><code>CREATE TABLE account (
+  id         SERIAL PRIMARY KEY,
+  email      VARCHAR(254) NOT NULL UNIQUE,
+  balance    NUMERIC(12,2) NOT NULL DEFAULT 0,
+  is_active  BOOLEAN NOT NULL DEFAULT true,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);</code></pre></section><section><h2>One big table or many small ones</h2><p>A table with a nullable column for every kind of record is a table with two shapes in it, and the code that reads it has to check which shape it has. Splitting it means each table has one shape and the query says which one it wants, joined. The cost is a join; the benefit is that the constraints can be real instead of conditional.</p><pre><code>-- One table, two shapes
+CREATE TABLE thing (id INT PRIMARY KEY, name TEXT, file_path TEXT, url TEXT);
+
+-- Two tables, one shape each
+CREATE TABLE document (id INT PRIMARY KEY, name TEXT, file_path TEXT);
+CREATE TABLE bookmark  (id INT PRIMARY KEY, name TEXT, url TEXT);</code></pre></section><section><h2>Naming and the columns you add later</h2><p>Names should say what the value is, not where it came from: `created_at` rather than `ts_from_import`. Timestamps should be `TIMESTAMPTZ` and stored in UTC, because a timezone-less timestamp is a timestamp nobody can compare across machines. And every table should carry a primary key, because a table without one cannot be replicated and cannot be read reliably in a transaction.</p><pre><code>ALTER TABLE products ADD COLUMN created_at TIMESTAMPTZ NOT NULL DEFAULT now();
+ALTER TABLE products ADD COLUMN updated_at TIMESTAMPTZ;
+
+-- Every table, always
+id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY</code></pre></section><section><h2>Check your understanding</h2><p>Design a schema for orders and order items with the keys, the constraints and the types that keep bad data out, and say which one of the constraints stops a row pointing at an order that does not exist.</p></section><section><h2>Practice</h2><ul><li><a href="../../sql.html?exercise=sql-013-schema-with-constraints">Build a table whose constraints keep the data clean</a></li><li><a href="../../sql.html?exercise=sql-014-alter-a-table-safely">Change a table that already holds data</a></li></ul></section><nav aria-label="Chapter navigation"><a href="replication.html">Previous chapter</a><a href="performance-and-the-plan.html">Next chapter</a></nav></main></body></html>

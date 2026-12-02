@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI engineering · Minitorch Labs · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">ML Engineering Lab</a></p><h1>AI engineering · Minitorch Labs</h1><p>Build the machinery a deep learning framework is made of.</p><section><h2>The shape of the thing</h2><p>A framework is a tensor, an operation on a tensor, and a way to record what happened so the gradients can be worked out backwards. The labs build those three pieces in that order, from scalar arithmetic up to a convolutional network.</p><pre><code>lab 1   scalar tensors and the basic operations
+lab 2   autograd: the backward pass
+lab 3   multi-dimensional tensors and broadcasting
+lab 4   parallelising the operations
+lab 5   the layers: convolution, pooling, softmax</code></pre></section><section><h2>The autodiff engine</h2><p>Autograd works by recording each operation as a node in a graph. The forward pass builds the graph and the backward pass walks it from the output to the inputs, applying the chain rule at every step.</p><pre><code>forward:
+    y = x * 2        # a node: out = x * 2, grad = 2
+
+backward:
+    start with dL/dy = 1
+    walk the graph in reverse
+    dL/dx = dL/dy * dy/dx = 1 * 2 = 2</code></pre></section><section><h2>Tensors and broadcasting</h2><p>A tensor is an n-dimensional array with a shape and a dtype. Operations broadcast: a smaller shape is repeated until it fits the larger one, which is why a vector of biases can be added to a whole matrix of inputs.</p><pre><code>x = np.random.rand(32, 10)   # 32 examples, 10 features
+w = np.random.rand(10, 5)    # 10 inputs, 5 outputs
+
+y = x @ w        # (32, 10) @ (10, 5) -&gt; (32, 5)
+b = np.random.rand(5)
+
+z = y + b        # (5,) broadcasts across the 32 rows</code></pre></section><section><h2>The layers</h2><p>A convolution slides a small filter across the input and builds a new plane for each filter. Pooling reduces the size. Softmax turns a set of scores into a probability distribution that sums to one.</p><pre><code>conv   y = W * x + b, W is (out_channels, in_channels, kh, kw)
+pool   max or average over a window, stride 2
+softmax exp(s_i) / sum(exp(s))
+
+after softmax: [0.1, 0.7, 0.1, 0.1]</code></pre></section><section><h2>Making it fast</h2><p>The same maths written two ways gives two different speeds. Numba compiles the inner loops to machine code, and the rest of the work is in how the data is laid out in memory.</p><pre><code>from numba import njit
+
+@njit
+def dot(a, b):
+    total = 0.0
+    for i in range(a.shape[0]):
+        total += a[i] * b[i]
+    return total
+
+# the first call compiles it, the rest are fast</code></pre></section><section><h2>Check your understanding</h2><p>Explain how the backward pass works in the autodiff engine, write a broadcasted addition and say what a convolution does.</p></section><section><h2>Practice</h2><ul><li><a href="../../ml-engineering.html?exercise=aieng-002-project-scaffolding-mathematical-operato">Project Scaffolding for a Deep Learning Framework</a></li><li><a href="../../ml-engineering.html?exercise=aieng-003-module-1-autodifferentiation">Module autodifferentiation</a></li><li><a href="../../ml-engineering.html?exercise=aieng-004-module-2-tensors">Module tensors</a></li><li><a href="../../ml-engineering.html?exercise=aieng-005-module-3-parallel-computing">Module parallel computing</a></li><li><a href="../../ml-engineering.html?exercise=aieng-006-module-4-deep-learning-networks">Module deep learning networks</a></li></ul></section><nav aria-label="Chapter navigation"><a href="ai-engineering.html">Previous chapter</a><a href="mlops.html">Next chapter</a></nav></main></body></html>

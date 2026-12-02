@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java · Methods · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Java &amp; Kotlin Lab</a></p><h1>Java · Methods</h1><p>Break a program into named pieces that can be called again.</p><section><h2>A method has a return type and a body</h2><p>A method that returns something says so in front of the name, and hands the value back with `return`. A method that returns nothing is written `void` and just ends.</p><pre><code>public static int square(int n) {
+    return n * n;
+}
+
+public static void greet(String name) {
+    System.out.println(&quot;Hello, &quot; + name);
+}
+
+int answer = square(7);   // 49</code></pre></section><section><h2>Parameters and arguments</h2><p>A parameter is the name in the declaration and an argument is the value at the call. Java passes arguments by value, so the method gets a copy and the caller's variable is never changed.</p><pre><code>static void addTo(int n) {
+    n = n + 1;   // changes the copy only
+}
+
+int score = 10;
+addTo(score);
+System.out.println(score);   // still 10</code></pre></section><section><h2>Overloading</h2><p>Two methods may share a name if their parameter lists differ. The compiler picks the one that matches the arguments, so `add(2, 3)` and `add(2.5, 3.5)` can both exist.</p><pre><code>static int add(int a, int b) {
+    return a + b;
+}
+
+static double add(double a, double b) {
+    return a + b;
+}
+
+System.out.println(add(2, 3));      // 5
+System.out.println(add(2.5, 3.5));  // 6.0</code></pre></section><section><h2>Static methods</h2><p>A static method belongs to the class rather than to an object, so it is called with the class name. It cannot use the fields of an object, because there is no object.</p><pre><code>public class Maths {
+    static int square(int n) {
+        return n * n;
+    }
+}
+
+int answer = Maths.square(7);   // 49</code></pre></section><section><h2>Check your understanding</h2><p>Write a method that takes two parameters and returns a value, and another that returns nothing.</p></section><section><h2>Practice</h2><ul><li><a href="../../java.html?exercise=java-15-method">Java Method</a></li><li><a href="../../java.html?exercise=java-16-method-parameters">Method parameters</a></li><li><a href="../../java.html?exercise=java-17-static-method">Static method</a></li></ul></section><nav aria-label="Chapter navigation"><a href="java-arrays-and-lists.html">Previous chapter</a><a href="java-classes.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kubernetes · Configuration · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Kubernetes &amp; Containers Lab</a></p><h1>Kubernetes · Configuration</h1><p>Give the workload its settings and its secrets without either of them ending up in the repository.</p><section><h2>The ConfigMap</h2><p>A ConfigMap holds settings that are not secret: a log level, a timeout, a feature flag. It is deliberately separate from the container image so the same image runs in three environments with three configurations. A mount reads it as a file, and the `envFrom` form turns every key into an environment variable.</p><pre><code>apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-config
+data:
+  LOG_LEVEL: &quot;info&quot;
+  TIMEOUT_SECONDS: &quot;30&quot;
+
+# as environment variables
+envFrom:
+  - configMapRef:
+      name: api-config</code></pre></section><section><h2>The Secret</h2><p>A Secret holds the values that must not be readable: a password, a token, a certificate. The values in the manifest are base64-encoded, which is an encoding and not an encryption — anyone with read access to the manifest can decode it. A Secret is therefore a way of keeping a value out of the application code and out of the wider repository, and it is not a substitute for the secret store.</p><pre><code>apiVersion: v1
+kind: Secret
+metadata:
+  name: api-secret
+type: Opaque
+stringData:
+  DB_PASSWORD: &quot;the-actual-password&quot;</code></pre></section><section><h2>The mount and the read-only volume</h2><p>Some applications read a file and some read an environment variable, and a ConfigMap serves both. The mounted volume is read-only, which is why the application must not try to write to it — and a program that does will fail in a way that looks like a permissions problem rather than a design one.</p><pre><code>volumes:
+  - name: config
+    configMap:
+      name: api-config
+
+volumeMounts:
+  - name: config
+    mountPath: /etc/api
+    readOnly: true</code></pre></section><section><h2>The sealed secret</h2><p>A sealed secret is encrypted for one cluster and can be committed safely, because only the cluster that holds the certificate can open it. It solves the awkward problem of a secret that has to be in Git to be deployed. The limitation is the same as the benefit: it can only be applied to the cluster it was sealed for.</p><pre><code>kubeseal --cert cert.pem --controller-name sealed-secrets \
+  --controller-namespace kube-system &lt; secret.yaml &gt; secret-sealed.yaml
+
+git add secret-sealed.yaml</code></pre></section><section><h2>The external secret</h2><p>The better answer is to not store the secret at all. An external secret operator reads the value from the vault — AWS Secrets Manager, Azure Key Vault, HashiCorp Vault — and writes it into the cluster as a Secret. The value is then rotated in one place, and the rotation reaches the cluster without a deployment.</p><pre><code>apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: api-secret
+spec:
+  secretStoreRef:
+    name: vault
+    kind: ClusterSecretStore
+  target:
+    name: api-secret
+  data:
+    - secretKey: DB_PASSWORD
+      remoteRef:
+        key: analytics/db
+        property: password</code></pre></section><section><h2>The quota and the limit range</h2><p>A namespace quota caps what a team may take from the cluster, so one team cannot take the whole thing. A limit range sets the defaults for the pods that namespace creates, so a developer who forgets the requests does not get an unbounded pod. Both belong to the platform team rather than to the application team, and both are cheaper than an incident.</p><pre><code>apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: team-quota
+spec:
+  hard:
+    pods: &quot;50&quot;
+    requests.cpu: &quot;20&quot;
+    requests.memory: 100Gi
+    persistentvolumeclaims: &quot;10&quot;</code></pre></section><section><h2>The network policy</h2><p>Without a network policy, every pod can talk to every other pod. A policy changes that: the first policy for a pod type selects the pods it applies to, and the traffic it does not explicitly allow is denied. The order of the rules does not matter — the policy is additive, and anything not allowed is dropped.</p><pre><code>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: api-allow
+spec:
+  podSelector:
+    matchLabels:
+      app: api
+  policyTypes: [&quot;Ingress&quot;]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: web
+      ports:
+        - protocol: TCP
+          port: 8080</code></pre></section><section><h2>Check your understanding</h2><p>Write the ConfigMap and the Secret, reference both from the pod with `envFrom`, mount the ConfigMap as a read-only file, write the external secret that pulls the password from the vault, add the namespace quota and write the network policy that lets only the web pods reach the api.</p></section><section><h2>Practice</h2><ul><li><a href="../../kubernetes.html?exercise=k8s-24-configmap">Hold the settings</a></li><li><a href="../../kubernetes.html?exercise=k8s-25-secret">Hold the password</a></li><li><a href="../../kubernetes.html?exercise=k8s-26-env-from">Read the whole configmap as environment</a></li><li><a href="../../kubernetes.html?exercise=k8s-27-sealed-secret">Keep the secret in git</a></li><li><a href="../../kubernetes.html?exercise=k8s-28-external-secrets">Pull the secret from the vault</a></li><li><a href="../../kubernetes.html?exercise=k8s-29-mount-config">Mount the settings as a file</a></li><li><a href="../../kubernetes.html?exercise=k8s-30-quota">Cap what the namespace may use</a></li><li><a href="../../kubernetes.html?exercise=k8s-31-network-policy">Restrict who may talk to whom</a></li></ul></section><nav aria-label="Chapter navigation"><a href="kubernetes-workloads.html">Previous chapter</a><a href="kubernetes-storage.html">Next chapter</a></nav></main></body></html>

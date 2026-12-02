@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Queries and filters · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">SQL Lab</a></p><h1>Queries and filters</h1><p>Ask a table a precise question and get back exactly the rows you meant.</p><section><h2>The clauses and the order they come in</h2><p>A SELECT statement is read in one fixed order: the columns, the tables, the filter, the grouping, the filter on the groups, the sort and the limit. The database reorders the work it does, but the text you write has to be in this order or it will not parse. Writing the clauses in order is also how you think about the query: what do I want, from where, filtered how, grouped how, sorted how, how many.</p><pre><code>SELECT   column
+FROM     table
+WHERE    row filter
+GROUP BY group column
+HAVING   group filter
+ORDER BY sort column
+LIMIT    count;</code></pre></section><section><h2>Comparison, membership and range</h2><p>A WHERE clause is a list of tests on one row. `=` matches a value, `&lt;&gt;` matches anything else, and `IN` matches any value in a list, which is the readable way to write a chain of ORs. `BETWEEN` matches a range and is inclusive at both ends. `IS NULL` is the only correct way to test for a missing value, because `= NULL` is never true.</p><pre><code>SELECT id, name FROM customers
+WHERE country IN ('BD', 'SG')
+  AND created_at BETWEEN '2026-01-01' AND '2026-06-30'
+  AND email IS NOT NULL
+  AND name &lt;&gt; 'Unknown';</code></pre></section><section><h2>Patterns with LIKE</h2><p>`LIKE` matches a string against a pattern. `%` stands for any number of characters and `_` stands for exactly one. The pattern is not a regular expression and it is not anchored, so a `%shirt%` matches the word anywhere in the value. On a large table this is the slowest filter you can write, because the database has to read every row.</p><pre><code>SELECT * FROM products
+WHERE name LIKE '%shirt%'      -- word anywhere
+WHERE code LIKE 'A_B'          -- A, one character, B
+WHERE name NOT LIKE '%draft%'   -- everything else
+
+-- Postgres adds a case-insensitive match
+WHERE name ILIKE '%shirt%'</code></pre></section><section><h2>Sorting, and the difference between the two LIMITs</h2><p>`ORDER BY` sorts the result and takes a column or an expression, with `ASC` for the default and `DESC` for the other way. The direction applies to the whole list unless each column is given its own. `OFFSET` skips rows and `LIMIT` takes them, and the two are always written together with `LIMIT` first. The expensive part is the sort, and it happens before the offset discards anything.</p><pre><code>SELECT name, price FROM products
+ORDER BY price DESC, name ASC
+LIMIT 10 OFFSET 20;
+
+-- The same three rows, described three ways
+ORDER BY created_at DESC LIMIT 3
+ORDER BY created_at DESC OFFSET 0 LIMIT 3
+FETCH FIRST 3 ROWS ONLY</code></pre></section><section><h2>Null is not a value</h2><p>A column with no value holds NULL, which means &quot;not known here&quot; rather than &quot;empty&quot; or &quot;zero&quot;. Every comparison with NULL gives an answer of unknown, and a WHERE clause keeps only the rows that are definitely true, so a row with a NULL in the tested column disappears from the result. That is why `WHERE deleted_at IS NULL` is the query you write and `WHERE deleted_at = NULL` is the query that returns nothing.</p><pre><code>-- These two rows differ
+SELECT * FROM customers WHERE nickname = '';   -- empty string
+SELECT * FROM customers WHERE nickname IS NULL; -- no value
+
+-- The trap
+WHERE cancelled = FALSE        -- drops the NULL rows
+WHERE cancelled IS NOT TRUE    -- keeps them</code></pre></section><section><h2>Aliases, expressions and computed columns</h2><p>A column can be renamed with `AS`, and anything you can compute can be selected: arithmetic, a function call, a string concatenation. An alias can be used in `ORDER BY` and `GROUP BY` but not in `WHERE`, because the filter runs before the output names exist. When you need a computed value in a filter, repeat the expression or wrap the query and filter on the outside.</p><pre><code>SELECT
+  name,
+  price * quantity AS line_total,
+  UPPER(country) AS country_code
+FROM orders
+ORDER BY line_total DESC
+LIMIT 5;
+
+-- WHERE cannot see the alias
+WHERE price * quantity &gt; 100   -- wrong, unknown column
+HAVING SUM(price * quantity) &gt; 100  -- right</code></pre></section><section><h2>Check your understanding</h2><p>Write one query that returns the customers in one country created this year, sorted by name, showing a computed column, and explain why IS NULL is not written with an equals sign.</p></section><section><h2>Practice</h2><ul><li><a href="../../sql.html?exercise=sql-001-clause-order-and-filters">Filter a table with WHERE, IN and BETWEEN</a></li><li><a href="../../sql.html?exercise=sql-002-like-patterns-and-null">Match a pattern and find the missing values</a></li><li><a href="../../sql.html?exercise=sql-003-aliases-and-computed-columns">Compute a column and give it a name</a></li></ul></section><nav aria-label="Chapter navigation"><a href="mysql.html">Previous chapter</a><a href="joins.html">Next chapter</a></nav></main></body></html>

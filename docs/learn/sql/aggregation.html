@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aggregation · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">SQL Lab</a></p><h1>Aggregation</h1><p>Reduce many rows to a summary, and know the difference between the two filter positions.</p><section><h2>COUNT, SUM, AVG, MIN and MAX</h2><p>An aggregate function takes many rows and returns one value. COUNT counts rows, SUM adds them, AVG averages them, and MIN and MAX return the ends. COUNT(*) counts the rows themselves while COUNT(column) counts the rows where that column is not NULL, which is why the two can disagree.</p><pre><code>SELECT
+  COUNT(*)        AS orders,
+  COUNT(discount) AS with_discount,
+  SUM(total)     AS revenue,
+  AVG(total)     AS average_order,
+  MIN(placed_at) AS first_order,
+  MAX(placed_at) AS last_order
+FROM orders;</code></pre></section><section><h2>GROUP BY collects and then reduces</h2><p>GROUP BY splits the rows into groups by the value of one or more columns, and then the aggregate runs once per group. Every column in the SELECT that is not inside an aggregate has to be one of the grouping columns, because the database has to know which row the value belongs to. That rule is the whole of GROUP BY.</p><pre><code>SELECT country, COUNT(*) AS customers, SUM(total) AS revenue
+FROM orders
+JOIN customers ON customers.id = orders.customer_id
+GROUP BY country
+ORDER BY revenue DESC;</code></pre></section><section><h2>HAVING filters the groups</h2><p>WHERE runs before the grouping and filters rows; HAVING runs after and filters groups. A HAVING clause almost always contains an aggregate, because a group that failed the filter is gone entirely rather than shrunk. The order is fixed: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT.</p><pre><code>-- Only customers who have placed at least three orders
+SELECT c.name, COUNT(*) AS orders, SUM(o.total) AS spent
+FROM customers c
+JOIN orders o ON o.customer_id = c.id
+WHERE o.placed_at &gt;= '2026-01-01'   -- filters rows first
+GROUP BY c.name
+HAVING COUNT(*) &gt;= 3               -- filters groups after
+ORDER BY spent DESC;</code></pre></section><section><h2>COUNT with DISTINCT</h2><p>A join that fans out rows changes what COUNT counts. One customer with five orders is five joined rows, so COUNT(*) says five and COUNT(DISTINCT o.id) says one. Whenever a join can multiply rows, the count that means &quot;how many things&quot; needs the DISTINCT, and the count that means &quot;how many joined rows&quot; does not.</p><pre><code>-- How many orders
+COUNT(*)                -- joined rows
+COUNT(DISTINCT o.id)    -- actual orders
+
+-- How many distinct customers placed one
+COUNT(DISTINCT c.id)</code></pre></section><section><h2>FILTER and CASE inside an aggregate</h2><p>Postgres has FILTER, which adds a condition to an aggregate directly, and every database has CASE, which returns a value per row and can be summed. Both let you compute several figures in one pass instead of running several queries and joining the answers.</p><pre><code>-- Postgres FILTER
+SELECT
+  COUNT(*) FILTER (WHERE status = 'paid') AS paid,
+  COUNT(*) FILTER (WHERE status = 'refunded') AS refunded
+FROM orders;
+
+-- Works everywhere
+SELECT
+  SUM(CASE WHEN status = 'paid' THEN total ELSE 0 END) AS paid_revenue
+FROM orders;</code></pre></section><section><h2>Grouping sets and the cube</h2><p>GROUPING SETS asks for several groupings in one query and stacks the results, with NULL marking the columns that were not grouped on. It saves a round trip when a report wants the total, the per-category figures and the per-region figures together, and a CUBE adds every combination of the grouping columns.</p><pre><code>SELECT region, category, SUM(total) AS revenue
+FROM orders
+GROUP BY GROUPING SETS (
+  (region, category),
+  (region),
+  (category),
+  ()          -- the grand total
+);</code></pre></section><section><h2>Check your understanding</h2><p>Write a query that groups orders by customer, keeps only the customers with three or more orders, and reports both the order count and the revenue.</p></section><section><h2>Practice</h2><ul><li><a href="../../sql.html?exercise=sql-007-group-by-and-having">Group the rows and filter the groups</a></li><li><a href="../../sql.html?exercise=sql-008-count-distinct-after-a-join">Count the things, not the joined rows</a></li><li><a href="../../sql.html?exercise=sql-009-case-inside-an-aggregate">Split a total by status with CASE</a></li></ul></section><nav aria-label="Chapter navigation"><a href="joins.html">Previous chapter</a><a href="subqueries-ctes-and-views.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MLOps · Docker For MlOps · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">ML Engineering Lab</a></p><h1>MLOps · Docker For MlOps</h1><p>Package a model and its training into containers.</p><section><h2>Two images, not one</h2><p>A training image needs the data tools and the source code and is often large. A serving image needs only the runtime and the model file. Two images, built from one Dockerfile, keeps the serving image small.</p><pre><code>FROM python:3.12 AS train
+COPY . /src
+RUN python train.py
+
+FROM python:3.12-slim
+COPY --from=train /src/model.joblib /app/model.joblib
+COPY --from=train /src/serve.py /app/serve.py
+CMD [&quot;python&quot;, &quot;serve.py&quot;]</code></pre></section><section><h2>Running the container</h2><p>A container runs the model on a machine with nothing else installed, which is what makes the result the same everywhere. The port is published so the service can be reached from outside.</p><pre><code>docker build -t notes-model:1.2.0 .
+docker run -d -p 8000:8000 --name notes-model notes-model:1.2.0
+
+docker logs -f notes-model
+docker stats notes-model</code></pre></section><section><h2>Exit codes and restart policy</h2><p>The exit code says how a container ended: zero for a clean finish, anything else for a failure. The restart policy decides what happens next, and `on-failure` with a maximum number of retries is the one that suits a training job.</p><pre><code>docker run --restart on-failure:3 trainer:latest
+
+docker inspect --format='{{.State.ExitCode}}' trainer
+# 0 = finished cleanly, 137 = killed, 1 = the program raised</code></pre></section><section><h2>Volumes for the data</h2><p>A training run reads data that lives outside the container. A volume mounts it in, so the container stays a clean artefact and the data is not copied into the image.</p><pre><code>docker run --rm \
+  -v /data/notes:/data:ro \
+  -v /models:/models \
+  trainer:latest --data /data --out /models</code></pre></section><section><h2>How Docker is put together</h2><p>The daemon runs the containers and the client talks to it. The image is the filesystem and the instructions; the container is a running image with a writable layer on top. The daemon caches images, which is why the second build of a layer you have not changed takes no time.</p><pre><code>docker client -&gt; docker daemon -&gt; container
+
+the daemon holds:
+  the images
+  the containers
+  the networks
+  the volumes</code></pre></section><section><h2>Finding an image that already fits</h2><p>Most of the time the base image is already built. The official images carry the framework and the CUDA runtime, and the machine-learning ones add the extra libraries. Finding the right one saves writing a Dockerfile that installs a gigabyte of wheels.</p><pre><code>docker search mlflow
+
+# then look at what is inside before trusting it
+docker run --rm mlflow:v2.16.2 python --version
+
+# the tag is the version: an unpinned tag is a moving target</code></pre></section><section><h2>Filtering by framework and GPU</h2><p>The tags carry the framework and the hardware, so you can find the image that matches the machine. A CPU image on a GPU host wastes the GPU; a CUDA image on a CPU host will not start at all.</p><pre><code>pytorch/pytorch:2.3.1-cuda12.1-cudnn8-runtime
+tensorflow/tensorflow:2.16.1-gpu
+
+# runtime for serving, full for training</code></pre></section><section><h2>Building a training image</h2><p>The training image installs the dependencies first and the code last, so that changing the code does not invalidate the expensive layer above it. The layer cache is what makes a rebuild fast.</p><pre><code>FROM pytorch/pytorch:2.3.1-cuda12.1-cudnn8-runtime
+
+WORKDIR /src
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+ENTRYPOINT [&quot;python&quot;, &quot;train.py&quot;]</code></pre></section><section><h2>Keeping the image small</h2><p>A layer holds the files that were added to it, and a later layer cannot shrink an earlier one. So the cleanup has to happen in the same layer as the thing it removes. Deleting in a later layer leaves the bytes in the layer underneath.</p><pre><code>RUN pip install --no-cache-dir -r requirements.txt \
+ &amp;&amp; rm -rf /root/.cache /tmp/*
+
+# the rm has to be in the same RUN as the install
+# the order of the commands in one RUN does not matter</code></pre></section><section><h2>Versioning the image</h2><p>The tag is how you say which model is running. A tag that changes without warning makes a rollback impossible, because the old tag already points at the new image. The tag has to be the version.</p><pre><code>docker build -t registry/churn:2.4.1 .
+docker push registry/churn:2.4.1
+
+# never: docker push registry/churn:latest
+# &quot;latest&quot; moves, and a rollback needs a name that does not</code></pre></section><section><h2>The lifecycle of a training container</h2><p>A training container is a job, not a service. It is created, it runs to completion, it exits, and it is removed. The exit code is the result of the job, and it is the only thing that tells the scheduler whether the run succeeded.</p><pre><code>created -&gt; running -&gt; exited (0) -&gt; removed
+                  |
+                  +---- exited (non-zero) -&gt; the scheduler retries</code></pre></section><section><h2>Graceful and forced shutdown</h2><p>A graceful stop sends SIGTERM: the program gets the chance to finish the batch it is on, save its checkpoint and close its files. A forced stop sends SIGKILL and takes the process out immediately. A training job that is killed mid-epoch loses that epoch unless it checkpoints often.</p><pre><code>docker stop --time 60 trainer    # SIGTERM, then SIGKILL after 60s
+docker kill trainer                # SIGKILL right now
+
+# the stop timeout is how long the grace period is</code></pre></section><section><h2>Restart policies</h2><p>A service that crashes should come back; a job that fails should not be retried forever. `on-failure` restarts only after a non-zero exit, and the number after it caps the attempts. `always` is for services, `unless-stopped` is for services that should survive a reboot.</p><pre><code>--restart on-failure:3   a job: retry three times, then stop
+--restart always          a service: keep coming back
+--restart no              neither</code></pre></section><section><h2>Mounting the model files</h2><p>The model file is written by the training container and read by the serving container, so it has to be somewhere both can reach. A named volume is that somewhere: it lives on the host, it survives the container, and both containers mount the same path.</p><pre><code>docker volume create models
+
+docker run --rm -v models:/out trainer
+docker run --rm -v models:/models -v ./serve.py:/app/serve.py server
+
+# both see the same file</code></pre></section><section><h2>Checkpoints and persistence</h2><p>A checkpoint is the model as it was at a moment, written so that a run can be picked up where it stopped. It has to be on persistent storage, because the container filesystem goes away with the container.</p><pre><code>every epoch:
+    torch.save(model.state_dict(), f&quot;/checkpoints/epoch-{epoch}.pt&quot;)
+
+# and the run can resume from the last one
+torch.load(&quot;/checkpoints/epoch-9.pt&quot;)</code></pre></section><section><h2>In-memory storage for preprocessing</h2><p>Reading a dataset off disk is often slower than the arithmetic on it. A RAM disk holds the data in memory, so the training loop waits on nothing. The trade is that the data has to fit, and it has to be loaded there first.</p><pre><code>docker run --rm \
+  --mount type=tmpfs,destination=/scratch,tmpfs-size=8g \
+  -v /data/notes:/data:ro \
+  trainer --cache /scratch</code></pre></section><section><h2>Sharing the logs</h2><p>A training run writes its logs to a file inside the container, where they disappear when the container is removed. Mounting the log directory out to the host keeps them, so two runs can be compared and the output of last night is still there in the morning.</p><pre><code>docker run --rm \
+  -v /var/log/trainer:/logs \
+  trainer --log-dir /logs
+
+# the logs outlive the container</code></pre></section><section><h2>An event-driven architecture</h2><p>The container is not the point; the reaction to an event is. A vehicle arrives, a message is published, a consumer reads it and writes to a store, and a dashboard reads the store. Each part scales on its own and each part can be replaced without touching the others.</p><pre><code>vehicle -&gt; broker -&gt; consumer -&gt; store -&gt; dashboard
+
+# the broker is the seam: replace the consumer, keep the broker</code></pre></section><section><h2>Streaming the events</h2><p>A stream is a sequence of events that never ends. The producer publishes them without waiting for anyone, the consumer group divides the partitions between its members, and the offset says how far a consumer has read. A consumer that dies resumes from the last committed offset.</p><pre><code>kafka-topics --bootstrap-server localhost:9092 --list
+kafka-console-consumer --topic vehicle-events --from-beginning
+
+# the offset is the position in the partition</code></pre></section><section><h2>Check your understanding</h2><p>Write a multi-stage Dockerfile that trains a model and serves it, and say what the exit code of a container tells you.</p></section><section><h2>Practice</h2><ul><li><a href="../../ml-engineering.html?exercise=mlops-037-understanding-docker-architecture-in-ml-">Understanding Docker Architecture in ML Pipelines</a></li><li><a href="../../ml-engineering.html?exercise=mlops-038-running-an-ml-model-serving-api-in-a-doc">Running an ML Model Serving API in a Docker Container</a></li><li><a href="../../ml-engineering.html?exercise=mlops-039-the-lifecycle-of-an-ml-training-containe">The Lifecycle of an ML Training Container</a></li><li><a href="../../ml-engineering.html?exercise=mlops-040-graceful-vs-forced-shutdown-of-ml-traini">Graceful vs Forced Shutdown of ML Training</a></li><li><a href="../../ml-engineering.html?exercise=mlops-041-docker-container-restart-policies-for-ml">Docker container restart policies for ML</a></li><li><a href="../../ml-engineering.html?exercise=mlops-042-automatic-restart-of-ml-training-contain">Automatic Restart of ML Training Containers</a></li><li><a href="../../ml-engineering.html?exercise=mlops-043-mounting-datasets-and-model-files-for-ml">Mounting datasets and model files for ML</a></li><li><a href="../../ml-engineering.html?exercise=mlops-044-high-speed-in-memory-storage-for-ml-prep">High Speed In-Memory Storage for ML Preprocessing</a></li><li><a href="../../ml-engineering.html?exercise=mlops-045-persistent-storage-for-ml-models-and-che">Persistent storage for ML models and checkpoints</a></li><li><a href="../../ml-engineering.html?exercise=mlops-046-sharing-training-logs-across-ml-pipeline">Sharing Training Logs Across ML Pipelines</a></li><li><a href="../../ml-engineering.html?exercise=mlops-047-filtering-ml-framework-images">Filtering ML framework images</a></li><li><a href="../../ml-engineering.html?exercise=mlops-048-discovering-pre-built-ml-images">Discovering pre built ML images</a></li><li><a href="../../ml-engineering.html?exercise=mlops-049-building-custom-ml-training-images">Building custom ML training images</a></li><li><a href="../../ml-engineering.html?exercise=mlops-050-optimizing-ml-image-layers-and-versionin">Optimizing ML image layers and versioning</a></li><li><a href="../../ml-engineering.html?exercise=mlops-051-event-driven-microservices-building-real">Building a real event-driven architecture</a></li><li><a href="../../ml-engineering.html?exercise=mlops-052-real-time-vehicle-tracking-system-stream">Real-Time Vehicle Tracking System Streams</a></li></ul></section><nav aria-label="Chapter navigation"><a href="mlops-data-engineering.html">Previous chapter</a><a href="mlops-docker-and-containerization.html">Next chapter</a></nav></main></body></html>

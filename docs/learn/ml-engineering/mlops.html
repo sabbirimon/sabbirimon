@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MLOps · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">ML Engineering Lab</a></p><h1>MLOps</h1><p>The loop that takes a model from a notebook to a service.</p><section><h2>The problem with a notebook</h2><p>A model trained in a notebook works on the machine it was trained on, with the data in the folder it was loaded from. MLOps is the set of practices that make the same model work for somebody else, on another machine, next month.</p><pre><code>the notebook:   works here, now
+the service:      works there, later, and someone else can run it</code></pre></section><section><h2>The stages</h2><p>The loop has five stages. The data is prepared, the model is trained, it is evaluated, it is registered and deployed, and then the whole thing runs again on a schedule with the feedback from the last run.</p><pre><code>prepare -&gt; train -&gt; evaluate -&gt; register -&gt; deploy -&gt; monitor -&gt; prepare
+
+and every stage is a script that runs the same way twice</code></pre></section><section><h2>Serving behind an API</h2><p>A model is served through an HTTP endpoint. The request carries the input, the endpoint runs the prediction and returns it. FastAPI is the usual choice because it reads the type hints and writes the documentation for you.</p><pre><code>from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class PredictRequest(BaseModel):
+    age: int
+    income: float
+
+@app.post(&quot;/predict&quot;)
+def predict(request: PredictRequest):
+    features = [[request.age, request.income]]
+    probability = model.predict_proba(features)[0][1]
+    return {&quot;probability&quot;: float(probability)}</code></pre></section><section><h2>Reproducibility</h2><p>A training run has to be repeatable, which means the data, the code, the dependencies and the random seed all have to be recorded. The artifact that comes out is the model plus everything needed to rebuild it.</p><pre><code>recorded for every run:
+  the data version
+  the code version
+  the dependency versions
+  the hyper-parameters
+  the random seed
+  the metrics</code></pre></section><section><h2>Monitoring after the release</h2><p>A model in production degrades quietly: the data drifts, the feature pipeline breaks, a dependency changes. The monitoring has to watch the inputs as well as the outputs, because the inputs drift first.</p><pre><code>watch:
+  input drift      the features have moved
+  output drift     the predictions have moved
+  the pipeline     is it still running
+  the latency      has it slowed down</code></pre></section><section><h2>Building the FastAPI service</h2><p>The endpoint is the contract. A request model says what the caller must send and what the service will refuse; a response model says what comes back. Writing both down means the shape of the API cannot drift away from the code that serves it.</p><pre><code>from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
+
+app = FastAPI(title=&quot;Churn API&quot;, version=&quot;1.0.0&quot;)
+
+class PredictRequest(BaseModel):
+    tenure_months: int = Field(ge=0, le=120)
+    monthly_charge: float = Field(gt=0)
+
+class PredictResponse(BaseModel):
+    churn_probability: float
+    model_version: str
+
+@app.post(&quot;/v1/predict&quot;, response_model=PredictResponse)
+def predict(request: PredictRequest):
+    if not model:
+        raise HTTPException(status_code=503, detail=&quot;model not loaded&quot;)
+    probability = model.predict_proba(features_of(request))[0][1]
+    return PredictResponse(churn_probability=float(probability), model_version=VERSION)</code></pre></section><section><h2>Validating the request</h2><p>Validation is the cheapest guard there is. A model given a negative tenure or a missing field does not fail politely; it returns a confident wrong number. The bounds are written in the request model, so a bad request is refused before the model ever sees it.</p><pre><code>tenure_months: int = Field(ge=0, le=120)   # 422 if outside
+monthly_charge: float = Field(gt=0)      # 422 if zero or negative
+
+# 422 means the request was malformed
+# 503 means the service is up but the model is not loaded</code></pre></section><section><h2>The model registry</h2><p>A registry is a catalogue of the models you have built, with their versions, their metrics and the stage each one is at. The service does not load a file from disk; it asks the registry which version is in production and loads that.</p><pre><code>stages:  None -&gt; Staging -&gt; Production -&gt; Archived
+
+# the model in production is a name and a version, not a file
+model_uri = &quot;models:/churn-classifier/Production/3&quot;
+
+# promoting to Production is what makes it live</code></pre></section><section><h2>Feature stores</h2><p>A feature store keeps the inputs in one place so the training pipeline and the serving pipeline read the same definitions. That is the point: when the two compute features differently, the model is trained on one thing and served another, and the accuracy drops for no visible reason.</p><pre><code># the same definition, read twice
+features = store.get_online_features(entities, feature_refs)
+features = store.get_historical_features(entities, feature_refs)
+
+# offline for training, online for serving</code></pre></section><section><h2>Ray and distributed training</h2><p>When the model does not fit on one machine, the work is split across many. Ray is a scheduler that places tasks on the cluster and passes the data between them. The parts of the code that have to stay together are the actors; the parts that can be split are the tasks.</p><pre><code>@ray.remote
+def train_on_partition(shard):
+    model = train(shard)
+    return model
+
+results = ray.get([train_on_partition.remote(s) for s in shards])</code></pre></section><section><h2>Ray Serve for serving</h2><p>Ray Serve deploys the model as a service with its own replicas, autoscaling and routing. The model object is the unit of deployment: it is loaded once, kept warm and copied across the replicas, so a request does not pay the loading cost.</p><pre><code>@serve.deployment
+@serve.bind(num_replicas=2, autoscaling_config={&quot;min_replicas&quot;: 1, &quot;max_replicas&quot;: 8})
+class ChurnModel:
+    def __init__(self):
+        self.model = load(&quot;churn.pkl&quot;)
+
+    async def __call__(self, request):
+        return {&quot;churn_probability&quot;: float(self.model.predict(request.data)[0][1])}</code></pre></section><section><h2>Drift, and how it is measured</h2><p>Drift is a change in the data, not in the model. It is measured by comparing the distribution of the live inputs against the distribution the model was trained on. The statistic is chosen by the shape of the data: a mean shift for a normal feature, a population stability index for a binned one.</p><pre><code>train:  mean age 42.1, std 13.4
+live:   mean age 47.8, std 19.2
+
+# the age distribution has moved, so the model sees
+# a population it was never fitted to
+
+# the response can drift too: accuracy falls while the inputs look the same</code></pre></section><section><h2>Putting drift on a dashboard</h2><p>Drift is only useful as an alert. Prometheus scrapes the live feature statistics, Evidently compares them against the reference set, and the alert fires when the comparison crosses a threshold. The threshold is a decision about how much drift costs, not a measurement.</p><pre><code>prometheus  scrapes the live feature stats
+            |
+            v
+          evidently  compares live against reference
+            |
+            v
+       alert when psi &gt; 0.2 for 3 hours</code></pre></section><section><h2>Versioning the API</h2><p>A model change is a contract change. The version goes in the path, so `/v1/predict` and `/v2/predict` can run side by side while the callers move over one at a time. Without that, every deployment is an outage for whoever calls the service.</p><pre><code>/v1/predict   the old shape, still answering
+/v2/predict   the new shape
+
+# run both, move the traffic, then take v1 down</code></pre></section><section><h2>Securing the endpoint</h2><p>An inference gateway is exposed to the internet, so it needs the same treatment as any other public service: authentication in front of it, rate limits behind it, and a limit on how big a request body can be. The model should never be reachable except through the gateway.</p><pre><code>client -&gt; nginx -&gt; jwt check -&gt; rate limit -&gt; fastapi -&gt; model
+
+# the model port is not exposed outside the private network</code></pre></section><section><h2>Batch work with PySpark</h2><p>Not every prediction is a request. Scoring a million rows overnight is batch work, and Spark is the tool for it: the data is read once and partitioned, the model is loaded once per executor, and the output is written as a single dataset rather than a million responses.</p><pre><code>df = spark.read.parquet(&quot;features/&quot;)
+scored = df.withColumn(&quot;prediction&quot;, predict_udf(struct(*feature_cols)))
+scored.write.mode(&quot;overwrite&quot;).parquet(&quot;scored/&quot;)</code></pre></section><section><h2>Load testing the service</h2><p>A model service has two limits: the CPU the inference takes, and the queue in front of it. Load testing finds where the second one starts to build. The measurement that matters is the latency at the tail, not the average, because a slow tail is what a user notices.</p><pre><code>p95 latency   what 95% of requests finish under
+p99 latency   the tail, where the queue shows
+error rate    what the service refuses</code></pre></section><section><h2>The CI/CD path</h2><p>The pipeline that deploys a model has the same shape as any other: build the image, push it, run the tests against it, and roll it out. The extra step is the model check — the new version has to beat the live one on a held-out set before it is allowed to take traffic.</p><pre><code>build -&gt; test -&gt; evaluate against the live model -&gt; canary -&gt; full
+
+# the deploy is blocked if the new model scores lower</code></pre></section><section><h2>What &quot;the same model&quot; has to mean</h2><p>A model that runs twice on the same data is not reproducible unless the environment is pinned. The lock file, the container digest and the random seed are the three things that decide whether a run can be repeated a year later.</p><pre><code>requirements.txt / poetry.lock    the exact versions
+docker image digest                 sha256:..., not &quot;latest&quot;
+random seed                        seed=42
+
+# and the data itself is versioned, not just the code</code></pre></section><section><h2>The training script as a function</h2><p>The training script should take its settings as arguments and write its results out, with no hidden state. Then the same script runs in a notebook, on a laptop and on a cluster without changing.</p><pre><code>def train(data_path, params):
+    data = load(data_path)
+    features, target = split(data)
+    model = build(params)
+    model.fit(features, target)
+    return model, evaluate(model, features, target)
+
+# then:
+#   python train.py --data data/v3/ --params params.yaml</code></pre></section><section><h2>The data version</h2><p>Data changes silently. The answer is to give each snapshot a version and to record which one trained which model, so a question about a prediction can be traced back to the exact rows that produced it.</p><pre><code>data/
+  v1/  2026-03-01  1.2M rows
+  v2/  2026-06-01  1.4M rows
+
+manifest.json records the checksum of each file,
+the row count and the time it was produced.</code></pre></section><section><h2>Data validation</h2><p>A schema check on the data catches the failures that would otherwise show up as a bad model. Column types, null rates, ranges and category values are all checked before training starts.</p><pre><code>from pandera import DataFrameSchema, Column
+
+schema = DataFrameSchema({
+    &quot;age&quot;: Column(int, checks=Column.isin(range(18, 100))),
+    &quot;tenure&quot;: Column(int, nullable=False),
+    &quot;plan&quot;: Column(str, checks=Column.isin([&quot;basic&quot;, &quot;plus&quot;, &quot;pro&quot;])),
+})
+
+schema.validate(df)   # raises on a bad row</code></pre></section><section><h2>Leakage and how it happens</h2><p>Leakage is information from the future reaching the training set, and it is the most common reason a model looks perfect in the notebook and fails in production. Splitting on time rather than at random stops most of it.</p><pre><code>WRONG:  train_test_split(df)        mixes the future into the past
+RIGHT:  split by time, train on the past
+
+# and a feature computed on the whole dataset is a leak,
+even if the label itself is clean</code></pre></section><section><h2>The metrics you actually track</h2><p>Accuracy is only right when the classes are balanced and the cost of the mistake is even. A classifier that predicts the majority class every time can be highly accurate and completely useless.</p><pre><code>accuracy     right when the classes are balanced
+precision     of the ones you flagged, how many were right
+recall        of the real ones, how many you found
+F1            the balance of the two
+AUC-ROC       ranking quality across all thresholds
+
+For churn: the cost of missing a churner is not the
+cost of calling a loyal customer a churner.</code></pre></section><section><h2>Choosing a threshold</h2><p>The model gives a probability. Turning that into a decision needs a threshold, and the right one depends on the cost of each kind of mistake and on how many predictions a human can review.</p><pre><code>default threshold: 0.5        the model library's choice
+cost-based:       0.8        when a false positive is expensive
+volume-based:     0.62       when only 200 cases a month can be reviewed
+
+# a threshold is a business decision, not a modelling one</code></pre></section><section><h2>The evaluation set and the test set</h2><p>The training set fits the model, the validation set picks the hyper-parameters, and the test set is touched once. A model selected on the test set has been fitted to the test set, and the reported number is optimistic.</p><pre><code>train      fit the weights
+validation choose the hyper-parameters
+test       the final number, used once
+
+# in production, the test set becomes the monitoring
+# baseline: the reference the live data is compared against</code></pre></section><section><h2>Hyper-parameter search</h2><p>A search runs many training jobs and keeps the best by a metric. Optuna is the usual choice because it samples intelligently rather than trying a grid, and it writes the trials to a database so a search can be resumed.</p><pre><code>def objective(trial):
+    lr = trial.suggest_float(&quot;learning_rate&quot;, 1e-5, 1e-2, log=True)
+    depth = trial.suggest_int(&quot;max_depth&quot;, 3, 12)
+    model = train(lr=lr, depth=depth)
+    return evaluate(model)[&quot;auc&quot;]
+
+study = optuna.create_study(direction=&quot;maximize&quot;)
+study.optimize(objective, n_trials=50)</code></pre></section><section><h2>The pipeline as a DAG</h2><p>A pipeline is a set of steps with dependencies between them. Airflow expresses that as a DAG, and the scheduler runs each step when its parents have finished. The failure handling is the reason to use it: a step that failed yesterday can be retried without re-running the whole thing.</p><pre><code>from airflow import DAG
+from airflow.operators.python import PythonOperator
+
+with DAG(&quot;training&quot;, schedule_interval=&quot;0 2 * * *&quot;, catchup=False) as dag:
+    extract = PythonOperator(task_id=&quot;extract&quot;, python_callable=extract_data)
+    train  = PythonOperator(task_id=&quot;train&quot;,  python_callable=train_model)
+    deploy = PythonOperator(task_id=&quot;deploy&quot;, python_callable=deploy_model)
+
+    extract &gt;&gt; train &gt;&gt; deploy</code></pre></section><section><h2>The container image</h2><p>The serving image holds the code, the model and the pinned dependencies, and nothing else. The model is baked in or pulled at start-up from the registry, and the image is tagged with the model version so the two cannot drift apart.</p><pre><code>FROM python:3.11-slim
+WORKDIR /app
+
+COPY requirements.lock .
+RUN pip install --no-cache-dir -r requirements.lock
+
+COPY app/ app/
+COPY artifacts/model.pkl artifacts/model.pkl
+
+ENV MODEL_VERSION=3
+EXPOSE 8000
+CMD [&quot;uvicorn&quot;, &quot;app.main:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]</code></pre></section><section><h2>The inference path in detail</h2><p>Between the request and the prediction there is a feature pipeline, and it has to produce the same values the model was trained on. Feature computation at serving time is the usual place where the two paths quietly diverge.</p><pre><code>request
+  -&gt; validate
+  -&gt; fetch features (feature store)
+  -&gt; apply the same transforms as training
+  -&gt; predict
+  -&gt; respond
+
+# every step must be versioned with the model</code></pre></section><section><h2>Model observability</h2><p>The service publishes its own metrics: how many requests, how slow, how many errors, and what the prediction distribution looks like. A request id ties a prediction back to the inputs that produced it, which is what makes a bad prediction investigable.</p><pre><code>churn_requests_total{model_version=&quot;3&quot;}
+churn_request_duration_seconds (histogram)
+churn_prediction_value (histogram)
+churn_request_id (a label, or a log line)</code></pre></section><section><h2>Shadow and canary</h2><p>Shadow deployment sends the live traffic to the new model as well and throws the answer away, so you see how it behaves without anyone depending on it. Canary gives a small share of the traffic to the new model and the rest to the old one. Both are ways of reducing the blast radius of a bad release.</p><pre><code>shadow:   100% to old, 100% to new, only old answers
+canary:   95% to old, 5% to new, both answer
+
+# the canary metric to watch is the business one,
+# not just the error rate</code></pre></section><section><h2>Rolling back</h2><p>The old model version stays in the registry after it is replaced, and the deployment points at a version. Rolling back is therefore a one-line change rather than a rebuild, which is the reason to keep every version rather than only the live one.</p><pre><code>model_uri = &quot;models:/churn-classifier/Production/4&quot;   # roll forward
+model_uri = &quot;models:/churn-classifier/Production/3&quot;   # roll back
+
+# rollback must be a thing you can do in a minute,
+# at three in the morning, without rebuilding anything</code></pre></section><section><h2>The cost of a mistake</h2><p>Every extra step in the loop costs time and money. The mistake is to add all of them at once. A useful pipeline starts at the end: serve the model, then monitor it, then automate the training, and only then add the registry and the feature store.</p><pre><code>stage 1:  a script that trains and saves a model
+stage 2:  a script that serves it
+stage 3:  a pipeline that trains on a schedule
+stage 4:  monitoring and alerts
+stage 5:  the registry, the feature store, the canary</code></pre></section><section><h2>The test pyramid for ML</h2><p>Most of the tests are cheap ones on the data and the transformations. The model behaviour tests are few and slow, and the whole point is to keep the cheap ones catching most of the problems.</p><pre><code>unit        the feature functions, the transforms
+data tests   schema, nulls, ranges, uniqueness
+contract      the request and response shapes
+model tests  a handful of golden predictions
+end to end   one request through the real service</code></pre></section><section><h2>The handover</h2><p>The model is only finished when somebody who did not build it can run it. The README says how to train, how to serve and how to reproduce the numbers, and the model card says what the model is for, what it measured and what it must not be used for.</p><pre><code>README    how to train, serve, reproduce
+model card  the intended use, the metrics,
+            the limits, the known failure modes</code></pre></section><section><h2>Check your understanding</h2><p>Name the five stages of the MLOps loop, write a FastAPI endpoint that serves a prediction and say what has to be recorded for a run to be repeatable.</p></section><section><h2>Practice</h2><ul><li><a href="../../ml-engineering.html?exercise=mlops-001-fastapi-fundamentals-building-and-valida">FastAPI Fundamentals: Building and Validating</a></li><li><a href="../../ml-engineering.html?exercise=mlops-002-database-integration-with-fastapi">Database integration with FastAPI</a></li><li><a href="../../ml-engineering.html?exercise=mlops-003-ml-api-fundamentals-with-fastapi">ML API fundamentals with FastAPI</a></li><li><a href="../../ml-engineering.html?exercise=mlops-004-fastapi-advance-concepts">FastAPI advance concepts</a></li><li><a href="../../ml-engineering.html?exercise=mlops-005-serving-a-machine-learning-system-using-">Serving a Machine Learning System with FastAPI</a></li><li><a href="../../ml-engineering.html?exercise=mlops-006-deploying-a-machine-learning-model-with-">Deploying a Machine Learning Model with FastAPI and Docker</a></li><li><a href="../../ml-engineering.html?exercise=mlops-007-deploying-fastapi-ml-model-on-an-ec2-ins">Deploying a FastAPI ML Model on an EC2 Instance</a></li><li><a href="../../ml-engineering.html?exercise=mlops-008-basic-observability-for-fastapi-applicat">Basic Observability for FastAPI Applications</a></li><li><a href="../../ml-engineering.html?exercise=mlops-009-load-testing-a-machine-learning-applicat">Load Testing a Machine Learning Application</a></li><li><a href="../../ml-engineering.html?exercise=mlops-010-database-integration-with-fastapi-in-kub">Database Integration with FastAPI in Kubernetes</a></li><li><a href="../../ml-engineering.html?exercise=mlops-011-production-nlp-pipeline-text-summarizati">Production NLP Pipeline: Text Summarization</a></li><li><a href="../../ml-engineering.html?exercise=mlops-012-production-nlp-pipeline-text-summarizati">Production NLP Pipeline: Text Summarization at Scale</a></li><li><a href="../../ml-engineering.html?exercise=mlops-013-production-ml-pipeline-image-classificat">Production ML Pipeline: Image Classification</a></li><li><a href="../../ml-engineering.html?exercise=mlops-014-production-ml-pipeline-image-classificat">Production ML Pipeline: Image Classification at Scale</a></li><li><a href="../../ml-engineering.html?exercise=mlops-015-serving-a-rag-system-using-fastapi-on-aw">Serving a RAG System Using FastAPI on AWS</a></li><li><a href="../../ml-engineering.html?exercise=mlops-016-deploying-a-ml-model-from-mlflow-model-r">Deploying an ML Model from a MLflow Model Registry</a></li><li><a href="../../ml-engineering.html?exercise=mlops-017-deploying-a-ml-model-from-mlflow-model-r">Deploying an ML Model from a MLflow Model Registry (Part 2)</a></li><li><a href="../../ml-engineering.html?exercise=mlops-018-introduction-to-fastapi-for-model-deploy">Introduction to FastAPI for Model Deployment</a></li><li><a href="../../ml-engineering.html?exercise=mlops-019-introduction-to-fastapi-for-model-deploy">Introduction to FastAPI for Model Deployment in Production</a></li><li><a href="../../ml-engineering.html?exercise=mlops-020-integrating-ai-models-with-fastapi">Integrating AI models with FastAPI</a></li><li><a href="../../ml-engineering.html?exercise=mlops-021-integrating-ai-models-with-fastapi">Integrating AI models with FastAPI (Part 2)</a></li><li><a href="../../ml-engineering.html?exercise=mlops-022-securing-and-optimizing-the-api">Securing and optimizing the FastAPI</a></li><li><a href="../../ml-engineering.html?exercise=mlops-023-api-versioning-monitoring-and-logging">API versioning monitoring and logging</a></li><li><a href="../../ml-engineering.html?exercise=mlops-024-secure-ml-inference-gateway-with-nginx-j">Secure ML Inference Gateway with Nginx and JWT</a></li><li><a href="../../ml-engineering.html?exercise=mlops-025-production-ready-ml-model-serving-with-f">Production-Ready ML Model Serving with FastAPI</a></li><li><a href="../../ml-engineering.html?exercise=mlops-026-deploying-a-scalable-ml-model-serving-ap">Deploying a Scalable ML Model Serving Application</a></li><li><a href="../../ml-engineering.html?exercise=mlops-058-ray-cluster-deployment-in-aws">Ray cluster Deployment in AWS</a></li><li><a href="../../ml-engineering.html?exercise=mlops-059-ray-cluster-deployment-automation">Ray cluster Deployment automation</a></li><li><a href="../../ml-engineering.html?exercise=mlops-060-feature-engineering-with-ray-and-aws">Feature engineering with ray and AWS</a></li><li><a href="../../ml-engineering.html?exercise=mlops-061-model-training-and-mlflow-visualization">Model training and MLflow visualization</a></li><li><a href="../../ml-engineering.html?exercise=mlops-062-set-up-monitoring-for-ray-serve-deployme">Set Up Monitoring for Ray Serve Deployments</a></li><li><a href="../../ml-engineering.html?exercise=mlops-063-mlops-workflow-in-kubernetes-with-mlflow">MLOps workflow in Kubernetes with MLflow</a></li><li><a href="../../ml-engineering.html?exercise=mlops-064-containerizing-mlflow-tracking-server-wi">Containerizing MLflow tracking server with</a></li><li><a href="../../ml-engineering.html?exercise=mlops-065-remote-mlflow-tracking-server-deploying-">Remote MLflow tracking server deploying</a></li><li><a href="../../ml-engineering.html?exercise=mlops-066-customer-churn-prediction-tracking-with-">Customer churn prediction tracking with</a></li><li><a href="../../ml-engineering.html?exercise=mlops-067-saleprice-prediction-with-xgboost-regres">SalePrice Prediction with XGBoost Regression</a></li><li><a href="../../ml-engineering.html?exercise=mlops-068-market-value-prediction-tracking-with-ml">Market value prediction tracking with MLflow</a></li><li><a href="../../ml-engineering.html?exercise=mlops-069-ml-model-drift-monitoring-system">ML model drift monitoring system</a></li><li><a href="../../ml-engineering.html?exercise=mlops-070-introduction-to-feast">Introduction to feast</a></li><li><a href="../../ml-engineering.html?exercise=mlops-071-monitoring-machine-learning-models">Monitoring machine learning models</a></li><li><a href="../../ml-engineering.html?exercise=mlops-072-deploying-a-fastapi-churn-prediction-app">Deploying a FastAPI churn prediction application</a></li><li><a href="../../ml-engineering.html?exercise=mlops-073-machine-learning-model-development-and-t">Machine learning model development and t</a></li><li><a href="../../ml-engineering.html?exercise=mlops-074-deploying-a-fastapi-app-with-monitoring-">Deploying a FastAPI app with monitoring</a></li><li><a href="../../ml-engineering.html?exercise=mlops-075-batch-processing-using-pyspark">Batch processing using pyspark</a></li><li><a href="../../ml-engineering.html?exercise=mlops-076-deployment-of-fastapi-application-with-p">Deployment of FastAPI application with p</a></li><li><a href="../../ml-engineering.html?exercise=mlops-077-data-drift-monitoring-using-prometheus-a">Data drift monitoring using Prometheus a</a></li><li><a href="../../ml-engineering.html?exercise=mlops-078-model-drift-monitoring-with-evidently-ai">Model drift monitoring with evidently pair</a></li><li><a href="../../ml-engineering.html?exercise=mlops-079-data-exploration-with-python">Data exploration with Python</a></li><li><a href="../../ml-engineering.html?exercise=mlops-080-understanding-supervised-regression-mode">Understanding Supervised Regression Models</a></li><li><a href="../../ml-engineering.html?exercise=mlops-081-understanding-classification-in-machine-">Understanding classification in machine</a></li><li><a href="../../ml-engineering.html?exercise=mlops-082-exploring-clustering-techniques-with-mac">Exploring clustering techniques with MAC</a></li><li><a href="../../ml-engineering.html?exercise=mlops-083-deep-learning-with-tensorflow">Deep learning with TensorFlow</a></li><li><a href="../../ml-engineering.html?exercise=mlops-084-deep-learning-with-pytorch">Deep learning with PyTorch</a></li><li><a href="../../ml-engineering.html?exercise=mlops-085-flights-data-exploration-challenge">Flights data exploration challenge</a></li><li><a href="../../ml-engineering.html?exercise=mlops-086-real-state-regression-challenge">Real state regression challenge</a></li><li><a href="../../ml-engineering.html?exercise=mlops-087-classification-challenge">Classification challenge</a></li><li><a href="../../ml-engineering.html?exercise=mlops-088-clustering-challenge">Clustering challenge</a></li><li><a href="../../ml-engineering.html?exercise=mlopse2e-001-deploying-mongodb-in-ec2-instance-as-a-d">Deploying MongoDB in EC2 instance as a d</a></li><li><a href="../../ml-engineering.html?exercise=mlopse2e-002-deploying-a-scalable-feature-store-with-">Deploying a scalable feature store with</a></li><li><a href="../../ml-engineering.html?exercise=mlopse2e-003-deploying-a-feature-engineering-pipeline">Deploying a feature engineering pipeline</a></li><li><a href="../../ml-engineering.html?exercise=mlopse2e-004-deploying-an-mlflow-model-registry-on-aw">Deploying an MLflow model registry on AWS</a></li><li><a href="../../ml-engineering.html?exercise=mlopse2e-005-deployment-of-a-model-training-pipeline-">Deployment of a model training pipeline</a></li><li><a href="../../ml-engineering.html?exercise=mlopse2e-006-ci-cd-with-github-actions-ec2-deployment">CI CD with GitHub actions EC2 Deployment</a></li></ul></section><nav aria-label="Chapter navigation"><a href="ai-engineering-minitorch-labs.html">Previous chapter</a><a href="mlops-airflow-labs.html">Next chapter</a></nav></main></body></html>

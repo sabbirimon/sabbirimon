@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TypeScript · Async · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">TypeScript Lab</a></p><h1>TypeScript · Async</h1><p>Type promises, async functions and the callbacks that run beside them.</p><section><h2>A promise is a value that will arrive</h2><p>A `Promise&lt;T&gt;` is a placeholder for a `T` that has not arrived yet. `Promise.resolve` gives one that already has a value, and `Promise.reject` one that has failed. The type argument is what the promise will settle with, and it is what `await` gives back.</p><pre><code>const ready: Promise&lt;string&gt; = Promise.resolve(&quot;ready&quot;);
+const broken: Promise&lt;never&gt; = Promise.reject(new Error(&quot;boom&quot;));
+
+const value: string = await ready;   // string</code></pre></section><section><h2>Async functions</h2><p>An `async` function always returns a promise, whatever it returns inside. Its declared return type is therefore `Promise&lt;T&gt;`, and inside it `await` unwraps the value. An `async` function that throws returns a rejected promise rather than throwing synchronously, which is why a try and catch around an await catches it.</p><pre><code>async function fetchUser(id: number): Promise&lt;User&gt; {
+  const res = await fetch(`./api/users/${id}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json() as Promise&lt;User&gt;;
+}</code></pre></section><section><h2>Promises that settle together</h2><p>`Promise.all` waits for every promise and gives an array of the values, in order. It rejects as soon as one of them rejects. `Promise.allSettled` waits for all of them and gives an array of results, each one either fulfilled or rejected, so nothing is lost. `Promise.race` settles with the first one to settle.</p><pre><code>const [user, posts] = await Promise.all([
+  fetchUser(1),
+  fetchPosts(1)
+]);
+
+const results = await Promise.allSettled([a, b]);
+results.forEach(r =&gt; console.log(r.status, r.value ?? r.reason));</code></pre></section><section><h2>The catch is not optional</h2><p>A promise chain without a catch ends in an unhandled rejection, which in Node crashes the process by default. Always end with a catch that either recovers or rethrows with context. The `finally` block runs whatever happened and is where cleanup belongs.</p><pre><code>fetchUser(1)
+  .then(user =&gt; render(user))
+  .catch(err =&gt; { console.error(&quot;load failed&quot;, err); })
+  .finally(() =&gt; hideSpinner());</code></pre></section><section><h2>Typing a promise chain</h2><p>The type of a chain is inferred from the promise it starts on, but it is worth saying so when a helper returns a promise of something specific. A generic helper that returns `Promise&lt;T&gt;` keeps the type from end to end instead of degrading to `any` at the first `.then`.</p><pre><code>async function json&lt;T&gt;(res: Response): Promise&lt;T&gt; {
+  return res.json() as Promise&lt;T&gt;;
+}
+
+const user = await json&lt;User&gt;(await fetch(&quot;./api/users/1&quot;));</code></pre></section><section><h2>Callbacks, events and the callback interface</h2><p>Not everything is a promise. A callback is a function you hand to another piece of code to call later, and its type says what it will be called with and what it may return. The error-first callback is the Node convention: the first argument is an error or null, the second is the value.</p><pre><code>type ReadCallback = (err: Error | null, data?: Buffer) =&gt; void;
+
+fs.readFile(&quot;config.json&quot;, (err, data) =&gt; {
+  if (err) throw err;
+  console.log(data?.toString());
+});</code></pre></section><section><h2>Check your understanding</h2><p>Write an async function that returns a typed promise, say the difference between Promise.all and Promise.allSettled, and explain why a chain needs a catch.</p></section><section><h2>Practice</h2><ul><li><a href="../../typescript.html?exercise=ts-33-async-function">Async function</a></li><li><a href="../../typescript.html?exercise=ts-34-await-a-promise">Await a promise</a></li><li><a href="../../typescript.html?exercise=ts-35-promise-all">Promise called</a></li><li><a href="../../typescript.html?exercise=ts-36-try-catch-types">Catch an error with a type</a></li></ul></section><nav aria-label="Chapter navigation"><a href="typescript-modules.html">Previous chapter</a><a href="../../exams/?track=typescript">Take practical exam</a></nav></main></body></html>

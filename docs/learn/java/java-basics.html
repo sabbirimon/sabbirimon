@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java · Basics · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Java &amp; Kotlin Lab</a></p><h1>Java · Basics</h1><p>Write a Java class and be sure about the types inside it.</p><section><h2>A class is a file with the same name</h2><p>Java puts a public class in a file named after it. The class is the blueprint and the objects made from it are the things the program works with.</p><pre><code>public class Main {
+    public static void main(String[] args) {
+        System.out.println(&quot;Hello&quot;);
+    }
+}
+
+// saved as Main.java, then: javac Main.java &amp;&amp; java Main</code></pre></section><section><h2>The eight primitive types</h2><p>Java has eight primitives: four whole numbers of different sizes, two floating point numbers, a character and a boolean. `int` is the default whole number and `double` the default decimal.</p><pre><code>byte    1 byte   -128 to 127
+short   2 bytes  -32,768 to 32,767
+int     4 bytes  about 2 billion
+long    8 bytes  about 9 quintillion
+float   4 bytes  a decimal
+double  8 bytes  a decimal
+char    2 bytes  one character
+boolean 1 bit    true or false</code></pre></section><section><h2>Declaring variables</h2><p>A local variable needs its type written out. A `final` variable cannot be assigned again, which is how a constant is made in Java.</p><pre><code>int score = 42;
+double price = 19.99;
+char grade = 'A';
+boolean ready = true;
+String name = &quot;Imon&quot;;   // not a primitive
+
+final int MAX_SCORES = 100;
+final double TAX_RATE = 0.075;</code></pre></section><section><h2>Casting between types</h2><p>Java will not quietly turn a `double` into an `int`, because it would lose the fraction. You ask for the conversion explicitly, and the cast tells the compiler you meant it.</p><pre><code>double price = 19.99;
+int whole = (int) price;        // 19, the fraction is lost
+
+int count = 42;
+double exact = (double) count;  // 42.0
+
+// (int) truncates toward zero; (int) -19.99 is -19, not -20</code></pre></section><section><h2>Operators</h2><p>The arithmetic operators are the ones you already know, with `%` for the remainder. The compound forms combine an operation with an assignment, which is what you write most often.</p><pre><code>int a = 17, b = 5;
+int sum = a + b;        // 22
+int rest = a % b;       // 2, the remainder
+
+a += 3;                // a = 20
+a++;                   // a = 21
+
+boolean ok = a &gt; b &amp;&amp; b &gt; 0;   // &amp;&amp; is and, || is or, ! is not</code></pre></section><section><h2>Check your understanding</h2><p>Write a class with a main method, declare a variable of each type you have used and cast between two of them.</p></section><section><h2>Practice</h2><ul><li><a href="../../java.html?exercise=java-01-hello-world">Write the first class</a></li><li><a href="../../java.html?exercise=java-02-variables">Java Variables</a></li><li><a href="../../java.html?exercise=java-03-constants">Declare a constant</a></li><li><a href="../../java.html?exercise=java-04-primitive-types">Primitive types</a></li><li><a href="../../java.html?exercise=java-05-type-casting">Type casting</a></li></ul></section><nav aria-label="Chapter navigation"><a href="java-control-flow.html">Next chapter</a></nav></main></body></html>

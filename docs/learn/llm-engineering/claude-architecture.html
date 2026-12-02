@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Claude architecture · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">LLM Engineering Lab</a></p><h1>Claude architecture</h1><p>Build an agent loop and put several agents together.</p><section><h2>The agent loop</h2><p>An agent is a loop: send the model what you know, read what it wants to do, do it, add the result, and go round again. The loop ends when the model stops asking for a tool.</p><pre><code>messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Fix the failing test.&quot;}]
+
+while True:
+    reply = client.messages.create(model=..., tools=tools, messages=messages)
+    if reply.stop_reason != &quot;tool_use&quot;:
+        break
+    for block in reply.content:
+        if block.type == &quot;tool_use&quot;:
+            result = run_tool(block.name, block.input)
+            messages.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [
+                {&quot;type&quot;: &quot;tool_result&quot;, &quot;tool_use_id&quot;: block.id,
+                 &quot;content&quot;: result}
+            ]})</code></pre></section><section><h2>Tools</h2><p>A tool is a name, a description and a schema for its input. The description is what the model reads to decide whether to use it, so it matters more than the implementation. The tool result goes back into the conversation as a user message.</p><pre><code>tools = [{
+    &quot;name&quot;: &quot;read_file&quot;,
+    &quot;description&quot;: &quot;Read a file from the repository.&quot;,
+    &quot;input_schema&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {&quot;path&quot;: {&quot;type&quot;: &quot;string&quot;}},
+        &quot;required&quot;: [&quot;path&quot;],
+    },
+}]</code></pre></section><section><h2>The hub and the spokes</h2><p>The coordinator pattern is the common one. A coordinator agent holds the plan and hands each step to a specialist, and the specialists do not talk to each other. The coordinator keeps the whole picture, which is what stops two agents doing the same work.</p><pre><code>coordinator
+  -&gt; researcher agent   (gathers the facts)
+  -&gt; writer agent       (writes the summary)
+  -&gt; reviewer agent     (checks it)
+
+the specialists never talk to each other</code></pre></section><section><h2>When to stop</h2><p>A long-running agent needs a budget: a maximum number of steps, a maximum time and a maximum spend. Without one, a confused agent will keep going until something else stops it.</p><pre><code>MAX_STEPS = 30
+MAX_SECONDS = 300
+MAX_COST_USD = 2.00
+
+# check the budget at the top of every pass</code></pre></section><section><h2>Rules that must not be broken</h2><p>A system prompt is a suggestion and the model may reasonably do something else. Anything that must never happen belongs in a hook, which is code and is enforced. The difference matters when the cost of being wrong is high.</p><pre><code>a prompt says:  &quot;never write to the production database&quot;
+a hook does:   refuses the call, every time, and logs it</code></pre></section><section><h2>The loop in one place</h2><p>The whole loop is four statements: build the message list, call the model, run whatever tools it asked for, feed the results back. Everything else in this chapter is a detail of one of those four.</p><pre><code>messages = []
+for step in range(MAX_STEPS):
+    reply = client.messages.create(model=MODEL, tools=TOOLS, messages=messages)
+    messages.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: reply.content})
+    if reply.stop_reason != &quot;tool_use&quot;:
+        return reply
+    messages.append(run_tools(reply.content))</code></pre></section><section><h2>The tool result goes back as a user message</h2><p>This is the detail that trips everybody up. The result of a tool is not a new assistant message and not a system message — it is a user message holding a tool_result block that names the call it answers.</p><pre><code>messages.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [
+    {&quot;type&quot;: &quot;tool_result&quot;,
+     &quot;tool_use_id&quot;: block.id,     # the id of the call being answered
+     &quot;content&quot;: result}
+]})</code></pre></section><section><h2>A tool error is a result</h2><p>When a tool fails, the failure goes back into the conversation as the result, with an error flag. Swallowing it and carrying on leaves the model believing the call succeeded, which is how an agent ends up confidently wrong.</p><pre><code>result = {&quot;type&quot;: &quot;tool_result&quot;, &quot;tool_use_id&quot;: block.id,
+          &quot;content&quot;: str(exception), &quot;is_error&quot;: True}</code></pre></section><section><h2>The tool description is the interface</h2><p>The model chooses a tool by reading its name and description. A vague description produces a wrong call, and no amount of good implementation fixes it. Say what it does, what it returns and when not to use it.</p><pre><code>&quot;name&quot;: &quot;search_orders&quot;,
+&quot;description&quot;: &quot;Search orders by customer id. &quot;
+               &quot;Returns {id, total, status}. &quot;
+               &quot;Do not use for refunds — use issue_refund.&quot;</code></pre></section><section><h2>Narrow tools beat broad ones</h2><p>A tool that does one thing is easier to describe, easier to check and harder to misuse. A single &quot;manage_order&quot; tool with a mode parameter needs a much longer description and gets confused far more often.</p><pre><code>bad:  manage_order(action=&quot;refund&quot;, id=..., amount=...)
+good: list_orders(customer_id=...)
+      get_order(id=...)
+      issue_refund(id=..., reason=...)</code></pre></section><section><h2>Parallel tool calls</h2><p>A model can ask for several tools in one turn, and they have no ordering between them. Running them concurrently is faster, but only when they do not depend on each other — the results all come back in the same turn.</p><pre><code># in one turn the model asks for three reads
+results = await asyncio.gather(*(run_tool(b.name, b.input) for b in blocks))
+
+# if one depends on another, it has to be a later turn</code></pre></section><section><h2>Stop reasons</h2><p>The reply says why it stopped. &quot;tool_use&quot; means the loop continues, &quot;end_turn&quot; means the answer is finished, and &quot;max_tokens&quot; means the answer was cut off, which is a different problem and needs a different fix.</p><pre><code>reply.stop_reason
+  &quot;tool_use&quot;     the model asked for a tool: go round again
+  &quot;end_turn&quot;     the answer is finished
+  &quot;max_tokens&quot;   it was cut off: raise max_tokens</code></pre></section><section><h2>The coordinator pattern</h2><p>One agent holds the plan and hands each step to a specialist. The specialists do not talk to each other, and each has its own context, so one does not drown the others in its reading. The coordinator is the one that knows the whole shape of the job.</p><pre><code>coordinator
+  -&gt; researcher   gathers the facts
+  -&gt; writer       writes the summary
+  -&gt; reviewer     checks it against the brief
+  -&gt; coordinator  decides what is next</code></pre></section><section><h2>Why the specialists do not talk</h2><p>If two agents talk directly, the conversation between them grows and the coordinator loses track of what is decided. Routing everything through the coordinator keeps one record of the state and makes the cost visible in one place.</p><pre><code>direct:   A &lt;-&gt; B &lt;-&gt; C        the state is in three places
+routed:   A -&gt; hub -&gt; B -&gt; hub -&gt; C   the state is in one place</code></pre></section><section><h2>The cost of a coordinator</h2><p>Every hand-off costs another round trip, and the coordinator reads every result. That is the price of keeping one picture of the job, and it is why a coordinator should hand off real work rather than small ones.</p><pre><code>one coordinator, five specialists
+  6 model calls, each with the full history
+
+one agent, five tools
+  1 model call with the tool loop</code></pre></section><section><h2>When one agent is enough</h2><p>Most tasks do not need a coordinator. If the work is one kind of thing done several times, a single agent with a loop and good tools is simpler and cheaper, and it has fewer places to go wrong.</p><pre><code>use one agent when:
+  the work is one kind of thing
+  the tools are the only thing that varies
+
+use a coordinator when:
+  the steps are different in kind
+  each step wants its own context</code></pre></section><section><h2>The shared-weights shape</h2><p>There is a second reason to put several agents on one model: the weights are loaded once and shared, and the different behaviour comes from the adapter or the prompt on each one. That is the shape a local model server uses.</p><pre><code>hub:    the base weights, loaded once
+spoke 1: the research adapter
+spoke 2: the writing adapter
+spoke 3: the review adapter
+
+the spokes are small; the hub is the expensive part</code></pre></section><section><h2>Sharing a model across tools</h2><p>The same shape appears in the tooling: a model server in the middle, and the tools that use it on the outside. The advantage is that the weights are loaded once for all of them, and the disadvantage is that the server is now a dependency that can be down.</p><pre><code>claude code   -&gt;\
+claude desktop -&gt;  the model server
+an IDE plugin -&gt;/
+
+one copy of the weights, one place that can fail</code></pre></section><section><h2>Handing back to a human</h2><p>The agent should stop and ask when it meets something outside what it was told to do, when it is not sure, or when its budget is nearly spent. A clean hand-back with the reason and the state is worth more than a guess.</p><pre><code>return {&quot;status&quot;: &quot;needs_review&quot;,
+        &quot;reason&quot;: &quot;the refund policy for this case is not in the docs&quot;,
+        &quot;state&quot;: {&quot;order_id&quot;: &quot;A-42&quot;, &quot;steps_done&quot;: 7}}</code></pre></section><section><h2>Budgeting the loop</h2><p>Three limits, all checked at the top of every pass: how many steps, how much time and how much money. The step limit catches a loop that is going nowhere; the cost limit catches one that is going somewhere expensive.</p><pre><code>MAX_STEPS = 30
+MAX_SECONDS = 300
+MAX_COST_USD = 2.00
+
+def check(budget, spent):
+    if spent.steps &gt;= MAX_STEPS: return &quot;steps&quot;
+    if spent.seconds &gt;= MAX_SECONDS: return &quot;time&quot;
+    if spent.cost &gt;= MAX_COST_USD: return &quot;cost&quot;
+    return None</code></pre></section><section><h2>Logging the loop</h2><p>A log line per step turns an agent that misbehaved from an argument into a trace you can read. The step number, the tool called, the input and the result are what tell you which part of the plan went wrong.</p><pre><code>log({&quot;step&quot;: 3, &quot;tool&quot;: &quot;search_orders&quot;,
+     &quot;input&quot;: {&quot;customer_id&quot;: &quot;A-42&quot;},
+     &quot;result_count&quot;: 0,
+     &quot;tokens&quot;: 8400, &quot;cost_usd&quot;: 0.021})</code></pre></section><section><h2>The rules that hold</h2><p>Three kinds of rule, in increasing strength. A line in the prompt asks. A tool that only allows safe calls makes it hard. A hook that refuses the call makes it impossible. Put each rule at the strongest level that is reasonable.</p><pre><code>prompt    &quot;prefer the read-only tool&quot;     asks
+tool     no write tool is exposed     makes it hard
+hook     the write call is refused      makes it impossible</code></pre></section><section><h2>Testing an agent</h2><p>An agent is tested on the path it took, not on the answer alone. A test says: given this request, the agent called this tool with this input and finished within this many steps. The model is stubbed, so the test is fast and does not drift.</p><pre><code>def test_find_order():
+    with stub_model(reply_asks_for=&quot;search_orders&quot;):
+        result = run_agent(&quot;Where is order A-42?&quot;, max_steps=5)
+    assert result.tool_calls[0].input == {&quot;customer_id&quot;: &quot;A-42&quot;}
+    assert result.steps &lt;= 5</code></pre></section><section><h2>Check your understanding</h2><p>Write the agent loop, name the coordinator pattern and explain why a rule that must never be broken belongs in a hook rather than a prompt.</p></section><section><h2>Practice</h2><ul><li><a href="../../llm-engineering.html?exercise=claudearch-001-building-your-first-agent-with-the-claud">Building your first agent with the claude</a></li><li><a href="../../llm-engineering.html?exercise=claudearch-002-multi-agent-systems-and-the-coordinator-">Multi agent systems and the coordinator</a></li><li><a href="../../llm-engineering.html?exercise=claudearch-003-sub-agent-context-passing-and-session-ma">Sub agent context passing and session many</a></li><li><a href="../../llm-engineering.html?exercise=claudearch-004-capstone-project-an-automated-refund-pro">Capstone project an automated refund project</a></li><li><a href="../../llm-engineering.html?exercise=claudearch-005-hooks-deterministic-enforcement-and-task">Hooks deterministic enforcement and task</a></li><li><a href="../../llm-engineering.html?exercise=claudearch-006-tool-descriptions-naming-conventions-and">Tool descriptions naming conventions and</a></li><li><a href="../../llm-engineering.html?exercise=claudearch-007-agent-error-handling-and-the-tool-choice">Agent error handling and the tool choice</a></li><li><a href="../../llm-engineering.html?exercise=claudearch-008-model-context-protocol-mcp-architecture-">Model context protocol mcp architecture</a></li><li><a href="../../llm-engineering.html?exercise=claudearch-009-claude-s-six-built-in-tools">Claude s six built in tools</a></li><li><a href="../../llm-engineering.html?exercise=claudearch-010-persistent-context-with-claude-md-and-co">Persistent context with claude md and conventions</a></li><li><a href="../../llm-engineering.html?exercise=claudearch-011-custom-slash-commands-and-skills-persist">Custom slash commands and skills persist</a></li><li><a href="../../llm-engineering.html?exercise=claudearch-012-operational-modes-and-refinement-pattern">Operational modes and refinement pattern</a></li><li><a href="../../llm-engineering.html?exercise=claudearch-013-prompt-engineering-for-trust-reducing-fa">Prompt engineering for trust reducing false</a></li><li><a href="../../llm-engineering.html?exercise=claudearch-014-few-shot-prompting-teaching-by-demonstra">Few shot prompting teaching by demonstration</a></li></ul></section><nav aria-label="Chapter navigation"><a href="embeddings.html">Previous chapter</a><a href="claude-code.html">Next chapter</a></nav></main></body></html>

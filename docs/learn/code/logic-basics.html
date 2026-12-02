@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Logic basics · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Code Lab</a></p><h1>Logic basics</h1><p>Learn to make the page do something, with values, conditions and loops.</p><section><h2>A variable names a value</h2><p>const says the name will not change, let says it might. The name lets you use the value again later.</p><pre><code>const score = 42;
+console.log(score);</code></pre></section><section><h2>An if statement picks a path</h2><p>When the condition is true the first block runs, otherwise the else does.</p><pre><code>if (score &gt; 50) {
+  console.log(&quot;big&quot;);
+} else {
+  console.log(&quot;small&quot;);
+}</code></pre></section><section><h2>A loop repeats a block</h2><p>A for loop counts. The condition says when to stop.</p><pre><code>for (let i = 0; i &lt; 5; i++) {
+  console.log(&quot;tick&quot;);
+}</code></pre></section><section><h2>A function takes an input and gives an answer</h2><p>return sends the answer back to whoever called the function.</p><pre><code>function double(n) {
+  return n * 2;
+}
+console.log(double(21));</code></pre></section><section><h2>Check your understanding</h2><p>The checker reads your script as text and looks for the constructs the exercise names: the variable, the condition, the loop or the function.</p></section><section><h2>Practice</h2><ul><li><a href="../../lab.html?exercise=js-variable">Name a number</a></li><li><a href="../../lab.html?exercise=js-condition">Ask a question</a></li><li><a href="../../lab.html?exercise=js-loop">Say it again</a></li><li><a href="../../lab.html?exercise=js-function">Make a function</a></li></ul></section><nav aria-label="Chapter navigation"><a href="styling-basics.html">Previous chapter</a><a href="html-elements.html">Next chapter</a></nav></main></body></html>

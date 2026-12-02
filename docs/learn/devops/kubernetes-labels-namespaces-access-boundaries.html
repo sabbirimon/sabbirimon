@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kubernetes · Labels, Namespaces &amp; Access Boundaries · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Kubernetes · Labels, Namespaces &amp; Access Boundaries</h1><p>Organise a cluster and keep the teams apart inside it.</p><section><h2>Namespaces</h2><p>A namespace splits one cluster into several virtual ones, each with its own names and its own resource quotas. It is the first boundary you put in place and the one that costs the least.</p><pre><code>kubectl create namespace practice
+kubectl get namespaces
+
+kubectl -n practice get pods
+kubectl get pods --all-namespaces</code></pre></section><section><h2>Labels and selectors</h2><p>A label is a key and a value attached to an object, and a selector picks objects by their labels. Selectors are how a service finds its pods and how a deployment knows which ones it owns.</p><pre><code>metadata:
+  labels:
+    app: notes
+    tier: backend
+    version: &quot;1.4.0&quot;
+
+selector:
+  matchLabels:
+    app: notes
+    tier: backend</code></pre></section><section><h2>Resource quotas and limits</h2><p>A quota caps how much of the cluster a namespace may use, so one team cannot take it all. A limit range puts a default ceiling on each object created in a namespace.</p><pre><code>apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: practice-quota
+  namespace: practice
+spec:
+  hard:
+    requests.cpu: &quot;4&quot;
+    requests.memory: 8Gi
+    pods: &quot;20&quot;</code></pre></section><section><h2>Service accounts and RBAC</h2><p>A service account is the identity a pod runs as. RBAC says what that identity may do, and the rule is the classic shape: a verb on a resource in a namespace.</p><pre><code>apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: notes-reader
+  namespace: practice
+rules:
+  - apiGroups: [&quot;&quot;]
+    resources: [&quot;pods&quot;, &quot;services&quot;]
+    verbs: [&quot;get&quot;, &quot;list&quot;, &quot;watch&quot;]</code></pre></section><section><h2>Why namespaces are a weak boundary</h2><p>A namespace splits names and quotas, but it does not isolate the network and it does not isolate the nodes. Two namespaces on the same cluster share the kernel, so a namespace is an organisational boundary rather than a security one.</p><pre><code>kubectl get networkpolicy --all-namespaces
+#   only the namespaces that have policies show up
+
+# namespaces with no policy accept traffic from everywhere</code></pre></section><section><h2>The label key format</h2><p>A label key is an optional DNS prefix and a name, and the name is limited to 63 characters. Values may be empty but are limited the same way. The format rule is why `app.kubernetes.io/name` is legal and `app name` is not.</p><pre><code>kubectl label pod notes app.kubernetes.io/name=notes app.kubernetes.io/part-of=imon
+
+kubectl get pods -l app.kubernetes.io/part-of=imon
+kubectl get pods -l &quot;app.kubernetes.io/name in (notes,api)&quot;</code></pre></section><section><h2>Set-based selectors</h2><p>A selector can match on sets rather than one exact value. `in`, `notin` and `exists` are the three that matter, and they are what lets a service or a policy select a group of pods by one label.</p><pre><code>selector:
+  matchExpressions:
+    - key: tier
+      operator: In
+      values: [&quot;backend&quot;, &quot;cache&quot;]
+    - key: track
+      operator: Exists
+
+kubectl get pods -l &quot;tier in (backend,cache)&quot;
+kubectl get pods -l &quot;!track&quot;</code></pre></section><section><h2>Labels on pods and on selectors</h2><p>The selector on a Deployment is immutable, because changing it would orphan every pod the Deployment owns. To change which pods it selects you have to delete the Deployment and create a new one, which is why the labels are chosen carefully the first time.</p><pre><code>kubectl patch deployment notes -p '{&quot;spec&quot;:{&quot;selector&quot;:{&quot;matchLabels&quot;:{&quot;app&quot;:&quot;notes-v2&quot;}}}}'
+#   Error: spec.selector: Invalid value: field is immutable
+
+kubectl delete deployment notes</code></pre></section><section><h2>Annotations</h2><p>An annotation is the same key and value shape as a label but it is not used for selection. It is where anything that does not fit the label rules goes: a description, a change ticket, or a configuration setting for a controller.</p><pre><code>kubectl annotate deployment notes \
+  deployment.kubernetes.io/revision=&quot;42&quot; \
+  example.com/owner=&quot;payments-team&quot;
+
+kubectl get deployment notes -o jsonpath=&quot;{.metadata.annotations}&quot;</code></pre></section><section><h2>Resource quotas</h2><p>A quota caps the resources a namespace may use and the number of objects it may create. It is checked when objects are created, so a namespace at its quota refuses new deployments rather than degrading.</p><pre><code>kubectl describe quota -n practice
+#   Name          requests.cpu    requests.memory    pods
+#   practice-quota  3/4            5Gi/8Gi           14/20
+
+kubectl get quota -n practice</code></pre></section><section><h2>Limit ranges</h2><p>A limit range puts defaults on objects that do not specify their own. It is what stops a pod from being created with no memory limit at all, which is the failure mode that takes down a whole node.</p><pre><code>apiVersion: v1
+kind: LimitRange
+metadata:
+  name: practice-limits
+  namespace: practice
+spec:
+  limits:
+    - type: Container
+      default:
+        cpu: &quot;500m&quot;
+        memory: &quot;512Mi&quot;
+      defaultRequest:
+        cpu: &quot;100m&quot;
+        memory: &quot;128Mi&quot;</code></pre></section><section><h2>The service account token automount</h2><p>Every pod gets a service account and, by default, the token for it is mounted into the container. Turning that off is the right thing to do for a pod that never talks to the API server, because it removes a credential from the container entirely.</p><pre><code>spec:
+  automountServiceAccountToken: false
+
+# or per service account
+kubectl patch serviceaccount notes-sa \
+  -p '{&quot;automountServiceAccountToken&quot;: false}'</code></pre></section><section><h2>The RoleBinding</h2><p>A Role says what may be done; a RoleBinding says who may do it. The two are separate on purpose, so a role can be reused and the binding can be changed when the team changes.</p><pre><code>apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: notes-reader-binding
+  namespace: practice
+subjects:
+  - kind: ServiceAccount
+    name: notes-sa
+    namespace: practice
+roleRef:
+  kind: Role
+  name: notes-reader
+  apiGroup: rbac.authorization.k8s.io</code></pre></section><section><h2>A ClusterRole and a ClusterRoleBinding</h2><p>A ClusterRole can be bound inside a namespace, in which case it only applies there. Binding it at cluster level applies it everywhere, which is how the built-in `view` and `edit` roles are shared.</p><pre><code>kubectl create clusterrolebinding notes-readers \
+  --clusterrole=view \
+  --serviceaccount=practice:notes-sa
+
+# and the same role, bound narrowly:
+kubectl create rolebinding notes-readers \
+  --role=view \
+  --serviceaccount=practice:notes-sa \
+  --namespace=practice</code></pre></section><section><h2>Checking what an identity may do</h2><p>The permission check is `kubectl auth can-i`, which asks the API server the question directly rather than reading the rules by eye. It is the fastest way to find out why a pod is getting a forbidden error.</p><pre><code>kubectl auth can-i list pods --as=system:serviceaccount:practice:notes-sa -n practice
+#   yes
+
+kubectl auth can-i delete deployments --as=system:serviceaccount:practice:notes-sa -n practice
+#   no</code></pre></section><section><h2>Namespaces as a default</h2><p>A context can carry a default namespace, which means every command without `-n` uses it. It saves a lot of typing and it removes a whole class of &quot;I created it in the wrong place&quot; mistakes.</p><pre><code>kubectl config set-context practice --namespace=payments
+kubectl config current-context
+
+kubectl get pods     # in payments, because the context says so</code></pre></section><section><h2>Cross-namespace access</h2><p>A namespace-scoped Role cannot reach another namespace, by design. When a service in one namespace needs to read a resource in another, the binding has to be made in the other namespace, and that is the moment to think about whether it should be.</p><pre><code>kubectl create rolebinding cross-ns \
+  --role=view \
+  --serviceaccount=payments:notes-sa \
+  --namespace=shared</code></pre></section><section><h2>What a namespace does not stop</h2><p>A pod in one namespace can reach a pod in another unless a network policy says otherwise, and it can use the node resources of any node it lands on. Namespaces and network policies are two halves of the same boundary and both are needed.</p><pre><code>kubectl run probe --rm -it --image=curlimages/curl -- curl http://other-ns-svc:8080
+#   succeeds unless a network policy blocks it</code></pre></section><section><h2>Check your understanding</h2><p>Create a namespace, label the objects in it and write a role that lets a service account read them.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=k8scloud-008-introduction-to-labels-and-selectors">Introduction to labels and selectors</a></li><li><a href="../../devops.html?exercise=k8scloud-009-create-namespace-in-kubernetes">Create namespace in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8scloud-010-switching-contexts-between-kubernetes-na">Switching contexts between Kubernetes namespaces</a></li><li><a href="../../devops.html?exercise=k8scloud-011-accessing-a-pod-from-a-different-namespa">Accessing a Pod from a different namespaces</a></li><li><a href="../../devops.html?exercise=k8scloud-012-create-a-pod-with-specific-service-accou">Create a Pod with specific Service accounts</a></li></ul></section><nav aria-label="Chapter navigation"><a href="kubernetes-configuration-secrets-runtime-settings.html">Previous chapter</a><a href="kubernetes-scheduling-workload-placement.html">Next chapter</a></nav></main></body></html>

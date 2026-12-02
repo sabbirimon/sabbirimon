@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Django · ORM · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Django Lab</a></p><h1>Django · ORM</h1><p>Read and write data through the model, without writing SQL.</p><section><h2>The manager</h2><p>Every model has a manager called `objects`, and the queryset it returns is lazy: nothing is asked of the database until you use the result. A queryset can be filtered, sliced and chained, and the whole chain is turned into one SQL query at the moment you need the values.</p><pre><code>all_products = Product.objects.all()
+cheap = Product.objects.filter(price__lt=100)
+ordered = Product.objects.order_by(&quot;-price&quot;)[:10]
+
+print(cheap.query)   # the SQL it will run</code></pre></section><section><h2>Filters</h2><p>`filter` keeps the rows that match and `exclude` drops them. Both take keyword arguments, and a double underscore is the lookup: `__gt`, `__lt`, `__gte`, `__lte`, `__exact`, `__icontains`, `__in`, `__startswith`, `__isnull`. The lookups chain on relations too.</p><pre><code>Product.objects.filter(price__gte=100, in_stock=True)
+Product.objects.filter(name__icontains=&quot;shirt&quot;)
+Product.objects.filter(category__name=&quot;Outerwear&quot;)
+Product.objects.filter(created_at__year=2026)
+Product.objects.exclude(stock=0)</code></pre></section><section><h2>Getting one row</h2><p>`get` returns exactly one row and raises `DoesNotExist` when there is none and `MultipleObjectsReturned` when there is more than one. `first` and `last` return a row or `None` and never raise. When you expect exactly one, `get` is the honest choice because the error tells you what went wrong.</p><pre><code>Product.objects.get(slug=&quot;cotton-shirt&quot;)     # exactly one or an error
+Product.objects.first()                  # the earliest by ordering
+Product.objects.last()                   # the latest
+Product.objects.filter(slug=&quot;x&quot;).exists()   # a yes or no</code></pre></section><section><h2>Writing rows</h2><p>`create` makes a row and saves it in one call. `get_or_create` returns the existing row or makes it, which is the safe way to handle a form that might be submitted twice. `update` changes many rows at once and returns the number it changed, and `delete` removes them.</p><pre><code>product = Product.objects.create(name=&quot;Shirt&quot;, price=1200, slug=&quot;shirt&quot;)
+
+obj, created = Product.objects.get_or_create(slug=&quot;shirt&quot;, defaults={&quot;name&quot;: &quot;Shirt&quot;})
+
+Product.objects.filter(in_stock=False).update(in_stock=True)
+Product.objects.filter(stock=0).delete()</code></pre></section><section><h2>Aggregation and grouping</h2><p>`count` counts, and the others roll a column up: `Sum`, `Avg`, `Min` and `Max`. `values` groups the rows by one or more fields and returns a list of dictionaries. Together they are how you ask for a total, an average or a breakdown.</p><pre><code>from django.db.models import Avg, Sum, Max, Count
+
+Product.objects.count()
+Product.objects.aggregate(total=Sum(&quot;price&quot;), average=Avg(&quot;price&quot;))
+
+Product.objects.values(&quot;category__name&quot;).annotate(
+    total=Sum(&quot;price&quot;),
+    count=Count(&quot;id&quot;)
+).order_by(&quot;-total&quot;)</code></pre></section><section><h2>Lookups that span relations</h2><p>A double underscore also crosses a relation, so you can filter on a field of a related row, or on a field of a row two relations away. The `select_related` and `prefetch_related` options fetch the related rows in the same query or in extra queries, which removes the N+1 problem where a loop of items causes one query each.</p><pre><code>Book.objects.filter(author__country=&quot;BD&quot;)
+Book.objects.filter(reviews__rating__gte=4).distinct()
+
+# without this: one extra query per book
+books = Book.objects.all()
+for book in books:
+    print(book.author.name)
+
+# with it: the authors come back in the same query
+books = Book.objects.select_related(&quot;author&quot;)</code></pre></section><section><h2>Check your understanding</h2><p>Write a query that filters on a price range, counts the rows and groups them by a related field, and explain what select_related saves.</p></section><section><h2>Practice</h2><ul><li><a href="../../django.html?exercise=django-10-get-every-row">Get every row</a></li><li><a href="../../django.html?exercise=django-11-filter-rows">Filter rows</a></li><li><a href="../../django.html?exercise=django-12-get-one-row">Get one row</a></li><li><a href="../../django.html?exercise=django-13-create-a-row">Create a row</a></li><li><a href="../../django.html?exercise=django-14-update-a-row">Update a row</a></li><li><a href="../../django.html?exercise=django-15-delete-a-row">Delete a row</a></li><li><a href="../../django.html?exercise=django-16-order-the-rows">Order the rows</a></li><li><a href="../../django.html?exercise=django-17-count-the-rows">Count the rows</a></li><li><a href="../../django.html?exercise=django-18-aggregate-a-field">Aggregate a field</a></li><li><a href="../../django.html?exercise=django-19-look-up-a-value">Look up a value</a></li><li><a href="../../django.html?exercise=django-20-write-a-raw-query">Write a raw query</a></li></ul></section><nav aria-label="Chapter navigation"><a href="django-models.html">Previous chapter</a><a href="django-views.html">Next chapter</a></nav></main></body></html>

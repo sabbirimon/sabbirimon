@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>React · Forms · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">React Lab</a></p><h1>React · Forms</h1><p>Build a form whose values live in state and are validated before use.</p><section><h2>The controlled input</h2><p>A controlled input has a `value` prop and an `onChange` handler, and React keeps the two in step. The state is the single source of truth: what the user sees is what the state says, so a form can be validated, saved and cleared from one place.</p><pre><code>const [email, setEmail] = useState(&quot;&quot;);
+
+&lt;input
+  type=&quot;email&quot;
+  value={email}
+  onChange={e =&gt; setEmail(e.target.value)}
+/&gt;</code></pre></section><section><h2>A form as one object of state</h2><p>When a form has several fields, they belong in one state object and the change handler updates one key of it. The spread carries the other fields over. This keeps the form state in one place, which makes validation and submission straightforward.</p><pre><code>const [form, setForm] = useState({ name: &quot;&quot;, email: &quot;&quot;, role: &quot;student&quot; });
+
+function handleChange(e) {
+  const { name, value } = e.target;
+  setForm(f =&gt; ({ ...f, [name]: value }));
+}
+
+&lt;input name=&quot;name&quot; value={form.name} onChange={handleChange} /&gt;</code></pre></section><section><h2>Reading the form on submit</h2><p>The `FormData` object collects the values of every named field in the form, which saves walking the state. Reading it needs `form.elements` rather than `form`, because `form` is the DOM node you already have in scope and shadows the name.</p><pre><code>function handleSubmit(e) {
+  e.preventDefault();
+  const data = new FormData(e.currentTarget);
+  const values = Object.fromEntries(data.entries());
+  save(values);
+}</code></pre></section><section><h2>Validation</h2><p>Validation happens in three places. The HTML attributes give you the browser's own checks for free, the `pattern` and `minLength` attributes do most of the work. Then there is your own check, which is the one that decides whether the form submits.</p><pre><code>&lt;input
+  type=&quot;email&quot;
+  required
+  minLength={3}
+  pattern=&quot;[a-z]+@[a-z]+\.[a-z]+&quot;
+/&gt;
+
+function validate(form) {
+  const errors = {};
+  if (!form.email.includes(&quot;@&quot;)) errors.email = &quot;Not an email address&quot;;
+  return errors;
+}</code></pre></section><section><h2>Showing the errors</h2><p>The error messages belong next to the fields and are tied to the inputs with `aria-describedby` and `aria-invalid`, so a screen reader announces them too. A `role=&quot;alert&quot;` on the message makes the browser announce it the moment it appears.</p><pre><code>&lt;input
+  id=&quot;email&quot;
+  value={form.email}
+  onChange={handleChange}
+  aria-invalid={!!errors.email}
+  aria-describedby={errors.email ? &quot;email-error&quot; : undefined}
+/&gt;
+{errors.email &amp;&amp; &lt;p id=&quot;email-error&quot; role=&quot;alert&quot;&gt;{errors.email}&lt;/p&gt;}</code></pre></section><section><h2>Resetting and the disabled button</h2><p>A submit button that is disabled until the form is valid saves the user from an error message, and it is a small piece of state worth keeping. Resetting needs the state cleared as well as the DOM, because the input is controlled by the state and the form reset does not touch it.</p><pre><code>&lt;button type=&quot;submit&quot; disabled={!isValid}&gt;Save&lt;/button&gt;
+
+function handleReset() {
+  setForm({ name: &quot;&quot;, email: &quot;&quot;, role: &quot;student&quot; });
+  setErrors({});
+}</code></pre></section><section><h2>Check your understanding</h2><p>Write a controlled form with two fields and one state object, and say how the error message is tied to its input.</p></section><section><h2>Practice</h2><ul><li><a href="../../react.html?exercise=react-13-handle-a-change-event">Handle a change event</a></li><li><a href="../../react.html?exercise=react-14-control-an-input-value">Control an input value</a></li><li><a href="../../react.html?exercise=react-15-submit-a-form">Submit a form</a></li></ul></section><nav aria-label="Chapter navigation"><a href="react-lists.html">Previous chapter</a><a href="react-lifecycle.html">Next chapter</a></nav></main></body></html>

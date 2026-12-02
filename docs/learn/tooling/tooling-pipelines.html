@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tooling · Pipelines · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Tooling Lab</a></p><h1>Tooling · Pipelines</h1><p>Describe the build, the tests and the release as a file.</p><section><h2>A pipeline is a file in the repository</h2><p>The pipeline definition lives beside the code, so it is reviewed, versioned and changed like anything else. A file called `pipeline.yaml` in `.github/workflows` describes what runs, when it runs and on what.</p><pre><code>name: build
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: &quot;3.12&quot;
+      - run: pytest</code></pre></section><section><h2>Choosing what triggers it</h2><p>The `on` block says what starts the run. A push to a branch, a pull request against a branch, a tag, a schedule, or a workflow being run by hand. Narrow triggers keep the runs down and the signal up.</p><pre><code>on:
+  push:
+    branches: [main]
+    tags: [&quot;v*&quot;]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: &quot;0 3 * * 1&quot;     # every Monday at 3am
+  workflow_dispatch:          # the button in the interface</code></pre></section><section><h2>Running against several versions</h2><p>A matrix runs the same job several times with different values, which is how one definition tests every supported version. The `include` list names the values and the job name is built from them.</p><pre><code>jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: [&quot;3.10&quot;, &quot;3.11&quot;, &quot;3.12&quot;]
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pytest</code></pre></section><section><h2>Caching the dependencies</h2><p>Installing the same dependencies on every run is the slowest part of most pipelines. A cache keyed on the lockfile makes the second run use the packages that are already on the machine.</p><pre><code>steps:
+  - uses: actions/checkout@v4
+  - uses: actions/cache@v4
+    with:
+      path: ~/.cache/pip
+      key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+      restore-keys: |
+        ${{ runner.os }}-pip-
+  - run: pip install -r requirements.txt</code></pre></section><section><h2>Keeping the build output</h2><p>A step that produces something worth keeping needs an upload step and an artifact name. The artifact then appears on the run, so a failed release can be inspected rather than rebuilt.</p><pre><code>steps:
+  - run: npm run build
+  - uses: actions/upload-artifact@v4
+    with:
+      name: site-${{ github.sha }}
+      path: dist/
+      retention-days: 7</code></pre></section><section><h2>Secrets and the environment</h2><p>A secret is stored by the repository and put into the environment of a run. It is never written into the definition, and it is masked in the logs so it cannot be read out of them.</p><pre><code>steps:
+  - run: python scripts/publish.py
+    env:
+      API_TOKEN: ${{ secrets.API_TOKEN }}
+      ENVIRONMENT: staging</code></pre></section><section><h2>Check your understanding</h2><p>Write a pipeline definition with a trigger, a matrix of two versions and a caching step, and say what an artifact is.</p></section><section><h2>Practice</h2><ul><li><a href="../../tooling.html?exercise=tooling-31-ci-workflow-file">Write a pipeline definition</a></li><li><a href="../../tooling.html?exercise=tooling-32-ci-trigger">Choose what triggers the run</a></li><li><a href="../../tooling.html?exercise=tooling-33-ci-matrix">Run against several versions</a></li><li><a href="../../tooling.html?exercise=tooling-34-ci-cache">Cache the dependencies</a></li><li><a href="../../tooling.html?exercise=tooling-35-ci-artifact">Keep the build output</a></li><li><a href="../../tooling.html?exercise=tooling-36-ci-lint">Check the style in the pipeline</a></li></ul></section><nav aria-label="Chapter navigation"><a href="bashtesting.html">Previous chapter</a><a href="../../exams/?track=tooling">Take practical exam</a></nav></main></body></html>

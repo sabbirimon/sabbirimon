@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Challenges · Freeform · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Code Lab</a></p><h1>Challenges · Freeform</h1><p>Put everything together on a page of your own design.</p><section><h2>These are freeform</h2><p>There is no single right answer. The checker looks for the elements and properties the challenge names, and leaves the rest of the design to you.</p><pre><code>&lt;!-- build the page however you like --&gt;</code></pre></section><section><h2>Look at the preview as you go</h2><p>The preview updates as you type. Use it to check that what you built is what you meant.</p><pre><code>&lt;!-- press Run to refresh it --&gt;</code></pre></section><section><h2>How the checker works</h2><p>The checker reads the HTML and the CSS you wrote and looks for the things the challenge names. It looks for the element by its tag, class or id, then for the property inside it. It does not care how you spell the layout or which colours you chose.</p><pre><code>&lt;!-- the challenge asks for a card with a title and a price --&gt;
+&lt;article class=&quot;card&quot;&gt;
+  &lt;h2&gt;Product name&lt;/h2&gt;
+  &lt;p class=&quot;price&quot;&gt;120&lt;/p&gt;
+&lt;/article&gt;
+
+/* the checker looks for .card, then h2 inside it,
+   then .price inside it */</code></pre></section><section><h2>Start with the structure</h2><p>Write the markup before the styling. Get the elements and the nesting right while it is still plain, then add the appearance. Changing the structure later is much harder once the CSS depends on it.</p><pre><code>&lt;!-- structure first --&gt;
+&lt;header&gt;
+  &lt;nav&gt;...&lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;section&gt;...&lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;...&lt;/footer&gt;
+
+&lt;!-- styling second --&gt;</code></pre></section><section><h2>Name your classes</h2><p>A class that says what the thing is beats a class that says what it looks like. `.price` survives a redesign; `.grey-box` becomes a lie the day the box turns blue.</p><pre><code>/* survives a redesign */
+.price { color: #111; font-weight: 600; }
+
+/* becomes a lie the day the colour changes */
+.dark-text { color: #111; font-weight: 600; }</code></pre></section><section><h2>The layout is a choice</h2><p>For a row of cards the usual answer is flexbox or grid. Grid when the columns should line up across several rows, flexbox when there is one row that should wrap.</p><pre><code>.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+/* or, for one wrapping row */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.cards &gt; * { flex: 1 1 16rem; }</code></pre></section><section><h2>Make it work on a phone</h2><p>Most of the reading happens on a phone. A fixed width is the mistake that breaks the page. Use relative units and let the layout respond.</p><pre><code>/* this overflows on a phone */
+.card { width: 900px; }
+
+/* this fits */
+.card { width: min(28rem, 100%); }</code></pre></section><section><h2>Spacing has a system</h2><p>Pick one scale and use it everywhere — a doubling scale is the easiest to keep consistent. Then every gap in the page is one of a handful of values instead of something invented each time.</p><pre><code>:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 2rem;
+}
+
+.card {
+  padding: var(--space-3);
+  gap: var(--space-2);
+}</code></pre></section><section><h2>Accessible by default</h2><p>Use the element that already means what you mean: a button for an action, a link for a place. Give every image an alt text. Label every form control. These are the checks the browser and screen readers rely on.</p><pre><code>&lt;a href=&quot;/about&quot;&gt;About us&lt;/a&gt;
+&lt;button type=&quot;button&quot;&gt;Save&lt;/button&gt;
+
+&lt;img src=&quot;cat.jpg&quot; alt=&quot;A cat asleep on a keyboard&quot;&gt;
+
+&lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+&lt;input id=&quot;email&quot; type=&quot;email&quot;&gt;</code></pre></section><section><h2>Check it in the console</h2><p>The browser console tells you about mistakes the page swallows. A red line there is the fastest way to find a typo in a selector or a missing brace.</p><pre><code>document.querySelector(&quot;.card&quot;)
+// null means the element was not found
+
+document.querySelectorAll(&quot;p&quot;).length
+// 0 means the selector matched nothing</code></pre></section><section><h2>Check it on a narrow screen</h2><p>Use the device toolbar in the browser developer tools, or just make the window narrow. The preview is usually not the only place the page will be seen.</p><pre><code>/* devtools: Ctrl+Shift+M  /  Cmd+Shift+M */</code></pre></section><section><h2>Read it back</h2><p>When you are done, read the page top to bottom as a reader would. The last problems are usually obvious in the markup and invisible while you are still building.</p><pre><code>&lt;!-- read it as a reader, not as an author --&gt;</code></pre></section><section><h2>Check your understanding</h2><p>The checker confirms the required elements and properties are present. Layout, colour and wording are yours to decide.</p></section><section><h2>Practice</h2><ul><li><a href="../../lab.html?exercise=cx-challenge-for-rent">Cx challenge for rent</a></li><li><a href="../../lab.html?exercise=cx-challenge-garage-sale">Cx challenge garage sale</a></li><li><a href="../../lab.html?exercise=cx-challenge-map-directions">Cx challenge map directions</a></li><li><a href="../../lab.html?exercise=cx-challenge-movie-review">Cx challenge movie preview</a></li><li><a href="../../lab.html?exercise=cx-challenge-packing-list">Cx challenge packing list</a></li><li><a href="../../lab.html?exercise=cx-challenge-ramen-restaurant">Cx challenge ramen restaurant</a></li><li><a href="../../lab.html?exercise=cx-challenge-bestie-fan-page">Cx challenge bestie fan page</a></li><li><a href="../../lab.html?exercise=cx-challenge-i-spy">👁️ i spy</a></li><li><a href="../../lab.html?exercise=cx-challenge-juliens-art-mart">Cx challenge juliens art mart</a></li><li><a href="../../lab.html?exercise=cx-challenge-messy-closet">Cx challenge messy closet</a></li><li><a href="../../lab.html?exercise=cx-challenge-metamorphosis">🦋 metamorphosis</a></li><li><a href="../../lab.html?exercise=cx-challenge-song-lyrics">Cx challenge song lyrics</a></li></ul></section><nav aria-label="Chapter navigation"><a href="javascript-error-handling.html">Previous chapter</a><a href="javascript-quiz.html">Next chapter</a></nav></main></body></html>

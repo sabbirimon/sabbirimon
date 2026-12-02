@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mobile · Layout and devices · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Mobile Lab</a></p><h1>Mobile · Layout and devices</h1><p>Make one screen work on a small phone, a big phone and a tablet.</p><section><h2>The safe area and the insets</h2><p>A screen has parts the app must not draw under: the notch, the status bar, the home indicator and, on a phone with a keyboard, the keyboard itself. The safe area is the rectangle left over once those are removed. Every toolkit has a way to ask for it, and using it is what stops a title hiding behind the clock.</p><pre><code>// SwiftUI
+.safeAreaPadding()
+
+// Flutter
+SafeArea(child: ...)
+
+// React Native
+SafeAreaView
+
+// Android
+ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets -&gt;
+  val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+  v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+  insets
+}</code></pre></section><section><h2>Points, pixels and density</h2><p>A phone screen is measured in physical pixels, but the layout is done in points, which are pixels divided by the screen density. A phone with a density of three has three pixels per point. The reason to care is that an image sized in points comes out sharp on one screen and blurry on another, and a font sized in points is legible on both.</p><pre><code>// Android: dp and sp, not px
+val padding = 16.dp        // density independent pixels
+val textSize = 14.sp       // scaled with the font size setting
+
+// iOS: points
+label.font = .systemFont(ofSize: 14)
+
+// React Native: density independent pixels by default
+const size = 16;</code></pre></section><section><h2>Breakpoints and the adaptable layout</h2><p>A phone screen is narrow, a tablet is wide, and a layout that assumes one of them looks wrong in the other. The answer is a breakpoint: below a width a list is one column, above it the list sits beside a detail pane. Every toolkit measures the screen and lets the layout change shape.</p><pre><code>// SwiftUI
+@Environment(\.horizontalSizeClass) private var sizeClass
+
+if sizeClass == .regular {
+    HStack { list; detail }
+} else {
+    NavigationStack { list }
+}
+
+// Flutter
+final width = MediaQuery.of(context).size.width;
+final columns = width &gt; 600 ? 2 : 1;
+
+// React Native
+const { width } = useWindowDimensions();</code></pre></section><section><h2>The keyboard and the scroll view</h2><p>When the keyboard appears it takes about a third of the screen, and a form whose field is behind the keyboard cannot be filled in. The fix is to scroll the focused field into view, and the framework needs to be told the keyboard is there.</p><pre><code>// SwiftUI
+ScrollView {
+  Form {
+    TextField(&quot;Name&quot;, text: $name)
+      .scrollDismissesKeyboard(.interactively)
+  }
+}
+
+// React Native
+&lt;KeyboardAvoidingView
+  behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+  style={{ flex: 1 }}
+&gt;
+  &lt;ScrollView keyboardShouldPersistTaps=&quot;handled&quot; /&gt;
+&lt;/KeyboardAvoidingView&gt;</code></pre></section><section><h2>Dark mode</h2><p>A phone follows the system appearance, and an app that only has a light palette looks broken at night. The right answer is not a second set of colours but a palette that has a value for each role in both appearances, so the same code works in both.</p><pre><code>// SwiftUI
+@Environment(\.colorScheme) private var scheme
+
+Color.primary
+Color(.systemBackground)
+
+// Flutter
+Theme.of(context).brightness == Brightness.dark
+ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue))
+
+// React Native
+const scheme = useColorScheme();
+const background = scheme === 'dark' ? '#101418' : '#ffffff';</code></pre></section><section><h2>Accessibility</h2><p>An app has to work for a reader who cannot see the screen well, cannot hear it, or uses it with one hand. The basics are a label on every control that has no visible text, a large enough tap target, and a font size that follows the reader's setting rather than being fixed. The tooling that checks this is on the device, not on a desktop.</p><pre><code>// SwiftUI
+Button(&quot;Add note&quot;) { }
+  .accessibilityLabel(&quot;Add a note&quot;)
+  .accessibilityHint(&quot;Opens an empty note&quot;)
+
+// Android
+Button(onClick = {}) {
+  Text(&quot;Add&quot;)
+}.contentDescription = &quot;Add a note&quot;
+
+// React Native
+&lt;Pressable accessibilityLabel=&quot;Open the note&quot;
+  accessibilityRole=&quot;button&quot;&gt;</code></pre></section><section><h2>Check your understanding</h2><p>Make a screen that uses the safe area, changes shape on a wide screen, and gives every control an accessibility label.</p></section><section><h2>Practice</h2><ul><li><a href="../../mobile.html?exercise=mobile-49-safe-area">Keep the content inside the safe area</a></li><li><a href="../../mobile.html?exercise=mobile-50-accessibility-label">Label every control for a screen reader</a></li></ul></section><nav aria-label="Chapter navigation"><a href="mobile-flutter-in-depth.html">Previous chapter</a><a href="mobile-data-and-the-network.html">Next chapter</a></nav></main></body></html>

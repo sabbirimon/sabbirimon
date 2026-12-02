@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kubernetes · Storage · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Kubernetes &amp; Containers Lab</a></p><h1>Kubernetes · Storage</h1><p>Give the workload the storage it needs, and keep it when the pod does not.</p><section><h2>The claim and the class</h2><p>A PersistentVolumeClaim is a request for storage: how much, how it may be accessed, and what kind of disk. The StorageClass is what the request resolves to — the provisioner that creates the volume and the parameters that describe it. The class decides whether the volume is fast and expensive or cheap and slow, and whether it is encrypted.</p><pre><code>apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: api-data
+spec:
+  accessModes: [&quot;ReadWriteOnce&quot;]
+  storageClassName: gp3
+  resources:
+    requests:
+      storage: 10Gi
+
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: gp3
+provisioner: ebs.csi.aws.com
+volumeBindingMode: WaitForFirstConsumer
+parameters:
+  type: gp3
+  encrypted: &quot;true&quot;</code></pre></section><section><h2>Why the binding waits</h2><p>A volume that is created before the pod is scheduled may land in a zone the pod cannot use. `WaitForFirstConsumer` delays the creation until the pod is placed, so the volume is created in the zone the pod is actually in. It is the default for good reason and it is worth leaving alone.</p><pre><code>volumeBindingMode: WaitForFirstConsumer
+
+# the alternative, Immediate, creates the volume first
+# and the pod then waits for a volume in its zone</code></pre></section><section><h2>The access mode</h2><p>`ReadWriteOnce` means one node may mount it read-write, `ReadOnlyMany` means many may mount it read-only, and `ReadWriteMany` means many may mount it read-write. The last of those is the expensive one and the one that most block storage does not support, which is why a shared filesystem needs a different product — an elastic filesystem, a network share, or a file store.</p><pre><code>ReadWriteOnce    one node, read and write    the default, and what a database wants
+ReadOnlyMany     many nodes, read only
+ReadWriteMany    many nodes, read and write    needs a network filesystem</code></pre></section><section><h2>The shared filesystem</h2><p>A network filesystem is mounted by many pods at once over the network rather than attached to a node. It is the right answer for shared configuration, for uploaded files that more than one pod serves, and for a directory that must look the same everywhere. It is the wrong answer for a database, because the latency is on every operation.</p><pre><code>volumes:
+  - name: shared
+    efs:
+      server: fs-12345678.efs.ap-south-1.amazonaws.com
+      path: /</code></pre></section><section><h2>The reclaim policy</h2><p>When a claim is deleted, the volume behind it is either deleted or kept. `Delete` removes it and the data with it. `Retain` keeps it and leaves it in a Released state, which is the setting for anything you might need back — and it is the setting that turns a mistaken `kubectl delete pvc` from a data loss event into a cleanup task.</p><pre><code>apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pv-legacy
+spec:
+  persistentVolumeReclaimPolicy: Retain
+  capacity:
+    storage: 5Gi
+  accessModes: [&quot;ReadWriteOnce&quot;]
+  storageClassName: gp3</code></pre></section><section><h2>The backup that captures the whole state</h2><p>A volume snapshot backs up one volume. A cluster backup backs up the whole state — the volumes, the secrets, the config maps and the namespaced resources — into an object store, so a whole namespace can be restored. The backup has to be tested by restoring it, and the restore has to work before the failure, not after it.</p><pre><code># take the backup
+velero backup create analytics-prod \
+  --include-namespaces production \
+  --ttl 720h
+
+# and restore it
+velero restore create analytics-prod \
+  --from-backup analytics-prod</code></pre></section><section><h2>Check your understanding</h2><p>Write the storage class and the claim that uses it, explain why the binding waits for the consumer, mount the shared filesystem in two pods, set the reclaim policy to Retain on the volume that holds the data you cannot recreate, and write the backup and restore commands.</p></section><section><h2>Practice</h2><ul><li><a href="../../kubernetes.html?exercise=k8s-32-pvc">Claim the volume</a></li><li><a href="../../kubernetes.html?exercise=k8s-33-storage-class">Define the storage class</a></li><li><a href="../../kubernetes.html?exercise=k8s-34-efs-static">Mount a shared filesystem</a></li><li><a href="../../kubernetes.html?exercise=k8s-35-backup-pvc">Back up the volume</a></li><li><a href="../../kubernetes.html?exercise=k8s-36-pv-reclaim">Decide what happens on delete</a></li></ul></section><nav aria-label="Chapter navigation"><a href="kubernetes-configuration.html">Previous chapter</a><a href="kubernetes-scheduling.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HTML · Semantic HTML · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Code Lab</a></p><h1>HTML · Semantic HTML</h1><p>Learn to use the element that says what the content means, not just what it looks like.</p><section><h2>Meaning is the whole point</h2><p>A search engine and a screen reader both read the markup, not the picture. The right element is the accessible one.</p><pre><code>&lt;!-- says nothing --&gt;
+&lt;div class=&quot;heading&quot;&gt;Title&lt;/div&gt;
+
+&lt;!-- says everything --&gt;
+&lt;h1&gt;Title&lt;/h1&gt;</code></pre></section><section><h2>Landmarks name the regions of a page</h2><p>header, nav, main, article, section, aside and footer tell a reader what kind of content they have reached.</p><pre><code>&lt;header&gt;…&lt;/header&gt;
+&lt;nav&gt;…&lt;/nav&gt;
+&lt;main&gt;
+  &lt;article&gt;…&lt;/article&gt;
+&lt;/main&gt;
+&lt;footer&gt;…&lt;/footer&gt;</code></pre></section><section><h2>One main per page</h2><p>A main holds the content unique to that page. There should be exactly one, because it is what a screen reader jumps to.</p><pre><code>&lt;main&gt;…&lt;/main&gt;</code></pre></section><section><h2>Figures and captions travel together</h2><p>A figure wraps an image with its caption, so the caption stays attached when the page is read aloud.</p><pre><code>&lt;figure&gt;
+  &lt;img src=&quot;chart.png&quot; alt=&quot;Sales by quarter&quot;&gt;
+  &lt;figcaption&gt;Sales by quarter&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre></section><section><h2>Check your understanding</h2><p>The checker looks for the landmark elements the exercise names and checks that they are used in a sensible order.</p></section><section><h2>Practice</h2><ul><li><a href="../../lab.html?exercise=cx-4-semantic-html-22-the-header">The header</a></li><li><a href="../../lab.html?exercise=cx-4-semantic-html-23-main-footer">Main &amp; footer</a></li><li><a href="../../lab.html?exercise=cx-4-semantic-html-24-blog-posts">Blog posts</a></li><li><a href="../../lab.html?exercise=cx-4-semantic-html-25-figures">Figures and their captions</a></li><li><a href="../../lab.html?exercise=cx-4-semantic-html-26-final-touches">Final touches</a></li></ul></section><nav aria-label="Chapter navigation"><a href="html-forms.html">Previous chapter</a><a href="html-tables-media.html">Next chapter</a></nav></main></body></html>

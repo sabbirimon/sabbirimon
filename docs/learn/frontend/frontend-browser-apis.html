@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Frontend · Browser APIs · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Frontend Lab</a></p><h1>Frontend · Browser APIs</h1><p>Use what the browser gives you, without a framework.</p><section><h2>The DOM</h2><p>The DOM is the tree the browser builds from your HTML, and the modern methods to change it are `querySelector`, `querySelectorAll`, `createElement`, `append` and `remove`. The old `getElementById` and `innerHTML` still work, but `innerHTML` with a value from a user is how a script injection bug gets in.</p><pre><code>const item = document.querySelector(&quot;.item&quot;);       // the first match
+const all = document.querySelectorAll(&quot;.item&quot;);           // a NodeList
+
+const el = document.createElement(&quot;li&quot;);
+el.textContent = &quot;New item&quot;;       // safe
+el.classList.add(&quot;is-ready&quot;);
+el.setAttribute(&quot;data-id&quot;, &quot;42&quot;);
+
+document.querySelector(&quot;#list&quot;).append(el);
+el.remove();</code></pre></section><section><h2>Storage</h2><p>There are two storages in the browser. `localStorage` keeps its data for the whole origin, permanently, and `sessionStorage` keeps it for the tab. Both hold strings only, both are synchronous, and neither is a good place for anything secret. A value read back is always a string, so it needs parsing.</p><pre><code>localStorage.setItem(&quot;theme&quot;, &quot;dark&quot;);
+const theme = localStorage.getItem(&quot;theme&quot;) || &quot;light&quot;;
+localStorage.removeItem(&quot;theme&quot;);
+
+// objects have to be encoded
+localStorage.setItem(&quot;user&quot;, JSON.stringify({ id: 1 }));
+const user = JSON.parse(localStorage.getItem(&quot;user&quot;));
+
+// the storage event fires in other tabs
+window.addEventListener(&quot;storage&quot;, (e) =&gt; {
+  if (e.key === &quot;theme&quot;) applyTheme(e.newValue);
+});</code></pre></section><section><h2>Fetch</h2><p>`fetch` asks the browser for a resource and gives a promise. The response arrives with the headers, and the body is read separately, as text, as JSON or as a blob. A fetch does not reject on a 404 or a 500, so the status has to be checked or the error is missed.</p><pre><code>async function loadTracks() {
+  try {
+    const res = await fetch(&quot;./api/tracks&quot;, {
+      headers: { &quot;Accept&quot;: &quot;application/json&quot; },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    console.error(&quot;load failed&quot;, err);
+    return [];
+  }
+}</code></pre></section><section><h2>The observers</h2><p>An observer watches for something and calls you when it happens. `IntersectionObserver` reports when an element scrolls into view, `MutationObserver` reports when the DOM changes, and `ResizeObserver` reports when an element changes size. They are much cheaper than polling with a timer, because the browser tells you when something happened.</p><pre><code>const observer = new IntersectionObserver((entries) =&gt; {
+  entries.forEach((entry) =&gt; {
+    if (entry.isIntersecting) {
+      entry.target.classList.add(&quot;is-visible&quot;);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll(&quot;.card&quot;).forEach(el =&gt; observer.observe(el));</code></pre></section><section><h2>The timing and the layout</h2><p>The `requestAnimationFrame` callback runs just before the next repaint, which is the right place to animate something. Reading a layout property such as `offsetHeight` forces the browser to calculate the layout, and doing that in a loop is slow, so the reads and the writes are kept apart. The `IntersectionObserver` is better than the old `scroll` event for the same reason.</p><pre><code>function animate(el) {
+  requestAnimationFrame(() =&gt; {
+    el.style.transform = &quot;translateY(0)&quot;;
+  });
+}
+
+// read first, then write
+const height = el.offsetHeight;   // forces a layout
+e el.style.height = height + &quot;px&quot;;   // then change it</code></pre></section><section><h2>The events and the clipboard</h2><p>The `EventTarget` interface is the base of everything that raises events, and `addEventListener` with an options object can listen once, or listen during the capture phase. The clipboard API is permission based, and the permission has to be asked for inside a user gesture. The `navigator` object tells you about the connection and the device.</p><pre><code>el.addEventListener(&quot;click&quot;, handler, { once: true });
+el.addEventListener(&quot;click&quot;, handler, { passive: true });   // no preventDefault
+
+await navigator.clipboard.writeText(text);
+
+navigator.onLine            true or false
+window.addEventListener(&quot;online&quot;, () =&gt; showBanner(&quot;Back online&quot;));
+navigator.hardwareConcurrency   the number of CPU cores</code></pre></section><section><h2>Check your understanding</h2><p>Write a fetch that checks the status and handles the failure, say what localStorage can and cannot hold, and name two observers.</p></section><section><h2>Practice</h2><ul><li><a href="../../frontend.html?exercise=frontend-17-fetch-request">Fetch data from the network</a></li><li><a href="../../frontend.html?exercise=frontend-18-local-storage">Keep a value in local storage</a></li><li><a href="../../frontend.html?exercise=frontend-19-session-storage">Use session storage</a></li><li><a href="../../frontend.html?exercise=frontend-20-intersection-observer">Watch an element with the observer</a></li><li><a href="../../frontend.html?exercise=frontend-21-canvas-draw">Draw on a canvas</a></li><li><a href="../../frontend.html?exercise=frontend-22-geolocation">Ask where the user is</a></li><li><a href="../../frontend.html?exercise=frontend-23-history-api">Change the address without a page load</a></li><li><a href="../../frontend.html?exercise=frontend-24-service-worker">Register a service worker</a></li><li><a href="../../frontend.html?exercise=frontend-25-web-components">Write a custom element</a></li><li><a href="../../frontend.html?exercise=frontend-26-dom-query">Find an element in the page</a></li><li><a href="../../frontend.html?exercise=frontend-27-dom-create">Build an element in the page</a></li><li><a href="../../frontend.html?exercise=frontend-28-dom-events">Listen for an event</a></li></ul></section><nav aria-label="Chapter navigation"><a href="frontend-jquery.html">Previous chapter</a><a href="frontend-build-tools.html">Next chapter</a></nav></main></body></html>

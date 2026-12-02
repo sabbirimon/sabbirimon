@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C++ · Basics · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">C &amp; C++ Lab</a></p><h1>C++ · Basics</h1><p>Use the parts of C++ that take the ceremony out of C.</p><section><h2>A namespace keeps your names apart</h2><p>C++ has a huge library and putting everything in the global namespace would cause collisions. A namespace groups names, and `std` is the one the standard library lives in.</p><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+namespace notes {
+    const int MAX = 100;
+}
+
+int main() {
+    std::string title = &quot;Classes&quot;;
+    std::cout &lt;&lt; title &lt;&lt; &quot; &quot; &lt;&lt; notes::MAX &lt;&lt; &quot;\n&quot;;
+    return 0;
+}</code></pre></section><section><h2>std::string holds text</h2><p>A C++ string owns its characters and grows when you add to it, so there is no buffer size to get wrong. It is the reason most C++ code never touches a char array again.</p><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::string title = &quot;Classes&quot;;
+    title += &quot; and Lists&quot;;
+
+    std::cout &lt;&lt; title &lt;&lt; &quot;\n&quot;;
+    std::cout &lt;&lt; title.size() &lt;&lt; &quot;\n&quot;;
+    std::cout &lt;&lt; title.substr(0, 7) &lt;&lt; &quot;\n&quot;;
+    std::cout &lt;&lt; (title.find(&quot;Lists&quot;) != std::string::npos) &lt;&lt; &quot;\n&quot;;
+    return 0;
+}</code></pre></section><section><h2>cout writes to the screen</h2><p>The output streams are chained: `std::cout` takes what you give it and passes it along. An endl writes a newline and flushes the stream, which is slow, so a &quot;\n&quot; is usually better.</p><pre><code>#include &lt;iostream&gt;
+
+int main() {
+    int score = 42;
+    double price = 19.99;
+
+    std::cout &lt;&lt; &quot;score: &quot; &lt;&lt; score
+              &lt;&lt; &quot;, price: &quot; &lt;&lt; price
+              &lt;&lt; &quot;\n&quot;;
+
+    std::cerr &lt;&lt; &quot;something went wrong\n&quot;;   // for errors
+    return 0;
+}</code></pre></section><section><h2>A class bundles data and behaviour</h2><p>A C++ class holds data privately by default and gives it a public face through methods. A constructor sets it up and a destructor tidies up, and the compiler calls them for you.</p><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+class Topic {
+public:
+    explicit Topic(std::string title) : title_(std::move(title)) {}
+
+    const std::string&amp; title() const { return title_; }
+    void add_exercise() { exercises_++; }
+    int exercises() const { return exercises_; }
+
+private:
+    std::string title_;
+    int exercises_ = 0;
+};
+
+int main() {
+    Topic java(&quot;Classes&quot;);
+    java.add_exercise();
+    std::cout &lt;&lt; java.title() &lt;&lt; &quot; &quot; &lt;&lt; java.exercises() &lt;&lt; &quot;\n&quot;;
+    return 0;
+}</code></pre></section><section><h2>std::vector is the list you will use</h2><p>A vector is a list that grows, and it knows its own length. It is checked when you read it, and `at` throws when the index is wrong while `[]` does not.</p><pre><code>#include &lt;iostream&gt;
+#include &lt;vector&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::vector&lt;std::string&gt; topics;
+    topics.push_back(&quot;Classes&quot;);
+    topics.push_back(&quot;Lists&quot;);
+
+    for (const auto&amp; topic : topics) {
+        std::cout &lt;&lt; topic &lt;&lt; &quot;\n&quot;;
+    }
+
+    std::cout &lt;&lt; topics.size() &lt;&lt; &quot;\n&quot;;
+    try {
+        std::cout &lt;&lt; topics.at(9) &lt;&lt; &quot;\n&quot;;
+    } catch (const std::out_of_range&amp; error) {
+        std::cout &lt;&lt; &quot;no such topic\n&quot;;
+    }
+    return 0;
+}</code></pre></section><section><h2>Check your understanding</h2><p>Write a class with a constructor and a private field, put a vector of strings on the screen, and say what a namespace is for.</p></section><section><h2>Practice</h2><ul><li><a href="../../c.html?exercise=c-33-namespace">Give your code its own name</a></li><li><a href="../../c.html?exercise=c-34-std-string">Hold text in a value</a></li><li><a href="../../c.html?exercise=c-35-cout">Write to the output</a></li><li><a href="../../c.html?exercise=c-36-class-vector">Bundle data and items together</a></li></ul></section><nav aria-label="Chapter navigation"><a href="c-memory.html">Previous chapter</a><a href="../../exams/?track=c">Take practical exam</a></nav></main></body></html>

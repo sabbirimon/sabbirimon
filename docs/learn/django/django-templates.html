@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Django · Templates · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Django Lab</a></p><h1>Django · Templates</h1><p>Write the page, and keep it out of the view.</p><section><h2>The template language</h2><p>A template is HTML with three kinds of tag: `{{ }}` puts a value in, `{% %}` does something, and `{##  ##}` is a comment. The values come from the context dictionary the view passed, and anything not in it renders as an empty string rather than breaking the page.</p><pre><code>&lt;h1&gt;{{ product.name }}&lt;/h1&gt;
+&lt;p&gt;{{ product.price }} BDT&lt;/p&gt;
+{% if product.in_stock %}&lt;span&gt;In stock&lt;/span&gt;{% endif %}
+
+{# this comment does not reach the browser #}</code></pre></section><section><h2>The filter syntax</h2><p>A filter is a pipe. It takes the value on the left and changes it: `upper`, `lower`, `title`, `capfirst`, `date`, `time`, `length`, `truncatechars`, `linebreaks`, `default` and `yesno`. They chain, so `{{ text|lower|truncatechars:30 }}` does both.</p><pre><code>{{ name|upper }}
+{{ created|date:&quot;j M Y&quot; }}
+{{ bio|truncatechars:140 }}
+{{ summary|default:&quot;Nothing here yet&quot; }}
+{{ is_live|yesno:&quot;Live,Not live&quot; }}
+{{ items|length }}</code></pre></section><section><h2>Loops</h2><p>The `for` tag walks a list and `{% empty %}` covers the case where there is nothing in it. Inside the loop, `forloop.counter` counts from one, `forloop.counter0` from zero, and `forloop.first` and `forloop.last` mark the ends.</p><pre><code>{% for product in products %}
+  &lt;li&gt;{{ forloop.counter }}. {{ product.name }}&lt;/li&gt;
+  {% empty %}
+  &lt;li&gt;No products yet.&lt;/li&gt;
+{% endfor %}
+
+{% for product in products %}
+  {% if forloop.first %}class=&quot;first&quot;{% endif %}
+{% endfor %}</code></pre></section><section><h2>Inheritance</h2><p>A child template extends a base one and fills in the blocks the base defines. The base holds the layout and the blocks; the child holds the content. The `{{ block }}` tag in the base can have default content that the child overrides.</p><pre><code>&lt;!-- base.html --}
+&lt;html&gt;
+  &lt;head&gt;&lt;title&gt;{% block title %}IMON{% endblock %}&lt;/title&gt;&lt;/head&gt;
+  &lt;body&gt;
+    {% block content %}Nothing here yet.{% endblock %}
+  &lt;/body&gt;
+&lt;/html&gt;
+
+&lt;!-- product_list.html --}
+{% extends &quot;shop/base.html&quot; %}
+{% block title %}Products{% endblock %}
+{% block content %}
+  &lt;h1&gt;Products&lt;/h1&gt;
+{% endblock %}</code></pre></section><section><h2>Including and the humanising filters</h2><p>The `include` tag brings in another template, which is how a small piece of markup is shared without inheritance. `{% url %}` builds a URL from a named route and `{% static %}` builds the path of a static file. Both are better than writing the path by hand, because a change to the URL pattern is then picked up automatically.</p><pre><code>{% include &quot;shop/_product_row.html&quot; with product=product %}
+
+&lt;a href=&quot;{% url 'shop:product_detail' pk=product.pk %}&quot;&gt;Detail&lt;/a&gt;
+&lt;img src=&quot;{% static 'img/logo.svg' %}&quot; alt=&quot;IMON&quot;&gt;
+
+{# humanise a value for the reader #}
+{{ product.created|date:&quot;j M Y&quot; }}
+{{ product.price|floatformat:0 }}</code></pre></section><section><h2>The tags you will need</h2><p>The `if` tag compares with `==`, `!=`, `&lt;`, `&gt;`, `{% if x and y %}`, `{% if not x %}` and `{% if x is None %}`. `{% with %}` gives a value a name for a block, `{% cycle %}` alternates between values, and `{% now %}` puts the current time in the page.</p><pre><code>{% if user.is_authenticated and product.in_stock %}
+  &lt;button&gt;Buy&lt;/button&gt;
+{% elif product.stock &lt; 5 %}
+  &lt;p&gt;Only {{ product.stock }} left&lt;/p&gt;
+{% endif %}
+
+{% with total=product.price|add:cart.total %}
+  &lt;p&gt;Total: {{ total }}&lt;/p&gt;
+{% endwith %}</code></pre></section><section><h2>Check your understanding</h2><p>Write a child template that extends a base one and fills in a block, and say what the pipe character does in a template.</p></section><section><h2>Practice</h2><ul><li><a href="../../django.html?exercise=django-29-loop-over-a-list">Loop over a list</a></li><li><a href="../../django.html?exercise=django-30-inherit-a-base-template">Inherit a base template</a></li></ul></section><nav aria-label="Chapter navigation"><a href="django-views.html">Previous chapter</a><a href="django-urls.html">Next chapter</a></nav></main></body></html>

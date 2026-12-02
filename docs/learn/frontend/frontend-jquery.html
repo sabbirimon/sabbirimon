@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Frontend · jQuery · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Frontend Lab</a></p><h1>Frontend · jQuery</h1><p>Use the library that older code is written with, and read it well.</p><section><h2>Why it is still here</h2><p>jQuery was the reason the DOM was usable from JavaScript, and a very large amount of the code on the internet is written with it. You will meet it in old projects and in plugins that have not been rewritten. It is still worth knowing, and it is not worth choosing for new work.</p><pre><code>&lt;script src=&quot;https://code.jquery.com/jquery-3.7.1.min.js&quot;&gt;&lt;/script&gt;
+
+// the shorthand
+jQuery(function ($) {
+  // the DOM is ready here, and $ is jQuery
+  $(&quot;.button&quot;).on(&quot;click&quot;, function () {
+    console.log($(this).text());
+  });
+});</code></pre></section><section><h2>The selectors</h2><p>The selector syntax is the CSS one, with a few extensions. `$(&quot;#id&quot;)` finds by id, `$(&quot;.class&quot;)` by class and `$(&quot;tag&quot;)` by tag. There are also the jQuery-only ones: `:first`, `:last`, `:even`, `:odd`, `:eq(n)` and `:contains(&quot;text&quot;)`.</p><pre><code>$(&quot;p&quot;)            every paragraph
+$(&quot;#main&quot;)         the element with that id
+$(&quot;.item&quot;)        every element with that class
+$(&quot;a[href^='http']&quot;)   links that start with http
+$(&quot;li:first&quot;)      the first list item
+$(&quot;li:contains('Go')&quot;)   items holding that text
+$(&quot;input[type=text]&quot;)     by attribute</code></pre></section><section><h2>The chaining</h2><p>Most methods return the jQuery object, so the calls can be chained. `each` walks the elements, `filter` keeps the ones that match and `find` searches inside each one. The methods called on a set apply to every element in it.</p><pre><code>$(&quot;.card&quot;)
+  .addClass(&quot;is-ready&quot;)
+  .find(&quot;.title&quot;)
+  .text(&quot;Ready&quot;);
+
+$(&quot;.item&quot;).each(function (index) {
+  console.log(index, $(this).attr(&quot;data-id&quot;));
+});
+
+$(&quot;li&quot;).filter(function () { return $(this).text() === &quot;Go&quot;; });</code></pre></section><section><h2>Events</h2><p>The event methods are `on`, `off`, `one` and `trigger`. The handler receives the event and `this` is the element the handler was bound to, which is why jQuery code uses `$(this)` so often. Delegation is the useful pattern: bind on the parent and it works for the children that are added later.</p><pre><code>$(&quot;.list&quot;).on(&quot;click&quot;, &quot;.row&quot;, function () {
+  const id = $(this).data(&quot;id&quot;);
+  select(id);
+});
+
+// .one runs only the first time
+$(&quot;.modal&quot;).one(&quot;show&quot;, function () { loadContent(); });
+
+// trigger a handler by hand
+$(&quot;#form&quot;).trigger(&quot;submit&quot;);</code></pre></section><section><h2>The DOM manipulation</h2><p>The manipulation methods are `append`, `prepend`, `after`, `before`, `remove`, `empty` and `html`. `text` sets and reads the text, and `html` sets and reads the markup, which is the difference that matters: setting `html` with a value that came from a user is how a cross-site scripting bug happens.</p><pre><code>$(&quot;#list&quot;).append(&quot;&lt;li&gt;New&lt;/li&gt;&quot;);
+$(&quot;#list&quot;).prepend(&quot;&lt;li&gt;First&lt;/li&gt;&quot;);
+$(&quot;.row&quot;).remove();
+$(&quot;#list&quot;).empty();
+
+$(&quot;#title&quot;).text(userName);        // safe: the text is escaped
+$(&quot;#bio&quot;).html(userBio);          // not safe: the markup is parsed
+
+// to set markup you have built yourself:
+$(&quot;#list&quot;).append($(&quot;&lt;li&gt;&quot;).text(&quot;New&quot;));</code></pre></section><section><h2>AJAX and the promise</h2><p>The AJAX methods are `$.get`, `$.post`, `$.getJSON` and the general `$.ajax`. Each returns a promise, so the results can be chained with `then` and `done` and the errors caught with `fail`. The modern equivalent is `fetch`, which is built into the browser.</p><pre><code>$.getJSON(&quot;./api/tracks&quot;)
+  .done(function (data) {
+    render(data);
+  })
+  .fail(function (xhr, status, error) {
+    showError(error);
+  });
+
+$.ajax({
+  url: &quot;./api/save&quot;,
+  method: &quot;POST&quot;,
+  data: { title: &quot;Go&quot; },
+  dataType: &quot;json&quot;
+});
+
+// the modern equivalent:
+fetch(&quot;./api/tracks&quot;).then(r =&gt; r.json()).then(render);</code></pre></section><section><h2>Check your understanding</h2><p>Write a delegated click handler with jQuery, say the difference between text and html and why it matters, and name the jQuery equivalent of fetch.</p></section><section><h2>Practice</h2><ul><li><a href="../../frontend.html?exercise=frontend-13-jquery-select">Find an element with jQuery</a></li><li><a href="../../frontend.html?exercise=frontend-14-jquery-event">Handle a click with jQuery</a></li><li><a href="../../frontend.html?exercise=frontend-15-jquery-ajax">Make a request with jQuery</a></li><li><a href="../../frontend.html?exercise=frontend-16-jquery-dom">Change the page with jQuery</a></li></ul></section><nav aria-label="Chapter navigation"><a href="frontend-tailwind.html">Previous chapter</a><a href="frontend-browser-apis.html">Next chapter</a></nav></main></body></html>

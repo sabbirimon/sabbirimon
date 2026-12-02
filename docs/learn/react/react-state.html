@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>React · State · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">React Lab</a></p><h1>React · State</h1><p>Hold data that changes, and understand exactly what a render is.</p><section><h2>State is not a variable</h2><p>A component re-renders when its state changes, but a plain variable is invisible to React: change it and nothing happens on the screen. State is a special value with a setter, and React knows to look at it after every event handler. That is the whole difference.</p><pre><code>let count = 0;
+count = count + 1;   // the screen does not change
+
+const [count, setCount] = useState(0);
+setCount(count + 1);   // React re-renders</code></pre></section><section><h2>The setter takes the next value, not a mutation</h2><p>State is replaced, never edited. `setCount(count + 1)` works because you computed the next value. The functional form, `setCount(c =&gt; c + 1)`, is better when the next value depends on the current one, because it always receives the freshest value.</p><pre><code>setCount(count + 1);        // uses the count from this render
+setCount(c =&gt; c + 1);        // uses the latest count
+
+// two updates in one handler, both applied:
+setCount(c =&gt; c + 1);
+setCount(c =&gt; c + 1);        // count goes up by two</code></pre></section><section><h2>State is a snapshot</h2><p>A state value does not change inside the handler that set it. The variable holds the value from the render the handler was created in, which is why reading it later in the same handler gives the old number. If you need the new value now, compute it yourself.</p><pre><code>function handle() {
+  setCount(count + 1);
+  console.log(count);   // still the old number
+  console.log(count + 1);   // the new one, computed by hand
+}</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DWeBwQNPhEOE">React rendering and the lifecycle</a></p></section><section><h2>What counts as the same state</h2><p>React compares the previous state with the next one using Object.is, which means an object is only the same if it is the same reference. So an object that should not change must be given a new identity, and an object that should not change must be given the same one back.</p><pre><code>setUser({ ...user, name: &quot;New&quot; });   // new reference, re-renders
+setUser(user);                  // same reference, no re-render
+setCount(count);                 // same value, no re-render</code></pre></section><section><h2>Lifting state up</h2><p>When two components need the same value, the state belongs in their closest common parent, and the parent passes it down as props. Lifting it up is almost always the right first move, because it makes the data flow in one direction and visible.</p><pre><code>function Panel() {
+  const [open, setOpen] = useState(false);
+  return (
+    &lt;&gt;
+      &lt;Toggle open={open} onToggle={() =&gt; setOpen(!open)} /&gt;
+      &lt;Body open={open} /&gt;
+    &lt;/&gt;
+  );
+}</code></pre></section><section><h2>One state, or several</h2><p>Two pieces of state that always change together should be one state object. Two that change independently should be two states. A common mistake is a single object where every update has to spread the old one, and a second is keeping two states that must never disagree.</p><pre><code>// independent: two states
+const [open, setOpen] = useState(false);
+const [count, setCount] = useState(0);
+
+// related: one object
+const [form, setForm] = useState({ name: &quot;&quot;, email: &quot;&quot; });
+setForm(f =&gt; ({ ...f, name: &quot;Sabbir&quot; }));</code></pre></section><section><h2>Check your understanding</h2><p>Explain why a plain variable does not re-render, say what the functional setter form is for, and describe how state is compared.</p></section><section><h2>Practice</h2><ul><li><a href="../../react.html?exercise=react-07-hold-a-value-in-state">Hold a value in useState</a></li><li><a href="../../react.html?exercise=react-08-update-state-from-the-old-value">Update state from the old value</a></li><li><a href="../../react.html?exercise=react-09-hold-two-values-in-state">Hold two values in useState</a></li><li><a href="../../react.html?exercise=react-10-change-one-field-of-an-object">Change one field of an object</a></li><li><a href="../../react.html?exercise=react-11-toggle-a-boolean-in-state">Toggle a boolean in state</a></li></ul></section><nav aria-label="Chapter navigation"><a href="react-props.html">Previous chapter</a><a href="react-events.html">Next chapter</a></nav></main></body></html>

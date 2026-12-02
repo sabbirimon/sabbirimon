@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloudflare · Configuration · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cloudflare Lab</a></p><h1>Cloudflare · Configuration</h1><p>Write the configuration that says what the Worker is and what it is allowed to touch.</p><section><h2>The config file is the source of truth</h2><p>Wrangler reads `wrangler.jsonc`, `wrangler.json` or `wrangler.toml`, and all three have been supported since Wrangler 3.91.0. Cloudflare recommends the JSON form for new projects and some newer features need it. The `$schema` key points at the schema in node_modules, which gives the editor autocomplete and catches a typo before you deploy.</p><pre><code>{
+  &quot;$schema&quot;: &quot;./node_modules/wrangler/config-schema.json&quot;,
+  &quot;name&quot;: &quot;imon-api&quot;,
+  &quot;main&quot;: &quot;src/index.js&quot;,
+  &quot;compatibility_date&quot;: &quot;2026-11-28&quot;
+}</code></pre></section><section><h2>The compatibility date decides the runtime</h2><p>The compatibility date is required, and it is the single most important line in the file. It pins the runtime behaviour, so a Worker that worked last month works the same way this month unless you move the date on purpose. Compatibility flags opt you into behaviour that is not yet on by default, and `nodejs_compat` is the one that brings in the Node API subset.</p><pre><code>{
+  &quot;compatibility_date&quot;: &quot;2026-11-28&quot;,
+  &quot;compatibility_flags&quot;: [&quot;nodejs_compat&quot;]
+}
+
+// The date is a gate. Move it and the runtime changes
+// under you, which is why it belongs in the file and
+// in the commit that changes it.</code></pre></section><section><h2>Vars, secrets and the rule about names</h2><p>Plaintext values go under `vars` and are visible to anyone who can read the config. Secrets are set with `wrangler secret put` and are hidden afterwards. Both are read the same way at run time, through `env.NAME`. Two rules catch people out: a var and a secret cannot share a name in one version, and the `secrets` array declares what must be present, so a deploy is rejected if one is missing rather than failing at the first request.</p><pre><code>{
+  &quot;vars&quot;: { &quot;ENVIRONMENT&quot;: &quot;production&quot; },
+  &quot;secrets&quot;: [&quot;API_TOKEN&quot;]
+}
+
+// At run time they are the same thing:
+const token = env.API_TOKEN;
+
+// To change a secret, set it again under a new name
+// and swap the code over, because the old name is taken.</code></pre></section><section><h2>Local values live in .dev.vars</h2><p>Locally, Wrangler reads its values from `.dev.vars` next to the config file, or from `.env`. Use one or the other, not both. The file holds real secrets, so it must be ignored by git. `.dev.vars.&lt;environment-name&gt;` gives a different set of values per named environment.</p><pre><code># .dev.vars  (never commit this)
+API_TOKEN=&quot;local-test-value&quot;
+
+# .gitignore
+.dev.vars
+.dev.vars.*
+!.dev.vars.example</code></pre></section><section><h2>Named environments are not inherited</h2><p>A named environment is a block under `env` in the config, and it has its own name and its own bindings. The important rule is that the bindings are not inherited from the top level: `kv_namespaces`, `r2_buckets`, `d1_databases`, `durable_objects`, `queues`, `vars` and `secrets` all have to be declared again inside each environment. That is deliberate, because it stops a staging environment from quietly using the production database.</p><pre><code>{
+  &quot;name&quot;: &quot;imon-api&quot;,
+  &quot;d1_databases&quot;: [
+    { &quot;binding&quot;: &quot;DB&quot;, &quot;database_name&quot;: &quot;shop&quot;, &quot;database_id&quot;: &quot;...&quot; }
+  ],
+  &quot;env&quot;: {
+    &quot;staging&quot;: {
+      &quot;name&quot;: &quot;imon-api-staging&quot;,
+      &quot;vars&quot;: { &quot;ENVIRONMENT&quot;: &quot;staging&quot; },
+      &quot;d1_databases&quot;: [
+        { &quot;binding&quot;: &quot;DB&quot;, &quot;database_name&quot;: &quot;shop-staging&quot;, &quot;database_id&quot;: &quot;...&quot; }
+      ]
+    }
+  }
+}</code></pre></section><section><h2>Serving assets from the Worker</h2><p>The `assets` binding points at a folder of static files and the Worker can serve them itself. The default is that a request matching an asset is served without running the Worker at all, which is the fast path you want for a site. `run_worker_first` flips that for the paths you need to see, and `not_found_handling` decides what happens to a path that matches nothing: the same file for every path for a single page app, or a 404 page.</p><pre><code>{
+  &quot;assets&quot;: {
+    &quot;directory&quot;: &quot;./dist&quot;,
+    &quot;binding&quot;: &quot;ASSETS&quot;,
+    &quot;not_found_handling&quot;: &quot;single-page-application&quot;,
+    &quot;run_worker_first&quot;: [&quot;/api/*&quot;, &quot;!/api/docs/*&quot;]
+  }
+}</code></pre></section><section><h2>Naming</h2><p>The Worker name may hold letters, numbers and dashes and may not start or end with a dash. For a hostname on workers.dev it must be 63 characters or fewer. The name becomes part of the address, so `imon-api` gives you `imon-api.&lt;account&gt;.workers.dev`, and the name is also what the route points at.</p><pre><code>&quot;name&quot;: &quot;imon-api&quot;
+
+// -&gt; imon-api.&lt;account-subdomain&gt;.workers.dev</code></pre></section><section><h2>Check your understanding</h2><p>Write a config for a Worker called `imon-api` with a compatibility date of 2026-11-28, a plaintext var called ENVIRONMENT and a required secret called API_TOKEN. Say why the bindings are repeated inside a named environment.</p></section><section><h2>Practice</h2><ul><li><a href="../../cloudflare.html?exercise=cf-15-wrangler-config">Write the Wrangler config</a></li><li><a href="../../cloudflare.html?exercise=cf-16-compatibility-date">Pin the compatibility date</a></li><li><a href="../../cloudflare.html?exercise=cf-17-vars-and-secrets">Separate the vars from the secrets</a></li><li><a href="../../cloudflare.html?exercise=cf-18-assets-binding">Serve static assets from the Worker</a></li><li><a href="../../cloudflare.html?exercise=cf-19-run-worker-first">Run the Worker before the assets</a></li><li><a href="../../cloudflare.html?exercise=cf-20-environments">Declare a named environment</a></li><li><a href="../../cloudflare.html?exercise=cf-21-dev-vars">Keep the local secrets out of git</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloudflare-workers.html">Previous chapter</a><a href="cloudflare-wrangler.html">Next chapter</a></nav></main></body></html>

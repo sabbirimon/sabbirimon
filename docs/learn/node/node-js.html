@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Node.js · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Node.js Lab</a></p><h1>Node.js</h1><p>Understand the runtime, write a server and handle a request from end to end.</p><section><h2>What Node actually is</h2><p>Node is the V8 JavaScript engine with a set of server-side APIs bolted on: the file system, the network, the crypto, the child processes. Your JavaScript runs the same way it does in the browser, with one big difference: there is no DOM, and there is a whole event loop underneath.</p><pre><code>const fs = require(&quot;node:fs&quot;);
+const os = require(&quot;node:os&quot;);
+
+console.log(process.version);          // v22.11.0
+console.log(process.platform);        // linux
+console.log(os.cpus().length);         // 8
+console.log(__dirname);               // the folder of this file
+console.log(__filename);</code></pre></section><section><h2>The event loop</h2><p>JavaScript runs on one thread, so a long calculation blocks everything else. Node gets around this with the event loop and the asynchronous APIs: a request comes in, the handler starts a read, and when the read finishes the callback runs. While it waits, the loop is free to handle the next request.</p><pre><code>const fs = require(&quot;node:fs&quot;);
+
+// the callback runs when the read is done, and the loop keeps working
+fs.readFile(&quot;data.json&quot;, &quot;utf8&quot;, (err, text) =&gt; {
+  console.log(text.length);
+});
+
+// the blocking version does the same thing but stops the whole loop
+const text = fs.readFileSync(&quot;data.json&quot;, &quot;utf8&quot;);</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DeiC58R16hb8">JavaScript visualized: event loop, web APIs and the task queues</a></p></section><section><h2>The modules</h2><p>Node uses the CommonJS module system by default: `require` loads a module and returns its exports, and `module.exports` is what it hands back. The modern system is ES modules, with `import` and `export`, which needs the file extension `.mjs` or the `type` field in the package.json. Both work, and you can mix them with care.</p><pre><code>// CommonJS
+const express = require(&quot;express&quot;);
+module.exports = { start };
+
+// ES modules
+import express from &quot;express&quot;;
+export function start() {}
+
+// package.json to turn on ES modules:
+{ &quot;type&quot;: &quot;module&quot; }</code></pre></section><section><h2>The HTTP server</h2><p>The `http` module makes a server in a few lines. The request handler is a function that gets the request and the response, and it has to end the response: by writing a body, by sending a file or by calling `end`. Nothing happens until you do.</p><pre><code>const http = require(&quot;node:http&quot;);
+
+const server = http.createServer((req, res) =&gt; {
+  if (req.url === &quot;/health&quot;) {
+    res.writeHead(200, { &quot;Content-Type&quot;: &quot;application/json&quot; });
+    res.end(JSON.stringify({ ok: true }));
+    return;
+  }
+
+  res.writeHead(404, { &quot;Content-Type&quot;: &quot;text/plain&quot; });
+  res.end(&quot;Not found&quot;);
+});
+
+server.listen(3000, () =&gt; console.log(&quot;on http://localhost:3000&quot;));</code></pre></section><section><h2>The request and the response</h2><p>The request carries the method, the URL, the headers and the body. The response carries the status code, the headers and the body. Reading the body is asynchronous and has to be finished before you can act on it, so it is written as a stream of chunks.</p><pre><code>const http = require(&quot;node:http&quot;);
+
+http.createServer(async (req, res) =&gt; {
+  const chunks = [];
+  for await (const chunk of req) chunks.push(chunk);
+  const body = Buffer.concat(chunks).toString(&quot;utf8&quot;);
+
+  console.log(req.method, req.url, req.headers[&quot;content-type&quot;]);
+
+  res.writeHead(201, { &quot;Content-Type&quot;: &quot;application/json&quot; });
+  res.end(JSON.stringify({ received: body.length }));
+}).listen(3000);</code></pre></section><section><h2>The environment and the errors</h2><p>The environment variables are in `process.env`, and they are how a deployment gives the program its configuration. An unhandled error crashes the process, so the handler is wrapped in a try and catch, and the server is told to keep running.</p><pre><code>const PORT = process.env.PORT || 3000;
+
+process.on(&quot;uncaughtException&quot;, (err) =&gt; {
+  console.error(&quot;uncaught:&quot;, err);
+});
+
+process.on(&quot;unhandledRejection&quot;, (err) =&gt; {
+  console.error(&quot;unhandled rejection:&quot;, err);
+});
+
+try {
+  await risky();
+} catch (err) {
+  console.error(&quot;failed:&quot;, err.message);
+  process.exitCode = 1;
+}</code></pre></section><section><h2>Check your understanding</h2><p>Write a server that answers one route with JSON and another with a 404, explain what the event loop is doing while a file is being read, and say where the configuration comes from.</p></section><section><h2>Practice</h2><ul><li><a href="../../node.html?exercise=node-001-nginx-layer-4-load-balancing-on-node-js-">Nginx layer load balancing on Node JavaScript</a></li><li><a href="../../node.html?exercise=node-002-nginx-layer-4-load-balancing-on-node-js-">Nginx layer load balancing on Node JavaScript (Part 2)</a></li><li><a href="../../node.html?exercise=node-066-nginx-layer-4-load-balancing-on-nodejs-m">Nginx layer load balancing on Node.js m</a></li><li><a href="../../node.html?exercise=node-142-auto-deploy-node-js-app-on-aws-ec2-with-">Auto deploy Node JavaScript app on AWS EC2 with</a></li><li><a href="../../node.html?exercise=node-143-tracing-a-nodejs-redis-mysql-app-with-op">Tracing a Node.js Redis MySQL app with OpenTelemetry</a></li><li><a href="../../node.html?exercise=node-144-connect-nodejs-app-with-mysql">Connect Node.js app with MySQL</a></li><li><a href="../../node.html?exercise=node-145-nodejs-restapi-app-with-mysql">Node.js restapi app with MySQL</a></li><li><a href="../../node.html?exercise=node-146-dockerizing-nodejs-mysql-restapi-applica">Dockerizing Node.js MySQL restapi application</a></li><li><a href="../../node.html?exercise=node-147-deploy-nodejs-mysql-app-in-kubernetes">Deploy Node.js MySQL app in Kubernetes</a></li><li><a href="../../node.html?exercise=node-148-deploying-a-node-js-and-mysql-applicatio">Deploying a Node JavaScript and MySQL application</a></li><li><a href="../../node.html?exercise=node-149-understanding-postgresql-trigger">Understanding PostgreSQL triggers</a></li><li><a href="../../node.html?exercise=node-150-tracing-with-opentelemetry-and-grafana-t">Tracing with opentelemetry and Grafana t</a></li><li><a href="../../node.html?exercise=node-151-layer-4-load-balancing-node-js-servers-w">Layer load balancing Node JavaScript servers w</a></li><li><a href="../../node.html?exercise=nodejs-152-express-service-listens-on-a-port">An Express service that reports its port</a></li><li><a href="../../node.html?exercise=nodejs-153-nginx-stream-block-for-tcp-balancing">Nginx stream block for TCP balancing</a></li><li><a href="../../node.html?exercise=nodejs-154-nginx-in-a-container">Nginx in a container</a></li></ul></section><nav aria-label="Chapter navigation"><a href="node-js-node-modules.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Embeddings · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">LLM Engineering Lab</a></p><h1>Embeddings</h1><p>Turn text into numbers you can search by meaning.</p><section><h2>What an embedding is</h2><p>An embedding is a list of numbers that stands for a piece of text, and texts that mean the same thing end up close together in that space. The distance between two vectors is then a measure of how similar the two texts are.</p><pre><code>&quot;the cat sat on the mat&quot;   -&gt; [0.12, -0.44, 0.91, ...]
+&quot;a cat was on the mat&quot;      -&gt; [0.14, -0.40, 0.89, ...]
+&quot;the stock market fell&quot;      -&gt; [-0.7,  0.22, -0.15, ...]
+
+close = similar</code></pre></section><section><h2>The model</h2><p>A sentence transformer is trained to put related sentences near each other, and it gives you a fixed length vector for a piece of text. The model and the dimension are a pair: you have to use the same model at query time as at index time.</p><pre><code>from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer(&quot;all-MiniLM-L6-v2&quot;)
+
+vectors = model.encode([&quot;the cat sat on the mat&quot;, &quot;a cat was on the mat&quot;])
+print(vectors.shape)   # (2, 384)</code></pre></section><section><h2>The vector database</h2><p>A vector store holds the vectors and knows how to find the nearest ones. Qdrant is one, and it stores the payload alongside the vector so the result carries the text with it.</p><pre><code>from qdrant_client import QdrantClient
+
+client = QdrantClient(url=&quot;http://localhost:6333&quot;)
+client.upsert(
+    collection_name=&quot;notes&quot;,
+    points=[PointStruct(id=1, vector=vectors[0].tolist(),
+                       payload={&quot;text&quot;: &quot;the cat sat on the mat&quot;})],
+)
+
+hits = client.query(collection_name=&quot;notes&quot;, query_vector=vector, limit=5)</code></pre></section><section><h2>The pipeline</h2><p>The pipeline is the same every time: chunk the documents, embed each chunk, store it with its metadata, and at query time embed the question and search for the nearest chunks. The chunking is the part that is easy to get wrong.</p><pre><code>documents -&gt; chunk -&gt; embed -&gt; store with metadata
+question   -&gt; embed -&gt; search -&gt; nearest chunks
+
+chunks of about 300 words with an overlap of 50 is a common start</code></pre></section><section><h2>Check your understanding</h2><p>Say what an embedding is, how you would embed a question and search for it, and say which part of the pipeline is hardest to get right.</p></section><section><h2>Practice</h2><ul><li><a href="../../llm-engineering.html?exercise=embeddings-001-deploying-qdrant-server-on-aws">Deploying qdrant server on AWS</a></li><li><a href="../../llm-engineering.html?exercise=embeddings-002-embedding-generation-pipeline">Embedding generation pipeline</a></li><li><a href="../../llm-engineering.html?exercise=embeddings-003-embedding-generation-pipeline-with-searc">Embedding generation pipeline with search</a></li><li><a href="../../llm-engineering.html?exercise=embeddings-004-embedding-generation-pipeline-in-k3s">Embedding generation pipeline in k3s</a></li><li><a href="../../llm-engineering.html?exercise=embeddings-005-embedding-generation-pipeline-in-k3s-wit">Embedding generation pipeline in k3s wit</a></li><li><a href="../../llm-engineering.html?exercise=embeddings-006-deploying-opensearch-on-an-aws-ec2-insta">Deploying opensearch on an AWS EC2 instance</a></li><li><a href="../../llm-engineering.html?exercise=embeddings-007-embedding-generation-pipeline-pgvector">Embedding generation pipeline pgvector</a></li><li><a href="../../llm-engineering.html?exercise=embeddings-008-embedding-pipeline-with-search-gateway">Embedding pipeline with search gateway</a></li><li><a href="../../llm-engineering.html?exercise=embeddings-009-embedding-pipeline-in-k3s-with-pgvector-">Embedding pipeline in k3s with pgvector</a></li></ul></section><nav aria-label="Chapter navigation"><a href="claude.html">Previous chapter</a><a href="claude-architecture.html">Next chapter</a></nav></main></body></html>

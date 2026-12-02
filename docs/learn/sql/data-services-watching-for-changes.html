@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data services · Watching for changes · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">SQL Lab</a></p><h1>Data services · Watching for changes</h1><p>Notice that a file changed without reading the whole directory, and send only what changed.</p><section><h2>The watcher</h2><p>A file watcher asks the operating system to tell it when something under a directory changes. Linux has inotify, macOS and Windows have their own equivalent, and Node exposes all of them behind one interface. The watcher reports the path and the kind of change, and nothing more: it does not read the file and it does not know what the change means.</p><pre><code>import { watch } from &quot;node:fs&quot;;
+
+watch(&quot;./sync&quot;, { recursive: true }, (event, filename) =&gt; {
+  console.log(event, filename);   // &quot;change&quot; &quot;notes.md&quot;
+});</code></pre></section><section><h2>The events are not enough</h2><p>An editor saves by writing a temporary file and renaming it over the original, which fires a rename and a change for a file the user never touched. Several writes in a row fire several events for one save. So a watcher is a hint, not an answer. The rule that makes it usable: when the watcher fires, re-read the file and hash it, and let the hash decide whether anything really changed.</p><pre><code>watch(dir, { recursive: true }, async (event, filename) =&gt; {
+  await debounce(filename, 200);      // wait for the writes to settle
+  const hash = await hashFile(filename);
+  if (hash === knownHash(filename)) return;   // nothing really changed
+  await send(filename, hash);
+});</code></pre></section><section><h2>Hashing and collecting the metadata</h2><p>When a file really has changed, the client hashes it and builds its metadata: the path, the size, the modification time and the hash. The hash is computed over the contents, so it is the same on every machine that has the same file. The size and the time are hints for the server; the hash is the fact.</p><pre><code>const buffer = await readFile(path);
+const hash = sha256(buffer);
+
+const metadata = {
+  path,
+  size: buffer.length,
+  modified: (await stat(path)).mtime,
+  hash
+};</code></pre></section><section><h2>Only the changed files are sent</h2><p>This is the point of keeping the tree. The client does not upload the directory; it uploads the files whose hash has changed. On a first sync that is everything, and after that it is the handful of files the user edited this morning. The unchanged files cost nothing, because their hashes already matched and the server never had to look at their contents.</p><pre><code>// After the watcher fires and the hash really changed
+const changed = client.files.filter(f =&gt; f.hash !== serverHash(f.path));
+
+// Only these are uploaded
+for (const file of changed) await upload(file);</code></pre></section><section><h2>Check your understanding</h2><p>Explain why a watcher event on its own cannot be trusted, and describe what the client does after the watcher fires that makes the change real.</p></section><section><h2>Practice</h2><ul><li><a href="../../sql.html?exercise=metadatasync-004-watch-the-directory-and-hash-what-changed">Watch the directory and hash what changed</a></li></ul></section><nav aria-label="Chapter navigation"><a href="data-services-authentication.html">Previous chapter</a><a href="transactions-and-locking.html">Next chapter</a></nav></main></body></html>

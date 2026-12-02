@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloud · Reaching a private instance · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Cloud · Reaching a private instance</h1><p>Get from your machine to an instance that has no public address, without opening the private subnet to the internet.</p><section><h2>The key has to travel</h2><p>The private instance holds no key of its own. The key is copied onto the bastion, and the connection is made from the bastion to the private address. The copy is the weak point: the private key now exists in two places, so the bastion's own security — its patches, its logs, who may log into it — is what keeps the private instance safe.</p><pre><code>scp -i my-key.pem my-key.pem ec2-user@54.32.1.10:~
+
+ssh -i my-key.pem ec2-user@54.32.1.10
+ssh -i my-key.pem ec2-user@10.0.2.15      # from the bastion</code></pre></section><section><h2>The agent is easier than the copy</h2><p>An SSH agent forwards the key without the key file ever being written to the bastion. The agent runs on your machine, holds the key, and the bastion asks it to sign each authentication. Nothing is copied, so there is no second copy to protect. It costs one line of configuration and it is the better default.</p><pre><code># on your machine
+ssh-add my-key.pem
+
+# in ~/.ssh/config on the bastion
+Host private-*
+  ProxyJump bastion-user@54.32.1.10
+  IdentityFile ~/.ssh/id_ed25519</code></pre></section><section><h2>ProxyJump does it in one command</h2><p>ProxyJump tells SSH to connect to the bastion first and then run the second connection through it. From your machine it looks like a single SSH command, and the private instance never needs a public address. The alternative is the same thing by hand: log into the bastion, then run the second SSH from there.</p><pre><code>ssh -J bastion-user@54.32.1.10 ec2-user@10.0.2.15
+
+# which is the same as
+ssh ec2-user@54.32.1.10
+ssh ec2-user@10.0.2.15</code></pre></section><section><h2>When it does not work</h2><p>Three checks, in order. Does the private instance have an address in the private subnet, and is it running? Does the bastion's security group allow SSH from your address? Does the private instance's security group allow SSH from the bastion? A wrong address and a closed port look the same from outside, so check the security groups before you go looking at the network.</p><pre><code># is it running and does it have an address
+aws ec2 describe-instances --filters &quot;Name=private-id&quot; \
+  --query &quot;Reservations[].Instances[].{State:State.Name,IP:PrivateIpAddress}&quot;
+
+# does the bastion allow you in
+aws ec2 describe-security-groups --group-ids sg-bastion \
+  --query &quot;SecurityGroups[].IpPermissions&quot;</code></pre></section><section><h2>Check your understanding</h2><p>Reach a private instance from your machine through the bastion, say why the agent is better than copying the key, and list the three checks when the connection fails.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=awsnet-004-reach-a-private-instance-through-the-bastion">Reach a private instance through the bastion</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloud-a-bastion-server.html">Previous chapter</a><a href="cloud-a-database-in-a-private-subnet.html">Next chapter</a></nav></main></body></html>

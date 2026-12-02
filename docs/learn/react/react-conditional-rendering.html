@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>React · Conditional Rendering · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">React Lab</a></p><h1>React · Conditional Rendering</h1><p>Show one thing or another, and show nothing at all when there is nothing to show.</p><section><h2>The three ways</h2><p>You can use an `if` statement before the return, a ternary inside the markup, or the `&amp;&amp;` operator. The `&amp;&amp;` form is the shortest but has a trap: if the left side is the number zero, React renders the zero, because zero is a valid child.</p><pre><code>{isOpen &amp;&amp; &lt;Panel /&gt;}
+
+// careful: count of 0 renders a &quot;0&quot; on the page
+{list.length &amp;&amp; &lt;List items={list} /&gt;}   // renders 0 when the list is empty
+
+// safe:
+{list.length &gt; 0 &amp;&amp; &lt;List items={list} /&gt;}</code></pre></section><section><h2>Return early instead</h2><p>When the branches are long, an early return is easier to read than a ternary that wraps the whole component. The guard at the top says what is not there, and the rest of the function is the normal case.</p><pre><code>function Profile({ user }) {
+  if (!user) return &lt;p&gt;Loading...&lt;/p&gt;;
+  if (user.banned) return &lt;p&gt;No access.&lt;/p&gt;;
+
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;{user.name}&lt;/h2&gt;
+    &lt;/section&gt;
+  );
+}</code></pre></section><section><h2>The switch</h2><p>When there are three or more branches, a switch or a lookup object reads better than a nest of ternaries. A lookup object maps a value to the element to render, which is a very short piece of code.</p><pre><code>const views = {
+  loading: &lt;Spinner /&gt;,
+  error: &lt;ErrorBox /&gt;,
+  ready: &lt;Results /&gt;
+};
+
+return &lt;&gt;{views[status] ?? &lt;Unknown /&gt;}&lt;/&gt;;</code></pre></section><section><h2>Nothing at all</h2><p>To render nothing, return `null`. The element and its children are not created, but the component itself is still in the tree and its effects still run, which is the difference between returning null and not rendering the component at all.</p><pre><code>function Banner({ message }) {
+  if (!message) return null;
+  return &lt;div className=&quot;banner&quot;&gt;{message}&lt;/div&gt;;
+}
+
+// the component is still mounted, so useEffect still runs</code></pre></section><section><h2>Class names that change</h2><p>A conditional class name is written with a template literal and a ternary, or with the `clsx` helper. The template literal is fine for one extra class; for a list of classes that may or may not be there, a small helper keeps it readable.</p><pre><code>&lt;div className={`card ${isActive ? &quot;is-active&quot; : &quot;&quot;}`}&gt;A&lt;/div&gt;
+
+&lt;div className={`card ${size} ${shadow ? &quot;has-shadow&quot; : &quot;&quot;}`}&gt;B&lt;/div&gt;
+
+// with clsx:
+&lt;div className={clsx(&quot;card&quot;, { &quot;is-active&quot;: isActive, &quot;has-shadow&quot;: shadow })}&gt;C&lt;/div&gt;</code></pre></section><section><h2>Keys and the lists you will render</h2><p>When the branches come from a list, each item needs a key. The key has to be stable across renders and unique among the siblings: an index is fine for a list that never reorders, and wrong for one that does, because React reuses the DOM by key.</p><pre><code>{items.map(item =&gt; (
+  &lt;Row key={item.id} item={item} /&gt;
+))}
+
+// with a condition inside:
+{items.map(item =&gt; (
+  item.visible
+    ? &lt;Row key={item.id} item={item} /&gt;
+    : null
+))}</code></pre></section><section><h2>Check your understanding</h2><p>Show one of three views from a status string, render nothing for an empty list, and explain the zero trap with the &amp;&amp; operator.</p></section><section><h2>Practice</h2><ul><li><a href="../../react.html?exercise=react-16-render-conditionally">Render conditionally</a></li><li><a href="../../react.html?exercise=react-17-render-nothing-when-empty">Render nothing when empty</a></li><li><a href="../../react.html?exercise=react-18-hide-a-part-with-a-logical-and">Hide a part with a logical and</a></li></ul></section><nav aria-label="Chapter navigation"><a href="react-events.html">Previous chapter</a><a href="react-lists.html">Next chapter</a></nav></main></body></html>

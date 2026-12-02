@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linux · Users and groups · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Linux Lab</a></p><h1>Linux · Users and groups</h1><p>Work with accounts, groups and the access they give.</p><section><h2>Every process runs as somebody</h2><p>Linux has no notion of a person logging in. It has users, and each process belongs to one of them. That user then owns the files it creates and inherits the groups it belongs to. This is why a service that drops its privileges can no longer read the files of the account it started as.</p><pre><code>whoami        the account you are running as
+id             the account and every group
+id sara         the same for another account
+groups         the groups you are in
+who            who is logged in
+w               who is logged in and what they are doing</code></pre></section><section><h2>The passwd file</h2><p>The accounts themselves live in `/etc/passwd`, one per line, with the name, a marker for the password, the user id, the group id, a home directory and a login shell. The password itself is not here; it is a hash in `/etc/shadow`, which only root can read. The user id of 0 is root, and it is the only account that can do anything regardless of permissions.</p><pre><code>root:x:0:0:root:/root:/bin/bash
+sara:x:1000:1000:Sara:/home/sara:/bin/bash
+ |    |  |   |    |        |
+ |    |  |   |    |        +-- the login shell
+ |    |  |   |    +----------- the home directory
+ |    |  |   +--------------- the primary group id
+ |    |  +------------------- the user id, 0 is root
+ |    +---------------------- the password marker, x
+ +--------------------------- the account name</code></pre></section><section><h2>Groups and the groups file</h2><p>A group lets several accounts share access to a set of files without making the files world-readable. Each account has one primary group and can belong to any number of others. The group ids live in `/etc/group`, where the third field lists the accounts that are members.</p><pre><code>/etc/group
+
+devs:x:1000:sara,omar
+sudo:x:27:sara
+
+Each account gets a group of its own by default,
+which is why a file is usually owned by one user
+and one group.</code></pre></section><section><h2>Adding and removing accounts</h2><p>`useradd` creates an account and `userdel` removes one. `adduser` on Ubuntu is the friendlier wrapper that asks sensible questions. A new account needs a home directory, and the `-m` switch of `useradd` makes one. The `-G` switch adds the account to groups, which is how you give someone `sudo`.</p><pre><code>sudo adduser sara              on Ubuntu, asks the questions
+sudo useradd -m -G devs tom     the low-level tool
+sudo passwd sara                set the password
+sudo userdel tom                remove the account
+sudo usermod -aG sudo sara      give an account sudo
+sudo groupadd devs              make a group</code></pre></section><section><h2>Running as somebody else</h2><p>`sudo` runs one command as root and asks for the password. `su` opens a shell as another account. The `sudo -l` command lists what you are allowed to run. Giving `sudo` to an account is a deliberate act, and the rule of thumb is to give it to people rather than to programs.</p><pre><code>sudo command       run one command as root
+su - sara         open a shell as sara
+su -               open a shell as root
+sudo -l           what am I allowed to run
+sudo -u sara ls    run ls as sara
+id                confirm who you are now</code></pre></section><section><h2>The password rules that matter</h2><p>A good password is long rather than strange, because length buys more than complexity does. On Ubuntu, `passwd` sets the password and `chage` sets how long it lasts. The lock and unlock commands are worth knowing: a locked account with a password set cannot log in, and unlocking it restores that password.</p><pre><code>sudo passwd sara            set the password
+sudo passwd -l sara           lock the account
+sudo passwd -u sara           unlock it
+sudo chage -M 90 sara         expire the password in 90 days
+sudo chage -l sara            see the policy</code></pre></section><section><h2>Check your understanding</h2><p>Find out who you are and which groups you belong to, read the passwd entry for your own account, and explain what the third field of each group line means.</p></section><section><h2>Practice</h2><ul><li><a href="../../linux.html?exercise=linux-29-read-passwd">Read passwd</a></li><li><a href="../../linux.html?exercise=linux-30-read-groups">Read groups</a></li><li><a href="../../linux.html?exercise=linux-31-id-command">Show the groups you are in</a></li><li><a href="../../linux.html?exercise=linux-32-add-a-user">Add a useradd</a></li><li><a href="../../linux.html?exercise=linux-33-add-to-group">Give an account a group</a></li><li><a href="../../linux.html?exercise=linux-34-sudo-list">See what you may run as root</a></li></ul></section><nav aria-label="Chapter navigation"><a href="linux-files-and-permissions.html">Previous chapter</a><a href="linux-packages.html">Next chapter</a></nav></main></body></html>

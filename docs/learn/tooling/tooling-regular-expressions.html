@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tooling · Regular expressions · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Tooling Lab</a></p><h1>Tooling · Regular expressions</h1><p>Match text with a pattern and read one you did not write.</p><section><h2>The characters you will use most</h2><p>A regular expression is a pattern. `.` matches any single character, `\d` a digit, `\w` a word character, and `\s` any whitespace. Anything in square brackets is a set of allowed characters.</p><pre><code>\d   a digit        [0-9] is the same thing
+\w   a word character
+\s   whitespace
+.    any single character
+
+[a-z]   a lowercase letter
+[aeiou] one of the vowels
+[^0-9] anything that is not a digit</code></pre></section><section><h2>Anchors say where the pattern sits</h2><p>A pattern matches anywhere in the line unless you say otherwise. The caret anchors it to the start and the dollar sign to the end, which is the difference between finding a word and matching a whole line.</p><pre><code>^java$       the whole line is exactly &quot;java&quot;
+^java        the line starts with java
+java$        the line ends with java
+\bjava\b    java as a whole word</code></pre></section><section><h2>How many times</h2><p>A quantifier says how many times the thing before it may appear. A question mark means zero or one, a star means zero or any number, and a plus means one or more. A brace count says exactly how many.</p><pre><code>colou?r      colour or color
+ab*c         a, b, bb, bbb
+ab+c         b, bb, bbb (at least one)
+[0-9]{3}      exactly three digits
+[0-9]{2,4}    two to four digits</code></pre></section><section><h2>Groups and alternation</h2><p>Round brackets group part of the pattern and the pipe means one or the other. What is inside the brackets is remembered, so it can be pulled back out later.</p><pre><code>(get|post)      GET or POST
+(\w+)@(\w+)\.com   an email, in two groups
+
+# in grep -E:
+find &quot;^(get|post) /api&quot; access.log</code></pre></section><section><h2>The extended syntax</h2><p>The extended regular expressions that grep -E and sed -r use add a few conveniences: `+` and `?` work without a backslash, `()` group without one, and `#` starts a comment.</p><pre><code>grep -E &quot;^[0-9]{3}-[0-9]{4}$&quot; phones.txt
+grep -E &quot;(error|warn)&quot; app.log
+
+sed -r &quot;s/([0-9]+)/[$1]/g&quot; numbers.txt</code></pre></section><section><h2>Matching what is not there</h2><p>A negated character class matches anything except what is listed, and a negative lookahead says a pattern must not be followed by something. Both are how you find the lines that should not be there.</p><pre><code>grep -v &quot;^#&quot; config.conf     every line that is not a comment
+
+# in Python:
+re.findall(r&quot;^(?!.*debug).*$&quot;, line, re.M)</code></pre></section><section><h2>Check your understanding</h2><p>Write a pattern that matches a three digit number at the start of a line, and say what the caret and the dollar sign do.</p></section><section><h2>Practice</h2><ul><li><a href="../../tooling.html?exercise=tooling-20-regex-character-class">Match one of several characters</a></li><li><a href="../../tooling.html?exercise=tooling-21-regex-anchor">Anchor the pattern</a></li><li><a href="../../tooling.html?exercise=tooling-22-regex-quantifier">Say how many times</a></li><li><a href="../../tooling.html?exercise=tooling-23-regex-extended">Use the extended syntax</a></li><li><a href="../../tooling.html?exercise=tooling-24-regex-inverted">Match what is not there</a></li><li><a href="../../tooling.html?exercise=tooling-25-regex-capture">Capture a group</a></li><li><a href="../../tooling.html?exercise=tooling-26-regex-sed">Change the text with sed</a></li></ul></section><nav aria-label="Chapter navigation"><a href="tooling-version-control.html">Previous chapter</a><a href="tooling-testing.html">Next chapter</a></nav></main></body></html>

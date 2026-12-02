@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python · Booleans · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Python &amp; Data Lab</a></p><h1>Python · Booleans</h1><p>Hold a yes or no and compare values.</p><section><h2>True and False</h2><p>A boolean is one of two values. They are written with a capital letter, and they are what a condition is tested against.</p><pre><code>ready = True
+done = False
+
+print(type(ready))    # &lt;class 'bool'&gt;
+print(ready and done)   # False</code></pre></section><section><h2>Comparing</h2><p>The comparison operators return a boolean. `==` asks whether two values are equal, `!=` whether they are not, and the ordering ones compare size.</p><pre><code>print(42 == 42)        # True
+print(42 != 43)        # True
+print(42 &lt; 43)         # True
+print(42 &lt;= 42)        # True
+print(&quot;a&quot; &lt; &quot;b&quot;)        # True, strings compare alphabetically</code></pre></section><section><h2>Chained comparisons</h2><p>Python lets you write a range as one expression, which reads the way you would say it. `a &lt;= b &lt;= c` asks both questions and short-circuits when the first is false.</p><pre><code>score = 72
+
+print(70 &lt;= score &lt;= 79)     # True
+
+# this is the same as:
+print(score &gt;= 70 and score &lt;= 79)</code></pre></section><section><h2>Truthiness</h2><p>Almost anything can be used where a boolean is wanted. Empty things are false and everything else is true, and `bool()` makes the question explicit.</p><pre><code>print(bool(0))        # False
+print(bool(&quot;&quot;))       # False
+print(bool([]))       # False
+print(bool(None))     # False
+print(bool(42))       # True
+
+if topics:              # an empty list is false
+    print(&quot;there is something&quot;)</code></pre></section><section><h2>The boolean operators</h2><p>`and` and `or` short-circuit, which means the right side is not even evaluated when the answer is already known. `not` flips a value.</p><pre><code>ready = True
+count = 0
+
+print(not ready)         # False
+print(ready and count)   # 0, the right side is returned
+print(ready or count)    # True
+
+# and returns the first false, or the last value
+# or returns the first true, or the last value</code></pre></section><section><h2>Check your understanding</h2><p>Write a comparison that checks a value is in a range, and say what truthiness means.</p></section><section><h2>Practice</h2><ul><li><a href="../../python.html?exercise=py-11-boolean">Hold a yes or no</a></li><li><a href="../../python.html?exercise=py-12-comparison">Compare two values</a></li></ul></section><nav aria-label="Chapter navigation"><a href="python-strings.html">Previous chapter</a><a href="python-conditionals.html">Next chapter</a></nav></main></body></html>

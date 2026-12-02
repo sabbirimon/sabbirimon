@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java · Files · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Java &amp; Kotlin Lab</a></p><h1>Java · Files</h1><p>Read from and write to a file.</p><section><h2>Reading a file line by line</h2><p>The Files class reads a whole file into a list of lines with one call, which is the quickest way to get at a small file. For a big one, a BufferedReader walks the file without holding it all in memory.</p><pre><code>import java.nio.file.*;
+import java.util.List;
+
+List&lt;String&gt; lines = Files.readAllLines(Path.of(&quot;scores.txt&quot;));
+System.out.println(lines.size());
+System.out.println(lines.get(0));</code></pre></section><section><h2>Writing a file</h2><p>`Files.write` takes a list of lines and writes them one per line. `Files.writeString` writes a single block of text, which is what you want for a small file.</p><pre><code>Files.write(
+    Path.of(&quot;scores.txt&quot;),
+    List.of(&quot;42&quot;, &quot;91&quot;, &quot;77&quot;)
+);
+
+Files.writeString(Path.of(&quot;summary.txt&quot;), &quot;3 scores written\n&quot;);</code></pre></section><section><h2>Walking a file with a reader</h2><p>A BufferedReader gives you a line at a time and closes itself at the end of the block. The try-with-resources form is the one to use, because it closes the file even when the code throws.</p><pre><code>import java.io.*;
+
+try (BufferedReader reader = new BufferedReader(new FileReader(&quot;scores.txt&quot;))) {
+    String line;
+    while ((line = reader.readLine()) != null) {
+        System.out.println(&quot;read: &quot; + line);
+    }
+} catch (IOException error) {
+    System.out.println(&quot;could not read the file: &quot; + error.getMessage());
+}</code></pre></section><section><h2>Paths are not strings</h2><p>A Path object knows how to join names, how to ask for the parent and how to check that a file exists. It also handles the separator, which is different on Windows.</p><pre><code>Path path = Path.of(&quot;data&quot;, &quot;scores.txt&quot;);
+
+System.out.println(path.getFileName());     // scores.txt
+System.out.println(path.getParent());        // data
+System.out.println(Files.exists(path));      // true or false
+System.out.println(path.resolve(&quot;notes.txt&quot;));</code></pre></section><section><h2>Check your understanding</h2><p>Read a file into a list of lines and write a list of lines back out, and say why try-with-resources is the right form.</p></section><section><h2>Practice</h2><ul><li><a href="../../java.html?exercise=java-31-file-read">File readLines</a></li></ul></section><nav aria-label="Chapter navigation"><a href="java-strings.html">Previous chapter</a><a href="java-generics.html">Next chapter</a></nav></main></body></html>

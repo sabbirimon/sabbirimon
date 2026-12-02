@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Observability · Loki Labs · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Observability · Loki Labs</h1><p>Collect and search logs without indexing every line.</p><section><h2>What Loki is</h2><p>Loki stores logs and indexes the labels, not the text of the line. That makes it far cheaper than a traditional log store, and it means the labels are the important part of the design.</p><pre><code>labels  the index: app, namespace, container
+content the log line, stored and compressed
+
+index the labels, not the text</code></pre></section><section><h2>Labels are the schema</h2><p>A label with a unique value for every line is the classic mistake, because it puts an entry in the index for every line you have. Labels should be a small fixed set.</p><pre><code># good: a small fixed set
+{app=&quot;notes&quot;, namespace=&quot;practice&quot;, container=&quot;notes&quot;}
+
+# bad: one index entry per line
+{app=&quot;notes&quot;, request_id=&quot;r-8f21&quot;}</code></pre></section><section><h2>LogQL</h2><p>LogQL queries logs. A stream selector picks the lines by label, the line filter does a plain text match, and the same functions as PromQL work on the count of lines.</p><pre><code>{app=&quot;notes&quot;} |= &quot;error&quot; != &quot;timeout&quot;
+
+{app=&quot;notes&quot;} | json | line_format &quot;{{.request_id}} {{.message}}&quot;
+
+count_over_time({app=&quot;notes&quot;}[5m])</code></pre></section><section><h2>Promtail and the agent</h2><p>Promtail reads the files on a node and ships the lines to Loki. The agent mode is the newer way to do the same thing, and it is the one to reach for now.</p><pre><code>scrape_configs:
+  - job_name: notes
+    static_configs:
+      - targets: [localhost]
+        labels:
+          job: notes
+          app: notes
+          namespace: practice</code></pre></section><section><h2>Chunks and indexes</h2><p>Loki stores the log lines in chunks on object storage and keeps a small index of the labels and the time ranges. A query reads the index to find the chunks, then reads only those chunks, so the cost is proportional to the lines returned rather than the lines stored.</p><pre><code>storage   the lines, compressed, in chunks
+index     the labels and the chunk time ranges
+
+query cost is driven by what comes back, not by what is there</code></pre></section><section><h2>A stream selector</h2><p>A stream selector is a set of label matchers in braces. It must contain at least one matcher that does not select everything, which is why `{app=~&quot;.+&quot;}` is rejected — it would mean scanning every stream.</p><pre><code>{app=&quot;notes&quot;}
+{namespace=&quot;practice&quot;, app=~&quot;notes|gateway&quot;}
+{app=&quot;notes&quot;} != &quot;container&quot;   # a matcher that is not a label</code></pre></section><section><h2>The line filters</h2><p>The pipeline after the selector filters the lines themselves. `|=` keeps lines that contain the text, `!=` drops lines that contain it, and `|~` uses a regular expression.</p><pre><code>{app=&quot;notes&quot;} |= &quot;error&quot;
+{app=&quot;notes&quot;} |= &quot;error&quot; != &quot;timeout&quot;
+{app=&quot;notes&quot;} |~ &quot;(error|fatal)&quot;
+{app=&quot;notes&quot;} | json | status &gt;= 500</code></pre></section><section><h2>The JSON parser</h2><p>When the log line is JSON, the parser turns it into fields, and then the query can filter on those fields the way it filters on labels. It is what makes a status code or a duration filterable rather than a substring match.</p><pre><code>{app=&quot;notes&quot;} | json
+{app=&quot;notes&quot;} | json | duration &gt; 1s
+{app=&quot;notes&quot;} | json | level=&quot;error&quot; | line_format &quot;{{.request_id}} {{.message}}&quot;</code></pre></section><section><h2>The line format</h2><p>The line format picks what is shown. Used well it turns a log line into a readable table, and used well in a log store it also reduces the bytes that have to be stored.</p><pre><code>{app=&quot;notes&quot;} | json | line_format &quot;{{.timestamp}} {{.level}} {{.request_id}} {{.message}}&quot;
+
+# and the unpacked form for filtering first
+{app=&quot;notes&quot;} | json | line_format &quot;{{.msg}}&quot; |~ &quot;timeout&quot;</code></pre></section><section><h2>Counting and rates</h2><p>The same functions as PromQL work on the count of lines, so you can chart the error rate from logs. It is the way to see a problem that happens too fast to see in the log stream.</p><pre><code>count_over_time({app=&quot;notes&quot;} |= &quot;error&quot; [5m])
+
+sum by (app) (count_over_time({app=&quot;notes&quot;} |= &quot;error&quot; [5m]))
+  / sum by (app) (count_over_time({app=&quot;notes&quot;} [5m]))</code></pre></section><section><h2>The metadata</h2><p>A line carries the stream labels and the timestamp, and the query can return them alongside the text. The label extraction gives you the pod name and the container, which is what tells you which instance produced the line.</p><pre><code>{app=&quot;notes&quot;} | label_format pod=pod, container=container
+
+{app=&quot;notes&quot;} | __error__=&quot;&quot;</code></pre></section><section><h2>The retention policy</h2><p>Loki keeps logs for a configured period and deletes them after. Retention is set per tenant, and the number is a cost decision as much as an operational one.</p><pre><code>compactor:
+  working_directory: /loki
+  retention_enabled: true
+  retention_period: 720h   # 30 days
+
+# and the chunk retention for the filesystem</code></pre></section><section><h2>Loki in a cluster</h2><p>Loki is a stateful service with a single binary, and in a cluster it is deployed with a persistent volume and a service in front of it. The read path and the write path are separate components in the newer versions.</p><pre><code>apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: loki
+spec:
+  serviceName: loki
+  template:
+    spec:
+      containers:
+        - name: loki
+          image: grafana/loki:3.0.0
+          args: [&quot;-config.file=/etc/loki/config.yaml&quot;]
+          volumeMounts:
+            - {name: storage, mountPath: /loki}</code></pre></section><section><h2>The cost of logs</h2><p>Logs are the largest and cheapest thing to store and the most expensive thing to search. The bill is driven by the volume of lines and the number of distinct streams, so the useful move is to ship less and index less.</p><pre><code>ship    only what you will search
+index   a small fixed set of labels
+
+# a new label with a unique value per line is the expensive mistake</code></pre></section><section><h2>Check your understanding</h2><p>Explain why Loki indexes the labels and not the text, and write a LogQL query that finds the error lines.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=observability-018-server-log-collection-using-grafana-loki">Server log collection using Grafana Loki</a></li><li><a href="../../devops.html?exercise=observability-019-kubernetes-log-aggregation-with-loki-pro">Kubernetes log aggregation with Loki provides</a></li><li><a href="../../devops.html?exercise=observability-020-investigating-logs-with-loki-and-claude-">Investigating logs with Loki and claude</a></li><li><a href="../../devops.html?exercise=observability-021-github-ci-cd-observability-with-loki-log">GitHub CI CD observability with Loki log</a></li></ul></section><nav aria-label="Chapter navigation"><a href="observability-k8s-monitoring-grafana.html">Previous chapter</a><a href="observability-prometheus-labs.html">Next chapter</a></nav></main></body></html>

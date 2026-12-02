@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Device support · The tools on the bench · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Device Support Lab</a></p><h1>Device support · The tools on the bench</h1><p>Know what each tool on the bench is for, and get it working before you need it.</p><section><h2>The bench, in one list</h2><p>A support bench does not need a van full of gear. These seven cover almost every ticket, and every one of them is free or cheap. The rule that matters is that each tool answers one question: the multimeter answers what the power is doing, the tester answers whether the cable is broken, the capture answers what went over the wire.</p><pre><code>Multimeter       what voltage is it putting out, and is the path continuous
+Cable tester      is this run broken, and where
+CPU-Z            what hardware is actually fitted
+HWMonitor        is this part running too hot
+Wireshark        what actually crossed the network
+Memtest86        is the memory reliable
+Bootable USB     reinstall, clone and recover</code></pre></section><section><h2>Wireshark, and when it earns its place</h2><p>Wireshark records the traffic on a network interface and decodes it. On the A+ exam it matters less for its filters than for the habit it forces: you stop believing what a machine says and start looking at what it did. A laptop that &quot;has internet&quot; but cannot reach the file server is a fact you can check in one capture.</p><pre><code>Open Wireshark and choose the interface the machine uses.
+Type &quot;arp&quot; in the filter box and press Enter.
+
+An arp request with no arp reply means the machine asked
+and nothing answered. That is a layer 2 fault, and no amount
+of restarting the browser will fix it.</code></pre></section><section><h2>The three captures worth knowing</h2><p>Three filters cover most of the network faults a technician meets. ARP shows whether the machine can find a neighbour on its own segment. DHCP shows whether it got an address and from which server. DNS shows whether the name resolves and what the answer was.</p><pre><code>arp     who is asking for which hardware address
+dhcp    the request for an address and the offer
+dns     the name lookup and the answer
+
+A machine with a self-assigned 169.254.x.x address never got
+a DHCP offer. That is a different fault from a DNS fault,
+and the capture tells them apart.</code></pre></section><section><h2>Packet Tracer for the configuration side</h2><p>Packet Tracer is a simulator from Cisco and it is free. It is where you practise addressing, cabling, DHCP and DNS without touching a live device, which is what the A+ networking objectives ask for. It is also where you learn to read a console message properly, because it will not waste your time pretending the link is fine.</p><pre><code>Place a PC, a switch and a router.
+Cable them with the lightning-bolt tool.
+
+PC&gt; ipconfig
+  IPv4 Address  . . : 192.0.2.10
+  Subnet Mask  . . : 255.255.255.224
+  Default Gateway: 192.0.2.1
+
+Now change the mask on one machine and watch it break.</code></pre></section><section><h2>CPU-Z and HWMonitor</h2><p>CPU-Z answers what hardware is fitted, which is the question a warranty claim depends on. The Main tab names the processor, the Memory tab gives the type and the speed, and the Mainboard tab gives the chipset. HWMonitor reads the live voltage and temperature sensors, so you can compare idle with load and judge whether a cooler is failing.</p><pre><code>CPU-Z Memory tab:
+  Type      DDR4
+  Size      8192 MBytes
+  Channel   Dual
+  Bus speed 2666 MHz
+
+HWMonitor under load:
+  CPU 28 C -&gt; 71 C   normal
+  CPU 28 C -&gt; 95 C   the cooler is failing</code></pre></section><section><h2>A bootable USB is the rescue plan</h2><p>One USB stick with an operating system image, a memory test and a disk imaging tool on it will reinstall an operating system, test memory, clone a failing drive and recover files. Writing it takes ten minutes and saves the ticket where the customer has already been told the machine cannot be recovered.</p><pre><code>On the stick:
+  an OS image        reinstall or repair
+  Memtest86         test the memory properly
+  a disk imaging tool  clone before replacing a drive
+  CrystalDiskInfo   read the drive health records</code></pre></section><section><h2>The command line is faster than the GUI</h2><p>The graphical tools are for looking, and the command line is for knowing. Every operating system ships commands that report exactly what is happening, and they answer faster and more precisely than clicking through a settings screen looking for a number.</p><pre><code>ipconfig /all      every adapter, address and DNS server
+ping 1.1.1.1        reachability by address
+ping example.com    reachability by name
+tracert example.com the path hop by hop
+nslookup           what the resolver answers
+systeminfo         model, build and hotfixes</code></pre></section><section><h2>A fault is a fact, not a guess</h2><p>The whole point of the tools is that they turn a guess into a fact. Before you swap a part, get a reading that points at it. &quot;The power supply is faulty&quot; is a guess; &quot;the 3.3 V rail reads 0 V with the board connected&quot; is a fact, and it is a fact you can act on.</p><pre><code>A guess:     &quot;It is probably the motherboard.&quot;
+A fact:      &quot;The 12 V rail reads 12.1 V, the 5 V rail reads 0 V.&quot;
+The fact:    the 5 V rail, so the supply, not the board.
+
+Read before you replace.</code></pre></section><section><h2>Check your understanding</h2><p>Name four tools on the bench and what question each one answers. Say which capture filter you would use to find out whether a machine received an address.</p></section><section><h2>Practice</h2><ul><li><a href="../../support.html?exercise=aplus-tools-01-capture-filter">A+: Tools on the Bench — Capture filters</a></li><li><a href="../../support.html?exercise=aplus-tools-02-arp-filter">A+: Tools on the Bench — ARP filters</a></li><li><a href="../../support.html?exercise=aplus-tools-03-dhcp-filter">A+: Tools on the Bench — DHCP filters</a></li><li><a href="../../support.html?exercise=aplus-tools-04-dns-filter">A+: Tools on the Bench — DNS filters</a></li><li><a href="../../support.html?exercise=aplus-tools-05-self-assigned">A+: Tools on the Bench — Self-assigned addresses</a></li><li><a href="../../support.html?exercise=aplus-tools-06-arp-no-reply">A+: Tools on the Bench — An unanswered ARP</a></li><li><a href="../../support.html?exercise=aplus-tools-07-ipconfig">A+: Tools on the Bench — Reading ipconfig</a></li><li><a href="../../support.html?exercise=aplus-tools-08-tracert">A+: Tools on the Bench — Reading a traceroute</a></li><li><a href="../../support.html?exercise=aplus-tools-09-cpu-z-memory">A+: Tools on the Bench — Reading CPU-Z memory</a></li><li><a href="../../support.html?exercise=aplus-tools-10-temperature-rise">A+: Tools on the Bench — Temperature rise under load</a></li><li><a href="../../support.html?exercise=aplus-tools-11-bootable-usb">A+: Tools on the Bench — What a rescue USB carries</a></li><li><a href="../../support.html?exercise=aplus-tools-12-crystaldiskinfo">A+: Tools on the Bench — Reading S.M.A.R.T. health</a></li><li><a href="../../support.html?exercise=aplus-tools-13-multimeter-rails">A+: Tools on the Bench — Reading PSU rails</a></li><li><a href="../../support.html?exercise=aplus-tools-14-cable-tester">A+: Tools on the Bench — Using a cable tester</a></li><li><a href="../../support.html?exercise=aplus-tools-15-fact-not-guess">A+: Tools on the Bench — Fact, not guess</a></li></ul></section><nav aria-label="Chapter navigation"><a href="device-support-mobile-and-laptops.html">Previous chapter</a><a href="device-support-the-diagnostic-workflow.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java · Classes · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Java &amp; Kotlin Lab</a></p><h1>Java · Classes</h1><p>Model a thing with fields, a constructor and behaviour.</p><section><h2>Fields, constructors and this</h2><p>A class holds the state of a thing in fields and its behaviour in methods. A constructor sets the fields up when the object is made, and `this` is the object being worked on.</p><pre><code>public class Topic {
+    private final String title;
+    private int exercises;
+
+    public Topic(String title) {
+        this.title = title;          // this.title is the field
+        this.exercises = 0;
+    }
+
+    public void addExercise() {
+        this.exercises++;
+    }
+
+    public int getExercises() {
+        return this.exercises;
+    }
+}</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DpTB0EiLXUC8">Object-oriented programming, simplified</a></p></section><section><h2>Private fields and accessors</h2><p>Making a field private keeps the object in control of its own state. A getter and a setter are how the outside world reads and changes it, and the setter is where a check belongs.</p><pre><code>private int score;
+
+public int getScore() {
+    return this.score;
+}
+
+public void setScore(int score) {
+    if (score &lt; 0) {
+        throw new IllegalArgumentException(&quot;score cannot be negative&quot;);
+    }
+    this.score = score;
+}</code></pre></section><section><h2>Inheritance</h2><p>A class can extend another and inherit its fields and methods. `super` calls the parent's version, which is how a child constructor runs the parent's setup first.</p><pre><code>public class Topic extends CourseItem {
+    private final String title;
+
+    public Topic(String title) {
+        super();                       // run the parent constructor
+        this.title = title;
+    }
+
+    @Override
+    public String describe() {
+        return super.describe() + &quot;: &quot; + this.title;
+    }
+}</code></pre></section><section><h2>Abstract classes and interfaces</h2><p>An abstract class cannot be made into an object, and it may hold abstract methods with no body. An interface is a promise of what a class can do, and a class implements as many as it needs.</p><pre><code>public abstract class Shape {
+    public abstract double area();
+
+    public String describe() {
+        return &quot;Area is &quot; + area();
+    }
+}
+
+public interface Describable {
+    String describe();
+}
+
+public class Square extends Shape implements Describable {
+    private final double side;
+    public Square(double side) { this.side = side; }
+    @Override public double area() { return side * side; }
+}</code></pre></section><section><h2>Check your understanding</h2><p>Write a class with a private field, a constructor, an accessor and an inherited method, and say what an abstract class is for.</p></section><section><h2>Practice</h2><ul><li><a href="../../java.html?exercise=java-18-this-keyword">This keyword</a></li><li><a href="../../java.html?exercise=java-19-constructor">Function object() { [native code] } in Java</a></li><li><a href="../../java.html?exercise=java-20-encapsulation">Hide the fields</a></li><li><a href="../../java.html?exercise=java-21-inheritance">Extend a class</a></li><li><a href="../../java.html?exercise=java-22-abstract-class">Abstract class</a></li><li><a href="../../java.html?exercise=java-23-interface">Interfaces in Java</a></li></ul></section><nav aria-label="Chapter navigation"><a href="java-methods.html">Previous chapter</a><a href="java-exceptions.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Security · Endpoint · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cybersecurity Lab</a></p><h1>Security · Endpoint</h1><p>Harden the machine, protect the data on it, and keep it patched.</p><section><h2>The host firewall</h2><p>The host firewall is the last line, and it is the one that is still there when the network control was misconfigured. The default is to deny the inbound traffic and to allow the outbound, because a server rarely needs to accept a connection from anywhere and almost always needs to fetch things.</p><pre><code>ufw default deny incoming
+ufw default allow outgoing
+ufw allow 22/tcp
+ufw allow 443/tcp
+ufw enable</code></pre></section><section><h2>The disk encryption</h2><p>Encryption at rest protects the data when the disk is stolen or the machine is disposed of badly, and it is the control that stops a decommissioned laptop from being a data breach. Full-disk encryption is transparent; per-volume encryption is for the volumes that leave the machine.</p><pre><code>lsblk --output NAME,TYPE,FSTYPE,MOUNTPOINT
+
+# and the volume that is not encrypted
+NAME   TYPE  FSTYPE      MOUNTPOINT
+sda    disk  crypto_LUKS
+└─sda1 part  ext4        /
+sdb    disk             &lt;- no filesystem means no encryption</code></pre></section><section><h2>The permissions</h2><p>The permission bits are three sets of three bits: the owner, the group and the others. A private key needs to be readable only by its owner, and the check is the first thing to run on a machine you have been given. The permissions on a secret file are the difference between a key and a published key.</p><pre><code>chmod 600 id_rsa     # owner read and write only
+chmod 700 ~/.ssh        # and the directory itself
+
+# and the check
+ls -l id_rsa
+-rw------- 1 deploy deploy 1649 Sep 12 10:02 id_rsa</code></pre></section><section><h2>The patch</h2><p>A machine that is behind on its patches is the usual way in, because the vulnerability is public and the exploit is a script. The unpatched list is the first thing to read, and it is also the thing to measure: the number of days between a patch being released and applied is a number a team can improve and a manager can ask about.</p><pre><code># what is waiting
+apt list --upgradable
+
+# and how long it has been waiting
+apt-get -s upgrade | grep &quot;^Inst&quot;</code></pre></section><section><h2>The agent that stopped</h2><p>An endpoint agent that stops reporting is usually an agent that was stopped, either by an attacker or by a mistake. The check is simple and worth automating: a host that has not reported within the interval it promises is an alert, not a statistic. The same check catches the agent that is installed but whose service was never started.</p><pre><code>def stale_agents(heartbeats, threshold_minutes):
+    stale = []
+    for host, last in heartbeats.items():
+        if (now() - last).total_seconds() / 60 &gt; threshold_minutes:
+            stale.append(host)
+    return stale</code></pre></section><section><h2>The classification</h2><p>Classification is what decides how the data is protected: who may read it, where it may be stored, whether it may be copied out and how long it is kept. The categories are public, internal, confidential and restricted, and the controls follow the category. Getting the classification right is what makes the rest of the controls possible, and a dataset nobody has classified cannot be protected deliberately.</p><pre><code>public      published, no restriction
+internal    the organisation's own working data
+confidential limited to a named group, harmful if disclosed
+restricted  regulated or personal data, regulated handling</code></pre></section><section><h2>The loss prevention rule</h2><p>Loss prevention looks inside the traffic and the storage for the patterns of the data that must not leave. A card number, a national id and an API key each have a pattern, and the rule says what to do when the pattern appears — block it, quarantine it, or raise an alert. The rules only work if the classification tells them what to look for.</p><pre><code>rules:
+  - name: credit_card
+    pattern: &quot;\\b\\d{13,19}\\b&quot;
+    action: block
+    severity: high
+  - name: api_key
+    pattern: &quot;sk-[A-Za-z0-9]{32}&quot;
+    action: quarantine</code></pre></section><section><h2>The backup that is tested</h2><p>A backup is a copy, and a copy is only useful if it can be restored. The restore test is a scheduled event that restores a backup into a scratch instance and compares the result, because the failure modes are the ones nobody thinks of: the credentials expired, the schema moved on, the disk was full when the backup ran, and the file was written but not flushed.</p><pre><code>pg_restore -v -d analytics nightly.dump
+
+# and the check
+SELECT count(*) FROM events;   -- compare with the source</code></pre></section><section><h2>Destroying the key material</h2><p>When a drive is retired, the data on it has to be unrecoverable, and a normal delete does not do that — the file is removed from the directory and the bytes stay on the disk. Overwriting the file and then removing it is the answer for a spinning disk; for an SSD, the wear levelling means the overwrite does not land where you think, and the drive has to be cryptographically erased.</p><pre><code>shred -n 3 -z disk.key
+
+# and on an SSD, the drive has to be erased rather than overwritten</code></pre></section><section><h2>Check your understanding</h2><p>Turn on the host firewall with a default-deny posture, check which volumes are encrypted, fix the permissions on the private key, list the patches that are waiting, find the endpoint agents that stopped reporting, write the loss prevention rule for the card number and prove the nightly backup restores.</p></section><section><h2>Practice</h2><ul><li><a href="../../security.html?exercise=sec-37-firewall-host">Turn on the host firewall</a></li><li><a href="../../security.html?exercise=sec-38-disk-encryption">Check the disk encryption</a></li><li><a href="../../security.html?exercise=sec-39-file-permissions">Fix the permissions</a></li><li><a href="../../security.html?exercise=sec-40-patch-check">Find the missing patches</a></li><li><a href="../../security.html?exercise=sec-41-edr-heartbeat">Spot the agent that stopped</a></li><li><a href="../../security.html?exercise=sec-45-secure-delete">Destroy the key material</a></li></ul></section><nav aria-label="Chapter navigation"><a href="security-network.html">Previous chapter</a><a href="security-response.html">Next chapter</a></nav></main></body></html>

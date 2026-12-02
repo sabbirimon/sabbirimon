@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>System design · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>System design</h1><p>Design the service around the model.</p><section><h2>What a design question is really asking</h2><p>Nobody asks for a diagram. They ask how many users, how much data, what latency and what availability. Everything else follows from those numbers, and a design with no numbers behind it is a guess.</p><pre><code>the numbers:
+  users        now and in a year
+  requests     per second at the peak
+  data         size and growth
+  latency      what the user will wait for
+  availability what it has to be</code></pre></section><section><h2>Capacity and the numbers</h2><p>Start from the requests per second and work down: each request costs some CPU, so the machines follow from the traffic. Then multiply by the storage and the growth, because the storage is what hurts later.</p><pre><code>10,000 users x 20 requests a day      = 200k requests a day
+peak 20% of the day in one hour        = 1,100 requests a second
+1,000 requests a second per machine    = 2 machines
+
+growth 40% a year                       = the number to design for</code></pre></section><section><h2>The components</h2><p>A design is a set of parts and the decisions between them. The load balancer, the application, the cache, the database and the queue are the usual ones, and the interesting part is why each one is there.</p><pre><code>client
+  -&gt; load balancer
+    -&gt; application (several)
+      -&gt; cache
+      -&gt; database
+      -&gt; queue -&gt; workers</code></pre></section><section><h2>Scaling out</h2><p>Scaling up means a bigger machine; scaling out means more machines. The second is the one that works at scale, and the only thing it really needs is that the application holds no state that a request cannot find elsewhere.</p><pre><code>scale up    a bigger machine, a limit and a migration
+scale out   more machines, needs statelessness
+
+stateless means: the session is in the cookie, the file is in
+object storage, the lock is in the database</code></pre></section><section><h2>Availability and failure</h2><p>Every part will fail, and the design has to say what happens when it does. The three that matter are the single point of failure, the failover time and what happens to a request that was in flight.</p><pre><code>single point of failure   one machine that takes everything down
+failover                  how long until the spare is serving
+in-flight request          retried, queued, or lost</code></pre></section><section><h2>The single write and many reads</h2><p>The first thing to try when the database is the bottleneck is a read replica. One instance takes the writes and the others serve the reads, which fixes a read-heavy workload and does nothing for a write-heavy one.</p><pre><code>writes -&gt; the primary
+reads  -&gt; the replicas
+
+the replica is behind: a read may be stale
+the primary is a single point of failure</code></pre></section><section><h2>The connection pool</h2><p>Every connection to a database costs memory on both sides, and opening one per request is what exhausts the server. The pool holds a fixed number open and hands them out, so the limit is a number you chose rather than a number you discovered.</p><pre><code>const pool = new Pool({max: 20, idleTimeoutMillis: 30000});
+
+20 connections, reused
+not one per request</code></pre></section><section><h2>PgBouncer</h2><p>PgBouncer sits between the application and the database and multiplexes many client connections onto few server connections. It is the answer when the application cannot be changed, because the pool is in the proxy rather than in the code.</p><pre><code>client (1000) -&gt; pgbouncer (20) -&gt; postgres (20)
+
+pgbouncer holds 20 real connections
+and serves 1000 clients from them</code></pre></section><section><h2>Transaction pooling</h2><p>PgBouncer has three modes. Session pooling keeps the session state. Transaction pooling hands the server connection back after each transaction, which is the fast mode but breaks anything that relies on session state — a temporary table or a `SET` that lasts.</p><pre><code>session      one server connection per client for the session
+transaction   released after each transaction
+statement    released after each statement
+
+transaction mode does not support session state</code></pre></section><section><h2>Sharding</h2><p>Sharding splits the data across several databases by a key, and each shard owns a slice. It scales writes as well as reads, at the cost of queries that span shards and transactions that span shards no longer being simple.</p><pre><code>shard = hash(user_id) % 4
+
+user 41 -&gt; shard 1
+user 42 -&gt; shard 2
+
+a query across all shards has to fan out</code></pre></section><section><h2>Choosing a shard key</h2><p>The shard key decides which rows live together, and it is very hard to change. It has to spread the traffic evenly, put the rows that are always queried together in the same shard, and not be a value that grows without bound.</p><pre><code>good:  tenant_id   the rows for one tenant are together
+bad:   user_id     a hot user hits one shard
+bad:   timestamp   the newest shard gets all the writes</code></pre></section><section><h2>Citus</h2><p>Citus turns one PostgreSQL into a distributed one: the tables are distributed across worker nodes and the coordinator splits the query. It works best when the queries touch one shard, which is the same requirement as any other sharding scheme.</p><pre><code>coordinator -&gt; worker 1 (shard 0)
+           -&gt; worker 2 (shard 1)
+
+SELECT count(*) FROM orders   # has to fan out
+SELECT * FROM orders WHERE tenant_id = $1   # one worker</code></pre></section><section><h2>The cache layers</h2><p>There is more than one place to cache. The browser cache is before the network. The CDN cache is before the server. The application cache is in the process. The Redis cache is beside the database. Each one is closer to the user and each one is easier to get wrong.</p><pre><code>browser  -&gt; CDN  -&gt; app  -&gt; Redis  -&gt; database
+
+the closest one is the fastest and the stalest</code></pre></section><section><h2>Cache invalidation</h2><p>The three ways to keep a cache honest: write through, where the write goes to the cache and the store together; write behind, where the cache is written first and the store is updated asynchronously; and invalidate, where the write goes to the store and the cache entry is deleted.</p><pre><code>write through   the write updates both
+write behind    the cache first, the store later
+invalidate      the store, then delete the key</code></pre></section><section><h2>The cache stampede</h2><p>When a popular key expires, every request at once misses it and every one of them does the same expensive work. The fix is to hold a lock for one of them and let the others wait, or to refresh the key before it expires rather than after.</p><pre><code>miss -&gt; one request takes the lock
+     -&gt; the others wait
+     -&gt; the first refreshes the key
+     -&gt; the lock is released</code></pre></section><section><h2>The recursive DNS query</h2><p>When a resolver has no answer it asks another one, and if that one has no answer it asks another. The chain ends at the authoritative server, and the answer is cached on the way back. The latency of a cold lookup is the sum of every hop.</p><pre><code>client -&gt; resolver -&gt; root -&gt; .com -&gt; example.com
+
+each hop is cached on the way back</code></pre></section><section><h2>Compute contention</h2><p>When several requests compete for the same CPU, they queue and the latency of each one rises. The design answers are to give each part its own resource, to reduce the work per request, or to queue at the front and shed the load rather than let it pile up inside the request.</p><pre><code>the CPU is the contended resource
+
+fixes:  more of them, less work each, or shed early</code></pre></section><section><h2>The service breakdown</h2><p>Splitting a monolith into services buys independent deployment and independent scaling, and costs a network call on every boundary. The split is worth it where the parts change at different rates or scale differently, and not worth it elsewhere.</p><pre><code>split where:
+  the parts deploy at different rates
+  the parts scale differently
+
+not for:
+  a shared transaction
+  a chatty call on every request</code></pre></section><section><h2>The inventory service</h2><p>The service that owns the stock. It is the one that has to be correct, so it owns its table and nothing else writes to it. The order service asks it, and the answer has to be quick because it is on the checkout path.</p><pre><code>inventory service
+  owns: stock
+  exposes: reserve(sku, qty), release(sku, qty)
+
+nothing else writes to the stock table</code></pre></section><section><h2>The order service</h2><p>The service that owns the orders. It orchestrates: it takes the order, asks inventory to reserve, takes the payment and then confirms. The interesting part is what happens when the payment fails after the reservation — the order has to be marked so it does not sit half-finished.</p><pre><code>create order
+  -&gt; reserve the stock
+  -&gt; take the payment
+  -&gt; if the payment fails: release the stock, mark it failed
+  -&gt; else: confirm</code></pre></section><section><h2>The saga</h2><p>A distributed transaction across services is a saga: a sequence of local transactions with a compensating action for each. There is no rollback across services, so each step needs a way to undo itself, and the process has to be able to stop half way.</p><pre><code>step 1  create the order
+step 2  reserve the stock   -&gt; undo: release
+step 3  take the payment      -&gt; undo: refund
+
+any step failing starts the undos in reverse</code></pre></section><section><h2>The idempotency key</h2><p>A client that retries after a timeout does not know whether the first attempt worked. The idempotency key is sent with the request and the server remembers the result, so the retry returns the first answer instead of doing the work twice.</p><pre><code>POST /orders
+Idempotency-Key: 8f21-a
+
+the server stores the key with the result
+and returns the same result on a retry</code></pre></section><section><h2>The rate limit across services</h2><p>A limit enforced inside one service is a limit for that service. A limit that has to hold across several needs shared state, and the shared state is where the design decision lives: a central store is accurate and a bottleneck, and a local estimate is fast and approximate.</p><pre><code>central   exact, one extra hop, one more thing to be up
+local     fast, approximate, over-counts under a failure</code></pre></section><section><h2>Testing a microservices system</h2><p>The pyramid changes shape. There are still unit tests, but the integration tests are where the value is, and the end-to-end test is the expensive one that runs against the deployed system. The contract between services is what the integration test checks.</p><pre><code>unit         many, fast
+contract      the shape each service promises
+integration   the services together
+end to end    a few, slow, against what is deployed</code></pre></section><section><h2>Check your understanding</h2><p>Given a number of users, work out the peak requests per second and the machines they need, and say what makes a service stateless.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=sysdesignaws-001-building-a-distributed-task-processing-s">Building a distributed task processing s</a></li><li><a href="../../devops.html?exercise=sysdesignaws-002-automating-mysql-backups-on-aws-ec2-to-s">Automating MySQL backups on AWS EC2 automate s</a></li><li><a href="../../devops.html?exercise=sysdesignaws-003-database-replication-using-postgresql">Database replication using PostgreSQL</a></li><li><a href="../../devops.html?exercise=sysdesignaws-004-master-slave-db-replication-with-health-">Master slave db replication with health</a></li><li><a href="../../devops.html?exercise=sysdesignaws-005-postgresql-on-aws">System design labs using AWS</a></li><li><a href="../../devops.html?exercise=sysdesignaws-006-understanding-connection-pooling-in-node">Understanding connection pooling in Node</a></li><li><a href="../../devops.html?exercise=sysdesignaws-007-pgbouncer-enhancing-postgresql-performan">Pgbouncer enhancing PostgreSQL performance</a></li><li><a href="../../devops.html?exercise=sysdesignaws-008-citus-scaling-postgresql">System design labs using AWS (part 2)</a></li><li><a href="../../devops.html?exercise=sysdesign-001-understanding-recursive-dns-queries-with">Understanding recursive DNS queries without</a></li><li><a href="../../devops.html?exercise=sysdesign-002-compute-layer-contention">Compute layer contention</a></li><li><a href="../../devops.html?exercise=sysdesign-003-single-postgresql-instance-with-node-js">Single PostgreSQL instance with Node JavaScript</a></li><li><a href="../../devops.html?exercise=sysdesign-004-read-replicas-with-postgresql-streaming-">Read replicas with PostgreSQL streaming</a></li><li><a href="../../devops.html?exercise=sysdesign-005-pgbouncer-postgresql-connection-pooling">Pgbouncer PostgreSQL connection pooling</a></li><li><a href="../../devops.html?exercise=sysdesign-006-database-sharding">Database sharding</a></li><li><a href="../../devops.html?exercise=sysdesign-007-scaling-postgresql-with-citus">Scaling PostgreSQL with citus</a></li><li><a href="../../devops.html?exercise=sysdesign-008-caching-understanding-cache-layers-and-s">Caching understanding cache layers handle s</a></li><li><a href="../../devops.html?exercise=ecom-001-e-commerce-microservices-testing-guide-a">E commerce microservices testing guide a</a></li><li><a href="../../devops.html?exercise=ecom-002-inventory-service-breakdown">E commerce microservices docs</a></li><li><a href="../../devops.html?exercise=ecom-003-order-service-breakdown">E commerce microservices docs (part 2)</a></li><li><a href="../../devops.html?exercise=ecom-004-product-service-breakdown">E commerce microservices docs (part 3)</a></li><li><a href="../../devops.html?exercise=ecom-005-user-service-breakdown">E commerce microservices docs (part 4)</a></li><li><a href="../../devops.html?exercise=ecom-006-e-commerce-microservices-with-docker">E commerce microservices with Docker</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloud-running-an-application-under-systemd.html">Previous chapter</a><a href="system-design-design-problems.html">Next chapter</a></nav></main></body></html>

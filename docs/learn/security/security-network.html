@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Security · Network · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cybersecurity Lab</a></p><h1>Security · Network</h1><p>Control the traffic, see it, and keep the parts of the network apart.</p><section><h2>The firewall rule</h2><p>A firewall rule is a source, a destination, a port and a decision. The rule that matters is the one that opens a port to the whole internet, because that is the difference between a service and an open door. The default-deny posture is the one worth aiming for: deny everything, then add the rules the traffic actually needs.</p><pre><code>allow  tcp  443    10.0.0.0/8      # from inside the network only
+allow  tcp  22     203.0.113.7/32   # from one administration address
+deny   all  all     0.0.0.0/0        # everything else
+
+# &quot;0.0.0.0/0&quot; on port 22 is the rule that ends up in the news</code></pre></section><section><h2>The segmentation</h2><p>Segmentation divides the network so that a compromise in one part does not reach another. The subnet is the coarse version and the access control list is the fine one; the difference between them is the reason a guest laptop cannot reach the database even though they are on the same physical network. The rule of thumb is that the segment boundary follows the data boundary.</p><pre><code>guest       wifi        nothing but the internet
+users       corporate   the internal services
+servers     isolated    the application and the data
+management  isolated    everything, and nothing else</code></pre></section><section><h2>The intrusion detection system</h2><p>An IDS watches the traffic for the signatures of known attacks and for the anomalies that do not fit the pattern. The signature rules are cheap to write and easy to evade. The anomaly rules catch what nobody has written a rule for yet, and they are the ones that need tuning, because an anomaly rule that is never right is turned off.</p><pre><code>suricata -S ids.rules -l /var/log/suricata
+
+# a signature
+alert tcp any any -&gt; any 445 (msg:&quot;SMB write file&quot;; \
+  content:&quot;|ff 53 00 2f|&quot;; sid:2027001;)</code></pre></section><section><h2>The modern protocols</h2><p>The protocols that are old are the ones with the known breaks, and the configuration that matters is the minimum version. TLS 1.0 and 1.1 are deprecated; TLS 1.2 and 1.3 are current. On the cipher side, the suites that do not authenticate are the ones to remove, because they protect the confidentiality of the data but not its integrity.</p><pre><code>minVersion: &quot;1.2&quot;
+ciphersuites:
+  - TLS_AES_256_GCM_SHA384
+  - TLS_AES_128_GCM_SHA256
+  - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384</code></pre></section><section><h2>The DNS layer</h2><p>A resolver that refuses to answer for the domains on the known-malicious list stops a good deal of the traffic before it starts. It is a low-value control that catches a lot, and it is best combined with the others rather than trusted alone. The other DNS control is the resolver configuration in the office, which decides which internal names resolve where.</p><pre><code># dnsmasq
+addn-hosts=/etc/dnsmasq.d/malware.lists
+server=1.1.1.1
+
+# and the split resolver for the internal names</code></pre></section><section><h2>The bastion and the tunnel</h2><p>The bastion is the host that is allowed to reach the servers, and everything else reaches the servers through it. That means one thing to log, one thing to patch and one thing to watch. The site-to-site VPN does the same thing across sites, joining the office network to the data centre network so the addresses are routable between them.</p><pre><code>ssh -J bastion.example.com app-01
+
+# and the tunnel
+ipsec status
+ip xfrm state</code></pre></section><section><h2>Seeing the traffic</h2><p>The flow record is the cheapest useful thing you can collect: who talked to whom, on which port, for how long, and how many bytes. It cannot see inside the traffic, which is why it complements the IDS rather than replacing it. Its value is in the baseline: the record that is normal until it is not.</p><pre><code>def top_talkers(records):
+    totals = {}
+    for r in records:
+        totals[r[&quot;src&quot;]] = totals.get(r[&quot;src&quot;], 0) + r[&quot;bytes&quot;]
+    return sorted(totals.items(), key=lambda kv: -kv[1])[:10]</code></pre></section><section><h2>Check your understanding</h2><p>Write the firewall rules with a default-deny posture, describe the four segments and what each one may reach, write the TLS policy with the minimum version, write the IDS signature, the DNS blocklist line and the bastion command, and write the function that finds the top talkers from the flow records.</p></section><section><h2>Practice</h2><ul><li><a href="../../security.html?exercise=sec-29-firewall-rule">Open only what is needed</a></li><li><a href="../../security.html?exercise=sec-30-segments">Split the network into segments</a></li><li><a href="../../security.html?exercise=sec-31-vpn-tunnel">Check the tunnel is up</a></li><li><a href="../../security.html?exercise=sec-32-ids-rule">Write the intrusion rule</a></li><li><a href="../../security.html?exercise=sec-33-dns-blocklist">Block the known bad names</a></li><li><a href="../../security.html?exercise=sec-34-tls-policy">Require the modern protocols</a></li><li><a href="../../security.html?exercise=sec-35-bastion-host">Reach the servers through the bastion</a></li><li><a href="../../security.html?exercise=sec-36-netflow">Read the flow record</a></li></ul></section><nav aria-label="Chapter navigation"><a href="security-access.html">Previous chapter</a><a href="security-endpoint.html">Next chapter</a></nav></main></body></html>

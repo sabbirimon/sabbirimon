@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data services · Authentication · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">SQL Lab</a></p><h1>Data services · Authentication</h1><p>Know who is calling the API, and keep the password out of the database in a form that cannot be reversed.</p><section><h2>Why the API needs to know</h2><p>The API is reached over HTTP, and an HTTP request carries no proof of who sent it. Every rule in the system — which files you may read, which keys you may see, whose directory you may sync — needs an identity to apply to. So the first thing the server does is turn the request into a user, or refuse the request. Authentication is that step; authorisation is what it does with the answer.</p><pre><code>// The token says who. The rules say what they may do.
+const user = verifyToken(req.headers.authorization);
+if (!user) return res.status(401).end();
+
+const file = await lookupByPath(user.id, req.path);
+if (!file) return res.status(404).end();</code></pre></section><section><h2>The password is stored as a hash</h2><p>A password hash is a one-way function with a salt built in. bcrypt, Argon2 and scrypt are all deliberately slow, because a slow hash is what makes guessing a stolen hash expensive. The salt is stored with the hash and is different for every user, so two users with the same password do not have the same hash and one rainbow table does not cover both. The point is that the database never holds the password.</p><pre><code>import bcrypt from &quot;bcryptjs&quot;;
+
+const hash = await bcrypt.hash(password, 12);   // 12 rounds of work
+
+// The check is built into the comparison, so it is timing-safe
+const ok = await bcrypt.compare(password, hash);</code></pre></section><section><h2>What a token carries</h2><p>A JSON Web Token is a small JSON document, signed with a secret or a key. It carries the identity — who the user is, when the token was issued and when it expires — and nothing that should not be readable by the user who holds it. The signature is what makes it trustworthy: the server verifies it and knows nobody has edited the contents. A JWT is signed, not encrypted, so it must never carry a secret.</p><pre><code>const token = jwt.sign(
+  { sub: user.id, email: user.email },
+  process.env.JWT_SECRET,
+  { expiresIn: &quot;1h&quot; }
+);
+
+// The server verifies the signature and the expiry
+const payload = jwt.verify(token, process.env.JWT_SECRET);</code></pre></section><section><h2>The order of the checks</h2><p>Verify the token first, because everything after it depends on who is calling. Then check what that user may do — the authorisation step — and only then touch any data. The password check belongs at the point of login, not on every request: after the first successful check the client holds a token and sends that instead of the password.</p><pre><code>// Login: the password is checked once
+POST /login { email, password }
+  -&gt; verify with bcrypt.compare
+  -&gt; issue a token
+
+// Every later request: the token is checked, the password is not
+GET /sync
+Authorization: Bearer &lt;token&gt;</code></pre></section><section><h2>Check your understanding</h2><p>Say how a password is stored so it cannot be reversed, what a JWT carries, and why the password is checked at login and not on every request.</p></section><section><h2>Practice</h2><ul><li><a href="../../sql.html?exercise=metadatasync-006-protect-the-api-with-jwt-and-bcrypt">Protect the API with JWT and bcrypt</a></li></ul></section><nav aria-label="Chapter navigation"><a href="data-services-permanent-object-keys.html">Previous chapter</a><a href="data-services-watching-for-changes.html">Next chapter</a></nav></main></body></html>

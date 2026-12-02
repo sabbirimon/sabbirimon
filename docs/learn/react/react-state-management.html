@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>React · State Management · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">React Lab</a></p><h1>React · State Management</h1><p>Decide where state lives and how it is shared.</p><section><h2>The three kinds of state</h2><p>Local state belongs to one component and is held with `useState`. Lifted state belongs to the nearest common parent and is passed down as props. Global state belongs to the whole application and is shared through a context or a store. Most of what looks like global state is really lifted state that has been pushed too far down.</p><pre><code>local    useState in one component
+lifted   useState in a parent, passed as props
+global   a store, for things many unrelated parts need</code></pre></section><section><h2>Context</h2><p>Context passes a value down the tree without the intermediate components having to accept it as a prop. It is right for things that are the same everywhere, like the current user or the theme. It is wrong for things that change often, because every consumer re-renders when the value changes.</p><pre><code>const ThemeContext = createContext(&quot;light&quot;);
+
+function App() {
+  return (
+    &lt;ThemeContext.Provider value=&quot;dark&quot;&gt;
+      &lt;Toolbar /&gt;
+    &lt;/ThemeContext.Provider&gt;
+  );
+}
+
+const theme = useContext(ThemeContext);</code></pre></section><section><h2>A reducer</h2><p>A reducer holds the state and a function that says how each action changes it. The two are separate, so the change logic can be tested on its own, and every change goes through the same named action, which makes the flow easy to follow.</p><pre><code>function reducer(state, action) {
+  switch (action.type) {
+    case &quot;added&quot;:
+      return { ...state, items: [...state.items, action.item] };
+    case &quot;removed&quot;:
+      return { ...state, items: state.items.filter(i =&gt; i.id !== action.id) };
+    default:
+      return state;
+  }
+}
+
+const [state, dispatch] = useReducer(reducer, { items: [] });</code></pre></section><section><h2>A store</h2><p>A store keeps the state outside the tree and gives any component a way to read it and to send actions. This is the answer when many unrelated parts of the application need the same data, and when that data changes often. Zustand and Redux are the two most used.</p><pre><code>import { create } from &quot;zustand&quot;;
+
+const useCart = create(set =&gt; ({
+  items: [],
+  add: item =&gt; set(state =&gt; ({ items: [...state.items, item] })),
+  remove: id =&gt; set(state =&gt; ({ items: state.items.filter(i =&gt; i.id !== id) }))
+}));
+
+function Cart() {
+  const items = useCart(s =&gt; s.items);
+}</code></pre></section><section><h2>Server data is not client state</h2><p>Data that lives on a server is fetched and cached, and it has its own lifecycle: it is stale, it is refetched, it fails. A library such as TanStack Query handles that, with a cache keyed by the request, background refetching and a loading and error state per query.</p><pre><code>const { data, isLoading, error } = useQuery({
+  queryKey: [&quot;tracks&quot;],
+  queryFn: () =&gt; fetch(&quot;./api/tracks&quot;).then(r =&gt; r.json())
+});
+
+if (isLoading) return &lt;Spinner /&gt;;
+if (error) return &lt;ErrorBox /&gt;;</code></pre></section><section><h2>Choosing</h2><p>Start with local state and lift it when two components need it. Reach for context when the value is the same everywhere. Reach for a store when many unrelated parts need it and it changes often. Reach for a query library when the data comes from a server. The common mistake is a global store used for everything, which makes every component a subscriber to everything.</p><pre><code>one component          -&gt; useState
+two siblings            -&gt; lift to the parent
+the same everywhere     -&gt; context
+many parts, changes often -&gt; a store
+data from a server      -&gt; a query library</code></pre></section><section><h2>Check your understanding</h2><p>Say where you would put a piece of state in three different situations, and explain why context is a poor fit for data that changes often.</p></section><section><h2>Practice</h2><ul><li><a href="../../react.html?exercise=react-35-lift-state-up-to-the-parent">Lift state up to the parent</a></li><li><a href="../../react.html?exercise=react-36-share-a-value-through-a-provider">Share a value through a provider</a></li></ul></section><nav aria-label="Chapter navigation"><a href="react-styling.html">Previous chapter</a><a href="../../exams/?track=react">Take practical exam</a></nav></main></body></html>

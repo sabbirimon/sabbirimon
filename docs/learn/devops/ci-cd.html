@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CI/CD · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>CI/CD</h1><p>Get the code from a commit to a running service, the same way every time.</p><section><h2>The pipeline</h2><p>A pipeline is a chain of stages: build, test, package, deploy. Each stage takes the output of the one before it, and a failure stops the chain. The definition lives in the repository, so it is reviewed like code.</p><pre><code>build  -&gt;  test  -&gt;  package  -&gt;  deploy
+
+# every commit goes through the same chain</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DscEDHsr3APg">CI/CD explained in 100 seconds</a></p></section><section><h2>The stages</h2><p>Build turns the source into an artifact. Test checks it. Package makes it into something shippable — usually an image. Deploy puts it where it runs. The artifact should be built once and promoted, not rebuilt at each stage.</p><pre><code>build   compile, bundle
+test    unit, integration, security
+package docker build, push to the registry
+deploy  apply to the cluster</code></pre></section><section><h2>Triggers</h2><p>A pipeline starts on an event: a push, a pull request, a tag, a schedule. Narrow triggers keep the runs down, and the pull request run is what stops a broken change from reaching the branch.</p><pre><code>on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]</code></pre></section><section><h2>Environments and approvals</h2><p>The environments are the stages of the deployment — staging, production. A protection rule can require an approval before the production stage, which is the human gate in an otherwise automatic chain.</p><pre><code>environments:
+  production:
+    url: https://notes.example.com
+
+# with a required reviewer:
+#   deployment protection rule -&gt; required reviewers</code></pre></section><section><h2>Rolling back a release</h2><p>The release is not the end of the story. A deployment that turns out to be wrong has to be undone, and that has to be as quick and as boring as the deployment itself.</p><pre><code>kubectl rollout undo deployment/notes
+
+# or, if the artifact itself was bad:
+kubectl set image deployment/notes notes=notes:1.3.2</code></pre></section><section><h2>Build once, promote</h2><p>The artifact that gets tested is the artifact that goes to production. If each environment rebuilds, then what was tested is not what is running, and the test means nothing. Build once, tag it with the commit, promote the tag.</p><pre><code>build once:  notes:1.4.0-&lt;sha&gt;
+test it:     notes:1.4.0-&lt;sha&gt;
+staging:     notes:1.4.0-&lt;sha&gt;
+production:  notes:1.4.0-&lt;sha&gt;
+
+never rebuild between environments</code></pre></section><section><h2>The pipeline file</h2><p>A GitHub Actions pipeline is a YAML file in `.github/workflows`. It names the trigger, the jobs and the steps, and each job runs on a fresh machine, so a job cannot rely on anything a previous job left behind unless it passed it on.</p><pre><code>name: build
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npm test</code></pre></section><section><h2>Jobs and dependencies</h2><p>Jobs run in parallel by default and `needs` sets the order. A job that needs another waits for it, and it does not run at all if the one it needs failed — which is how a broken build stops the deployment.</p><pre><code>jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps: [...]
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps: [...]
+
+  deploy:
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    steps: [...]</code></pre></section><section><h2>Running in a container</h2><p>A job can run its steps inside a container, which is how you get the same toolchain the service uses. The container image is declared on the job and the steps run inside it.</p><pre><code>jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: node:22-alpine
+    steps:
+      - run: npm ci
+      - run: npm run build</code></pre></section><section><h2>Caching and artifacts</h2><p>Two different things. A cache speeds up a later job by reusing a dependency directory; an artifact passes an output from one job to the next. The cache is invisible to the pipeline graph and the artifact is part of it.</p><pre><code>- uses: actions/cache@v4
+  with:
+    path: ~/.npm
+    key: npm-${{ hashFiles('package-lock.json') }}
+
+- uses: actions/upload-artifact@v4
+  with:
+    name: build-output
+    path: dist/</code></pre></section><section><h2>Secrets in a pipeline</h2><p>Secrets are stored in the repository settings and exposed to a step as an environment variable. They are masked in the log, but a step that prints one anyway will leak it, so the rule is never to echo them.</p><pre><code>steps:
+  - run: |
+      echo &quot;${{ secrets.DOCKER_PASSWORD }}&quot; \
+        | docker login --password-stdin
+
+# never: echo ${{ secrets.DOCKER_PASSWORD }}</code></pre></section><section><h2>Environments and secrets together</h2><p>An environment holds the protection rules and the secrets for one stage. A job that names an environment gets that stage's approval rule and that stage's secrets, which is how the production credentials stay out of the build job.</p><pre><code>jobs:
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: kubectl apply -f k8s/</code></pre></section><section><h2>Self-hosted runners</h2><p>A self-hosted runner is a machine you run that picks up jobs from the queue. It is worth it when the job needs a GPU, a network it can reach, or a licence that is already on the machine — and it is a security commitment, because the runner executes whatever the workflow tells it to.</p><pre><code># on the runner machine
+./run.sh --url https://github.com/owner/repo \
+        --token &lt;the registration token&gt;
+
+# in the workflow
+runs-on: [self-hosted, linux, x64, production]</code></pre></section><section><h2>A runner in Kubernetes</h2><p>The runner runs as a pod, so it is scheduled like anything else and it comes with the cluster's network. The registration token is passed in as a secret and the pod is removed after the job, which is the pattern that keeps the runner from lingering.</p><pre><code>apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    actions.github.com/runner: &quot;true&quot;
+spec:
+  containers:
+    - name: runner
+      image: summerwind/actions-runner
+      env:
+        - name: RUNNER_TOKEN
+          valueFrom:
+            secretKeyRef: {name: runner-secret, key: token}</code></pre></section><section><h2>Jenkins</h2><p>Jenkins is a pipeline server you run yourself. A job is a piece of configuration in the Jenkins interface or in a Jenkinsfile in the repository, and a build agent is the machine the build runs on.</p><pre><code>pipeline {
+  agent any
+  stages {
+    stage(&quot;Build&quot;) { steps { sh &quot;make build&quot; } }
+    stage(&quot;Test&quot;)  { steps { sh &quot;make test&quot; } }
+  }
+}</code></pre></section><section><h2>Jenkins agents</h2><p>The controller schedules the work and the agents do it. Agents can be over SSH or through the Kubernetes plugin, and the reason to separate them is that the build is the part that needs the heavy resources.</p><pre><code>pipeline {
+  agent { label &quot;linux-k8s&quot; }
+  stages { stage(&quot;Build&quot;) { steps { sh &quot;make&quot; } } }
+}
+
+# the agent connects over ssh or the kubernetes plugin</code></pre></section><section><h2>Jenkins as a container build agent</h2><p>An agent that is a container gets a clean environment every time and the image can be pinned. The trade is the start-up cost, which is why a warm pool of agents exists in the setups that care.</p><pre><code>pipeline {
+  agent {
+    docker { image &quot;maven:3.9-eclipse-temurin-21&quot; }
+  }
+  stages { stage(&quot;Build&quot;) { steps { sh &quot;mvn package&quot; } } }
+}</code></pre></section><section><h2>Credentials in Jenkins</h2><p>Jenkins keeps its own credential store, and a pipeline reads from it rather than from a variable typed into the job. The id is what the pipeline refers to, so the secret itself is never in the pipeline file.</p><pre><code>withCredentials([usernamePassword(
+  credentialsId: &quot;registry-creds&quot;,
+  usernameVariable: &quot;REG_USER&quot;,
+  passwordVariable: &quot;REG_PASS&quot;)]) {
+  sh &quot;docker login -u $REG_USER -p $REG_PASS&quot;
+}</code></pre></section><section><h2>ArgoCD</h2><p>ArgoCD is GitOps: the repository holds the desired state of the cluster and ArgoCD makes the cluster match it. It watches the repository and also watches the cluster, and when they differ it says so and can correct it.</p><pre><code>the repository holds the manifests
+        |
+        v
+ArgoCD polls both and reconciles one to the other
+
+OutOfSync -&gt; a change is not applied yet</code></pre></section><section><h2>The sync policy</h2><p>Automatic sync applies the change as soon as it is seen. Manual sync waits for a human. Self-heal is the third setting and the one that matters: it puts the cluster back when somebody changes it by hand.</p><pre><code>spec:
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true</code></pre></section><section><h2>The ArgoCD application</h2><p>An Application points at a repository, a path and a destination cluster. It is the unit of deployment: one for staging, one for production, each with its own sync policy and its own secrets.</p><pre><code>apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: notes
+spec:
+  source:
+    repoURL: https://github.com/owner/infra
+    path: clusters/production
+    targetRevision: main
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: notes</code></pre></section><section><h2>ArgoCD image updater</h2><p>The manifests hold a tag, and the tag has to move when a new image is built. The image updater watches the registry and rewrites the tag in the repository, and the sync then picks it up. The pull request it opens is what a reviewer approves.</p><pre><code>argocd-image-updater writes:
+  image: notes:1.4.0   -&gt;  image: notes:1.5.0
+
+and opens a pull request</code></pre></section><section><h2>Secrets in a GitOps pipeline</h2><p>A repository holds manifests, and a manifest with a secret in it is a secret in the repository. The usual pattern is to seal the value with a key the cluster holds, so the repository holds ciphertext and the cluster holds the key.</p><pre><code>kubectl create secret generic sealed-secret \
+  --dry-run=client -o yaml \
+  | kubeseal -o yaml | kubectl apply -f -
+
+the repository holds the sealed value; the cluster holds the key</code></pre></section><section><h2>Choosing a trigger</h2><p>Narrow is better. A run on every push to every branch burns minutes for no reason; a run on a pull request to the main branch is the one that protects the branch, and a run on a tag is the one that releases.</p><pre><code>on:
+  pull_request:      {branches: [main]}   # check the change
+  push:             {branches: [main]}   # after it lands
+  release:
+    types: [published]                       # build the release
+  workflow_dispatch: {}                     # run it by hand</code></pre></section><section><h2>A pipeline that can be trusted</h2><p>A pipeline is trusted when the same commit always produces the same artifact, the artifact is what gets deployed, and the deploy is recorded so it can be undone. Everything else is decoration.</p><pre><code>same commit   -&gt; same artifact
+that artifact -&gt; tested, staged, production
+the deploy    -&gt; recorded with the commit that caused it</code></pre></section><section><h2>Check your understanding</h2><p>Name the four stages of a pipeline, say what should be built once and promoted, and describe how a rollback works.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=argocd-001-automating-kubernetes-application-deploy">Automating Kubernetes application Deployment</a></li><li><a href="../../devops.html?exercise=argocd-002-gitops-ci-cd-pipeline-with-github-action">Gitops CI CD pipeline with GitHub actions</a></li><li><a href="../../devops.html?exercise=argocd-003-argocd-multi-cluster-deployment-in-aws-w">Argocd multi cluster Deployment in AWS w</a></li><li><a href="../../devops.html?exercise=argocd-004-argocd-image-updater-for-automated-appli">Argocd image updater for automated applications</a></li><li><a href="../../devops.html?exercise=jenkins-001-getting-started-with-jenkins">Getting started with Jenkins</a></li><li><a href="../../devops.html?exercise=jenkins-002-creating-and-managing-your-first-jenkins">Creating and managing your first Jenkins</a></li><li><a href="../../devops.html?exercise=jenkins-003-setting-up-a-jenkins-agent-using-ssh-key">Setting up a Jenkins agent using SSH keys</a></li><li><a href="../../devops.html?exercise=jenkins-004-configuring-docker-containers-as-build-a">Configuring Docker containers as build a</a></li><li><a href="../../devops.html?exercise=jenkins-005-building-a-java-application-with-maven-u">Building a Java application with Maven u</a></li><li><a href="../../devops.html?exercise=jenkins-006-build-a-java-application-with-maven-usin">Build a Java application with Maven using</a></li><li><a href="../../devops.html?exercise=jenkins-007-hosting-jenkins-on-kubernetes-a-comprehe">Hosting Jenkins on Kubernetes a comprehe</a></li><li><a href="../../devops.html?exercise=jenkins-008-ci-cd-pipeline-using-jenkins">CI CD pipeline using Jenkins</a></li><li><a href="../../devops.html?exercise=jenkins-009-ci-cd-pipeline-using-jenkins-and-monitor">CI CD pipeline using Jenkins and monitor</a></li><li><a href="../../devops.html?exercise=jenkins-010-automating-docker-image-builds-and-pushe">Automating Docker image builds and pushe</a></li><li><a href="../../devops.html?exercise=ghactions-001-introduction-to-github-actions">Introduction to GitHub actions</a></li><li><a href="../../devops.html?exercise=ghactions-002-github-actions-multiple-jobs-with-depend">GitHub actions multiple jobs with depend</a></li><li><a href="../../devops.html?exercise=ghactions-003-github-actions-with-docker-and-nginx">GitHub actions with Docker and Nginx</a></li><li><a href="../../devops.html?exercise=ghactions-004-self-hosted-github-actions-runner-setup">Self hosted GitHub actions runner setup</a></li><li><a href="../../devops.html?exercise=ghactions-005-self-hosted-runner-in-kubernetes">Self hosted runner in Kubernetes</a></li><li><a href="../../devops.html?exercise=ghactions-006-git-runner-aws">Git runner AWS</a></li><li><a href="../../devops.html?exercise=ghactions-007-self-hosted-runner-in-k3s-cluster-runnin">Self hosted runner in k3s cluster runnin</a></li><li><a href="../../devops.html?exercise=ghactions-008-documentation-setting-up-k3s-using-ansib">Documentation setting up k3s using Ansible</a></li><li><a href="../../devops.html?exercise=ghactions-009-building-a-ci-cd-pipeline-for-e-commerce">Building a CI CD pipeline for e commerce</a></li><li><a href="../../devops.html?exercise=ghactions-010-building-a-ci-cd-pipeline-for-crud-appli">Building a CI CD pipeline for CRUD application</a></li><li><a href="../../devops.html?exercise=ghactions-011-self-hosted-runner-in-kubernetes">Self hosted runner in Kubernetes (Part 2)</a></li><li><a href="../../devops.html?exercise=ghactions-012-automated-deployment-of-k3s-on-aws">Automated Deployment of k3s on AWS</a></li></ul></section><nav aria-label="Chapter navigation"><a href="containers-docker-deep-dive.html">Previous chapter</a><a href="automation.html">Next chapter</a></nav></main></body></html>

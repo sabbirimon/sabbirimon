@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>System design · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Systems Lab</a></p><h1>System design</h1><p>Work out what happens to a backlog and to a database when a single control changes.</p><section><h2>A queue is three numbers, not one</h2><p>Queueing arithmetic goes wrong when arrivals, service capacity and the starting backlog are mixed together. Keep them separate and the model is trivial: work out how many jobs arrived, how many the workers could finish in the window, and subtract one from the other.</p><p>Here the queue starts with 15 jobs, 12 more arrive, and each worker finishes 6 jobs in the window. Three workers serve 18, so 27 − 18 = 9 jobs are left. Four workers serve 24 and leave 3. Five workers serve 30, which clears the queue entirely, and the answer cannot go below zero however many workers you add.</p><pre><code>Starting backlog   15 jobs
+Arrivals           12 jobs
+Workers            3
+Service per worker 6 jobs
+
+served = 3 x 6 = 18
+backlog = 15 + 12 - 18 = 9
+
+5 workers -&gt; 27 - 30 -&gt; 0, never negative</code></pre></section><section><h2>Adding workers has a cost</h2><p>Queueing time is not linear in workers. When the queue is short, adding a worker buys you almost nothing because the workers are idle much of the time. When the queue is long, adding a worker cuts the wait roughly in proportion.</p><p>The practical consequence is that a fixed wait-time target has a fixed concurrency requirement, and the cheapest fix is usually to make the jobs shorter or to remove work from the queue, not to keep adding workers to a service that is already running hot.</p><pre><code>Little's law:  L = lambda x W
+  L  = number of jobs in the system
+  lambda = arrival rate
+  W  = average time a job spends in the system
+
+If you want W under 2 s at 30 arrivals a second,
+then L must stay under 60.</code></pre></section><section><h2>A cache hit is a database read you did not make</h2><p>The cache is a copy kept close to the caller so the expensive origin does not have to answer the same question twice. Every hit saves exactly one origin read, so the load on the database is the number of requests that missed.</p><p>This is why a cache hit rate is a database capacity number. At 85 per cent hits, 15 of every 100 reads reach the database. Drop the hit rate to 50 per cent and the same traffic produces double the database load — 50 origin reads instead of 15 — with no change in visitor numbers at all.</p><pre><code>requests per window   100
+hits per window        85
+origin reads = 100 - 85 = 15
+
+At 50% hits -&gt; 50 origin reads
+At 95% hits -&gt;  5 origin reads</code></pre></section><section><h2>Know which way to move the lever</h2><p>A low hit rate has several possible causes and they need different fixes. A cold cache after a deploy or a restart is temporary and self-corrects. A cache that is too small for the working set thrashes, evicting entries before they are used again, and the fix is more cache or a better eviction policy. A cache whose keys include something that changes every request, such as a timestamp, will never hit at all, and no amount of memory will help.</p><pre><code>Symptom -&gt; likely cause
+  cold right after a deploy   -&gt; cache warm-up, wait it out
+  hits always low            -&gt; key includes a varying field
+  hits low under load only   -&gt; cache too small, evicting early
+  one key hot                -&gt; no negative caching, misses re-query</code></pre></section><section><h2>Little's law turns a rate into a population</h2><p>In a stable system the average number of requests in flight equals the arrival rate multiplied by the average time each one spends there. If a service takes 200 requests a second and each request takes 50 milliseconds in the system, the average population is 10 — ten requests are in flight at any moment on average.</p><p>The law is useful because it is true for almost any queue, and because it converts a latency problem into a capacity problem. When the population grows while the rate stays the same, the time in system has to have grown, and you now know which number to go and look at.</p><pre><code>arrival rate  200 requests/s
+time in system 50 ms = 0.05 s
+
+population = 200 x 0.05 = 10 in flight
+
+If the population rises to 20 at the same rate,
+then the time in system has doubled to 100 ms.</code></pre></section><section><h2>The cheapest fix depends on which side is slow</h2><p>A slow request is slow either in the code or in the wait. Code time is CPU and it scales by making the work smaller or the machine faster. Wait time is someone else's clock and it scales by making fewer calls, calling in parallel, or caching the answer so the call is not needed.</p><p>The measurement that separates them is the breakdown inside the request: how long was spent computing and how long was spent waiting on a dependency. Guessing wrong here is expensive, because adding CPU to a service that is waiting on a database changes nothing except the bill.</p><pre><code>total request time  120 ms
+  compute            15 ms
+  database wait      95 ms
+  network wait       10 ms
+
+The fix belongs to the 95 ms, not the 15 ms.
+Double the CPU and the request is still 105 ms.</code></pre></section><section><h2>Retries are a load multiplier, not a safety net</h2><p>A retry sends the same request again. If a service is already struggling and half its requests are timing out, retrying each one once doubles the load on a service that is already at its limit. The system gets slower, more requests time out, and the retries make it worse.</p><p>Retries are still right in some places — a read that failed on a transient network blip, a request that is safe to repeat. What makes them safe is a cap, a backoff so the retries are spread out rather than simultaneous, and a circuit breaker that stops sending entirely once the failure rate crosses a threshold. Retrying without those three is how a small outage becomes a large one.</p><pre><code>Without a cap:
+  100 req/s, 50% failing, 1 retry each
+  -&gt; the service receives 150 req/s
+  -&gt; more fail, more retry, the load climbs
+
+With a cap, backoff and a breaker:
+  -&gt; retries stop once the failure rate crosses the threshold</code></pre></section>
+      <section><h2>Design review</h2>
+      <p><a href="https://github.com/sabbirimon/system-design-primer">Read the System Design Primer</a></p>
+      <p>Design a product catalog that serves 2,000 item reads per second during a sale. The database can serve 400 reads per second. Price updates must appear within a minute.</p>
+      <ol><li>Calculate the minimum steady cache hit rate.</li><li>Choose a cache lifetime and explain how price updates reach readers.</li><li>Explain what happens after the cache is emptied. Describe what you would measure before increasing traffic.</li></ol>
+      <details><summary>Compare your design</summary><p>At least 80% of reads need to hit the cache to stay within the database limit. At 90%, the database sees 200 reads per second. Use a lifetime under one minute and invalidate entries when prices change. On a cold start, warm popular items or limit requests to the origin. Monitor hit rate, origin requests, database saturation, and how long it takes price changes to appear.</p></details>
+      </section><section><h2>Check your understanding</h2><p>Given a starting backlog, an arrival count and a per-worker service rate, calculate the backlog for a given worker count and name the worker count that empties the queue. Given a request count and a hit rate, calculate the origin reads and say which component the number sizes.</p></section><section><h2>Practice</h2><ul><li><a href="../../systems.html?exercise=system-queue">Drain a worker queue</a></li><li><a href="../../systems.html?exercise=system-cache">Measure cache misses</a></li><li><a href="../../systems.html?exercise=system-population">Turn a rate and a latency into a population</a></li><li><a href="../../systems.html?exercise=system-breakdown">Split a request into compute and wait</a></li><li><a href="../../systems.html?exercise=system-retries">See what retries do to a failing service</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloud-usage.html">Previous chapter</a><a href="capacity-engineering.html">Next chapter</a></nav></main></body></html>

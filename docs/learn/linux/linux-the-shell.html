@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linux · The shell · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Linux Lab</a></p><h1>Linux · The shell</h1><p>Move around a machine from the command line and understand where you are.</p><section><h2>The prompt tells you where you are</h2><p>The prompt is the little text waiting for you. The part before the `$` is the user and the host, and the part after it is the current directory. That last part matters more than it looks: half of the mistakes on a command line are running a command in the wrong place. `pwd` prints the current directory whenever you are unsure.</p><pre><code>user@host:~/projects/api$
+  user   who you are
+  host   which machine
+  ~      your home directory
+  projects/api   where you are
+
+pwd        print the current directory
+cd        change directory
+ls        list the directory
+</code></pre></section><section><h2>Paths are absolute or relative</h2><p>An absolute path starts at the root and looks like `/home/sara/docs`. A relative path starts from where you are and looks like `../docs`. The root of the whole tree is `/`, and every absolute path begins there. `~` is a shortcut for your home directory, `..` is the directory above, and `.` is the directory you are in.</p><pre><code>/            the root of the filesystem
+/home/sara   the home directory of sara
+~            your home directory
+..           the parent directory
+.            the current directory
+*            any number of characters in a name
+?            exactly one character in a name</code></pre></section><section><h2>The flags you will use every day</h2><p>A command is a program with a name, and the flags change what it does. The long form with two dashes is easier to read and easier to look up, and once you know a command well enough to use it daily you will prefer it. `ls -l` shows the permissions, owner, size and date of each file, and `ls -a` shows the dot files as well.</p><pre><code>ls -l          long format: permissions, owner, group, size, date
+ls -la         long format including the hidden files
+ls -lh         the sizes in a form a human can read
+cd -           go back to the directory you were in
+cd ~           go to your home directory</code></pre></section><section><h2>Reading a file without opening an editor</h2><p>`cat` prints the whole file, `head` prints the first lines and `tail` the last. `less` pages through it and is the one to reach for when the file is long. `tail -f` keeps watching the end of a file, which is how you follow a log while something runs.</p><pre><code>cat file.txt        print the whole file
+head -n 5 file.txt   the first five lines
+tail -n 5 file.txt   the last five lines
+tail -f /var/log/syslog   follow a log as it grows
+less file.txt        page through it, q to quit</code></pre></section><section><h2>Copying, moving and removing</h2><p>`cp` copies, `mv` moves and also renames, and `rm` removes. There is no undo for `rm`, so the habit worth building is to make it a deliberate act. `cp -r` copies a directory and everything in it, and `rm -r` removes one. Naming the target directory in `mv` is what renames the file.</p><pre><code>cp source.txt copy.txt       copy a file
+cp -r folder backup/          copy a directory and its contents
+mv old.txt new.txt            rename
+mv file.txt /other/place/     move a file
+rm file.txt                   remove a file
+rm -r folder/                 remove a directory and its contents</code></pre></section><section><h2>The man page is the real documentation</h2><p>Every command on the machine has a man page that is written by the same people who wrote the command. `man ls` opens it, `/pattern` searches inside it, `n` goes to the next match and `q` leaves. The page ends with a &quot;SEE ALSO&quot; section that links to the related commands, which is the fastest way into a subject you do not know.</p><pre><code>man ls              the manual page for ls
+man 5 passwd         section 5: the file format
+apropos mount        find a command by what it does
+whatis mount        a one-line description
+man -k &quot;copy file&quot;  search the descriptions</code></pre></section><section><h2>The command that does not need a manual</h2><p>`command --help` gives a short summary of the flags for almost everything, and it is faster than the man page when you only want to know one switch. `history` shows what you have run, and the `!!` repeats the last command. `echo` and `printf` write text, and `which` finds where a command lives.</p><pre><code>ls --help       the flags, briefly
+history         what you have run
+!!              the last command again
+!$              the last argument of the last command
+which ls        where is this program
+type ls         is it a program, a builtin or an alias</code></pre></section><section><h2>The file types</h2><p>Every file carries a type as well as a name. The `ls -l` output shows it in the first character: a dash for a regular file, `d` for a directory, `l` for a symlink. The `file` command looks inside and says what it really is, which is the honest answer when the name lies.</p><pre><code>ls -l
+-rw-r--r--   regular file
+drwxr-xr-x   directory
+lrwxrwxrwx   symbolic link
+
+file script.sh    # &quot;Bourne-Again shell script, ASCII text executable&quot;
+file image       # &quot;PNG image data, 1920 x 1080&quot;</code></pre></section><section><h2>Making directories and moving through them</h2><p>`mkdir` makes a directory and `rmdir` removes an empty one. `mkdir -p` creates the whole path and does not complain if it already exists, which makes it safe to put in a script. `cd` with no argument goes home.</p><pre><code>mkdir reports          make one directory
+mkdir -p a/b/c       make the whole path, ignoring what exists
+rmdir empty           remove an empty directory
+cd                    go to your home directory
+cd -                  go back to the previous directory
+pwd                   where am I now</code></pre></section><section><h2>Finding things</h2><p>`find` walks the tree and matches on more than the name; `locate` looks up a database that is built periodically. `grep` searches inside files. Between them they answer &quot;where is it&quot; and &quot;which files mention it&quot;.</p><pre><code>find . -name &quot;*.log&quot;          by name
+find . -name &quot;*.log&quot; -mtime -1  changed in the last day
+find . -type d -name node_modules  by type
+find / -name config.json 2&gt;/dev/null
+
+grep -r &quot;apiKey&quot; .       which files mention it
+grep -rn &quot;apiKey&quot; .      with line numbers
+locate nginx.conf      from the database</code></pre></section><section><h2>The wildcards</h2><p>The shell expands a wildcard before the command ever runs, so `*.txt` becomes a list of file names and the command sees those names as ordinary arguments. This is why quoting matters: a quoted wildcard is passed through unexpanded.</p><pre><code>ls *.txt            every .txt file in this directory
+rm *.tmp            careful
+ls &quot;*.txt&quot;          the literal characters, not a match
+
+ls ?.log            one character
+ls [a-c].log        one character from the set
+ls *.{js,ts}        either extension</code></pre></section><section><h2>Hidden files and the home directory</h2><p>A name that starts with a dot is hidden — not secret, just skipped by a plain `ls`. Most of the configuration for a tool lives in one, which is why `ls -a` is the flag you use most.</p><pre><code>ls -a            show the dot files
+ls -la           with the details
+
+~/.bashrc         what the shell reads when it starts
+~/.profile        what a login shell reads
+~/.ssh/           your keys and the known hosts file</code></pre></section><section><h2>Reading and writing files</h2><p>A heredoc gives a command its input from the text you type, which is the tidy way to write a file without opening an editor. `tee` writes to a file and still prints to the screen, so you can watch what you are doing.</p><pre><code>cat &gt; notes.txt &lt;&lt;EOF
+first line
+second line
+EOF
+
+cat &lt;&lt;EOF &gt; config.json
+{ &quot;port&quot;: 8080 }
+EOF
+
+cat file | tee copy.txt    write to the file and to the screen</code></pre></section><section><h2>The exit status</h2><p>Every command ends with a number. Zero means success, anything else means failure. It is the only thing another program can rely on, and it is what lets a script decide whether to continue.</p><pre><code>ls /nonexistent
+echo $?        # 2, could not find it
+
+true;  echo $?   # 0
+echo $?         # 0
+
+false; echo $?   # 1</code></pre></section><section><h2>Permissions in one line</h2><p>The numeric form is the one to memorise: 644 for a file that only you can write, 755 for a program everyone can run. The rest of the forms are for when you need to change exactly one letter of an existing set.</p><pre><code>chmod 644 file.txt    rw-r--r--
+chmod 755 script.sh   rwxr-xr-x
+chmod 600 file.txt    rw-------
+chmod +x script.sh    make it runnable
+
+ls -l file.txt
+# -rw-r--r--  1 sara  devs  2048  notes.txt</code></pre></section><section><h2>Environment variables</h2><p>A variable set without `export` lives only in the shell. Exported, it is copied into the environment of every program that runs, which is how `PATH`, `HOME` and `LANG` reach the programs that need them.</p><pre><code>NAME=&quot;Imon&quot;
+echo $NAME          # the shell variable
+
+export NAME
+echo $NAME          # now the programs see it too
+
+env | sort         the whole environment
+printenv PATH</code></pre></section><section><h2>The shell is not one program</h2><p>What you type goes to a shell, which is usually bash but can be zsh, fish or dash. The syntax differs a little between them, so a script that works in one may not in another — which is why the shebang names the one you meant.</p><pre><code>#!/bin/bash      the script runs under bash
+#!/bin/sh        under the plain POSIX shell
+#!/usr/bin/env bash  under bash, found on the PATH
+
+echo $SHELL      the shell you are sitting in
+cat /etc/shells the shells the system knows</code></pre></section><section><h2>Tab completion and history</h2><p>Tab completes a filename, a command or an argument, and pressing it twice lists what matches. The history is a file you can search with Ctrl+R, which is usually faster than remembering the exact name of a flag.</p><pre><code>Tab        complete, Tab Tab list the matches
+Ctrl+R      search the history backwards
+Ctrl+A      start of the line
+Ctrl+E      end of the line
+Ctrl+U      delete to the start
+Ctrl+L      clear the screen
+Ctrl+C      abandon the current line</code></pre></section><section><h2>The things that bite</h2><p>A missing space breaks the command, an unquoted space splits it, and a `rm` with a glob can remove far more than you meant. These four cause most of the damage on a command line.</p><pre><code>rm file.txt      correct
+rmfile.txt       wrong, no such command
+rm my file.txt   wrong, two arguments
+rm -rf /         very wrong
+
+Always quote the variable:
+rm -rf &quot;$DIR&quot;/    not rm -rf $DIR/</code></pre></section><section><h2>Getting help when you are stuck</h2><p>The manual page is the reference, `--help` is the summary, and the messages a tool prints on a mistake are usually more useful than either. When a command fails, read the error before changing anything.</p><pre><code>command --help
+man command
+man -k &quot;keyword&quot;    search by description
+
+sudo apt install manpages  # the docs, if they are missing</code></pre></section><section><h2>Check your understanding</h2><p>From the command line: find your current directory, list the files including the hidden ones with their permissions, and read the manual page for one command you use every day.</p></section><section><h2>Practice</h2><ul><li><a href="../../linux.html?exercise=linux-001-mastering-linux-file-system-navigation">Mastering Linux file system navigation</a></li><li><a href="../../linux.html?exercise=linux-002-linux-user-and-group-management">Linux user and group management</a></li><li><a href="../../linux.html?exercise=linux-003-user-account-management-in-linux">User account management in Linux</a></li><li><a href="../../linux.html?exercise=linux-004-managing-sudo-access-for-system-administ">Managing sudo Access for System Administration</a></li><li><a href="../../linux.html?exercise=linux-005-understanding-etc-skel-in-linux">Understanding etc skel in Linux</a></li><li><a href="../../linux.html?exercise=linux-006-linux-user-modification">Linux user modification</a></li><li><a href="../../linux.html?exercise=linux-007-mastering-linux-file-permissions">Mastering Linux file permissions</a></li><li><a href="../../linux.html?exercise=linux-008-linux-performance-analysis">Linux performance analysis</a></li><li><a href="../../linux.html?exercise=linux-009-system-logging-and-monitoring">System logging and monitoring</a></li><li><a href="../../linux.html?exercise=linux-010-linux-pipes-and-i-o-redirection">Linux pipes and i o redirection</a></li><li><a href="../../linux.html?exercise=linux-011-text-processing-with-grep-sed-and-awk">Text processing with grep sed and awk</a></li><li><a href="../../linux.html?exercise=linux-012-log-analysis-with-awk-and-grep">Log analysis with awk and grep</a></li><li><a href="../../linux.html?exercise=linux-013-bulk-file-editing-with-sed">Bulk file editing with sed</a></li><li><a href="../../linux.html?exercise=linux-014-pattern-matching-with-regular-expression">Pattern matching with regular expressions</a></li><li><a href="../../linux.html?exercise=linux-015-the-scenario-configuring-a-new-applicati">Configuring a new application on the network</a></li><li><a href="../../linux.html?exercise=linux-016-connection-monitoring-with-netstat-and-s">Connection monitoring with netstat and s</a></li><li><a href="../../linux.html?exercise=linux-017-packet-capture-and-traffic-analysis-with">Packet capture and traffic analysis with tcpdump</a></li><li><a href="../../linux.html?exercise=linux-018-firewall-management-with-ufw">Firewall management with UFW</a></li><li><a href="../../linux.html?exercise=linux-019-advanced-firewall-rules-with-iptables">Advanced firewall rules with iptables</a></li><li><a href="../../linux.html?exercise=linux-05-where-am-i">Print the current directory</a></li><li><a href="../../linux.html?exercise=linux-06-change-directory">Change directory</a></li><li><a href="../../linux.html?exercise=linux-07-go-back">Go back</a></li><li><a href="../../linux.html?exercise=linux-08-list-files">List files</a></li><li><a href="../../linux.html?exercise=linux-09-hidden-files">Hidden files</a></li><li><a href="../../linux.html?exercise=linux-10-list-a-directory">List a directory</a></li><li><a href="../../linux.html?exercise=linux-11-cat-a-file">Cat a file</a></li><li><a href="../../linux.html?exercise=linux-12-head-and-tail">Read the first and last lines</a></li><li><a href="../../linux.html?exercise=linux-13-man-page">Man page</a></li><li><a href="../../linux.html?exercise=linux-14-copy-a-file">Copy a file</a></li><li><a href="../../linux.html?exercise=linux-15-move-and-rename">Rename a file</a></li><li><a href="../../linux.html?exercise=linux-16-copy-a-directory">Copy a directory</a></li><li><a href="../../linux.html?exercise=linux-17-remove-a-file">Remove a file</a></li><li><a href="../../linux.html?exercise=linux-18-remove-a-directory">Remove a directory</a></li></ul></section><nav aria-label="Chapter navigation"><a href="linux-what-linux-is.html">Previous chapter</a><a href="linux-files-and-permissions.html">Next chapter</a></nav></main></body></html>

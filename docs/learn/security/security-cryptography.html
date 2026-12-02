@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Security · Cryptography · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cybersecurity Lab</a></p><h1>Security · Cryptography</h1><p>Use the right primitive for the job and know what each one does and does not give you.</p><section><h2>The three primitives</h2><p>A hash is one-way and fixed length. A symmetric cipher is reversible with the same key. An asymmetric cipher is reversible with the other half of a key pair, and it is slow. Almost every confusion in cryptography comes from using one of these when another was wanted — hashing a password with an asymmetric cipher, or &quot;encrypting&quot; something with a hash and expecting to get it back.</p><pre><code>hash       one-way, fixed length    integrity, passwords
+symmetric  reversible, one key        bulk encryption (AES)
+asymmetric reversible, key pair      signatures, key exchange (RSA, ECDSA)</code></pre></section><section><h2>Hashing a password</h2><p>The parameters matter as much as the algorithm. The salt makes two identical passwords hash differently, so a table of cracked hashes does not help. The cost factor makes each hash deliberately slow, so the attacker's guesses per second is low. Both are set when the hash is created and stored with it, because a hash without its salt and cost cannot be checked later.</p><pre><code>salt = bcrypt.gensalt(rounds=12)
+hashed = bcrypt.hashpw(password.encode(), salt)
+
+# and later
+bcrypt.checkpw(password.encode(), hashed)</code></pre></section><section><h2>The symmetric cipher and the nonce</h2><p>AES with a mode that provides authenticated encryption is what you want: it encrypts and it proves the ciphertext was not altered. The mode matters more than the key length. A nonce or an IV must never repeat with the same key, and in the modes that need it a repeat breaks the encryption outright rather than weakening it.</p><pre><code>from cryptography.fernet import Fernet
+
+key = Fernet.generate_key()
+cipher = Fernet(key)
+token = cipher.encrypt(b&quot;the payload&quot;)
+plain = cipher.decrypt(token)</code></pre></section><section><h2>The asymmetric cipher and the signature</h2><p>Asymmetric cryptography is slow, so it is not used to encrypt the data. It is used to sign it, which is the reverse: the private key signs, the public key verifies, and the signature proves the message came from the holder of the private key and has not changed. The public key can be given to anyone, which is what makes the identity work without a shared secret.</p><pre><code>from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.asymmetric import padding
+
+signature = private_key.sign(
+    data,
+    padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=32),
+    hashes.SHA256()
+)
+
+public_key.verify(signature, data, padding.PSS(...), hashes.SHA256())</code></pre></section><section><h2>The key exchange and the certificate</h2><p>TLS gets its session key from a key exchange, and the certificate is what binds that key to a name. The certificate names the subject, the issuer and the validity period, and the chain says who signed it. The hostname check is what makes the certificate useful: a valid certificate for the wrong name is the classic man in the middle.</p><pre><code>openssl s_client -connect example.com:443 -servername example.com
+
+# what the certificate says
+subject=CN=example.com
+issuer=C=US, O=Let's Encrypt, CN=R3
+notBefore=Nov 1 00:00:00 2026 GMT
+notAfter=Nov 29 00:00:00 2026 GMT</code></pre></section><section><h2>The key derivation function</h2><p>A passphrase is not a key. A key derivation function turns a passphrase of any length into a key of exactly the right length, and it does it slowly enough that guessing the passphrase is expensive. The salt is per-passphrase and is stored with the result; the iteration count is what makes it slow, and it should be raised as hardware gets faster.</p><pre><code>dk = hashlib.pbkdf2_hmac(
+    &quot;sha256&quot;,
+    passphrase.encode(),
+    salt,
+    iterations=600_000,
+    dklen=32
+)</code></pre></section><section><h2>The rotation</h2><p>A key that never rotates is a key that will eventually leak, and the leak will be found long after it happened. Rotation means the secret store holds several versions, the consumer is told which is current, and the old one keeps working for a window so the switch does not break the running system. The rotation has to be designed, because a rotation that causes an outage gets cancelled.</p><pre><code>versions = [&quot;v1&quot;, &quot;v2&quot;, &quot;v3&quot;]
+current = &quot;v3&quot;
+
+# the consumer accepts the current and the previous
+accepted = {current, previous}</code></pre></section><section><h2>The secret that is not in the code</h2><p>A secret in the repository is in every clone, in every build log and in every fork. The secret store is where it belongs, and the application reads it from the environment at run time. The store has to be reachable, the rotation has to work and the audit trail has to say who read what, because a secret store without an audit trail is just a place to keep secrets badly.</p><pre><code># the application
+password = os.environ[&quot;DB_PASSWORD&quot;]
+
+# never this
+password = &quot;hunter2&quot;   # in the repository</code></pre></section><section><h2>Randomness</h2><p>A generated password must come from a cryptographically secure source. `random` is a fast pseudo-random generator seeded from the clock, and a generator seeded from the clock is reproducible by anyone who can guess the seed. The difference between `random` and `secrets` is not style; it is whether the output can be predicted.</p><pre><code>import secrets
+
+password = &quot;&quot;.join(
+    secrets.choice(&quot;abcdefghijkmnpqrstuvwxyz23456789&quot;)
+    for _ in range(20)
+)</code></pre></section><section><h2>Check your understanding</h2><p>Hash a password with bcrypt and a cost of twelve, verify it, encrypt with Fernet, sign and verify a payload, derive a key with PBKDF2 and a high iteration count, read a remote certificate with OpenSSL, and generate a password with the secrets module.</p></section><section><h2>Practice</h2><ul><li><a href="../../security.html?exercise=sec-11-hash-password">Hash the password properly</a></li><li><a href="../../security.html?exercise=sec-12-verify-password">Verify the password</a></li><li><a href="../../security.html?exercise=sec-13-symmetric-key">Encrypt with a symmetric key</a></li><li><a href="../../security.html?exercise=sec-14-asymmetric-key">Sign with the private key</a></li><li><a href="../../security.html?exercise=sec-15-verify-signature">Verify the signature</a></li><li><a href="../../security.html?exercise=sec-16-tls-cert">Read the certificate</a></li><li><a href="../../security.html?exercise=sec-17-key-rotation">Rotate the key</a></li><li><a href="../../security.html?exercise=sec-18-pbkdf2">Derive the key from the passphrase</a></li><li><a href="../../security.html?exercise=sec-19-password-vault">Keep the secret out of the code</a></li><li><a href="../../security.html?exercise=sec-20-random-password">Generate the random password</a></li></ul></section><nav aria-label="Chapter navigation"><a href="security-threats.html">Previous chapter</a><a href="security-data.html">Next chapter</a></nav></main></body></html>

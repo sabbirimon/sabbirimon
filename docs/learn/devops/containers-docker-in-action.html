@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Containers · Docker in Action · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Containers · Docker in Action</h1><p>Use Docker for the job it does well: running the same thing everywhere.</p><section><h2>Running a database in a container</h2><p>A database in a container is quick to start and quick to throw away, which is exactly what a development environment wants. The data goes in a volume so it survives the container being replaced.</p><pre><code>docker run -d --name notes-db \
+  -e POSTGRES_PASSWORD=secret \
+  -e POSTGRES_DB=notes \
+  -v notes-db:/var/lib/postgresql/data \
+  postgres:16
+
+docker exec -it notes-db psql -U postgres -d notes</code></pre></section><section><h2>Connecting the containers</h2><p>A container reaches another by its name on a shared network, not by `localhost` — inside the first container, `localhost` is that container. The port mapping is only for the outside world.</p><pre><code>docker network create notes-net
+
+docker run -d --name notes-db --network notes-net postgres:16
+docker run -d --name notes-api --network notes-net -p 8080:8080 notes:latest
+
+# inside notes-api:
+#   host = notes-db      port = 5432</code></pre></section><section><h2>Composing several containers</h2><p>Docker Compose writes down several containers and how they fit together, so one command starts the lot. The file is a list of services, each with its image and its settings.</p><pre><code>services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: notes
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  api:
+    image: notes:latest
+    ports:
+      - &quot;8080:8080&quot;
+    depends_on:
+      - db
+
+volumes:
+  db-data:</code></pre></section><section><h2>Running the compose file</h2><p>Compose has its own lifecycle commands. `up` starts everything and stays in the foreground, `-d` detaches it, and `down` takes it all down again and removes the containers.</p><pre><code>docker compose up -d
+docker compose ps
+docker compose logs -f api
+docker compose exec api sh
+docker compose down
+docker compose down -v      also removes the volumes</code></pre></section><section><h2>Tags and registries</h2><p>A tag is a name for an image, and `latest` is just a tag that happens to be the default. Pushing to a registry shares the image with a server, and the tag has to mean something.</p><pre><code>docker tag notes:latest registry.example.com/notes:1.4.0
+docker login registry.example.com
+docker push registry.example.com/notes:1.4.0
+
+# never rely on latest in production</code></pre></section><section><h2>Running the container</h2><p>A container that is going to be rebuilt and replaced needs a name, a port and a way to be told what to run. The three flags cover most of what a real deployment needs.</p><pre><code>docker run -d \
+  --name notes-api \
+  -p 8080:8080 \
+  -e DATABASE_URL=postgres://app@db:5432/notes \
+  -e LOG_LEVEL=info \
+  --restart unless-stopped \
+  notes:1.4.0</code></pre></section><section><h2>The environment variables</h2><p>The environment is where the configuration goes, and it is the reason the same image runs in staging and production. Passing them with `-e` is fine for one container; a file or a secret store is better for anything with more than a couple.</p><pre><code>docker run -e LOG_LEVEL=info notes:1.4.0
+
+# from a file
+docker run --env-file .env notes:1.4.0
+
+# and what it actually got
+docker exec notes-api env | sort</code></pre></section><section><h2>The container that exits</h2><p>A container that stops immediately has usually been given a command that finished. The exit code says what happened, and it is the first thing to look at.</p><pre><code>docker ps -a
+#   STATUS    Exit 127
+
+docker logs notes-api
+docker inspect --format=&quot;{{.State.ExitCode}}&quot; notes-api</code></pre></section><section><h2>The database and the migration</h2><p>A new version of an application often needs the schema changed first. The migration is a separate step that runs before the new version starts, and it has to be safe to run while the old version is still serving.</p><pre><code># a one-off task container against the same database
+docker run --rm \
+  --network notes-net \
+  -e DATABASE_URL=postgres://app@db:5432/notes \
+  notes:1.4.0 python -m notes.migrate
+
+# then roll the application</code></pre></section><section><h2>The order of the services</h2><p>The database has to be ready before the application connects to it. A dependency in the compose file with a health condition makes that wait explicit, and without it the application starts and crashes until the database happens to be up.</p><pre><code>services:
+  db:
+    image: postgres:16
+    healthcheck:
+      test: [&quot;CMD-SHELL&quot;, &quot;pg_isready -U postgres&quot;]
+      interval: 5s
+      retries: 5
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy</code></pre></section><section><h2>The volumes</h2><p>Two kinds of mount: a named volume for the database data that has to survive, and a bind mount for the source code during development. Mixing them up is why a developer loses the database every time they run `down`.</p><pre><code>services:
+  db:
+    volumes:
+      - db-data:/var/lib/postgresql/data   # named, survives
+  api:
+    volumes:
+      - ./src:/app/src                    # bind, from the host
+
+volumes:
+  db-data:</code></pre></section><section><h2>The logs in practice</h2><p>The application writes to stdout and stderr, and the daemon captures both. Following the logs is how you see the application working, and it is the first thing to check when the container is up but not answering.</p><pre><code>docker compose logs -f api
+docker compose logs --tail=100 --timestamps api
+
+# the application should log to stdout, not to a file inside the container
+# a file inside the container is lost when it is replaced</code></pre></section><section><h2>The health check</h2><p>A health check is a command the daemon runs inside the container. The unhealthy state does not stop the container by itself, but it tells the orchestrator not to send it traffic, and with a restart policy the container is restarted if it stays unhealthy.</p><pre><code>services:
+  api:
+    build: .
+    healthcheck:
+      test: [&quot;CMD&quot;, &quot;curl&quot;, &quot;-f&quot;, &quot;http://localhost:8080/health&quot;]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s</code></pre></section><section><h2>The image tag</h2><p>A tag is a pointer, and `latest` is a pointer that moves. A deployment that names a tag cannot say which bytes are running, so the tag is the version and the digest is the identity.</p><pre><code>notes:1.4.0                     a name you chose
+notes@sha256:9f2b...             the exact bytes
+
+# in a deployment, pin one of the two:
+image: registry.example.com/notes@sha256:9f2b...</code></pre></section><section><h2>Pushing and pulling in a pipeline</h2><p>The registry is the handoff point between the build and the deploy. The pipeline logs in, pushes the tagged image, and the deployment pulls exactly that tag — and the tag is derived from the commit, so it can be traced back.</p><pre><code>docker login -u &quot;$CI_USER&quot; -p &quot;$CI_TOKEN&quot; registry.example.com
+docker build -t registry.example.com/notes:$CI_COMMIT_SHA .
+docker push registry.example.com/notes:$CI_COMMIT_SHA
+
+# the deploy pulls exactly that tag</code></pre></section><section><h2>The private registry</h2><p>A private registry needs credentials, and those credentials are a secret. The registry login is stored in the daemon's configuration, which is why the token belongs in a secret store rather than in the Dockerfile.</p><pre><code>docker login registry.example.com
+cat ~/.docker/config.json
+
+# in a cluster, the pull secret:
+kubectl create secret docker-registry regcred \
+  --docker-server=registry.example.com \
+  --docker-username=$USER --docker-password=$TOKEN</code></pre></section><section><h2>Tearing the stack down</h2><p>The compose lifecycle has to be reversible. `down` stops and removes the containers, `down -v` also removes the volumes, and `--rm` on the run command removes the container as soon as it exits.</p><pre><code>docker compose down
+docker compose down -v       # also removes the volumes
+docker compose down --rmi local   # also removes the built images
+
+docker run --rm notes:1.4.0 echo hi   # removed when it exits</code></pre></section><section><h2>Check your understanding</h2><p>Write a compose file with a database and an application, name the host the application uses to reach the database, and say why `latest` is a bad tag.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=dockerold-014-deploying-a-monitored-nginx-web-server-u">Deploying a monitored Nginx web server u (Part 2)</a></li><li><a href="../../devops.html?exercise=dockerold-015-setting-up-a-host-like-environment-using">Setting up a host like environment using (Part 2)</a></li><li><a href="../../devops.html?exercise=dockerold-016-automatic-restart-of-docker-containers">Automatic restart of Docker containers (Part 2)</a></li><li><a href="../../devops.html?exercise=dockerold-017-keeping-containers-running-with-supervis">Keeping containers running with supervisor (Part 2)</a></li><li><a href="../../devops.html?exercise=dockerold-018-docker-bind-mounts">Docker bind mounts</a></li><li><a href="../../devops.html?exercise=dockerold-019-in-memory-storage">In memory storage (Part 2)</a></li><li><a href="../../devops.html?exercise=dockerold-020-working-with-docker-volumes">Working with Docker volumes (Part 2)</a></li><li><a href="../../devops.html?exercise=dockerold-021-log-sharing-between-containers">Log sharing between containers (Part 2)</a></li><li><a href="../../devops.html?exercise=dockerold-022-communication-between-containers-in-a-cu">Communication between containers in a custom (Part 2)</a></li><li><a href="../../devops.html?exercise=dockerold-023-exploring-bridge-networks-in-docker">Exploring bridge networks in Docker</a></li><li><a href="../../devops.html?exercise=dockerold-024-exploring-docker-image-layers-and-size-m">Exploring Docker image layers and sizes m (Part 2)</a></li><li><a href="../../devops.html?exercise=docker-new-030-compose-services-and-dependencies">Compose services and dependencies</a></li></ul></section><nav aria-label="Chapter navigation"><a href="containers.html">Previous chapter</a><a href="containers-docker-deep-dive.html">Next chapter</a></nav></main></body></html>

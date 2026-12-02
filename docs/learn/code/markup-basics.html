@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Markup basics · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Code Lab</a></p><h1>Markup basics</h1><p>Meet the three languages a web page is built from, and write your first elements.</p><section><h2>HTML, CSS and JavaScript do three different jobs</h2><p>HTML says what the content is. CSS says how it looks. JavaScript says what happens when it is touched. A page needs all three.</p><pre><code>&lt;!-- HTML: what it is --&gt;
+&lt;h1&gt;Hello&lt;/h1&gt;
+
+/* CSS: how it looks */
+h1 { color: gold; }
+
+// JavaScript: what it does
+console.log(&quot;hello&quot;);</code></pre></section><section><h2>The preview is the real page</h2><p>Whatever you write in the editor is turned into a page on the right. It is the same code a browser would run.</p><pre><code>&lt;h1&gt;Hello&lt;/h1&gt;</code></pre></section><section><h2>A tag has an opening and a closing</h2><p>Most elements come in a pair: the opening tag says what starts and the closing tag says where it stops. Some, like the image and the line break, are empty and have no closing tag at all.</p><pre><code>&lt;p&gt;The opening tag starts it.&lt;/p&gt;
+
+&lt;img src=&quot;cat.png&quot; alt=&quot;A cat&quot;&gt;
+&lt;br&gt;
+&lt;input type=&quot;text&quot;&gt;</code></pre></section><section><h2>The attributes</h2><p>An attribute is extra information on a tag, written as name and value inside the tag. The `href` of a link, the `src` of an image and the `class` of any element are all attributes.</p><pre><code>&lt;a href=&quot;https://example.com&quot;&gt;Example&lt;/a&gt;
+&lt;img src=&quot;cat.png&quot; alt=&quot;A cat&quot; width=&quot;200&quot;&gt;
+&lt;div class=&quot;card wide&quot;&gt;...&lt;/div&gt;</code></pre></section><section><h2>The document structure</h2><p>Every page has the same skeleton: the doctype, the html element, the head with its metadata, and the body with the content. The browser builds a tree from it, and that tree is the DOM.</p><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;My page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></section><section><h2>The head and the body</h2><p>The head holds what the browser needs to know about the page and nobody sees: the title, the character set, the stylesheet link. The body holds what the visitor sees.</p><pre><code>&lt;head&gt;
+  &lt;title&gt;Notes&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Notes&lt;/h1&gt;
+  &lt;/main&gt;
+&lt;/body&gt;</code></pre></section><section><h2>The headings and the paragraph</h2><p>The headings are h1 to h6 and they describe the structure of the document rather than the size of the text. A paragraph is a block of text, and the browser gives it space above and below by default.</p><pre><code>&lt;h1&gt;The page title&lt;/h1&gt;
+&lt;h2&gt;The first section&lt;/h2&gt;
+&lt;h3&gt;A subsection&lt;/h3&gt;
+
+&lt;p&gt;A paragraph of text. The browser puts space above and below it.&lt;/p&gt;</code></pre></section><section><h2>The link</h2><p>A link is an anchor with an `href`. The text between the tags is what the visitor sees, and the address is what the browser goes to. An absolute address starts with the scheme; a relative one starts with a slash.</p><pre><code>&lt;a href=&quot;https://example.com&quot;&gt;An external site&lt;/a&gt;
+&lt;a href=&quot;/about&quot;&gt;A page on this site&lt;/a&gt;
+&lt;a href=&quot;notes.html&quot;&gt;A page next to this one&lt;/a&gt;
+&lt;a href=&quot;#section&quot;&gt;A place on this page&lt;/a&gt;</code></pre></section><section><h2>The image</h2><p>An image is an empty element with a source and an alt. The alt text is what a screen reader reads and what shows if the image fails, so it describes the content rather than naming the file.</p><pre><code>&lt;img src=&quot;cat.jpg&quot; alt=&quot;A cat asleep on a keyboard&quot;&gt;
+
+&lt;img src=&quot;logo.svg&quot; alt=&quot;IMON&quot; width=&quot;120&quot; height=&quot;40&quot; loading=&quot;lazy&quot;&gt;</code></pre></section><section><h2>The list</h2><p>An unordered list is a set of items with no order and an ordered list is one with an order. The list element holds the items and each item is its own element, which is what lets you style them separately.</p><pre><code>&lt;ul&gt;
+  &lt;li&gt;Milk&lt;/li&gt;
+  &lt;li&gt;Bread&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;Boil the water&lt;/li&gt;
+  &lt;li&gt;Add the tea&lt;/li&gt;
+&lt;/ol&gt;</code></pre></section><section><h2>The comment</h2><p>An HTML comment is not shown and is not run. It is for the reader of the source, and it is the right place to explain why a piece of markup is the way it is.</p><pre><code>&lt;!-- the banner sits above the fold on every page --&gt;
+&lt;header class=&quot;banner&quot;&gt;...&lt;/header&gt;
+
+&lt;!--[if IE]&gt;
+  &lt;p&gt;Please use a modern browser.&lt;/p&gt;
+&lt;![endif]--&gt;</code></pre></section><section><h2>The table</h2><p>A table is rows and cells. The `th` cell is a header and `thead` and `tbody` group the rows, and using them is what lets a screen reader read the table properly.</p><pre><code>&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Count&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Milk&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre></section><section><h2>The form</h2><p>A form collects input and sends it. Each control has a name, and the name is what the server receives — the visible label is separate, which is why every input needs an id and a matching label.</p><pre><code>&lt;form action=&quot;/subscribe&quot; method=&quot;post&quot;&gt;
+  &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+  &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; required&gt;
+
+  &lt;button type=&quot;submit&quot;&gt;Subscribe&lt;/button&gt;
+&lt;/form&gt;</code></pre></section><section><h2>How the browser reads it</h2><p>The browser parses the HTML into a tree, and that tree is what CSS styles and JavaScript changes. Reading the page in the developer tools shows you that tree, and it is the fastest way to see what the browser actually made of your markup.</p><pre><code>// in the console
+document.body.innerHTML
+document.querySelectorAll(&quot;li&quot;).length
+
+// and in the Elements panel, the tree is the HTML you wrote</code></pre></section><section><h2>Check your understanding</h2><p>Your code is read as text and checked for the elements or properties the exercise names. Press Run to see the result, then Check answer to have it marked.</p></section><section><h2>Practice</h2><ul><li><a href="../../lab.html?exercise=html-first-tag">Your first tag</a></li><li><a href="../../lab.html?exercise=html-heading">Give it a heading</a></li><li><a href="../../lab.html?exercise=html-list">Make a list</a></li></ul></section><nav aria-label="Chapter navigation"><a href="styling-basics.html">Next chapter</a></nav></main></body></html>

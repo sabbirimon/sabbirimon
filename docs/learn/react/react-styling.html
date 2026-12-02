@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>React · Styling · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">React Lab</a></p><h1>React · Styling</h1><p>Style a component so the styles stay local and the markup stays clean.</p><section><h2>Class names and the cascade</h2><p>A class name is the ordinary way to style a component. The cascade means the styles are global, so a name like `.title` will match anywhere on the page. Prefixing the names with the component, `.card__title`, keeps them from colliding with another `.title` somewhere else.</p><pre><code>/* styles.css */
+.card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.card__title {
+  font-size: 1.125rem;
+  margin: 0 0 8px;
+}</code></pre></section><section><h2>CSS modules</h2><p>A CSS module gives every class a generated unique name, so nothing can collide and you can use plain descriptive names. The import gives you an object of names and you use the bracket syntax to refer to them.</p><pre><code>/* Card.module.css */
+.title { font-size: 1.125rem; }
+
+/* Card.jsx */
+import styles from &quot;./Card.module.css&quot;;
+
+&lt;h2 className={styles.title}&gt;{title}&lt;/h2&gt;</code></pre></section><section><h2>Inline styles</h2><p>The `style` prop takes an object with camelCase keys, and a number is read as pixels. It is the right choice for a value that comes from data, because it is computed in JavaScript. It is the wrong choice for anything a stylesheet can express, because inline styles cannot be overridden by a class and cannot hold a hover state.</p><pre><code>&lt;div style={{ width: `${percent}%`, backgroundColor: color }} /&gt;
+
+// wrong for design decisions:
+&lt;div style={{ padding: 16, borderRadius: 12 }} /&gt;</code></pre></section><section><h2>The cascade layers and custom properties</h2><p>A CSS custom property is a value you define once and reuse, and it is how a theme is built. Setting `--brand` on `:root` and reading it everywhere means changing one line restyles the site. The value is inherited, so a nested component can override it locally.</p><pre><code>:root {
+  --brand: #2563eb;
+  --radius: 12px;
+  --space: 16px;
+}
+
+.card {
+  background: var(--brand);
+  border-radius: var(--radius);
+  padding: var(--space);
+}</code></pre></section><section><h2>Conditional classes</h2><p>A class changes with the state, so the name is computed. A template literal handles one extra class; a small helper handles a set. The alternative, inline styles for a class-driven change, loses the hover and focus states that come with a stylesheet.</p><pre><code>// template literal
+&lt;div className={`badge ${isActive ? &quot;badge--active&quot; : &quot;&quot;}`} /&gt;
+
+// helper
+&lt;div className={clsx(&quot;badge&quot;, { &quot;badge--active&quot;: isActive, &quot;badge--muted&quot;: muted })} /&gt;</code></pre></section><section><h2>The layout choices</h2><p>Flexbox lays out in one direction and is the right answer for a row of things or a column. Grid lays out in two dimensions and is the right answer for a page of cards. Choosing the simpler one for the job keeps the CSS short.</p><pre><code>.row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}</code></pre></section><section><h2>Check your understanding</h2><p>Style a component with a scoped class name, say when an inline style is the right answer, and name the layout tool for a row and for a grid of cards.</p></section><section><h2>Practice</h2><ul><li><a href="../../react.html?exercise=react-33-style-a-component-inline">Style a component inline</a></li><li><a href="../../react.html?exercise=react-34-style-a-component-with-a-class">Style a component with a className</a></li></ul></section><nav aria-label="Chapter navigation"><a href="react-hooks.html">Previous chapter</a><a href="react-state-management.html">Next chapter</a></nav></main></body></html>

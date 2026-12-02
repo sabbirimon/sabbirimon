@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloud · Storage · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cloud Lab</a></p><h1>Cloud · Storage</h1><p>Store the data so that it is reachable, private, cheap and still there when you need it.</p><section><h2>The bucket and its two halves</h2><p>The object store is a flat namespace of keys and values, not a filesystem. There is no directory, only keys that happen to look like paths, and there is no rename — a rename is a copy and a delete. That is why the key design matters, and why an object store is right for data and wrong for a database.</p><pre><code>aws s3api create-bucket --bucket analytics-raw --region ap-south-1
+
+aws s3 cp s3://analytics-raw/2026/01/15/events.parquet \
+  s3://analytics-raw/archive/2026/events-2026-01-15.parquet</code></pre></section><section><h2>Private by default, and how it stops being</h2><p>A bucket is private and nothing in it is readable until something says otherwise. Three things can change that: the bucket public access block, a bucket policy, and an object ACL. The public access block is the safety net that stops the other two from making the bucket public, and it should be on before the bucket is used for anything.</p><pre><code>aws s3api put-public-access-block \
+  --bucket analytics-raw \
+  --public-access-block-configuration \
+  &quot;BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true&quot;</code></pre></section><section><h2>The bucket policy</h2><p>A bucket policy is attached to the bucket and grants permissions to principals. The resource is the thing being granted on, and getting it right matters: a policy that allows `s3:GetObject` on `arn:aws:s3:::analytics-raw/*` grants it on the objects but not on the bucket itself, and a policy that allows it on the bucket but not the objects lets the reader list but not read.</p><pre><code>{
+  &quot;Statement&quot;: [{
+    &quot;Effect&quot;: &quot;Allow&quot;,
+    &quot;Principal&quot;: {&quot;AWS&quot;: &quot;arn:aws:iam::123456789012:role/pipeline-role&quot;},
+    &quot;Action&quot;: [&quot;s3:PutObject&quot;],
+    &quot;Resource&quot;: &quot;arn:aws:s3:::analytics-raw/*&quot;
+  }]
+}</code></pre></section><section><h2>Versioning and the deleted object</h2><p>With versioning on, a delete writes a delete marker rather than removing anything, and the old version is still there. That is the difference between an accident and a catastrophe, and it is why versioning is worth its cost on anything you cannot recreate. The cost is that every write keeps the previous copy, which the lifecycle rule is there to bound.</p><pre><code>aws s3api put-bucket-versioning \
+  --bucket analytics-raw \
+  --versioning-configuration Status=Enabled
+
+# and to bring an old version back
+aws s3api list-object-versions --bucket analytics-raw --prefix reports/</code></pre></section><section><h2>The lifecycle rule</h2><p>Objects move between storage classes as they age: standard, then infrequent access, then archive, then gone. The rule sets the transitions and the expiry. The expiry is the part that needs a decision rather than a default, because the deletion of an object is irreversible and the bill that motivated it will still be there next month.</p><pre><code>aws s3api put-bucket-lifecycle-configuration \
+  --bucket analytics-raw \
+  --lifecycle-configuration file://lifecycle.json
+
+{
+  &quot;Rules&quot;: [{
+    &quot;ID&quot;: &quot;tier-and-expire&quot;,
+    &quot;Status&quot;: &quot;Enabled&quot;,
+    &quot;Transitions&quot;: [
+      {&quot;Days&quot;: 30, &quot;StorageClass&quot;: &quot;STANDARD_IA&quot;},
+      {&quot;Days&quot;: 90, &quot;StorageClass&quot;: &quot;GLACIER&quot;}
+    ],
+    &quot;Expiration&quot;: {&quot;Days&quot;: 365}
+  }]
+}</code></pre></section><section><h2>The shared filesystem</h2><p>A block device can be attached to one instance at a time, which is what a database wants and what a shared application directory does not. An elastic filesystem can be mounted by many instances at once over the network, so several machines see the same files. It is the right answer for shared configuration and the wrong one for a database.</p><pre><code>resource &quot;aws_efs_file_system&quot; &quot;shared&quot; {
+  name       = &quot;shared&quot;
+  encrypted  = true
+  throughput_mode = &quot;generalPurpose&quot;
+}</code></pre></section><section><h2>The archive tier</h2><p>The archive tier is cheap per gigabyte and slow to retrieve, with a retrieval charge and a minimum storage duration. It is right for data that is genuinely cold and wrong for anything you need this afternoon. Moving an object into it is a copy, not a move: the copy takes the class and the original stays where it was until it is deleted.</p><pre><code>aws s3api copy-object \
+  --bucket analytics-raw \
+  --key archive/2024.zip \
+  --copy-source analytics-raw/archive/2024.zip \
+  --metadata-directive REPLACE \
+  --storage-class GLACIER</code></pre></section><section><h2>The same idea in the other two clouds</h2><p>Azure calls the bucket a storage account and the object a blob; GCP calls it a bucket and the object an object. The concepts are identical: the same public access block, the same policy, the same versioning and the same lifecycle, with different names and different command lines. Learning one thoroughly and translating is faster than learning three shallowly.</p><pre><code>az storage account create --name analyticsraw --resource-group analytics-rg --location eastus
+
+gcloud storage buckets create gs://analytics-raw --location=asia-south1</code></pre></section><section><h2>Check your understanding</h2><p>Create a bucket with the public access block on, write a bucket policy that grants one role write access to the objects, turn on versioning, write the lifecycle rule that moves objects to the archive tier and expires them, and create the shared filesystem.</p></section><section><h2>Practice</h2><ul><li><a href="../../cloud.html?exercise=cl-32-s3-bucket">Create the bucket</a></li><li><a href="../../cloud.html?exercise=cl-33-block-public-access">Keep the bucket private</a></li><li><a href="../../cloud.html?exercise=cl-34-bucket-policy">Grant one service access</a></li><li><a href="../../cloud.html?exercise=cl-35-lifecycle-rule">Expire the old files</a></li><li><a href="../../cloud.html?exercise=cl-36-versioning">Turn on versioning</a></li><li><a href="../../cloud.html?exercise=cl-37-efs-mount">Mount the shared filesystem</a></li><li><a href="../../cloud.html?exercise=cl-38-glacier-tier">Move the cold data down</a></li><li><a href="../../cloud.html?exercise=cl-39-azure-blob">Make the Azure storage account</a></li><li><a href="../../cloud.html?exercise=cl-40-gcs-bucket">Make the GCS bucket</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloud-compute.html">Previous chapter</a><a href="cloud-data.html">Next chapter</a></nav></main></body></html>

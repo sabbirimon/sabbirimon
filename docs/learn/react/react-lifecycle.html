@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>React · Lifecycle · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">React Lab</a></p><h1>React · Lifecycle</h1><p>Know when a component mounts, updates and unmounts, and react at the right moment.</p><section><h2>The three moments</h2><p>A component mounts when it first appears, updates when its props or state change, and unmounts when it is removed. React calls the hooks at these moments in a fixed order, which is why hooks must not be called conditionally.</p><pre><code>mount    -&gt; the component appears
+update  -&gt; props or state changed
+unmount  -&gt; the component is removed</code></pre></section><section><h2>The effect and its two arguments</h2><p>`useEffect` takes a function that runs after the browser has painted, and a list of dependencies. With no dependency list it runs after every render; with an empty list it runs once after the first render; with a list it runs when one of those values changes.</p><pre><code>useEffect(() =&gt; {
+  console.log(&quot;after every render&quot;);
+});
+
+useEffect(() =&gt; {
+  console.log(&quot;once, on mount&quot;);
+}, []);
+
+useEffect(() =&gt; {
+  console.log(&quot;when id changes&quot;, id);
+}, [id]);</code></pre></section><section><h2>The cleanup function</h2><p>An effect may return a function, and React calls it before the next run and again when the component unmounts. It is where the subscription is cancelled and the timer is cleared. Without it, every re-render leaves another timer running.</p><pre><code>useEffect(() =&gt; {
+  const id = setInterval(() =&gt; setTick(t =&gt; t + 1), 1000);
+  return () =&gt; clearInterval(id);
+}, []);</code></pre></section><section><h2>The cleanup in the strict mode</h2><p>In development, React mounts, unmounts and remounts every component once to surface exactly this kind of bug. The effect runs, the cleanup runs, and the effect runs again. It is a development-only check, but it means the cleanup has to be correct, not just usually correct.</p><pre><code>// in development you will see this twice on mount:
+useEffect(() =&gt; {
+  console.log(&quot;effect&quot;);
+  return () =&gt; console.log(&quot;cleanup&quot;);
+}, []);
+
+// effect -&gt; cleanup -&gt; effect</code></pre></section><section><h2>Effects are for the outside world</h2><p>An effect is for synchronising with something outside React: a subscription, a timer, a network request, a browser API. It is not for deriving a value from props or state, because that can be computed during the render and does not need an effect at all.</p><pre><code>// wrong: this is just a calculation
+useEffect(() =&gt; { setFullName(first + &quot; &quot; + last); }, [first, last]);
+
+// right: compute it during the render
+const fullName = first + &quot; &quot; + last;</code></pre></section><section><h2>The layout effect</h2><p>`useLayoutEffect` runs before the browser paints, so it is for measuring or changing the DOM before the user sees it. `useEffect` runs after the paint, which is right for almost everything and cheaper. Use the layout effect only when a measurement has to be right the first time it is shown.</p><pre><code>useLayoutEffect(() =&gt; {
+  const height = ref.current.offsetHeight;
+  setHeight(height);
+}, [children]);
+
+// useLayoutEffect runs before the paint
+// useEffect runs after it</code></pre></section><section><h2>Check your understanding</h2><p>Say when an effect runs for each of the three dependency list forms, and write an effect with a correct cleanup.</p></section><section><h2>Practice</h2><ul><li><a href="../../react.html?exercise=react-22-run-an-effect-on-mount">Run an effect on mounted</a></li><li><a href="../../react.html?exercise=react-23-clean-up-an-effect">Clean up an useEffect</a></li><li><a href="../../react.html?exercise=react-24-run-an-effect-when-a-value-changes">Run an effect when a value changes</a></li><li><a href="../../react.html?exercise=react-25-fetch-data-in-an-effect">Fetch data in an useEffect</a></li></ul></section><nav aria-label="Chapter navigation"><a href="react-forms.html">Previous chapter</a><a href="react-hooks.html">Next chapter</a></nav></main></body></html>

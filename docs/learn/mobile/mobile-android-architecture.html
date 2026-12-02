@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mobile · Android architecture · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Mobile Lab</a></p><h1>Mobile · Android architecture</h1><p>Keep the screen, the state and the data apart so the app survives being rebuilt.</p><section><h2>Why the screen should not fetch the data</h2><p>A composable is a function of its state, and the framework may call it again at any time. If it fetches the data itself, the fetch runs again on every rebuild. The fix is to put the data in a view model that outlives the screen, and the screen only reads from it.</p><pre><code>class NotesViewModel : ViewModel() {
+    private val _notes = MutableStateFlow&lt;List&lt;Note&gt;&gt;(emptyList())
+    val notes: StateFlow&lt;List&lt;Note&gt;&gt; = _notes.asStateFlow()
+
+    fun load() {
+        viewModelScope.launch {
+            _notes.value = repository.fetch()
+        }
+    }
+}</code></pre></section><section><h2>StateFlow and the state in one place</h2><p>A `StateFlow` holds a value and tells whoever is watching when it changes. The screen collects it with `collectAsState`, and the composable is redrawn when the value does. `MutableStateFlow` is the writable one and `StateFlow` is the read-only one, so the screen cannot change the data by accident.</p><pre><code>val notes by viewModel.notes.collectAsState()
+
+LazyColumn {
+    items(notes) { note -&gt;
+        Text(note.title)
+    }
+}</code></pre></section><section><h2>The repository and the data source</h2><p>A repository is the boundary between the app and where the data comes from. The screen and the view model talk to the repository, and the repository decides whether that is a network call, a database or a fake list for the tests. This is the seam that makes the app testable without a server.</p><pre><code>interface NotesRepository {
+    suspend fun fetch(): List&lt;Note&gt;
+}
+
+class NetworkNotesRepository(
+    private val api: NotesApi
+) : NotesRepository {
+    override suspend fun fetch(): List&lt;Note&gt; = api.getNotes()
+}
+
+// The test uses this one
+class FakeNotesRepository : NotesRepository {
+    override suspend fun fetch() = listOf(Note(1, &quot;test&quot;))
+}</code></pre></section><section><h2>Coroutines and the scope that ends with the screen</h2><p>A coroutine is work that can wait. It has to live in a scope, and the scope decides when it is cancelled. `viewModelScope` is tied to the view model and is cancelled when the view model goes. `lifecycleScope` is tied to the screen. Starting a coroutine in `GlobalScope` is a mistake, because nothing cancels it.</p><pre><code>// In a view model
+viewModelScope.launch {
+    val data = repository.fetch()
+    _state.value = data
+}
+
+// In a composable
+val scope = rememberCoroutineScope()
+Button(onClick = { scope.launch { doThing() } }) { Text(&quot;Go&quot;) }
+
+// In an activity
+lifecycleScope.launch { /* cancelled with the activity */ }</code></pre></section><section><h2>Navigation between screens</h2><p>The navigation library holds the route stack. A route is a string, a destination is a composable, and a NavHost holds them all. The back stack is the list of screens behind the current one, and it is what the system back button pops.</p><pre><code>NavHost(navController, startDestination = &quot;notes&quot;) {
+    composable(&quot;notes&quot;) {
+        NotesScreen(onOpen = { navController.navigate(&quot;detail/$it&quot;) })
+    }
+    composable(&quot;detail/{id}&quot;) { entry -&gt;
+        DetailScreen(id = entry.arguments?.getString(&quot;id&quot;).orEmpty())
+    }
+}
+
+navController.popBackStack()   // the system back button</code></pre></section><section><h2>The manifest, the permission and the privacy note</h2><p>The manifest declares the parts of the app the system must know about: the activities, the permissions and the exported components. A dangerous permission such as the camera is only granted if the app explains why, and the app has to say so in its store listing as well.</p><pre><code>&lt;uses-permission android:name=&quot;android.permission.CAMERA&quot; /&gt;
+
+&lt;application android:label=&quot;Notes&quot;&gt;
+    &lt;activity
+        android:name=&quot;.MainActivity&quot;
+        android:exported=&quot;true&quot;&gt;
+        &lt;intent-filter&gt;
+            &lt;action android:name=&quot;android.intent.action.MAIN&quot; /&gt;
+            &lt;category android:name=&quot;android.intent.category.LAUNCHER&quot; /&gt;
+        &lt;/intent-filter&gt;
+    &lt;/activity&gt;
+&lt;/application&gt;</code></pre></section><section><h2>Check your understanding</h2><p>Write a view model that loads a list through a repository, and a screen that collects the state and shows it.</p></section><section><h2>Practice</h2><ul><li><a href="../../mobile.html?exercise=mobile-40-android-view-model">Hold the data in a view model, not in the screen</a></li><li><a href="../../mobile.html?exercise=mobile-41-android-repository">Put the data behind a repository interface</a></li><li><a href="../../mobile.html?exercise=mobile-42-android-navigation">Move between screens with the navigation library</a></li></ul></section><nav aria-label="Chapter navigation"><a href="mobile-android.html">Previous chapter</a><a href="mobile-flutter.html">Next chapter</a></nav></main></body></html>

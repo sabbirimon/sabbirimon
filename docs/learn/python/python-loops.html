@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python · Loops · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Python &amp; Data Lab</a></p><h1>Python · Loops</h1><p>Repeat work over a range, a list or a condition.</p><section><h2>The for loop</h2><p>A for loop walks through anything that can be iterated — a list, a string, a range of numbers — and binds each item to the name you give it. The block runs once per item.</p><pre><code>topics = [&quot;Classes&quot;, &quot;Lists&quot;, &quot;Streams&quot;]
+
+for topic in topics:
+    print(topic)
+
+for letter in &quot;Hi&quot;:
+    print(letter)      # H, then i</code></pre></section><section><h2>range</h2><p>`range` makes the sequence of numbers a for loop walks through. The end is never included, and it can be given a start, a stop and a step.</p><pre><code>for i in range(5):
+    print(i)             # 0 1 2 3 4
+
+for i in range(2, 10, 2):
+    print(i)             # 2 4 6 8
+
+for i in range(5, 0, -1):
+    print(i)             # 5 4 3 2 1</code></pre></section><section><h2>The while loop</h2><p>A while loop repeats as long as its condition is true, and the condition is checked before every pass. It is the right loop when you do not know how many passes there will be.</p><pre><code>count = 0
+
+while count &lt; 3:
+    print(count)
+    count += 1
+
+# the body must change the condition, or it never ends</code></pre></section><section><h2>break and continue</h2><p>`break` leaves the loop. `continue` skips to the next pass. Both apply to the loop they are written in and only that one.</p><pre><code>for topic in topics:
+    if topic == &quot;Lists&quot;:
+        continue
+    if topic == &quot;Streams&quot;:
+        break
+    print(topic)         # only Classes</code></pre></section><section><h2>The else of a loop</h2><p>A loop can have an else clause, and it runs when the loop finished without a `break`. It is the natural place for the &quot;nothing was found&quot; case.</p><pre><code>def find(target):
+    for topic in topics:
+        if topic == target:
+            return topic
+    else:
+        return &quot;not found&quot;
+
+print(find(&quot;Lists&quot;))      # Lists
+print(find(&quot;Generics&quot;))   # not found</code></pre></section><section><h2>Check your understanding</h2><p>Write a for loop over a range, a while loop with a counter, and use the else of a loop.</p></section><section><h2>Practice</h2><ul><li><a href="../../python.html?exercise=py-17-while-loop">While loop</a></li><li><a href="../../python.html?exercise=py-18-for-loop">For loop</a></li><li><a href="../../python.html?exercise=py-19-range">Ranges in Python</a></li><li><a href="../../python.html?exercise=py-20-loop-else">Loop else</a></li></ul></section><nav aria-label="Chapter navigation"><a href="python-conditionals.html">Previous chapter</a><a href="python-lists.html">Next chapter</a></nav></main></body></html>

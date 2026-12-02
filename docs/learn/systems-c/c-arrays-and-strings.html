@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C · Arrays and strings · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">C &amp; C++ Lab</a></p><h1>C · Arrays and strings</h1><p>Hold a fixed set of values and work with text in a buffer.</p><section><h2>An array is a run of memory</h2><p>An array holds values of one type back to back, and its size is part of its type. The first index is zero, so the last valid index is the length minus one.</p><pre><code>#include &lt;stdio.h&gt;
+
+int scores[3] = {42, 91, 77};
+
+printf(&quot;%d\n&quot;, scores[0]);   // 42
+printf(&quot;%d\n&quot;, scores[2]);   // 77
+printf(&quot;%zu\n&quot;, sizeof scores / sizeof scores[0]);   // 3</code></pre></section><section><h2>Asking how big a type is</h2><p>`sizeof` gives the size of a type or a value in bytes. It is a compile-time constant, and dividing the size of an array by the size of its first element gives the number of elements.</p><pre><code>#include &lt;stdio.h&gt;
+
+printf(&quot;%zu\n&quot;, sizeof(int));      // 4 on most machines
+printf(&quot;%zu\n&quot;, sizeof(double));   // 8
+printf(&quot;%zu\n&quot;, sizeof(char));     // 1
+
+int scores[5];
+printf(&quot;%zu\n&quot;, sizeof scores / sizeof scores[0]);   // 5</code></pre></section><section><h2>A string is a char array with a zero at the end</h2><p>A C string is a run of characters finished by a null byte. The array has to be one longer than the text, and every string function looks for that zero, which is why a string that is not terminated is a bug waiting to happen.</p><pre><code>#include &lt;stdio.h&gt;
+
+char name[6] = &quot;Imon&quot;;   // five characters plus the zero
+
+printf(&quot;%s\n&quot;, name);
+printf(&quot;%c\n&quot;, name[0]);   // I
+
+// char name[5] = &quot;Imon&quot;;  is an error: no room for the zero</code></pre></section><section><h2>Copying and comparing strings</h2><p>The `=` operator copies the address, not the text, so two string variables end up sharing the same memory. `strcpy` copies the characters and `strcmp` compares the contents, and it returns zero when they are the same.</p><pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+char first[20];
+char second[20];
+
+strcpy(first, &quot;Classes&quot;);
+strcpy(second, first);
+
+if (strcmp(first, second) == 0) {
+    printf(&quot;the same text\n&quot;);
+}
+
+printf(&quot;%zu\n&quot;, strlen(first));   // 7</code></pre></section><section><h2>Two-dimensional arrays</h2><p>An array of arrays is written as a second pair of brackets, and a row is itself an array. The first index picks the row and the second picks the item within it.</p><pre><code>#include &lt;stdio.h&gt;
+
+int grid[2][3] = {
+    {1, 2, 3},
+    {4, 5, 6}
+};
+
+for (int row = 0; row &lt; 2; row++) {
+    for (int col = 0; col &lt; 3; col++) {
+        printf(&quot;%d &quot;, grid[row][col]);
+    }
+    printf(&quot;\n&quot;);
+}</code></pre></section><section><h2>Check your understanding</h2><p>Declare a two-dimensional array, copy one string into a buffer with strcpy and compare it with strcmp.</p></section><section><h2>Practice</h2><ul><li><a href="../../c.html?exercise=c-15-array-declaration">Array declaration</a></li><li><a href="../../c.html?exercise=c-16-sizeof">Ask how much space a type takes</a></li><li><a href="../../c.html?exercise=c-17-char-string">Char string</a></li><li><a href="../../c.html?exercise=c-18-string-functions">String functions</a></li><li><a href="../../c.html?exercise=c-19-two-dimensional-array">Two dimensional array</a></li></ul></section><nav aria-label="Chapter navigation"><a href="c-basics-26d48c5d.html">Previous chapter</a><a href="c-pointers.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Replication · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">SQL Lab</a></p><h1>Replication</h1><p>Set up a primary and a standby, and know what the replication settings mean.</p><section><h2>What replication is for</h2><p>Replication copies changes from one server to another. The copy is called a standby, the original is called a primary, and the direction is one way unless you build logical replication for the other way. The uses are three: a hot standby if the primary dies, a read replica so heavy reports do not slow the live server, and a copy you can restore from.</p><pre><code>primary  --changes--&gt;  standby
+
+Three reasons:
+  1. Fail over when the primary is down
+  2. Serve reads from the standby
+  3. Keep a copy you can restore from</code></pre></section><section><h2>WAL and the log files</h2><p>PostgreSQL writes every change to a write-ahead log before it changes the data, and that log is what ships to the standby. Postgres calls it WAL and uses logical decoding to turn row changes into events. MySQL calls its equivalent the binary log and ships those events. In both cases the log is the thing that travels.</p><pre><code>Postgres:  WAL        pg_wal/000000010000000000000001
+MySQL:    binlog     mysql-bin.000001
+
+SHOW binary LOGS;
+SHOW REPLICA STATUS\G</code></pre></section><section><h2>The three levels of replication</h2><p>Asynchronous is the default: the primary commits and answers the client without waiting for the standby, so the standby can fall behind. Synchronous waits for the standby to acknowledge before committing, at the cost of latency. Logical replication sends the row changes as events and lets you filter them, which is how you replicate a subset of a table to a different server.</p><pre><code>Postgres levels:
+  asynchronous     the default, no wait
+  synchronous      commit waits for the standby
+  logical         row events, filterable
+
+MySQL:  asynchronous, semi-synchronous, group replication</code></pre></section><section><h2>The connection and the user</h2><p>The standby needs a way to reach the primary, and that is a replication connection: a host, a port and a user with the right privileges. In Postgres the file is pg_hba.conf and the setting is `primary_conninfo`; in MySQL it is `CHANGE MASTER TO` with the host, the user and the log file and position to start from.</p><pre><code>Postgres:
+  primary_conninfo = 'host=10.0.0.2 user=replicator password=secret'
+
+MySQL:
+  CHANGE MASTER TO
+    MASTER_HOST='10.0.0.2',
+    MASTER_USER='replicator',
+    MASTER_LOG_FILE='mysql-bin.000001',
+    MASTER_LOG_POS=154;</code></pre></section><section><h2>Starting the standby</h2><p>Postgres ships a base backup and then replays the WAL from it, so you take the backup, copy it to the standby, write the recovery settings and start the server. MySQL starts from a binlog file and position instead. Either way the standby then applies changes continuously and stays caught up.</p><pre><code># Postgres
+pg_basebackup -D /var/lib/postgresql/16/main -U replicator -h 10.0.0.2 -R
+
+# standby.signal and postgresql.auto.conf:
+primary_conninfo = 'host=10.0.0.2 user=replicator'
+standby_mode = on</code></pre></section><section><h2>Knowing whether it works</h2><p>The question is always the same: is the standby caught up, and is the copy healthy? Postgres shows the last received and replayed WAL positions; MySQL shows the seconds behind and the last error. A standby that is far behind is not a failover plan, it is a hope, and the lag is the number to watch.</p><pre><code>Postgres:
+  SELECT * FROM pg_stat_replication;
+
+MySQL:
+  SHOW REPLICA STATUS\G
+  Seconds_Behind_Source: 0
+  Last_Error:</code></pre></section><section><h2>Failing over, and the split brain</h2><p>Failing over means promoting the standby to be the primary, which is a decision and not an automatic event. The danger is split brain, where both servers believe they are primary and accept writes, and the two sets of writes then conflict. A fencing token, a single writer election or a deliberate pause before promotion is what prevents it.</p><pre><code>-- Promote the standby by hand, after the primary is stopped
+SELECT pg_promote(true, 60);
+
+-- The rule: never promote while the old primary can still write</code></pre></section><section><h2>Check your understanding</h2><p>Explain what a standby is for, name the three replication levels, and show the command that points a standby at its primary.</p></section><section><h2>Practice</h2><ul><li><a href="../../sql.html?exercise=replication-001-setting-up-mysql-master-slave-replicatio">Setting up MySQL master slave replication</a></li><li><a href="../../sql.html?exercise=replication-002-setting-up-mysql-replication-using-proxy">Setting up MySQL replication using ProxySQL</a></li><li><a href="../../sql.html?exercise=replication-003-setting-up-mysql-replication-with-proxys">Setting up MySQL replication with ProxySQL</a></li></ul></section><nav aria-label="Chapter navigation"><a href="transactions-and-locking.html">Previous chapter</a><a href="schema-design.html">Next chapter</a></nav></main></body></html>

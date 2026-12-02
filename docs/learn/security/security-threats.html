@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Security · Threats · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cybersecurity Lab</a></p><h1>Security · Threats</h1><p>Name the attack, describe what it does, and know which control stops it.</p><section><h2>The vocabulary</h2><p>A threat is what someone wants. A vulnerability is the weakness they want to use. An exploit is the specific technique that uses it. A risk is the likelihood times the impact. A control is what you put in between. Being able to say which of the five you are looking at is what stops the conversation turning into a list of scary words.</p><pre><code>threat       someone wants the data
+vulnerability the way in
+ exploit      the technique that uses it
+risk         likelihood × impact
+control      what stops it</code></pre></section><section><h2>Social engineering</h2><p>Social engineering attacks the person rather than the machine, and it works because it uses a real situation: a payroll problem, an urgent deadline, a familiar name. The controls that work are not technical. They are a verification procedure that is followed even when it is inconvenient, a way to contact someone through a channel the requester did not choose, and a limit on what a single request can move.</p><pre><code>the warning signs in a message:
+  a request that bypasses the normal process
+  urgency that removes the chance to check
+  a link whose text and destination differ
+  an authority that cannot be questioned
+  a payment or a credential that is asked for directly</code></pre></section><section><h2>The phishing message, read properly</h2><p>Reading a message for its warning signs is a skill, and the checks are mechanical: does the sender domain match the organisation, does the reply-to differ, does the link text match the destination, does the request need a decision that is genuinely urgent. A script that scores these makes the habit automatic, which is the only way it survives a busy week.</p><pre><code>def inspect_message(sender, subject, body):
+    warnings = []
+    if &quot;@&quot; not in sender or sender.split(&quot;@&quot;)[1] not in ALLOWED_DOMAINS:
+        warnings.append(&quot;sender domain is not one of ours&quot;)
+    if &quot;urgent&quot; in body.lower() or &quot;immediately&quot; in body.lower():
+        warnings.append(&quot;the message is asking for urgency&quot;)
+    if &quot;password&quot; in body.lower() or &quot;credential&quot; in body.lower():
+        warnings.append(&quot;the message is asking for a credential&quot;)
+    return warnings</code></pre></section><section><h2>The password and its stored form</h2><p>A password that is stored as a fast hash is a password that can be recovered at billions of guesses a second. A password that is stored as a slow salted hash with a modern algorithm cannot be, and that is the entire difference. The control is not a rule about capital letters; it is the algorithm and the cost factor the hash is created with.</p><pre><code># fast: 1 billion guesses a second on a GPU
+md5, sha1, sha256
+
+# slow: 10,000 guesses a second on the same hardware
+bcrypt cost 12, argon2id, scrypt, pbkdf2 with a high iteration count</code></pre></section><section><h2>The scoring and the policy</h2><p>A length rule beats a complexity rule, because length multiplies the work and complexity adds a small constant. The modern guidance is a long passphrase, a check against the known-breached list, no forced rotation on a schedule, and a check at the moment the password is set rather than a rule the user has to satisfy while typing.</p><pre><code>length: at least 14 characters
+check: against the breached-password list
+rotation: only when there is evidence of compromise
+storage: a slow salted hash, never reversible
+reuse: blocked, because reuse defeats everything above</code></pre></section><section><h2>Injection and the parameterised query</h2><p>Injection happens when untrusted input is concatenated into a command. The fix is not to filter the input — it is to stop building the command out of the input at all. A parameterised query sends the query and the values separately, so the value can never become part of the syntax.</p><pre><code># wrong: the value becomes part of the statement
+query = f&quot;SELECT * FROM users WHERE name = '{name}'&quot;
+
+# right: the value is a value, whatever it contains
+query = &quot;SELECT * FROM users WHERE name = %s&quot;
+result = db.execute(query, (name,))</code></pre></section><section><h2>Cross-site scripting and the output</h2><p>An XSS is a value that comes back inside a page and is treated as markup. The fix is encoding the output for the context it lands in — HTML body, attribute, URL, JavaScript — and the context matters, because the same string needs a different encoding in each. A content security policy is the second layer: it limits what a page is allowed to execute even when something gets through.</p><pre><code>&lt;!-- the value is data, not markup --&gt;
+&lt;p&gt;{{ value }}&lt;/p&gt;       &lt;!-- escaped by the template --&gt;
+
+# and the second layer
+Content-Security-Policy: default-src 'self'; script-src 'self'</code></pre></section><section><h2>Broken access control</h2><p>The most common serious vulnerability in a web application is not an injection: it is the server trusting the client about what the user may do. Changing an identifier in a request and getting another user's data is horizontal privilege escalation. Reaching a function that was never meant to be called is vertical. The control is to check the authorisation on the server for every request, not only for the ones the user interface offers.</p><pre><code># the bug: the id comes from the request and is used directly
+order = db.get_order(request.args[&quot;id&quot;])
+
+# the control: the owner is checked on the server
+order = db.get_order(request.args[&quot;id&quot;])
+if order.owner_id != current_user.id:
+    abort(403)</code></pre></section><section><h2>The denial of service</h2><p>A flood and a bug look the same on a dashboard: the traffic goes up and the service goes down. The difference is in the shape — a flood arrives from many addresses with the same request, a bug arrives from the normal addresses doing something unusual. The controls are a rate limit at the edge, a size limit on the request, a timeout on the expensive operation, and a cache in front of the thing that is expensive.</p><pre><code>def is_ddos(requests_per_second, unique_ips, baseline):
+    if requests_per_second &lt; baseline * 5:
+        return False
+    # many addresses, all asking the same thing
+    return unique_ips / max(requests_per_second, 1) &gt; 0.5</code></pre></section><section><h2>The insider</h2><p>The insider threat is not a different kind of attack, it is the same attacks with a valid credential. The controls are the ordinary ones applied harder: least privilege, separation of duties, logging of what the privileged accounts read, and alerts on the access that is unusual rather than on the access that is forbidden.</p><pre><code>the questions to ask about any account:
+  does it need this much?
+  is anyone else using it?
+  is the access reviewed on a schedule?
+  would we notice if it were used at 03:00?</code></pre></section><section><h2>Check your understanding</h2><p>Read a phishing message and name its warning signs, explain why a slow salted hash is a control and a fast digest is not, show why a parameterised query stops an injection, describe the difference between horizontal and vertical privilege escalation, and write the script that tells a flood from a traffic spike.</p></section><section><h2>Practice</h2><ul><li><a href="../../security.html?exercise=sec-01-phishing-inspect">Read the phishing message</a></li><li><a href="../../security.html?exercise=sec-02-password-strength">Score the password</a></li><li><a href="../../security.html?exercise=sec-03-brute-force-detect">Spot the brute force</a></li><li><a href="../../security.html?exercise=sec-04-log-parse">Parse the authentication log</a></li><li><a href="../../security.html?exercise=sec-05-malware-signature">Match the signature</a></li><li><a href="../../security.html?exercise=sec-06-sql-injection-test">Test the input for injection</a></li><li><a href="../../security.html?exercise=sec-07-xss-check">Look for the script tag</a></li><li><a href="../../security.html?exercise=sec-08-ddos-signal">Tell a flood from a bug</a></li><li><a href="../../security.html?exercise=sec-09-insider-risk">Flag the unusual access</a></li><li><a href="../../security.html?exercise=sec-10-threat-model">Write the threat model</a></li></ul></section><nav aria-label="Chapter navigation"><a href="security-cryptography.html">Next chapter</a></nav></main></body></html>

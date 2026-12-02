@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python · Strings · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Python &amp; Data Lab</a></p><h1>Python · Strings</h1><p>Work with text: index it, cut it, and build it.</p><section><h2>Strings are sequences</h2><p>A string is a sequence of characters, and it can be indexed. The index starts at zero, a negative index counts from the end, and indexing past the end is an error.</p><pre><code>name = &quot;Imon&quot;
+
+print(name[0])      # I
+print(name[-1])     # n, the last character
+print(len(name))    # 4
+
+# name[10]         IndexError: string index out of range</code></pre></section><section><h2>Slicing</h2><p>A slice takes a piece out with a start and an end, and the end is not included. Leaving one out means the beginning or the end of the string.</p><pre><code>name = &quot;Imon Arab&quot;
+
+print(name[0:4])     # Imon
+print(name[5:])      # Arab
+print(name[:4])      # Imon
+print(name[-4:])     # Arab
+print(name[::2])     # Imn rb, every second character</code></pre></section><section><h2>The string methods</h2><p>The methods on a string do the common jobs. They do not change the string — strings are immutable — so they return a new one.</p><pre><code>text = &quot;  Classes, Lists  &quot;
+
+print(text.strip())          # &quot;Classes, Lists&quot;
+print(text.upper())          # &quot;  CLASSES, LISTS  &quot;
+print(text.replace(&quot;,&quot;, &quot;|&quot;)) # &quot;  Classes| Lists  &quot;
+print(text.split(&quot;, &quot;))       # ['Classes', 'Lists']
+print(&quot;Classes&quot;.startswith(&quot;C&quot;))   # True</code></pre></section><section><h2>Interpolation with f-strings</h2><p>An f-string puts values into a string, and the braces can hold an expression. It is the way to build a message, and it is the readable one.</p><pre><code>name = &quot;Imon&quot;
+score = 42
+price = 19.99
+
+print(f&quot;{name} scored {score} points&quot;)
+print(f&quot;the price is {price * 2:.2f}&quot;)   # the price is 39.98
+print(f&quot;{score:&gt;5}|{score:&lt;5}|{score:^5}&quot;)  # padded either side</code></pre></section><section><h2>Joining and splitting</h2><p>A list of strings is joined into one with a separator, and a string is split into a list with one. The two are opposites and they are used together a great deal.</p><pre><code>parts = [&quot;Classes&quot;, &quot;Lists&quot;, &quot;Streams&quot;]
+
+print(&quot;-&quot;.join(parts))     # Classes-Lists-Streams
+print(&quot;, &quot;.join(parts))    # Classes, Lists, Streams
+
+line = &quot;Classes, Lists, Streams&quot;
+print(line.split(&quot;, &quot;))    # ['Classes', 'Lists', 'Streams']
+print(line.split(&quot;, &quot;, 1)) # ['Classes', 'Lists, Streams']</code></pre></section><section><h2>Check your understanding</h2><p>Take a character out of a string, cut a slice out of it, and build a message with an f-string.</p></section><section><h2>Practice</h2><ul><li><a href="../../python.html?exercise=py-06-strings">Python Strings</a></li><li><a href="../../python.html?exercise=py-07-string-index">String index</a></li><li><a href="../../python.html?exercise=py-08-string-slice">String slice</a></li><li><a href="../../python.html?exercise=py-09-string-methods">String methods</a></li><li><a href="../../python.html?exercise=py-10-fstring">Put a value inside a string</a></li></ul></section><nav aria-label="Chapter navigation"><a href="python-basics.html">Previous chapter</a><a href="python-booleans.html">Next chapter</a></nav></main></body></html>

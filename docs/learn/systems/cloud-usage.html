@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloud usage · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Systems Lab</a></p><h1>Cloud usage</h1><p>Turn a running workload into instance-hours, and a retention policy into stored bytes you can defend.</p><section><h2>Instance-hours are the unit the meter reads</h2><p>Cloud compute is billed on how long a machine exists, not on how much it does. One instance running for one hour is one instance-hour, so a job of six hours on five instances is 30 instance-hours. Multiply that by the provider price to get the money.</p><p>The reason to think in instance-hours rather than in machines is that the two decisions are separate. Halving the instance count halves the compute charge but may halve your throughput; shortening the run may be impossible if the data volume is fixed. The unit lets you compare the options without arguing about money before you know the quantities.</p><pre><code>Instance-hours = running instances x hours
+
+1 instance  x 6 h =  6 instance-hours
+5 instances x 6 h = 30 instance-hours
+12 instances x 6 h = 72 instance-hours
+
+cost = instance-hours x unit price</code></pre></section><section><h2>Stopping is not deleting, and storage keeps its own meter</h2><p>The single biggest avoidable cost in a small cloud footprint is instances left running after the work is done. A stopped instance stops accruing compute instance-hours, but the disk does not disappear: storage, snapshots, public addresses and sometimes the licence still appear on the bill.</p><p>So the saving has to be measured on the compute line and checked against the storage line, not assumed. Use a scheduled stop with an automatic start for anything that follows a working day, and give every experiment a tag so you can list what is running at the end of the month and actually shut it down.</p><pre><code>Cost controls worth having on day one:
+  tag every resource with owner and purpose
+  scheduled start/stop for anything idle overnight
+  budget alerts at 50%, 80% and 100% of the estimate
+  a monthly list of untagged resources
+
+Remember: a stopped instance still owns its disk.</code></pre></section><section><h2>Retention is a storage cost and a recovery choice</h2><p>A backup policy that keeps one full copy a day, with each copy 4 GiB and no deduplication or compression, stores 4 GiB per retained day. Seven days is 28 GiB, fourteen is 56 GiB. The arithmetic is trivial, which is exactly why it should be checked against the bill rather than estimated.</p><p>The same number is a recovery decision. A seven-day window means the oldest data you can recover is seven days old. Shortening the window to save storage also shortens how far back you can go, and for ransomware the retention window is the window in which you are still able to recover cleanly.</p><pre><code>Stored GiB = size of one copy x retained copies
+
+ 1 day  -&gt;  4 GiB
+ 7 days -&gt; 28 GiB
+14 days -&gt; 56 GiB
+
+Ask two questions: how far back must we recover,
+and how much does that window cost?</code></pre></section><section><h2>Cost per unit of work beats cost per resource</h2><p>A resource that costs more but finishes sooner is often cheaper overall. If a batch of 8 million records takes six hours on two instances, that is 12 instance-hours. The same batch on six instances that finishes in two hours is also 12 instance-hours, but it is free for four hours longer and it shortens the window in which the pipeline is degraded.</p><p>The useful habit is to divide the bill by something meaningful — records processed, backups completed, tickets closed — and to compare that ratio over time rather than comparing the total, which changes with everything else.</p><pre><code>Cost per unit = total spend / units completed
+
+Batch of 8M records:
+  2 instances x 6 h = 12 instance-hours
+  6 instances x 2 h = 12 instance-hours
+
+Same cost, but the second finishes four hours earlier.</code></pre></section><section><h2>The three ways to spend the same instance-hour</h2><p>A running instance costs the same whether it is answering requests or sitting idle, and the meter does not care which. So the first question is never &quot;is this the right instance type&quot; — it is &quot;should this instance be running at all&quot;. Three choices cover most of it: shut it down when nobody needs it, resize it when the work is smaller than the machine, or move the schedule to a cheaper shape.</p><p>The arithmetic is simple and the ordering is not. Turning an instance off saves the compute hours but leaves the storage, the snapshot and the reserved capacity on the bill. Resizing changes the hourly rate but not the hours. Moving the work to a cheaper region or a spot price changes both, and adds the risk that the work may be interrupted, so it wants a checkpoint or a retry.</p><pre><code>8 instances x 24 h x 30 d = 5,760 instance-hours
+
+Shut down 6 of them overnight   -&gt; 4 instances at peak
+Same hours, smaller machines   -&gt; cheaper rate, same hours
+Cheaper shape                  -&gt; cheaper rate and fewer hours
+
+Storage and snapshots are billed whether or not
+anything is running.</code></pre></section><section><h2>Storage bills on three axes, not one</h2><p>A bucket is charged for the data stored, for the requests made against it, and for the data moved out. The stored bytes are usually the smallest number on the bill and the easiest to overlook, because a file that is written once and never read still costs every month until it is deleted.</p><p>The version history and the replication are also charged, and they are easy to forget because they are not visible in the file listing. A bucket with versioning on and a hundred thousand objects can be paying for twice the data anyone can see, and the second copy is the one nobody thinks to clean up.</p><pre><code>Stored      500 GB at $0.023 per GB-month   = $11.50
+Requests    10 M reads at $0.0004 per 1,000     = $4.00
+Egress      200 GB out at $0.09 per GB          = $18.00
+Versioning  500 GB of old versions             = $11.50
+
+Egress cost more than the data did. That is the
+number that should change the design.</code></pre></section><section><h2>A reserved instance is a bet, and the bet has a deadline</h2><p>Paying for a year of a specific instance shape in a specific region trades money for certainty. The discount is real — often a third off the on-demand rate — and the cost is that you are committed. If the workload moves, if the region changes, or if the instance family is retired, the commitment keeps billing for something you no longer use.</p><p>The safe way to buy one is to wait until the workload has been stable for a full billing cycle and to buy the smallest commitment that covers it. Then set a calendar reminder for the end date and check the family before renewing, because the shape you are renewing into may be the one the workload has already outgrown.</p><pre><code>On demand    $0.0464/h  x 730 h = $33.87 / month
+One year RI  $0.0308/h  x 730 h = $22.48 / month
+              saves about $11 a month, or $137 a year
+
+Buy it only after the shape and the region have both
+been stable for a full billing cycle.</code></pre></section><section><h2>Check your understanding</h2><p>Calculate the instance-hours for a fleet running a job for a given number of hours, and say which charges survive stopping an instance. Calculate the stored volume for a retention window and state the recovery cost of shortening it.</p></section><section><h2>Practice</h2><ul><li><a href="../../systems.html?exercise=cloud-runtime">Budget a compute workload</a></li><li><a href="../../systems.html?exercise=cloud-retention">Size a backup retention window</a></li><li><a href="../../systems.html?exercise=cloud-storage-cost">Split a bucket bill into its parts</a></li><li><a href="../../systems.html?exercise=cloud-reserved">Compare a commitment against on demand</a></li></ul></section><nav aria-label="Chapter navigation"><a href="device-support-a-foundations.html">Previous chapter</a><a href="system-design.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloud · XGBoost · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Cloud · XGBoost</h1><p>Train a gradient boosted model and serve it.</p><section><h2>What boosting does</h2><p>A boosted model is a sequence of shallow trees, each one fitted to the mistakes of the ones before it. The predictions are added up, and every tree is a correction to the running total.</p><pre><code>prediction = tree1 + tree2 + tree3 + ...
+
+each tree is fitted to the residual of the sum so far</code></pre></section><section><h2>Training a model</h2><p>XGBoost takes a matrix of features and a vector of labels. The objective is what is being optimised, the number of trees is how many corrections are made, and the learning rate is how big each correction is allowed to be.</p><pre><code>import xgboost as xgb
+import numpy as np
+
+features = np.random.rand(1000, 10)
+labels = (features[:, 0] &gt; 0.5).astype(int)
+
+model = xgb.XGBClassifier(
+    n_estimators=200,
+    learning_rate=0.1,
+    max_depth=6,
+    eval_metric=&quot;logloss&quot;,
+)
+model.fit(features, labels, eval_set=[(features, labels)], verbose=False)</code></pre></section><section><h2>Tuning and overfitting</h2><p>More trees is not always better: past a point the model is fitting the noise. The learning rate and the number of trees trade off against each other, and the depth of each tree decides how fine the divisions can get.</p><pre><code>learning_rate 0.1 and 1000 trees  ~  0.03 and 300 trees
+max_depth      deeper fits more, and overfits sooner
+subsample     each tree sees a fraction of the rows
+colsample     each tree sees a fraction of the columns</code></pre></section><section><h2>Serving it</h2><p>The trained model is saved and loaded by the service. The feature order has to be the same at training and serving time, which is the mistake that quietly ruins a model in production.</p><pre><code>model.save_model(&quot;model.json&quot;)
+
+import xgboost as xgb
+
+model = xgb.XGBClassifier()
+model.load_model(&quot;model.json&quot;)
+model.predict_proba(features[:1])
+
+# the same feature order, in the same order, always</code></pre></section><section><h2>Check your understanding</h2><p>Say what boosting does, train an XGBoost model with two named parameters and explain why the feature order matters when serving.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=ray-005-distributed-data-processing-with-ray">Distributed data processing with ray</a></li><li><a href="../../devops.html?exercise=ray-006-distributed-xgboost-training-with-ray-tr">Distributed XGBoost training with ray train</a></li><li><a href="../../devops.html?exercise=ray-007-experiment-tracking-with-mlflow-in-ray">Experiment tracking with MLflow in ray</a></li><li><a href="../../devops.html?exercise=ray-008-model-deployment-with-ray-serve">Model Deployment with ray serve</a></li><li><a href="../../devops.html?exercise=ray-009-ray-serve-monitoring-with-prometheus-and">Ray serve monitoring with Prometheus and</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloud.html">Previous chapter</a><a href="cloud-a-vpc-from-scratch.html">Next chapter</a></nav></main></body></html>

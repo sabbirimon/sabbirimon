@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PHP · Object oriented PHP · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">PHP Lab</a></p><h1>PHP · Object oriented PHP</h1><p>Model things with classes, and use inheritance and interfaces well.</p><section><h2>A class</h2><p>A class is a template for objects. The properties hold the state, the methods are the behaviour, and the constructor sets the initial state. The visibility keywords decide who may touch what: `public` is everybody, `protected` is the class and its children, and `private` is the class alone.</p><pre><code>class Product
+{
+    public function __construct(
+        private string $name,
+        private float $price
+    ) {}
+
+    public function getName(): string { return $this-&gt;name; }
+
+    public function priceWithTax(float $rate): float
+    {
+        return $this-&gt;price * (1 + $rate);
+    }
+}</code></pre></section><section><h2>Properties and their defaults</h2><p>A property is declared with a type and can have a default. A typed property without a default is uninitialised, and reading it before it is set is an error. The `readonly` keyword says a property can be set once and then never changed, which is the rule for an identifier.</p><pre><code>class Product
+{
+    public string $name = &quot;Unnamed&quot;;
+    public readonly string $sku;
+    private int $stock = 0;
+
+    public function __construct(string $sku)
+    {
+        $this-&gt;sku = $sku;   // set once
+    }
+}</code></pre></section><section><h2>Static members and the constructor</h2><p>The constructor runs when the object is made, and the destructor runs when it is garbage collected, which is where you release a resource. A `static` member belongs to the class rather than to an object, so there is one copy of it and it is reached through the class name.</p><pre><code>class Counter
+{
+    private static int $count = 0;
+
+    public function __construct() { self::$count++; }
+    public static function total(): int { return self::$count; }
+
+    public function __destruct() { echo &quot;gone\n&quot;; }
+}
+
+Counter::total();</code></pre></section><section><h2>Inheritance</h2><p>A child class extends a parent and inherits its properties and methods. `parent::` calls the parent version, which is how the child constructor adds to what the parent did. A method the parent declared `final` cannot be overridden, and a class declared `final` cannot be extended.</p><pre><code>class DiscountedProduct extends Product
+{
+    public function __construct(string $name, float $price, private float $rate)
+    {
+        parent::__construct($name, $price);
+        $this-&gt;rate = $rate;
+    }
+
+    public function priceWithTax(float $rate): float
+    {
+        return parent::priceWithTax($rate) * (1 - $this-&gt;rate);
+    }
+}</code></pre></section><section><h2>Abstract classes and interfaces</h2><p>An abstract class cannot be made into an object and may hold shared code. An interface is only a promise: it lists the methods a class must have and nothing else. A class extends one abstract class and implements as many interfaces as it likes.</p><pre><code>interface Payable
+{
+    public function amount(): float;
+}
+
+abstract class BaseOrder implements Payable
+{
+    public function __construct(protected float $total) {}
+    abstract public function summary(): string;
+}
+
+class CardOrder extends BaseOrder
+{
+    public function amount(): float { return $this-&gt;total; }
+    public function summary(): string { return &quot;Card: {$this-&gt;total}&quot;; }
+}</code></pre></section><section><h2>The magic methods</h2><p>PHP calls certain methods at particular moments. `__construct` and `__destruct` handle the making and the unmaking, `__toString` decides what happens when the object is put in a string, `__get` and `__set` are called when a property is missing or protected, and `__call` catches a method that does not exist.</p><pre><code>class Money
+{
+    public function __construct(private int $amount) {}
+    public function __toString(): string { return &quot;Tk &quot; . $this-&gt;amount; }
+    public function __get(string $name): mixed { return null; }
+}
+
+echo new Money(500);   // Tk 500</code></pre></section><section><h2>Check your understanding</h2><p>Write a class with a constructor and a typed property, say the difference between an abstract class and an interface, and name three magic methods.</p></section><section><h2>Practice</h2><ul><li><a href="../../php.html?exercise=php-33-class">Classes in PHP</a></li><li><a href="../../php.html?exercise=php-34-inheritance">Extend a class</a></li><li><a href="../../php.html?exercise=php-35-abstract-class">Abstract class</a></li><li><a href="../../php.html?exercise=php-36-interface">Interfaces in PHP</a></li></ul></section><nav aria-label="Chapter navigation"><a href="php-databases.html">Previous chapter</a><a href="../../exams/?track=php">Take practical exam</a></nav></main></body></html>

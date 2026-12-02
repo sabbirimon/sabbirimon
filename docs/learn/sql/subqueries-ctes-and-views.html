@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Subqueries, CTEs and views · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">SQL Lab</a></p><h1>Subqueries, CTEs and views</h1><p>Ask a question of a question, and name a result so you can use it again.</p><section><h2>A subquery is a query inside a query</h2><p>A subquery is a SELECT in parentheses that runs first and hands its rows to the outer query. A scalar subquery returns one value and is used where a value is expected. An IN subquery returns a list and answers &quot;is this value in the list&quot;. A correlated subquery refers to the outer row, so it runs once per row, which is the reason correlated subqueries are slow on a large table.</p><pre><code>-- Scalar: one value
+SELECT name FROM customers
+WHERE id = (SELECT customer_id FROM orders ORDER BY total DESC LIMIT 1);
+
+-- IN: a list
+SELECT name FROM customers
+WHERE id IN (SELECT customer_id FROM orders WHERE total &gt; 500);
+
+-- Correlated: runs per row
+SELECT name FROM customers c
+WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);</code></pre></section><section><h2>EXISTS asks whether there is anything</h2><p>EXISTS is a boolean: true when the subquery returns at least one row. It stops at the first match, so it is the right way to ask &quot;is there an order for this customer&quot; without counting or listing them. `NOT EXISTS` finds the rows with no match at all, which is how you find the customers with no orders.</p><pre><code>-- Customers who have never ordered
+SELECT c.name
+FROM customers c
+WHERE NOT EXISTS (
+  SELECT 1 FROM orders o WHERE o.customer_id = c.id
+);
+
+-- The same thing written with a join and a null test
+SELECT c.name FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+WHERE o.id IS NULL;</code></pre></section><section><h2>A CTE is a named query</h2><p>A common table expression is a query given a name with WITH, and it is then used like a table. It is the readable way to break a query into steps, and it is the standard way to write a recursive query. The materialised form is a hint to the planner to compute it once; the default form may be folded into the outer query.</p><pre><code>WITH recent AS (
+  SELECT customer_id, total
+  FROM orders
+  WHERE placed_at &gt;= '2026-01-01'
+),
+spend AS (
+  SELECT customer_id, SUM(total) AS spent
+  FROM recent
+  GROUP BY customer_id
+)
+SELECT c.name, spend.spent
+FROM spend JOIN customers c ON c.id = spend.customer_id
+WHERE spend.spent &gt; 1000;</code></pre></section><section><h2>The recursive CTE</h2><p>A recursive CTE has two parts: the anchor, which is the starting row, and the recursive part, which refers back to the CTE itself. Postgres writes it as one statement with `WITH RECURSIVE`, and the anchor comes first. It is how a hierarchy is walked, whether the tree is employees under managers or categories under categories.</p><pre><code>WITH RECURSIVE tree AS (
+  SELECT id, name, parent_id, 1 AS depth
+  FROM categories WHERE parent_id IS NULL
+  UNION ALL
+  SELECT c.id, c.name, c.parent_id, t.depth + 1
+  FROM categories c
+  JOIN tree t ON c.parent_id = t.id
+)
+SELECT * FROM tree ORDER BY depth, name;</code></pre></section><section><h2>A view is a query with a name</h2><p>A view stores a query and returns its rows whenever it is asked. A normal view is expanded into the outer query each time, so it is a naming device and not a performance one. A materialised view stores the result on disk and has to be refreshed, which makes it fast to read and stale until you refresh it.</p><pre><code>CREATE VIEW active_customers AS
+SELECT id, name, email FROM customers WHERE deleted_at IS NULL;
+
+SELECT * FROM active_customers;
+
+-- Postgres materialised view
+CREATE MATERIALIZED VIEW monthly_revenue AS
+SELECT date_trunc('month', placed_at) AS month, SUM(total) AS revenue
+FROM orders GROUP BY 1;
+
+REFRESH MATERIALIZED VIEW monthly_revenue;</code></pre></section><section><h2>Lateral joins and the row-at-a-time query</h2><p>A LATERAL join lets the inner query see the outer row, which is how you ask for the top three orders of each customer in one query. The alternative is a window function, which is usually the better answer because it does not repeat the scan. Knowing both is what makes the difference between a query that runs and a query that runs at scale.</p><pre><code>-- Top three orders per customer, with a window
+SELECT customer_id, id, total
+FROM (
+  SELECT id, customer_id, total,
+    ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY total DESC) AS rn
+  FROM orders
+) ranked
+WHERE rn &lt;= 3;
+
+-- The same thing with LATERAL
+SELECT c.id, o.id, o.total
+FROM customers c
+CROSS JOIN LATERAL (
+  SELECT id, total FROM orders
+  WHERE customer_id = c.id
+  ORDER BY total DESC LIMIT 3
+) o;</code></pre></section><section><h2>Check your understanding</h2><p>Write a query that finds the customers who have never ordered using NOT EXISTS, and write the same answer with a CTE that totals each customer's spending this year.</p></section><section><h2>Practice</h2><ul><li><a href="../../sql.html?exercise=sql-017-subquery-and-exists">Find the rows with no match using NOT EXISTS</a></li><li><a href="../../sql.html?exercise=sql-018-cte-and-recursive-cte">Name a query with a CTE and walk a tree with a recursive one</a></li><li><a href="../../sql.html?exercise=sql-019-view-and-materialised-view">Store a query as a view</a></li></ul></section><nav aria-label="Chapter navigation"><a href="aggregation.html">Previous chapter</a><a href="data-services-metadata-storage.html">Next chapter</a></nav></main></body></html>

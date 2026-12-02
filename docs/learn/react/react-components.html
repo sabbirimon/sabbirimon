@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>React · Components · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">React Lab</a></p><h1>React · Components</h1><p>Break an interface into components and write one that returns JSX.</p><section><h2>A component is a function that returns markup</h2><p>A React component is an ordinary JavaScript function whose name starts with a capital letter and which returns something React can render. The capital matters: a lowercase name is treated as an HTML tag, so `&lt;user /&gt;` would look for a `user` element in the document.</p><pre><code>function Welcome() {
+  return &lt;h1&gt;Hello, world&lt;/h1&gt;;
+}
+
+export default function App() {
+  return (
+    &lt;main&gt;
+      &lt;Welcome /&gt;
+    &lt;/main&gt;
+  );
+}</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DKe90Tje7VS0">React tutorial for beginners</a></p></section><section><h2>The name decides how it is used</h2><p>A capitalised tag is a variable in scope, so it is a component. A lowercase tag is a string, so it is an HTML element. There is no registration step and no class to extend: defining the function is the whole of it.</p><pre><code>&lt;Welcome /&gt;   a component, from the variable Welcome
+&lt;welcome /&gt;   an unknown HTML element
+
+const Tag = &quot;div&quot;;
+&lt;Tag&gt;       still a component, because Tag is capitalised</code></pre></section><section><h2>The file layout</h2><p>A component per file is the convention, and the file is named after the component in PascalCase. The default export is what the import on the other side names, and a named export is useful when a file holds more than one thing.</p><pre><code>// src/components/ProfileCard.jsx
+export default function ProfileCard({ name }) {
+  return &lt;article className=&quot;card&quot;&gt;{name}&lt;/article&gt;;
+}
+
+// src/App.jsx
+import ProfileCard from &quot;./components/ProfileCard&quot;;</code></pre></section><section><h2>Props go in, markup comes out</h2><p>A component receives its inputs as a single object called props. The function body reads the values it needs and returns the markup. A component that takes no props still declares the empty object so the shape stays obvious.</p><pre><code>function Card({ title, body }) {
+  return (
+    &lt;article&gt;
+      &lt;h2&gt;{title}&lt;/h2&gt;
+      &lt;p&gt;{body}&lt;/p&gt;
+    &lt;/article&gt;
+  );
+}
+
+&lt;Card title=&quot;SQL&quot; body=&quot;Ask a database a question.&quot; /&gt;</code></pre></section><section><h2>Components compose</h2><p>A page is a tree of components, and each one owns only its own part of the markup. Composition is preferred over configuration: a page that is built from a header, a list and a card is easier to change than one page component with fifteen boolean props.</p><pre><code>&lt;Layout&gt;
+  &lt;Header title=&quot;Track&quot; /&gt;
+  &lt;List items={tracks} renderItem={(t) =&gt; &lt;Card title={t.name} /&gt;} /&gt;
+  &lt;Footer /&gt;
+&lt;/Layout&gt;
+
+Each component owns its own markup and nothing else.</code></pre></section><section><h2>Fragment, when you need two siblings</h2><p>A component returns one thing. When you need two, wrap them in a Fragment, which adds no element to the DOM. The short form `&lt;&gt;...&lt;/&gt;` is the one you will see most; the long form `&lt;React.Fragment&gt;` takes a key, which matters when you map over a list.</p><pre><code>function Cells({ a, b }) {
+  return (
+    &lt;&gt;
+      &lt;td&gt;{a}&lt;/td&gt;
+      &lt;td&gt;{b}&lt;/td&gt;
+    &lt;/&gt;
+  );
+}
+
+// with a key:
+&lt;React.Fragment key={row.id}&gt;...&lt;/React.Fragment&gt;</code></pre></section><section><h2>Check your understanding</h2><p>Write a component that takes two props and returns markup, say why a component name starts with a capital letter, and explain what a Fragment is for.</p></section><section><h2>Practice</h2><ul><li><a href="../../react.html?exercise=react-01-render-a-component">Render a component</a></li><li><a href="../../react.html?exercise=react-02-build-a-parent-and-child">Build a parent and child</a></li></ul></section><nav aria-label="Chapter navigation"><a href="react-jsx.html">Next chapter</a></nav></main></body></html>

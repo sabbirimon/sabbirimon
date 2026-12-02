@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linux · Networking · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Linux Lab</a></p><h1>Linux · Networking</h1><p>Read and change the network settings of a machine from the command line.</p><section><h2>The name of the interface</h2><p>Every interface has a name and an address. Older systems named them `eth0` and `wlan0`; modern Linux names them predictably by type: `en` for ethernet, `wl` for wireless, `lo` for loopback. The predictable names are set from the hardware address so they stay the same across reboots, unlike the old ones.</p><pre><code>ip -br addr        the addresses, one line each
+ip -br link        the interfaces and their state
+ip addr show       the long form
+hostname -I        the addresses of this machine
+ip route           where the traffic goes</code></pre></section><section><h2>Reading the routes</h2><p>A route says which way a packet should leave. The default route is the one that catches everything else, and it points at the gateway. A connected route appears automatically for each network the machine is on. `traceroute` shows the path a packet takes and `mtr` keeps showing it.</p><pre><code>ip route
+
+default via 192.168.1.1 dev eth0 src 192.168.1.10
+192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.10
+
+traceroute example.com
+mtr example.com</code></pre></section><section><h2>Finding out who is on the network</h2><p>`ip neigh` shows the addresses the machine has seen on the network and how it learned them. `ping` checks that a host answers. `nmap` scans a range of ports, and `arp` shows the address-to-hardware mapping on a local network. A machine that will not reach the outside is often stuck at the first hop, and `traceroute` shows where.</p><pre><code>ip neigh
+ping -c 4 192.168.1.1
+ping -c 4 example.com
+traceroute example.com
+nmap -sn 192.168.1.0/24       who is alive
+nmap -p 22,80,443 host       which ports are open</code></pre></section><section><h2>Name resolution</h2><p>`/etc/hosts` maps names to addresses for this machine only, and it wins over the resolver, which is useful for testing. The resolver itself is set in `/etc/resolv.conf`, which usually points at a nameserver run by the network. `dig` asks a nameserver a question and shows the answer in full, while `nslookup` is the older tool.</p><pre><code>cat /etc/hosts
+cat /etc/resolv.conf
+dig example.com
+dig example.com +short
+host example.com
+nslookup example.com</code></pre></section><section><h2>Listening sockets and the services behind them</h2><p>A socket in the LISTEN state is a port something is waiting on. `ss` shows them, and it is the modern replacement for `netstat`. Knowing which port belongs to which process is the first step in almost every network fault, because the port tells you which service to go and look at.</p><pre><code>ss -tulpn            the listening ports and who owns them
+ss -tulpn | grep :80   just the web one
+ss -ant                every connection
+lsof -i :8080           the process on a port
+netstat -tulpn         the older tool</code></pre></section><section><h2>Changing the configuration</h2><p>Netplan holds the file-based configuration on Ubuntu, and it is rendered into the network manager or the network scripts underneath. The files live in `/etc/netplan` and are YAML. A change needs an apply, and the `try` option is the safe one, because it rolls back if the change takes the connection away.</p><pre><code>ls /etc/netplan
+sudo nano /etc/netplan/00-config.yaml
+sudo netplan try      safe, rolls back
+sudo netplan apply    make it permanent
+sudo netplan get     show the result</code></pre></section><section><h2>A firewall on the machine</h2><p>`ufw` is the firewall Ubuntu ships. It has rules for incoming traffic and a default policy for what to do with anything not matched. `iptables` and `nftables` are the lower-level tools underneath, and what you will meet in the documentation of other software.</p><pre><code>sudo ufw status
+sudo ufw allow 22/tcp
+sudo ufw allow 80/tcp
+sudo ufw default deny incoming
+sudo ufw enable
+sudo ufw disable
+
+iptables -L -n      the rules underneath</code></pre></section><section><h2>Check your understanding</h2><p>Read the addresses of this machine, find the default route, check which ports are listening and which process owns port 80, and resolve a name with dig.</p></section><section><h2>Practice</h2><ul><li><a href="../../linux.html?exercise=linux-49-ip-addresses">IP addresses</a></li><li><a href="../../linux.html?exercise=linux-50-ip-route">Show the routing table</a></li><li><a href="../../linux.html?exercise=linux-51-ping">Check that a host answers</a></li><li><a href="../../linux.html?exercise=linux-52-traceroute">See the path a Packet takes</a></li><li><a href="../../linux.html?exercise=linux-53-listening-ports">Listening ports</a></li><li><a href="../../linux.html?exercise=linux-54-dns-lookup">Resolve a name</a></li><li><a href="../../linux.html?exercise=linux-55-hosts-file">Hosts file</a></li><li><a href="../../linux.html?exercise=linux-56-ufw-status">Check the firewall</a></li><li><a href="../../linux.html?exercise=linux-57-ufw-allow">Open a port in the firewall</a></li></ul></section><nav aria-label="Chapter navigation"><a href="linux-processes-and-services.html">Previous chapter</a><a href="linux-storage.html">Next chapter</a></nav></main></body></html>

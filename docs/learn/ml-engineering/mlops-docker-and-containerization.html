@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MLOps · Docker and Containerization · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">ML Engineering Lab</a></p><h1>MLOps · Docker and Containerization</h1><p>Break a machine learning system into services and ship each one.</p><section><h2>Why microservices here</h2><p>A machine learning system is really several systems: the training pipeline, the feature store, the serving API and the batch scorer. They change at different rates and scale differently, so they are separated.</p><pre><code>training pipeline   changes often, runs rarely
+feature store        changes rarely, read constantly
+serving API          changes often, read constantly
+batch scorer        changes rarely, runs on a schedule</code></pre></section><section><h2>The service boundary</h2><p>A service that owns one thing and exposes it over the network is the unit you deploy. The contract between them is an API, and the contract is what you version when one side changes.</p><pre><code>POST /features
+  {user_id, items}
+  -&gt; {feature_vector: [0.1, 0.7, ...]}
+
+POST /predict
+  {feature_vector}
+  -&gt; {prediction: 0.83}</code></pre></section><section><h2>Orchestrating them</h2><p>Docker Compose brings a stack of services up on one machine, which is what a development environment needs. The infrastructure is written as code so the stack can be built the same way everywhere.</p><pre><code>services:
+  api:
+    build: ./api
+    depends_on: [features, model]
+  features:
+    build: ./features
+  model:
+    build: ./model</code></pre></section><section><h2>A canary release</h2><p>A canary puts a small share of the traffic onto the new version and watches it. If the error rate goes up, the traffic goes back to the old version and nothing else had to change.</p><pre><code>upstream notes_api {
+    server notes_v1:8080;   # 95%
+    server notes_v2:8080;   # 5%, the canary
+}
+
+# then watch the error rate of each for a while</code></pre></section><section><h2>Check your understanding</h2><p>Name the four parts of a machine learning system, say which of them scale differently and describe how a canary release works.</p></section><section><h2>Practice</h2><ul><li><a href="../../ml-engineering.html?exercise=mlops-053-understanding-microservice-architecture-">Understanding microservice architecture</a></li><li><a href="../../ml-engineering.html?exercise=mlops-054-building-two-simple-microservices-implem">Building two simple microservices</a></li><li><a href="../../ml-engineering.html?exercise=mlops-055-dockerizing-deploying-ml-microservices-i">Dockerizing deploying ML microservices i</a></li><li><a href="../../ml-engineering.html?exercise=mlops-056-mlops-ci-cd-pipeline-with-github-actions">MLOps CI CD pipeline with GitHub actions</a></li><li><a href="../../ml-engineering.html?exercise=mlops-057-canary-deployment-for-ml-microservices">Canary Deployment for ML microservices</a></li></ul></section><nav aria-label="Chapter navigation"><a href="mlops-docker-for-mlops.html">Previous chapter</a><a href="mlops-mlops-deployment-strategies.html">Next chapter</a></nav></main></body></html>

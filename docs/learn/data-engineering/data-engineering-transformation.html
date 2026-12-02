@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data Engineering · Transformation · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Data Engineering Lab</a></p><h1>Data Engineering · Transformation</h1><p>Turn the raw files into a model that a report can be written against, and keep the model honest.</p><section><h2>Staging, intermediate and mart</h2><p>The layers exist to keep each one doing one job. The staging layer renames and cleans the raw columns and does nothing else. The intermediate layer joins and reshapes. The mart layer is what the report reads, and it is the only layer a consumer is allowed to depend on. When every layer does everything, a change in the raw feed reaches every report at once.</p><pre><code>-- models/staging/stg_customers.sql
+SELECT
+  id            AS customer_id,
+  name          AS full_name,
+  created_at,
+  lower(trim(name)) AS full_name_normalised
+FROM raw_customers</code></pre></section><section><h2>Materialisation</h2><p>A materialisation says how the model is built. A `view` is stored as the SQL and re-run every time it is read. A `table` is built and stored as data, which is faster to read and more expensive to write. A `materialised view` is stored and refreshed on a schedule, which is the right answer for a table that is read often and changes slowly.</p><pre><code>{{ config(
+  materialized='table',
+  description='One row per customer, cleaned and renamed.'
+) }}
+
+select * from {{ ref('raw_customers') }}</code></pre></section><section><h2>Tests</h2><p>A test is an assertion about the data. The two that belong on every primary key are `unique` and `not_null`, because a duplicate or a null key breaks every join downstream. The rest are business rules: a status is one of a known set, an amount is not negative, a foreign key actually exists in the dimension.</p><pre><code>models:
+  - name: stg_customers
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+      - name: country
+        data_tests:
+          - accepted_values:
+              values: ['BD', 'SG', 'IN', 'MY']</code></pre></section><section><h2>Macros</h2><p>A macro is a reusable block of SQL that takes arguments. It is the right place for the logic that would otherwise be copied: a currency conversion, a safe division, a date spine. A macro that only repeats SQL is not worth writing; a macro that hides a rule is.</p><pre><code>{% macro cents_to_dollars(column_name) %}
+    ({{ column_name }} / 100.0)::numeric(12,2)
+{% endmacro %}
+
+-- used as
+select {{ cents_to_dollars('revenue_cents') }} as revenue_dollars
+from {{ ref('fact_orders') }}</code></pre></section><section><h2>The window function</h2><p>A window function computes over a set of rows without collapsing them, so each row keeps its own identity and gains a value computed from its neighbours. That is how you get a running total, a rank within a group, a period-over-period comparison and a deduplication, all in one pass over the data.</p><pre><code>SELECT
+  order_date,
+  revenue,
+  SUM(revenue) OVER (ORDER BY order_date) AS revenue_running,
+  ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date DESC) AS rn
+FROM fact_orders;</code></pre></section><section><h2>Deduplicate on the latest row</h2><p>A source that upserts often leaves several versions of a record behind. The fix is to number the versions within each key, newest first, and keep the number one. Doing it in the model rather than in the load means the rule is visible, testable and applied every time.</p><pre><code>WITH ranked AS (
+  SELECT *,
+    ROW_NUMBER() OVER (
+      PARTITION BY customer_id
+      ORDER BY updated_at DESC
+    ) AS rn
+  FROM stg_customers
+)
+SELECT * EXCLUDE (rn)
+FROM ranked
+WHERE rn = 1;</code></pre></section><section><h2>Pivoting a measure</h2><p>A pivot turns the rows of a category into columns. It is written with a conditional aggregate: one `SUM` per category, each with a `CASE` that decides whether the row belongs in it. The `ELSE 0` matters, because a missing category and a category with a total of zero are different facts.</p><pre><code>SELECT
+  order_month,
+  SUM(CASE WHEN category = 'books'  THEN revenue ELSE 0 END) AS books,
+  SUM(CASE WHEN category = 'toys'   THEN revenue ELSE 0 END) AS toys
+FROM fact_orders
+GROUP BY order_month
+ORDER BY order_month;</code></pre></section><section><h2>Types at the boundary</h2><p>A value that arrives as text is a value that will be sorted alphabetically, compared as a string and summed as nothing. Casting it at the boundary — as it enters the model — means every later layer can trust the type. The cast belongs in the staging layer, not scattered through the marts.</p><pre><code>SELECT
+  order_id,
+  CAST(amount AS DECIMAL(12,2)) AS amount_num
+FROM stg_orders;</code></pre></section><section><h2>Check your understanding</h2><p>Write a staging model that renames the raw columns, configure it as a table, add the unique and not_null tests on its key, write a macro that converts cents to dollars, and use a window function to keep only the latest row per key.</p></section><section><h2>Practice</h2><ul><li><a href="../../data-engineering.html?exercise=de-19-staging-model">Write the staging model</a></li><li><a href="../../data-engineering.html?exercise=de-20-dbt-model-config">Configure the model</a></li><li><a href="../../data-engineering.html?exercise=de-21-dbt-test">Write the uniqueness test</a></li><li><a href="../../data-engineering.html?exercise=de-22-dbt-macro">Write the macro</a></li><li><a href="../../data-engineering.html?exercise=de-23-window-revenue">Add the running revenue column</a></li><li><a href="../../data-engineering.html?exercise=de-24-dedupe-latest">Keep the latest row per key</a></li><li><a href="../../data-engineering.html?exercise=de-25-type-cast">Cast the string column</a></li><li><a href="../../data-engineering.html?exercise=de-26-pivot-agg">Pivot the category measure</a></li></ul></section><nav aria-label="Chapter navigation"><a href="data-engineering-warehousing.html">Previous chapter</a><a href="data-engineering-pipelines.html">Next chapter</a></nav></main></body></html>

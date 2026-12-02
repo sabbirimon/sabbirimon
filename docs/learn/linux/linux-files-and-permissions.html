@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linux · Files and permissions · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Linux Lab</a></p><h1>Linux · Files and permissions</h1><p>Understand who can read, write and run a file, and how to set it.</p><section><h2>Every file has an owner and a group</h2><p>Each file belongs to one user and one group. The permissions then say what the owner, the group and everyone else may do with it. This is the whole of the Linux security model for files, and it is why a file your account cannot read may still be readable by a program running as a different user.</p><pre><code>ls -l
+
+-rw-r--r--  1 sara  devs  2048 Jan 12 09:14 notes.txt
+ |  ||||||  |   |    |
+ |  ||||||  |   |    +-- the group
+ |  ||||||   |   +------- the size in bytes
+ |  |||||    +----------- the date
+ |  ||||----------------- the permissions
+ |  ||+------------------- other: rwx
+ |  +-------------------- group: rwx
+ +----------------------- owner: rwx</code></pre></section><section><h2>Read, write and execute</h2><p>The three letters are read, write and execute. On a directory the same three letters mean something different: read lists the names inside, write allows files to be created and removed, and execute allows the directory to be entered. This is why a directory you cannot enter shows nothing, even when its permissions look generous.</p><pre><code>r  read the file, or list the names in a directory
+w  write to the file, or create and remove names in a directory
+x  run the file, or enter and traverse the directory
+
+On a directory, w without x is useless: you can
+create names but you cannot reach them afterwards.</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Do_2aXxEqtao">Linux file permissions: chmod, umask and ACLs</a></p></section><section><h2>Setting the permissions</h2><p>`chmod` changes the permissions. The symbolic form names who and what: `u` owner, `g` group, `o` others, and `+`, `-`, `=` to add, remove or set. The numeric form is three digits for owner, group and others, where 4 is read, 2 is write and 1 is execute. `chown` changes the owner and `chgrp` the group.</p><pre><code>chmod 644 file.txt     rw-r--r--   the usual for a file
+chmod 755 script.sh     rwxr-xr-x   the usual for a program
+chmod u+x script.sh     add execute for the owner only
+chmod go-rw file.txt    take away group and other rights
+chown sara file.txt     change the owner
+chgrp devs file.txt     change the group</code></pre></section><section><h2>The directory permissions that catch people out</h2><p>To reach a file you need execute on every directory along the path. To list a directory you need read on it. To create a file inside it you need write and execute on it. A directory with mode 700 is private to its owner, which is why `~/.ssh` is set that way and why a key inside it is protected even though the key file itself may be readable.</p><pre><code>To list a directory:        r on it
+To create a file in it:      w and x on it
+To reach a file inside it:   x on it and on every parent
+
+chmod 700 ~/.ssh            the usual for a private key
+chmod 600 ~/.ssh/id_ed25519</code></pre></section><section><h2>Links: two names for one file</h2><p>A hard link is another name for the same inode, and it cannot cross a filesystem. A symbolic link is a file that holds a path, and it can point anywhere including across filesystems, but it breaks if the target moves. `ln -s` makes a symbolic link, which is what you want for a version switch such as a &quot;current&quot; release.</p><pre><code>ln source.txt hardlink.txt     another name for the same file
+ln -s /opt/app/v2 current        a symbolic link to a directory
+
+ls -l shows a symbolic link with an arrow
+readlink current   where the link points</code></pre></section><section><h2>Finding things</h2><p>`find` walks the tree and matches on more than the name: type, size, time and permissions. `locate` is faster because it searches an index, but the index is only as fresh as the last update. `grep` searches inside files, and `grep -r` searches a whole tree. `which` and `type` answer &quot;where is this program&quot; for a single name.</p><pre><code>find /var/log -name &quot;*.log&quot;        by name
+find /home -type f -size +100M         by size
+find . -mtime -1                       changed in the last day
+find . -perm -u+w                     files anyone can write
+locate nginx.conf                     from the index
+type -a python3      every python3 on the path</code></pre></section><section><h2>Check your understanding</h2><p>Read the permissions of a file with `ls -l`, explain each part of the line, then set a script to mode 755 and a private key to mode 600.</p></section><section><h2>Practice</h2><ul><li><a href="../../linux.html?exercise=linux-19-ls-permissions">Ls permissions</a></li><li><a href="../../linux.html?exercise=linux-20-chmod-numeric">Set permissions with numbers</a></li><li><a href="../../linux.html?exercise=linux-21-chmod-symbolic">Set permissions with letters</a></li><li><a href="../../linux.html?exercise=linux-22-private-key-permissions">Private key permissions</a></li><li><a href="../../linux.html?exercise=linux-23-private-directory">Private directory</a></li><li><a href="../../linux.html?exercise=linux-24-chown">Change the owner of a file</a></li><li><a href="../../linux.html?exercise=linux-25-find-by-name">Find by name</a></li><li><a href="../../linux.html?exercise=linux-26-find-by-size">Find by size</a></li><li><a href="../../linux.html?exercise=linux-27-grep-in-file">grep in file</a></li><li><a href="../../linux.html?exercise=linux-28-grep-recursive">Search a whole tree</a></li></ul></section><nav aria-label="Chapter navigation"><a href="linux-the-shell.html">Previous chapter</a><a href="linux-users-and-groups.html">Next chapter</a></nav></main></body></html>

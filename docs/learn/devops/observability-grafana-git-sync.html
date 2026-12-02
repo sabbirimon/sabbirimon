@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Observability · Grafana Git Sync · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Observability · Grafana Git Sync</h1><p>Keep the dashboards in version control with the code.</p><section><h2>Why the dashboards belong in git</h2><p>A dashboard saved only in the Grafana server is lost when the server is replaced and invisible to anybody who reviews the code. Keeping the JSON in the repository means the dashboard is reviewed, versioned and restored.</p><pre><code>dashboards/
+  notes-overview.json
+  notes-latency.json
+
+# and the provisioning that applies them</code></pre></section><section><h2>The provisioning file</h2><p>Provisioning tells Grafana where the dashboards are and where the data comes from. It is applied on start, so a fresh Grafana comes up with the same dashboards as the old one.</p><pre><code>apiVersion: 1
+providers:
+  - name: notes
+    folder: Notes
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards</code></pre></section><section><h2>The datasource</h2><p>The datasource is the connection to the place the data lives, and it is provisioned the same way. The uid is what the dashboard refers to, and it should be fixed rather than generated.</p><pre><code>apiVersion: 1
+datasources:
+  - name: Prometheus
+    type: prometheus
+    uid: notes-prom
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true</code></pre></section><section><h2>Applying it</h2><p>The usual flow is to export the dashboard from the running Grafana, commit the JSON, and let the provisioning apply it on the next start. The uid has to stay the same or every panel breaks.</p><pre><code>curl -H &quot;Authorization: Bearer $TOKEN&quot; \
+  http://grafana:3000/api/dashboards/uid/notes-overview &gt; notes-overview.json
+
+# then commit it and let the next start apply it</code></pre></section><section><h2>The three kinds of provisioning</h2><p>Grafana provisions datasources, dashboards and plugins. They are all YAML files on disk that Grafana reads at startup, and the order is datasources first, then dashboards, because a dashboard that references a datasource needs it to exist.</p><pre><code>/etc/grafana/provisioning/
+  datasources/datasources.yaml
+  dashboards/dashboards.yaml
+  dashboards/notes/*.json
+  plugins/plugins.yaml</code></pre></section><section><h2>Why the uid matters</h2><p>Every datasource and every dashboard has a uid, and the dashboard JSON refers to the datasource by that uid rather than by name. A generated uid changes on every export, which breaks every panel that referenced it — so the uid is fixed by hand.</p><pre><code>datasources:
+  - name: Prometheus
+    uid: notes-prom      # fixed, not generated
+    type: prometheus
+
+# and in the dashboard:
+&quot;datasource&quot;: {&quot;type&quot;: &quot;prometheus&quot;, &quot;uid&quot;: &quot;notes-prom&quot;}</code></pre></section><section><h2>The dashboard pull workflow</h2><p>The loop is: build the dashboard in the UI, export the JSON, commit it, and let the provisioning apply it. The Grafana UI is where you design; the JSON in git is where the truth lives.</p><pre><code># 1. design it in the UI
+# 2. Share -&gt; Export -&gt; Save to file
+# 3. commit
+# 4. the provisioning picks it up
+
+# or pull it back out of a running instance
+grafana-cli --insecure admin dash-export</code></pre></section><section><h2>The folder structure</h2><p>A provider points at a directory and a folder name. The directory can be a git repository that Grafana clones, which is how a dashboard change gets to the server without a redeploy.</p><pre><code>providers:
+  - name: notes
+    folder: Notes
+    type: git
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    options:
+      path: https://github.com/imon/imon-dashboards.git
+      foldersFromPathsStructure: true</code></pre></section><section><h2>The API way</h2><p>The HTTP API does the same thing from a pipeline: create the datasource, then push the dashboards. It is the way to do it from CI without a running Grafana to export from.</p><pre><code>curl -X POST http://grafana:3000/api/datasources \
+  -H &quot;Authorization: Bearer $TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;name&quot;:&quot;Prometheus&quot;,&quot;uid&quot;:&quot;notes-prom&quot;,&quot;type&quot;:&quot;prometheus&quot;,&quot;url&quot;:&quot;http://prometheus:9090&quot;}'
+
+curl -X POST http://grafana:3000/api/dashboards/db \
+  -H &quot;Authorization: Bearer $TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d @dashboard.json</code></pre></section><section><h2>Dashboard variables</h2><p>A variable is a dropdown on the dashboard that builds part of the query. It is what makes one dashboard work for every service and every environment, and the values come from a query against the datasource.</p><pre><code>templating:
+  - name: namespace
+    type: query
+    datasource: {type: prometheus, uid: notes-prom}
+    query: label_values(kube_pod_info, namespace)
+    current: {text: practice, value: practice}
+
+# then used in the panel
+sum(rate(http_requests_total{namespace=&quot;$namespace&quot;}[5m]))</code></pre></section><section><h2>The alert in the dashboard</h2><p>A Grafana alert is a rule and a notification policy. The rule is a query and a threshold, and the policy says where the alert goes and how often it repeats.</p><pre><code>groups:
+  - orgId: 1
+    name: notes
+    folder: Notes
+    interval: 1m
+    rules:
+      - uid: notes-error-rate
+        title: High error rate
+        condition: C
+        data:
+          - refId: A
+            datasourceUid: notes-prom
+            model:
+              expr: sum(rate(http_requests_total{status=~&quot;5..&quot;}[5m]))</code></pre></section><section><h2>Keeping the uid stable</h2><p>The uid changes when the dashboard is created in the UI rather than pushed through the API. The fix is to create the dashboard through the API with the uid you want, and to refuse the ones the UI makes.</p><pre><code># a dashboard created in the UI has a generated uid
+# a dashboard pushed with &quot;uid&quot; keeps it
+
+# the CI check: does every dashboard in git have a uid?
+grep -L '&quot;uid&quot;' dashboards/*.json</code></pre></section><section><h2>What not to commit</h2><p>The exported dashboard JSON sometimes carries the datasource password and the annotation queries that need a token. Those should live in the provisioning or in the environment, not in the dashboard file.</p><pre><code>in git       the dashboard JSON, the datasource uid, the variables
+not in git    the datasource password, the API token</code></pre></section><section><h2>Testing a dashboard</h2><p>A dashboard that points at a datasource that does not exist still loads, and it shows empty panels. Querying the datasource API for each panel expression is how you find out before somebody else does.</p><pre><code>curl -G http://prometheus:9090/api/v1/query \
+  --data-urlencode 'query=sum(rate(http_requests_total[5m]))'
+
+# the panel query has to return data, not an error</code></pre></section><section><h2>Check your understanding</h2><p>Say why a dashboard belongs in version control, write a provisioning file and say what the uid is for.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=observability-006-grafana-git-sync">Observability and monitoring (part 4)</a></li></ul></section><nav aria-label="Chapter navigation"><a href="observability-distributed-log-collecting.html">Previous chapter</a><a href="observability-k8s-monitoring-grafana.html">Next chapter</a></nav></main></body></html>

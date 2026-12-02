@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PHP · Databases · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">PHP Lab</a></p><h1>PHP · Databases</h1><p>Talk to a database safely, with prepared statements.</p><section><h2>PDO and the connection</h2><p>PDO is the database layer PHP ships with, and it is the one to use. It supports prepared statements, it works with several database engines behind one interface, and it throws exceptions on error by default. The connection string names the engine, the host and the database.</p><pre><code>try {
+    $pdo = new PDO(
+        &quot;mysql:host=127.0.0.1;port=3306;dbname=shop;charset=utf8mb4&quot;,
+        &quot;shopuser&quot;,
+        &quot;secret&quot;,
+        [
+            PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE =&gt; PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES =&gt; false,
+        ]
+    );
+} catch (PDOException $e) {
+    http_response_code(500);
+    exit(&quot;Database unavailable&quot;);
+}</code></pre></section><section><h2>The prepared statement</h2><p>A prepared statement sends the SQL and the values separately, so the values are never parsed as SQL. That is what makes it safe from SQL injection. The values go in as parameters with a colon in the SQL and no colon in the array.</p><pre><code>$stmt = $pdo-&gt;prepare(
+    &quot;SELECT id, name, price FROM products WHERE category = :cat AND price &lt; :max&quot;
+);
+$stmt-&gt;execute([
+    &quot;:cat&quot; =&gt; &quot;outerwear&quot;,
+    &quot;:max&quot; =&gt; 5000,
+]);
+
+$products = $stmt-&gt;fetchAll();</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DKliovApjIDs">PHP and MySQL tutorial for beginners</a></p></section><section><h2>Reading the rows</h2><p>`fetch` returns one row and `fetchAll` returns them all. The fetch mode decides the shape: `FETCH_ASSOC` gives an associative array, `FETCH_OBJ` gives an object and `FETCH_KEY_PAIR` gives a map of the first column to the second. The mode set in the connection options is the default for every query.</p><pre><code>$row = $stmt-&gt;fetch();
+$rows = $stmt-&gt;fetchAll();
+
+// a map of id =&gt; name
+$map = $pdo-&gt;query(&quot;SELECT id, name FROM products&quot;)-&gt;fetchAll(PDO::FETCH_KEY_PAIR);
+
+// one column only
+foreach ($pdo-&gt;query(&quot;SELECT name FROM products&quot;) as $name) {
+    echo $name;
+}</code></pre></section><section><h2>Writing rows</h2><p>An insert, an update and a delete are all prepared statements with a different SQL. The `lastInsertId` gives the identifier of the row that was just written, which is how you get the key of a new record.</p><pre><code>$stmt = $pdo-&gt;prepare(
+    &quot;INSERT INTO products (name, price, category) VALUES (:name, :price, :cat)&quot;
+);
+$stmt-&gt;execute([
+    &quot;:name&quot; =&gt; &quot;Cotton shirt&quot;,
+    &quot;:price&quot; =&gt; 1200,
+    &quot;:cat&quot; =&gt; &quot;outerwear&quot;,
+]);
+$newId = (int) $pdo-&gt;lastInsertId();
+
+$upd = $pdo-&gt;prepare(&quot;UPDATE products SET price = :price WHERE id = :id&quot;);
+$upd-&gt;execute([&quot;:price&quot; =&gt; 1100, &quot;:id&quot; =&gt; $newId]);
+
+$del = $pdo-&gt;prepare(&quot;DELETE FROM products WHERE id = :id&quot;);
+$del-&gt;execute([&quot;:id&quot; =&gt; $newId]);</code></pre></section><section><h2>The transactions</h2><p>A transaction groups several statements so that they all succeed or all fail together. `beginTransaction` starts one, `commit` makes the changes permanent and `rollBack` throws them away. It is what you want when two writes have to happen together, like a transfer between two accounts.</p><pre><code>$pdo-&gt;beginTransaction();
+try {
+    $stmt = $pdo-&gt;prepare(&quot;UPDATE accounts SET balance = balance - :amt WHERE id = :from&quot;);
+    $stmt-&gt;execute([&quot;:amt&quot; =&gt; 500, &quot;:from&quot; =&gt; 1]);
+
+    $stmt = $pdo-&gt;prepare(&quot;UPDATE accounts SET balance = balance + :amt WHERE id = :to&quot;);
+    $stmt-&gt;execute([&quot;:amt&quot; =&gt; 500, &quot;:to&quot; =&gt; 2]);
+
+    $pdo-&gt;commit();
+} catch (Throwable $e) {
+    $pdo-&gt;rollBack();
+    throw $e;
+}</code></pre></section><section><h2>Why the parameters matter</h2><p>Never build the SQL by pasting a value into the string. A value such as `'; DROP TABLE users; --` would end the statement and run another. Prepared statements send the value as data, so the database never reads it as SQL, whatever it contains.</p><pre><code>// never do this
+$sql = &quot;SELECT * FROM users WHERE name = '$name'&quot;;
+
+// do this
+$stmt = $pdo-&gt;prepare(&quot;SELECT * FROM users WHERE name = :name&quot;);
+$stmt-&gt;execute([&quot;:name&quot; =&gt; $name]);
+
+// even the table name has to come from a whitelist
+$table = in_array($table, [&quot;products&quot;, &quot;orders&quot;]) ? $table : &quot;products&quot;;</code></pre></section><section><h2>Check your understanding</h2><p>Write a prepared select and a prepared insert, explain what lastInsertId gives you, and say why a value is never pasted into the SQL string.</p></section><section><h2>Practice</h2><ul><li><a href="../../php.html?exercise=php-30-database-connect">Database connection</a></li><li><a href="../../php.html?exercise=php-31-prepared-statement">Prepared statement</a></li><li><a href="../../php.html?exercise=php-32-fetch-result">Fetch result</a></li></ul></section><nav aria-label="Chapter navigation"><a href="php-json-and-dates.html">Previous chapter</a><a href="php-object-oriented-php.html">Next chapter</a></nav></main></body></html>

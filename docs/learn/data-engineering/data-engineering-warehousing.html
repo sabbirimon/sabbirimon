@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data Engineering · Warehousing · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Data Engineering Lab</a></p><h1>Data Engineering · Warehousing</h1><p>Shape the warehouse: the table, the partition, the fact and dimension tables, and the history a report needs.</p><section><h2>The warehouse table</h2><p>A warehouse table holds one row per event, with a column for every attribute you report on and a timestamp for when it happened. It is deliberately not normalised. A report joins a fact table to dimension tables, and the point of the fact table is that one row is one measurable event: one order, one page view, one payment.</p><pre><code>CREATE TABLE events (
+  event_id    TEXT PRIMARY KEY,
+  user_id     TEXT NOT NULL,
+  event_type  TEXT NOT NULL,
+  occurred_at TIMESTAMP NOT NULL
+);</code></pre></section><section><h2>Why the partition matters</h2><p>A query that reads a whole table reads every row. A partitioned table splits the rows into pieces by a rule — usually the date — and the query planner skips the pieces it does not need. If your queries always filter on the last week, ninety-nine per cent of the table is never read. The cost of a partition is that too many small partitions slow the metadata down, so the grain has to be chosen deliberately.</p><pre><code>CREATE TABLE events_partitioned (
+  event_id    TEXT,
+  occurred_at TIMESTAMP
+) PARTITION BY RANGE (occurred_at);
+
+-- a query for one day only reads that day's partition
+SELECT * FROM events_partitioned
+WHERE occurred_at &gt;= '2026-01-01' AND occurred_at &lt; '2026-01-02';</code></pre></section><section><h2>The star schema</h2><p>A star schema has a fact table at the centre and dimension tables around it. The fact table holds the measures — the numbers you add up — and the foreign keys into the dimensions. The dimensions hold the descriptive attributes: the customer name, the product category, the date. Every dimension row carries a surrogate key, an artificial identifier that stays the same even when the real-world attribute changes.</p><pre><code>CREATE TABLE fact_orders (
+  order_id      TEXT,
+  customer_key  INTEGER,   -- surrogate key into dim_customer
+  product_key   INTEGER,   -- surrogate key into dim_product
+  order_date_key INTEGER,  -- surrogate key into dim_date
+  revenue       DECIMAL(12,2)
+);
+
+CREATE TABLE dim_customer (
+  customer_key INTEGER PRIMARY KEY,
+  customer_id  TEXT,        -- the real id from the source system
+  name         TEXT,
+  country      TEXT
+);</code></pre></section><section><h2>The join back to the dimension</h2><p>The fact table is narrow and the dimensions are wide, so the join is what makes the report readable. Join on the surrogate key, not on the natural one: the natural key changes when the source system corrects a value, and the surrogate key does not.</p><pre><code>SELECT c.name AS customer_name, SUM(f.revenue) AS revenue
+FROM fact_orders f
+JOIN dim_customer c ON f.customer_key = c.customer_key
+GROUP BY c.name
+ORDER BY revenue DESC;</code></pre></section><section><h2>Slowly changing dimensions</h2><p>A dimension attribute changes over time — a customer moves, a product is renamed. Type 1 overwrites the old value, which loses the history and shifts every historical report. Type 2 keeps the old row, ends it with a `valid_to` timestamp and starts a new one. The report then asks for the row that was valid at the time of the fact, and the past stays correct.</p><pre><code>CREATE TABLE dim_customer (
+  customer_key INTEGER PRIMARY KEY,
+  customer_id  TEXT,
+  address      TEXT,
+  valid_from   TIMESTAMP NOT NULL,
+  valid_to     TIMESTAMP          -- NULL means &quot;still current&quot;
+);
+
+-- the row that was current on a given day
+SELECT * FROM dim_customer
+WHERE customer_id = 42
+  AND valid_from &lt;= '2026-01-01'
+  AND (valid_to IS NULL OR valid_to &gt; '2026-01-01');</code></pre></section><section><h2>The measure is a sum, the metric is a calculation</h2><p>A measure is the stored number — the revenue in cents, the count of events. A metric is the calculation applied to it — revenue in dollars, revenue per customer, revenue this week against last week. Keeping the measure raw and the metric in the query means the same warehouse can answer several questions about the same fact.</p><pre><code>-- the measure is stored in cents
+SELECT SUM(revenue) / 100.0 AS revenue_dollars
+FROM fact_orders
+WHERE order_date_key BETWEEN 20260101 AND 20260131;</code></pre></section><section><h2>Check your understanding</h2><p>Create a partitioned events table, a fact table with three foreign keys and two dimension tables, add a type 2 history to the customer dimension, and write the query that joins a fact to a dimension and sums a measure.</p></section><section><h2>Practice</h2><ul><li><a href="../../data-engineering.html?exercise=de-01-create-table">Create the events table</a></li><li><a href="../../data-engineering.html?exercise=de-02-partition-by-date">Partition by the event date</a></li><li><a href="../../data-engineering.html?exercise=de-03-star-schema">Write the fact and dimension tables</a></li><li><a href="../../data-engineering.html?exercise=de-04-slowly-changing-dimension">Keep the history of a dimension</a></li><li><a href="../../data-engineering.html?exercise=de-05-aggregate-measure">Sum the revenue measure</a></li><li><a href="../../data-engineering.html?exercise=de-06-window-function">Rank the products in a month</a></li><li><a href="../../data-engineering.html?exercise=de-07-join-dimension">Join the fact to its dimension</a></li><li><a href="../../data-engineering.html?exercise=de-08-incremental-load">Load only the new rows</a></li><li><a href="../../data-engineering.html?exercise=de-09-merge-upsert">Merge new and changed rows</a></li><li><a href="../../data-engineering.html?exercise=de-10-constraint-uniqueness">Stop the duplicates</a></li></ul></section><nav aria-label="Chapter navigation"><a href="data-engineering-transformation.html">Next chapter</a></nav></main></body></html>

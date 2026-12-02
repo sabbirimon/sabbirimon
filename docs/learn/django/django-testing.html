@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Django · Testing · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Django Lab</a></p><h1>Django · Testing</h1><p>Check that the code keeps working, automatically.</p><section><h2>The two kinds of test</h2><p>A unit test checks one thing in isolation: a model method, a form, a helper function. A view test goes through the whole stack: it sends a request, the router finds the view, the view runs, the template renders and the response comes back. The second kind catches far more, and it is slower.</p><pre><code>from django.test import TestCase
+from .models import Product
+
+class ProductModelTests(TestCase):
+    def test_str_returns_the_name(self):
+        product = Product.objects.create(name=&quot;Shirt&quot;, price=100)
+        self.assertEqual(str(product), &quot;Shirt&quot;)</code></pre></section><section><h2>The test client</h2><p>The test client sends requests without a server. `self.client.get(url)` makes a GET and gives you a response, and the response has the status code, the content and the context that the template was given. It is the fastest way to test a view.</p><pre><code>class ProductViewTests(TestCase):
+    def test_list_shows_the_products(self):
+        Product.objects.create(name=&quot;Shirt&quot;, price=100)
+        response = self.client.get(&quot;/shop/&quot;)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, &quot;Shirt&quot;)
+        self.assertTemplateUsed(response, &quot;shop/product_list.html&quot;)</code></pre></section><section><h2>Posting a form</h2><p>Posting follows the same pattern, and the data has to be a dictionary. A response that redirects has status 302, and following the redirect is done with `follow=True` so the test sees the page after the redirect.</p><pre><code>response = self.client.post(&quot;/shop/new/&quot;, {
+    &quot;name&quot;: &quot;Shirt&quot;,
+    &quot;price&quot;: &quot;100.00&quot;,
+})
+self.assertEqual(response.status_code, 302)
+self.assertTrue(Product.objects.filter(name=&quot;Shirt&quot;).exists())
+
+response = self.client.post(&quot;/shop/new/&quot;, data, follow=True)
+self.assertContains(response, &quot;Shirt&quot;)</code></pre></section><section><h2>The assertions</h2><p>`assertEqual` compares two values, `assertTrue` and `assertFalse` check a condition, `assertContains` looks for text in a response, `assertRedirects` checks that a URL leads where it should and `assertRaises` checks that an error is thrown. The message is the third argument and shows up when the test fails.</p><pre><code>self.assertEqual(response.status_code, 200)
+self.assertEqual(Product.objects.count(), 1)
+self.assertTrue(product.in_stock)
+self.assertContains(response, &quot;Shirt&quot;)
+self.assertRedirects(response, &quot;/shop/&quot;)
+self.assertRaises(ValueError, Product.objects.create, name=&quot;&quot;)</code></pre></section><section><h2>Fixtures and the test database</h2><p>Every test runs in its own database, created from the migrations and thrown away afterwards, so tests never touch the real data. A fixture is a set of rows loaded into the test database, and it is the way to give a test the rows it needs.</p><pre><code># fixtures/products.json
+[
+  { &quot;model&quot;: &quot;shop.product&quot;, &quot;pk&quot;: 1,
+    &quot;fields&quot;: { &quot;name&quot;: &quot;Shirt&quot;, &quot;price&quot;: &quot;100.00&quot; } }
+]
+
+class TestCase(TestCase):
+    fixtures = [&quot;products.json&quot;]
+
+    def test_count(self):
+        self.assertEqual(Product.objects.count(), 1)</code></pre></section><section><h2>Running the tests</h2><p>The test runner is a management command. Without a name it runs everything, and with a name it runs the tests whose name contains that string. The `--keepdb` flag keeps the test database between runs, which makes a large suite much faster.</p><pre><code>python manage.py test
+python manage.py test shop
+python manage.py test shop.tests.ProductModelTests
+python manage.py test --keepdb
+python manage.py test --verbosity 2</code></pre></section><section><h2>Check your understanding</h2><p>Write a test that creates a row and a test that posts a form and checks the redirect, and say how the test database is protected.</p></section><section><h2>Practice</h2><ul><li><a href="../../django.html?exercise=django-33-write-a-test">Write a test</a></li></ul></section><nav aria-label="Chapter navigation"><a href="django-admin.html">Previous chapter</a><a href="django-rest-framework.html">Next chapter</a></nav></main></body></html>

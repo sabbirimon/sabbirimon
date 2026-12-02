@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Django · REST framework · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Django Lab</a></p><h1>Django · REST framework</h1><p>Serve the same data over HTTP as JSON.</p><section><h2>What the framework adds</h2><p>The REST framework turns your models into JSON and gives you the same class based views for that. It also adds browsable interfaces, authentication, throttling and pagination, which is why most Django APIs use it rather than hand-written views.</p><pre><code>INSTALLED_APPS = [
+    ...,
+    &quot;rest_framework&quot;,
+]
+
+REST_FRAMEWORK = {
+    &quot;DEFAULT_PERMISSION_CLASSES&quot;: [
+        &quot;rest_framework.permissions.IsAuthenticated&quot;,
+    ],
+    &quot;DEFAULT_PAGINATION_CLASS&quot;:
+        &quot;rest_framework.pagination.PageNumberPagination&quot;,
+    &quot;PAGE_SIZE&quot;: 20,
+}</code></pre></section><section><h2>The serializer</h2><p>A serializer describes which fields go out and which come in, and it validates the input on the way in. A `ModelSerializer` builds the fields from the model, and the `read_only_fields` list says which fields the client may not set.</p><pre><code>from rest_framework import serializers
+from .models import Product
+
+class ProductSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Product
+        fields = [&quot;id&quot;, &quot;name&quot;, &quot;price&quot;, &quot;in_stock&quot;, &quot;created_at&quot;]
+        read_only_fields = [&quot;id&quot;, &quot;created_at&quot;]
+
+    def validate_price(self, value):
+        if value &lt; 0:
+            raise serializers.ValidationError(&quot;The price cannot be negative.&quot;)
+        return value</code></pre></section><section><h2>The views and the router</h2><p>The generic views do the list, detail, create, update and delete for you. A router registers a viewset under a prefix and builds the URLs, and the whole set of URLs then appears under one prefix.</p><pre><code>from rest_framework import generics
+from rest_framework.routers import DefaultRouter
+
+class ProductList(generics.ListCreateAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+
+class ProductDetail(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+
+router = DefaultRouter()
+router.register(r&quot;products&quot;, ProductViewSet)</code></pre></section><section><h2>The viewset</h2><p>A viewset puts the list, create, retrieve, update and delete actions in one class, and the router gives each of them a URL. It is the shortest way to build a full CRUD API, and the permission classes say who may do what.</p><pre><code>from rest_framework import viewsets
+from rest_framework.decorators import action
+
+class ProductViewSet(viewsets.ModelViewSet):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+
+    @action(detail=True, methods=[&quot;post&quot;])
+    def restock(self, request, pk=None):
+        product = self.get_object()
+        product.stock += 10
+        product.save()
+        return Response({&quot;stock&quot;: product.stock})</code></pre></section><section><h2>The router in the URLs</h2><p>The router is included in the root URL list, and it makes both the API URLs and the browsable interface. The trailing slash matters, because the router builds the URLs with one.</p><pre><code># mysite/urls.py
+from rest_framework.routers import DefaultRouter
+from shop.views import ProductViewSet
+
+router = DefaultRouter()
+router.register(r&quot;products&quot;, ProductViewSet)
+
+urlpatterns = [
+    path(&quot;api/&quot;, include(router.urls)),
+]
+
+# GET /api/products/   list
+# GET /api/products/1/ detail
+# POST /api/products/  create</code></pre></section><section><h2>Filtering, permissions and the browsable API</h2><p>The browsable interface is a web page that shows the data and lets you make requests, which is enormously useful while you are building. Filtering comes from a filter backend, and permissions are attached to the view or the serializer.</p><pre><code>from rest_framework.filters import SearchFilter
+
+class ProductViewSet(viewsets.ModelViewSet):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializer
+    filter_backends = [SearchFilter]
+    search_fields = [&quot;name&quot;]
+    permission_classes = [IsAuthenticated]
+
+# GET /api/products/?search=shirt</code></pre></section><section><h2>Check your understanding</h2><p>Write a serializer and a viewset, register the viewset with a router and name the URLs it creates.</p></section><section><h2>Practice</h2><ul><li><a href="../../django.html?exercise=django-34-write-a-serializer">Write a serializer</a></li><li><a href="../../django.html?exercise=django-35-write-an-api-view">Write an API view</a></li><li><a href="../../django.html?exercise=django-36-route-the-api">Route the API</a></li></ul></section><nav aria-label="Chapter navigation"><a href="django-testing.html">Previous chapter</a><a href="../../exams/?track=django">Take practical exam</a></nav></main></body></html>

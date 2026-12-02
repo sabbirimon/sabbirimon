@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Frontend · Bootstrap · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Frontend Lab</a></p><h1>Frontend · Bootstrap</h1><p>Build a responsive page with the grid and the components.</p><section><h2>The grid</h2><p>The grid is a set of twelve columns inside a container, and every row is divided between them. The `col` classes say how many columns to take, and the `md`, `lg` and `xl` prefixes say the breakpoint the rule starts at. A column with no prefix is the same width at every size.</p><pre><code>&lt;div class=&quot;container&quot;&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;div class=&quot;col-12 col-md-6 col-lg-4&quot;&gt;A&lt;/div&gt;
+    &lt;div class=&quot;col-12 col-md-6 col-lg-4&quot;&gt;B&lt;/div&gt;
+    &lt;div class=&quot;col-12 col-md-12 col-lg-4&quot;&gt;C&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+col-12   always full width
+col-md-6 half width from the md breakpoint up</code></pre></section><section><h2>The breakpoints</h2><p>There are five, and they are named by the device they start at: `sm` at 576 pixels, `md` at 768, `lg` at 992, `xl` at 1200 and `xxl` at 1400. The rule is mobile first: the class without a prefix is the small screen rule, and the prefix adds to it.</p><pre><code>sm    576px
+md    768px
+lg    992px
+xl   1200px
+xxl   1400px
+
+/* mobile first */
+.card { padding: 1rem; }
+@media (min-width: 768px) { .card { padding: 2rem; } }</code></pre></section><section><h2>The spacing and the utilities</h2><p>Bootstrap has a spacing scale where every step is a rem: 0, 1, 2, 3, 4, 5 and then the automatic steps 6 to 11. The `m` and `p` classes take the direction as `t`, `b`, `s`, `e`, `x` or `y`, so `mt-3` is a top margin of one rem and `px-2` is a left and right padding of half a rem.</p><pre><code>p-0 p-1 p-2 p-3 p-4 p-5   padding
+m-0 m-1 m-2 m-3 m-4 m-5   margin
+mt-3 mb-2 ms-4 me-1        one direction
+px-2 py-5                 both axes
+
+d-flex d-grid d-block d-none
+text-center text-start text-end
+w-50 w-100 h-100</code></pre></section><section><h2>The components</h2><p>A component is a piece of markup plus the classes that make it work, and Bootstrap ships a lot of them: buttons, navbars, cards, modals, dropdowns, tabs and alerts. They are styled by the framework, so you use the classes the documentation gives and you do not write the CSS yourself.</p><pre><code>&lt;nav class=&quot;navbar navbar-expand-lg bg-body-tertiary&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;a class=&quot;navbar-brand&quot; href=&quot;/&quot;&gt;IMON&lt;/a&gt;
+    &lt;button class=&quot;navbar-toggler&quot; data-bs-toggle=&quot;collapse&quot; data-bs-target=&quot;#nav&quot;&gt;
+      &lt;span class=&quot;navbar-toggler-icon&quot;&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class=&quot;collapse navbar-collapse&quot; id=&quot;nav&quot;&gt;
+      &lt;ul class=&quot;navbar-nav&quot;&gt;
+        &lt;li class=&quot;nav-item&quot;&gt;&lt;a class=&quot;nav-link active&quot; href=&quot;/&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre></section><section><h2>The JavaScript parts</h2><p>Some components need JavaScript: the navbar toggle, the modal, the dropdown and the carousel. The bundle includes them all, and they are triggered with `data-bs-toggle` and a target. Without the bundle script on the page, those components simply do nothing.</p><pre><code>&lt;button class=&quot;btn btn-primary&quot; data-bs-toggle=&quot;modal&quot; data-bs-target=&quot;#signup&quot;&gt;
+  Sign up
+&lt;/button&gt;
+
+&lt;div class=&quot;modal fade&quot; id=&quot;signup&quot; tabindex=&quot;-1&quot;&gt;
+  &lt;div class=&quot;modal-dialog&quot;&gt;
+    &lt;div class=&quot;modal-content&quot;&gt;
+      &lt;div class=&quot;modal-body&quot;&gt;Form goes here&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script src=&quot;bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;</code></pre></section><section><h2>Customising it</h2><p>The CSS is built from Sass variables, so you can change the brand colour and the radius and rebuild. The CDN version cannot be changed that way, so for anything beyond a small site you install the package and edit `_variables.scss`. The `data-bs-theme` attribute switches between the light and the dark theme.</p><pre><code>// custom.scss
+$primary: #7c3aed;
+$border-radius: 0.75rem;
+$enable-dark-mode: true;
+
+@import &quot;bootstrap/scss/bootstrap&quot;;
+
+/* or on the element:
+   &lt;body data-bs-theme=&quot;dark&quot;&gt; */</code></pre></section><section><h2>Check your understanding</h2><p>Write a row of three columns that stack on a phone and sit side by side on a laptop, and name the five breakpoints.</p></section><section><h2>Practice</h2><ul><li><a href="../../frontend.html?exercise=frontend-01-bootstrap-container">Use a Bootstrap container</a></li><li><a href="../../frontend.html?exercise=frontend-02-bootstrap-grid">Place a column in the grid</a></li><li><a href="../../frontend.html?exercise=frontend-03-bootstrap-components">Add a Bootstrap button</a></li><li><a href="../../frontend.html?exercise=frontend-04-bootstrap-navbar">Build a navbar</a></li><li><a href="../../frontend.html?exercise=frontend-05-bootstrap-grid-system">Use the twelve column grid</a></li></ul></section><nav aria-label="Chapter navigation"><a href="frontend-sass.html">Previous chapter</a><a href="frontend-tailwind.html">Next chapter</a></nav></main></body></html>

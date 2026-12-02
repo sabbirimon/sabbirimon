@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C · Memory · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">C &amp; C++ Lab</a></p><h1>C · Memory</h1><p>Take memory when you need it and give it back when you are done.</p><section><h2>malloc gives you a block of memory</h2><p>`malloc` asks the system for a block of memory and hands back a pointer to it. The block is not initialised, and the size is given in bytes, so you have to work out how many you need yourself.</p><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int *numbers = malloc(5 * sizeof *numbers);
+if (numbers == NULL) {
+    fprintf(stderr, &quot;out of memory\n&quot;);
+    return 1;
+}
+
+for (int i = 0; i &lt; 5; i++) numbers[i] = i * 10;
+printf(&quot;%d\n&quot;, numbers[4]);   // 40</code></pre></section><section><h2>calloc starts the memory cleared</h2><p>`calloc` takes a count and a size and gives back memory that is already set to zero, which saves you a loop when every byte matters. `realloc` makes a block bigger, and may move it.</p><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int *numbers = calloc(5, sizeof *numbers);
+numbers[0] = 42;   // the rest are already zero
+
+numbers = realloc(numbers, 10 * sizeof *numbers);
+if (numbers == NULL) {
+    fprintf(stderr, &quot;out of memory\n&quot;);
+    return 1;
+}</code></pre></section><section><h2>Every malloc needs a free</h2><p>Memory taken with malloc has to be given back with free, and free must be called exactly once for each block. Memory that is never freed is a leak; memory that is freed twice is worse, because the second free may corrupt the heap.</p><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int *numbers = malloc(5 * sizeof *numbers);
+if (numbers == NULL) return 1;
+
+numbers[0] = 42;
+
+free(numbers);
+numbers = NULL;   // so a second free is a crash, not a corruption</code></pre></section><section><h2>Let the memory checker find the mistakes</h2><p>The address sanitizer is a compiler flag that adds a check to every memory access. It catches the mistakes a normal run does not: reading past the end of a block, freeing the same block twice, using memory after it was freed.</p><pre><code>gcc -Wall -Wextra -fsanitize=address -g -o prog prog.c
+./prog
+
+// AddressSanitizer: heap-buffer-overflow on address 0x60200000...
+// The report says exactly which line did it.</code></pre></section><section><h2>Check your understanding</h2><p>Take a block of memory, check that you got it, fill it and give it back, and say what the address sanitizer is for.</p></section><section><h2>Practice</h2><ul><li><a href="../../c.html?exercise=c-31-malloc-free">Take memory and give it back</a></li><li><a href="../../c.html?exercise=c-32-calloc">C Calloc</a></li></ul></section><nav aria-label="Chapter navigation"><a href="c-structs.html">Previous chapter</a><a href="c-basics-f18ba4fc.html">Next chapter</a></nav></main></body></html>

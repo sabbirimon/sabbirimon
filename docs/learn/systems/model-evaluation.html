@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Model evaluation · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Systems Lab</a></p><h1>Model evaluation</h1><p>Read a classifier result as a fraction of what was actually there, and find the examples it missed.</p><section><h2>Recall asks one question</h2><p>Recall is the fraction of the actual positives that the model found. It answers &quot;of the things that were really there, how many did we catch&quot;.</p><p>With twenty actual positives and sixteen detected, recall is 16 divided by 20, which is 80 per cent. Change the count of detected positives and the formula does not change; the denominator stays at twenty, because that is how many real positives exist. This is the part that trips people up: recall can only reach 100 per cent, and it goes down when the model misses more, never up because of what the model predicted.</p><pre><code>Recall (%) = 100 x detected positives / actual positives
+
+16 of 20 detected -&gt; 80%
+ 8 of 20 detected -&gt; 40%
+ 4 of 20 detected -&gt; 20%
+
+The denominator is always the truth: 20.</code></pre></section><section><h2>Precision is a different question</h2><p>Precision is the fraction of the model's positive predictions that were really positive. It answers &quot;of the things we flagged, how many were genuinely there&quot;.</p><p>The two are independent, and a model can be excellent at one and terrible at the other. A model that flags everything has a recall of 100 per cent and a precision equal to the base rate — if positives are rare, that is very poor. A model that flags only the most certain cases has a high precision and a low recall. Which one to optimise is a decision about the cost of the two mistakes, and that decision belongs to the problem, not to the model.</p><pre><code>Precision = true positives / all predicted positives
+Recall    = true positives / all actual positives
+
+Flag everything:
+  recall 100%, precision = base rate
+Flag only the certain cases:
+  precision high, recall low
+
+Choose by the cost of each mistake.</code></pre></section><section><h2>Look at the missed examples, not only the number</h2><p>The recall figure tells you how many you missed. The missed examples tell you why, and that is where the useful information is. Sort them and look for a pattern: a whole class that the model never gets, a length or a format it fails on, a source it was not trained on.</p><p>When the misses share a cause, fixing that cause is a data or model change. When they are scattered, the model is probably close to the limit of what the features can separate, and you should expect to change the label quality or accept the number. Writing down a short, specific description of each recurring failure is what turns a metric into a plan.</p><pre><code>Triage the misses:
+  group them by class
+  group them by length, format or source
+  note anything the model is confident and wrong about
+
+&quot;A class we never detect&quot; is a data problem.
+&quot;Random misses on one class&quot; is a feature problem.</code></pre></section><section><h2>A metric without a baseline is not a result</h2><p>Eighty per cent recall means nothing on its own. It means something when it is compared against the thing you are replacing: the previous model, a rule-based baseline, or the performance of the simplest possible classifier.</p><p>On an imbalanced dataset, always report the trivial baseline too. If positives are 5 per cent of the data and the model predicts every sample negative, recall is zero — but a random classifier that flags one sample in ten can show a respectable recall while being worse than useless. The confusion matrix is what settles it, because it shows the false positives the single number hides.</p><pre><code>Always report alongside recall:
+  precision          what fraction of flags were right
+  the confusion matrix
+  the previous model's number
+  the count of actual positives
+
+&quot;Recall went from 62% to 80%&quot; is a result.
+&quot;Recall is 80%&quot; is not.</code></pre></section><section><h2>Confusion matrix first, always</h2><p>Before any ratio is worth quoting, the raw counts have to be written down. A model that says &quot;positive&quot; a hundred times when only ten things are actually positive may look good under one metric and terrible under another, and the only way to see which is which is to count the four cells.</p><p>True positives and false negatives are the actual positives, split by what the model said. True negatives and false positives are the actual negatives, split the same way. Every metric in this chapter is a different way of reading one row or one column of that table, and the table itself is the thing you keep.</p><pre><code>                 model +    model -
+actual +           80 (TP)    20 (FN)   -&gt; 100 actual positives
+actual -           40 (FP)    60 (TN)   -&gt; 100 actual negatives
+
+recall    = 80/100 = 0.80
+precision = 80/120 = 0.67
+accuracy  = 140/200 = 0.70</code></pre></section><section><h2>The threshold is a business decision dressed as a number</h2><p>A classifier with a score produces a &quot;positive&quot; when the score passes a threshold, and moving that threshold trades false negatives against false positives without changing the model at all. Lower it and you catch more of what is there, at the cost of more false alarms. Raise it and the other way round.</p><p>Which trade is right depends on the cost of each mistake, and that is a decision about the world rather than about the data. A screening test that misses a condition you cannot afford to miss should sit low; a system that alerts a human on every possible match should sit high. The threshold belongs in the requirements, next to the consequences, and not only in the notebook.</p><pre><code>threshold 0.5   TP 80  FP 40  -&gt; 120 positives
+threshold 0.3   TP 92  FP 88  -&gt; 180 positives
+threshold 0.7   TP 61  FP 18  -&gt;  79 positives
+
+No threshold is right on its own. The cost of a
+miss and the cost of a false alarm decide.</code></pre></section><section><h2>A split that leaks the answer measures nothing</h2><p>If the same subject appears in both the training set and the test set, the model has seen the answer and the score is a memory test rather than a generalisation test. The same happens with time: training on this year and testing on last year measures how well the model recalls, not how well it predicts.</p><p>The split has to match the question. Random splits suit a stable population where every example is like every other. Time-ordered splits suit anything that drifts. And grouped splits are needed whenever several rows belong to the same person, the same device or the same machine, because a random split will put a device in both halves and the model will learn the device instead of the behaviour.</p><pre><code>random split   -&gt; right for a stable population
+time split     -&gt; right when the data drifts
+grouped split  -&gt; right when rows share a subject
+
+A subject in both halves leaks the answer.
+A model trained on a device and tested on the
+same device has learned the device.</code></pre></section><section><h2>Check your understanding</h2><p>Calculate recall from the number of detected positives and the actual positives, explain how precision differs from recall, and say what you need alongside a recall figure before you can call it a result.</p></section><section><h2>Practice</h2><ul><li><a href="../../systems.html?exercise=model-recall">Read a classifier result</a></li><li><a href="../../systems.html?exercise=model-precision">Read precision off the confusion matrix</a></li><li><a href="../../systems.html?exercise=model-threshold">Move the threshold and watch both numbers</a></li></ul></section><nav aria-label="Chapter navigation"><a href="digital-signals.html">Previous chapter</a><a href="../../exams/?track=systems">Take practical exam</a></nav></main></body></html>

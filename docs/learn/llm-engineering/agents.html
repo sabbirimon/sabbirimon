@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agents · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">LLM Engineering Lab</a></p><h1>Agents</h1><p>Know what an agent is, and what it takes to make one work.</p><section><h2>From a call to a loop</h2><p>A single call asks a question and gets an answer. An agent calls in a loop, takes actions in the world and uses what happened as the next input. The agentic tools — Claude Code, Cursor, Copilot — are all this loop with a good set of tools attached.</p><pre><code>one call:   question -&gt; answer
+agent loop:  question -&gt; action -&gt; result -&gt; action -&gt; result -&gt; answer</code></pre></section><section><h2>What the loop needs</h2><p>Four things: a model that can decide, tools that do something, a way to feed the result back, and a stopping condition. Miss the last one and the agent runs until it runs out of money.</p><pre><code>a model that can decide
+a set of tools
+the result fed back in
+a stopping condition</code></pre></section><section><h2>How the weights move</h2><p>Training is nine steps that repeat many times: predict, measure the error, work out which way each weight should move, move them a little, and repeat. The learning rate is how big each move is, and it is the setting that decides whether it converges or diverges.</p><pre><code>1. forward pass     prediction from the current weights
+2. loss             how wrong the prediction was
+3. backward pass    the gradient of the loss against each weight
+4. update           weight = weight - learning_rate * gradient
+5. repeat
+
+too big a learning rate diverges, too small converges slowly</code></pre></section><section><h2>Tools are the point</h2><p>A tool is a function the model may call: read a file, run a search, call an API. The description of the tool is what the model sees, so a vague description gives a wrong call. Give each tool a clear name, say what it does, and say what it returns.</p><pre><code>{
+  &quot;name&quot;: &quot;search_orders&quot;,
+  &quot;description&quot;: &quot;Search orders by customer id. Returns a list of {id, total, status}.&quot;,
+  &quot;input_schema&quot;: { &quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: { &quot;customer_id&quot;: { &quot;type&quot;: &quot;string&quot; } } }
+}</code></pre></section><section><h2>The loop is bounded</h2><p>Give the agent a budget of steps, a time limit, and a clear instruction to hand back to the human when it is not sure. An agent that never stops and never asks is the failure mode that makes people distrust agents.</p><pre><code>max_steps: 12
+max_tokens: 200_000
+
+if unsure:
+  return {&quot;status&quot;: &quot;needs_review&quot;, &quot;reason&quot;: &quot;...&quot;}</code></pre></section><section><h2>Putting it together</h2><p>The Anthropic SDK drives the loop: send the conversation and the tools, read back whether the model asked for a tool, run it, and send the result back. Each round trip is a step, and the loop ends when the model answers instead of asking for a tool.</p><pre><code>import Anthropic from &quot;@anthropic-ai/sdk&quot;;
+
+const client = new Anthropic();
+const res = await client.messages.create({
+  model: &quot;claude-sonnet-4-5&quot;,
+  max_tokens: 1024,
+  tools: [searchOrdersTool],
+  messages: [{ role: &quot;user&quot;, content: &quot;Where is order A-42?&quot; }]
+});
+// res.stop_reason === &quot;tool_use&quot; means the loop continues</code></pre></section><section><h2>Check your understanding</h2><p>Say what separates an agent from a single call, name the four things an agent loop needs and describe how the weights move during training.</p></section><section><h2>Practice</h2><ul><li><a href="../../llm-engineering.html?exercise=harnessagent-001-the-harness-loop-build-a-coding-agent-fr">The harness loop build a coding agent fr</a></li><li><a href="../../llm-engineering.html?exercise=tensorcode-001-hands-on-lab-observing-weight-updates-du">Hands on lab observing weight updates during</a></li><li><a href="../../llm-engineering.html?exercise=claude-040-shared-state-across-subagents">Shared state across subagents</a></li><li><a href="../../llm-engineering.html?exercise=claude-041-provisioning-infrastructure-with-an-agent">Provisioning infrastructure with an agent</a></li></ul></section><nav aria-label="Chapter navigation"><a href="claude-code.html">Previous chapter</a><a href="../../exams/?track=llm-engineering">Take practical exam</a></nav></main></body></html>

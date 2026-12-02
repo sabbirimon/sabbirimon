@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Automation · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Automation</h1><p>Make the machine do the same thing every time.</p><section><h2>Configuration management</h2><p>Ansible and Puppet and Chef all do the same thing: they describe the state a machine should be in and make it so. The difference is mostly in how the description is written and whether it is pushed or pulled.</p><pre><code># Ansible: push, over ssh
+ansible all -m ping
+ansible-playbook site.yml
+
+# Puppet and Chef: pull, the machine asks for its own config</code></pre></section><section><h2>An Ansible playbook</h2><p>A playbook is a list of plays, and a play maps a group of machines to a set of tasks. A task calls a module, and the modules are the ones that actually change the machine.</p><pre><code>- name: Install and run the notes service
+  hosts: notes
+  become: true
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Copy the config
+      copy:
+        src: notes.conf
+        dest: /etc/nginx/sites-available/notes
+      notify: Reload nginx</code></pre></section><section><h2>Idempotence</h2><p>A good task can be run twice and the second run changes nothing. That is what makes an automated change safe to repeat, and it is why the modules are written to check the current state first.</p><pre><code># idempotent: sets the state, whatever it was
+- name: Ensure the service is running
+  service:
+    name: notes
+    state: started
+    enabled: true
+
+# not idempotent: appends every time
+- name: Add a line
+  shell: echo &quot;line&quot; &gt;&gt; /etc/notes.conf</code></pre></section><section><h2>Roles and variables</h2><p>A role is a directory of tasks, handlers, templates and defaults for one thing. The templates are the interesting part: they are the configuration files filled in with the values of the machine you are on.</p><pre><code>roles/
+  notes/
+    tasks/main.yml
+    handlers/main.yml
+    templates/notes.conf.j2
+    defaults/main.yml
+
+# in the template:
+upstream notes { server {{ notes_port }}; }</code></pre></section><section><h2>Cron and systemd timers</h2><p>A recurring job is either a line in the crontab or a systemd timer. The timer is the better of the two, because it can log, it can run a job that failed, and it does not need the machine to be up.</p><pre><code># /etc/systemd/system/notes-backup.timer
+[Timer]
+OnCalendar=*-*-* 03:00:00
+Persistent=true
+
+systemctl enable --now notes-backup.timer</code></pre></section><section><h2>The inventory</h2><p>The inventory says which machines exist and what they are called. A static inventory is a list in a file; a dynamic one is a script or a plugin that asks the cloud. The group names are what the plays refer to.</p><pre><code># ansible/inventory/hosts.ini
+[notes]
+notes-01 ec2-203-0-113-10.eu-west-1.compute.amazonaws.com
+notes-02 ec2-203-0-113-11.eu-west-1.compute.amazonaws.com
+
+[notes:vars]
+ansible_user=ubuntu</code></pre></section><section><h2>A dynamic inventory</h2><p>A dynamic inventory asks the cloud which instances are running, so a machine that is created is configured and one that is destroyed stops being. This is what stops the configuration drifting away from reality.</p><pre><code>#!/usr/bin/env python
+import boto3
+
+def main():
+    ec2 = boto3.client(&quot;ec2&quot;)
+    for i in ec2.describe_instances()[&quot;Reservations&quot;]:
+        for r in i[&quot;Instances&quot;]:
+            print(r[&quot;PublicDnsName&quot;], r[&quot;Tags&quot;])
+
+main()</code></pre></section><section><h2>The connection</h2><p>Ansible connects over SSH by default, and the settings live in the inventory or in a group variables file. The two that matter are the user and the key, and getting them wrong is the most common first failure.</p><pre><code>[defaults]
+host_key_checking = False
+
+[notes:vars]
+ansible_ssh_private_key_file=~/.ssh/notes.pem
+ansible_python_interpreter=/usr/bin/python3</code></pre></section><section><h2>Modules and ad-hoc commands</h2><p>A module is the thing that changes the machine, and it can be run on its own without a playbook. The ad-hoc form is how you check something quickly, and it is what makes it easy to find out what the module is called.</p><pre><code>ansible notes -m ping
+ansible notes -m command -a &quot;uptime&quot;
+ansible notes -m apt -a &quot;name=nginx state=present&quot;
+
+ansible-doc -l | less   # the list of modules</code></pre></section><section><h2>The check mode</h2><p>The check mode does everything except change anything, and it reports what it would have done. It is the safe way to run a new playbook against a real inventory for the first time.</p><pre><code>ansible-playbook site.yml --check --diff
+
+# the diff shows the lines it would change</code></pre></section><section><h2>Handlers</h2><p>A handler is a task that runs when something notifies it, and it runs once at the end of the play however many times it was notified. That is what makes &quot;reload the service when the config changed&quot; work.</p><pre><code>tasks:
+  - name: Copy the config
+    copy: {src: notes.conf, dest: /etc/nginx/notes.conf}
+    notify: Reload nginx
+
+handlers:
+  - name: Reload nginx
+    service: {name: nginx, state: reloaded}</code></pre></section><section><h2>Templates and variables</h2><p>A template is a configuration file with Jinja in it, and the variables come from the inventory, the group variables and the play itself. The precedence is long, and the habit that saves the trouble is to keep the variables in one place.</p><pre><code># roles/notes/templates/notes.conf.j2
+upstream notes {
+  server {{ notes_host }}:{{ notes_port }};
+}
+
+# roles/notes/defaults/main.yml
+notes_port: 8080</code></pre></section><section><h2>Facts and gather_facts</h2><p>Facts are what Ansible knows about the machine: the operating system, the memory, the network interfaces. They are gathered at the start of a play and are available to every task, which is how a play can branch on the machine it is running against.</p><pre><code>- hosts: notes
+  gather_facts: yes
+  tasks:
+    - name: Show the memory
+      debug:
+        msg: &quot;{{ ansible_memtotal_mb }} MB&quot;
+
+# gather_facts: no skips it, which is much faster</code></pre></section><section><h2>Loops</h2><p>A loop runs one task over several items, and the item is referred to by the loop variable. It is the way to install a list of packages or create a list of users without writing the task out again.</p><pre><code>- name: Install the packages
+  apt:
+    name: &quot;{{ item }}&quot;
+    state: present
+  loop:
+    - nginx
+    - redis-server
+    - postgresql</code></pre></section><section><h2>Conditionals</h2><p>A condition decides whether a task runs. The common use is a different step for a different operating system, and the second common use is a task that only runs when a flag says so.</p><pre><code>- name: Install the packages
+  apt: {name: nginx, state: present}
+  when: ansible_os_family == &quot;Debian&quot;
+
+- name: Install the packages
+  yum: {name: nginx, state: present}
+  when: ansible_os_family == &quot;RedHat&quot;</code></pre></section><section><h2>Blocks and error handling</h2><p>A block groups tasks so that `always` runs whatever happens and `rescue` runs only when something failed. It is how a play makes sure that a temporary file is cleaned up even when the task that used it failed.</p><pre><code>- block:
+    - name: Do the work
+      command: /opt/notes/run.sh
+  rescue:
+    - name: Roll it back
+      command: /opt/notes/rollback.sh
+  always:
+    - name: Clean up
+      file: {path: /tmp/work, state: absent}</code></pre></section><section><h2>Using Ansible with AWS</h2><p>Ansible can create the machine and then configure it. The two halves are the EC2 module and the inventory, and the pattern that works is to create with Terraform and configure with Ansible, because the state of the infrastructure is easier to reason about when it is not managed by two tools.</p><pre><code>- name: Create the instance
+  amazon.aws.ec2_instance:
+    name: notes-01
+    instance_type: t3.micro
+    vpc_subnet_id: &quot;{{ subnet_id }}&quot;
+    key_name: notes-key</code></pre></section><section><h2>Tags and facts</h2><p>Ansible reads the tags from the cloud as facts, so a play can select instances by their tags rather than by a list. That is what keeps the play and the infrastructure from disagreeing.</p><pre><code>- hosts: tag:Name=notes
+  gather_facts: false
+  tasks:
+    - name: Ensure the service is running
+      service: {name: notes, state: started}</code></pre></section><section><h2>Different operating systems</h2><p>One playbook can configure Debian and Red Hat machines, because the difference is handled in the task with the `when` or in a task file chosen by the operating system family. The roles are the same; the modules underneath are not.</p><pre><code>tasks:
+  - include_tasks: debian.yml
+    when: ansible_os_family == &quot;Debian&quot;
+  - include_tasks: redhat.yml
+    when: ansible_os_family == &quot;RedHat&quot;</code></pre></section><section><h2>Installing a database</h2><p>Installing PostgreSQL is more than the package: the service has to be enabled, the cluster initialised, the authentication configured, a user created and the port opened. Each of those is a task, and each of them is idempotent.</p><pre><code>- name: Install
+  apt: {name: postgresql, state: present}
+- name: Enable and start
+  service: {name: postgresql, state: started, enabled: true}
+- name: Create the user
+  postgresql_user:
+    name: notes
+    password: &quot;{{ db_password }}&quot;
+    state: present</code></pre></section><section><h2>Secrets in a playbook</h2><p>A secret should not be in the playbook. Ansible Vault encrypts a value with a password, and the vault file is in version control while the password is in the environment. The risk is the same as any secret in a repository: the key is what protects it.</p><pre><code>ansible-vault encrypt group_vars/all/vault.yml
+ansible-playbook site.yml --vault-password-file ~/.vault-pass
+
+# the vault file is in git; the password is not</code></pre></section><section><h2>Running it in a pipeline</h2><p>Ansible is a good pipeline stage because it is idempotent: the pipeline can run it on every deployment and the machines that are already right will not be touched. That is what makes the deployment safe to repeat.</p><pre><code>ansible-playbook site.yml --syntax-check
+ansible-playbook site.yml --check
+ansible-playbook site.yml
+
+# the pipeline runs it every time</code></pre></section><section><h2>Puppet and Chef</h2><p>Both describe the state of a machine the same way Ansible does, and both pull: the machine asks for its own configuration on a schedule. The pull model means a machine that is briefly unreachable catches up when it comes back, which is the difference that matters in a large fleet.</p><pre><code># puppet
+puppet agent --test   # what would change
+puppet agent --enable
+
+# chef
+chef-client --local-mode</code></pre></section><section><h2>Check your understanding</h2><p>Write an Ansible play with two tasks, say what idempotent means and why a timer is better than a cron entry.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=ansible-001-getting-started-with-ansible">Getting started with Ansible</a></li><li><a href="../../devops.html?exercise=ansible-002-installing-nginx-using-ansible">Installing Nginx using Ansible</a></li><li><a href="../../devops.html?exercise=ansible-003-installing-jenkins-on-an-ec2-instance-us">Installing Jenkins on an EC2 instance using</a></li><li><a href="../../devops.html?exercise=ansible-004-installing-docker-using-ansible">Installing Docker using Ansible</a></li><li><a href="../../devops.html?exercise=ansible-005-installing-redis-on-an-ec2-instance-usin">Installing Redis on an EC2 instance using</a></li><li><a href="../../devops.html?exercise=ansible-006-automating-nginx-website-deployment-with">Automating Nginx website Deployment with</a></li><li><a href="../../devops.html?exercise=ansible-007-installing-and-configuring-postgresql-on">Installing and configuring PostgreSQL instructions</a></li><li><a href="../../devops.html?exercise=ansible-008-automating-aws-infrastructure-deployment">Automating AWS infrastructure Deployment</a></li><li><a href="../../devops.html?exercise=ansible-009-aws-infrastructure-deployment-with-ansib">AWS infrastructure Deployment with Ansible</a></li><li><a href="../../devops.html?exercise=ansible-010-aws-infrastructure-deployment-with-ansib">AWS infrastructure Deployment with Ansible (Part 2)</a></li><li><a href="../../devops.html?exercise=ansible-011-automating-multi-os-ec2-deployments-with">Automating multi OS EC2 Deployments with</a></li><li><a href="../../devops.html?exercise=ansible-012-automating-github-runner-setup-on-a-publ">Automating GitHub runner setup on a public</a></li><li><a href="../../devops.html?exercise=ansible-013-installing-mysql-on-an-ec2-instance-usin">Installing MySQL on an EC2 instance using</a></li><li><a href="../../devops.html?exercise=ansible-014-automating-mysql-installation-on-an-ec2-">Automating MySQL installation on an EC2</a></li></ul></section><nav aria-label="Chapter navigation"><a href="ci-cd.html">Previous chapter</a><a href="secrets.html">Next chapter</a></nav></main></body></html>

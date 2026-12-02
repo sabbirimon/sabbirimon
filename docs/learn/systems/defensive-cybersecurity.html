@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Defensive cybersecurity · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Systems Lab</a></p><h1>Defensive cybersecurity</h1><p>Plan an update rollout you can verify, and test a recovery point objective instead of assuming it.</p><section><h2>A request is not an update</h2><p>The number that matters is verified devices, not devices you sent a request to. A machine can accept an update request and still fail: the installer service is disabled, the disk is full, a driver is in the way, or the machine was asleep and rebooted mid-write. A deployment tool that reports &quot;queued&quot; tells you about the queue.</p><p>So track two numbers: how many devices were made eligible, and how many were confirmed at the new version afterwards. The difference is your real pending list, and it is the number that tells you whether the rollout is finished.</p><pre><code>Pending = eligible inventory - verified updates
+
+24 eligible, 18 verified  -&gt;  6 still pending
+ 0 verified              -&gt; 24 still pending
+
+Verify by reading the installed version back,
+not by reading the deployment report.</code></pre></section><section><h2>Stage the rollout, then widen it</h2><p>The pilot group exists to make the failure cheap. Start with a handful of machines you can afford to lose — a lab, a spare office, the machines of the team that can fix their own — and let them sit on the new build long enough to expose the problems. Reboot problems, driver conflicts and licence errors all show up on the first boot, so the pilot has to survive at least one restart before you widen it.</p><p>Then widen in rings, and pause between them long enough to read the results of the previous ring. A rollout that goes to the whole fleet in one step gives you no place to stop.</p><pre><code>Ring 0   lab and test machines       hours
+Ring 1   the team that can self-repair  a day
+Ring 2   low criticality sites        two days
+Ring 3   the rest of the fleet
+
+Wait for the previous ring to report
+before starting the next one.</code></pre></section><section><h2>The recovery point objective is a promise about data loss</h2><p>The recovery point objective is the amount of data loss you are willing to accept, expressed as time. The recovery time objective is the amount of downtime. They are different numbers and confusing them is how a plan fails at the worst moment.</p><p>If a service writes ten records an hour and the snapshots are four hours apart, the worst case is that the last four hours of writes are lost: forty records. Halving the snapshot interval halves the exposure but doubles the number of backup jobs, so it is a real trade and not a free improvement.</p><pre><code>RPO (time)  = acceptable data loss window
+RTO (time)  = acceptable downtime
+
+records at risk = write rate x snapshot interval
+
+10 records/h x 4 h = 40 records at risk</code></pre></section><section><h2>A backup you have never restored is an assumption</h2><p>The recovery point objective is only true if the backup actually ran and the copy actually restores. Both fail quietly: a snapshot job can succeed for months while the destination fills up and the retention policy silently deletes the old copies, and an image can be written cleanly for months while the schema it depends on has moved on.</p><p>So the operational review has to include the failure count, not just the success count. &quot;Twenty-two of twenty-two succeeded&quot; and &quot;twenty of twenty-two succeeded, and here is what the two failures did to the retention chain&quot; are very different reports, and only the second one tells you whether the objective is being met.</p><pre><code>What the monthly review reports:
+  jobs run, jobs succeeded, jobs failed
+  the oldest copy still present
+  the age of the newest restorable copy
+  a restore test that was actually performed
+
+Failed jobs count towards your exposure.</code></pre></section><section><h2>Least privilege starts with what the task actually needs</h2><p>Most accounts hold far more access than the work requires, and each extra permission is a chance to be misused by a mistake or by someone who has obtained the credential. The question to ask about every grant is narrow: what is the smallest set of permissions that lets this account do its job, and nothing else?</p><p>For a backup agent the answer is usually read on the data and write on the backup destination, not administrator. For a web application it is read and write on two tables, not on the schema. The gap between the two is not abstract — it is the difference between one compromised web server reading customer records and one compromised web server erasing the backups too.</p><pre><code>Web app account
+  needs: SELECT, INSERT, UPDATE on two tables
+  has:   SELECT, INSERT, UPDATE, DELETE, DROP,
+         plus CREATE on the schema
+
+The extra permissions do not help the app run.
+They only help whoever gets into it.</code></pre></section><section><h2>Multi-factor authentication is only as strong as its second factor</h2><p>A second factor removes the password as the single point of failure, which is a large gain — most intrusions are password spraying against a list that leaked somewhere else. But the factor itself can be weak. An SMS code can be taken from a SIM swap; a shared hardware token can be handed over; a push approval can be tapped by someone who is phoning the user.</p><p>The strongest second factors are the ones where the number is on a device that is already protected by a biometric and a PIN, and where the approval is bound to the specific request. Anything that can be entered on a web page the user is currently looking at should be treated as weaker than it looks, because it invites a convincing phishing page.</p><pre><code>Weaker factors
+  SMS code          - a SIM swap moves it
+  email code        - the inbox is another service
+  a shared token    - it can be handed over
+
+Stronger factors
+  an authenticator app   - device-bound, offline
+  a hardware key         - origin-bound, phishing-resistant</code></pre></section><section><h2>Detection is a clock, and the question is the time to notice</h2><p>Every control has two times: how long the attack takes, and how long it takes you to find out. Those two numbers give the dwell time — how long the attacker was inside before anyone knew. An attack that takes an hour to run and is noticed in a minute is not worth much; an attack that takes a day and takes a week to notice is a slow-motion compromise.</p><p>The dwell time is what decides whether logging matters. A log that nobody reads until a month-end review has a detection time of weeks, whatever it recorded. Writing the log is the cheap half; having it reach a person who can act on it within minutes is the half that costs money.</p><pre><code>attack takes     4 hours to reach the objective
+detection takes   3 hours to raise an alert
+
+dwell time = 7 hours
+
+The same attack against a host with no logging
+has an unbounded dwell time, because there is
+no evidence of the attack at all.</code></pre></section><section><h2>Check your understanding</h2><p>Explain why a deployment report is not a verification, describe a staged rollout, and calculate the records at risk for a given write rate and snapshot interval. State the difference between a recovery point objective and a recovery time objective.</p></section><section><h2>Practice</h2><ul><li><a href="../../systems.html?exercise=defense-updates">Prioritize an update rollout</a></li><li><a href="../../systems.html?exercise=defense-restore">Test a recovery point objective</a></li><li><a href="../../systems.html?exercise=defense-least-privilege">Trim an account to what it needs</a></li><li><a href="../../systems.html?exercise=defense-dwell">Measure the dwell time</a></li></ul></section><nav aria-label="Chapter navigation"><a href="capacity-engineering.html">Previous chapter</a><a href="electronics.html">Next chapter</a></nav></main></body></html>

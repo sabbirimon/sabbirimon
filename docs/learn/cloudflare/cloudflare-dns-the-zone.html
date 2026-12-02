@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloudflare · DNS &amp; the zone · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cloudflare Lab</a></p><h1>Cloudflare · DNS &amp; the zone</h1><p>Wire the names to the right place and know what the proxy changes.</p><section><h2>Proxied and DNS-only</h2><p>A proxied record returns the Cloudflare addresses and hides the origin address, so the traffic goes through the edge and every edge feature applies. A DNS-only record returns the real address of the origin and the traffic goes straight there, so the edge features do not apply but the origin address is visible. The switch is per record, and it is called the orange cloud in the dashboard.</p><pre><code>Proxied    -&gt; Cloudflare anycast addresses
+             -&gt; the origin address is hidden
+             -&gt; the edge features apply
+
+DNS-only   -&gt; the real origin address
+             -&gt; the edge features do not apply</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dp6XyztwXbr4">What is DNS and how does it work?</a></p></section><section><h2>The zone id is not the account id</h2><p>The API takes two different identifiers and confusing them is the single most common cause of an authentication error that looks like a bad token. The account id names the account; the zone id names one domain inside it. The token may be perfectly valid and still fail with a 403 if the zone id is wrong, and `tokens/verify` succeeds in that case because it does not touch a zone. List the zones first and take the id from there.</p><pre><code>GET https://api.cloudflare.com/client/v4/zones
+
+# Each entry carries the zone id:
+#   { &quot;id&quot;: &quot;&lt;zone id&gt;&quot;, &quot;name&quot;: &quot;example.com&quot;, ... }
+
+# The account id and the zone id are different values.</code></pre></section><section><h2>Reading and writing the records</h2><p>The DNS records of a zone are read with a GET and added with a POST. The body of a POST carries the type, the name, the content, the TTL and the proxy flag. A TTL of 1 means automatic, which is what you want on a proxied record because the address changes.</p><pre><code>GET  /zones/$ZONE_ID/dns_records
+
+POST /zones/$ZONE_ID/dns_records
+{
+  &quot;type&quot;: &quot;A&quot;,
+  &quot;name&quot;: &quot;api&quot;,
+  &quot;content&quot;: &quot;203.0.113.30&quot;,
+  &quot;ttl&quot;: 1,
+  &quot;proxied&quot;: true
+}</code></pre></section><section><h2>Routes send a path to a Worker</h2><p>A route matches a hostname and a path pattern and sends it to a Worker. The pattern uses a wildcard, and the order matters because the first matching route wins. A Worker can also have its own address on workers.dev, which is useful for testing before a route points at it.</p><pre><code>{
+  &quot;pattern&quot;: &quot;api.example.com/api/*&quot;,
+  &quot;script&quot;: &quot;my-api&quot;
+}
+
+// Without a route the Worker is still reachable at:
+// my-api.&lt;account-subdomain&gt;.workers.dev</code></pre></section><section><h2>The proxied record and the certificate</h2><p>When a record is proxied, Cloudflare serves the certificate for the hostname, so the TLS is handled at the edge. The origin can then be HTTP on the inside, which is simpler, but it means the connection from the edge to the origin is not encrypted unless you set it to Full or Strict. Strict is the one to pick: it verifies the origin certificate.</p><pre><code>SSL/TLS mode
+  Off        the visitor to the edge is encrypted, nothing else
+  Flexible   encrypts to the edge only
+  Full       encrypts to the origin but does not verify it
+  Strict     encrypts to the origin and verifies it  &lt;- use this</code></pre></section><section><h2>Check your understanding</h2><p>Say the difference between a proxied record and a DNS-only record, and say why the zone id and the account id are not interchangeable.</p></section><section><h2>Practice</h2><ul><li><a href="../../cloudflare.html?exercise=cf-99-proxied-record">Point a record at Cloudflare</a></li><li><a href="../../cloudflare.html?exercise=cf-100-dns-only-record">Leave a record unproxied</a></li><li><a href="../../cloudflare.html?exercise=cf-101-dns-list">List the records</a></li><li><a href="../../cloudflare.html?exercise=cf-102-dns-create">Add a record</a></li><li><a href="../../cloudflare.html?exercise=cf-103-zone-id">Use the zone id, not the account id</a></li><li><a href="../../cloudflare.html?exercise=cf-104-custom-domain-worker">Give the Worker a domain</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloudflare-cdn-caching.html">Previous chapter</a><a href="cloudflare-edge-security.html">Next chapter</a></nav></main></body></html>

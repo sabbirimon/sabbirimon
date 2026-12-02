@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloud · A VPC from scratch · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Cloud · A VPC from scratch</h1><p>Build a VPC with a public subnet, an internet gateway and a route table, then launch an instance you can reach.</p><section><h2>The pieces, in the order you build them</h2><p>A VPC is the private network. A subnet is a slice of it. An internet gateway is the door to the public internet, and a route table is what tells traffic where to go next. A security group says what is allowed. The order matters: the gateway cannot attach to a subnet before the VPC exists, and the instance cannot have an address before the subnet has a route to the gateway.</p><pre><code>vpc               the private network
+subnet            a slice, in one availability zone
+internet gateway  the door out to the internet
+route table       where traffic goes next
+security group    what is allowed at the instance</code></pre></section><section><h2>The CIDR and the subnets</h2><p>A VPC is given a range of addresses, written as a CIDR block. Subnets divide that range. The convention that makes the design readable: carve the range into /24 subnets, and reserve the first few addresses of each for the network itself, the router and the DNS resolver. Those reservations are why a subnet of 10.0.1.0/24 has usable addresses from 10.0.1.10 onwards.</p><pre><code>vpc   10.0.0.0/16
+subnet-a  10.0.1.0/24   public
+subnet-b  10.0.2.0/24   private
+
+reserved in every subnet:
+  .0        the network
+  .1        the router
+  .2        the DNS resolver
+  .255      the broadcast address</code></pre></section><section><h2>The route table is the part that is actually the design</h2><p>A route table is a list of destinations and where to send them. The route that makes a subnet public is the default route to the internet gateway. Without it, the instances in the subnet have no way out, however the gateway is configured. A subnet is public or private because of its route table, not because of any setting named &quot;public&quot;.</p><pre><code>0.0.0.0/0        -&gt; igw-xxxx     the default route
+
+// this makes the subnet public
+// remove it and the subnet is private, whatever else is true</code></pre></section><section><h2>Launching the instance</h2><p>The instance needs an AMI, an instance type, a key pair and a security group. The key pair is what lets you in: it holds the private key, and the public key goes on the instance. The security group is the list of what may reach it, and until it allows port 22 nothing can connect at all — not even with the right key.</p><pre><code>aws ec2 run-instances \
+  --image-id ami-xxxx \
+  --instance-type t3.micro \
+  --subnet-id subnet-a \
+  --key-name my-key \
+  --security-group-ids sg-xxxx</code></pre></section><section><h2>Reaching it</h2><p>Three things have to be true at once: the instance has a public address, the security group allows SSH from your address, and the route table sends the reply back out. When a connection hangs rather than being refused, the usual cause is a security group that allows the port from nowhere, because a dropped packet and a closed port look the same from the outside.</p><pre><code>ssh -i my-key.pem ec2-user@54.32.1.10
+
+# check all three:
+aws ec2 describe-instances --instance-ids i-xxxx \
+  --query &quot;Reservations[].Instances[].PublicIpAddress&quot;
+
+aws ec2 describe-security-groups --group-ids sg-xxxx \
+  --query &quot;SecurityGroups[].IpPermissions&quot;</code></pre></section><section><h2>Check your understanding</h2><p>Build a VPC with a public subnet and an internet gateway, launch an instance into it, and say which three things must be true for SSH to work.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=awsnet-001-launch-an-ec2-instance-in-a-vpc">Launch an EC2 instance inside a VPC</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloud-xgboost.html">Previous chapter</a><a href="cloud-public-and-private-subnets.html">Next chapter</a></nav></main></body></html>

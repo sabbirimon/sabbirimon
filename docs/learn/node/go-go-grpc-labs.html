@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Go · Go gRPC Labs · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Node.js Lab</a></p><h1>Go · Go gRPC Labs</h1><p>Define a service contract and call it over gRPC.</p><section><h2>The contract</h2><p>A gRPC service is defined in a protobuf file, which is compiled into Go code. The file names the messages with their fields and the service with its methods, and the field numbers are the wire format, so they can never be reused once published.</p><pre><code>syntax = &quot;proto3&quot;;
+package tracks;
+
+message Track {
+  string id = 1;
+  string name = 2;
+  int32 lesson_count = 3;
+}
+
+message GetTrackRequest {
+  string id = 1;
+}
+
+service TrackService {
+  rpc GetTrack(GetTrackRequest) returns (Track);
+}</code></pre></section><section><h2>The generated code</h2><p>The protobuf compiler generates the message types with the marshalling code and the client and server stubs. The generated files are committed, and the compiler is run with a make target so the code and the contract never drift apart.</p><pre><code>protoc --go_out=. --go-grpc_out=. proto/tracks.proto
+
+// the generated server interface:
+type TrackServiceServer interface {
+	GetTrack(context.Context, *GetTrackRequest) (*Track, error)
+	mustEmbedUnimplementedTrackServiceServer()
+}</code></pre></section><section><h2>The unary call</h2><p>A unary call is one request and one response, and it is the simplest shape. The server implements the interface, the client calls the method and gets a reply. The context carries the deadline and the cancellation all the way down.</p><pre><code>func (s *server) GetTrack(ctx context.Context, req *pb.GetTrackRequest) (*pb.Track, error) {
+	if req.GetId() == &quot;&quot; {
+		return nil, status.Error(codes.InvalidArgument, &quot;id is required&quot;)
+	}
+	return &amp;pb.Track{Id: req.GetId(), Name: &quot;SQL&quot;}, nil
+}
+
+// the client:
+conn, err := grpc.NewClient(addr, grpc.WithTransportCredentials(insecure.NewCredentials()))
+client := pb.NewTrackServiceClient(conn)
+track, err := client.GetTrack(ctx, &amp;pb.GetTrackRequest{Id: &quot;1&quot;})</code></pre></section><section><h2>The streams</h2><p>A server stream is one request and many responses, a client stream is many requests and one response, and a bidirectional stream is both. A stream handler reads from the request stream in a loop and writes to the response stream, and it has to watch the context so it stops when the caller goes away.</p><pre><code>func (s *server) ListTracks(req *pb.ListRequest, stream pb.TrackService_ListTracksServer) error {
+	for _, t := range s.tracks {
+		if err := stream.Send(&amp;pb.Track{Id: t.ID, Name: t.Name}); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// the client walks the stream:
+stream, err := client.ListTracks(ctx, &amp;pb.ListRequest{})
+for {
+	track, err := stream.Recv()
+	if err == io.EOF {
+		break
+	}
+	if err != nil {
+		return err
+	}
+	// ...
+}</code></pre></section><section><h2>The deadlines and the errors</h2><p>A gRPC call should always have a deadline, otherwise a stuck server holds the call open forever. The status code carries the kind of failure: `InvalidArgument`, `NotFound`, `AlreadyExists`, `PermissionDenied`, `Unavailable`. The client decides what to retry and the server decides what to report.</p><pre><code>ctx, cancel := context.WithTimeout(parent, 3*time.Second)
+defer cancel()
+
+track, err := client.GetTrack(ctx, req)
+if status.Code(err) == codes.NotFound {
+	return nil, errNotFound
+}
+if status.Code(err) == codes.Unavailable {
+	// safe to retry
+}</code></pre></section><section><h2>The interceptors and the security</h2><p>An interceptor is the gRPC equivalent of a middleware, and there is one for unary calls and one for streams. TLS secures the connection, and the metadata carries the authentication token. The gRPC gateway maps the same service onto REST, so the contract can be exposed both ways.</p><pre><code>func authInterceptor(ctx context.Context, method string, req, reply any,
+	cc *grpc.ClientConn, invoker grpc.UnaryInvoker,
+	opts ...grpc.CallOption) error {
+	token := metadata.FromOutgoingContext(ctx).Get(&quot;authorization&quot;)[0]
+	if token == &quot;&quot; {
+		return status.Error(codes.Unauthenticated, &quot;no token&quot;)
+	}
+	return invoker(ctx, method, req, reply, cc, opts...)
+}
+
+// REST over the same service:
+runtime.NewServeMux(runtime.WithMarshalerOption(runtime.MIMEWildcard, &amp;runtime.JSONPb{}))</code></pre></section><section><h2>Check your understanding</h2><p>Define a service in a protobuf file, say the difference between a unary call and a stream, and explain what a deadline is for.</p></section><section><h2>Practice</h2><ul><li><a href="../../node.html?exercise=go-071-the-foundation-protobuf-unary-rpc">The gRPC foundation: Protobuf unary RPC</a></li><li><a href="../../node.html?exercise=go-072-flowing-data-mastering-grpc-streams">Flowing data mastering grpc streams</a></li><li><a href="../../node.html?exercise=go-073-resilience-context-deadlines-error-handl">Resilience context deadlines error handl</a></li><li><a href="../../node.html?exercise=go-074-middleware-unary-stream-interceptors">Middleware unary stream interceptors</a></li><li><a href="../../node.html?exercise=go-075-securing-the-wire-tls-metadata-authentic">Securing the wire TLS metadata authentication</a></li><li><a href="../../node.html?exercise=go-076-the-bridge-grpc-gateway-rest-over-grpc">The gRPC bridge: gRPC-Gateway, REST over gRPC</a></li></ul></section><nav aria-label="Chapter navigation"><a href="go-framework-labs.html">Previous chapter</a><a href="go-vm-launchpad.html">Next chapter</a></nav></main></body></html>

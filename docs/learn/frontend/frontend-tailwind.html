@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Frontend · Tailwind · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Frontend Lab</a></p><h1>Frontend · Tailwind</h1><p>Style a page by composing utility classes.</p><section><h2>Utilities instead of classes</h2><p>Tailwind gives you thousands of single-purpose classes: `flex`, `p-4`, `text-lg`, `bg-white`, `rounded-xl`. You put them in the markup and the result is a styled element. The idea is that the class names describe exactly what is done, so there is no naming to invent and no stylesheet to keep in step.</p><pre><code>&lt;div class=&quot;flex items-center justify-between rounded-lg border border-slate-200 bg-white p-6 shadow-sm&quot;&gt;
+  &lt;h2 class=&quot;text-lg font-semibold text-slate-900&quot;&gt;Tracks&lt;/h2&gt;
+  &lt;a class=&quot;rounded-md bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-500&quot;&gt;
+    Browse
+  &lt;/a&gt;
+&lt;/div&gt;</code></pre></section><section><h2>The spacing and the type scale</h2><p>The spacing scale is rem based and the numbers go 0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16 and up. The number is multiplied by 0.25 rem, so `p-4` is one rem and `gap-2` is half a rem. The type scale runs from `text-xs` to `text-9xl` and the font weights from `font-light` to `font-black`.</p><pre><code>p-4      padding: 1rem
+p-1      padding: 0.25rem
+gap-2     gap: 0.5rem
+mt-8     margin-top: 2rem
+
+text-xs text-sm text-base text-lg text-xl text-2xl
+font-light font-normal font-medium font-semibold font-bold</code></pre></section><section><h2>The states and the modifiers</h2><p>A class can be conditional with a prefix: `hover:`, `focus:`, `active:`, `disabled:`, `first:`, `last:` and `dark:`. The prefix goes at the front and the class follows, so `hover:bg-slate-100` is the background on hover. The `group` and `peer` classes let a child respond to the state of a parent or a sibling.</p><pre><code>&lt;button class=&quot;bg-indigo-600 text-white hover:bg-indigo-500 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-600 active:bg-indigo-700&quot;&gt;
+  Save
+&lt;/button&gt;
+
+&lt;div class=&quot;group&quot;&gt;
+  &lt;span class=&quot;group-hover:text-indigo-600&quot;&gt;Hover me&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;input class=&quot;peer&quot; /&gt;
+&lt;p class=&quot;peer-focus:text-indigo-600&quot;&gt;The input is focused&lt;/p&gt;</code></pre></section><section><h2>Flexbox and grid in Tailwind</h2><p>The layout utilities are the framework names for the CSS display properties. `flex` and `inline-flex` set the display, `grid` sets the grid, `justify-between` and `items-center` are the flexbox alignment properties, and `grid-cols-3` sets the number of columns in a grid.</p><pre><code>&lt;div class=&quot;flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between&quot;&gt;
+  &lt;h1 class=&quot;text-2xl&quot;&gt;Course&lt;/h1&gt;
+  &lt;nav class=&quot;flex gap-4&quot;&gt;...&lt;/nav&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3&quot;&gt;
+  &lt;Card /&gt; &lt;Card /&gt; &lt;Card /&gt;
+&lt;/div&gt;</code></pre></section><section><h2>The dark mode and the theme</h2><p>Tailwind 4 uses the `dark:` variant, which follows the operating system by default and can be forced onto an element with the `dark` class. The design tokens are CSS custom properties, so a theme is a set of variables and the utilities read from them.</p><pre><code>&lt;html class=&quot;dark&quot;&gt;
+
+&lt;div class=&quot;bg-white text-slate-900 dark:bg-slate-900 dark:text-slate-100&quot;&gt;
+  Content
+&lt;/div&gt;
+
+/* the tokens are CSS variables */
+:root { --color-indigo-600: oklch(0.51 0.22 277); }</code></pre></section><section><h2>Repeating and the components layer</h2><p>A long list of utilities in the markup is where Tailwind stops being pleasant. The answer is to extract a component with the `@apply` directive, which writes a set of utilities into a class of your own, or to use a component layer with a small JavaScript file that assembles the utilities.</p><pre><code>@layer components {
+  .btn {
+    @apply inline-flex items-center rounded-md px-3 py-2 text-sm font-medium;
+  }
+  .btn-primary {
+    @apply bg-indigo-600 text-white hover:bg-indigo-500;
+  }
+}
+
+&lt;button class=&quot;btn btn-primary&quot;&gt;Save&lt;/button&gt;</code></pre></section><section><h2>Check your understanding</h2><p>Write a row of elements that stack on a phone and sit in a line on a laptop, and say what the group and peer classes are for.</p></section><section><h2>Practice</h2><ul><li><a href="../../frontend.html?exercise=frontend-06-tailwind-utility">Style with a Tailwind class</a></li><li><a href="../../frontend.html?exercise=frontend-07-tailwind-spacing">Set the spacing</a></li><li><a href="../../frontend.html?exercise=frontend-08-tailwind-responsive">Style for a wider screen</a></li></ul></section><nav aria-label="Chapter navigation"><a href="frontend-bootstrap.html">Previous chapter</a><a href="frontend-jquery.html">Next chapter</a></nav></main></body></html>

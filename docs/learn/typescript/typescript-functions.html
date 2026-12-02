@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TypeScript · Functions · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">TypeScript Lab</a></p><h1>TypeScript · Functions</h1><p>Type the parameters, the return and the optional parts of a function.</p><section><h2>Every parameter needs a type or an inference</h2><p>A parameter with no type and no inferable source becomes an implicit any, which strict mode rejects. Annotate the parameters that the caller controls and let the return type be inferred when it is obvious. When the return is not obvious, say it, because the return type is the part other code depends on.</p><pre><code>function greet(name: string): string {
+  return `Hello ${name}`;
+}
+
+function double(n: number): number { return n * 2; }
+
+// error under noImplicitAny:
+function broken(x) { return x; }</code></pre></section><section><h2>Optional parameters and defaults</h2><p>A parameter with a `?` may be left out, and it becomes `T | undefined` inside the function. A parameter with a default is also optional at the call, but the type inside the function is `T`, because the default has already filled it in. Optional parameters must come last.</p><pre><code>function connect(host: string, port: number = 5432, ssl?: boolean): string {
+  return `${host}:${port}${ssl ? &quot; (ssl)&quot; : &quot;&quot;}`;
+}
+
+connect(&quot;db.local&quot;);              // port is 5432
+connect(&quot;db.local&quot;, 3306, true);</code></pre></section><section><h2>Rest parameters and the tuple it produces</h2><p>A rest parameter collects the remaining arguments into an array. Its type is an array, but the elements keep the type you gave. Destructuring in the parameter list lets you pull named values out and still collect the rest.</p><pre><code>function sum(...values: number[]): number {
+  return values.reduce((total, n) =&gt; total + n, 0);
+}
+
+sum(1, 2, 3);   // 6
+
+function log(level: string, ...messages: string[]) {
+  messages.forEach(m =&gt; console.log(`[${level}] ${m}`));
+}</code></pre></section><section><h2>Union parameters and how to use them</h2><p>A parameter that accepts several types is a union, and inside the function the compiler treats it as that union, so you have to narrow it before you can use it. A union of function types is a good way to model &quot;one of these callbacks&quot;, and narrowing picks the right one.</p><pre><code>function format(value: string | number): string {
+  return typeof value === &quot;string&quot; ? value.trim() : value.toFixed(2);
+}
+
+type Success = (data: string) =&gt; void;
+type Failure = (error: Error) =&gt; void;
+
+function done(onOk: Success | Failure) {
+  if (onOk.length === 1) onOk(&quot;saved&quot;);
+  else onOk(new Error(&quot;nope&quot;));
+}</code></pre></section><section><h2>Function types and callbacks</h2><p>A function type is written with parentheses around the parameters. Naming the parameters in the type is optional but good practice, because it gives the arguments names in the editor. A callback type is a function type used as a parameter.</p><pre><code>type Compare = (a: number, b: number) =&gt; number;
+
+const byScore: Compare = (a, b) =&gt; b - a;
+
+function retry(times: number, work: (attempt: number) =&gt; void) {
+  for (let i = 1; i &lt;= times; i++) work(i);
+}</code></pre></section><section><h2>Overloads and the async return</h2><p>When a function can return different shapes depending on the input, you declare overload signatures and then the implementation. The implementation signature is not visible to callers. An async function returns a `Promise`, so its return type is `Promise&lt;T&gt;` and awaiting it gives `T`.</p><pre><code>function parse(value: string): string[];
+function parse(value: string, sep: string): string[];
+function parse(value: string, sep = &quot;,&quot;): string[] {
+  return value.split(sep);
+}
+
+async function load(url: string): Promise&lt;string&gt; {
+  const res = await fetch(url);
+  return res.text();
+}</code></pre></section><section><h2>Check your understanding</h2><p>Write a function with an optional parameter, a rest parameter and a union parameter, and say how you narrow the union inside it.</p></section><section><h2>Practice</h2><ul><li><a href="../../typescript.html?exercise=ts-21-function-typing">Function typing</a></li><li><a href="../../typescript.html?exercise=ts-22-optional-parameter">Optional parameter</a></li><li><a href="../../typescript.html?exercise=ts-23-rest-parameter">REST parameter</a></li><li><a href="../../typescript.html?exercise=ts-24-overloaded-signatures">Write an overload</a></li></ul></section><nav aria-label="Chapter navigation"><a href="typescript-generics.html">Previous chapter</a><a href="typescript-classes.html">Next chapter</a></nav></main></body></html>

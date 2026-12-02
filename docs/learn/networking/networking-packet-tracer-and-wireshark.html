@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Networking · Packet Tracer and Wireshark · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Networking Lab</a></p><h1>Networking · Packet Tracer and Wireshark</h1><p>Build the network in a simulator, then look at the real packets on the wire.</p><section><h2>What Packet Tracer is for</h2><p>Packet Tracer is a simulator, so it is where you practise the configuration part of the course. Nothing you do in it can break a real network, which is exactly why you should break it on purpose: shut a link, remove a route, misconfigure a trunk, then find the fault.</p><pre><code>Things worth breaking on purpose:
+  no shutdown missing        the link stays down
+  wrong subnet mask          hosts cannot reach each other
+  access port on a trunk     the VLAN cannot leave the switch
+  missing default route      the subnet works, the internet does not</code></pre></section><section><h2>The first build</h2><p>A PC, a switch and a router is enough to learn the interface. Place them, cable them with the lightning-bolt tool, and then configure the router. A link turns green when both ends are up and the addressing is right.</p><pre><code>Router&gt; enable
+Router# conf t
+Router(config)# hostname R1
+Router(config)# interface g0/0
+Router(config-if)# ip address 192.0.2.1 255.255.255.224
+Router(config-if)# no shutdown
+Router(config)# interface g0/1
+Router(config-if)# ip address 198.51.100.1 255.255.255.252
+Router(config-if)# no shutdown
+Router(config)# ip route 0.0.0.0 0.0.0.0 198.51.100.2</code></pre></section><section><h2>When the interface is down</h2><p>The most common reason a link is dead in Packet Tracer is that someone did not type no shutdown. An interface you have configured is still administratively down until you say otherwise, and the console says so in plain words.</p><pre><code>Router# show ip interface brief
+Gi0/0    192.0.2.1    YES manual  up    up
+Gi0/1    unassigned   YES unset   down  down</code></pre></section><section><h2>What Wireshark is for</h2><p>Wireshark records the traffic on an interface and decodes it. Packet Tracer shows you what you configured; Wireshark shows you what actually happened. Where the two disagree, the real network is the one that counts.</p><pre><code>Capture filters narrow what is recorded:
+  host 192.0.2.10      traffic to or from one host
+  tcp                   TCP only
+  arp or icmp          address resolution or ping
+
+Display filters narrow what is shown afterwards:
+  ip.addr == 192.0.2.10
+  tcp.port == 443
+  dns</code></pre></section><section><h2>Read a packet in three panes</h2><p>The top pane lists the packets. The middle pane shows the decoded fields for the one you selected. The bottom pane shows the actual bytes, and clicking a byte highlights the field it belongs to. Read from the top down: the frame, then the IP header, then the transport header, then the payload.</p><pre><code>Frame 12  74 bytes on wire
+Ethernet II  src 00:1a:2b:3c:4d:5e  dst 00:9f:8e:7d:6c:5b
+Internet Protocol Version 4  src 192.0.2.10  dst 203.0.113.5
+Transmission Control Protocol  src 51000  dst 443</code></pre></section><section><h2>Follow a conversation</h2><p>A conversation is every packet between two addresses. Right-click a packet and choose Follow TCP Stream to see the conversation as plain text, which is how you read an HTTP request and its response without decoding fields by hand.</p><pre><code>Follow TCP Stream on a web request gives:
+  GET /index.html HTTP/1.1
+  Host: 203.0.113.5
+  ...
+  HTTP/1.1 200 OK
+  Content-Type: text/html</code></pre></section><section><h2>Read a DNS lookup</h2><p>A DNS query is a small packet asking for a name; the answer is a bigger packet giving an address. The transaction ID matches the two, so you can pair them. A NXDOMAIN answer means the name does not exist, which is a different fault from no answer at all.</p><pre><code>Standard query A example.com
+  Transaction ID 0x4a2c
+Standard query response A example.com
+  Transaction ID 0x4a2c
+  Answer: 93.184.216.34</code></pre></section><section><h2>Capture a handshake</h2><p>A TCP connection starts with SYN, answers SYN-ACK and finishes with ACK. Filter for the handshake and you can see a port already in use, a firewall dropping the request, or a path that does not return.</p><pre><code>tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0   the first packet
+tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 1   the answer
+tcp.flags.reset == 1                     the port is closed</code></pre></section><section><h2>Take the capture to the server</h2><p>When the client says it works and the server says it does not, the capture has to come from the server side. Filter on the server address, look for the request arriving, and then see whether the reply leaves. That single step separates a network fault from an application fault.</p><pre><code>On the server:  ip.addr == 203.0.113.5
+
+If the request arrives and no reply leaves  -&gt;  the server is at fault
+If no request arrives at all                -&gt;  the network is at fault</code></pre></section><section><h2>Check your understanding</h2><p>Name the two tools, say what each one shows that the other cannot, and describe how you would use a display filter to find every packet to one host.</p></section><section><h2>Practice</h2><ul><li><a href="../../networking.html?exercise=ccna-tools-01-capture-filter">CCNA: Packet Tracer and Wireshark — Capture filter</a></li><li><a href="../../networking.html?exercise=ccna-tools-02-display-filter">CCNA: Packet Tracer and Wireshark — Display filter</a></li><li><a href="../../networking.html?exercise=ccna-tools-03-tcp-port-filter">CCNA: Packet Tracer and Wireshark — TCP port filter</a></li><li><a href="../../networking.html?exercise=ccna-tools-04-tcp-handshake">CCNA: Packet Tracer and Wireshark — TCP handshake</a></li><li><a href="../../networking.html?exercise=ccna-tools-05-dns-transaction">CCNA: Packet Tracer and Wireshark — DNS transaction</a></li><li><a href="../../networking.html?exercise=ccna-tools-06-nxdomain">CCNA: Packet Tracer and Wireshark — NXDOMAIN</a></li><li><a href="../../networking.html?exercise=ccna-tools-07-packet-tracer-interface">CCNA: Packet Tracer and Wireshark — Packet Tracer interface</a></li><li><a href="../../networking.html?exercise=ccna-tools-08-three-panes">CCNA: Packet Tracer and Wireshark — Three panes</a></li><li><a href="../../networking.html?exercise=ccna-tools-09-follow-stream">CCNA: Packet Tracer and Wireshark — Follow stream</a></li><li><a href="../../networking.html?exercise=ccna-tools-10-server-side-capture">CCNA: Packet Tracer and Wireshark — Server side capture</a></li></ul></section><nav aria-label="Chapter navigation"><a href="networking-ipv6.html">Previous chapter</a><a href="networking-containerlab.html">Next chapter</a></nav></main></body></html>

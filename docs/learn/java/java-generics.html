@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java · Generics · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Java &amp; Kotlin Lab</a></p><h1>Java · Generics</h1><p>Write a method that works for any type, without losing the type.</p><section><h2>A type parameter</h2><p>A generic method declares a type parameter with a letter before the return type. Inside the method, `T` stands for whatever type the caller chose, and the compiler substitutes it.</p><pre><code>public static &lt;T&gt; T firstOf(List&lt;T&gt; items) {
+    if (items.isEmpty()) {
+        return null;
+    }
+    return items.get(0);
+}
+
+String name = firstOf(List.of(&quot;Ada&quot;, &quot;Grace&quot;));   // T is String
+Integer n = firstOf(List.of(1, 2, 3));              // T is Integer</code></pre></section><section><h2>Bounded type parameters</h2><p>A bound says what the type parameter must be able to do. `T extends Comparable&lt;T&gt;` means T has to be comparable with itself, which is what sorting needs.</p><pre><code>public static &lt;T extends Comparable&lt;T&gt;&gt; T largest(List&lt;T&gt; items) {
+    T best = items.get(0);
+    for (T item : items) {
+        if (item.compareTo(best) &gt; 0) {
+            best = item;
+        }
+    }
+    return best;
+}
+
+System.out.println(largest(List.of(3, 9, 4)));   // 9
+System.out.println(largest(List.of(&quot;a&quot;, &quot;z&quot;, &quot;m&quot;)));  // z</code></pre></section><section><h2>Wildcards</h2><p>A wildcard says a type is acceptable without saying exactly which. `? extends Number` accepts a list of numbers or of any subtype, and `? super Integer` accepts a list of integers or of any supertype.</p><pre><code>public static double total(List&lt;? extends Number&gt; items) {
+    double sum = 0;
+    for (Number item : items) {
+        sum += item.doubleValue();
+    }
+    return sum;
+}
+
+System.out.println(total(List.of(1, 2, 3)));        // 6.0
+System.out.println(total(List.of(1.5, 2.5)));      // 4.0
+
+public static void addInteger(List&lt;? super Integer&gt; target) {
+    target.add(42);
+}</code></pre></section><section><h2>Type erasure</h2><p>The type information in a generic is checked at compile time and then removed, so a `List&lt;String&gt;` and a `List&lt;Integer&gt;` are the same class at runtime. That is why you cannot ask a generic object what its type is.</p><pre><code>List&lt;String&gt; names = new ArrayList&lt;&gt;();
+List&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();
+
+System.out.println(names.getClass() == numbers.getClass());   // true
+// names instanceof List&lt;String&gt;   // does not compile</code></pre></section><section><h2>Check your understanding</h2><p>Write a generic method that takes a list and returns one element, add a bound to it, and say what a wildcard does.</p></section><section><h2>Practice</h2><ul><li><a href="../../java.html?exercise=java-32-generics">Write a generic method</a></li><li><a href="../../java.html?exercise=java-33-wildcards">Use a wildcard</a></li></ul></section><nav aria-label="Chapter navigation"><a href="java-files.html">Previous chapter</a><a href="kotlin-basics.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Django · URLs · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Django Lab</a></p><h1>Django · URLs</h1><p>Map a URL to a view and build URLs back again.</p><section><h2>The root URL list</h2><p>The project's `urls.py` holds the top level list and includes the lists of the apps. A URL pattern has a route, a view, and a name. The name is what matters, because it is what lets you build the URL without knowing the route.</p><pre><code># mysite/urls.py
+from django.urls import path, include
+from django.contrib import admin
+
+urlpatterns = [
+    path(&quot;admin/&quot;, admin.site.urls),
+    path(&quot;shop/&quot;, include(&quot;shop.urls&quot;)),
+    path(&quot;&quot;, include(&quot;blog.urls&quot;)),
+]</code></pre></section><section><h2>The path converters</h2><p>A converter says what kind of value a part of the route holds. `str` matches any text without a slash, `int` matches the digits, `slug` matches letters, digits, hyphens and underscores, `uuid` matches a UUID, and `path` matches anything including slashes.</p><pre><code>urlpatterns = [
+    path(&quot;&quot;, views.list_products, name=&quot;product_list&quot;),
+    path(&quot;&lt;int:pk&gt;/&quot;, views.detail, name=&quot;product_detail&quot;),
+    path(&quot;&lt;slug:slug&gt;/&quot;, views.by_slug, name=&quot;product_by_slug&quot;),
+    path(&quot;&lt;uuid:id&gt;/&quot;, views.detail, name=&quot;product_by_uuid&quot;),
+    path(&quot;docs/&lt;path:rest&gt;&quot;, views.docs, name=&quot;docs&quot;),
+]</code></pre></section><section><h2>Reverse</h2><p>`reverse` turns a name and its arguments back into a URL, and `redirect` accepts the same pair. This is the right way to build a link, because a change to the route is then picked up everywhere at once. Hard-coding a path is how a site ends up with broken links.</p><pre><code>from django.urls import reverse, redirect
+
+url = reverse(&quot;shop:product_detail&quot;, args=[product.pk])
+url = reverse(&quot;shop:product_by_slug&quot;, kwargs={&quot;slug&quot;: &quot;cotton-shirt&quot;})
+
+return redirect(&quot;shop:product_list&quot;)</code></pre></section><section><h2>The app namespace</h2><p>An included app can have its own namespace, which is written as `app_name = &quot;shop&quot;` in the app's `urls.py`. The name then becomes `shop:product_list`, which stops two apps having a route with the same name.</p><pre><code># shop/urls.py
+app_name = &quot;shop&quot;
+
+urlpatterns = [
+    path(&quot;&quot;, views.list_products, name=&quot;product_list&quot;),
+]
+
+# then:
+reverse(&quot;shop:product_list&quot;)
+{% url 'shop:product_list' %}</code></pre></section><section><h2>Arguments in the URL</h2><p>A view that takes extra arguments names them in the pattern. The order in the route does not have to match the order in the view, because the view is called with keyword arguments. A default in the pattern makes an optional part of the route.</p><pre><code>path(&quot;&lt;int:year&gt;/&lt;int:month&gt;/&quot;, views.archive, name=&quot;archive&quot;),
+path(&quot;page/&lt;int:page&gt;/&quot;, views.paged, name=&quot;paged&quot;),
+
+def archive(request, month, year):
+    return render(request, &quot;shop/archive.html&quot;, {&quot;month&quot;: month, &quot;year&quot;: year})
+
+def paged(request, page=1):
+    ...</code></pre></section><section><h2>Where the URL is chosen</h2><p>The URL pattern decides which view runs, and the view decides what it renders. Keeping the two apart means one view can be reached at more than one URL and one URL can be handled by a different view later without touching the other. This is the same separation as a view and a template.</p><pre><code># urls.py  -&gt;  which view
+path(&quot;sale/&quot;, views.sale, name=&quot;sale&quot;)
+
+# views.py  -&gt;  what it shows
+def sale(request):
+    products = Product.objects.filter(on_sale=True)
+    return render(request, &quot;shop/product_list.html&quot;, {&quot;products&quot;: products})
+
+# one view, two URLs:
+path(&quot;old-shop/&quot;, views.product_list, name=&quot;old_list&quot;)</code></pre></section><section><h2>Check your understanding</h2><p>Write a URL pattern with a converter and a name, and say why you build links with reverse instead of writing the path.</p></section><section><h2>Practice</h2><ul><li><a href="../../django.html?exercise=django-31-map-a-url">Map a URL</a></li></ul></section><nav aria-label="Chapter navigation"><a href="django-templates.html">Previous chapter</a><a href="django-forms.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloudflare · Zero Trust · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cloudflare Lab</a></p><h1>Cloudflare · Zero Trust</h1><p>Put an identity check and a private connection in front of the services.</p><section><h2>What the suite is</h2><p>Cloudflare One is the SASE platform: one control plane for the network and the security, with the authorisation decided by who the user is and what the device looks like rather than by where the packet came from. Access is the identity-aware proxy. The Secure Web Gateway filters DNS, network and HTTP traffic. The One Client is WARP, which routes device traffic privately. Browser Isolation runs the risky browsing in the cloud.</p><pre><code>Access            identity-aware proxy, app access
+Secure Web Gateway  DNS, network and HTTP filtering
+One Client (WARP) private routing for devices
+Browser Isolation   risky browsing runs in the cloud
+Tunnel             outbound-only connections to your origin
+CASB               SaaS and cloud data
+Devices            posture management
+
+# The model: assume the attacker is already inside.</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DRT5lXJvpjqQ">How Cloudflare secures remote workforces with Zero Trust</a></p></section><section><h2>The Gateway policy types</h2><p>A DNS policy inspects every query and blocks a matching domain before it is even resolved, which is fast and broad. A network policy works at the packet layer on the address, the port, the protocol and the SNI, which is what you want for SSH or RDP. An HTTP policy decrypts the traffic and looks at the URLs, the headers and the files, and it needs the Cloudflare root certificate on the devices.</p><pre><code>1  DNS policy     the domain is blocked before resolution
+2  Network policy TCP, UDP and GRE at the packet layer
+3  HTTP policy    layer 7, decrypted, files scanned
+
+# The HTTP policies need the Cloudflare root
+# certificate installed on the devices.</code></pre></section><section><h2>The on-ramps</h2><p>The One Client is the broadest on-ramp because it enforces all three policy types. The DNS resolver configuration is the easiest and covers unmanaged devices, but only the DNS policies. A PAC file covers the browser traffic only. An IPsec or GRE tunnel covers an office or a data centre and supports all three.</p><pre><code>One Client          all three policy types
+DNS resolver config  easiest, DNS policies only
+PAC file            browser traffic only
+IPsec or GRE        offices, all three types</code></pre></section><section><h2>The Access application model</h2><p>A self-hosted application with a public hostname is reached over the internet and the user authenticates with Access. A self-hosted application on a private network has no public DNS record at all, and the traffic has to come through Gateway. A SaaS application is connected to the single sign-on of the vendor. An Access policy is the authorisation layer that sits on top of any of them.</p><pre><code>Self-hosted, public hostname   public DNS, Access login
+Self-hosted, private network    no public DNS, via Gateway
+SaaS application                connected to the vendor SSO
+MCP server                      now a supported web app type</code></pre></section><section><h2>Service tokens</h2><p>A service token is a credential for a machine rather than a person, so a pipeline can reach a protected application without a browser. The secret is shown once and never again. The policy that allows it has to have the action set to Service Auth, otherwise Access asks for an identity provider login that a machine cannot do. Tag matching is exact and case sensitive.</p><pre><code>curl &quot;https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/access/service_tokens&quot; \
+  --request POST \
+  --header &quot;Authorization: Bearer $TOKEN&quot; \
+  --json '{&quot;name&quot;:&quot;CI/CD token&quot;,&quot;duration&quot;:&quot;8760h&quot;}'
+
+# Then two headers on every call:
+CF-Access-Client-Id: &lt;id&gt;
+CF-Access-Client-Secret: &lt;secret&gt;</code></pre></section><section><h2>Tunnels</h2><p>The `cloudflared` daemon makes outbound-only connections to Cloudflare, so the origin needs no public address and the firewall can block everything inbound. A tunnel is a persistent connection with a UUID, and it may have several connectors running at once, each joining the nearest data centre. The routing rules in the config file map a hostname to the service behind it.</p><pre><code># config.yaml
+tunnel: &lt;uuid&gt;
+credentials-file: /etc/cloudflared/&lt;uuid&gt;.json
+ingress:
+  - hostname: app.example.com
+    service: http://localhost:3000
+  - service: http_status:404
+
+# Run it:
+cloudflared tunnel run my-tunnel</code></pre></section><section><h2>One thing the tunnel changes</h2><p>Authenticated Origin Pulls has no effect on a hostname that goes through a tunnel. The origin pull works by Cloudflare presenting a certificate to the origin, and a tunnel has no inbound listener for that to happen against, so the traffic is authenticated with the connector credentials instead. It is an easy setting to leave on and then puzzle over.</p><pre><code>Authenticated Origin Pulls: no effect for Tunnel.
+
+# There is no inbound origin listener to authenticate
+# against. The connector credentials do the job.</code></pre></section><section><h2>Check your understanding</h2><p>Say what a service token is for, the two headers it is sent in, and why a tunnel changes the answer about authenticated origin pulls.</p></section><section><h2>Practice</h2><ul><li><a href="../../cloudflare.html?exercise=cf-91-access-app">Protect an application with Access</a></li><li><a href="../../cloudflare.html?exercise=cf-92-service-token">Use a service token</a></li><li><a href="../../cloudflare.html?exercise=cf-93-service-auth-policy">Authorise the token with a policy</a></li><li><a href="../../cloudflare.html?exercise=cf-94-tunnel">Expose a service with a tunnel</a></li><li><a href="../../cloudflare.html?exercise=cf-95-tunnel-ingress">Route the tunnel</a></li><li><a href="../../cloudflare.html?exercise=cf-96-gateway-dns-policy">Block a domain at the resolver</a></li><li><a href="../../cloudflare.html?exercise=cf-97-warp-policy">Route the devices through WARP</a></li><li><a href="../../cloudflare.html?exercise=cf-98-tunnel-authenticated-pulls">Know when origin pulls do not apply</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloudflare-edge-security.html">Previous chapter</a><a href="cloudflare-shipping-it.html">Next chapter</a></nav></main></body></html>

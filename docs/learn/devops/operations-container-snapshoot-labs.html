@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Operations · Container-snapshoot-labs · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Operations · Container-snapshoot-labs</h1><p>Snapshot a container that has gone wrong, before you replace it.</p><section><h2>Why snapshot</h2><p>A container that is misbehaving holds the evidence: the logs, the files it wrote, the state of the process. If you delete it and replace it, that is gone. A snapshot lets you look at the broken one later.</p><pre><code>kubectl get pods
+kubectl describe pod notes-7d9f8c-abcde
+kubectl logs notes-7d9f8c-abcde --previous   # the container before the crash</code></pre></section><section><h2>Committing the state</h2><p>A container can be committed to an image, which saves its filesystem exactly as it is. The image is then a thing you can start and poke at without disturbing the live pod.</p><pre><code>docker ps -a
+docker commit notes-container notes-debug:latest
+docker run -it --entrypoint sh notes-debug:latest</code></pre></section><section><h2>Copying files out</h2><p>The files a container wrote can be copied out without stopping it. That is usually enough: the log file, the configuration it generated, the dump it made on its way down.</p><pre><code>kubectl cp notes-7d9f8c-abcde:/var/log/app.log ./app.log
+kubectl exec notes-7d9f8c-abcde -- ls -la /var/log</code></pre></section><section><h2>The previous container</h2><p>A pod that restarts keeps the old container around for a while, and its log is still there. `--previous` reads the log of the container that died rather than the one that is running now, which is usually the one you want.</p><pre><code>kubectl logs notes-7d9f8c-abcde --previous
+kubectl logs notes-7d9f8c-abcde --previous --tail=50
+
+# the current one is empty because the new container has not printed yet</code></pre></section><section><h2>Dumping the state of a pod</h2><p>The cluster can write the full state of a pod to a file: the manifests, the logs and the status. It is the thing to attach to a ticket when you need somebody else to look at it.</p><pre><code>kubectl debug -it notes-7d9f8c-abcde --image=busybox --target=notes
+
+kubectl get events -n practice -o wide &gt; events.txt
+kubectl describe pod notes-7d9f8c-abcde &gt; pod-state.txt</code></pre></section><section><h2>Capture the logs first</h2><p>The log of the crashed container disappears when the pod is replaced, so the first thing to do is write both logs and the events to a file. Everything after that can be redone; this cannot.</p><pre><code>kubectl logs notes-7d9f8c-abcde --previous &gt; crash.log
+kubectl logs notes-7d9f8c-abcde &gt; current.log
+kubectl get events -n practice --sort-by=.lastTimestamp &gt; events.txt
+kubectl describe pod notes-7d9f8c-abcde &gt; describe.txt</code></pre></section><section><h2>Copy the filesystem out</h2><p>The container filesystem holds whatever the application wrote — a config file it generated, a half-written upload, a core dump. Copying it out is the only way to see that state once the pod is gone.</p><pre><code>kubectl cp notes-7d9f8c-abcde:/var/log/app/ ./app-logs/
+kubectl cp notes-7d9f8c-abcde:/etc/notes/notes.conf ./notes.conf
+
+# a container that has already exited can still be copied from
+kubectl cp notes-7d9f8c-abcde:/tmp/dump.sql ./dump.sql</code></pre></section><section><h2>A container snapshot</h2><p>A snapshot is a copy of a container's filesystem taken on the node, without going through the container runtime. It is fast and it does not need the container to be running, which is what makes it useful on a pod that is already dead.</p><pre><code># on the node, with the container runtime
+crictl inspecti $(crictl ps -a --name notes | awk '{print $1}')
+
+# the committed snapshot of a container
+crictl inspect &lt;container-id&gt; | head -40</code></pre></section><section><h2>The container filesystem layers</h2><p>A container's filesystem is a writable layer on top of the image layers. The writable layer holds everything that changed while it ran, and that is the part worth keeping when the container misbehaved.</p><pre><code>docker inspect --format=&quot;{{.GraphDriver.Data.UpperDir}}&quot; &lt;container&gt;
+docker diff &lt;container&gt;     # what changed in the writable layer
+
+docker export &lt;container&gt; -o notes.tar
+docker export &lt;container&gt; | tar -t | head -20</code></pre></section><section><h2>The process tree</h2><p>When a container will not start, the reason is usually in how the entrypoint was invoked — an argument that is wrong, or a shell that swallowed it. The process tree of the failed container shows what it actually tried.</p><pre><code>kubectl get pod notes-7d9f8c-abcde -o jsonpath=&quot;{.status.containerStatuses[0].state}&quot;
+#   {&quot;terminated&quot;:{&quot;exitCode&quot;:127,&quot;reason&quot;:&quot;Error&quot;}}
+
+kubectl get pod notes-7d9f8c-abcde -o jsonpath=&quot;{.spec.containers[0].command}&quot;</code></pre></section><section><h2>The image that was running</h2><p>The pod spec records the exact image tag, and the digest is in the pod status. It is worth writing both down, because the tag may have been moved since and the digest is what identifies the bytes that actually ran.</p><pre><code>kubectl get pod notes-7d9f8c-abcde -o jsonpath=&quot;{.spec.containers[0].image}&quot;
+kubectl get pod notes-7d9f8c-abcde -o jsonpath=&quot;{.status.containerStatuses[0].imageID}&quot;
+#   notes:1.4.0
+#   docker-pullable://notes@sha256:9f2b...</code></pre></section><section><h2>The node it ran on</h2><p>A container that crashes only on one node is usually a problem with that node — a full disk, a broken runtime, a kernel update. The node name from the pod spec is the first thing to write down.</p><pre><code>kubectl get pod notes-7d9f8c-abcde -o jsonpath=&quot;{.spec.nodeName}&quot;
+kubectl describe node node-1 | grep -A5 &quot;Conditions&quot;
+kubectl describe node node-1 | grep -A5 &quot;Allocated resources&quot;</code></pre></section><section><h2>Events with timestamps</h2><p>The events are the closest thing to a story of what happened, in order. Saving them sorted by time preserves the sequence, which is the part that matters when the question is &quot;what happened just before it crashed&quot;.</p><pre><code>kubectl get events -n practice \
+  --sort-by=.lastTimestamp \
+  -o custom-columns=TIME:.lastTimestamp,TYPE:.type,REASON:.reason,MESSAGE:.message</code></pre></section><section><h2>A debug container that shares the pod</h2><p>A temporary container in the same pod can see the same volumes and the same process namespace, so it can look at the files the application wrote without touching the running container. It is the least invasive way to investigate.</p><pre><code>kubectl debug -it notes-7d9f8c-abcde --image=nicolaka/netshoot --target=notes
+
+# copy the pod so the original is untouched
+kubectl debug --copy-to notes-debug -it notes-7d9f8c-abcde --image=busybox
+kubectl logs notes-debug</code></pre></section><section><h2>A copy of the whole pod</h2><p>Copying the pod gives you a second one to experiment with, with the same volumes and the same configuration. It is how you reproduce a failure without taking the original down, and it is safe as long as the copy does not write to the same volumes.</p><pre><code>kubectl debug --copy-to notes-debug --image=busybox notes-7d9f8c-abcde
+kubectl get pod notes-debug
+kubectl logs notes-debug
+kubectl delete pod notes-debug</code></pre></section><section><h2>The resource usage at the time</h2><p>A container that was killed at a memory limit shows that in its exit reason, and the metrics show what it was doing before it died. Both together usually explain an OOM kill.</p><pre><code>kubectl describe pod notes-7d9f8c-abcde | grep -A5 &quot;last state&quot;
+#   Reason: OOMKilled
+#   Exit Code: 137
+
+kubectl top pod notes-7d9f8c-abcde
+kubectl top node</code></pre></section><section><h2>Preserving it all</h2><p>The evidence should end up somewhere durable and attached to the ticket. A tarball of the logs, the describe output and the copied files, with the ticket number in the name, survives the cluster being rebuilt.</p><pre><code>mkdir -p evidence/INC-1042
+cp crash.log current.log events.txt describe.txt evidence/INC-1042/
+tar -czf evidence/INC-1042.tar.gz evidence/INC-1042/</code></pre></section><section><h2>Check your understanding</h2><p>Save the state of a broken container before you replace it, and say what the previous log is for.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=criu-001-docker-container-checkpoint-restore">Docker container checkpoint restore</a></li></ul></section><nav aria-label="Chapter navigation"><a href="operations.html">Previous chapter</a><a href="cloud.html">Next chapter</a></nav></main></body></html>

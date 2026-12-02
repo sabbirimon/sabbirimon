@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Electronics · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Systems Lab</a></p><h1>Electronics</h1><p>Predict a voltage divider output from the two resistances and see how sensitive it is.</p><section><h2>Both resistors carry the same current</h2><p>Two resistors in series across a source share one current, because there is nowhere else for the charge to go. Each resistor drops a share of the supply voltage in proportion to its resistance, so the larger resistor drops the larger voltage.</p><p>With a 12 V source and a 1 kΩ resistor on top, the current is 12 V divided by the total resistance. The midpoint voltage is the drop across the lower resistor: 12 multiplied by the lower resistance divided by the sum of the two.</p><p>With a 3 kΩ lower resistor the midpoint sits at 9 V, which is three quarters of the supply. With 1 kΩ below it is 6 V, exactly half.</p><pre><code>Total resistance = R1 + R2
+Current           = V / (R1 + R2)
+V at the midpoint = I x R2 = V x R2 / (R1 + R2)
+
+12 V, R1 = 1 kOhm:
+  R2 = 1 kOhm -&gt; 6.00 V
+  R2 = 3 kOhm -&gt; 9.00 V
+  R2 = 9 kOhm -&gt; 10.80 V</code></pre></section><section><h2>The output is measured against ground, not against the top</h2><p>A multimeter on the midpoint reads the voltage between that point and the ground rail, which is why the divider formula is the one above. Measuring between the top rail and the midpoint gives the drop across the upper resistor instead, and the two readings add up to 12 V.</p><p>The value of the divider is that it scales a signal rather than switching it on and off. If you put 1 V in at the top instead of 12 V, the midpoint becomes 1 V times the same ratio. That is how a sensor output is scaled to a range an ADC can read.</p><pre><code>Upper node to midpoint = drop across R1
+Midpoint to ground    = drop across R2
+R1 drop + R2 drop = 12 V always
+
+A 5 V sensor into the same divider:
+  R2 = 3 kOhm -&gt; 5 x 3/4 = 3.75 V out</code></pre></section><section><h2>Loading changes the reading</h2><p>The formula assumes nothing is connected to the midpoint. As soon as you attach a voltmeter or a load, that load draws current and the reading falls below the unloaded value. A real meter has a finite input resistance, typically 10 megohms, and the error is small but it is not zero.</p><p>The error is worth calculating rather than assuming. With a 1 kΩ and 3 kΩ divider and a 10 MΩ meter, the meter is roughly a thousand times higher than the divider resistance, so the reading is within a fraction of a per cent of ideal. With a divider built from 10 kΩ and 30 kΩ and the same meter, the meter is only about 33 times higher and the error is now around three per cent.</p><pre><code>Loaded value uses R2 in parallel with the meter:
+  R2 || 10 MOhm
+
+1 k / 3 k with a 10 MOhm meter:
+  R2 = 2,999.7 kOhm  -&gt;  8.999 V   (0.01% low)
+10 k / 30 k with a 10 MOhm meter:
+  R2 = 29,910 kOhm    -&gt;  8.974 V   (0.29% low)</code></pre></section><section><h2>Ratio, not size, is the design parameter</h2><p>What matters for scaling is the ratio of the two resistors, and the divider output is that ratio applied to the input. To halve a voltage you need equal resistors; to get three quarters you need the lower one three times the upper one.</p><p>The practical consequence is that the divider draws current from the source all the time, and the power it burns is V² divided by the total resistance. A divider made from very large resistors wastes little power but is easily disturbed by loading; small resistors waste power but are robust. Choosing the total resistance is a trade between the two, and it should be a decision rather than an accident.</p><pre><code>Ratio targets:
+  half     R1 = R2
+  3/4      R2 = 3 x R1
+  9/10     R2 = 9 x R1
+
+Power drawn from the source:
+  P = V^2 / (R1 + R2)
+  12 V across 4 kOhm -&gt; 36 mW</code></pre></section><section><h2>A divider is only a divider if nothing loads it</h2><p>The formula you calculate for a divider assumes the output is measured by something that draws no current. A real voltmeter draws a little, and a circuit connected to the output draws more. Either way the output is pulled away from the value the formula predicts.</p><p>The rule of thumb is that the resistance at the output should be at least ten times the lower resistor, and ideally a hundred times. A 10 kΩ lower resistor with a 10 kΩ load is badly wrong — the output collapses to half. A 100 kΩ lower resistor with the same 10 kΩ load is within about ten per cent, which is usually good enough.</p><pre><code>Supply 12 V, R1 10 kΩ, R2 10 kΩ
+unloaded output      6.00 V
+load 10 kΩ           3.33 V   (44% low)
+load 100 kΩ         5.45 V   (9% low)
+
+Rule of thumb: Rload &gt;= 10 x R2, ideally 100 x.</code></pre></section><section><h2>Thevenin turns any network into one source and one resistor</h2><p>Any linear network of resistors and sources, seen from two terminals, behaves exactly like a single voltage source in series with a single resistance. The source is the open-circuit voltage at the terminals, and the resistance is what you see with the source turned off.</p><p>This is what makes the loading calculation above a one-liner. The divider plus whatever is attached to it is one source and one resistance, so the output under load is the source voltage divided by the total resistance, with the divider's own resistance added in.</p><pre><code>Output under load = Vth x Rload / (Rth + Rload)
+
+Divider R1 10k, R2 10k:
+  Vth = 6 V
+  Rth = 10k || 10k = 5k
+
+load 10k -&gt; 6 x 10 / (5 + 10) = 4.00 V
+(close to the 3.33 V of the direct
+ calculation once the meter is included)</code></pre></section><section><h2>Power is what the resistor has to survive</h2><p>Every resistor dissipates power as heat, and the power is the current through it times the voltage across it. In the divider the two resistors carry the same current, so the larger one dissipates more power even though it drops less voltage. A 12 volt supply across 1 kΩ and 3 kΩ carries 3 milliamps, and the 3 kΩ resistor is burning 27 milliwatts while the 1 kΩ burns 9.</p><p>This is the constraint that decides the component you fit. A quarter-watt resistor is fine at 27 milliwatts. The same network with a 100 ohm lower leg carries 120 milliamps and the upper resistor dissipates nearly two watts, which is more than any quarter-watt part can survive.</p><pre><code>Supply 12 V, R1 1 kΩ, R2 3 kΩ
+  current     12 / 4000 = 3 mA
+  P in R1     3 mA^2 x 1000 =  9 mW
+  P in R2     3 mA^2 x 3000 = 27 mW
+
+Same network with R2 = 100 Ω:
+  current     12 / 1100 = 10.9 mA
+  P in R1     10.9 mA^2 x 1000 = 1.19 W   &lt;- needs a 2 W part</code></pre></section><section><h2>Check your understanding</h2><p>Calculate the midpoint voltage of a divider from the supply and the two resistances, explain what a voltmeter across the lower resistor reads, and say why a high-impedance meter gives a more accurate result on a high-resistance divider.</p></section><section><h2>Practice</h2><ul><li><a href="../../systems.html?exercise=electronics-divider">Probe a resistor divider</a></li><li><a href="../../systems.html?exercise=electronics-power">Check the power a resistor has to survive</a></li><li><a href="../../systems.html?exercise=electronics-thevenin">Collapse a divider into one source and one resistance</a></li></ul></section><nav aria-label="Chapter navigation"><a href="defensive-cybersecurity.html">Previous chapter</a><a href="digital-signals.html">Next chapter</a></nav></main></body></html>

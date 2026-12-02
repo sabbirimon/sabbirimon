@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mobile · Data and the network · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Mobile Lab</a></p><h1>Mobile · Data and the network</h1><p>Get data from a server, store it on the device, and survive a bad connection.</p><section><h2>The request and the response</h2><p>A phone app usually asks a server for data. The request has a method, a URL, headers and sometimes a body, and the answer has a status code, headers and a body. The status code is the first thing to check: 200 is fine, 404 means the resource is not there and 500 means the server broke. Checking it is the reader's job, not the library's.</p><pre><code>// Swift
+let (data, response) = try await URLSession.shared.data(from: url)
+guard let http = response as? HTTPURLResponse,
+      (200..&lt;300).contains(http.statusCode) else {
+  throw URLError(.badServerResponse)
+}</code></pre></section><section><h2>The token and the authorisation header</h2><p>A server that needs to know who is asking takes a token, and the client sends it in the `Authorization` header. The token is obtained once and then kept, and it is what the app does instead of sending the password every time. A token that has expired is a normal condition, and the app has to notice it and get a new one.</p><pre><code>// The request
+let request = URLRequest(url: url)
+request.setValue(&quot;Bearer \(token)&quot;, forHTTPHeaderField: &quot;Authorization&quot;)
+request.setValue(&quot;application/json&quot;, forHTTPHeaderField: &quot;Accept&quot;)</code></pre></section><section><h2>Decoding the answer</h2><p>The body of the answer is usually JSON, and the app turns it into values it can use. The model has to match the JSON exactly: a field that is missing, a number where a string was expected, and a date in a format nobody agreed on all fail. The decoder is strict on purpose, because a wrong value that loads is worse than one that fails.</p><pre><code>struct Note: Decodable {
+  let id: Int
+  let title: String
+  let createdAt: Date
+}
+
+let decoder = JSONDecoder()
+decoder.dateDecodingStrategy = .iso8601
+let notes = try decoder.decode([Note].self, from: data)</code></pre></section><section><h2>Caching, and what to do offline</h2><p>A phone is often on a bad connection, so an app that only reads from the network is an app that does not work on the train. The usual pattern is to keep a copy of the data on the device, show that copy straight away, and refresh it from the server in the background. The reader sees something immediately and gets fresh data when the network allows.</p><pre><code>// The pattern
+final class NotesRepository {
+    func load() async throws -&gt; [Note] {
+        let cached = try cache.read()          // shown straight away
+        Task { try? await refresh(cached) }  // refreshed in the background
+        return cached
+    }
+}</code></pre></section><section><h2>Retrying, and giving up well</h2><p>A network call fails for reasons that pass: a tunnel, a lift, a crowded tower. Retrying a few times with a growing wait between them fixes most of it. What matters more is what the app does when it still fails: it says so plainly, it says what the reader can do, and it does not leave a spinner turning forever.</p><pre><code>func fetchWithRetry(_ attempt: Int = 0) async throws -&gt; Data {
+  do {
+    return try await fetch()
+  } catch {
+    guard attempt &lt; 3 else { throw error }
+    let delay = Double(attempt + 1) * 2
+    try await Task.sleep(for: .seconds(delay))
+    return try await fetchWithRetry(attempt + 1)
+  }
+}</code></pre></section><section><h2>Sending data the other way</h2><p>A phone is a good place to write, so most apps send as well as fetch. A write is a POST, a change is a PUT or a PATCH, and a removal is a DELETE. The body is JSON, and the answer tells you whether it worked. An offline write has to be queued and sent later, which is why the queue is usually part of the repository rather than the screen.</p><pre><code>// Swift
+var request = URLRequest(url: url)
+request.httpMethod = &quot;POST&quot;
+request.httpBody = try JSONEncoder().encode(note)
+request.setValue(&quot;application/json&quot;, forHTTPHeaderField: &quot;Content-Type&quot;)
+
+let (_, response) = try await URLSession.shared.data(for: request)</code></pre></section><section><h2>Check your understanding</h2><p>Write the request that loads a list of notes with a token in the header, checks the status code, and decodes the answer.</p></section><section><h2>Practice</h2><ul><li><a href="../../mobile.html?exercise=mobile-51-network-request-with-token">Send the token and check the answer</a></li><li><a href="../../mobile.html?exercise=mobile-52-retry-with-backoff">Retry a call that failed on a bad connection</a></li></ul></section><nav aria-label="Chapter navigation"><a href="mobile-layout-and-devices.html">Previous chapter</a><a href="mobile-react-native.html">Next chapter</a></nav></main></body></html>

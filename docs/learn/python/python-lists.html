@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python · Lists · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Python &amp; Data Lab</a></p><h1>Python · Lists</h1><p>Hold an ordered list and work with it.</p><section><h2>Making a list</h2><p>A list is written with square brackets and holds values in order. A list is mutable, so it can be changed after it is made, and a list of the same size holds values of different types.</p><pre><code>empty = []
+topics = [&quot;Classes&quot;, &quot;Lists&quot;, &quot;Streams&quot;]
+mixed = [&quot;Classes&quot;, 3, 19.99, True]
+
+print(topics[0])      # Classes
+print(topics[-1])     # Streams
+print(len(topics))    # 3</code></pre></section><section><h2>Slicing a list</h2><p>A list is sliced the same way a string is. The result is a new list, so slicing does not change the original.</p><pre><code>topics = [&quot;Classes&quot;, &quot;Lists&quot;, &quot;Streams&quot;, &quot;Generics&quot;]
+
+print(topics[1:3])     # ['Lists', 'Streams']
+print(topics[:2])      # ['Classes', 'Lists']
+print(topics[::2])     # every second item
+print(topics[::-1])    # reversed</code></pre></section><section><h2>The list methods</h2><p>The methods on a list are how it is changed. `append` adds to the end, `insert` puts an item at a position, `remove` takes one out by value and `pop` takes one out by position and hands it back.</p><pre><code>topics = [&quot;Classes&quot;, &quot;Lists&quot;]
+
+topics.append(&quot;Streams&quot;)
+topics.insert(0, &quot;Basics&quot;)
+topics.remove(&quot;Lists&quot;)
+last = topics.pop()
+
+print(topics)      # ['Basics', 'Classes']
+print(last)        # Streams</code></pre></section><section><h2>Adding to a list</h2><p>There are four ways to grow a list and they are not the same. `append` adds one item, `extend` adds every item of another list, `insert` puts one item at a position and the `+` operator makes a new list.</p><pre><code>a = [1, 2]
+b = [3, 4]
+
+a.append(3)          # a is [1, 2, 3]
+b.extend([5, 6])     # b is [3, 4, 5, 6]
+a.insert(0, 0)      # a is [0, 1, 2, 3]
+c = a + b            # c is a new list, a and b are unchanged</code></pre></section><section><h2>Building a list from something</h2><p>A comprehension builds a list out of a loop in one line. It reads as &quot;for this item, give me this&quot;, and it is the normal way to transform a list.</p><pre><code>scores = [42, 91, 77]
+
+doubled = [score * 2 for score in scores]
+passed = [score for score in scores if score &gt;= 70]
+labels = [&quot;F&quot; if score &lt; 50 else &quot;P&quot; for score in scores]
+
+print(doubled)   # [84, 182, 154]
+print(passed)    # [91, 77]</code></pre></section><section><h2>Check your understanding</h2><p>Make a list, add to it three different ways, slice it and build a new one with a comprehension.</p></section><section><h2>Practice</h2><ul><li><a href="../../python.html?exercise=py-21-list">Lists in Python</a></li><li><a href="../../python.html?exercise=py-22-list-index">List index</a></li><li><a href="../../python.html?exercise=py-23-list-slice">List slice</a></li><li><a href="../../python.html?exercise=py-24-list-methods">List methods</a></li><li><a href="../../python.html?exercise=py-25-list-append">List append</a></li><li><a href="../../python.html?exercise=py-26-list-comprehension">List comprehension</a></li></ul></section><nav aria-label="Chapter navigation"><a href="python-loops.html">Previous chapter</a><a href="python-dictionaries.html">Next chapter</a></nav></main></body></html>

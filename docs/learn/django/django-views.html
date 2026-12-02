@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Django · Views · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Django Lab</a></p><h1>Django · Views</h1><p>Handle a request and produce a response.</p><section><h2>A function view</h2><p>A view is any callable that takes a request and returns a response. The simplest one returns `HttpResponse` with a string. The `render` shortcut builds the response from a template and a context dictionary in one call, which is what most views need.</p><pre><code>from django.shortcuts import render
+from django.http import HttpResponse
+
+def home(request):
+    return HttpResponse(&quot;Hello, IMON&quot;)
+
+def product_list(request):
+    products = Product.objects.all()
+    return render(request, &quot;shop/product_list.html&quot;, {&quot;products&quot;: products})</code></pre></section><section><h2>Class based views</h2><p>A class based view puts the same steps in a fixed order and lets you override one of them. `ListView` fetches the rows and passes them to the template as `object_list`, `DetailView` fetches one by the URL parameter, and `FormView` handles the form.</p><pre><code>from django.views.generic import ListView, DetailView
+
+class ProductListView(ListView):
+    model = Product
+    template_name = &quot;shop/product_list.html&quot;
+    context_object_name = &quot;products&quot;
+    paginate_by = 20
+
+class ProductDetailView(DetailView):
+    model = Product
+    template_name = &quot;shop/product_detail.html&quot;</code></pre></section><section><h2>Getting the URL parameters</h2><p>A named group in the URL arrives in `kwargs`. A view that takes a keyword argument receives it, and a class based view reads it from `self.kwargs` and uses it in `get_queryset` to narrow the rows down.</p><pre><code># urls.py
+path(&quot;&lt;int:pk&gt;/&quot;, views.ProductDetailView.as_view(), name=&quot;product_detail&quot;)
+
+class ProductDetailView(DetailView):
+    model = Product
+
+    def get_queryset(self):
+        return Product.objects.filter(in_stock=True)</code></pre></section><section><h2>Responding</h2><p>A redirect sends the browser to another URL, which is the right answer after a form has been posted, so a refresh does not post it again. `get_object_or_404` raises the not-found page when a row is missing, and `HttpResponseNotAllowed` is what you return for a method the view does not handle.</p><pre><code>from django.shortcuts import redirect, get_object_or_404
+
+def create(request):
+    if request.method != &quot;POST&quot;:
+        return HttpResponseNotAllowed([&quot;POST&quot;])
+    form = ProductForm(request.POST)
+    if form.is_valid():
+        form.save()
+        return redirect(&quot;product_list&quot;)
+    return render(request, &quot;shop/product_form.html&quot;, {&quot;form&quot;: form})</code></pre></section><section><h2>The method decorators</h2><p>The decorators say which HTTP methods a view handles and give you the request as an argument. `require_http_methods` lists the methods that are allowed, `require_GET` and `require_POST` name one, and `login_required` sends an unauthenticated visitor to the login page.</p><pre><code>from django.views.decorators.http import require_POST, require_GET
+from django.contrib.auth.decorators import login_required
+
+@require_GET
+def product_list(request):
+    ...
+
+@require_POST
+@login_required
+def delete_product(request, pk):
+    ...</code></pre></section><section><h2>JSON and the API views</h2><p>A view that returns JSON does not need a template at all. `JsonResponse` encodes a dictionary, and `get_object_or_404` still works. For a full API, the REST framework provides the same class based views with the serialisation already handled.</p><pre><code>from django.http import JsonResponse
+
+def api_products(request):
+    products = list(Product.objects.values(&quot;id&quot;, &quot;name&quot;, &quot;price&quot;))
+    return JsonResponse({&quot;count&quot;: len(products), &quot;results&quot;: products})
+
+# from rest_framework.response import Response
+# from rest_framework.views import APIView</code></pre></section><section><h2>Check your understanding</h2><p>Write a function view that handles a form post and redirects on success, and say what a class based view gives you.</p></section><section><h2>Practice</h2><ul><li><a href="../../django.html?exercise=django-25-write-a-function-view">Write a function view</a></li><li><a href="../../django.html?exercise=django-26-write-a-class-based-view">Write a class based view</a></li><li><a href="../../django.html?exercise=django-27-use-a-template-view">Use a template view</a></li><li><a href="../../django.html?exercise=django-28-redirect-after-a-post">Redirect after a post</a></li></ul></section><nav aria-label="Chapter navigation"><a href="django-orm.html">Previous chapter</a><a href="django-templates.html">Next chapter</a></nav></main></body></html>

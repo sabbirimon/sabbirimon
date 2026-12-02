@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Performance and the plan · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">SQL Lab</a></p><h1>Performance and the plan</h1><p>Find out why a query is slow and fix it with an index or a rewrite.</p><section><h2>The plan is the answer</h2><p>Before you change anything, ask the database what it did. `EXPLAIN` shows the plan it intends and `EXPLAIN ANALYZE` shows the plan it actually ran, with the real time and the real number of rows at each step. The plan is read from the top down: each line is a step, the indented lines under it are the children it pulled from, and the order of the lines is the order the rows flow.</p><pre><code>EXPLAIN
+SELECT * FROM orders WHERE customer_id = 42;
+
+EXPLAIN ANALYZE
+SELECT * FROM orders WHERE customer_id = 42;</code></pre></section><section><h2>Reading the two costs</h2><p>Every plan line carries two numbers: the cost the planner estimated, and the actual time and rows. When the estimate is far from the actual, the planner chose the wrong plan, and the usual reason is stale statistics. `ANALYZE` refreshes them. When the estimates are close but the actual time is high, the plan is fine and the operation itself is the cost.</p><pre><code>-- The estimate says 1 row, the reality says 50000
+Seq Scan on orders (cost=0.00..8.30 rows=1 width=64)
+  Filter: (customer_id = 42)
+  Rows Removed by Filter: 49999
+
+-- Fix the estimate
+ANALYZE orders;</code></pre></section><section><h2>The scan types</h2><p>A sequential scan reads the whole table, and on a small table that is the fastest thing there is. An index scan reads an index and then fetches the rows it points at. A bitmap index scan reads the index for the matching rows and then reads the rows in one go, which is better when the match is a large fraction of the table. Nested loop, hash join and merge join are how two inputs are combined.</p><pre><code>-- Small table: sequential scan is right
+Seq Scan on products  (cost=0.00..5.00 rows=200 width=32)
+
+-- Large table with a selective index
+Index Scan using orders_customer_idx on orders
+  Index Cond: (customer_id = 42)
+
+-- Many matches: bitmap scan
+Bitmap Index Scan on orders_created_idx</code></pre></section><section><h2>The index, and what it buys</h2><p>An index is a second copy of the data in the order of one column, which lets the database find rows without reading the table. A B-tree index works for equality, ranges and ordering. It speeds up reads and slows down writes, because every insert has to update it too. An index on a column used in a WHERE, a JOIN or an ORDER BY is the one that pays.</p><pre><code>CREATE INDEX orders_customer_idx ON orders (customer_id);
+CREATE INDEX orders_created_idx ON orders (placed_at DESC);
+
+-- Two columns, in order: useful for customer and then date
+CREATE INDEX orders_customer_date_idx ON orders (customer_id, placed_at);</code></pre></section><section><h2>Composite indexes and the order of the columns</h2><p>A composite index on (a, b) is sorted by a and then by b within each a. That means it can be used for a query on a alone, on a and b, or on a with b ordered, but not for b alone. Postgres also uses an index for a query only if the columns before the one you filter on are all constrained, so the leftmost column is the one that decides.</p><pre><code>-- index on (customer_id, placed_at)
+WHERE customer_id = 42              -- uses the index
+WHERE customer_id = 42 AND placed_at &gt; ...  -- uses the index
+WHERE placed_at &gt; ...              -- cannot use it
+
+-- Postgres will sometimes scan the index in order instead
+SET enable_seqscan = off;</code></pre></section><section><h2>Fixing a slow query, in order</h2><p>The order that works: read the plan, look for the step that removes the most rows, and decide whether it is slow because the index is missing, because the index is not selective enough, or because the query asks for more than it needs. The last is the common one, and `SELECT *` on a wide table is the usual culprit. Only after that is it worth adding an index.</p><pre><code>-- 1. Look at the plan
+EXPLAIN ANALYZE SELECT * FROM orders WHERE customer_id = 42;
+
+-- 2. Ask for less
+SELECT id, total, placed_at FROM orders WHERE customer_id = 42;
+
+-- 3. Add the index that matches the filter
+CREATE INDEX CONCURRENTLY orders_customer_idx ON orders (customer_id);
+
+-- 4. Check it is used
+EXPLAIN ANALYZE SELECT id FROM orders WHERE customer_id = 42;</code></pre></section><section><h2>Check your understanding</h2><p>Read an EXPLAIN ANALYZE plan for a slow query, say which step is the expensive one, and give the index that would fix it.</p></section><section><h2>Practice</h2><ul><li><a href="../../sql.html?exercise=sql-015-read-the-query-plan">Read the plan of a slow query</a></li><li><a href="../../sql.html?exercise=sql-016-composite-index-order">Build a composite index and know its order</a></li></ul></section><nav aria-label="Chapter navigation"><a href="schema-design.html">Previous chapter</a><a href="data-services-merkle-tree-state.html">Next chapter</a></nav></main></body></html>

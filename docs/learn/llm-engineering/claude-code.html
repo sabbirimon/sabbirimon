@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Claude Code · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">LLM Engineering Lab</a></p><h1>Claude Code</h1><p>Use the coding agent in a way that a team can repeat.</p><section><h2>Slash commands</h2><p>A slash command is a saved prompt with a name. The built-in ones do the ordinary things, and a project command in `.claude/commands` is one everybody on the team can run.</p><pre><code># .claude/commands/review.md
+Review the diff against $ARGUMENTS.
+Focus on correctness and on the error handling.
+
+# run it with
+/review the login flow</code></pre></section><section><h2>The context window</h2><p>The agent reads files into a context window, and the window is finite. When it fills up, the older parts are compacted into a summary. Keeping the important things in a small file is what stops them being summarised away.</p><pre><code># CLAUDE.md is read every session
+#   the commands, the conventions, the layout
+#   the things you would otherwise say every time
+
+# keep it short: everything in it costs context</code></pre></section><section><h2>Hooks</h2><p>A hook runs a command at a point in the agent's work — before a tool runs, after a file is written. That is where a rule that must never be broken belongs, because a hook is enforced rather than suggested.</p><pre><code># .claude/settings.json
+{
+  &quot;hooks&quot;: {
+    &quot;PreToolUse&quot;: [
+      {
+        &quot;matcher&quot;: &quot;Bash&quot;,
+        &quot;hooks&quot;: [{&quot;type&quot;: &quot;command&quot;,
+                   &quot;command&quot;: &quot;check-secrets.sh&quot;}]
+      }
+    ]
+  }
+}</code></pre></section><section><h2>Plugins</h2><p>A plugin packages commands, agents and hooks so a team can share a way of working. It is a directory with a manifest, and it can be installed from a repository.</p><pre><code>notes-plugin/
+  .claude-plugin/plugin.json
+  commands/
+  agents/
+  hooks/
+
+{
+  &quot;name&quot;: &quot;notes-plugin&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;The team's review and release commands.&quot;
+}</code></pre></section><section><h2>Installing and sharing a command</h2><p>A project command lives in the repository and travels with a clone, so it works for anybody who has the code. A personal command lives in the home directory and stays on one machine. The project one is the one a team actually needs.</p><pre><code>the project
+  .claude/commands/review.md      # shared, in version control
+  .claude/commands/test.md
+
+the personal
+  ~/.claude/commands/notes.md     # only here</code></pre></section><section><h2>Arguments in a command</h2><p>A command can take arguments, and they arrive as a placeholder that is substituted into the text. This is what turns a fixed prompt into one that works on whatever the user names.</p><pre><code># .claude/commands/review.md
+Review the diff against $ARGUMENTS.
+Focus on correctness and on the error handling.
+
+# run it with
+/review the login flow</code></pre></section><section><h2>Referencing a file</h2><p>A command can pull in a file by name, which saves the agent from having to search for it. It is the difference between telling the agent what to read and telling it where to look.</p><pre><code># .claude/commands/plan.md
+Read @src/retrieval/chunk.ts and @src/retrieval/store.ts
+then write the migration plan.</code></pre></section><section><h2>Bash commands</h2><p>A command can be a shell script rather than a prompt. When the work is mechanical — a release, a migration, a status check — a script is faster and gives the same result every time.</p><pre><code># .claude/commands/release.md
+---\nallowed-tools: Bash(git tag:*), Bash(git push:*)\n---
+Tag the current commit and push the tag.</code></pre></section><section><h2>The context window in practice</h2><p>The agent reads files until the window is full, and then it compacts. The order it reads in matters, so the file that matters most should be the one it reaches first.</p><pre><code>CLAUDE.md      read first, every session
+README         read next
+source files   read as the task needs them
+
+when the window fills, the older reads are summarised away</code></pre></section><section><h2>What belongs in the context file</h2><p>The context file holds the things you would otherwise say every single time: how to build, how to test, the conventions, the parts of the layout that are not obvious. It holds what the code cannot say about itself.</p><pre><code># CLAUDE.md
+
+build:  npm run build
+test:   npm test
+
+conventions:
+  - no default exports
+  - every fetch has a timeout
+  - errors are wrapped at the boundary</code></pre></section><section><h2>What does not belong in it</h2><p>It is not a README and not a design document. A long context file is expensive on every call and the agent stops reading the end of it, so a file full of history is worse than a short one full of rules.</p><pre><code>do not put:
+  the project history
+  the meeting notes
+  the whole API reference
+
+the code is already on disk; the agent can read it</code></pre></section><section><h2>Reading before writing</h2><p>The accuracy of the agent comes mostly from the read step. A change made before the agent has seen the file it is changing is a change made blind, and it is the most common cause of a wrong diff.</p><pre><code>&gt; Explain what src/retrieval/chunk.ts does first.
+&gt; Then add the test for the empty-document case.</code></pre></section><section><h2>Running the tests</h2><p>The agent can run the tests and read the failure, which is a tighter loop than describing the failure to it. Asking for the test output as well as the diff is what keeps the two in step.</p><pre><code>&gt; Make the change.
+&gt; Run the test suite.
+&gt; If something fails, read the failure and fix it.</code></pre></section><section><h2>Reading the diff</h2><p>The summary the agent writes is a claim, not evidence. The diff is the evidence, and reading it is the one step that catches a change that does the wrong thing but passes the tests.</p><pre><code>the summary says: &quot;added error handling&quot;
+the diff shows:   a bare except that swallows everything</code></pre></section><section><h2>Permissions</h2><p>The agent asks before it does something outside the ordinary, and the allow list is where a team decides what needs no question. A rule that the agent may write a file but not run a deploy is set here.</p><pre><code>{
+  &quot;permissions&quot;: {
+    &quot;allow&quot;: [&quot;Read&quot;, &quot;Edit&quot;, &quot;Bash(npm test)&quot;],
+    &quot;deny&quot;:  [&quot;Bash(rm:*)&quot;, &quot;Bash(git push:*)&quot;]
+  }
+}</code></pre></section><section><h2>A hook that blocks</h2><p>A hook can refuse an action, which is what makes it the place for a rule that must never be broken. The pre-tool hook runs before the tool does, so a blocked call never happens at all.</p><pre><code># .claude/settings.json
+{
+  &quot;hooks&quot;: {
+    &quot;PreToolUse&quot;: [
+      {&quot;matcher&quot;: &quot;Bash&quot;,
+       &quot;hooks&quot;: [{&quot;type&quot;: &quot;command&quot;,
+                  &quot;command&quot;: &quot;check-secrets.sh&quot;}]}
+    ]
+  }
+}</code></pre></section><section><h2>A hook that reacts</h2><p>The post-tool hook runs after the fact, and it is the right place for something that reacts rather than forbids: a formatter, a linter, a test run on the files that were touched.</p><pre><code>&quot;PostToolUse&quot;: [
+  {&quot;matcher&quot;: &quot;Edit&quot;,
+   &quot;hooks&quot;: [{&quot;type&quot;: &quot;command&quot;,
+              &quot;command&quot;: &quot;npm run format -- $FILE&quot;}]}
+]</code></pre></section><section><h2>What a plugin holds</h2><p>A plugin can hold commands, subagents and hooks together, and the manifest names the ones it provides. That is what makes a way of working portable instead of being a set of files scattered across machines.</p><pre><code>{
+  &quot;name&quot;: &quot;notes-plugin&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;The team's review and release commands.&quot;,
+  &quot;commands&quot;: &quot;./commands&quot;,
+  &quot;agents&quot;: &quot;./agents&quot;,
+  &quot;hooks&quot;: &quot;./hooks/hooks.json&quot;
+}</code></pre></section><section><h2>Sharing a plugin</h2><p>A plugin in a repository is installed by name, and the whole team gets the same version. The version is in the manifest, so the thing people run can be pinned like a dependency.</p><pre><code># install it
+/plugin install team/notes-plugin
+
+# pin it in the project
+&quot;.claude/settings.json&quot; -&gt;
+  &quot;enabledPlugins&quot;: {&quot;team/notes-plugin@1.2.0&quot;: true}</code></pre></section><section><h2>Subagents</h2><p>A subagent is a separate agent with its own instructions and its own context window, given one narrow job. It is how a large task is split so that the reading of one file does not crowd out the writing of another.</p><pre><code># .claude/agents/reviewer.md
+---
+name: reviewer
+tools: Read, Grep
+---
+Review one file for correctness and error handling.
+Return only the problems, as a list.</code></pre></section><section><h2>A repeatable way of working</h2><p>The point of all of it is that the result does not depend on who typed the prompt. The commands, the hooks and the context file are the way of working, and they are in version control where a reviewer can see them.</p><pre><code>the repository holds:
+  CLAUDE.md          the conventions
+  .claude/commands/  the shared verbs
+  .claude/hooks/     the rules that are enforced
+  .claude/agents/    the narrow jobs</code></pre></section><section><h2>Check your understanding</h2><p>Write a project slash command, say what belongs in the context file, and describe what a hook is for.</p></section><section><h2>Practice</h2><ul><li><a href="../../llm-engineering.html?exercise=claudecode-001-mastering-claude-code-slash-commands-ses">Mastering claude code slash commands ses</a></li><li><a href="../../llm-engineering.html?exercise=claudecode-002-context-window-management-in-claude-code">Context window management in claude code</a></li><li><a href="../../llm-engineering.html?exercise=claudecode-003-mastering-persistent-context-in-claude-c">Mastering persistent context in claude c</a></li><li><a href="../../llm-engineering.html?exercise=claudecode-004-mastering-claude-code-hooks">Mastering claude code hooks</a></li><li><a href="../../llm-engineering.html?exercise=claudecode-005-building-packaging-testing-claude-code-p">Building packaging testing claude code p</a></li><li><a href="../../llm-engineering.html?exercise=claudecode-006-working-with-claude-code-skills">Working with claude code skills</a></li><li><a href="../../llm-engineering.html?exercise=claudecode-007-working-with-claude-code-subagents">Working with claude code subagents</a></li><li><a href="../../llm-engineering.html?exercise=claudecode-008-working-with-mcp-servers-in-claude-code">Working with mcp servers in claude code</a></li><li><a href="../../llm-engineering.html?exercise=claude-037-headless-mode-and-output-parsing">Headless mode and output parsing</a></li><li><a href="../../llm-engineering.html?exercise=claude-038-native-sandboxing-and-action-rollback">Native sandboxing and action rollback</a></li><li><a href="../../llm-engineering.html?exercise=claude-039-project-memory-claude-md">Project memory with claude.md</a></li><li><a href="../../llm-engineering.html?exercise=claude-042-session-control-and-context-management">Session control and context management</a></li></ul></section><nav aria-label="Chapter navigation"><a href="claude-architecture.html">Previous chapter</a><a href="agents.html">Next chapter</a></nav></main></body></html>

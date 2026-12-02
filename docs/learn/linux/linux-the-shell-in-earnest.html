@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linux · The shell in earnest · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Linux Lab</a></p><h1>Linux · The shell in earnest</h1><p>Combine small commands, handle text, and write a script that does the work.</p><section><h2>Standard input, output and error</h2><p>Every program has three streams: what it reads, what it writes and where it reports what went wrong. The shell connects them with the pipe character and the redirection operators. This is the whole idea behind the Unix tools, and it is why a program that does one thing well is enough.</p><pre><code>&gt;   write to a file, replacing it
+&gt;&gt;  write to a file, adding to it
+&lt;   read from a file
+2&gt;  write the errors to a file
+2&gt;&amp;1  send the errors where the output went
+|   pass the output of one into the next</code></pre></section><section><h2>Pipes are the point</h2><p>A pipe sends the output of one command into the input of the next. `cat` reads a file, `grep` selects the lines that match and `wc` counts what is left. Chaining them is how you answer a question about a log without writing any code.</p><pre><code>cat access.log | grep &quot;404&quot; | wc -l
+
+equivalently, and better:
+
+grep &quot;404&quot; access.log | wc -l
+
+grep -c &quot;404&quot; access.log
+
+whoops  — the missing piece is that grep -c
+already counts, so the pipe is not needed</code></pre></section><section><h2>Working with text</h2><p>`cut` takes columns apart, `paste` puts them together, `sort` orders them, `uniq` removes the repeats that are next to each other, and `tr` changes characters. `awk` reads a line at a time and pulls the fields out of it. Together these turn a log into a report.</p><pre><code>cut -d, -f1,3 data.csv          two columns
+sort names.txt | uniq -c          count each name
+tr a-z A-Z &lt; file.txt            change the case
+awk -F, '{print $1}' data.csv     the first field of each line
+awk '{sum += $1} END {print sum}' numbers.txt
+sed 's/old/new/g' file.txt       replace everywhere</code></pre></section><section><h2>The script itself</h2><p>A script is a file of commands that runs as one. The first line names the interpreter, and every line is run as though it were typed. A script needs the execute bit set before it can be run directly, and the `$?` variable holds the exit status of the last command.</p><pre><code>#!/bin/bash
+# backup.sh
+set -euo pipefail
+
+SOURCE=&quot;/home/sara/data&quot;
+DEST=&quot;/backup&quot;
+STAMP=$(date +%Y%m%d)
+
+tar -czf &quot;$DEST/data-$STAMP.tar.gz&quot; &quot;$SOURCE&quot;
+echo &quot;backed up to $DEST/data-$STAMP.tar.gz&quot;
+
+chmod +x backup.sh
+./backup.sh</code></pre></section><section><h2>Guessing and testing</h2><p>The shell checks a condition with `test` or its shorter form `[`, and combines the results with `&amp;&amp;` and `||`. `&amp;&amp;` runs the second command only when the first succeeded, and `||` runs it only when the first failed. `if`, `for` and `while` build the larger shapes out of the same idea.</p><pre><code>if [ -f &quot;$FILE&quot; ]; then
+  echo &quot;it is there&quot;
+fi
+
+[ -d &quot;$DIR&quot; ] &amp;&amp; echo &quot;a directory&quot;
+[ -z &quot;$EMPTY&quot; ] || echo &quot;not empty&quot;
+
+for file in *.txt; do
+  echo &quot;found $file&quot;
+done
+
+while read -r line; do
+  echo &quot;$line&quot;
+done &lt; input.txt</code></pre></section><section><h2>Arguments and the exit status</h2><p>A script receives its arguments as `$1`, `$2` and so on, and `$#` is how many there are. `$@` holds them all, and `$0` is the name of the script itself. The exit status is zero for success and anything else for failure, and it is what lets another program know how it went.</p><pre><code>#!/bin/bash
+if [ $# -lt 2 ]; then
+  echo &quot;usage: $0 &lt;name&gt; &lt;value&gt;&quot; &gt;&amp;2
+  exit 1
+fi
+
+echo &quot;name is $1&quot;
+echo &quot;value is $2&quot;
+exit 0
+
+&gt;&amp;2   write to the errors
+$?     the status of the last command</code></pre></section><section><h2>Job control and the shell around you</h2><p>A long command can be put in the background with `&amp;` and brought back with `fg`. A job can be stopped with Ctrl+Z. The environment holds the variables a program reads, and `export` is what makes one of them visible to the programs that are run.</p><pre><code>longcommand &amp;
+jobs                 what is running
+fg                   bring it back
+Ctrl+Z               stop it for now
+bg                   let it run on
+export EDITOR=vim     put it in the environment
+echo $PATH            where programs are looked for</code></pre></section><section><h2>Set -euo pipefail, line by line</h2><p>The three settings at the top of a script are what stop a failure from passing quietly. Without them a script carries on after an error and the failure shows up much later, somewhere else.</p><pre><code>set -e    stop at the first command that fails
+set -u    treat an unset variable as an error
+set -o pipefail  a pipeline fails if any stage fails
+set -x    print each command before running it
+set +e    turn the error exit off again</code></pre></section><section><h2>Reading a file line by line</h2><p>The `while read` loop is the one to reach for when each line matters. The `-r` matters too: without it a backslash at the end of a line escapes the newline and joins two lines together.</p><pre><code>while IFS= read -r line; do
+  echo &quot;got: $line&quot;
+done &lt; file.txt
+
+# reading the whole file at once
+while read -r line; do
+  echo &quot;$line&quot;
+done &lt; &lt;(find . -name &quot;*.log&quot;)</code></pre></section><section><h2>Command substitution</h2><p>Putting a command in `$(...)` runs it and puts its output where the value would go. The older backtick form does the same thing but cannot be nested cleanly and is easy to get wrong.</p><pre><code>STAMP=$(date +%Y%m%d)
+COUNT=$(ls | wc -l)
+DIR=$(dirname &quot;$FILE&quot;)
+
+# the backtick form, older and worse:
+STAMP=`date +%Y%m%d`
+
+# nest it:
+OUT=$(echo &quot;$(hostname)&quot; | tr a-z A-Z)</code></pre></section><section><h2>Arithmetic</h2><p>The shell does arithmetic in `$(( ))`. It works on integers only, and it is far quicker than calling out to a program for a loop counter.</p><pre><code>X=$(( 3 + 4 ))        # 7
+Y=$(( X * 2 ))        # 14
+
+for (( i = 0; i &lt; 5; i++ )); do
+  echo &quot;$i&quot;
+done
+
+(( X &gt; 10 )) &amp;&amp; echo &quot;big&quot;</code></pre></section><section><h2>Functions</h2><p>A shell function takes arguments the same way a script does and returns its value by printing it. The last command in the function is what its exit status becomes.</p><pre><code>greet() {
+  echo &quot;hello, $1&quot;
+}
+
+greet &quot;Imon&quot;
+
+# a function that returns a value
+count_lines() {
+  wc -l &lt; &quot;$1&quot;
+}
+N=$(count_lines file.txt)</code></pre></section><section><h2>Arrays</h2><p>Bash has indexed arrays and associative arrays. The indexed one is a list, and the associative one is a map from key to value.</p><pre><code>FILES=(a.txt b.txt c.txt)
+echo &quot;${FILES[0]}&quot;       the first
+echo &quot;${FILES[@]}&quot;       all of them
+echo &quot;${#FILES[@]}&quot;      how many
+
+declare -A CONFIG
+CONFIG[&quot;host&quot;]=&quot;localhost&quot;
+echo &quot;${CONFIG[&quot;host&quot;]}&quot;</code></pre></section><section><h2>Reading input from a person</h2><p>A script that needs an answer reads it from standard input. The `-p` prompt goes on standard error, so it does not end up in the captured output when the script is used in a pipeline.</p><pre><code>read -p &quot;Name: &quot; NAME
+echo &quot;hello, $NAME&quot;
+
+read -s -p &quot;Password: &quot; PASS   # hidden as you type
+echo
+
+read -r -t 5 -n 1 KEY       # one char, with a timeout</code></pre></section><section><h2>Trapping signals</h2><p>A trap runs your code when a signal arrives, which is how a script cleans up after itself instead of leaving a half-written file behind.</p><pre><code>cleanup() {
+  rm -f &quot;$TMPFILE&quot;
+  echo &quot;cleaned up&quot;
+}
+trap cleanup EXIT
+trap &quot;echo interrupted&quot; INT TERM
+
+TMPFILE=$(mktemp)
+echo &quot;working&quot;
+# Ctrl+C now runs cleanup and exits</code></pre></section><section><h2>The temporary file</h2><p>`mktemp` creates a file or a directory with a name nothing else will pick, which is the safe way to work in `/tmp`. Creating a predictable name there is how two processes end up fighting over the same file.</p><pre><code>TMPFILE=$(mktemp)
+TMPDIR=$(mktemp -d)
+
+echo &quot;hello&quot; &gt; &quot;$TMPFILE&quot;
+rm -f &quot;$TMPFILE&quot;
+
+# never this:
+# echo &quot;hello&quot; &gt; /tmp/myfile.txt</code></pre></section><section><h2>Debugging a script</h2><p>Run it with `bash -x` to see every command as it executes, and with `bash -n` to check the syntax without running anything. Both are faster than adding print statements and forgetting to remove them.</p><pre><code>bash -n script.sh      check the syntax only
+bash -x script.sh      print each command as it runs
+
+# a trap in the script:
+trap 'echo &quot;line $LINENO&quot;' DEBUG</code></pre></section><section><h2>Portability</h2><p>Bash has features that POSIX `sh` does not: arrays, `[[ ]]`, process substitution, `local`. A script with `#!/bin/sh` should avoid them, or it will break on a machine where `sh` is dash.</p><pre><code>#!/bin/bash      bash features are safe
+
+# [[ ]] is bash-only
+if [[ &quot;$x&quot; == &quot;a b&quot; ]]; then echo yes; fi
+
+# in POSIX sh, quote instead:
+if [ &quot;$x&quot; = &quot;a b&quot; ]; then echo yes; fi</code></pre></section><section><h2>ssh and the remote machine</h2><p>You can run the same tools on a remote machine. `ssh` gives you a shell there, and with the quotes on the remote side the command runs where you want it to.</p><pre><code>ssh server                  a shell on the remote machine
+ssh server &quot;uptime&quot;          one command
+ssh server &quot;cd /var/log &amp;&amp; ls&quot;  the quotes keep it on the remote side
+
+# copy a file both ways
+scp file.txt server:/tmp/
+scp server:/tmp/file.txt .</code></pre></section><section><h2>What the pipeline does not tell you</h2><p>The exit status of `a | b` is the status of `b`, not of `a`. A command that fails quietly in the first stage of a long pipeline is the reason the second stage produces an empty result, and `pipefail` is what makes that visible.</p><pre><code>false | true; echo $?     # 0, the last stage succeeded
+
+set -o pipefail
+false | true; echo $?     # 1, now the failure shows</code></pre></section><section><h2>Doing it once, well</h2><p>A script that does one thing and does it properly is a tool. Give it a name, a usage message, a way to check its arguments and a way to fail loudly, and it will still work in a year.</p><pre><code>#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  echo &quot;usage: $(basename &quot;$0&quot;) &lt;file&gt; &lt;word&gt;&quot; &gt;&amp;2
+  exit 1
+}
+
+[ $# -eq 2 ] || usage
+
+COUNT=$(grep -c &quot;$2&quot; &quot;$1&quot; || true)
+echo &quot;$COUNT&quot;</code></pre></section><section><h2>Check your understanding</h2><p>Write a script that takes a log file and a word, and prints how many lines of the log contain that word. Use a pipe and `grep -c` inside the script, and make it executable.</p></section><section><h2>Practice</h2><ul><li><a href="../../linux.html?exercise=bash-001-aws-vpc-infrastructure-creation-using-ba">AWS VPC infrastructure creation using Bash</a></li><li><a href="../../linux.html?exercise=bash-002-parsing-and-manipulating-json-with-jq">Parsing and manipulating JSON with jq</a></li><li><a href="../../linux.html?exercise=bash-003-introduction-to-bash-scripting">Introduction to Bash scripting</a></li><li><a href="../../linux.html?exercise=bash-004-variables-in-bash-scripting">Variables in Bash scripting</a></li><li><a href="../../linux.html?exercise=bash-005-arrays-in-bash-scripting">Arrays in Bash scripting</a></li><li><a href="../../linux.html?exercise=bash-006-string-operations-in-bash-scripting">String operations in Bash scripting</a></li><li><a href="../../linux.html?exercise=bash-007-conditional-statements-in-bash-scripting">Conditional statements in Bash scripting</a></li><li><a href="../../linux.html?exercise=bash-008-loops-in-bash-scripting">Loops in Bash scripting</a></li><li><a href="../../linux.html?exercise=bash-009-functions-in-bash-scripting">Functions in Bash scripting</a></li><li><a href="../../linux.html?exercise=bash-010-mastering-redirection-in-bash-scripting">Mastering redirection in Bash scripting</a></li><li><a href="../../linux.html?exercise=bash-011-aws-ec2-infrastructure-with-bash-script">AWS EC2 infrastructure with Bash script</a></li><li><a href="../../linux.html?exercise=linux-65-pipe-grep-wc">Join three commands together</a></li><li><a href="../../linux.html?exercise=linux-66-redirect-output">Redirect output</a></li><li><a href="../../linux.html?exercise=linux-67-append-output">Add to a file</a></li><li><a href="../../linux.html?exercise=linux-68-cut-and-sort">Take columns and order them</a></li><li><a href="../../linux.html?exercise=linux-69-uniq-count">Uniq counts</a></li><li><a href="../../linux.html?exercise=linux-70-awk-field">awk field</a></li><li><a href="../../linux.html?exercise=linux-71-write-a-script">Write a script</a></li><li><a href="../../linux.html?exercise=linux-72-make-executable">Make executable</a></li><li><a href="../../linux.html?exercise=linux-73-run-the-script">Run the script</a></li><li><a href="../../linux.html?exercise=linux-74-script-arguments">Script arguments</a></li><li><a href="../../linux.html?exercise=linux-75-script-if">Script if</a></li><li><a href="../../linux.html?exercise=linux-76-script-loop">Script loops</a></li></ul></section><nav aria-label="Chapter navigation"><a href="linux-staying-safe.html">Previous chapter</a><a href="../../exams/?track=linux">Take practical exam</a></nav></main></body></html>

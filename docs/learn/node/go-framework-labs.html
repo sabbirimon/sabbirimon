@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Go · Framework Labs · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Node.js Lab</a></p><h1>Go · Framework Labs</h1><p>Build a Go web service with a router, middleware and a resource layer.</p><section><h2>The router</h2><p>A router maps a method and a path to a handler. The standard library has one, and it now supports the method in the pattern, so `GET /tracks` and `POST /tracks` are different routes. A router is a map from a path pattern to a handler, and matching walks the patterns in order.</p><pre><code>mux := http.NewServeMux()
+mux.HandleFunc(&quot;GET /tracks&quot;, listTracks)
+mux.HandleFunc(&quot;GET /tracks/{id}&quot;, getTrack)
+mux.HandleFunc(&quot;POST /tracks&quot;, createTrack)
+
+// the value from the pattern:
+r.PathValue(&quot;id&quot;)</code></pre></section><section><h2>The context</h2><p>The `context.Context` carries a deadline, a cancellation signal and values across the call chain without threading them through every signature. Every function that does I/O should take a context as its first argument, and the handler takes it from the request.</p><pre><code>func FetchTrack(ctx context.Context, id string) (Track, error) {
+	req, err := http.NewRequestWithContext(ctx, &quot;GET&quot;,
+		&quot;https://api.example.com/tracks/&quot;+id, nil)
+	if err != nil {
+		return Track{}, err
+	}
+	// ...
+}</code></pre></section><section><h2>The resource management</h2><p>A handler that reads and writes rows has to get a connection, do the work and release it. The defer statement runs at the end of the function, which means the connection is returned even when the handler returns early. This is the pattern the whole CRUD layer follows.</p><pre><code>func (s *Store) Create(ctx context.Context, t Track) (Track, error) {
+	row := s.db.QueryRowContext(ctx,
+		&quot;INSERT INTO tracks (name, slug) VALUES ($1, $2) RETURNING id&quot;,
+		t.Name, t.Slug)
+	defer row.Close()
+
+	if err := row.Scan(&amp;t.ID); err != nil {
+		return Track{}, fmt.Errorf(&quot;scan: %w&quot;, err)
+	}
+	return t, nil
+}</code></pre></section><section><h2>The dynamic routes</h2><p>A route with a variable part is written with braces, and the value comes back from the request. The `chi` router adds patterns with regular expressions, URL parameters with types, and route groups, which is why a service of any size reaches for it.</p><pre><code>r := chi.NewRouter()
+r.Get(&quot;/tracks/{id}&quot;, getTrack)
+r.Get(&quot;/tracks/{id}/lessons/{lessonID}&quot;, getLesson)
+
+id := chi.URLParam(r, &quot;id&quot;)</code></pre></section><section><h2>The middleware pipeline</h2><p>A middleware is a handler that takes the next handler and calls it. It can do something before, something after, or refuse the request entirely. The order matters, because the middleware runs first is the one that wraps everything after it.</p><pre><code>func Logging(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		start := time.Now()
+		next.ServeHTTP(w, r)
+		log.Printf(&quot;%s %s %s&quot;, r.Method, r.URL.Path, time.Since(start))
+	})
+}
+
+r.Use(Logging)
+r.Use(RequestID)</code></pre></section><section><h2>The route groups</h2><p>A group applies middleware to a set of routes without repeating it. The authenticated routes go in one group with the auth middleware, and the public ones stay outside it. It is how the shape of the API stays readable as it grows.</p><pre><code>r.Route(&quot;/admin&quot;, func(r chi.Router) {
+	r.Use(RequireAuth, RequireAdmin)
+	r.Get(&quot;/users&quot;, listUsers)
+	r.Post(&quot;/users&quot;, createUser)
+})
+
+r.Route(&quot;/public&quot;, func(r chi.Router) {
+	r.Get(&quot;/tracks&quot;, listTracks)
+})</code></pre></section><section><h2>Check your understanding</h2><p>Write a router with a method and a path parameter, say what a context carries, and describe how a middleware wraps the next handler.</p></section><section><h2>Practice</h2><ul><li><a href="../../node.html?exercise=go-032-the-foundation-from-standard-library-to-">The foundation from standard library custom</a></li><li><a href="../../node.html?exercise=go-033-the-context-wrapper">The context wrapper</a></li><li><a href="../../node.html?exercise=go-034-full-resource-management-crud">Full resource management CRUD</a></li><li><a href="../../node.html?exercise=go-035-dynamic-routing">Dynamic routing</a></li><li><a href="../../node.html?exercise=go-036-the-middleware-pipeline">The middleware pipeline</a></li><li><a href="../../node.html?exercise=go-037-route-grouping-scoped-middleware">Route grouping scoped middleware</a></li><li><a href="../../node.html?exercise=go-038-cors-support-preflight-security">Cors support preflight security</a></li><li><a href="../../node.html?exercise=go-039-jwt-authentication">JWT authentication</a></li><li><a href="../../node.html?exercise=go-040-data-binding-validation">Data binding validation</a></li><li><a href="../../node.html?exercise=go-041-recovery-structured-logging">Recovery structured logging</a></li></ul></section><nav aria-label="Chapter navigation"><a href="go-docker-go-labs.html">Previous chapter</a><a href="go-go-grpc-labs.html">Next chapter</a></nav></main></body></html>

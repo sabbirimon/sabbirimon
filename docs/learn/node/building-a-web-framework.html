@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Building a web framework · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Node.js Lab</a></p><h1>Building a web framework</h1><p>Write the routing, the templating and the request handling of a web framework.</p><section><h2>The request and the response objects</h2><p>A framework turns a socket into a request object, hands it to a handler and turns the result back into bytes. The request has the method, the path, the headers, the query string and the body, and the response has the status, the headers and the body. Everything else is built on top of those two.</p><pre><code>class Request:
+    def __init__(self, method, path, headers, body):
+        self.method = method
+        self.path = path
+        self.headers = headers
+        self.body = body
+        self.query = parse_qs(path.split(&quot;?&quot;)[1] if &quot;?&quot; in path else &quot;&quot;)
+
+class Response:
+    def __init__(self, body=b&quot;&quot;, status=200, headers=None):
+        self.body = body if isinstance(body, bytes) else body.encode()
+        self.status = status
+        self.headers = headers or {}
+
+    def render(self):
+        status_text = {200: &quot;OK&quot;, 404: &quot;Not Found&quot;, 500: &quot;Internal Server Error&quot;}
+        head = f&quot;HTTP/1.1 {self.status} {status_text.get(self.status, &quot;OK&quot;)}\r\n&quot;
+        for k, v in self.headers.items():
+            head += f&quot;{k}: {v}\r\n&quot;
+        head += f&quot;Content-Length: {len(self.body)}\r\n\r\n&quot;
+        return head.encode() + self.body</code></pre></section><section><h2>The routing</h2><p>The router matches a path against a list of routes and returns the handler. A route is a pattern and a handler, and a pattern may have a variable part in braces. The router has to answer three questions: does the method match, does the path match, and what are the values of the variables.</p><pre><code>class Router:
+    def __init__(self):
+        self.routes = []
+
+    def add(self, method, pattern, handler):
+        parts = pattern.strip(&quot;/&quot;).split(&quot;/&quot;)
+        self.routes.append((method, parts, handler))
+
+    def resolve(self, method, path):
+        segments = path.strip(&quot;/&quot;).split(&quot;/&quot;)
+        for route_method, parts, handler in self.routes:
+            if route_method != method or len(parts) != len(segments):
+                continue
+            params = {}
+            for part, segment in zip(parts, segments):
+                if part.startswith(&quot;{&quot;) and part.endswith(&quot;}&quot;):
+                    params[part[1:-1]] = segment
+                elif part != segment:
+                    break
+            else:
+                return handler, params
+        return None, {}</code></pre></section><section><h2>The duplicate routes</h2><p>Two routes with the same method and the same pattern are a mistake, and the framework should say so at startup rather than at the first request. The check compares the pattern as a string, which is why a variable route and a literal route with the same name are both caught.</p><pre><code>def add(self, method, pattern, handler):
+    key = (method, pattern)
+    if key in self.seen:
+        raise ValueError(f&quot;duplicate route: {method} {pattern}&quot;)
+    self.seen.add(key)
+    self.routes.append((method, pattern.strip(&quot;/&quot;).split(&quot;/&quot;), handler))</code></pre></section><section><h2>The class based views</h2><p>A framework that puts the request, the response and the routing in the same style is easier to extend. A base class handles the common parts and the subclass fills in the parts that differ: the methods it allows, what it does before the handler runs and what it does after.</p><pre><code>class View:
+    methods = [&quot;GET&quot;]
+
+    def dispatch(self, request, **params):
+        if request.method not in self.methods:
+            return Response(&quot;Method not allowed&quot;, status=405)
+        self.prepare(request, **params)
+        result = self.handle(request, **params)
+        return self.finalize(request, result)
+
+    def handle(self, request, **params):
+        raise NotImplementedError
+
+    def prepare(self, request, **params):
+        pass
+
+    def finalize(self, request, result):
+        return result</code></pre></section><section><h2>The test client</h2><p>A framework that cannot be tested without starting a server is a framework that will not be tested. The test client builds a request object, runs it through the whole stack and returns the response, so a test asserts on the status, the body and the headers without a socket anywhere.</p><pre><code>class Client:
+    def __init__(self, app):
+        self.app = app
+
+    def get(self, path, **headers):
+        return self.app.handle(Request(&quot;GET&quot;, path, headers, b&quot;&quot;))
+
+    def post(self, path, data=None, **headers):
+        body = urlencode(data or {}).encode()
+        headers[&quot;Content-Type&quot;] = &quot;application/x-www-form-urlencoded&quot;
+        return self.app.handle(Request(&quot;POST&quot;, path, headers, body))
+
+    def test(self):
+        assert self.get(&quot;/&quot;).status == 200
+        assert self.post(&quot;/items&quot;, {&quot;name&quot;: &quot;Go&quot;}).status == 201</code></pre></section><section><h2>The templates</h2><p>A template engine takes a template and a context and produces the page. The template language has tags for printing a value, for looping and for branching, and a template can extend another one and fill in its blocks. The rendering has to escape the values, or a value from a user becomes a script.</p><pre><code>def render(template, context):
+    out = []
+    for part in template.split(&quot;{{&quot;):
+        if &quot;}}&quot; not in part:
+            out.append(part)
+            continue
+        expr, rest = part.split(&quot;}}&quot;, 1)
+        value = context.get(expr.strip(), &quot;&quot;)
+        out.append(html.escape(str(value)))
+        out.append(render(rest, context))
+    return &quot;&quot;.join(out)
+
+TEMPLATE = &quot;&lt;h1&gt;{{ title }}&lt;/h1&gt;&quot;
+render(TEMPLATE, {&quot;title&quot;: &quot;&lt;script&gt;alert(1)&lt;/script&gt;&quot;})</code></pre></section><section><h2>Check your understanding</h2><p>Write a router that matches a path with a variable and returns the handler and its parameters, and explain why the template engine escapes the values.</p></section><section><h2>Practice</h2><ul><li><a href="../../node.html?exercise=webframework-001-building-your-first-python-web-applicati">Building your first Python web application</a></li><li><a href="../../node.html?exercise=webframework-002-building-request-handlers-and-routing-sy">Building request handlers and routing systems</a></li><li><a href="../../node.html?exercise=webframework-003-duplicate-route-detection-and-class-base">Duplicate route detection and class based</a></li><li><a href="../../node.html?exercise=webframework-004-unit-testing-and-test-client-implementat">Unit testing and test client implementat</a></li><li><a href="../../node.html?exercise=webframework-005-django-style-routes-and-template-system-">Django style routes and template system</a></li><li><a href="../../node.html?exercise=webframework-006-exception-handling-and-static-file-servi">Exception handling and static file serving</a></li><li><a href="../../node.html?exercise=webframework-007-middleware-architecture-and-request-proc">Middleware architecture and request processing</a></li><li><a href="../../node.html?exercise=webframework-008-http-method-control-for-function-based-h">HTTP method control for function based h</a></li><li><a href="../../node.html?exercise=webframework-009-custom-response-class-for-enhanced-devel">Custom response class for enhanced devel</a></li><li><a href="../../node.html?exercise=webframework-010-professional-python-packaging-and-pypi-d">Professional Python packaging and pypi d</a></li><li><a href="../../node.html?exercise=webframework-011-building-a-complete-crud-web-application">Building a complete CRUD web application</a></li></ul></section><nav aria-label="Chapter navigation"><a href="building-an-orm.html">Previous chapter</a><a href="algorithms.html">Next chapter</a></nav></main></body></html>

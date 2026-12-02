@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data · Matplotlib · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Python &amp; Data Lab</a></p><h1>Data · Matplotlib</h1><p>Draw a picture of the data and label it.</p><section><h2>The two layers</h2><p>Matplotlib has a figure, which is the whole picture, and axes, which is the plotting area inside it. Most of the time you make one of each and work on the axes.</p><pre><code>import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+ax.plot([1, 2, 3], [42, 91, 77])
+plt.show()</code></pre></section><section><h2>The common plots</h2><p>A line for something over time, a bar for comparing categories, a scatter for two numbers against each other and a histogram for the shape of a distribution.</p><pre><code>import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+ax.plot(months, revenue, marker=&quot;o&quot;)    # a line
+ax.bar(names, scores)                    # bars
+ax.scatter(x, y)                         # points
+ax.hist(values, bins=20)                 # a distribution
+plt.show()</code></pre></section><section><h2>Labelling it</h2><p>A chart without labels is decoration. The axis titles, the chart title and the legend say what is being shown, and they belong on every chart that leaves your screen.</p><pre><code>import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+ax.plot(months, revenue, label=&quot;revenue&quot;)
+
+ax.set_title(&quot;Revenue by month&quot;)
+ax.set_xlabel(&quot;Month&quot;)
+ax.set_ylabel(&quot;Revenue (USD)&quot;)
+ax.legend()
+ax.grid(True, alpha=0.3)
+plt.show()</code></pre></section><section><h2>The figure and the axes</h2><p>One figure can hold several axes, which is how a dashboard is made. `subplots` makes a grid of them and returns the array, and `tight_layout` stops the labels from overlapping.</p><pre><code>import matplotlib.pyplot as plt
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+
+axes[0].plot(months, revenue)
+axes[0].set_title(&quot;Revenue&quot;)
+
+axes[1].bar(months, costs)
+axes[1].set_title(&quot;Costs&quot;)
+
+fig.tight_layout()
+plt.show()</code></pre></section><section><h2>Saving it</h2><p>A chart meant to go in a report is saved with `savefig`, and the resolution is set with `dpi`. The figure is closed afterwards so the memory is released.</p><pre><code>import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+ax.plot(months, revenue)
+ax.set_title(&quot;Revenue by month&quot;)
+
+fig.savefig(&quot;revenue.png&quot;, dpi=150, bbox_inches=&quot;tight&quot;)
+plt.close(fig)</code></pre></section><section><h2>Check your understanding</h2><p>Draw a line chart, label the title and both axes, and save it to a file.</p></section><section><h2>Practice</h2><ul><li><a href="../../python.html?exercise=py-49-matplotlib-plot">Matplotlib Matplotlib</a></li><li><a href="../../python.html?exercise=py-50-matplotlib-labels">Label the axes</a></li></ul></section><nav aria-label="Chapter navigation"><a href="data-pandas.html">Previous chapter</a><a href="grpc.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mobile · Android · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Mobile Lab</a></p><h1>Mobile · Android</h1><p>Build an Android screen in Kotlin and know how the activity fits in.</p><section><h2>val and var in Kotlin</h2><p>`val` is a read-only value and `var` is a mutable one, and the type is written after the colon. Kotlin infers it too, but the type of a property is fixed once it is set, which is the same rule as Swift.</p><pre><code>val name: String = &quot;Sabbir&quot;
+var count: Int = 3
+
+count = count + 1
+
+// name = &quot;Other&quot;   error: val cannot be reassigned</code></pre></section><section><h2>String templates</h2><p>A Kotlin string can hold a computed value with the dollar sign and braces. The braces are needed when the expression is anything more than a plain name, and without them the string ends at the first letter of the expression.</p><pre><code>val name = &quot;Sabbir&quot;
+val count = 3
+
+val message = &quot;$name has $count notes&quot;
+val total = &quot;${count * 2} items&quot;
+val first = &quot;$name&quot;      // fine
+// val broken = &quot;$namex&quot; // reads the variable namex</code></pre></section><section><h2>Functions, defaults and named arguments</h2><p>A Kotlin function writes its parameters in parentheses and its result after a colon. A parameter may have a default, and a call may name the arguments it passes, which is how you skip a parameter in the middle. Named arguments make a call read like a sentence.</p><pre><code>fun greet(name: String, greeting: String = &quot;Hello&quot;): String {
+    return &quot;$greeting, $name&quot;\n}
+
+val a = greet(&quot;Sabbir&quot;)
+val b = greet(&quot;Sabbir&quot;, &quot;Salaam&quot;)
+val c = greet(greeting = &quot;Salaam&quot;, name = &quot;Sabbir&quot;)</code></pre></section><section><h2>Lists</h2><p>A `List` is an ordered sequence and a `Map` is a set of key-value pairs. Both are read-only by default, and the mutable versions are called `MutableList` and `MutableMap`. The functions that return a new collection instead of changing the old one are the ones worth reaching for.</p><pre><code>val notes = listOf(&quot;first&quot;, &quot;second&quot;)
+val counts = mapOf(&quot;notes&quot; to 3, &quot;photos&quot; to 12)
+
+val mutable = mutableListOf&lt;String&gt;()
+mutable.add(&quot;third&quot;)
+
+val longer = notes + &quot;third&quot;
+val upper = notes.map { it.uppercase() }
+val found = notes.filter { it.length &gt; 5 }</code></pre></section><section><h2>Null is part of the type</h2><p>Kotlin has no `null` unless the type says so. A `String` cannot be null, and a `String?` can be. The compiler then forces you to deal with the null case, either with a safe call, with the elvis operator or with a check. That is the difference between a language that crashes and one that asks.</p><pre><code>val name: String? = null
+
+val length = name?.length          // null if name is null
+val fallback = name ?: &quot;unknown&quot;  // the value if name is null
+
+val forced = name!!               // crashes if it is null
+
+if (name != null) {
+    println(name.length)          // smart cast, no !! needed
+}</code></pre></section><section><h2>The activity and the composable screen</h2><p>An activity is the entry point the system starts and owns. The modern way to draw the screen is a composable: a function that takes state and returns UI, and can be previewed without running the app. The activity sets the content and the composable does the drawing.</p><pre><code>class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            NotesScreen()
+        }
+    }
+}
+
+@Composable
+fun NotesScreen() {
+    Column(modifier = Modifier.padding(24.dp)) {
+        Text(&quot;Notes&quot;, style = MaterialTheme.typography.headlineMedium)
+        Button(onClick = { /* tap */ }) {
+            Text(&quot;Add&quot;)
+        }
+    }
+}</code></pre></section><section><h2>Data classes, objects and companions</h2><p>A data class generates the equality, the hash and the readable description for you, which is what makes a list of them comparable. An `object` is a singleton with one instance for the whole program. A `companion object` holds the members that belong to the class rather than to an instance, and it is where the factory functions live.</p><pre><code>data class Note(val id: Int, val title: String)
+
+// Two notes with the same fields are equal
+assert(Note(1, &quot;a&quot;) == Note(1, &quot;a&quot;))
+
+object Config {
+    const val baseUrl = &quot;https://api.example.com&quot;
+}
+
+class NotesRepository {
+    companion object {
+        fun create(): NotesRepository = NotesRepository()
+    }
+}</code></pre></section><section><h2>Check your understanding</h2><p>Write a Kotlin composable screen with a text and a button, and a data class that holds a note.</p></section><section><h2>Practice</h2><ul><li><a href="../../mobile.html?exercise=mobile-17-kotlin-val-var">Hold a value in Kotlin</a></li><li><a href="../../mobile.html?exercise=mobile-18-kotlin-string-template">Put a value inside a string</a></li><li><a href="../../mobile.html?exercise=mobile-19-kotlin-function">Write a Kotlin function</a></li><li><a href="../../mobile.html?exercise=mobile-20-kotlin-default-arguments">Give a parameter a default</a></li><li><a href="../../mobile.html?exercise=mobile-21-kotlin-collections">Work with a list of values</a></li><li><a href="../../mobile.html?exercise=mobile-22-kotlin-class-constructor">Give a type its own setup step</a></li><li><a href="../../mobile.html?exercise=mobile-23-kotlin-data-class">Compare whole objects easily</a></li><li><a href="../../mobile.html?exercise=mobile-24-kotlin-object">Hold one shared instance</a></li><li><a href="../../mobile.html?exercise=mobile-25-kotlin-nullable-type">Say what may hold no value</a></li><li><a href="../../mobile.html?exercise=mobile-26-kotlin-when-expression">Choose a value from several branches</a></li><li><a href="../../mobile.html?exercise=mobile-27-kotlin-for-loop">Count through a range</a></li><li><a href="../../mobile.html?exercise=mobile-28-kotlin-when-type-check">Check the type inside a branch</a></li></ul></section><nav aria-label="Chapter navigation"><a href="mobile-swiftui.html">Previous chapter</a><a href="mobile-android-architecture.html">Next chapter</a></nav></main></body></html>

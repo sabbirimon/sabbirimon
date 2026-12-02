@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Joins · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">SQL Lab</a></p><h1>Joins</h1><p>Combine two tables that share a key, and know which join you actually wanted.</p><section><h2>A foreign key is the link</h2><p>A join matches the rows of two tables where a column in one equals a column in the other. The usual case is a foreign key: `orders.customer_id` points at `customers.id`. The join does not copy anything; it lines the two tables up side by side for the length of the query and throws the extra columns away when the rows are sent back.</p><pre><code>CREATE TABLE orders (
+  id          SERIAL PRIMARY KEY,
+  customer_id INTEGER NOT NULL REFERENCES customers(id),
+  total       NUMERIC(10,2) NOT NULL,
+  placed_at   TIMESTAMPTZ DEFAULT now()
+);</code></pre></section><section><h2>The inner join keeps only the matches</h2><p>An INNER JOIN returns the rows where the join condition holds on both sides. A customer with no orders does not appear, and an order whose customer was deleted does not appear either. This is the join you get by accident when you forget to write the type, and it is the reason a report comes back with fewer rows than expected.</p><pre><code>SELECT c.name, o.total
+FROM customers c
+INNER JOIN orders o ON o.customer_id = c.id
+ORDER BY o.total DESC;</code></pre></section><section><h2>The left join keeps everything on the left</h2><p>A LEFT JOIN returns every row of the left table, with the columns of the right table filled in where a match exists and NULL where it does not. It is the join for &quot;show me everything and whatever detail exists&quot;, and the NULLs are not a bug — they are the answer. The one rule to remember: put the table you must not lose on the left.</p><pre><code>SELECT c.name, COUNT(o.id) AS order_count
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+GROUP BY c.name
+ORDER BY order_count DESC;</code></pre></section><section><h2>Full, right and cross</h2><p>FULL OUTER JOIN keeps the unmatched rows from both sides. RIGHT JOIN is the mirror of LEFT JOIN and is rarely written because it reads badly; use LEFT JOIN with the tables swapped. CROSS JOIN is every row of one table against every row of the other, which is what an accidental missing ON clause produces and is the reason a report suddenly returns a million rows.</p><pre><code>-- Both sides, matched or not
+SELECT c.name, o.total
+FROM customers c
+FULL OUTER JOIN orders o ON o.customer_id = c.id;
+
+-- Every customer against every product
+SELECT c.name, p.name FROM customers c, products p;</code></pre></section><section><h2>Joining more than two tables</h2><p>A join is written one at a time, and each one adds a table to the result. When three tables are involved the condition is often spread across two ON clauses, and the order matters: the first join pairs the rows, and the second join pairs the result. An INNER JOIN followed by a LEFT JOIN keeps every left row, while a LEFT JOIN followed by an INNER JOIN quietly drops the rows that had no match.</p><pre><code>SELECT c.name, o.total, p.name AS product
+FROM customers c
+JOIN orders o       ON o.customer_id = c.id
+JOIN order_items oi ON oi.order_id = o.id
+JOIN products p     ON p.id = oi.product_id
+WHERE p.category = 'shirts';</code></pre></section><section><h2>The filter belongs on the right table</h2><p>A WHERE clause on a joined table turns an outer join into an inner one, because the rows with no match have NULL there and NULL fails the comparison. To keep the outer behaviour and still filter, move the test into the ON clause, where it decides which rows match rather than which rows survive.</p><pre><code>-- This drops the customers with no recent orders
+LEFT JOIN orders o ON o.customer_id = c.id
+WHERE o.total &gt; 100
+
+-- This keeps them, with NULL
+LEFT JOIN orders o ON o.customer_id = c.id AND o.total &gt; 100</code></pre></section><section><h2>Check your understanding</h2><p>Write a LEFT JOIN that lists every customer with their order count, explain what an INNER JOIN would drop, and show why a WHERE on the joined table changes the result.</p></section><section><h2>Practice</h2><ul><li><a href="../../sql.html?exercise=sql-004-inner-and-left-join">Join two tables on a foreign key</a></li><li><a href="../../sql.html?exercise=sql-005-join-three-tables">Join three tables together</a></li><li><a href="../../sql.html?exercise=sql-006-filter-on-the-right-table">Keep the outer join when you filter</a></li></ul></section><nav aria-label="Chapter navigation"><a href="queries-and-filters.html">Previous chapter</a><a href="aggregation.html">Next chapter</a></nav></main></body></html>

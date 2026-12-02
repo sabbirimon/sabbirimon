@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Custom · Docker · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Custom · Docker</h1><p>The free-form Docker exercises.</p><section><h2>Package it properly</h2><p>A Dockerfile that works, a compose file that brings the whole thing up, and a container that starts clean every time. The three together are what &quot;it is containerised&quot; means.</p><pre><code>Dockerfile     how the image is built
+compose.yaml   how the pieces fit together
+.dockerignore  what does not go in</code></pre></section><section><h2>Make it small and quick</h2><p>A small image starts faster and pulls faster. Order the layers by how often they change, run as a non-root user, and use a multi-stage build when the build tools are not needed at runtime.</p><pre><code>FROM node:22-slim AS build
+...
+FROM node:22-slim
+COPY --from=build /app/dist ./dist
+USER node</code></pre></section><section><h2>The build cache is the point</h2><p>Each instruction in a Dockerfile is a layer, and a layer is reused when its instruction and everything above it are unchanged. Copying the source last means the dependency install is cached and only the code changes cause a rebuild.</p><pre><code>COPY package*.json ./
+RUN npm ci          # cached until package.json changes
+COPY . .            # changes on every edit</code></pre></section><section><h2>The image has to be runnable</h2><p>One command, one process, and the process in the foreground so the container can be stopped properly. Declare the port for the record and the volume for the data that has to outlive the container.</p><pre><code>EXPOSE 8080
+VOLUME [&quot;/data&quot;]
+CMD [&quot;node&quot;, &quot;server.js&quot;]</code></pre></section><section><h2>Compose ties it together</h2><p>Compose is where the image meets the things it needs: a database, a cache, a queue. Give each service a name the others use, and wait for the dependency to be healthy before starting the thing that needs it.</p><pre><code>services:
+  notes:
+    build: .
+    ports: [&quot;8080:8080&quot;]
+    depends_on:
+      db:
+        condition: service_healthy</code></pre></section><section><h2>A health check in compose</h2><p>Compose can wait for a service to be healthy before starting the one that needs it. The health check is the same command as the one in a Dockerfile, and the condition is what turns a race into a guarantee.</p><pre><code>services:
+  db:
+    image: postgres:16
+    healthcheck:
+      test: [&quot;CMD-SHELL&quot;, &quot;pg_isready -U postgres&quot;]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy</code></pre></section><section><h2>The named volume</h2><p>The data a container writes has to outlive the container, and a named volume is what makes that true. It is managed by Docker rather than by a path on the host, and it survives `docker compose down` unless the volumes are removed.</p><pre><code>services:
+  db:
+    image: postgres:16
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
+
+docker compose down -v   # this one deletes the data</code></pre></section><section><h2>The environment file</h2><p>Compose reads a `.env` file next to the compose file and substitutes its values. It is where the local development settings live, and it is a file that must not be committed.</p><pre><code># .env
+POSTGRES_PASSWORD=local-dev-password
+DATABASE_URL=postgres://postgres:${POSTGRES_PASSWORD}@db:5432/notes
+
+# .gitignore
+.env</code></pre></section><section><h2>The development loop</h2><p>In development the code is on the host and the container only has the runtime. The bind mount means an edit is visible immediately, and the container restarts on change because the process manager watches the files.</p><pre><code>services:
+  api:
+    build:
+      context: .
+      target: development
+    volumes:
+      - ./src:/app/src
+    command: npm run dev
+    environment:
+      NODE_ENV: development</code></pre></section><section><h2>Building and running in one step</h2><p>The compose file can build the image and start it, so a developer needs one command rather than three. The `--build` flag forces the image to be rebuilt, and without it compose uses the image it already has.</p><pre><code>docker compose up -d --build
+docker compose build --no-cache
+docker compose up api      # just one service
+
+docker compose logs -f --tail=50 api</code></pre></section><section><h2>Troubleshooting a compose stack</h2><p>The first question is always which container is failing and why. The logs of that one container, and its health status, answer most of it; the rest is usually a missing environment variable or a service name that does not resolve.</p><pre><code>docker compose ps
+#   NAME        STATUS
+#   notes-db    Up 2 minutes (healthy)
+#   notes-api   Up 5 seconds (restarting)
+
+docker compose logs --tail=50 notes-api
+docker compose exec notes-api env | grep DATABASE</code></pre></section><section><h2>Reproducing production locally</h2><p>The compose file is the local copy of the production topology. Keeping the same service names, the same environment variables and the same volumes means a bug found locally is a bug that will be found in production too.</p><pre><code>same names        notes-db, notes-api, notes-worker
+same variables    DATABASE_URL, REDIS_URL, LOG_LEVEL
+same ports        5432, 6379, 8080
+
+# so the local run is a rehearsal, not a different system</code></pre></section><section><h2>Logging in compose</h2><p>The logs are collected by the daemon and readable with the compose command. The `--follow` flag streams them, and the `--tail` flag keeps the output bounded so the terminal is usable.</p><pre><code>docker compose logs -f
+docker compose logs -f --tail=20 api
+docker compose logs --no-log-prefix api
+docker compose logs --since 10m api</code></pre></section><section><h2>Scaling a compose stack</h2><p>Compose can run several instances of a service, but only in swarm mode, and the instances share the service name so they load-balance between them. For a plain single-host stack, several replicas is usually done by hand or by an orchestrator.</p><pre><code>docker compose up -d --scale api=3
+docker compose ps
+
+# the port has to be a range for more than one
+ports:
+  - &quot;8080-8082:8080&quot;</code></pre></section><section><h2>Check your understanding</h2><p>Write a Dockerfile and a compose file that start the service from nothing, and say how you made the image smaller.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=custom-001-a-deeper-look-into-node-js-docker-images">A deeper look into Node JavaScript Docker images</a></li></ul></section><nav aria-label="Chapter navigation"><a href="kubernetes-kubernetes-workload-fundamentals-and-lifecycle.html">Previous chapter</a><a href="custom-kubernetes.html">Next chapter</a></nav></main></body></html>

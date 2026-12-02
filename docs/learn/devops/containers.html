@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Containers · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Containers</h1><p>Package a service and run it the same way everywhere.</p><section><h2>An image is a recipe, a container is a running copy</h2><p>An image is an immutable set of layers describing a filesystem and a command to run. A container is a running instance of that image. Starting a container from an image is fast, because the layers are shared and only the top one is written.</p><pre><code>docker images                 what recipes you have
+docker ps                     what is running
+docker ps -a                  what ran, including stopped
+
+docker run hello-world        pull, create, start
+docker run -d hello-world     detached, so the shell comes back</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DGjnup-PuquQ">Docker in 100 seconds</a></p></section><section><h2>The Dockerfile</h2><p>A Dockerfile is the recipe written out. Each instruction is a layer, and the order matters: put the things that change least at the top, so a small change only rebuilds the last layer.</p><pre><code>FROM python:3.12-slim
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+CMD [&quot;python&quot;, &quot;server.py&quot;]</code></pre></section><section><h2>Layers and the cache</h2><p>Each instruction in a Dockerfile makes a layer, and a layer is reused if the instruction and everything before it is unchanged. That is why copying the requirements file before the source is worth doing — the dependency layer is then cached.</p><pre><code># bad: the dependency layer is rebuilt every time
+COPY . .
+RUN pip install -r requirements.txt
+
+# good: only the last layer changes when the source changes
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY . .</code></pre></section><section><h2>Ports and volumes</h2><p>A container has its own network, so a port on the host has to be mapped to a port in the container. A volume keeps data alive when the container is replaced, which is what a database needs.</p><pre><code>docker run -p 8080:8080 notes:latest      host 8080 -&gt; container 8080
+docker run -p 127.0.0.1:8080:8080 notes   only from this machine
+
+docker run -v notes-data:/var/lib/notes notes:latest
+docker volume ls</code></pre></section><section><h2>The lifecycle</h2><p>A container is created, started, stopped and removed, and the states are visible in `docker ps`. Stopping a container keeps its filesystem, removing it throws the filesystem away.</p><pre><code>docker create --name notes notes:latest
+docker start notes
+docker stop notes
+docker rm notes
+
+docker ps -a --filter &quot;status=exited&quot;</code></pre></section><section><h2>The container is a process</h2><p>Underneath, a container is a process with its own namespaces and its own view of the filesystem. What looks like a machine is the kernel giving one process its own pid, its own network stack and its own mount table.</p><pre><code>namespaces  what the process can see:
+  pid     its own process ids
+  net     its own interfaces and ports
+  mount   its own filesystem
+  uts     its own hostname
+
+cgroups  how much it may use</code></pre></section><section><h2>The runtime underneath</h2><p>Docker is the tool you type with. The thing that actually runs the container is a runtime — runc or containerd — and the namespace and cgroup setup is what it does on your behalf.</p><pre><code>docker cli -&gt; dockerd -&gt; containerd -&gt; runc -&gt; the container
+
+ctr manages the images and containers with containerd
+crictl talks to the CRI interface</code></pre></section><section><h2>Creating and starting</h2><p>`docker run` is three commands in one: it creates the container, it starts it and it attaches to it. Running them separately is what lets you configure a container before it ever starts.</p><pre><code>docker create --name notes notes:latest
+docker start notes
+docker attach notes
+
+# the detached form leaves your shell alone
+docker run -d --name notes notes:latest</code></pre></section><section><h2>Stop and kill</h2><p>Stop sends SIGTERM and waits ten seconds before sending SIGKILL. That grace period is what gives the application a chance to close its connections and finish the request it is on. Kill is the immediate SIGKILL, and it is what you use when the container has already stopped responding.</p><pre><code>docker stop notes          SIGTERM, then SIGKILL after 10s
+docker stop -t 30 notes   give it 30 seconds
+docker kill notes          SIGKILL now
+
+# the grace period is what stops a request being cut in half</code></pre></section><section><h2>Restart policies</h2><p>A restart policy decides what happens when the container exits. `no` is the default, `on-failure` restarts only on a non-zero exit, `always` restarts whenever it stops, and `unless-stopped` is the same but stays down after you stopped it deliberately.</p><pre><code>docker run -d --restart unless-stopped notes:latest
+docker run -d --restart=on-failure:5 notes:latest
+
+docker update --restart always notes</code></pre></section><section><h2>Keeping several processes in one container</h2><p>A container has one entry point. Running a web server and a log collector in the same container means one of them becomes a child process, and the supervisor has to restart whichever one dies. The alternative is one container per process, which is why that is the usual advice.</p><pre><code># supervisor.conf
+[program:nginx]
+command=/usr/sbin/nginx -g &quot;daemon off;&quot;
+autorestart=true
+
+[program:agent]
+command=/usr/bin/agent --forever
+autorestart=true</code></pre></section><section><h2>Exec</h2><p>`docker exec` runs a command inside a running container. It is how you look at a live system, and the difference from `docker run` is that it shares the container's namespaces rather than making a new one.</p><pre><code>docker exec -it notes sh
+docker exec -u root -it notes apt-get install -y curl
+docker exec notes ps aux
+
+# exec into the container that is failing, not the one that looks well</code></pre></section><section><h2>Logs</h2><p>A container writes to stdout and stderr, and the runtime keeps the output. The driver decides where it goes: `json-file` writes to disk, `local` keeps only a ring buffer, and `none` discards it. The json-file driver with no limit fills the disk, which is a common outage.</p><pre><code>docker logs -f notes
+docker logs --since 10m --tail 100 notes
+
+# in daemon.json
+{&quot;log-driver&quot;: &quot;local&quot;, &quot;log-opts&quot;: {&quot;max-size&quot;: &quot;10m&quot;, &quot;max-file&quot;: &quot;3&quot;}}</code></pre></section><section><h2>Images and tags</h2><p>An image is identified by a digest and referred to by a tag, and the tag is just a pointer that can move. `latest` is not a version, it is a name that points at whatever was pushed last, and a deployment that says `latest` is a deployment you cannot repeat.</p><pre><code>docker images
+docker tag notes:1.4.0 registry/imons/notes:1.4.0
+docker pull registry/imons/notes@sha256:abc123...
+
+# pin the digest in production</code></pre></section><section><h2>Sharing layers</h2><p>Two images that share a base share the layers on disk, which is why a hundred images of the same base cost far less than a hundred times the base. It is also why the base image is the thing to keep small.</p><pre><code>docker images --format &quot;{{.Repository}} {{.Size}}&quot;
+docker image inspect notes:1.4.0 --format &quot;{{json .RootFS.Layers}}&quot;
+
+# the shared layers are counted once</code></pre></section><section><h2>Building an image from a container</h2><p>You can commit a container into an image, and it is a useful way to capture a machine you got working. It is a bad way to build, because what it captures is every change the container made, including the caches and the temporary files.</p><pre><code>docker run -it --name scratch ubuntu bash
+# install and configure things
+docker commit scratch notes:1.4.0
+
+# useful for capturing, wrong for building</code></pre></section><section><h2>Multi-stage builds</h2><p>The builder stage compiles and the final stage copies only what is needed. The result is a smaller image with no compiler, no package manager and no source, which is smaller to pull and has less in it to attack.</p><pre><code>FROM node:22 AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM node:22-slim
+WORKDIR /app
+COPY --from=build /app/dist ./dist
+CMD [&quot;node&quot;, &quot;dist/server.js&quot;]</code></pre></section><section><h2>Making the image small</h2><p>Every layer adds to the size and every tool left in the image is a tool somebody can use. A slim base, a multi-stage build and removing the package cache afterwards is most of the saving.</p><pre><code>FROM python:3.12-slim
+RUN apt-get update \
+ &amp;&amp; apt-get install -y --no-install-recommends nginx \
+ &amp;&amp; rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir -r requirements.txt</code></pre></section><section><h2>The build context</h2><p>The build context is the folder sent to the daemon, and everything in it is uploaded before the build starts. A `.dockerignore` is what keeps a large context from becoming a slow build.</p><pre><code># .dockerignore
+node_modules
+.git
+*.log
+
+# the context is what the daemon receives
+docker build --no-cache -t notes:1.4.0 .</code></pre></section><section><h2>Volumes and bind mounts</h2><p>A volume is managed by Docker and lives outside the container. A bind mount is a path on the host mounted into the container, and it is the one to use in development because a change on the host appears immediately.</p><pre><code>docker volume create notes-data
+docker run -v notes-data:/var/lib/notes notes:latest
+
+# a bind mount: a path on the host
+docker run -v $(pwd)/src:/app/src notes:latest</code></pre></section><section><h2>In-memory storage</h2><p>A tmpfs mount is a directory in memory instead of on disk. It is much faster and it disappears with the container, which makes it right for a cache and wrong for anything that has to survive.</p><pre><code>docker run --tmpfs /cache:rw,size=64m notes:latest
+
+# fast, and gone when the container stops</code></pre></section><section><h2>Sharing files between containers</h2><p>A named volume is the way: mount the same volume in both containers and they see the same files. This is how a log collector reads what the application wrote.</p><pre><code>docker volume create app-logs
+docker run -v app-logs:/var/log/app notes:latest
+docker run -v app-logs:/var/log/app:ro fluent-bit:latest</code></pre></section><section><h2>Bridge networks</h2><p>Every container is on a bridge network and gets an address on it. Containers on the same bridge can reach each other by name, because Docker runs a small DNS server for exactly that.</p><pre><code>docker network create app-net
+docker run -d --name db --network app-net postgres:16
+docker run --network app-net notes:latest
+
+# the app reaches it at db:5432</code></pre></section><section><h2>Port publishing</h2><p>Publishing a port puts it on the host, and that is what makes the container reachable from outside the machine. Publishing it on 127.0.0.1 keeps it reachable only from the host, which is the right default for anything that is not meant to be public.</p><pre><code>docker run -p 8080:8080 notes:latest        all interfaces
+docker run -p 127.0.0.1:8080:8080 notes  localhost only
+docker run -P notes:latest                   every EXPOSEd port</code></pre></section><section><h2>Compose</h2><p>Compose writes down several containers as one file: the images, the environment, the ports and the networks. It is a description of the whole application rather than of one container.</p><pre><code>services:
+  api:
+    build: ./api
+    environment:
+      - DATABASE_URL=postgres://db:5432/notes
+    depends_on: [db]
+    ports: [&quot;8080:8080&quot;]
+  db:
+    image: postgres:16
+    volumes: [&quot;pgdata:/var/lib/postgresql/data&quot;]
+
+volumes:
+  pgdata:</code></pre></section><section><h2>Running a Compose file</h2><p>Compose has a build step, an up step and a down step. Up creates and starts; down removes the containers and the network but keeps the named volumes unless you pass `--volumes`.</p><pre><code>docker compose build
+docker compose up -d
+docker compose ps
+docker compose logs -f api
+docker compose down
+docker compose down -v    # and the volumes</code></pre></section><section><h2>Registries</h2><p>A registry holds images. Docker Hub is the public one and a private one is usually the account's own. The push is the upload, the pull is the download, and a CI system needs both to publish an artifact.</p><pre><code>docker login registry.imons.dev
+docker tag notes:1.4.0 registry.imons.dev/notes:1.4.0
+docker push registry.imons.dev/notes:1.4.0
+docker pull registry.imons.dev/notes:1.4.0</code></pre></section><section><h2>Filtering and searching</h2><p>With many images and containers the list becomes unreadable, and `--filter` is what makes it usable again. The filters are by label, by state, by name and by ancestor.</p><pre><code>docker images --filter &quot;dangling=true&quot;
+docker ps --filter &quot;status=running&quot; --filter &quot;label=env=prod&quot;
+docker ps --filter &quot;name=notes&quot;
+docker system df      # what is using the disk</code></pre></section><section><h2>Cleaning up</h2><p>Stopped containers, unused images, unused networks and build cache all keep their disk. `docker system prune` removes the unused ones and `docker system df` shows what is there before you do it.</p><pre><code>docker system df
+docker system prune -a --volumes
+
+# the -a and --volumes are what make it dangerous</code></pre></section><section><h2>Check your understanding</h2><p>Build an image from a Dockerfile, run it with a port mapping, and say what the difference is between an image and a container.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=containerd-001-containers-processes-under-the-hood">Containers processes under the hood</a></li><li><a href="../../devops.html?exercise=containerd-002-managing-container-images-with-ctr-in-co">Managing container images with ctr in containerd</a></li><li><a href="../../devops.html?exercise=docker-001-running-an-nginx-web-server-in-a-docker-">Running an Nginx web server in a Docker</a></li><li><a href="../../devops.html?exercise=docker-002-understanding-the-lifecycle-of-a-contain">Understanding the lifecycle of a containers</a></li><li><a href="../../devops.html?exercise=docker-003-differentiating-docker-stop-vs-kill">Differentiating Docker stop vs kill</a></li><li><a href="../../devops.html?exercise=docker-004-docker-container-restart-policies">Docker container restart policies</a></li><li><a href="../../devops.html?exercise=docker-005-filtering-docker-images">Create a sample image for filtering</a></li><li><a href="../../devops.html?exercise=docker-006-searching-docker-hub-using-cli">Searching Docker hub using CLI</a></li><li><a href="../../devops.html?exercise=docker-007-automatic-restart-of-docker-containers">Automatic restart of Docker containers</a></li><li><a href="../../devops.html?exercise=docker-008-deploying-a-monitored-nginx-web-server-u">Deploying a monitored Nginx web server u</a></li><li><a href="../../devops.html?exercise=docker-009-setting-up-a-host-like-environment-using">Setting up a host like environment using</a></li><li><a href="../../devops.html?exercise=docker-010-keeping-containers-running-with-supervis">Keeping containers running with supervisor</a></li><li><a href="../../devops.html?exercise=docker-011-understanding-docker-bind-mounts">Understanding Docker bind mounts</a></li><li><a href="../../devops.html?exercise=docker-012-in-memory-storage">In memory storage</a></li><li><a href="../../devops.html?exercise=docker-013-working-with-docker-volumes">Working with Docker volumes</a></li><li><a href="../../devops.html?exercise=docker-014-log-sharing-between-containers">Log sharing between containers</a></li><li><a href="../../devops.html?exercise=docker-015-communication-between-containers-in-a-cu">Communication between containers in a custom</a></li><li><a href="../../devops.html?exercise=docker-016-understanding-bridge-networks-in-docker-">Understanding bridge networks in Docker</a></li><li><a href="../../devops.html?exercise=docker-017-creating-and-managing-your-own-docker-im">Creating and managing your own Docker image</a></li><li><a href="../../devops.html?exercise=docker-018-understanding-docker-image-layer-sharing">Understanding Docker image layer sharing</a></li><li><a href="../../devops.html?exercise=docker-019-building-docker-images-from-a-container">Building Docker images from a container</a></li><li><a href="../../devops.html?exercise=docker-020-create-and-commit-an-ubuntu-container-wi">Create and commit an ubuntu container will</a></li><li><a href="../../devops.html?exercise=docker-021-exploring-docker-image-layers-and-size-m">Exploring Docker image layers and sizes m</a></li><li><a href="../../devops.html?exercise=docker-022-containerizing-a-single-container-node-j">Containerizing a single container Node j</a></li><li><a href="../../devops.html?exercise=docker-023-multi-stage-builds-with-a-simple-node-js">Multi stage builds with a simple Node JavaScript (Part 2)</a></li><li><a href="../../devops.html?exercise=docker-024-introduction-to-docker-compose">Introduction to Docker compose (Part 2)</a></li><li><a href="../../devops.html?exercise=docker-025-deploy-the-multi-container-application-u">Deploy the multi container applications u</a></li><li><a href="../../devops.html?exercise=docker-026-a-deeper-look-into-node-js-docker-images">A deeper look into Node JavaScript Docker images (Part 2)</a></li><li><a href="../../devops.html?exercise=dockyard-001-dockyard-lab-01-container-launch-operati">Dockyard lab container launch operati</a></li><li><a href="../../devops.html?exercise=dockyard-002-dockyard-lab-02-container-stop-operation">Dockyard lab container stop operations</a></li><li><a href="../../devops.html?exercise=dockyard-003-dockyard-lab-03-container-exec-operation">Dockyard lab container exec operation</a></li><li><a href="../../devops.html?exercise=dockyard-004-dockyard-lab-04-container-logs-operation">Dockyard lab container logs operation</a></li><li><a href="../../devops.html?exercise=dockyard-005-dockyard-lab-05-container-management-and">Dockyard lab container management and</a></li><li><a href="../../devops.html?exercise=dockyard-006-dockyard-lab-06-code-refactoring-and-tok">Dockyard lab code refactoring and token</a></li></ul></section><nav aria-label="Chapter navigation"><a href="containers-docker-in-action.html">Next chapter</a></nav></main></body></html>

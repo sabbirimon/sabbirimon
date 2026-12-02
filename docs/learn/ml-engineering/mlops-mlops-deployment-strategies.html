@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MLOps · MLOps Deployment Strategies · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">ML Engineering Lab</a></p><h1>MLOps · MLOps Deployment Strategies</h1><p>Release a new model without taking the service down.</p><section><h2>The four strategies</h2><p>Recreate tears the old version down and brings the new one up, so there is a gap. Rolling replaces the instances a few at a time. Blue-green runs both versions at once and switches the traffic. Canary sends a small share of the traffic to the new version first.</p><pre><code>recreate     downtime, simple
+rolling      replaces a few at a time, no downtime
+blue-green   both live, switch the traffic
+canary       a small share first, then all of it</code></pre></section><section><h2>Blue-green with a load balancer</h2><p>Both versions run at once and the balancer decides which one gets the traffic. Switching is a configuration change, so it takes a second and can be undone just as fast. The cost is that you run twice the capacity for a while.</p><pre><code>upstream notes {
+    server notes_blue:8080;
+    server notes_green:8080;
+}
+
+# switch:
+upstream notes {
+    server notes_green:8080;
+    server notes_blue:8080;
+}
+
+nginx -s reload</code></pre></section><section><h2>Weighted traffic shifting</h2><p>The traffic is split by weight rather than switched. It is how a canary is done and how an A/B test is run, and the weights can be changed while the service is running.</p><pre><code>weights: { v1: 95, v2: 5 }
+# then: { v1: 50, v2: 50 } and finally { v1: 0, v2: 100 }
+
+# the same idea with a lambda alias:
+#   alias weighted: 5% to v2, 95% to v1</code></pre></section><section><h2>Choosing the weights</h2><p>A canary starts small and grows as the numbers stay good. The rule is to start at about five percent, watch the error rate and the latency, and step up only if nothing moved.</p><pre><code>5%  for an hour     the error rate is the first thing to look at
+25% for an hour
+50%  for a day
+100% and retire the old version</code></pre></section><section><h2>Rolling back in a second</h2><p>A rollback is only fast if the old version is still running. Blue-green keeps it alive behind the switch, so undoing the change is the same operation as making it: another configuration reload. A rolling deployment cannot do this, because the old instances are already gone.</p><pre><code># the rollback is a config change, not a rebuild
+nginx -s reload
+
+# the old version was never taken down</code></pre></section><section><h2>Blue-green on AWS</h2><p>On AWS the two versions are two Auto Scaling groups behind one load balancer. The target group is the switch: the traffic is pointed at one group, the other keeps running until it is proven unnecessary.</p><pre><code>listener -&gt; target group A (blue)
+         -&gt; target group B (green)
+
+# switch by changing the listener rule
+# the other group stays warm until you remove it</code></pre></section><section><h2>Blue-green on Kubernetes</h2><p>On Kubernetes the two versions are two Deployments. A Service points at one of them, and switching is changing the selector. The old Deployment is scaled to zero rather than deleted, so the rollback is one command.</p><pre><code>kubectl patch service notes \
+  -p '{&quot;spec&quot;:{&quot;selector&quot;:{&quot;version&quot;:&quot;green&quot;}}}'
+
+kubectl scale deployment notes-blue --replicas=0</code></pre></section><section><h2>Serverless switching</h2><p>A Lambda function has immutable versions, and an alias is a pointer that can be moved. The alias carries the traffic weight, so the canary is a number on the alias rather than a change to the function. Moving the alias is instant.</p><pre><code>aws lambda create-alias --function-name notes \
+  --function-version 3 --name live
+
+aws lambda update-alias --function-name notes \
+  --name live --routing-config &quot;AdditionalVersionWeights={\&quot;3\&quot;=0.05}&quot;</code></pre></section><section><h2>A canary with an application load balancer</h2><p>An ALB canary is a rule with two target groups: one carries the bulk of the traffic and the other carries a small weight. The weight is a number in the rule, so it can be raised and lowered while the service keeps running.</p><pre><code>listener rule:
+  target group stable   weight 95
+  target group canary   weight 5
+
+# the canary is a new target group with a new target</code></pre></section><section><h2>Weighted routing in Nginx</h2><p>Nginx does the same thing with a weight on each server in the upstream. The weights do not have to add up to a hundred; they are relative. The split is checked at request time, so it works with any number of workers.</p><pre><code>upstream notes {
+    server notes_v1:8080 weight=95;
+    server notes_v2:8080 weight=5;
+}
+
+nginx -s reload</code></pre></section><section><h2>Check your understanding</h2><p>Name the four deployment strategies, say what the cost of blue-green is and describe how you would step a canary up.</p></section><section><h2>Practice</h2><ul><li><a href="../../ml-engineering.html?exercise=mlops-089-instant-model-rollback-with-nginx-blue-g">Instant model rollback with Nginx blue g</a></li><li><a href="../../ml-engineering.html?exercise=mlops-090-ml-model-blue-green-deployment-with-aws-">ML model blue green Deployment with AWS</a></li><li><a href="../../ml-engineering.html?exercise=mlops-091-blue-green-ml-deployment-on-kubernetes">Blue green ML Deployment on Kubernetes</a></li><li><a href="../../ml-engineering.html?exercise=mlops-092-serverless-ml-model-switching-with-aws-l">Serverless ML model switching with AWS l</a></li><li><a href="../../ml-engineering.html?exercise=mlops-093-risk-free-ml-rollout-with-aws-alb-canary">Risk-free ML rollout with an AWS ALB canary</a></li><li><a href="../../ml-engineering.html?exercise=mlops-094-gradual-model-release-with-nginx-weighte">Gradual Model Release with Nginx Weighted Routing</a></li><li><a href="../../ml-engineering.html?exercise=mlops-095-introduction">Introduction (Part 18)</a></li></ul></section><nav aria-label="Chapter navigation"><a href="mlops-docker-and-containerization.html">Previous chapter</a><a href="mlops-mlflow-labs.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Transactions and locking · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">SQL Lab</a></p><h1>Transactions and locking</h1><p>Make a group of statements either all happen or none of them happen, and know when they will fight each other.</p><section><h2>What a transaction promises</h2><p>A transaction is a group of statements the database treats as one unit. It gives four guarantees, usually called ACID: atomicity, so either every statement lands or none does; consistency, so the rules on the data still hold at the end; isolation, so a concurrent transaction does not see half of your work; and durability, so a committed change survives a crash.</p><pre><code>BEGIN;
+  UPDATE account SET balance = balance - 100 WHERE id = 1;
+  UPDATE account SET balance = balance + 100 WHERE id = 2;
+COMMIT;
+
+-- If anything goes wrong before the COMMIT
+ROLLBACK;</code></pre></section><section><h2>BEGIN, COMMIT and ROLLBACK</h2><p>`BEGIN` opens a transaction, `COMMIT` makes it permanent and `ROLLBACK` undoes it. Most clients also have an autocommit mode, where every statement is its own transaction, and that mode is the default. A transaction is not free, so the habit to build is to open one only when several statements must agree.</p><pre><code>-- Autocommit is on by default: each statement commits itself
+BEGIN;
+  INSERT INTO orders (customer_id, total) VALUES (1, 50);
+  UPDATE stock SET quantity = quantity - 1 WHERE product_id = 9;
+COMMIT;
+
+-- Anything that fails leaves the transaction open
+-- and its changes invisible until you decide.</code></pre></section><section><h2>The four isolation levels</h2><p>Isolation is how much of another transaction a query may see. READ UNCOMMITTED lets it see uncommitted changes, which is the fastest and the dirtiest. READ COMMITTED sees only committed data and is the Postgres default. REPEATABLE READ keeps one snapshot for the whole transaction, so the same query gives the same answer twice. SERIALIZABLE makes transactions behave as if they ran one after another, and the database will abort one of them if it cannot guarantee that.</p><pre><code>SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;</code></pre></section><section><h2>The three problems isolation prevents</h2><p>Dirty read is reading another transaction's uncommitted change, so it reads a value that may never exist. Non-repeatable read is reading the same row twice in one transaction and getting two different values because someone changed it in between. Phantom read is a query that reads a set of rows and finds more rows the second time because someone inserted a matching row.</p><pre><code>-- A repeatable-read transaction does not change under it
+BEGIN ISOLATION LEVEL REPEATABLE READ;
+  SELECT count(*) FROM orders WHERE total &gt; 100;  -- 12
+  -- another transaction inserts 5 matching rows
+  SELECT count(*) FROM orders WHERE total &gt; 100;  -- still 12
+COMMIT;</code></pre></section><section><h2>Row locks and the two kinds of conflict</h2><p>When two transactions touch the same row, one waits for the other. The lock is taken by `SELECT ... FOR UPDATE`, which locks the rows it read so nobody may change them until the transaction ends. `FOR SHARE` locks them too but only against a change, so many readers may hold it. The two kinds of conflict are a write lock waiting for a write lock, and a read waiting for a write.</p><pre><code>BEGIN;
+  SELECT total FROM orders WHERE id = 42 FOR UPDATE;
+  -- nobody else may change this row now
+  UPDATE orders SET total = 60 WHERE id = 42;
+COMMIT;
+
+-- Lock only against changes
+SELECT total FROM orders WHERE id = 42 FOR SHARE;</code></pre></section><section><h2>Deadlock, and how the database gets out of it</h2><p>A deadlock is two transactions each waiting for a lock the other holds. The database notices the cycle and kills one of them, so the survivor finishes and the victim gets an error and has to try again. The way to avoid causing one is to lock in the same order every time, and to keep transactions short so locks are not held for long.</p><pre><code>-- Transaction A locks 1 then 2
+BEGIN;
+  SELECT * FROM account WHERE id = 1 FOR UPDATE;
+  SELECT * FROM account WHERE id = 2 FOR UPDATE;
+COMMIT;
+
+-- Transaction B locks 2 then 1: deadlock
+-- Always take the locks in the same order.</code></pre></section><section><h2>Check your understanding</h2><p>Write a transaction that moves money between two accounts and rolls back if the second update fails, and name the isolation level that stops a second read seeing a different answer.</p></section><section><h2>Practice</h2><ul><li><a href="../../sql.html?exercise=sql-010-transaction-with-commit-and-rollback">Move money inside a transaction</a></li><li><a href="../../sql.html?exercise=sql-011-isolation-levels">Set the isolation level of a transaction</a></li><li><a href="../../sql.html?exercise=sql-012-row-locking-and-deadlock">Lock a row and avoid the deadlock</a></li></ul></section><nav aria-label="Chapter navigation"><a href="data-services-watching-for-changes.html">Previous chapter</a><a href="replication.html">Next chapter</a></nav></main></body></html>

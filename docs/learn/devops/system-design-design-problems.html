@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>System design · Design Problems · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>System design · Design Problems</h1><p>Work through the design problems that come up again and again.</p><section><h2>The URL shortener</h2><p>The small version: write a key, store it, redirect. The interesting part is the key — a counter gives short keys but needs a lookup, and a hash of the URL needs a collision check.</p><pre><code>POST /urls  {&quot;long&quot;: &quot;https://example.com/a/very/long/path&quot;}
+GET  /r/8f21   -&gt; 302 to the long URL
+
+key = base62(counter)   or   base62(hash(long))</code></pre></section><section><h2>The rate limiter</h2><p>Two ways to do it. A token bucket refills at a steady rate and lets a burst through, and it is the one most systems want. A fixed window is simpler and has a bad edge at the boundary.</p><pre><code>token bucket:  refill 10 tokens a second, allow a burst of 50
+
+state: tokens + last_refill_time
+check:   refill, then if tokens &gt;= 1 take one and allow</code></pre></section><section><h2>The feed</h2><p>Two ways to build a feed. Fan-out on write pushes the item to every follower's feed at the time it is written, which is fast to read and slow to write. Fan-out on read pulls at the time it is read, which is the opposite.</p><pre><code>fan out on write   fast read, slow write, no work for inactive users
+fan out on read    slow read, fast write, work is done only when it is needed
+
+pull on read + push for the heavy users is the usual answer</code></pre></section><section><h2>The notification service</h2><p>A queue in the middle and workers pulling from it. The queue absorbs the burst, the workers scale with the queue rather than with the traffic, and a failed delivery is retried without the user waiting.</p><pre><code>API  -&gt;  queue  -&gt;  workers  -&gt;  email / push
+
+the API returns as soon as the item is queued</code></pre></section><section><h2>The file storage</h2><p>The service holds the metadata and the bytes go to object storage. A pre-signed URL lets the client upload directly, which keeps the large transfer off the service entirely.</p><pre><code>1. client asks to upload
+2. service creates the record and signs a URL
+3. client PUTs the bytes straight to object storage
+4. service records that it is done</code></pre></section><section><h2>The chat system</h2><p>The problem is the connection: millions of people holding a socket open. The answer is a persistent connection layer — WebSockets or long polling — with the messages fanned out from a small number of servers.</p><pre><code>client  -&gt; connection server -&gt; pub/sub -&gt; client
+
+one server holds many connections
+the messages go through the bus, not through the server</code></pre></section><section><h2>The video streaming platform</h2><p>The video is uploaded once and served many times, so the storage and the delivery are separate from the metadata. A CDN caches the chunks near the viewer, and the origin serves the parts that are not cached.</p><pre><code>upload -&gt; transcode -&gt; object storage -&gt; CDN
+
+the origin serves the miss
+the CDN serves the hit</code></pre></section><section><h2>The news feed and the timeline</h2><p>A feed is a fan-out problem, and the fan-out is on write for the active users and on read for the rest. A hybrid pushes to the heavy followers and pulls for the rest, and it is the answer almost every real feed settles on.</p><pre><code>hybrid:
+  push to the top 100 followers on write
+  pull from the source for everybody else
+  merge and de-duplicate at read time</code></pre></section><section><h2>The ticket booking system</h2><p>The hard part is the seat. Two people cannot have the same seat, so the booking takes a lock on the row or the seat and holds it for a few minutes. The expiry is what stops a person holding every seat by walking away.</p><pre><code>SELECT ... FOR UPDATE  -- hold the seat
+  hold expires in 5 minutes
+  a background job releases the expired holds</code></pre></section><section><h2>The ride hailing service</h2><p>The hard part is matching: a driver and a rider are both near each other and both moving. The usual design keeps the matching in memory — one process owns the map of the city — and writes the durable record afterwards.</p><pre><code>matchmaker (in memory, per city)
+  drivers in a grid
+  riders waiting
+  match by distance and direction
+
+the trip record goes to the database</code></pre></section><section><h2>The distributed lock</h2><p>Sometimes one job must happen at a time. A lock in the database with a lease and an owner is enough for most cases, and the lease is the important part — a lock with no expiry is a lock that is never released.</p><pre><code>INSERT INTO locks (name, owner, expires_at) VALUES (?, ?, now() + 30s);
+
+# take it only if it is free or expired
+# always release it, including on failure</code></pre></section><section><h2>The search system</h2><p>A database cannot search inside a document. The answer is an inverted index in a search engine, fed by a change stream from the database, and the index is a copy that is allowed to be a few seconds behind.</p><pre><code>postgres -&gt; change data capture -&gt; indexer -&gt; search engine
+
+query the search engine, not the database</code></pre></section><section><h2>The job scheduler</h2><p>Work that runs later needs a queue with a time. A cron in every application server duplicates the job; a scheduler service with one leader is what stops that, and the leader is elected rather than assumed.</p><pre><code>scheduler (one leader)
+  -&gt; writes the job into the queue at the due time
+  -&gt; a worker takes it
+
+the leader is elected, not configured</code></pre></section><section><h2>The metrics system</h2><p>A lot of numbers arrive a second and each one has a label. The answer is a time-series store that keeps the data in a compact form and answers a range query in a fraction of a second, which is what makes the dashboards possible.</p><pre><code>metrics -&gt; collector -&gt; time-series store -&gt; query -&gt; dashboard
+
+the labels are the index
+the timestamp is the key</code></pre></section><section><h2>The design review questions</h2><p>The same five questions find the weakness in most designs: what happens when one part is slow, what happens when it is down, what happens when it is overloaded, how do you recover, and how do you know it is broken.</p><pre><code>slow      what is the timeout?
+down      what does the caller see?
+overload  what is the backpressure?
+recover   what is the rollback?
+broken    which alert fires?</code></pre></section><section><h2>Say the trade-offs out loud</h2><p>A design that has no trade-offs is a design that has not been thought about. Every choice you make rules something out, and saying which rule makes the design reviewable.</p><pre><code>&quot;I am choosing a cache, which means stale reads for up to 60 seconds.&quot;
+&quot;I am choosing eventual consistency, which means the follower count may lag.&quot;
+&quot;I am choosing a queue, which means the user does not see the result immediately.&quot;</code></pre></section><section><h2>Check your understanding</h2><p>Describe the design for a URL shortener and for a rate limiter, and say which of the two rate limiting approaches you would use.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=sysdesign-009-building-a-kafka-like-message-broker-in-">Building a kafka like message broker building</a></li><li><a href="../../devops.html?exercise=sysdesign-010-designing-a-url-shortener">Designing a url shortener</a></li><li><a href="../../devops.html?exercise=sysdesign-011-designing-a-chat-application-like-whatsa">Designing a chat application like whatsa</a></li></ul></section><nav aria-label="Chapter navigation"><a href="system-design.html">Previous chapter</a><a href="system-design-introduction.html">Next chapter</a></nav></main></body></html>

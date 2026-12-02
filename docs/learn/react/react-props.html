@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>React · Props · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">React Lab</a></p><h1>React · Props</h1><p>Pass data into a component and control how it can be used.</p><section><h2>Props are read-only</h2><p>A component receives props and must not change them. A parent owns the data and decides what the child gets; the child renders what it was given. If a child needs to change something, it asks the parent, and the parent changes it.</p><pre><code>function Counter({ value, onChange }) {
+  return &lt;button onClick={() =&gt; onChange(value + 1)}&gt;{value}&lt;/button&gt;;
+}
+
+// the child never writes to props:
+// props.value = 5   is wrong</code></pre></section><section><h2>Destructuring in the parameter</h2><p>The props object is usually destructured in the parameter list, which names each prop and gives it a default in the same breath. The defaults apply when the parent leaves the prop out, which is what makes a prop optional in practice.</p><pre><code>function Card({ title, subtitle = &quot;No subtitle&quot;, tags = [] }) {
+  return (
+    &lt;article&gt;
+      &lt;h2&gt;{title}&lt;/h2&gt;
+      &lt;p&gt;{subtitle}&lt;/p&gt;
+      &lt;ul&gt;{tags.map(t =&gt; &lt;li key={t}&gt;{t}&lt;/li&gt;)}&lt;/ul&gt;
+    &lt;/article&gt;
+  );
+}</code></pre></section><section><h2>Children and the children prop</h2><p>The content between the tags of a component becomes the `children` prop. It can be a single node or several, and it is how a layout or a card wraps whatever it is given without knowing what that is.</p><pre><code>function Panel({ title, children }) {
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;{title}&lt;/h2&gt;
+      {children}
+    &lt;/section&gt;
+  );
+}
+
+&lt;Panel title=&quot;Exercises&quot;&gt;
+  &lt;p&gt;Anything goes in here.&lt;/p&gt;
+&lt;/Panel&gt;</code></pre></section><section><h2>Spreading and renaming</h2><p>The spread operator copies every prop of an object into the element, which is how you pass a bag of props without naming them one by one. The `key` prop is special: React uses it to tell rows apart in a list, and it is not passed down to the component as a normal prop.</p><pre><code>&lt;Card {...card} /&gt;   // title, subtitle and the rest
+
+function Row({ id, name }) {
+  // id is the key, so it is not in props
+  return &lt;li&gt;{name}&lt;/li&gt;;
+}
+
+{rows.map(r =&gt; &lt;Row key={r.id} id={r.id} name={r.name} /&gt;)}</code></pre></section><section><h2>Functions as props</h2><p>A prop can be a function, and that is how a child asks the parent to do something. The child calls the function it was given rather than doing the work itself, so the parent keeps control of the data and the child stays simple.</p><pre><code>function AddButton({ onAdd }) {
+  return &lt;button onClick={onAdd}&gt;Add&lt;/button&gt;;
+}
+
+&lt;AddButton onAdd={() =&gt; setItems([...items, newItem])} /&gt;</code></pre></section><section><h2>Children as a function</h2><p>When a component needs to decide what its children look like, it takes a function instead of a node. The function receives whatever the parent wants to pass, so the parent decides the data and the component decides the shape.</p><pre><code>function List({ items, children }) {
+  return &lt;ul&gt;{items.map(item =&gt; children(item))}&lt;/ul&gt;;
+}
+
+&lt;List items={tracks}&gt;
+  {track =&gt; &lt;li key={track.id}&gt;{track.name}&lt;/li&gt;}
+&lt;/List&gt;</code></pre></section><section><h2>Check your understanding</h2><p>Write a component that takes a title, a tag list with a default and a callback, and explain what children is.</p></section><section><h2>Practice</h2><ul><li><a href="../../react.html?exercise=react-04-send-values-with-props">Send values with props</a></li><li><a href="../../react.html?exercise=react-05-pass-props-down">Pass props down</a></li><li><a href="../../react.html?exercise=react-06-render-children">Render children</a></li></ul></section><nav aria-label="Chapter navigation"><a href="react-jsx.html">Previous chapter</a><a href="react-state.html">Next chapter</a></nav></main></body></html>

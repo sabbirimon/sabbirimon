@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Security · Access · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cybersecurity Lab</a></p><h1>Security · Access</h1><p>Control who may do what, and make the machine identities as disciplined as the human ones.</p><section><h2>Least privilege</h2><p>Least privilege says each identity gets exactly the permissions its work needs and nothing more. It is measured by three things: whether the permission was granted at all, whether it is still needed, and whether it is used. The first is caught by the review of what a role contains, the second by the review of who holds it, and the third by the usage data — and the third is the one that finds the grants nobody noticed.</p><pre><code>def least_privilege(assigned, required):
+    return sorted(set(assigned) - set(required))</code></pre></section><section><h2>Separation of duties</h2><p>One person being able to request a payment, approve it and issue it means one compromised account can move money. Splitting the three across two people means one account cannot. The same logic applies to the administrator account, which should not be the one used for the day job — that separation is what makes the logs meaningful.</p><pre><code>the three-person rule for a payment:
+  requester   may create the request
+  approver    may approve it
+  payer       may issue it
+
+# and the administrator account is never the daily account</code></pre></section><section><h2>The roles and the policy</h2><p>A role is a named bundle of permissions. A policy is the document that says what a role may do, and it has three parts: the effect, the actions and the resources. The commonest and most dangerous mistake is the wildcard — an effect of Allow with an action of `*` and a resource of `*` is the same as no policy at all, and it is what most of the examples on the internet show.</p><pre><code>{
+  &quot;Effect&quot;: &quot;Allow&quot;,
+  &quot;Action&quot;: [&quot;s3:GetObject&quot;, &quot;s3:ListBucket&quot;],
+  &quot;Resource&quot;: [&quot;arn:aws:s3:::reports&quot;, &quot;arn:aws:s3:::reports/*&quot;]
+}
+
+# and the one that is really a wildcard
+&quot;Action&quot;: &quot;*&quot;, &quot;Resource&quot;: &quot;*&quot;</code></pre></section><section><h2>The boundary</h2><p>A permissions boundary caps what an identity can ever do, whatever else grants it. It sits below the identity policy, so the effective permission is the more restrictive of the two. It is the right control for an account that manages other accounts, where the ability to escalate is itself the risk.</p><pre><code>aws iam create-user --user-name contractor \
+  --permissions-boundary arn:aws:iam::123456789012:policy/ContractorBoundary
+
+# the effective permission is the lower of the two policies</code></pre></section><section><h2>The federation</h2><p>Federation means trusting an identity that was established elsewhere. OpenID Connect is the protocol: the identity provider issues a signed token, the cloud validates it against the issuer and the audience, and the roles come from a claim in it. The trust policy is the security boundary, and its two mistakes — a wrong audience and a wrong issuer — are the two ways in.</p><pre><code>{
+  &quot;Condition&quot;: {
+    &quot;StringEquals&quot;: {
+      &quot;token.actions.githubusercontent.com:aud&quot;: &quot;sts.amazonaws.com&quot;
+    },
+    &quot;StringLike&quot;: {
+      &quot;token.actions.githubusercontent.com:sub&quot;: &quot;repo:my-org/my-repo:*&quot;
+    }
+  }
+}</code></pre></section><section><h2>The second factor</h2><p>Multi-factor authentication changes the arithmetic for an attacker rather than the inconvenience for the user. The factors are something you know, something you have and something you are, and the strong ones are the second and the third, because they cannot be phished. A push approval that can be accepted by reflex is worth much less than one that cannot.</p><pre><code>something you know    the password
+something you have   the phone, the token, the passkey
+something you are    the fingerprint, the face
+
+# the one to avoid: an SMS code and a push that never expires</code></pre></section><section><h2>The conditional access</h2><p>A conditional access policy is a rule about the circumstances of a sign-in: the location, the device, the time, the risk. Its value is that it makes an impossible sign-in impossible — a sign-in from a country the user has never been in, at three in the morning, from a device that has never been seen, can be blocked outright without knowing anything about the attacker.</p><pre><code>{
+  &quot;Conditions&quot;: {
+    &quot;locations&quot;: {
+      &quot;not&quot;: {
+        &quot;include&quot;: [&quot;Allowed location&quot;]
+      }
+    }
+  },
+  &quot;GrantControls&quot;: {
+    &quot;operator&quot;: &quot;OR&quot;,
+    &quot;builtInControls&quot;: [&quot;blockSignIn&quot;]
+  }
+}</code></pre></section><section><h2>The service identity</h2><p>A workload that runs on a schedule, a CI job and a function all need an identity, and the modern one is a managed identity that the platform vends automatically and rotates. The older pattern — a key stored in the environment of the runner — works until the runner is shared, the log is captured or the secret is copied into a ticket. The managed identity removes the stored secret entirely.</p><pre><code># the instance asks for a token and the platform gives it one
+aws ec2 describe-instance-credential-specification \
+  --instance-id i-12345678
+
+# and the function gets it from the environment
+def handler(event, context):
+    token = os.environ[&quot;AWS_CONTAINER_CREDENTIALS_RELATIVE_URI&quot;]</code></pre></section><section><h2>The access review</h2><p>A review is a periodic answer to the question &quot;does this person still need this&quot;. It works when it is a list of exceptions rather than a list of approvals, because the default in a review is that the access stays until someone objects. The access that is most likely to be wrong is the access granted for a project that has ended, and the only way to find it is to look.</p><pre><code>def stale_access(assignments, last_used):
+    stale = []
+    for name, role in assignments.items():
+        days = (now() - last_used.get(name, EPOCH)).days
+        if days &gt; 90:
+            stale.append({&quot;user&quot;: name, &quot;role&quot;: role, &quot;unused_days&quot;: days})
+    return stale</code></pre></section><section><h2>Check your understanding</h2><p>Write the least-privilege function that names the permissions to remove, write the role policy and the permissions boundary, write the OIDC trust condition, set the conditional access policy that blocks a sign-in from an unlisted location, require MFA for the administrators, and write the access review that finds the grants nobody uses.</p></section><section><h2>Practice</h2><ul><li><a href="../../security.html?exercise=sec-21-least-privilege">Cut the permissions down</a></li><li><a href="../../security.html?exercise=sec-22-sso-policy">Write the conditional access policy</a></li><li><a href="../../security.html?exercise=sec-23-mfa-policy">Require the second factor</a></li><li><a href="../../security.html?exercise=sec-24-privileged-account">Separate the administrator</a></li><li><a href="../../security.html?exercise=sec-25-session-timeout">Close the idle session</a></li><li><a href="../../security.html?exercise=sec-26-service-account">Give the service its own identity</a></li><li><a href="../../security.html?exercise=sec-27-review-access">Review who has access</a></li><li><a href="../../security.html?exercise=sec-28-password-policy">Write the password policy</a></li></ul></section><nav aria-label="Chapter navigation"><a href="security-data.html">Previous chapter</a><a href="security-network.html">Next chapter</a></nav></main></body></html>

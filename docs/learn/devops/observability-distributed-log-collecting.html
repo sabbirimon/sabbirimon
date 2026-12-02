@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Observability · Distributed Log collecting · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Observability · Distributed Log collecting</h1><p>Get the logs of every service in one place.</p><section><h2>The problem of scattered logs</h2><p>A request touches a dozen services, and when it fails you have to read a dozen log files. Collecting them centrally is what turns that into one search across everything.</p><pre><code>app-a  -&gt; log file
+app-b  -&gt; log file
+app-c  -&gt; log file
+     (one search across all of them)</code></pre></section><section><h2>The collector</h2><p>An agent runs on every node, reads the container log files and ships the lines to the central store. The agent adds the labels that say where the line came from, and those labels are what make the search useful.</p><pre><code>api -&gt; /var/log/pods/*/notes/*.log
+web -&gt; /var/log/pods/*/gateway/*.log
+
+labels: namespace, pod, container, app</code></pre></section><section><h2>The trace identifier</h2><p>The single most useful thing in a log line is the identifier of the request it belongs to. Write it into every line and one search finds the whole story of one request.</p><pre><code>app-a  ... request_id=r-8f21 ...
+app-b  ... request_id=r-8f21 ...
+app-c  ... request_id=r-8f21 ...
+
+{app=~&quot;app-a|app-b|app-c&quot;} |=&quot;r-8f21&quot;</code></pre></section><section><h2>What to collect</h2><p>Not every line should be shipped. Debug lines are noise in production, and a line with a value in it that should not be there is a leak. A level filter at the collector is the cheapest place to fix both.</p><pre><code>levels:  error, warn, info        shipped
+         debug                   dropped
+
+# and a check for anything that looks like a credential</code></pre></section><section><h2>The agent as a sidecar</h2><p>A sidecar agent runs in the same pod as the application and reads its log files through the shared volume. It gives every pod its own collector with the right labels, which is the pattern the Helm chart for Loki uses.</p><pre><code>containers:
+  - name: app
+    volumeMounts:
+      - {name: logs, mountPath: /var/log/app}
+  - name: promtail
+    image: grafana/promtail:3.0.0
+    args: [&quot;-config.file=/etc/promtail/config.yaml&quot;]
+    volumeMounts:
+      - {name: logs, mountPath: /var/log/app, readOnly: true}</code></pre></section><section><h2>The DaemonSet</h2><p>A DaemonSet runs one agent per node and reads the logs of all the pods on that node. It is the cheaper pattern for a big cluster, because there is one agent per machine rather than one per pod.</p><pre><code>apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: promtail
+spec:
+  selector:
+    matchLabels: {app: promtail}
+  template:
+    metadata:
+      labels: {app: promtail}
+    spec:
+      hostNetwork: true
+      containers:
+        - name: promtail
+          image: grafana/promtail:3.0.0</code></pre></section><section><h2>The container log format</h2><p>The runtime writes the container output to a file on the node, one line per message, with the timestamp and the stream. That file is what the agent reads, and reading it directly is the simplest possible collector.</p><pre><code>/var/log/pods/&lt;namespace&gt;_&lt;pod&gt;_&lt;uid&gt;/&lt;container&gt;/0.log
+
+# the line format
+2026-11-29T10:14:03.221Z stdout F request r-8f21 started</code></pre></section><section><h2>Where the logs go</h2><p>A log line ends up in one of three places: the runtime file on the node, the journal of the node, or a logging driver that sends it elsewhere. Knowing which one is in use tells you where to read from.</p><pre><code>json-file      /var/log/containers/*.log
+journald       journalctl CONTAINER_NAME=notes
+fluentd       -&gt; the fluentd socket
+
+kubectl logs notes   # reads the runtime file, whichever it is</code></pre></section><section><h2>The correlation identifier</h2><p>The request identifier has to be generated at the edge and passed down in a header, and every service has to write it into its log line. Generating it in each service separately gives you four identifiers for one request.</p><pre><code># at the gateway
+X-Request-Id: r-8f21
+
+# in every service
+logger.info(&quot;querying topics&quot;, extra={&quot;request_id&quot;: request_id})</code></pre></section><section><h2>Structured logging</h2><p>A structured log is one object per line rather than a sentence. The fields are then filterable, and a log line can be turned into a metric without parsing prose.</p><pre><code>{&quot;ts&quot;:&quot;2026-11-29T10:14:03Z&quot;,&quot;level&quot;:&quot;error&quot;,&quot;msg&quot;:&quot;db timeout&quot;,&quot;request_id&quot;:&quot;r-8f21&quot;,&quot;duration_ms&quot;:1500}</code></pre></section><section><h2>Sampling</h2><p>Sampling keeps every error and a fraction of the successes. It cuts the volume by an order of magnitude and keeps the information that matters, which is the failures.</p><pre><code>keep    every error and warning
+keep    1% of the successful requests
+drop    the rest
+
+# and never sample the trace that is already open</code></pre></section><section><h2>The tail buffer</h2><p>An agent buffers the lines it has not sent yet, so a network blip does not lose them. The buffer has a size limit and an age limit, and a full buffer drops the oldest lines — which is why the age limit matters.</p><pre><code>clients:
+  - url: http://loki:3100/loki/api/v1/push
+    batchwait: 1s
+    batchsize: 1048576
+    backoff_config:
+      min_period: 500ms
+      max_period: 5m</code></pre></section><section><h2>What not to log</h2><p>The things that must never reach a log line are the credentials, the personal data and the whole request body. A log line is copied to several places and kept for months, so anything in it is effectively kept for months.</p><pre><code>never   passwords, tokens, api keys
+never   card numbers, national ids
+never   the whole request body
+
+# a redactor at the collector catches what the code misses</code></pre></section><section><h2>Searching across services</h2><p>The value of collecting centrally is one query across everything. A request identifier, an error message or a user id becomes a single search rather than a dozen greps on a dozen machines.</p><pre><code>{app=~&quot;notes|gateway|auth&quot;} |=&quot;r-8f21&quot;
+
+{app=~&quot;.+&quot;} | json | status &gt;= 500 | line_format &quot;{{.app}} {{.msg}}&quot;</code></pre></section><section><h2>The retention and the cost</h2><p>Logs are kept for a set number of days and then deleted. What you keep for a week is enough to debug; what you keep for a year is a cost and a risk, because a leak in the log store is a leak of everything that was ever logged.</p><pre><code>days      30 for the application logs
+          90 for the audit log
+          7 for the debug log
+
+# a log store is a place where secrets end up</code></pre></section><section><h2>Check your understanding</h2><p>Say how the logs get from a container to the central store, and explain why the request identifier is the most valuable field.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=observability-001-loki-single-binary-deployment">Loki single binary Deployment</a></li><li><a href="../../devops.html?exercise=observability-002-loki-muti-tenancy">Observability and monitoring</a></li><li><a href="../../devops.html?exercise=observability-003-loki-meta-monitoring">Observability and monitoring (part 2)</a></li><li><a href="../../devops.html?exercise=observability-004-loki-distributed-deployment">Observability and monitoring (part 3)</a></li><li><a href="../../devops.html?exercise=observability-005-lab-automated-distributed-loki">Lab automated distributed Loki</a></li></ul></section><nav aria-label="Chapter navigation"><a href="observability.html">Previous chapter</a><a href="observability-grafana-git-sync.html">Next chapter</a></nav></main></body></html>

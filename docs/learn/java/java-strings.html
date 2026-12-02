@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java · Strings · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Java &amp; Kotlin Lab</a></p><h1>Java · Strings</h1><p>Build and take apart text without wasting time.</p><section><h2>A String is immutable</h2><p>A string cannot be changed once it is made. Every method that looks like it changes one actually returns a new one, which is why you have to assign the result.</p><pre><code>String name = &quot;imOn&quot;;
+name = name.toUpperCase();   // the result must be kept
+
+System.out.println(name);   // IMON
+
+// name.toUpperCase(); alone does nothing.</code></pre></section><section><h2>The methods you will use most</h2><p>Length, trimming, upper and lower case, splitting, replacing and substring cover most of what text needs. Indexing starts at zero and `substring` takes a start and an end, and the end is not included.</p><pre><code>String text = &quot;  Classes, Lists, Streams  &quot;;
+
+String clean = text.trim();
+System.out.println(clean.length());            // 24
+System.out.println(clean.toUpperCase());        // CLASSES, LISTS, STREAMS
+System.out.println(clean.substring(0, 7));      // Classes
+System.out.println(clean.replace(&quot;, &quot;, &quot; | &quot;));  // Classes | Lists | Streams
+
+String[] parts = clean.split(&quot;, &quot;);
+System.out.println(parts.length);              // 3</code></pre></section><section><h2>The StringBuilder</h2><p>Joining strings in a loop with `+` makes a new string every time, which is slow. A StringBuilder appends in place and is converted once with `toString`.</p><pre><code>StringBuilder sb = new StringBuilder();
+for (String topic : List.of(&quot;Classes&quot;, &quot;Lists&quot;, &quot;Streams&quot;)) {
+    if (sb.length() &gt; 0) sb.append(&quot;, &quot;);
+    sb.append(topic);
+}
+
+String result = sb.toString();
+System.out.println(result);   // Classes, Lists, Streams</code></pre></section><section><h2>Building with format</h2><p>`String.format` puts values into a pattern, and `formatted` is the newer way to do the same thing. The pattern uses `%s` for text and `%d` for a whole number.</p><pre><code>String line = String.format(&quot;%s scored %d points&quot;, &quot;Imon&quot;, 42);
+System.out.println(line);   // Imon scored 42 points
+
+String other = &quot;%s scored %d points&quot;.formatted(&quot;Ada&quot;, 91);
+System.out.println(other);  // Ada scored 91 points</code></pre></section><section><h2>Check your understanding</h2><p>Trim a string, split it on a separator and build a new one in a loop, and say why a StringBuilder is faster.</p></section><section><h2>Practice</h2><ul><li><a href="../../java.html?exercise=java-29-string-methods">String methods</a></li><li><a href="../../java.html?exercise=java-30-string-builder">String StringBuilder</a></li></ul></section><nav aria-label="Chapter navigation"><a href="java-collections.html">Previous chapter</a><a href="java-files.html">Next chapter</a></nav></main></body></html>

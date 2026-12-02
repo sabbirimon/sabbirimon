@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>React · JSX · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">React Lab</a></p><h1>React · JSX</h1><p>Write JSX confidently, including the parts that are not HTML.</p><section><h2>JSX is not a string</h2><p>JSX looks like HTML but it is an expression that produces JavaScript objects, and the browser never sees it. It is transformed into a call that React renders. That is why a component can return it, store it in a variable and put it inside an array.</p><pre><code>// JSX
+const el = &lt;h1 className=&quot;title&quot;&gt;Hello&lt;/h1&gt;;
+
+// what it becomes
+const el = React.createElement(&quot;h1&quot;, { className: &quot;title&quot; }, &quot;Hello&quot;);</code></pre></section><section><h2>The differences from HTML</h2><p>Three things change. `class` becomes `className` because `class` is a reserved word in JavaScript. `for` becomes `htmlFor` for the same reason. And every tag must close, including the ones HTML lets you leave open like `&lt;br /&gt;` and `&lt;img /&gt;`.</p><pre><code>&lt;div className=&quot;card&quot; htmlFor=&quot;email&quot;&gt;
+  &lt;img src=&quot;/logo.png&quot; alt=&quot;IMON&quot; /&gt;
+  &lt;input type=&quot;email&quot; /&gt;
+&lt;/div&gt;</code></pre></section><section><h2>Expressions in curly braces</h2><p>Curly braces put a JavaScript expression into the markup. It can be a variable, a call, an arithmetic expression or a conditional. A string in braces drops its quotes, because the quotes would be part of the value.</p><pre><code>&lt;h1&gt;Hello {user.name}&lt;/h1&gt;
+&lt;p&gt;{items.length} items&lt;/p&gt;
+&lt;span&gt;{score * 100}%&lt;/span&gt;
+
+// quotes belong outside the braces:
+&lt;p&gt;{&quot;plain text&quot;}&lt;/p&gt;</code></pre></section><section><h2>The style object and the className</h2><p>The `style` prop takes an object, not a string, and the keys are the CSS property names in camelCase. Numeric values get a pixel unit automatically, so `fontSize: 16` means 16 pixels. For anything else, a class name is better, because CSS can do hover states and media queries that an inline style cannot.</p><pre><code>&lt;div style={{ fontSize: 16, color: &quot;#0f172a&quot;, marginTop: 8 }}&gt;
+  Text
+&lt;/div&gt;
+
+// hover states need a class
+&lt;div className=&quot;card&quot; /&gt;</code></pre></section><section><h2>Attributes and their two kinds</h2><p>A string attribute is written with equals signs and quotes, like HTML. A JavaScript expression is written in curly braces. The difference matters for `className`, `style`, event handlers and anything that is not a plain string.</p><pre><code>&lt;input type=&quot;text&quot; value={name} disabled={isLocked} /&gt;
+
+// string:  type=&quot;text&quot;
+// expression:  value={name}</code></pre></section><section><h2>Comments and conditionals</h2><p>HTML comments do not work in JSX. A JavaScript comment inside braces does, and it needs braces around it. The same braces hold a conditional expression, which is the usual way to render one thing or another.</p><pre><code>{/* this is the only kind of comment JSX has */}
+
+{isOpen ? &lt;Panel /&gt; : &lt;ClosedPanel /&gt;}
+{count &gt; 0 &amp;&amp; &lt;Badge count={count} /&gt;}</code></pre></section><section><h2>Check your understanding</h2><p>Write JSX with a class, an expression, a style object and a conditional, and say which three HTML attributes have to be renamed.</p></section><section><h2>Practice</h2><ul><li><a href="../../react.html?exercise=react-03-render-a-fragment">Wrap without a DOM Node</a></li></ul></section><nav aria-label="Chapter navigation"><a href="react-components.html">Previous chapter</a><a href="react-props.html">Next chapter</a></nav></main></body></html>

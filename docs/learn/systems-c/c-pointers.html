@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C · Pointers · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">C &amp; C++ Lab</a></p><h1>C · Pointers</h1><p>Hold an address and read and write through it.</p><section><h2>A pointer is an address</h2><p>A pointer variable holds the address of another variable. The `&amp;` operator takes the address of a variable and `*` in front of a pointer reads the value at that address.</p><pre><code>#include &lt;stdio.h&gt;
+
+int score = 42;
+int *pointer = &amp;score;
+
+printf(&quot;%p\n&quot;, (void *)pointer);   // the address
+printf(&quot;%d\n&quot;, *pointer);           // 42, the value
+
+*pointer = 91;
+printf(&quot;%d\n&quot;, score);            // 91, changed through the pointer</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D2ybLD6_2gKM">You will never ask about pointers again</a></p></section><section><h2>Null is the pointer that points nowhere</h2><p>A pointer that has not been given an address holds garbage unless you set it to null. Every pointer should be checked before it is used, and a null check is the difference between a crash and a message.</p><pre><code>#include &lt;stdio.h&gt;
+
+int *pointer = NULL;
+
+if (pointer == NULL) {
+    printf(&quot;nothing to read yet\n&quot;);
+} else {
+    printf(&quot;%d\n&quot;, *pointer);
+}</code></pre></section><section><h2>Pointers and functions</h2><p>A function parameter is normally passed by value, so the caller's variable is untouched. Passing a pointer passes the address, so the function can change the original.</p><pre><code>#include &lt;stdio.h&gt;
+
+void add_one(int *value) {
+    *value = *value + 1;
+}
+
+int main(void) {
+    int score = 42;
+    add_one(&amp;score);
+    printf(&quot;%d\n&quot;, score);   // 43
+    return 0;
+}</code></pre></section><section><h2>Walking an array with a pointer</h2><p>An array's name is already the address of its first element, so a pointer can step through the elements one after another. The end of the array is one past the last element, and that pointer is never dereferenced.</p><pre><code>#include &lt;stdio.h&gt;
+
+int scores[4] = {42, 91, 77, 55};
+int *end = scores + 4;
+
+for (int *p = scores; p != end; ++p) {
+    printf(&quot;%d &quot;, *p);
+}
+printf(&quot;\n&quot;);</code></pre></section><section><h2>Pointing at an array</h2><p>A pointer can hold the address of the first element of an array, and then the two ways of writing the same thing are interchangeable: `scores[2]` and `*(scores + 2)`. The brackets are only a shorthand.</p><pre><code>#include &lt;stdio.h&gt;
+
+int scores[4] = {42, 91, 77, 55};
+int *first = scores;
+
+printf(&quot;%d\n&quot;, scores[2]);    // 77
+printf(&quot;%d\n&quot;, *(first + 2));  // 77, the same thing
+printf(&quot;%d\n&quot;, first[2]);     // 77, and the same again
+
+first = &amp;scores[0];            // also the same</code></pre></section><section><h2>The pointer and the const</h2><p>A `const` pointer to a value means the pointer may move but the value may not be changed through it. A pointer to a `const` means the opposite: the pointer is fixed and the value it points at is read-only.</p><pre><code>const int *a;   // the value may not change, the pointer may
+int *const b;       // the pointer may not change, the value may
+const int *const c; // neither may change
+
+*a = 5;   // error
+*b = 5;   // fine</code></pre></section><section><h2>Check your understanding</h2><p>Take the address of a variable, change the variable through a pointer and pass a pointer to a function.</p></section><section><h2>Practice</h2><ul><li><a href="../../c.html?exercise=c-20-pointer-declaration">Pointer declaration</a></li><li><a href="../../c.html?exercise=c-21-address-of">Address of</a></li><li><a href="../../c.html?exercise=c-22-dereference">Read through a pointer</a></li><li><a href="../../c.html?exercise=c-23-pointer-arithmetic">Pointer arithmetic</a></li><li><a href="../../c.html?exercise=c-24-pointer-to-array">Point at an array</a></li><li><a href="../../c.html?exercise=c-25-pointer-parameter">Pointer parameter</a></li><li><a href="../../c.html?exercise=c-26-null-void-pointer">Handle a pointer that points at nothing</a></li></ul></section><nav aria-label="Chapter navigation"><a href="c-arrays-and-strings.html">Previous chapter</a><a href="c-structs.html">Next chapter</a></nav></main></body></html>

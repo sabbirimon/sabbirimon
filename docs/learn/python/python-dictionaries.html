@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python · Dictionaries · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Python &amp; Data Lab</a></p><h1>Python · Dictionaries</h1><p>Hold values under keys.</p><section><h2>Making a dictionary</h2><p>A dictionary maps keys to values, and it is written with curly brackets. The keys are unique and they have to be hashable, so a string, a number or a tuple but not a list.</p><pre><code>scores = {&quot;Imon&quot;: 42, &quot;Ada&quot;: 91}
+empty = {}
+
+print(scores[&quot;Imon&quot;])      # 42
+print(len(scores))          # 2</code></pre></section><section><h2>Reading a value safely</h2><p>Reading a key that is not there raises a KeyError. `get` gives you a fallback instead, and `in` asks whether the key is there at all.</p><pre><code>scores = {&quot;Imon&quot;: 42}
+
+print(scores.get(&quot;Ada&quot;))              # None
+print(scores.get(&quot;Ada&quot;, 0))          # 0
+print(&quot;Ada&quot; in scores)               # False
+
+scores[&quot;Ada&quot;] = 91
+scores.setdefault(&quot;Grace&quot;, 77)      # adds only if it is missing</code></pre></section><section><h2>Walking through a dictionary</h2><p>A for loop over a dictionary gives the keys. `.items()` gives the keys and the values together, and `.keys()` and `.values()` give one side each.</p><pre><code>scores = {&quot;Imon&quot;: 42, &quot;Ada&quot;: 91}
+
+for name in scores:
+    print(name)
+
+for name, score in scores.items():
+    print(name, score)
+
+print(list(scores.keys()))
+print(list(scores.values()))</code></pre></section><section><h2>Counting with a dictionary</h2><p>A dictionary is the usual way to count things. `get` with a default of zero gives the running count without needing to check whether the key exists first.</p><pre><code>words = [&quot;a&quot;, &quot;b&quot;, &quot;a&quot;, &quot;c&quot;, &quot;a&quot;, &quot;b&quot;]
+counts = {}
+
+for word in words:
+    counts[word] = counts.get(word, 0) + 1
+
+print(counts)   # {'a': 3, 'b': 2, 'c': 1}</code></pre></section><section><h2>Removing and merging</h2><p>`pop` removes a key and hands back the value, `del` removes it without one, and the `|` operator merges two dictionaries into a new one.</p><pre><code>scores = {&quot;Imon&quot;: 42, &quot;Ada&quot;: 91}
+
+last = scores.pop(&quot;Ada&quot;)
+del scores[&quot;Imon&quot;]
+
+merged = {&quot;Imon&quot;: 42} | {&quot;Ada&quot;: 91}
+print(merged)   # {'Imon': 42, 'Ada': 91}</code></pre></section><section><h2>Check your understanding</h2><p>Make a dictionary, read a key that may be missing, count how many times each word appears and walk through the pairs.</p></section><section><h2>Practice</h2><ul><li><a href="../../python.html?exercise=py-27-dictionary">Python Dictionary</a></li><li><a href="../../python.html?exercise=py-28-dictionary-access">Dictionary access</a></li><li><a href="../../python.html?exercise=py-29-dictionary-loop">Dictionary loop</a></li></ul></section><nav aria-label="Chapter navigation"><a href="python-lists.html">Previous chapter</a><a href="python-functions.html">Next chapter</a></nav></main></body></html>

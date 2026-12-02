@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Node.js · node_modules · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Node.js Lab</a></p><h1>Node.js · node_modules</h1><p>Use npm, the module system and the packages you depend on.</p><section><h2>The package.json</h2><p>The package.json describes the project: its name, its version, the entry point and the scripts. The `dependencies` are what the code needs at runtime and the `devDependencies` are what is only needed while working on it. The `type` field decides whether the files are CommonJS or ES modules.</p><pre><code>{
+  &quot;name&quot;: &quot;imon-api&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;main&quot;: &quot;src/server.js&quot;,
+  &quot;scripts&quot;: {
+    &quot;start&quot;: &quot;node src/server.js&quot;,
+    &quot;dev&quot;: &quot;node --watch src/server.js&quot;,
+    &quot;test&quot;: &quot;node --test&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;express&quot;: &quot;^5.0.1&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;vitest&quot;: &quot;^2.1.8&quot;
+  }
+}</code></pre></section><section><h2>What is in node_modules</h2><p>Installing a package puts it in node_modules, which is normally thousands of files and is never committed. The lock file records the exact version of everything that was installed, and it is committed, because it is what makes the build repeatable on another machine.</p><pre><code>node_modules/       installed packages, never committed
+package.json        what the project declares
+package-lock.json   the exact versions, always committed
+
+npm install         add and update the lock file
+npm ci              install exactly what the lock file says
+npm ls --depth=0    the direct dependencies</code></pre></section><section><h2>The semver range</h2><p>A version is three numbers: major, minor and patch. The range says how much you are willing to accept. A caret allows the minor and patch to move but not the major, a tilde allows only the patch, and no symbol at all means exactly that one version. Locking to a single version is the safest choice for an application.</p><pre><code>&quot;express&quot;: &quot;^5.0.1&quot;   &gt;=5.0.1 &lt;6.0.0
+&quot;express&quot;: &quot;~5.0.1&quot;   &gt;=5.0.1 &lt;5.1.0
+&quot;express&quot;: &quot;5.0.1&quot;    exactly that
+&quot;express&quot;: &quot;&gt;=5.0.1&quot;  anything from there up</code></pre></section><section><h2>The packages you will actually use</h2><p>Express is the HTTP framework, `dotenv` reads the environment file, `pg` talks to Postgres, `zod` validates the input and `nodemon` restarts the server as you change it. A package is a directory with an `index.js` and a `package.json`, and requiring it runs the main file.</p><pre><code>import express from &quot;express&quot;;
+import &quot;dotenv/config&quot;;
+import { Pool } from &quot;pg&quot;;
+import { z } from &quot;zod&quot;;
+
+const app = express();
+app.use(express.json());
+
+const schema = z.object({
+  name: z.string().min(1),
+  email: z.string().email(),
+});
+
+const body = schema.parse(req.body);</code></pre></section><section><h2>The scripts and the binaries</h2><p>A script in the package.json is run with `npm run name`, and a package that ships a command-line program puts it in `bin`, which npm links into `node_modules/.bin` so you can call it by name. The local one wins over a global one, which is why a project pins its own tools.</p><pre><code>&quot;scripts&quot;: {
+  &quot;start&quot;: &quot;node src/server.js&quot;,
+  &quot;dev&quot;: &quot;nodemon src/server.js&quot;,
+  &quot;test&quot;: &quot;node --test&quot;,
+  &quot;lint&quot;: &quot;eslint .&quot;
+}
+
+npx nodemon src/server.js   # the local copy, run once
+npm run dev                # the script</code></pre></section><section><h2>The global packages and the versions</h2><p>A global package is installed on the machine rather than in the project, and it is the wrong place for anything a project depends on, because every project then shares one version. Tools such as the TypeScript compiler are often installed globally for convenience, but the project should have its own copy so the build is the same everywhere.</p><pre><code>npm install -g typescript     on the machine
+npm list -g --depth=0          what is installed globally
+npm outdated                   what is behind in the project
+npm audit                     what has a known problem
+npm audit fix                 update what can be updated</code></pre></section><section><h2>What the 138 exercises are actually about</h2><p>Almost every exercise in this chapter is one npm package. They are not random: they are the dependency tree of Express, and each one is a small package with one job. Learning the shape of these packages teaches you how the whole npm ecosystem is built.</p><pre><code>express depends on:
+  accepts        content negotiation
+  body-parser    reads the request body
+  cookie         parses and sets cookies
+  debug          namespaced logging
+  etag           the cache validator header
+  finalhandler   the last error handler
+  type-is        &quot;what kind of request is this?&quot;
+  ...and about forty more</code></pre></section><section><h2>The shape of an npm package</h2><p>A package is a directory with a package.json, a main file and a licence. The package.json says what it is called, which version it is and what it depends on. Nothing else about it is special — a package with one function in it is exactly as legitimate as a framework.</p><pre><code>my-package/
+  package.json
+  index.js
+  LICENSE
+  README.md
+
+# package.json
+{
+  &quot;name&quot;: &quot;my-package&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;main&quot;: &quot;index.js&quot;,
+  &quot;license&quot;: &quot;MIT&quot;
+}</code></pre></section><section><h2>The dependency tree</h2><p>Installing one package installs everything it needs, recursively. That is why a project with three direct dependencies can have four hundred in node_modules, and why the tree is worth looking at before you add anything.</p><pre><code>npm ls --depth=0        the direct ones
+npm ls express           one package and what it needs
+npm ls --all             everything, which is a lot
+
+npm explain express     who pulled it in</code></pre></section><section><h2>The transitive dependency</h2><p>A dependency of a dependency is transitive. It arrives without being asked for and it is the reason a small project ends up with a large tree — and the reason a vulnerability in a package you never chose still affects you.</p><pre><code>npm ls --all | grep &quot;deduped&quot;
+
+# dedupe means two packages wanted the same version and npm shared it</code></pre></section><section><h2>The peer dependency</h2><p>A peer dependency is a package the consumer is expected to provide. It is how a plugin says &quot;put this next to me&quot; without forcing a version on the consumer, and it is the usual reason npm warns about a conflicting peer.</p><pre><code>&quot;peerDependencies&quot;: {
+  &quot;react&quot;: &quot;^18.0.0 || ^19.0.0&quot;
+}
+
+npm install      # the peer is not installed for you
+npm ls react    # it has to be there</code></pre></section><section><h2>The optional dependency</h2><p>An optional dependency is installed when it can be and skipped when the install fails. It is how a package supports several platforms without the install breaking on one of them.</p><pre><code>&quot;optionalDependencies&quot;: {
+  &quot;fsevents&quot;: &quot;^2.3.3&quot;
+}
+
+# macOS gets the fast watcher, Linux does not</code></pre></section><section><h2>Installing with a flag</h2><p>The flags on install decide whether the package is a dependency, a development dependency, or only installed for one command. The rule of thumb is that a package the production server needs is a dependency, and everything else is a development dependency.</p><pre><code>npm install express          a dependency
+npm install -D vitest         a development dependency
+npm install -g typescript    global
+npm install --no-save x      install it now, do not record it
+npm install --omit=dev       production only, for the image</code></pre></section><section><h2>npm ci versus npm install</h2><p>`npm install` may change the lock file; `npm ci` refuses to and installs exactly what the lock file says. A build should use `npm ci`, because it fails when the lock file and the package.json disagree rather than quietly resolving the difference.</p><pre><code>npm ci
+#   installs exactly the lock file
+#   deletes node_modules first
+#   fails if package.json and the lock file disagree
+
+# the pipeline step
+npm ci &amp;&amp; npm test &amp;&amp; npm run build</code></pre></section><section><h2>The lock file</h2><p>The lock file records the exact version and the integrity hash of every package in the tree. It is committed, and it is the difference between a build that is repeatable and one that changes under you.</p><pre><code>{
+  &quot;name&quot;: &quot;imon-api&quot;,
+  &quot;lockfileVersion&quot;: 3,
+  &quot;packages&quot;: {
+    &quot;node_modules/express&quot;: {
+      &quot;version&quot;: &quot;5.0.1&quot;,
+      &quot;resolved&quot;: &quot;https://registry.npmjs.org/express/-/express-5.0.1.tgz&quot;,
+      &quot;integrity&quot;: &quot;sha512-...&quot;
+    }
+  }
+}</code></pre></section><section><h2>Reading a package before you install it</h2><p>The registry page for a package shows the version, the weekly downloads, the licence and the dependencies. Checking those four things before adding a package takes a minute and saves a dependency you did not need.</p><pre><code>npm view express version license dependencies
+npm view express time.modified
+npm view express maintainers
+
+npm search --json &quot;http server&quot; | head</code></pre></section><section><h2>The registry</h2><p>The registry is the database of packages, and npm is the client for it. A private registry works the same way and is what a company uses when a package must not leave the organisation.</p><pre><code>npm config get registry
+npm config set registry https://registry.example.com/
+
+# a scope points at a registry of its own
+&quot;@imon&quot;: {
+  &quot;notes-api&quot;: &quot;^1.0.0&quot;
+}</code></pre></section><section><h2>Publishing</h2><p>Publishing makes a package available to everybody. The name has to be unique, the version has to be new, and the package should be marked private until it is ready — an accidental publish is public and hard to undo.</p><pre><code>&quot;name&quot;: &quot;@imon/notes-api&quot;,
+&quot;private&quot;: false,
+&quot;version&quot;: &quot;1.0.0&quot;,
+&quot;files&quot;: [&quot;dist&quot;],
+&quot;publishConfig&quot;: { &quot;access&quot;: &quot;public&quot; }
+
+npm publish --dry-run
+npm dist-tag add notes-api@1.0.0 latest</code></pre></section><section><h2>The version and the tag</h2><p>The version is what the package.json says. The tag is the name people install by, and `latest` is the default one. A dist-tag is how a `next` release is published without touching what `npm install` gives everybody.</p><pre><code>npm version patch     # 1.0.0 -&gt; 1.0.1
+npm version minor     # 1.0.0 -&gt; 1.1.0
+npm version major     # 1.0.0 -&gt; 2.0.0
+
+npm dist-tag ls
+npm dist-tag add notes-api@2.0.0 next</code></pre></section><section><h2>workspaces</h2><p>A workspace is a package inside a monorepo. One install at the root sets up all of them, and a package can depend on a sibling by name rather than by a published version.</p><pre><code>{
+  &quot;name&quot;: &quot;imon&quot;,
+  &quot;private&quot;: true,
+  &quot;workspaces&quot;: [&quot;packages/*&quot;]
+}
+
+packages/api/package.json:
+{ &quot;name&quot;: &quot;@imon/api&quot;, &quot;dependencies&quot;: { &quot;@imon/shared&quot;: &quot;^1.0.0&quot; } }</code></pre></section><section><h2>npm scripts and the lifecycle</h2><p>npm runs a script before install, after install, before publish and after publish. The lifecycle scripts let a package compile itself when it is installed, which is how a package with TypeScript source works.</p><pre><code>&quot;scripts&quot;: {
+  &quot;preinstall&quot;: &quot;node scripts/check.js&quot;,
+  &quot;install&quot;: &quot;node scripts/build.js&quot;,
+  &quot;postinstall&quot;: &quot;node scripts/after.js&quot;,
+  &quot;prepare&quot;: &quot;npm run build&quot;
+}
+
+# postinstall also runs for a dependency that declares it</code></pre></section><section><h2>The bin field</h2><p>A package that ships a command-line program declares it in `bin`, and npm links it into node_modules/.bin. That is why a locally installed tool can be run by name without a global install.</p><pre><code>&quot;bin&quot;: {
+  &quot;imon&quot;: &quot;./bin/imon.js&quot;
+}
+
+# then it is in node_modules/.bin and npm run puts it on the PATH
+npx imon --help</code></pre></section><section><h2>A dependency you did not choose</h2><p>The supply chain problem is that installing a package runs its install scripts, and that script has the same rights as your build. The mitigations are the audit, the lock file and the review of what the package does.</p><pre><code>npm audit
+npm audit fix
+
+# and check what a package would do
+npm view &lt;pkg&gt; scripts
+cat node_modules/&lt;pkg&gt;/package.json | head -40</code></pre></section><section><h2>Buffer handling</h2><p>Several of these packages deal with Buffers, and the modern API is the safe one. `Buffer.from` and `Buffer.alloc` take an explicit encoding; the old `new Buffer()` call is deprecated and has surprising behaviour.</p><pre><code>// old and deprecated
+new Buffer(&quot;hello&quot;)
+
+// the current API
+Buffer.from(&quot;hello&quot;, &quot;utf8&quot;)
+Buffer.alloc(1024)
+Buffer.from(arrayBuffer)
+
+buf.toString(&quot;base64&quot;)</code></pre></section><section><h2>The packages that deal with HTTP</h2><p>A cluster of these packages handles the details of the HTTP protocol: the content type, the content disposition, the range, the type check, the etag. Each one is small, and Express is a thin layer over them.</p><pre><code>content-type    parse and set Content-Type
+content-disposition  the filename in an attachment
+type-is         &quot;is this JSON?&quot;
+range-parser    the bytes= range header
+etag           the cache validator
+vary           the Vary header
+statuses        404 -&gt; &quot;Not Found&quot;</code></pre></section><section><h2>The packages that deal with the request</h2><p>Another cluster reads the incoming request: the body, the cookies, the query string, the URL, the raw body before it is parsed. They are the layer between the socket and the route handler.</p><pre><code>body-parser    the JSON and the form bodies
+raw-body       the body before parsing
+cookie         parse and serialise cookies
+qs             the query string, nested
+parseurl       the URL of the request
+forwarded      the X-Forwarded-For chain</code></pre></section><section><h2>The packages that deal with the response</h2><p>A third cluster writes the outgoing response: sending a file, serving a static directory, sending an error, and the final handler that produces the response when nothing else did.</p><pre><code>send           stream a file with the right headers
+serve-static   serve a directory
+http-errors    make an error with a status
+finalhandler   the last resort, writes the response</code></pre></section><section><h2>The utility packages</h2><p>The rest are small helpers with no HTTP in them at all: escaping, encoding, debug namespaces, promise helpers and the deprecation warning. They are the reason a dependency tree has four hundred packages.</p><pre><code>escape-html    escape the five characters
+encodeurl      encode a URL component
+debug          namespaced logging, off by default
+depd           mark deprecated calls
+eventemitter3 a faster EventEmitter
+ms             parse &quot;2 days&quot; into milliseconds</code></pre></section><section><h2>The database packages</h2><p>The database drivers follow the same shape as the HTTP packages: a pool, a query method and a way to escape the values. The SQL string helper is the one that stops the injection.</p><pre><code>const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+
+const { rows } = await pool.query(&quot;SELECT * FROM topics WHERE id = $1&quot;, [id]);
+
+// never build the SQL by joining strings</code></pre></section><section><h2>The cache</h2><p>The LRU cache keeps the most recently used items and drops the least recently used when it is full. It is a bounded map, and the bound is what makes it safe to put in front of a database.</p><pre><code>import LRU from &quot;lru-cache&quot;;
+
+const cache = new LRU({ max: 500, ttl: 60_000 });
+
+cache.set(&quot;topic:1&quot;, topic);
+cache.get(&quot;topic:1&quot;);
+cache.get(&quot;topic:missing&quot;)   // undefined</code></pre></section><section><h2>The named placeholders</h2><p>A named-placeholder helper writes SQL that reads like the object it comes from. The helper escapes the values itself, so it is safer than string concatenation as long as the identifiers are not user-supplied.</p><pre><code>const sql = sql.format(&quot;SELECT * FROM ?? WHERE ?? = ?&quot;, [&quot;topics&quot;, &quot;id&quot;, id]);
+
+// the ? are values and are escaped
+// the ?? are identifiers and are quoted</code></pre></section><section><h2>The character encoding</h2><p>The iconv package converts text between character encodings, which matters when a client sends Latin-1 or a file arrives in a different encoding. Node has UTF-8 built in, so the package is for the cases where that is not enough.</p><pre><code>import iconv from &quot;iconv-lite&quot;;
+
+const buf = iconv.encode(&quot;caf\u00e9&quot;, &quot;latin1&quot;);
+const text = iconv.decode(buf, &quot;latin1&quot;);
+
+// Node itself
+Buffer.from(&quot;caf\u00e9&quot;, &quot;utf8&quot;)</code></pre></section><section><h2>The queue</h2><p>A sequential queue runs the tasks one after another, in order. It is what you want when the tasks must not overlap — a batch of writes to a file, or a series of API calls that must not be parallel.</p><pre><code>import { Seq } from &quot;seq&quot;;
+
+const queue = Seq();
+queue.push(task1).push(task2);
+
+// each task starts when the one before it has finished</code></pre></section><section><h2>The CDN usage</h2><p>Some of these packages ship a browser build as well as the Node one, so the same code can run on the server and in the browser. The package.json points at the two files with `browser` and `exports`, and the bundler picks the right one.</p><pre><code>&quot;main&quot;: &quot;index.js&quot;,
+&quot;browser&quot;: &quot;browser.js&quot;,
+&quot;exports&quot;: {
+  &quot;.&quot;: {
+    &quot;browser&quot;: &quot;./browser.js&quot;,
+    &quot;default&quot;: &quot;./index.js&quot;
+  }
+}</code></pre></section><section><h2>Debugging the tree</h2><p>When something breaks, the version in the tree is often not the version you expected. The three commands that answer that are `npm ls`, `npm explain` and `npm outdated`.</p><pre><code>npm ls &lt;package&gt;
+npm explain &lt;package&gt;
+npm outdated
+
+# and when the tree is a mess
+rm -rf node_modules package-lock.json &amp;&amp; npm install</code></pre></section><section><h2>The installation and the usage</h2><p>Two exercises in this chapter are the same pair: how to install a package and how to use it. The pattern is the same for every one of them — install, import, call — and it is worth doing once properly rather than thirty times from memory.</p><pre><code>npm install accepts
+
+import accepts from &quot;accepts&quot;;
+
+const accept = accepts(req);
+accept.type(&quot;json&quot;);   // true or false
+accepts.negotiate([&quot;json&quot;, &quot;html&quot;]);</code></pre></section><section><h2>The examples</h2><p>Four exercises in this chapter are the examples in the package READMEs. Reading the examples of a small package is often the fastest way to understand it, because they are the smallest complete thing that works.</p><pre><code># the four examples exercises are four READMEs:
+#   accepts, array-flatten, body-parser, bytes
+
+# read them the way you would read the code:
+#   what does it take in, what does it return, what does it throw</code></pre></section><section><h2>The methods</h2><p>Two exercises are about the methods of a package rather than its usage. The distinction is worth making: the methods are the surface the package offers, and the usage is one way of calling them.</p><pre><code># the methods exercises:
+#   which methods does the package expose?
+#   which are the ones you will actually call?
+#   which are there for compatibility?</code></pre></section><section><h2>The authentication plugins</h2><p>The auth exercises are about how a middleware framework plugs authentication into a request. The shape is the same as any other middleware: it runs before the handler, it sets something on the request or refuses it.</p><pre><code>function requireAuth(req, res, next) {
+	const header = req.headers.authorization;
+	if (!header) return res.status(401).json({error: &quot;no token&quot;});
+
+	req.user = verify(header);
+	next();
+}</code></pre></section><section><h2>The SQL string helper</h2><p>The SQL helper escapes the values so they cannot be injected. It has two placeholder styles: a question mark for a value and a double question mark for an identifier, and the difference is what stops the injection.</p><pre><code>import sqlString from &quot;sqlstring&quot;;
+
+sqlString.escape(&quot;O'Brien&quot;)   // 'O\'Brien'
+sqlString.escapeId(&quot;my table&quot;)  // `my table`
+
+// build the SQL with the escaped values, never with the raw ones</code></pre></section><section><h2>The MySQL driver</h2><p>The MySQL driver follows the same pattern as the Postgres one: a pool, a query method and placeholders. The difference is the placeholder character and the way the connection string is built.</p><pre><code>import mysql from &quot;mysql2/promise&quot;;
+
+const pool = mysql.createPool({
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: &quot;notes&quot;,
+  connectionLimit: 10,
+});
+
+const [rows] = await pool.query(&quot;SELECT * FROM topics WHERE id = ?&quot;, [id]);</code></pre></section><section><h2>The proxy address</h2><p>The proxy address package decides which address a request came from, and it is how an application behind a load balancer learns the client's address rather than the load balancer's.</p><pre><code>import proxyAddr from &quot;proxy-addr&quot;;
+
+const forwarded = proxyAddr(req, trustFn);
+const clientIp = proxyAddr(req, trustLoopback);
+
+// the trust function decides which hops to believe</code></pre></section><section><h2>The forwarded header</h2><p>The forwarded header package parses the X-Forwarded-For chain and the other forwarding headers. The chain is only as trustworthy as the proxies in front of you, which is why the trust decision is separate.</p><pre><code>import forwarded from &quot;forwarded&quot;;
+
+const addr = forwarded(req);
+addr.forEach((a) =&gt; console.log(a.host, a.proto, a.port));</code></pre></section><section><h2>The final handler</h2><p>The final handler is the last thing that runs when nothing else handled the request. It turns an error into a response and it is the piece that makes an unhandled error a 500 rather than a hang.</p><pre><code>import finalhandler from &quot;finalhandler&quot;;
+
+const handler = finalhandler(req, res, {
+  onerror: (err) =&gt; log.error(err),
+});
+
+// it writes the status and the body and ends the response</code></pre></section><section><h2>The error package</h2><p>The http-errors package creates an error with a status attached, so the error carries the HTTP meaning and the final handler can read it.</p><pre><code>import createError from &quot;http-errors&quot;;
+
+throw createError(404, &quot;track not found&quot;);
+throw createError(400, &quot;bad slug&quot;, { properties: { field: &quot;slug&quot; } });
+
+// err.status is 404, err.expose is true</code></pre></section><section><h2>The status package</h2><p>The statuses package is the mapping from a number to the phrase. It is trivial and it is in the tree because something always needs the phrase.</p><pre><code>import statuses from &quot;statuses&quot;;
+
+statuses.message(404)   // &quot;Not Found&quot;
+statuses.code(&quot;not found&quot;)   // 404
+statuses[503]           // &quot;Service Unavailable&quot;</code></pre></section><section><h2>The vary package</h2><p>The vary header says which request headers the response depends on, so a cache knows when to store a second copy. Getting it wrong is how a cache serves the wrong content to the wrong client.</p><pre><code>import vary from &quot;vary&quot;;
+
+vary(res, &quot;Accept-Encoding&quot;);
+vary(res, &quot;User-Agent&quot;);
+
+// the header becomes: Vary: Accept-Encoding, User-Agent</code></pre></section><section><h2>The path-to-regexp</h2><p>The path-to-regexp package turns a path pattern into a matcher, and it is what the routers use underneath. The pattern syntax supports the parameters, the wildcards and the optional parts.</p><pre><code>const { match } = require(&quot;path-to-regexp&quot;);
+
+match(&quot;/tracks/:id&quot;)({ path: &quot;/tracks/42&quot; });
+//   { path: &quot;/tracks/42&quot;, params: { id: &quot;42&quot; } }</code></pre></section><section><h2>The media types</h2><p>Three packages deal with the content type: the database of the types, the lookup, and the parsing of the header. They are layered, and the one on top is the one you call.</p><pre><code>import mimeTypes from &quot;mime-types&quot;;
+
+mimeTypes.lookup(&quot;application/json&quot;)   // &quot;json&quot;
+mimeTypes.contentType(&quot;file.json&quot;)     // &quot;application/json; charset=utf-8&quot;
+mimeTypes.extension(&quot;application/json&quot;)  // &quot;json&quot;</code></pre></section><section><h2>The negotiation</h2><p>The negotiator package chooses between the types the client offered and the ones the server has. It handles the quality values, so a client that prefers JSON gets JSON.</p><pre><code>import Negotiator from &quot;negotiator&quot;;
+
+const n = new Negotiator(req);
+const type = n.mediaTypes([&quot;json&quot;, &quot;html&quot;]);
+//   &quot;json&quot;    if the client prefers it
+//   false     if the client accepts none of them</code></pre></section><section><h2>The raw body and the body parser</h2><p>The body parser is the middleware that reads the request body. The raw body package is the piece underneath it that reads the bytes off the socket with the limit and the encoding checks.</p><pre><code>import express from &quot;express&quot;;
+
+app.use(express.json({ limit: &quot;1mb&quot; }));
+app.use(express.urlencoded({ extended: false }));
+
+// the limit is what stops a body that never ends</code></pre></section><section><h2>The debug namespace</h2><p>The debug package logs only when the namespace is switched on, and it is off by default. The namespace is the package name plus whatever you add, so you can switch on exactly the part you are looking at.</p><pre><code>import createDebug from &quot;debug&quot;;
+
+const log = createDebug(&quot;notes:db&quot;);
+
+log(&quot;querying topics&quot;);
+
+# DEBUG=notes:* node server.js
+# DEBUG=notes:db node server.js</code></pre></section><section><h2>The deprecation warning</h2><p>The deprecation package marks a call as deprecated so the user of the package finds out at the call site rather than in the documentation.</p><pre><code>import depd from &quot;depd&quot;;
+
+const deprecate = depd(&quot;notes&quot;);
+deprecate(&quot;oldFunction()&quot;, &quot;use newFunction() instead&quot;);</code></pre></section><section><h2>The array flatten</h2><p>The array flatten package flattens a nested array. It is trivial and it is in the tree because it is used by the body parser, and reading it is a good two-minute lesson in how small these packages are.</p><pre><code>import flatten from &quot;array-flatten&quot;;
+
+flatten([1, [2, [3, [4]]]]);   // [1, 2, 3, 4]
+flatten([1, 2], [3, 4]);        // [1, 2, 3, 4]</code></pre></section><section><h2>The bytes utility</h2><p>The bytes package works with buffers and strings without encoding them. The important distinction is between the byte count and the character count, which are different for anything that is not ASCII.</p><pre><code>import bytes from &quot;bytes&quot;;
+
+Buffer.byteLength(&quot;caf\u00e9&quot;);   // 5
+&quot;caf\u00e9&quot;.length;            // 4
+
+bytes.compare(a, b)
+bytes.concat(list)</code></pre></section><section><h2>The function utilities</h2><p>A cluster of packages exist to make JavaScript behave the way it was specified before the engine caught up: define a property, bind a function, get the intrinsic, check the prototype. They are polyfills that are now mostly built in.</p><pre><code>import defineProperty from &quot;define-properties&quot;;
+import getIntrinsic from &quot;get-intrinsic&quot;;
+import hasSymbols from &quot;has-symbols&quot;;
+
+hasSymbols()   // true on any modern engine
+
+# these are the polyfill era; the modern engine has them natively</code></pre></section><section><h2>The event helpers</h2><p>Two packages exist for the same reason: to run a function once the first of several events happens. The callback gets called with whichever event fired first and the rest are removed.</p><pre><code>import eeFirst from &quot;ee-first&quot;;
+
+const obj = { on: (e, cb) =&gt; emitter.on(e, cb) };
+
+await eeFirst(obj, [&quot;finish&quot;, &quot;error&quot;], callback);
+
+// the same pattern in Node:
+import { once } from &quot;events&quot;;
+await once(emitter, &quot;finish&quot;)</code></pre></section><section><h2>The destroy and unpipe</h2><p>Two packages clean up after a stream that is not being read any more. Destroy closes the stream and the socket, and unpipe takes a source off a destination, and both are what stop a leak.</p><pre><code>import destroy from &quot;destroy&quot;;
+import unpipe from &quot;unpipe&quot;;
+
+destroy(socket);
+unpipe(source, destination);
+
+// and on-finished knows when a response is done
+import onFinished from &quot;on-finished&quot;;
+onFinished(res, () =&gt; cleanup())</code></pre></section><section><h2>The range parser</h2><p>The range parser reads the Range header of a request, which is how a video player asks for the second half of a file. A server that supports it can send a 206 instead of the whole thing.</p><pre><code>import parseRange from &quot;range-parser&quot;;
+
+const range = parseRange(1000, &quot;bytes=0-499&quot;);
+//   [{ start: 0, end: 499 }]
+
+// and the server answers:
+res.writeHead(206, { &quot;Content-Range&quot;: &quot;bytes 0-499/1000&quot; });</code></pre></section><section><h2>The etag</h2><p>The etag package generates a hash of the entity so the client can ask &quot;do I still have this?&quot;. It is the validator behind the cache, and it saves sending the whole body again.</p><pre><code>import etag from &quot;etag&quot;;
+
+const tag = etag(body);   // '&quot;1a2b3c&quot;'
+
+// and the server answers:
+if (req.headers[&quot;if-none-match&quot;] === tag) {
+  res.writeHead(304).end();
+}</code></pre></section><section><h2>The freshness</h2><p>The fresh package answers whether a cached response is still fresh, using the cache-control header and the last-modified date. It is the logic behind &quot;does the browser need to ask again?&quot;.</p><pre><code>import fresh from &quot;fresh&quot;;
+
+fresh(req.headers, { &quot;last-modified&quot;: lastMod, &quot;etag&quot;: tag });
+//   true   the cache is still good
+//   false  it has to be asked again</code></pre></section><section><h2>The send and the static files</h2><p>Two packages write a file to the response. The send package handles the single file with the right headers, and serve-static handles a directory with the caching and the range support.</p><pre><code>import send from &quot;send&quot;;
+import serveStatic from &quot;serve-static&quot;;
+
+app.use(&quot;/static&quot;, serveStatic(&quot;public&quot;, {
+  maxAge: &quot;1d&quot;,
+  index: [&quot;index.html&quot;],
+}))</code></pre></section><section><h2>The template engines</h2><p>The template engines are a separate group: they take a template and a context and produce the HTML. They are not part of Express itself, but they are the packages most applications add.</p><pre><code>app.set(&quot;view engine&quot;, &quot;ejs&quot;);
+app.set(&quot;views&quot;, &quot;views&quot;);
+
+app.get(&quot;/&quot;, (req, res) =&gt; {
+  res.render(&quot;index&quot;, { title: &quot;Notes&quot; });
+});
+
+# and the data passed to the template is escaped by default,
+# which is what stops an injection</code></pre></section><section><h2>The test runners</h2><p>The test runners are the packages a project depends on to check itself. Node has one built in now, and the popular third-party ones add watch mode, coverage and a nicer report.</p><pre><code>node --test                    # built in
+npx vitest                     # the popular third-party one
+
+# and the assertion library, if you want one:
+import { describe, it, expect } from &quot;vitest&quot;;</code></pre></section><section><h2>Check your understanding</h2><p>Say what node_modules holds, what the lock file is for, and what the caret in a version range allows.</p></section><section><h2>Practice</h2><ul><li><a href="../../node.html?exercise=node-003-accepts">The accepts package: content negotiation</a></li><li><a href="../../node.html?exercise=node-004-array-flatten">The array-flatten package</a></li><li><a href="../../node.html?exercise=node-005-body-parser">The body-parser package</a></li><li><a href="../../node.html?exercise=node-006-bytes-utility">The bytes package</a></li><li><a href="../../node.html?exercise=node-007-call-bind-sup-version-badge-npm-version-">Call bind sup version badge npm version</a></li><li><a href="../../node.html?exercise=node-008-content-disposition">The content-disposition package</a></li><li><a href="../../node.html?exercise=node-009-content-type">Parse a Content-Type header</a></li><li><a href="../../node.html?exercise=node-010-cookie">The cookie package</a></li><li><a href="../../node.html?exercise=node-011-cookie-signature">The cookie-signature package</a></li><li><a href="../../node.html?exercise=node-012-debug">The debug package</a></li><li><a href="../../node.html?exercise=node-013-define-data-property-sup-version-badge-n">Define data property sup version badge n</a></li><li><a href="../../node.html?exercise=node-014-depd">The depd package</a></li><li><a href="../../node.html?exercise=node-015-destroy">The destroy package</a></li><li><a href="../../node.html?exercise=node-016-ee-first">The ee-first package</a></li><li><a href="../../node.html?exercise=node-017-encodeurl">The encodeurl package</a></li><li><a href="../../node.html?exercise=node-018-es-define-property-sup-version-badge-npm">Es define property sup version badge npm</a></li><li><a href="../../node.html?exercise=node-019-es-errors-sup-version-badge-npm-version-">Es errors sup version badge npm version</a></li><li><a href="../../node.html?exercise=node-020-escape-html">The escape-html package</a></li><li><a href="../../node.html?exercise=node-021-etag">The etag package</a></li><li><a href="../../node.html?exercise=node-022-installation">Node.js Installation</a></li><li><a href="../../node.html?exercise=node-023-finalhandler">The finalhandler package</a></li><li><a href="../../node.html?exercise=node-024-forwarded">The forwarded package</a></li><li><a href="../../node.html?exercise=node-025-fresh">The fresh package</a></li><li><a href="../../node.html?exercise=node-026-function-bind-sup-version-badge-npm-vers">Function bind sup version badge npm versions</a></li><li><a href="../../node.html?exercise=node-027-get-intrinsic-sup-version-badge-npm-vers">Get intrinsic sup version badge npm vers</a></li><li><a href="../../node.html?exercise=node-028-gopd-sup-version-badge-npm-version-svg-p">Gopd sup version badge npm version svg p</a></li><li><a href="../../node.html?exercise=node-029-has-property-descriptors-sup-version-bad">Has property descriptors sup version bad</a></li><li><a href="../../node.html?exercise=node-030-has-proto-sup-version-badge-npm-version-">Has proto sup version badge npm version</a></li><li><a href="../../node.html?exercise=node-031-has-symbols-sup-version-badge-2-1-sup">Has symbols sup version badge 1 support</a></li><li><a href="../../node.html?exercise=node-032-hasown-sup-version-badge-npm-version-svg">Hasown sup version badge npm version svg</a></li><li><a href="../../node.html?exercise=node-033-http-errors">The http-errors package</a></li><li><a href="../../node.html?exercise=node-034-usage">Node.js Usage</a></li><li><a href="../../node.html?exercise=node-035-usage">Node.js Usage (Part 2)</a></li><li><a href="../../node.html?exercise=node-036-installation">Node.js Installation (Part 2)</a></li><li><a href="../../node.html?exercise=node-037-media-typer">Parse a bare media type</a></li><li><a href="../../node.html?exercise=node-038-merge-descriptors">The merge-descriptors package</a></li><li><a href="../../node.html?exercise=node-039-methods">Node.js Methods</a></li><li><a href="../../node.html?exercise=node-040-mime">The mime package</a></li><li><a href="../../node.html?exercise=node-041-mime-db">The mime-db package</a></li><li><a href="../../node.html?exercise=node-042-mime-types">The mime-types package</a></li><li><a href="../../node.html?exercise=node-043-examples">Node.js Examples</a></li><li><a href="../../node.html?exercise=node-044-negotiator">The negotiator package</a></li><li><a href="../../node.html?exercise=node-045-on-finished">The on-finished package</a></li><li><a href="../../node.html?exercise=node-046-parseurl">The parseurl package</a></li><li><a href="../../node.html?exercise=node-047-path-to-regexp">The path-to-regexp package</a></li><li><a href="../../node.html?exercise=node-048-proxy-addr">The proxy-addr package</a></li><li><a href="../../node.html?exercise=node-049-qs-sup-version-badge-npm-version-svg-pac">Qs sup version badge npm version svg pac</a></li><li><a href="../../node.html?exercise=node-050-range-parser">The range-parser package</a></li><li><a href="../../node.html?exercise=node-051-raw-body">The raw-body package</a></li><li><a href="../../node.html?exercise=node-052-safer-node-js-buffer-api">Safer Buffer handling in Node.js</a></li><li><a href="../../node.html?exercise=node-053-porting-to-the-buffer-from-buffer-alloc-">Porting to Buffer from Buffer.alloc</a></li><li><a href="../../node.html?exercise=node-054-how-to-use">How to use</a></li><li><a href="../../node.html?exercise=node-055-send">The send package</a></li><li><a href="../../node.html?exercise=node-056-examples">Node.js Examples (Part 2)</a></li><li><a href="../../node.html?exercise=node-057-serve-static">The serve-static package</a></li><li><a href="../../node.html?exercise=node-058-set-function-length-sup-version-badge-np">Set function length sup version badge np</a></li><li><a href="../../node.html?exercise=node-059-polyfill-for-object-setprototypeof">A polyfill for Object.setPrototypeOf</a></li><li><a href="../../node.html?exercise=node-060-statuses">The statuses package</a></li><li><a href="../../node.html?exercise=node-061-toidentifier">The toidentifier package</a></li><li><a href="../../node.html?exercise=node-062-type-is">The type-is package</a></li><li><a href="../../node.html?exercise=node-063-unpipe">The unpipe package</a></li><li><a href="../../node.html?exercise=node-064-utils-merge">The utils-merge package</a></li><li><a href="../../node.html?exercise=node-065-vary">The vary package</a></li><li><a href="../../node.html?exercise=node-067-accepts">Node.js Accepts</a></li><li><a href="../../node.html?exercise=node-068-array-flatten">Array flatten</a></li><li><a href="../../node.html?exercise=node-069-body-parser">Body parser</a></li><li><a href="../../node.html?exercise=node-070-bytes-utility">Bytes utility</a></li><li><a href="../../node.html?exercise=node-071-call-bind-sup-version-badge-npm-version-">Call bind sup version badge npm version (Part 2)</a></li><li><a href="../../node.html?exercise=node-072-content-disposition">Content disposition</a></li><li><a href="../../node.html?exercise=node-073-content-type">Parse a Content-Type header</a></li><li><a href="../../node.html?exercise=node-074-cookie">Node.js Cookie</a></li><li><a href="../../node.html?exercise=node-075-cookie-signature">Cookie signature</a></li><li><a href="../../node.html?exercise=node-076-debug">Node.js Debug</a></li><li><a href="../../node.html?exercise=node-077-define-data-property-sup-version-badge-n">Define data property sup version badge n (Part 2)</a></li><li><a href="../../node.html?exercise=node-078-quick-start">Quick start</a></li><li><a href="../../node.html?exercise=node-079-depd">Node.js Depd</a></li><li><a href="../../node.html?exercise=node-080-destroy">Node.js Destroy</a></li><li><a href="../../node.html?exercise=node-081-ee-first">Ee first</a></li><li><a href="../../node.html?exercise=node-082-encodeurl">Node.js Encodeurl</a></li><li><a href="../../node.html?exercise=node-083-es-define-property-sup-version-badge-npm">Es define property sup version badge npm (Part 2)</a></li><li><a href="../../node.html?exercise=node-084-es-errors-sup-version-badge-npm-version-">Es errors sup version badge npm version (Part 2)</a></li><li><a href="../../node.html?exercise=node-085-escape-html">Escape HTML</a></li><li><a href="../../node.html?exercise=node-086-etag">Node.js Etag</a></li><li><a href="../../node.html?exercise=node-087-installation">Node.js Installation (Part 3)</a></li><li><a href="../../node.html?exercise=node-088-finalhandler">Node.js Finalhandler</a></li><li><a href="../../node.html?exercise=node-089-forwarded">Node.js Forwarded</a></li><li><a href="../../node.html?exercise=node-090-fresh">Node.js Fresh</a></li><li><a href="../../node.html?exercise=node-091-function-bind-sup-version-badge-npm-vers">Function bind sup version badge npm versions (Part 2)</a></li><li><a href="../../node.html?exercise=node-092-generate-function">Generate function</a></li><li><a href="../../node.html?exercise=node-093-get-intrinsic-sup-version-badge-npm-vers">Get intrinsic sup version badge npm vers (Part 2)</a></li><li><a href="../../node.html?exercise=node-094-gopd-sup-version-badge-npm-version-svg-p">Gopd sup version badge npm version svg p (Part 2)</a></li><li><a href="../../node.html?exercise=node-095-has-property-descriptors-sup-version-bad">Has property descriptors sup version bad (Part 2)</a></li><li><a href="../../node.html?exercise=node-096-has-proto-sup-version-badge-npm-version-">Has proto sup version badge npm version (Part 2)</a></li><li><a href="../../node.html?exercise=node-097-has-symbols-sup-version-badge-2-1-sup">Has symbols sup version badge 1 support (Part 2)</a></li><li><a href="../../node.html?exercise=node-098-hasown-sup-version-badge-npm-version-svg">Hasown sup version badge npm version svg (Part 2)</a></li><li><a href="../../node.html?exercise=node-099-http-errors">HTTP errors</a></li><li><a href="../../node.html?exercise=node-100-usage">Node.js Usage (Part 3)</a></li><li><a href="../../node.html?exercise=node-101-usage">Node.js Usage (Part 4)</a></li><li><a href="../../node.html?exercise=node-102-installation">Node.js Installation (Part 4)</a></li><li><a href="../../node.html?exercise=node-103-require-is-property-str">Require is property str</a></li><li><a href="../../node.html?exercise=node-104-usage-with-a-cdn">Usage with a CDN</a></li><li><a href="../../node.html?exercise=node-105-lru-cache">Lru cache</a></li><li><a href="../../node.html?exercise=node-106-media-typer">Parse a bare media type</a></li><li><a href="../../node.html?exercise=node-107-merge-descriptors">Merge descriptors</a></li><li><a href="../../node.html?exercise=node-108-methods">Node.js Methods (Part 2)</a></li><li><a href="../../node.html?exercise=node-109-mime">Node.js Mime</a></li><li><a href="../../node.html?exercise=node-110-mime-db">Mime db</a></li><li><a href="../../node.html?exercise=node-111-mime-types">Mime types</a></li><li><a href="../../node.html?exercise=node-112-examples">Node.js Examples (Part 3)</a></li><li><a href="../../node.html?exercise=node-113-mysql2">Node.js Mysql2</a></li><li><a href="../../node.html?exercise=node-114-auth-plugins">Auth plugins</a></li><li><a href="../../node.html?exercise=node-115-iconv-lite-pure-js-character-encoding-co">Iconv lite pure JavaScript character encoding code</a></li><li><a href="../../node.html?exercise=node-116-named-placeholders">Named placeholders</a></li><li><a href="../../node.html?exercise=node-117-lru-cache">Lru cache (Part 2)</a></li><li><a href="../../node.html?exercise=node-118-negotiator">Node.js Negotiator</a></li><li><a href="../../node.html?exercise=node-119-on-finished">On finished</a></li><li><a href="../../node.html?exercise=node-120-parseurl">Node.js Parseurl</a></li><li><a href="../../node.html?exercise=node-121-path-to-regexp">Path to regexp</a></li><li><a href="../../node.html?exercise=node-122-proxy-addr">Proxy address</a></li><li><a href="../../node.html?exercise=node-123-qs-sup-version-badge-npm-version-svg-pac">Qs sup version badge npm version svg pac (Part 2)</a></li><li><a href="../../node.html?exercise=node-124-range-parser">Range parser</a></li><li><a href="../../node.html?exercise=node-125-raw-body">Raw body</a></li><li><a href="../../node.html?exercise=node-126-safer-node-js-buffer-api">Safer Node JavaScript buffer API</a></li><li><a href="../../node.html?exercise=node-127-porting-to-the-buffer-from-buffer-alloc-">Porting to the buffer from buffer alloc</a></li><li><a href="../../node.html?exercise=node-128-how-to-use">How to use (Part 2)</a></li><li><a href="../../node.html?exercise=node-129-send">Node.js Send</a></li><li><a href="../../node.html?exercise=node-130-examples">Node.js Examples (Part 4)</a></li><li><a href="../../node.html?exercise=node-131-seq-queue">Seq queue</a></li><li><a href="../../node.html?exercise=node-132-serve-static">Serve static</a></li><li><a href="../../node.html?exercise=node-133-set-function-length-sup-version-badge-np">Set function length sup version badge np (Part 2)</a></li><li><a href="../../node.html?exercise=node-134-polyfill-for-object-setprototypeof">Polyfill for object setprototypeof</a></li><li><a href="../../node.html?exercise=node-135-sqlstring">Node.js Sqlstring</a></li><li><a href="../../node.html?exercise=node-136-statuses">Node.js Statuses</a></li><li><a href="../../node.html?exercise=node-137-toidentifier">Node.js Toidentifier</a></li><li><a href="../../node.html?exercise=node-138-type-is">Type is</a></li><li><a href="../../node.html?exercise=node-139-unpipe">Node.js Unpipe</a></li><li><a href="../../node.html?exercise=node-140-utils-merge">Utils merges</a></li><li><a href="../../node.html?exercise=node-141-vary">Node.js Vary</a></li></ul></section><nav aria-label="Chapter navigation"><a href="node-js.html">Previous chapter</a><a href="building-an-orm.html">Next chapter</a></nav></main></body></html>

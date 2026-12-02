@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data Engineering · Streaming · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Data Engineering Lab</a></p><h1>Data Engineering · Streaming</h1><p>Carry events as they happen, and handle the ones that arrive late.</p><section><h2>The producer and the consumer</h2><p>A producer writes records to a topic and a consumer group reads them. The topic is split into partitions, and each partition is an ordered log that is written by one producer at a time. The group is the unit of parallelism: every partition in a group is read by exactly one consumer, so adding consumers adds throughput up to the partition count.</p><pre><code>producer.send(&quot;orders&quot;, value=b'{&quot;id&quot;: 1}')
+
+consumer.subscribe([&quot;orders&quot;])
+for message in consumer:
+    print(message.value)</code></pre></section><section><h2>The partition key decides the ordering</h2><p>Records with the same key go to the same partition and keep their order within it. That is how you keep the events for one customer in sequence. It is also how you get skew: if one customer sends a third of the traffic, a third of the partitions do all the work and the rest idle.</p><pre><code># the key decides the partition
+producer.send(&quot;orders&quot;, key=b&quot;customer-42&quot;, value=payload)
+
+# a hot key spreads badly - hash it instead
+producer.send(&quot;orders&quot;, key=hash(key), value=payload)</code></pre></section><section><h2>Offsets and replay</h2><p>A consumer records how far it has read. That position is the offset, and it is what makes the consumer restartable: it comes back and continues from where it stopped. Resetting the offset replays the log, which is how you rebuild a state table from scratch and how you recover from a bug in the processing code.</p><pre><code>consumer.commit()                  # remember where we are
+consumer.seek_to_beginning()     # replay everything
+consumer.committed(TopicPartition(&quot;orders&quot;, 0))</code></pre></section><section><h2>Late data and the watermark</h2><p>A window closes when the watermark passes its end. An event that arrives after that is late, and how late depends on how long you wait. Allowing lateness trades accuracy for completeness: with a five-minute allowance you keep almost everything and wait five minutes; with none you are exact and lose the stragglers. The allowed lateness is a business decision, not a technical one.</p><pre><code>def within_window(event_time, window_end, allowed_late_seconds):
+    return event_time &gt;= window_end - allowed_late_seconds
+
+# with no allowance the window is exact but loses the stragglers</code></pre></section><section><h2>The schema registry</h2><p>A registry holds the contract for each topic and checks new versions against it. `BACKWARD` compatibility means a consumer written for the old schema can still read the new one, which is what lets you change a producer before you have changed every consumer. Without a registry, the change is discovered in production.</p><pre><code>registry.register_schema(
+    &quot;orders-value&quot;,
+    schema,
+    compatibility=&quot;BACKWARD&quot;,
+)</code></pre></section><section><h2>The lakehouse layout</h2><p>The lakehouse keeps the raw files in open formats — Parquet, which is columnar and compressed — and lets the query engine read them directly. The layout is what makes it fast: partitioned by date so a query reads one day, bucketed by a key so the small files are spread evenly instead of all landing in one directory.</p><pre><code>events.write.mode(&quot;overwrite&quot;) \
+  .partitionBy(&quot;occurred_date&quot;) \
+  .format(&quot;parquet&quot;) \
+  .save(&quot;s3://lake/events&quot;)
+
+events.write.bucketBy(64, &quot;customer_id&quot;) \
+  .format(&quot;parquet&quot;) \
+  .save(&quot;s3://lake/bucketed&quot;)</code></pre></section><section><h2>The small-file problem</h2><p>A stream writes many small files, and a table of ten thousand tiny Parquet files is slower to read than one large one. The fixes are compaction — merge the small files into fewer — and the layout, which decides how many files get written in the first place. This is the single most common reason a lakehouse table is slow for no visible reason.</p><pre><code>events.write.option(&quot;compression&quot;, &quot;snappy&quot;) \
+  .option(&quot;dataframe.write.maxRecordsPerFile&quot;, 1000000) \
+  .format(&quot;parquet&quot;)</code></pre></section><section><h2>Batch and streaming</h2><p>Batch processes everything that arrived in the window; streaming processes each record as it arrives. The trigger decides which one you get: a processing-time trigger of one minute gives a one-minute batch, and a sliding window of one minute over the same trigger gives a stream that keeps recomputing the last minute as it changes. Most systems need both, because a streaming system still needs a way to rebuild its state.</p><pre><code>trigger = SlidingTrigger(
+  processing_time=&quot;1 minute&quot;,
+  slide=&quot;1 minute&quot;,
+)
+
+result = (events
+  .group_by(window(event_time, &quot;10 minutes&quot;), &quot;customer_id&quot;)
+  .agg(count().alias(&quot;event_count&quot;)))</code></pre></section><section><h2>Check your understanding</h2><p>Write a producer that sends with a key, a consumer that joins a group, a function that decides whether a late event is inside the allowed window, register a schema with backward compatibility, and write the partitioned and bucketed writes.</p></section><section><h2>Practice</h2><ul><li><a href="../../data-engineering.html?exercise=de-27-kafka-producer">Publish an event</a></li><li><a href="../../data-engineering.html?exercise=de-28-kafka-consumer-group">Join a consumer group</a></li><li><a href="../../data-engineering.html?exercise=de-29-partition-key">Choose the partition key</a></li><li><a href="../../data-engineering.html?exercise=de-30-late-arrival-window">Handle a late arrival</a></li><li><a href="../../data-engineering.html?exercise=de-31-parquet-partition">Write the partitioned dataset</a></li><li><a href="../../data-engineering.html?exercise=de-32-bucket-by-key">Bucket the hot key</a></li><li><a href="../../data-engineering.html?exercise=de-33-spark-window">Aggregate in a sliding window</a></li><li><a href="../../data-engineering.html?exercise=de-34-batch-vs-stream">Pick the right trigger</a></li><li><a href="../../data-engineering.html?exercise=de-35-schema-registry">Register the schema</a></li></ul></section><nav aria-label="Chapter navigation"><a href="data-engineering-pipelines.html">Previous chapter</a><a href="data-engineering-operations.html">Next chapter</a></nav></main></body></html>

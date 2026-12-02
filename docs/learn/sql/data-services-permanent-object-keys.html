@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data services · Permanent object keys · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">SQL Lab</a></p><h1>Data services · Permanent object keys</h1><p>Store the permanent name of an object and mint a short-lived link on demand, so a file is never lost because a URL expired.</p><section><h2>Why not a presigned URL in the database</h2><p>A presigned URL carries its own permission and its own expiry, baked in when it was signed. Store one and it works until it expires, and then it stops working forever. That is fine for a download link you hand to a browser once, and wrong for a file you expect to be able to fetch again in a year. So the database keeps the permanent key, and the URL is minted when someone asks for it.</p><pre><code>-- Stored: the permanent name of the object
+INSERT INTO files (path, object_key) VALUES ($1, $2);
+
+-- NOT stored: a URL that will expire
+INSERT INTO files (path, object_key, url) VALUES ($1, $2, $3);  -- wrong</code></pre></section><section><h2>The permanent key</h2><p>The key is the object's name inside the store. It is chosen by the server, and it never changes for the life of the object. A common shape is to derive it from the user and the path, so two users cannot collide and a file keeps its key when it is renamed. The key is what the store authenticates against, so it is part of the security boundary and not just an address.</p><pre><code>// Derived, so it is unique per user and stable per file
+key = &quot;users/&quot; + userId + &quot;/&quot; + sha256(path).slice(0, 32)
+
+// The path may change; the key does not
+path: &quot;notes/todo.md&quot;   key: &quot;users/42/a1b2c3...&quot;</code></pre></section><section><h2>Minting a link on demand</h2><p>When a client asks for a file, the server looks up the permanent key, signs a URL that is valid for a short time, and returns it. The window should be as short as the work needs and no longer. Five minutes is typical. The link then dies on its own, and nothing stored in the database ever does.</p><pre><code>// The server mints a link each time one is asked for
+const key = await lookupKey(path);
+const url = await store.sign(key, { expiresIn: 300 });
+res.json({ path, url });</code></pre></section><section><h2>Checking the request before minting</h2><p>The permanent key never leaves the server, and it is never given to a client. The client sends a path; the server decides whether that client may have that path; only then does the server mint a link. Doing it in that order is what keeps the key from becoming the thing that leaks.</p><pre><code>// 1. Who is asking?
+const user = authenticate(req);
+
+// 2. May they have it?
+const file = await lookupByPath(user.id, req.path);
+if (!file) return res.status(404).end();
+
+// 3. Only now mint a link
+res.json({ url: await store.sign(file.object_key, { expiresIn: 300 }) });</code></pre></section><section><h2>Check your understanding</h2><p>Explain why a presigned URL is the wrong thing to store in a database, say what the permanent key should be, and write the order of checks a server goes through before minting a link.</p></section><section><h2>Practice</h2><ul><li><a href="../../sql.html?exercise=metadatasync-003-serve-permanent-keys-not-presigned-urls">Serve permanent keys, not presigned URLs</a></li></ul></section><nav aria-label="Chapter navigation"><a href="data-services-metadata-storage.html">Previous chapter</a><a href="data-services-authentication.html">Next chapter</a></nav></main></body></html>

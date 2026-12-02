@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloudflare · R2 · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cloudflare Lab</a></p><h1>Cloudflare · R2</h1><p>Store files and serve them without paying for the traffic out.</p><section><h2>Object storage with no egress fee</h2><p>R2 stores objects: blobs of bytes with a key, a size and some metadata. It speaks the S3 API, so the AWS SDKs work against it, and the headline number is that there is no egress charge. You pay for the storage and for the operations, and the traffic coming out is free. The free tier gives 10 GB-month of storage, a million Class A operations and ten million Class B operations.</p><pre><code>// The pricing, roughly:
+// Storage        $0.015 / GB-month
+// Class A ops   $4.50 / million   (writes, lists)
+// Class B ops   $0.36 / million    (reads)
+// Egress        free
+
+// Free tier, per month:
+// 10 GB-month, 1M Class A, 10M Class B</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DTIp5sUZO4Uo">Getting started with R2</a></p></section><section><h2>What egress costs elsewhere</h2><p>The absence of an egress fee is only interesting next to what other providers charge. A gigabyte leaving S3 or a similar bucket is billed at a few cents, and that bill grows with the traffic. On R2 the same traffic is free, so the bill for a site that serves a lot of media is the storage and the operations, and nothing else. The number that matters when you compare two providers is the cost of the bytes that leave, because that is the part that is unbounded.</p><pre><code>// 100 GB of traffic out, roughly:
+// S3       about $9
+// GCS      about $12
+// R2       $0
+
+// The storage and the operation costs
+// are the same order on all three.</code></pre></section><section><h2>The binding API</h2><p>A bucket is a binding, and `env.BUCKET` is it. `put` stores, `get` reads and `delete` removes. A `get` on a key that is not there returns null rather than throwing. The object that comes back carries the body and the metadata, and the body is a stream, so a large file never has to be held in memory.</p><pre><code>await env.BUCKET.put(&quot;greeting.txt&quot;, &quot;hello&quot;);
+
+const object = await env.BUCKET.get(&quot;greeting.txt&quot;);
+if (object === null) {
+  return new Response(&quot;missing&quot;, { status: 404 });
+}
+
+return new Response(object.body);</code></pre></section><section><h2>The stored HTTP metadata</h2><p>An object can carry the HTTP metadata it was stored with: the content type, the language, the disposition and the caching headers. `writeHttpMetadata` copies that onto the response headers, and the ETag is set separately because it is not part of the HTTP metadata.</p><pre><code>const object = await env.BUCKET.get(&quot;greeting.txt&quot;);
+const headers = new Headers();
+object.writeHttpMetadata(headers);
+headers.set(&quot;etag&quot;, object.httpEtag);
+
+return new Response(object.body, { headers });</code></pre></section><section><h2>A conditional request</h2><p>Both `put` and `get` take an `onlyIf` option, and the request headers are what it wants. That gives you conditional writes, so two Workers cannot overwrite each other, and conditional reads, so an unchanged file costs a 304 instead of the whole body.</p><pre><code>// Only write if the object is not already there.
+await env.BUCKET.put(&quot;greeting.txt&quot;, body, {
+  onlyIf: request.headers
+});
+
+// A failed precondition comes back as an object with no
+// body, which maps to HTTP 412.
+if (object &amp;&amp; !(&quot;body&quot; in object)) {
+  return new Response(&quot;precondition failed&quot;, { status: 412 });
+}</code></pre></section><section><h2>The request body can only be read once</h2><p>The request body is a single-use stream. If you call `request.formData()` and then reach for `request.body`, the second call throws, because the first consumed it. Clone the request when you need it twice, and mind the 128 MB memory cap, or move to a stream for anything large.</p><pre><code>// Wrong: the second read throws.
+const form = await request.formData();
+const raw  = await request.body;
+
+// Right: clone first.
+const copy = request.clone();
+const form = await request.formData();
+const raw  = await copy.body;</code></pre></section><section><h2>Public access, and how to close it</h2><p>There are two ways to make a bucket public and they are independent. The `r2.dev` development URL is a Cloudflare-managed address that is rate-limited and meant for development; it is enabled from the bucket settings and disabled by typing `disallow`. A custom domain is the production path, and it needs the zone to be in the same account as the bucket. The trap is that leaving `r2.dev` enabled keeps a second public route open even after the custom domain is protected, so it has to be switched off deliberately.</p><pre><code>Bucket settings
+  -&gt; Public Development URL -&gt; Enable -&gt; type allow -&gt; Allow
+  -&gt; to close it: type disallow -&gt; Disallow
+
+# Do not point a CNAME at the r2.dev hostname.
+# Cloudflare calls that an unsupported access path.</code></pre></section><section><h2>Presigned URLs</h2><p>A presigned URL authorises one operation on one object for a limited time, without exposing the API credentials. It carries AWS Signature Version 4 parameters, so a browser or a plain HTTP client can use it directly. The expiry runs from one second to seven days, and the URL is a bearer credential: anyone holding it can do the authorised operation until it expires.</p><pre><code>// Two headers, or the single-header form:
+CF-Access-Client-Id: &lt;id&gt;
+CF-Access-Client-Secret: &lt;secret&gt;
+
+// For R2 the signed URL is over the S3 endpoint,
+// not over a custom domain, and it needs bucket
+// CORS rules to work from a browser.</code></pre></section><section><h2>Choosing between the stores</h2><p>R2 is for files: images, uploads, exports, logs, datasets. D1 is for rows you query. KV is for small values read often. The R2 binding cannot itself produce a presigned URL, so that is signed with `aws4fetch` or the AWS SDK against the S3 endpoint using credentials held as secrets.</p><pre><code>// R2  files, strongly consistent per object
+// D1  rows you query with SQL
+// KV  small values, read often, eventually consistent
+
+// The S3 endpoint for an account:
+// https://&lt;ACCOUNT_ID&gt;.r2.cloudflarestorage.com
+// region: &quot;auto&quot;</code></pre></section><section><h2>Check your understanding</h2><p>Write the code that stores a file and reads it back with the stored content type on the response. Say how a bucket is made public and how that access is closed again.</p></section><section><h2>Practice</h2><ul><li><a href="../../cloudflare.html?exercise=cf-54-r2-put">Put an object</a></li><li><a href="../../cloudflare.html?exercise=cf-55-r2-get">Get an object</a></li><li><a href="../../cloudflare.html?exercise=cf-56-r2-body">Read the object body</a></li><li><a href="../../cloudflare.html?exercise=cf-57-r2-http-metadata">Copy the stored metadata into the headers</a></li><li><a href="../../cloudflare.html?exercise=cf-58-r2-delete">Delete an object</a></li><li><a href="../../cloudflare.html?exercise=cf-59-r2-list">List the objects</a></li><li><a href="../../cloudflare.html?exercise=cf-60-r2-create-bucket">Create a bucket</a></li><li><a href="../../cloudflare.html?exercise=cf-61-r2-object-put">Upload an object from the command line</a></li><li><a href="../../cloudflare.html?exercise=cf-62-r2-presigned">Give out a presigned URL</a></li><li><a href="../../cloudflare.html?exercise=cf-63-r2-no-egress">Explain the egress pricing</a></li><li><a href="../../cloudflare.html?exercise=cf-64-r2-r2dev">Close the development URL</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloudflare-d1.html">Previous chapter</a><a href="cloudflare-durable-objects.html">Next chapter</a></nav></main></body></html>

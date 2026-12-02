@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linux · What Linux is · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Linux Lab</a></p><h1>Linux · What Linux is</h1><p>Know what Linux is, what Ubuntu adds to it, and how the pieces fit together.</p><section><h2>Linux is the kernel, and nothing else</h2><p>The most common confusion at the start is that &quot;Linux&quot; means the whole system. It does not. Linux is the kernel: the program that owns the hardware and decides which program gets which piece of it. Everything else — the shell, the tools, the desktop, the package manager — sits on top of the kernel and can be swapped for something else.</p><pre><code>The layers, from the metal upwards:
+
+  hardware          the disk, the network card, the keyboard
+  kernel (Linux)    owns the hardware, schedules the work
+  system libraries  the calls a program makes
+  shell + tools     what a person types
+  desktop / server  what the person sees</code></pre></section><section><h2>What the open source model actually means</h2><p>Open source is not the same as free to use without conditions. It means the source code is published under a licence that grants the right to read it, change it and share it, and that names the conditions you must honour. Linux itself is GPL, which requires that a derivative kernel must also be published as source.</p><pre><code>The licences you will meet:
+
+  GPL        change and share the source, including your changes
+  LGPL       the library may stay closed if you link it dynamically
+  MIT        very permissive, keep the copyright notice
+  Apache 2.0 permissive, includes an explicit patent grant
+  BSD        permissive, no requirement at all</code></pre></section><section><h2>What Ubuntu adds</h2><p>Ubuntu is a distribution: the kernel plus the tools plus the installer plus the package list and the update machinery, all chosen and tested together. It ships every six months, with the even-year releases in April being the long term support ones that get five years of updates. That support window is the whole reason an organisation picks Ubuntu over the upstream kernel.</p><pre><code>apt        installs and updates the software
+dpkg        the low-level package tool under apt
+systemd     starts and supervises the services
+GNOME       the desktop
+snap        the newer self-contained package format
+Debian      the distribution Ubuntu is derived from</code></pre></section><section><h2>The three ways you will meet a Linux machine</h2><p>A physical server, a virtual machine and a container are the same kernel with different amounts of everything else around it. A container shares the host kernel and has its own filesystem and process space, so it starts in milliseconds and cannot change the kernel. A virtual machine has its own kernel and takes minutes to start but can run a different operating system entirely. Knowing which one you are in explains most of the differences you will meet.</p><pre><code>Physical server   own hardware, own kernel
+Virtual machine   own kernel, hardware is emulated
+Container         shared kernel, own filesystem and namespaces</code></pre></section><section><h2>Find out what you are running on</h2><p>Before anything else, ask the machine what it is. The kernel version comes from `uname`, the distribution from the release file, and the identity of the user from `whoami`. These four commands answer most of the &quot;what am I in?&quot; questions before you have touched anything.</p><pre><code>uname -a              kernel version, architecture, hostname
+cat /etc/os-release    the distribution and its release
+whoami                the user you are running as
+id                   the user and every group it belongs to
+hostname              the name of this machine</code></pre></section><section><h2>Check your understanding</h2><p>Answer these on the command line: what kernel is running, what distribution and release is this, and what is the name of this machine.</p></section><section><h2>Practice</h2><ul><li><a href="../../linux.html?exercise=linux-01-find-the-kernel">Find the kernel</a></li><li><a href="../../linux.html?exercise=linux-02-find-the-release">Find the release</a></li><li><a href="../../linux.html?exercise=linux-03-who-am-i">Who whoami i</a></li><li><a href="../../linux.html?exercise=linux-04-hostname">Read the machine name</a></li></ul></section><nav aria-label="Chapter navigation"><a href="linux-the-shell.html">Next chapter</a></nav></main></body></html>

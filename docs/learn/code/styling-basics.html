@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Styling basics · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Code Lab</a></p><h1>Styling basics</h1><p>Learn to decide how a page looks, one CSS rule at a time.</p><section><h2>A rule is a selector and declarations</h2><p>The selector picks the elements, the declarations say what to change.</p><pre><code>h1 {
+  color: blue;
+}</code></pre></section><section><h2>One rule, many parts</h2><p>A selector can list several elements at once, so one rule can style them all the same.</p><pre><code>h1, h2, p {
+  color: blue;
+}</code></pre></section><section><h2>Where the CSS goes</h2><p>CSS goes in three places: in a file linked from the head, in a style block in the head, or inline on an element. The file is the right answer for almost everything, and the inline one is for the single value that has to change.</p><pre><code>&lt;!-- a file --&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+
+&lt;!-- a block --&gt;
+&lt;style&gt;
+  body { font-family: system-ui, sans-serif; }
+&lt;/style&gt;
+
+&lt;!-- inline, for one value --&gt;
+&lt;p style=&quot;color: red&quot;&gt;This one only&lt;/p&gt;</code></pre></section><section><h2>The class selector</h2><p>A class is written with a dot and picks every element that has that class. Classes are the main way to style things, because a class is a name you choose rather than a name the HTML already has.</p><pre><code>.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+&lt;div class=&quot;card&quot;&gt;...&lt;/div&gt;
+&lt;div class=&quot;card wide&quot;&gt;...&lt;/div&gt;</code></pre></section><section><h2>The id selector</h2><p>An id is written with a hash and it must be unique on the page. The specificity of an id is higher than a class, which is why it is a poor choice for styling and a good one for a target in JavaScript.</p><pre><code>#header {
+  background: #111;
+}
+
+&lt;header id=&quot;header&quot;&gt;...&lt;/header&gt;
+
+// and in JavaScript
+document.getElementById(&quot;header&quot;)</code></pre></section><section><h2>The box model</h2><p>Every element is a box with the content in the middle and the padding, the border and the margin around it. The width you set is the width of the content unless you change the box-sizing, and that one line saves an afternoon of maths.</p><pre><code>* {
+  box-sizing: border-box;
+}
+
+.card {
+  width: 300px;
+  padding: 20px;
+  border: 2px solid #ccc;
+  margin: 16px;
+}</code></pre></section><section><h2>The units</h2><p>Pixels are fixed, and everything else is relative to something. The `rem` is relative to the root font size, the `em` to the font size of the element itself, and the percentages to the parent.</p><pre><code>font-size: 16px;
+padding: 1rem;      /* 16px by default */
+margin: 2em;       /* twice this element's font size */
+width: 50%;        /* half the parent */
+width: 50vw;       /* half the viewport width */</code></pre></section><section><h2>The colours</h2><p>A colour can be a name, a hex code, a function with red, green and blue, or a function with hue, saturation and lightness. The hex and the rgb function are the ones you will use most.</p><pre><code>color: red;
+color: #1a2b3c;
+color: rgb(26, 43, 60);
+color: rgba(26, 43, 60, 0.5);
+color: hsl(210, 45%, 17%);
+
+/* and the transparent one, which is not the same as none */
+background: transparent;</code></pre></section><section><h2>The inheritance</h2><p>A property set on a parent is inherited by the children unless a child sets its own. Most text properties inherit; most box properties do not, which is why `margin` on the body does not move every button on the page.</p><pre><code>body {
+  font-family: system-ui, sans-serif;
+  color: #222;
+}
+
+/* inherited by everything: */
+h1 { }
+
+/* NOT inherited, set on every button: */
+button { margin: 0; padding: 8px 12px; }</code></pre></section><section><h2>The specificity</h2><p>When two rules set the same property, the more specific one wins. The order of specificity is: inline style, then id, then class and attribute, then element name, then the universal selector. Two rules of equal specificity are decided by which comes later.</p><pre><code>/* specificity: 0-1-0 */
+.card { color: blue; }
+
+/* specificity: 1-0-0, this wins */
+#header { color: red; }
+
+/* specificity: 0-0-1, this loses to both */
+p { color: green; }</code></pre></section><section><h2>The cascade and the order</h2><p>The cascade is the whole rule: for every property, the browser collects every rule that sets it, sorts by specificity, and applies the winner. When the specificity is equal, the last rule in the file wins, which is why the order of your stylesheet matters.</p><pre><code>.btn { color: blue; }
+.btn { color: red; }   /* red wins, same specificity */
+
+/* and the safe way to win on purpose */
+.btn.primary { color: blue; }   /* specificity 0-2-0 */</code></pre></section><section><h2>The pseudo-classes</h2><p>A pseudo-class styles an element in a particular state. The link one is the classic: `a:link` is an unvisited link and `a:visited` is a visited one, and they are the only two a browser lets you style differently.</p><pre><code>a:link { color: blue; }
+a:visited { color: purple; }
+a:hover { color: red; }
+a:active { color: green; }
+
+button:focus { outline: 2px solid gold; }
+input:focus { border-color: blue; }</code></pre></section><section><h2>The pseudo-elements</h2><p>A pseudo-element styles a part of an element that is not an element of its own. The `::before` and `::after` are the common ones, and they can hold content as well as style.</p><pre><code>p::before {
+  content: &quot;→ &quot;;
+}
+
+li::marker {
+  color: #999;
+}
+
+input::placeholder {
+  color: #aaa;
+}</code></pre></section><section><h2>The descendant and the child</h2><p>A space between two selectors means any descendant. The `&gt;` means a direct child. The difference matters as soon as the markup has any nesting at all.</p><pre><code>.card p { margin: 0; }        /* any p inside a card */
+.card &gt; p { margin: 0; }       /* only a direct child */
+
+.card p span { color: grey; }  /* a span inside a p inside a card */</code></pre></section><section><h2>The media query</h2><p>A media query applies the rules inside it only when the condition holds. It is how one stylesheet serves the phone and the desktop, and the breakpoint is the width where the layout has to change.</p><pre><code>@media (max-width: 600px) {
+  .card { width: 100%; }
+}
+
+@media (min-width: 601px) {
+  .card { width: 50%; }
+}
+
+@media print { .nav { display: none; } }</code></pre></section><section><h2>The custom property</h2><p>A custom property is a name you define and use anywhere, which is how a set of colours or a spacing scale is written down once. The `var()` with a fallback is what keeps the page working if the variable is not set.</p><pre><code>:root {
+  --brand: #2563eb;
+  --space: 16px;
+  --radius: 8px;
+}
+
+.btn {
+  background: var(--brand);
+  padding: var(--space);
+  border-radius: var(--radius, 4px);
+}</code></pre></section><section><h2>The layout properties</h2><p>The four that decide where things sit: `display` decides what kind of box it is, `position` takes it out of the flow, `margin` and `padding` move it, and `width` and `height` size it.</p><pre><code>.box {
+  display: flex;
+  position: relative;
+  margin: 16px auto;
+  padding: 12px;
+  width: 300px;
+  height: 200px;
+}</code></pre></section><section><h2>The display property</h2><p>Display is the first decision in any layout. `block` stacks and takes the full width, `inline` flows with the text, `inline-block` does both, and `flex` and `grid` arrange the children.</p><pre><code>.a { display: block; }
+.b { display: inline; }
+.c { display: inline-block; }
+.d { display: flex; }
+.e { display: grid; }
+.f { display: none; }</code></pre></section><section><h2>The hover and the focus</h2><p>A page is used with a mouse and with a keyboard, and the styles have to cover both. A button that only reacts to `:hover` is unusable with a keyboard, and the focus outline is how a keyboard user knows where they are.</p><pre><code>.btn:hover { background: #1d4ed8; }
+.btn:focus-visible { outline: 2px solid #111; }
+
+/* never remove the outline without replacing it */
+/* outline: none;   &lt;- this is the bug */</code></pre></section><section><h2>Reading the computed style</h2><p>When a rule is not doing what you expected, the developer tools show the computed value — what the browser actually ended up with, after the cascade, the inheritance and the defaults.</p><pre><code>// in the console
+getComputedStyle(document.querySelector(&quot;h1&quot;)).color
+getComputedStyle(document.querySelector(&quot;h1&quot;)).fontSize
+
+// and in the Styles panel, the crossed-out rule is the one that lost</code></pre></section><section><h2>Check your understanding</h2><p>The checker looks for the property the exercise asks for and for the selector it should sit on.</p></section><section><h2>Practice</h2><ul><li><a href="../../lab.html?exercise=css-colour">Paint it blue</a></li><li><a href="../../lab.html?exercise=css-box">Give it a box</a></li><li><a href="../../lab.html?exercise=css-selector">One rule, many parts</a></li></ul></section><nav aria-label="Chapter navigation"><a href="markup-basics.html">Previous chapter</a><a href="logic-basics.html">Next chapter</a></nav></main></body></html>

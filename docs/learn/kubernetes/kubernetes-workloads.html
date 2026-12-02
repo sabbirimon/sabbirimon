@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kubernetes · Workloads · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Kubernetes &amp; Containers Lab</a></p><h1>Kubernetes · Workloads</h1><p>Describe the application to the cluster and let it keep running.</p><section><h2>The deployment and the label</h2><p>A Deployment says how many replicas to run and which image to run in them. The label is the join between the deployment and everything that finds it — the service, the autoscaler, the network policy. A label that does not match the selector is the most common reason a service points at nothing.</p><pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  labels:
+    app: api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      containers:
+        - name: api
+          image: analytics/api:1.4.0</code></pre></section><section><h2>The service and the stable name</h2><p>The pods behind a deployment change every time it is replaced, so nothing can address them directly. A service gives them a stable name and a stable address, and the selector decides which pods belong to it. The default type is ClusterIP: reachable from inside the cluster and not from outside.</p><pre><code>apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  type: ClusterIP
+  selector:
+    app: api
+  ports:
+    - port: 80
+      targetPort: 8080
+      protocol: TCP</code></pre></section><section><h2>The ingress</h2><p>An ingress routes a host and a path to a service. The ingress controller in the cluster does the routing, and the resource itself is just the configuration. Two rules matter: the path type, where `Prefix` matches a whole subtree and `Exact` matches one path, and the backend, where the port named must exist in the service.</p><pre><code>apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: api-ingress
+spec:
+  rules:
+    - host: api.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port:
+                  number: 80</code></pre></section><section><h2>The stateful workload</h2><p>A StatefulSet gives each pod a stable name, a stable network address and its own storage that follows it. That is what a database needs and what a stateless application does not. The volume claim template is the part that is often missed: without it, the storage is shared and the guarantee is gone.</p><pre><code>apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: db
+spec:
+  serviceName: db
+  replicas: 3
+  selector:
+    matchLabels:
+      app: db
+  template:
+    metadata:
+      labels:
+        app: db
+    spec:
+      containers:
+        - name: db
+          image: postgres:17
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [&quot;ReadWriteOnce&quot;]
+        resources:
+          requests:
+            storage: 20Gi</code></pre></section><section><h2>The node-level workload</h2><p>A DaemonSet runs one pod on every node — a log collector, a network agent, a monitoring exporter. It has no replica count, because the count is the number of nodes. A Job runs once to completion and then stops, and a CronJob runs a Job on a schedule; its `concurrencyPolicy` decides what happens when a run is still going when the next one is due.</p><pre><code>apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nightly-rollup
+spec:
+  schedule: &quot;0 2 * * *&quot;
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: rollup
+              image: analytics/rollup:1.0</code></pre></section><section><h2>The rolling update</h2><p>A rolling update replaces the pods a few at a time and waits for each to become ready before the next. `maxSurge` says how many extra pods may exist during the rollout and `maxUnavailable` how many may be missing. With `maxUnavailable: 0` the capacity never drops, so the update costs money and never causes an error.</p><pre><code>spec:
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 0
+
+# and watch it
+kubectl rollout status deployment/api
+kubectl rollout undo deployment/api</code></pre></section><section><h2>The autoscaler and the disruption budget</h2><p>The autoscaler adds and removes replicas from a metric. The disruption budget says how many pods may be taken away at once during a voluntary disruption — a node drain, a cluster upgrade. Together they let the cluster resize freely without ever taking the service below the number of pods it needs to stay up.</p><pre><code>apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api
+spec:
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: api-pdb
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: api</code></pre></section><section><h2>Check your understanding</h2><p>Write a deployment with three replicas and the right label, the service that selects it, the ingress that routes the host to it, the CronJob that runs the rollup with the concurrency policy, and the disruption budget that keeps two pods up during a drain.</p></section><section><h2>Practice</h2><ul><li><a href="../../kubernetes.html?exercise=k8s-13-deployment">Write the deployment</a></li><li><a href="../../kubernetes.html?exercise=k8s-14-service">Expose it with a service</a></li><li><a href="../../kubernetes.html?exercise=k8s-15-ingress">Route the traffic in</a></li><li><a href="../../kubernetes.html?exercise=k8s-16-statefulset">Keep the identity of the pod</a></li><li><a href="../../kubernetes.html?exercise=k8s-17-daemonset">Run it on every node</a></li><li><a href="../../kubernetes.html?exercise=k8s-18-job">Run it once</a></li><li><a href="../../kubernetes.html?exercise=k8s-19-cronjob">Run it on a schedule</a></li><li><a href="../../kubernetes.html?exercise=k8s-20-rollout">Roll it out without dropping traffic</a></li><li><a href="../../kubernetes.html?exercise=k8s-21-rollback">Roll it back</a></li><li><a href="../../kubernetes.html?exercise=k8s-22-hpa">Scale it on the load</a></li><li><a href="../../kubernetes.html?exercise=k8s-23-pdb">Keep the service up during maintenance</a></li></ul></section><nav aria-label="Chapter navigation"><a href="kubernetes-containers.html">Previous chapter</a><a href="kubernetes-configuration.html">Next chapter</a></nav></main></body></html>

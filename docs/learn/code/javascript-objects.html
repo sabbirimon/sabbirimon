@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JavaScript · Objects · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Code Lab</a></p><h1>JavaScript · Objects</h1><p>Learn to hold related values together under names, and read them back.</p><section><h2>An object is a set of key–value pairs</h2><p>The keys go in curly braces with a colon between each key and its value.</p><pre><code>let book = {
+  title: &quot;The Origins&quot;,
+  author: &quot;Codédex&quot;,
+  pages: 240
+};</code></pre></section><section><h2>Read a property with a dot</h2><p>The dot goes between the object and the key. Brackets work too, and are needed when the key is not a plain word.</p><pre><code>book.title;
+book[&quot;pages&quot;];</code></pre></section><section><h2>Write a property</h2><p>Assigning to a property that does not exist creates it.</p><pre><code>book.year = 2019;</code></pre></section><section><h2>A method is a function on an object</h2><p>A function stored as a property is called with the object as its first argument.</p><pre><code>let counter = {
+  count: 0,
+  add() {
+    this.count += 1;
+  }
+};</code></pre></section><section><h2>Check your understanding</h2><p>The checker looks for the property names and the object syntax the exercise names.</p></section><section><h2>Practice</h2><ul><li><a href="../../lab.html?exercise=w3-js-objects-01-create">Make an object</a></li><li><a href="../../lab.html?exercise=w3-js-objects-02-access">Read the property</a></li></ul></section><nav aria-label="Chapter navigation"><a href="javascript-arrays.html">Previous chapter</a><a href="javascript-functions.html">Next chapter</a></nav></main></body></html>

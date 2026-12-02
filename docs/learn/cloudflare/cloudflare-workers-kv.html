@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloudflare · Workers KV · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cloudflare Lab</a></p><h1>Cloudflare · Workers KV</h1><p>Use the key-value store, and know when not to.</p><section><h2>A namespace is a binding</h2><p>The namespace is the container and the binding is the name you reach it by. Once the binding exists, `env.SESSIONS` is the namespace and the keys are strings. A key that is not there reads as `null`, and a value can be a string, an object, an ArrayBuffer or a stream.</p><pre><code>const value = await env.SESSIONS.get(&quot;session-123&quot;);
+if (value === null) {
+  return new Response(&quot;no session&quot;, { status: 404 });
+}
+
+await env.SESSIONS.put(&quot;session-123&quot;, JSON.stringify({ user: &quot;sabbir&quot; }));</code></pre></section><section><h2>Reads are cached at the edge</h2><p>A read takes an optional `cacheTtl`, which is how long the value is held at the edge before the next read goes to the store. The smallest value allowed is 30 seconds and the default is 60. A read can also ask for the value as JSON, as an ArrayBuffer or as a stream, and `getWithMetadata` returns the value together with the metadata that was stored with it.</p><pre><code>// The edge holds it for ten minutes.
+const value = await env.SESSIONS.get(&quot;session-123&quot;, {
+  cacheTtl: 600,
+  type: &quot;json&quot;
+});
+
+// The value and its metadata together.
+const { value, metadata } = await env.SESSIONS.getWithMetadata(&quot;session-123&quot;);</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DFH5-m0aiO5g">The Cloudflare Stack</a></p></section><section><h2>Writes take an expiry and a metadata</h2><p>A write takes an absolute expiry in Unix seconds or a relative one in seconds. The relative form is called `expirationTtl` and the smallest value is 60 seconds. The metadata is a JSON-serialisable object of at most 1024 bytes. `cacheTtl` is not accepted on a write, because the cache time belongs to the read.</p><pre><code>await env.SESSIONS.put(&quot;session-123&quot;, value, {
+  expirationTtl: 3600,          // one hour, 60 seconds minimum
+  metadata: { version: 2 }     // 1024 bytes maximum
+});
+
+// The absolute form:
+// expiration: Math.floor(Date.now() / 1000) + 3600</code></pre></section><section><h2>The consistency is eventually consistent</h2><p>This is the thing that catches people. A change may take up to 60 seconds or more to become visible at another location on the network, and there is no fixed upper bound. A write is generally visible at once where it happened, but that is not guaranteed. Negative lookups are cached too, so a key that was missing can stay missing for a while after you create it. KV is not a place to put a value that has to be right immediately.</p><pre><code>// This is fine: a cache of a page render.
+await env.SESSIONS.put(&quot;page:home&quot;, html);
+
+// This is a bug: a value that must be correct now.
+await env.SESSIONS.put(&quot;balance&quot;, String(balance));</code></pre></section><section><h2>Listing and deleting</h2><p>Listing takes a prefix, a limit and a cursor, and it returns a map of keys to values. Deleting is immediate on the store but the deletion is subject to the same eventual consistency as everything else, so a read elsewhere can still see the old value for a while.</p><pre><code>const { keys, list_complete, cursor } = await env.SESSIONS.list({
+  prefix: &quot;user:&quot;,
+  limit: 100
+});
+
+await env.SESSIONS.delete(&quot;session-123&quot;);</code></pre></section><section><h2>The limits of KV</h2><p>A namespace holds 1 GB and an account holds 1 GB in total. A key is at most 512 bytes and may not be empty, a dot or two dots. A value is at most 25 MiB and the metadata is at most 1024 bytes. The free plan gives 100,000 reads a day and 1,000 writes a day to different keys, and writing to the same key faster than once a second gets a 429.</p><pre><code>Free plan, per day:
+  100,000 reads
+  1,000 writes to different keys
+  1 write per second to the same key
+
+Limits:
+  key        512 bytes
+  value      25 MiB
+  metadata  1,024 bytes
+  namespace  1 GB (and 1 GB per account)</code></pre></section><section><h2>Which store to reach for</h2><p>KV is for values that are read a lot and change rarely: configuration, sessions, routing metadata, feature flags. D1 is for relational data you need to query. R2 is for files. A Durable Object is for state that has to be strongly consistent and belongs to one thing. The mistake to avoid is putting a counter in KV, because the write limit and the consistency model are both wrong for it.</p><pre><code>// The table, from the Cloudflare docs:
+//
+// KV   eventually consistent, key lookups only
+// D1  relational, SQL, read heavy
+// R2  strongly consistent per object, files
+// DO  private and strongly consistent, one id one instance</code></pre></section><section><h2>Check your understanding</h2><p>Write the code that stores a session with a one-hour expiry and reads it back with a ten-minute edge cache. Say why a balance would be the wrong thing to keep in KV.</p></section><section><h2>Practice</h2><ul><li><a href="../../cloudflare.html?exercise=cf-31-kv-get">Read a value from KV</a></li><li><a href="../../cloudflare.html?exercise=cf-32-kv-put">Write a value to KV</a></li><li><a href="../../cloudflare.html?exercise=cf-33-kv-missing-key">Handle a missing key</a></li><li><a href="../../cloudflare.html?exercise=cf-35-kv-metadata">Store metadata with the value</a></li><li><a href="../../cloudflare.html?exercise=cf-36-kv-list">List the keys</a></li><li><a href="../../cloudflare.html?exercise=cf-37-kv-cache-ttl">Set the read cache time</a></li><li><a href="../../cloudflare.html?exercise=cf-40-kv-eventual-consistency">Plan for the eventual consistency</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloudflare-wrangler.html">Previous chapter</a><a href="cloudflare-d1.html">Next chapter</a></nav></main></body></html>

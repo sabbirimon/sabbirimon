@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Device support · A+ foundations · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Systems Lab</a></p><h1>Device support · A+ foundations</h1><p>Diagnose a memory shortfall from the numbers and plan a recovery image that actually fits.</p><section><h2>Compare the working set with what is installed</h2><p>Memory pressure is a numbers problem before it is a parts problem. Take the sum of what the operating system itself holds and what the workload needs, and compare it with the installed memory. If the working set is larger than the installed memory, the shortfall is the difference.</p><p>On the bench the demand here is 3 GiB of operating system plus 7 GiB of workload, which is 10 GiB in total. With 8 GiB installed the shortfall is 2 GiB, and it does not close until 10 GiB is installed.</p><pre><code>OS working set        3 GiB
+Workload working set  7 GiB
+Total demand         10 GiB
+
+Installed  8 GiB  -&gt;  shortfall 2 GiB
+Installed 10 GiB  -&gt;  shortfall 0 GiB
+
+shortfall = max(0, demand - installed)</code></pre></section><section><h2>The symptoms that say paging, not a fault</h2><p>A machine that is short of memory does not crash; it slows down in a characteristic way. The pagefile is being read and written constantly, so disk utilisation is high while CPU is often idle waiting on I/O. Task Manager shows the hard fault rate climbing, and applications that were instant become slow after they have been open for a while, because the working set no longer fits.</p><p>The important discipline is that a high memory reading alone proves nothing. Collect three observations before you order a part: the working set against installed memory, the sustained disk activity, and whether the fault rate is constant or spiky. A constant shortfall looks different from a single leaking process.</p><pre><code>Windows Task Manager:
+  Performance &gt; Memory
+    In use (compressed) vs Available
+    Paged pool and Non-paged pool
+  Performance &gt; Disk
+    Active time % and average response time
+
+Linux:
+  free -h
+  vmstat 1      si/so = swap in/out, non-zero means paging
+  top           RES is the resident working set</code></pre></section><section><h2>Count whole images, not bytes</h2><p>A recovery image that is only partly written cannot restore anything, so the number that matters is how many complete images fit in the free space. With a 12 GiB image and 30 GiB free, that is two complete images with 6 GiB left over — not two and a half.</p><p>Leave the remainder alone. It is the space you need to write the image without running the disk to its end, to hold the verification data, and to keep a spare image so the machine can be recovered to a known state before you start the next job.</p><pre><code>Image size      12 GiB
+Free space      30 GiB
+
+complete images = floor(30 / 12) = 2
+left over        = 30 - (2 x 12) = 6 GiB
+
+At 24 GiB  -&gt; 2 images
+At 36 GiB  -&gt; 3 images
+At 48 GiB  -&gt; 4 images</code></pre></section><section><h2>Prove the image works before you need it</h2><p>An image that has never been restored is a hope, not a backup. Restore it onto a spare machine or a scratch partition and boot it, because that is the only way to find the problems that matter: a missing driver, a firmware setting that was never captured, or a partition scheme the restore tool cannot read.</p><p>Do this on a schedule, not once. A restore test is a control on the backup job, and it is the difference between a backup you have and a backup you have.</p><pre><code>The test that matters:
+  1. Restore the image to a spare device.
+  2. Boot it and log in.
+  3. Check the network, the printer, the security agent.
+  4. Record the date it passed.
+
+A backup with no successful restore test is unproven.</code></pre></section><section><h2>Read the three numbers that describe a memory problem</h2><p>Installed memory tells you what the machine has. The working set tells you what the workload is trying to hold at once. Committed memory tells you what the operating system has promised to keep. When the working set exceeds installed memory the machine pages, and paging turns a memory problem into a disk problem.</p><p>The order matters. Measure installed memory first, because it is a fact about the hardware you can read off the label. Measure the working set second, because it is a fact about the workload. Only then does the shortfall mean anything, and only then is adding memory the fix rather than a guess.</p><pre><code>Installed   8 GiB      fact about the hardware
+Working set 10 GiB     fact about the workload
+Shortfall   2 GiB      10 - 8
+
+Before adding RAM: check that paging is what you are seeing,
+and that the drive is not the thing actually failing.</code></pre></section><section><h2>Dual channel doubles the bus, not the capacity</h2><p>Two memory modules of the same size on a two-channel controller read and write in parallel, so the memory bus carries twice as much data per clock. The total capacity is the sum of the modules, so two 8 GiB sticks give 16 GiB. But the speed benefit needs matched modules and a controller that supports the configuration.</p><p>That is worth knowing before you buy a second stick to &quot;make it faster&quot;. A single 16 GiB stick has the same capacity as two 8 GiB sticks and, in a machine with two channels, half the bandwidth. The capacity case and the bandwidth case are separate arguments and should be made separately.</p><pre><code>Two 8 GiB sticks in two channels
+  capacity  16 GiB   (8 + 8)
+  bandwidth x2      (both channels active)
+
+One 16 GiB stick in one channel
+  capacity  16 GiB   (same)
+  bandwidth x1</code></pre></section><section><h2>A backup that has not been restored is a hypothesis</h2><p>The backup job reporting success proves that a copy was written. It does not prove the copy can be read, that it contains every table, or that it can be restored onto a machine in the time you promised. A restore test is the only thing that converts a backup from a claim into a fact.</p><p>The test has to be complete, not partial. A test that opens the archive and reads one file proves the archive is not corrupt. It does not prove the configuration is in the archive, that the account passwords work, or that the restore fits on the target disk. Restoring to a spare machine, on a schedule, is the version that answers the question you will actually be asked.</p><pre><code>Backup job reports success  -&gt; a copy was written
+Restore test on a spare box  -&gt; the copy can be used
+
+Ask of the test:
+  does it include configuration and credentials?
+  did it fit on the target disk?
+  how long did it take?</code></pre></section><section><h2>Check your understanding</h2><p>Given installed memory and a stated working set, calculate the shortfall and name two observations that distinguish memory pressure from a failing drive. Given free space and an image size, calculate the number of complete images.</p></section><section><h2>Practice</h2><ul><li><a href="../../systems.html?exercise=support-memory">Diagnose memory pressure</a></li><li><a href="../../systems.html?exercise=support-storage">Plan a recovery image</a></li><li><a href="../../systems.html?exercise=support-bandwidth">Read memory channels against bandwidth</a></li><li><a href="../../systems.html?exercise=support-restore">Count the questions a restore test answers</a></li></ul></section><nav aria-label="Chapter navigation"><a href="networking-ccna-foundations.html">Previous chapter</a><a href="cloud-usage.html">Next chapter</a></nav></main></body></html>

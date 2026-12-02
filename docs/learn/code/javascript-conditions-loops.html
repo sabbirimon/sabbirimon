@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JavaScript · Conditions &amp; loops · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Code Lab</a></p><h1>JavaScript · Conditions &amp; loops</h1><p>Learn to make a decision and to repeat a piece of work.</p><section><h2>if runs a block only when a condition is true</h2><p>The condition goes in brackets, the block in braces.</p><pre><code>if (score &gt;= 50) {
+  console.log(&quot;Pass&quot;);
+}</code></pre></section><section><h2>else covers the other case</h2><p>else if covers a second condition. Only the first matching branch runs.</p><pre><code>if (score &gt;= 50) {
+  console.log(&quot;Pass&quot;);
+} else if (score &gt;= 30) {
+  console.log(&quot;Almost&quot;);
+} else {
+  console.log(&quot;Fail&quot;);
+}</code></pre></section><section><h2>A for loop counts</h2><p>It starts, it tests, and it changes — and it runs the body once per pass.</p><pre><code>for (let i = 1; i &lt;= 5; i++) {
+  console.log(i);
+}</code></pre></section><section><h2>A while loop keeps going while it is true</h2><p>It is the better choice when you do not know the count in advance. Make sure something inside changes the condition, or it never ends.</p><pre><code>let count = 5;
+while (count &gt; 0) {
+  console.log(count);
+  count -= 1;
+}</code></pre></section><section><h2>break and continue</h2><p>break leaves the loop entirely. continue skips the rest of this pass and starts the next one.</p><pre><code>for (const n of numbers) {
+  if (n &lt; 0) continue;
+  if (n &gt; 100) break;
+}</code></pre></section><section><h2>Check your understanding</h2><p>The checker looks for the control-flow keywords the exercise names: if, else, for, while.</p></section><section><h2>Practice</h2><ul><li><a href="../../lab.html?exercise=w3-js-conditions-01-if">Make a decision</a></li><li><a href="../../lab.html?exercise=w3-js-conditions-02-else">Handle the other case</a></li><li><a href="../../lab.html?exercise=w3-js-loops-01-for">Loop with a counter</a></li><li><a href="../../lab.html?exercise=w3-js-loops-02-while">Loop until it stops</a></li></ul></section><nav aria-label="Chapter navigation"><a href="javascript-functions.html">Previous chapter</a><a href="javascript-the-dom.html">Next chapter</a></nav></main></body></html>

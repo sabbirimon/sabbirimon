@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Observability · Tempo for K8s · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Observability · Tempo for K8s</h1><p>Follow one request through every service it touches.</p><section><h2>What a trace is</h2><p>A trace is one request, broken into spans. Each span is a step — the gateway, the API, the database query — with a start time, a duration and a parent. The spans nest, so the trace is a tree of time.</p><pre><code>trace r-8f21
+  gateway      4ms
+    notes-api   182ms
+      db-query   176ms
+
+the slow span is the one to look at</code></pre></section><section><h2>OpenTelemetry</h2><p>The instrumentation is OpenTelemetry, and it produces spans that are sent to a collector. The collector decides where they go — Tempo, in this case — and the application does not know or care.</p><pre><code>tracer = otel.Tracer(&quot;notes&quot;)
+
+with tracer.start_as_current_span(&quot;db-query&quot;) as span:
+    span.set_attribute(&quot;db.system&quot;, &quot;postgresql&quot;)
+    span.set_attribute(&quot;db.statement&quot;, &quot;SELECT * FROM topics&quot;)</code></pre></section><section><h2>The Tempo pipeline</h2><p>The collector receives the spans and forwards them to Tempo, which stores them. Tempo needs object storage for the blocks and a search index, and that is where the cost goes.</p><pre><code>receivers:
+  otlp:
+    protocols:
+      grpc: {}
+      http: {}
+
+processors:
+  batch: {}
+
+exporters:
+  otlp/tempo:
+    endpoint: tempo:4317</code></pre></section><section><h2>Finding a trace</h2><p>Tempo is searched by the tags on the spans, and the result is the list of traces that match. The trace identifier is written into the logs, so a log search finds the trace and a trace search finds the logs.</p><pre><code>{service.name=&quot;notes-api&quot;} | duration &gt; 1s
+
+# and in the logs:
+{app=&quot;notes&quot;} |=&quot;r-8f21&quot;</code></pre></section><section><h2>The span and its context</h2><p>A span has a name, a start time, a duration and a parent. The context is the object that carries it, and it is passed implicitly so that every call inside a request ends up under the same trace without anybody passing anything.</p><pre><code>with tracer.start_as_current_span(&quot;handle-request&quot;) as span:
+    span.set_attribute(&quot;http.method&quot;, &quot;GET&quot;)
+    span.set_attribute(&quot;http.route&quot;, &quot;/topics/{id}&quot;)
+    # anything called inside is a child of this span
+    with tracer.start_as_current_span(&quot;db-query&quot;) as child:
+        child.set_attribute(&quot;db.statement&quot;, &quot;SELECT * FROM topics WHERE id = $1&quot;)</code></pre></section><section><h2>The parent and the children</h2><p>The trace is a tree. The root span covers the whole request, and each child covers one step inside it. The tree is what tells you where the time went, because a wide span is a dependency and a deep one is a slow function.</p><pre><code>trace r-8f21
+  gateway        412ms
+    notes-api    398ms
+      auth         12ms
+      db-query    351ms   &lt;- the slow one
+        pg-exec   340ms</code></pre></section><section><h2>Context propagation</h2><p>The context crosses the process boundary in a header, normally `traceparent`. Every service that wants to join the trace has to be configured to read and write that header, or it produces a separate trace instead of a child.</p><pre><code>traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01
+
+trace_id:   4bf92f3577b34da6a3ce929d0e0e4736
+span_id:    00f067aa0ba902b7
+sampled:    01</code></pre></section><section><h2>Auto-instrumentation</h2><p>The libraries can instrument themselves. A client library patched with OpenTelemetry reports its spans without a line of application code, which is how you get a trace of a framework you did not write.</p><pre><code># node
+const { NodeSDK } = require(&quot;@opentelemetry/sdk-node&quot;)
+const { getNodeAutoInstrumentations } = require(&quot;@opentelemetry/auto-instrumentations-node&quot;)
+
+new NodeSDK({ instrumentations: [getNodeAutoInstrumentations()] }).start()</code></pre></section><section><h2>The collector configuration</h2><p>The collector is a pipeline: receivers take the spans in, processors change them, exporters send them out. The processors are where the sampling and the redaction happen, which means the application does not have to do either.</p><pre><code>processors:
+  batch: {timeout: 1s, send_batch_size: 1024}
+  memory_limiter:
+    check_interval: 1s
+    limit_percentage: 80
+  attributes/redact:
+    actions:
+      - action: delete
+        key: db.statement
+
+exporters:
+  otlp/tempo:
+    endpoint: tempo:4317
+    tls: {insecure: true}</code></pre></section><section><h2>Tail sampling</h2><p>Head sampling decides at the start of a trace whether to keep it. Tail sampling decides at the end, when the whole trace is known, so it can keep every slow trace and every error and throw the rest away.</p><pre><code>tail_sampling:
+  policies:
+    - name: slow-traces
+      type: latency
+      latency: {threshold_ms: 1000}
+    - name: errors
+      type: status_code
+      status_code: {status_codes: [ERROR]}</code></pre></section><section><h2>The trace to the logs</h2><p>Tempo stores the trace identifiers as searchable tags, so a log line that carries the trace id can be turned into a trace in one click. That link is what makes the two systems useful together.</p><pre><code># in the logs
+{&quot;trace_id&quot;:&quot;4bf92f3577b34da6a3ce929d0e0e4736&quot;,&quot;msg&quot;:&quot;querying topics&quot;}
+
+# in Tempo
+{trace_id=&quot;4bf92f3577b34da6a3ce929d0e0e4736&quot;}</code></pre></section><section><h2>The metrics to the traces</h2><p>A spike in the error rate tells you something is wrong, and the exemplars on the histogram point at a trace that shows exactly which span broke. It is the path from &quot;what&quot; to &quot;where&quot; in one click.</p><pre><code>histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))
+
+# the exemplar on the bucket carries the trace id</code></pre></section><section><h2>What to instrument</h2><p>Instrument the boundaries rather than every function: the incoming request, the outgoing call, the database query and the queue publish. That gives the shape of the request without the noise of a span per line.</p><pre><code>instrument   the inbound request
+            the outbound HTTP call
+            the database query
+            the queue message
+
+do not instrument every helper</code></pre></section><section><h2>The service name</h2><p>Every span carries the name of the service that produced it, and that name is what the whole search is built on. It has to be the same string everywhere — in the code, in the dashboards and in the alerts.</p><pre><code>Resource.create({
+  &quot;service.name&quot;: &quot;notes-api&quot;,
+  &quot;service.version&quot;: &quot;1.4.0&quot;,
+  &quot;deployment.environment.name&quot;: &quot;production&quot;,
+})</code></pre></section><section><h2>Tempo in a cluster</h2><p>Tempo is deployed as a stateful set with an object storage bucket for the blocks and a search index for the tags. The bucket is the durable store and the index is the rebuildable one.</p><pre><code>tempo:
+  storage:
+    trace:
+      backend: s3
+      s3:
+        bucket: tempo-blocks
+        endpoint: minio:9000
+  search:
+    store: vParquet
+
+# the bucket keeps the data; the index can be rebuilt</code></pre></section><section><h2>The retention and the sampling</h2><p>Traces are much bigger than logs and much more expensive per byte. Keeping every trace for a month is not affordable at scale, so the usual answer is a short retention and a sampling rate that keeps the interesting ones.</p><pre><code>retention    7 days for the traces
+sampling     1% normally, 100% for the errors
+
+# the errors are the ones anybody ever looks at</code></pre></section><section><h2>Reading a trace</h2><p>The waterfall view is the one that matters: the bars are the spans, the width is the duration, and the nesting is the call structure. The critical path is the chain of spans that added up to the total time.</p><pre><code>read the waterfall:
+  which bar is the widest?
+  is it inside the request?
+  is it waiting or working?
+
+waiting is usually a queue or a lock</code></pre></section><section><h2>Check your understanding</h2><p>Say what a span is, write the OpenTelemetry code that creates one and describe how a trace is found from a log line.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=observability-047-distributed-tracing-on-k3s-with-grafana-">Distributed tracing on k3s with Grafana</a></li></ul></section><nav aria-label="Chapter navigation"><a href="observability-prometheus-labs.html">Previous chapter</a><a href="networking.html">Next chapter</a></nav></main></body></html>

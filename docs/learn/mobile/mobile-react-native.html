@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mobile · React Native · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Mobile Lab</a></p><h1>Mobile · React Native</h1><p>Write a React Native screen and see how it differs from a web page.</p><section><h2>A screen is a component</h2><p>React Native uses the same component model as the web, but the components are phone widgets rather than HTML elements. A view is the box, a text is the label and an image is the picture.</p><pre><code>import React from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+
+export default function NotesScreen() {
+  return (
+    &lt;View style={styles.screen}&gt;
+      &lt;Text style={styles.title}&gt;Notes&lt;/Text&gt;
+      &lt;Text style={styles.body}&gt;Three things to write down&lt;/Text&gt;
+    &lt;/View&gt;
+  );
+}</code></pre></section><section><h2>Styles are objects, not stylesheets</h2><p>A style in React Native is a plain JavaScript object with camelCase property names, and it is passed as the style prop. There is no separate stylesheet file, so the styles sit next to the markup they describe.</p><pre><code>const styles = StyleSheet.create({
+  screen: { flex: 1, padding: 24, backgroundColor: '#101418' },
+  title: { fontSize: 32, fontWeight: '700', color: '#ffffff' },
+  body: { fontSize: 16, color: '#9aa4b2', marginTop: 8 },
+});
+
+// &lt;View style={styles.screen}&gt;</code></pre></section><section><h2>Flexbox is the layout model</h2><p>React Native uses flexbox, and the default direction is a column, unlike the web. The flex property says how a child shares the leftover space along the main axis, which is how a row of buttons divides a screen.</p><pre><code>&lt;View style={{ flexDirection: 'row', gap: 12 }}&gt;
+  &lt;View style={{ flex: 1 }}&gt;&lt;Button title=&quot;One&quot; /&gt;&lt;/View&gt;
+  &lt;View style={{ flex: 2 }}&gt;&lt;Button title=&quot;Two&quot; /&gt;&lt;/View&gt;
+&lt;/View&gt;</code></pre></section><section><h2>State is a hook</h2><p>A function component holds its state with `useState`. The setter asks React to render the component again, and the new value is available on the next render.</p><pre><code>import { useState } from 'react';
+import { Button, Text, View } from 'react-native';
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+  return (
+    &lt;View&gt;
+      &lt;Text&gt;Tapped {count} times&lt;/Text&gt;
+      &lt;Button title=&quot;Add one&quot; onPress={() =&gt; setCount(count + 1)} /&gt;
+    &lt;/View&gt;
+  );
+}</code></pre></section><section><h2>Safe areas and the notch</h2><p>A phone has a notch, a rounded corner and a home indicator, and a screen that ignores them draws underneath. The `SafeArea` component insets its children so they sit inside the usable part of the screen. It is the first thing to reach for when the layout is wrong at the top or the bottom.</p><pre><code>import { SafeAreaView, ScrollView } from 'react-native';
+
+&lt;SafeAreaView style={{ flex: 1 }}&gt;
+  &lt;ScrollView contentContainerStyle={{ padding: 24 }}&gt;
+    &lt;Text style={{ fontSize: 24 }}&gt;Notes&lt;/Text&gt;
+  &lt;/ScrollView&gt;
+&lt;/SafeAreaView&gt;</code></pre></section><section><h2>Lists and the key</h2><p>A `FlatList` renders a long list by asking for the rows as they scroll into view, and it needs a `keyExtractor` so the framework knows which row is which. A `ScrollView` with a `map` builds every row at once, which is fine for a short list and slow for a long one.</p><pre><code>&lt;FlatList
+  data={notes}
+  keyExtractor={(item) =&gt; item.id}
+  renderItem={({ item }) =&gt; (
+    &lt;Pressable onPress={() =&gt; open(item)}&gt;
+      &lt;Text style={{ fontSize: 16 }}&gt;{item.title}&lt;/Text&gt;
+    &lt;/Pressable&gt;
+  )}
+/&gt;</code></pre></section><section><h2>Navigation between screens</h2><p>React Navigation is the usual choice. A navigator holds the screens, a `Stack.Navigator` pushes them, and `navigation.navigate` goes to one. The route params carry the data, and the screen reads them with `route.params`.</p><pre><code>import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+const Stack = createNativeStackNavigator();
+
+&lt;Stack.Navigator&gt;
+  &lt;Stack.Screen name=&quot;Notes&quot; component={NotesScreen} /&gt;
+  &lt;Stack.Screen name=&quot;Detail&quot; component={DetailScreen} /&gt;
+&lt;/Stack.Navigator&gt;
+
+navigation.navigate('Detail', { id: note.id });
+const { id } = route.params;</code></pre></section><section><h2>The platform split</h2><p>The platform module tells you which system the app is running on, so a small difference can be handled without two codebases. The file extension decides which file is used: `Button.ios.js` is loaded on iOS and `Button.android.js` on Android.</p><pre><code>import { Platform } from 'react-native';
+
+const padding = Platform.OS === 'ios' ? 12 : 8;
+const styles = StyleSheet.create({
+  screen: { paddingTop: Platform.OS === 'ios' ? 48 : 24 },
+});
+
+// Button.ios.js and Button.android.js</code></pre></section><section><h2>Check your understanding</h2><p>Write a React Native screen with a view, a text and a style object, and hold a value in state.</p></section><section><h2>Practice</h2><ul><li><a href="../../mobile.html?exercise=mobile-35-react-native-component">Make the first React Native screen</a></li><li><a href="../../mobile.html?exercise=mobile-36-react-native-stylesheet">Give the screen its own look</a></li></ul></section><nav aria-label="Chapter navigation"><a href="mobile-data-and-the-network.html">Previous chapter</a><a href="mobile-react-native-in-depth.html">Next chapter</a></nav></main></body></html>

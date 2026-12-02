@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PHP · Sessions and cookies · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">PHP Lab</a></p><h1>PHP · Sessions and cookies</h1><p>Remember a visitor between requests, and do it safely.</p><section><h2>What a cookie is</h2><p>A cookie is a small piece of data the server asks the browser to store and send back with every request to the same site. The browser decides how long to keep it and sends it in the `Cookie` header. Cookies are visible to the user and to anything else on the machine, so they must never hold anything secret.</p><pre><code>setcookie(&quot;theme&quot;, &quot;dark&quot;, time() + 3600, &quot;/&quot;);
+
+echo $_COOKIE[&quot;theme&quot;] ?? &quot;light&quot;;
+
+// deleting a cookie is setting it in the past
+setcookie(&quot;theme&quot;, &quot;&quot;, time() - 3600, &quot;/&quot;);</code></pre></section><section><h2>What a session is</h2><p>A session keeps the data on the server and gives the browser only an identifier. The identifier goes in a cookie, and the server looks the data up by it. The data never travels with the request, so it is safe for anything private, and the server can expire it.</p><pre><code>session_start();
+
+$_SESSION[&quot;user_id&quot;] = 42;
+$_SESSION[&quot;role&quot;] = &quot;admin&quot;;
+
+echo $_SESSION[&quot;role&quot;] ?? &quot;guest&quot;;
+
+session_destroy();   // end the session</code></pre></section><section><h2>Starting and configuring the session</h2><p>`session_start` has to be called before anything is printed, like `header`. The configuration controls the cookie itself: the name, the lifetime, the path and the flags. `HttpOnly` keeps JavaScript out of it, and `SameSite` stops it being sent with a request from another site, which is what stops most CSRF.</p><pre><code>ini_set(&quot;session.name&quot;, &quot;IMONSESSID&quot;);
+ini_set(&quot;session.cookie_httponly&quot;, &quot;1&quot;);
+ini_set(&quot;session.cookie_samesite&quot;, &quot;Lax&quot;);
+ini_set(&quot;session.cookie_secure&quot;, &quot;1&quot;);   // HTTPS only
+
+session_start();</code></pre></section><section><h2>The session id and the fixation attack</h2><p>The session identifier is the only secret, so it has to change when the privilege level does. `session_regenerate_id` gives the session a new identifier, and it is the right thing to call the moment a user logs in. Not doing it lets an attacker who set the identifier beforehand walk into the new session.</p><pre><code>session_start();
+
+if (login_succeeded()) {
+    session_regenerate_id(true);   // true also deletes the old file
+    $_SESSION[&quot;user_id&quot;] = $user-&gt;id;
+}
+
+session_id();   // the current identifier</code></pre></section><section><h2>The flash messages</h2><p>A flash message is set on one request and read on the next, then gone. The pattern is to write it into the session, read it, and unset it in the same request, so it never shows twice.</p><pre><code>// set it
+$_SESSION[&quot;flash&quot;] = &quot;Saved.&quot;;
+
+// read and clear it
+if (isset($_SESSION[&quot;flash&quot;])) {
+    echo $_SESSION[&quot;flash&quot;];
+    unset($_SESSION[&quot;flash&quot;]);
+}</code></pre></section><section><h2>Guarding the pages</h2><p>A page that needs a logged-in user checks the session at the top and stops if it is not there. The check belongs in one place that every protected page includes, or in the front controller, rather than being repeated in each page.</p><pre><code>// auth.php, included at the top of every protected page
+session_start();
+
+if (!isset($_SESSION[&quot;user_id&quot;])) {
+    header(&quot;Location: /login.php&quot;);
+    exit;
+}
+
+require __DIR__ . &quot;/auth.php&quot;;</code></pre></section><section><h2>Check your understanding</h2><p>Explain the difference between a cookie and a session, say when to regenerate the session id and why, and name the cookie flags that matter.</p></section><section><h2>Practice</h2><ul><li><a href="../../php.html?exercise=php-21-sessions-start">Sessions start</a></li><li><a href="../../php.html?exercise=php-22-session-read">Session read</a></li><li><a href="../../php.html?exercise=php-23-cookies">Set a cookie</a></li></ul></section><nav aria-label="Chapter navigation"><a href="php-superglobals.html">Previous chapter</a><a href="php-files.html">Next chapter</a></nav></main></body></html>

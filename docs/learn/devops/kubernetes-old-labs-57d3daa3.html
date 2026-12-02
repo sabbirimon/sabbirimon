@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kubernetes · old_labs · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Kubernetes · old_labs</h1><p>The earlier hands-on Kubernetes exercises, kept as they were.</p><section><h2>Creating a pod by hand</h2><p>The first exercise in any Kubernetes course is to make a pod from an image and watch it start. It looks pointless next to a deployment, but it is how you see the pieces separately.</p><pre><code>kubectl run notes --image=notes:1.4.0 --restart=Never
+kubectl get pod notes -o wide
+kubectl describe pod notes
+kubectl logs notes</code></pre></section><section><h2>Labels and annotations</h2><p>A label is a key and a value that the selector machinery uses, so its values have to be short and simple. An annotation is for everything else, because it can hold any string.</p><pre><code>kubectl label pod notes tier=backend
+kubectl get pods --selector tier=backend
+kubectl annotate pod notes description=&quot;the notes service&quot;
+
+kubectl get pod notes --show-labels</code></pre></section><section><h2>Scaling and deleting</h2><p>A pod is not managed by a deployment, so changing the replica count on it does nothing. Deleting a pod makes the controller create a new one, which is the simplest demonstration of a self-healing cluster.</p><pre><code>kubectl delete pod notes
+kubectl get pods    # a new one appears
+
+# with a deployment, the count is what you asked for
+kubectl scale deployment/notes --replicas=5
+kubectl scale deployment/notes --replicas=3</code></pre></section><section><h2>Namespaces and context</h2><p>The context says which cluster you are talking to and which namespace you are in. Changing the context is how you move between a local cluster and a real one without changing a single command.</p><pre><code>kubectl config get-contexts
+kubectl config use-context minikube
+kubectl config set-context --current --namespace=practice
+
+kubectl get pods -A</code></pre></section><section><h2>Applying a manifest</h2><p>A manifest is the same file whether you run it once or apply it ten times. `apply` creates what is missing and changes what is different, and `diff` shows you what it would do before it does it.</p><pre><code>kubectl apply -f pod.yaml
+kubectl diff -f pod.yaml
+kubectl apply -f .
+
+kubectl delete -f pod.yaml</code></pre></section><section><h2>Check your understanding</h2><p>Create a pod by hand, label it, and delete it and watch what the cluster does.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=kustomize-008-kustomize-simplifying-kubernetes-configu">Kustomize simplifying Kubernetes configurations</a></li><li><a href="../../devops.html?exercise=kustomize-009-kustomize-in-practice-managing-kubernete">Kustomize in practice managing kubernete</a></li><li><a href="../../devops.html?exercise=kustomize-010-deploying-nginx-web-server-in-multiple-e">Deploying Nginx web server in multiple e</a></li><li><a href="../../devops.html?exercise=kustomize-011-generating-configmaps-using-kustomize">Generating configmaps using kustomize</a></li></ul></section><nav aria-label="Chapter navigation"><a href="custom-group01.html">Previous chapter</a><a href="kubernetes-old-labs-b70debbe.html">Next chapter</a></nav></main></body></html>

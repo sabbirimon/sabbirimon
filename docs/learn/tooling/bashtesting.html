@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>bashTesting · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Tooling Lab</a></p><h1>bashTesting</h1><p>Check whether a command succeeded and act on it.</p><section><h2>The exit status</h2><p>Every command ends by handing back a number. Zero means success and anything else means failure, and that number is what a script reads to decide what to do next.</p><pre><code>ls notes.txt
+echo $?      # 0, the file is there
+
+ls missing.txt
+echo $?      # 2, it is not</code></pre></section><section><h2>Testing it in a script</h2><p>The `test` command compares things and answers with an exit status. `&amp;&amp;` runs the next command only when the last one succeeded, and `||` runs it only when the last one failed.</p><pre><code>#!/usr/bin/env bash
+set -euo pipefail
+
+if test -f notes.txt; then
+    echo &quot;found it&quot;
+else
+    echo &quot;not there&quot;
+    exit 1
+fi
+
+command -v jq &gt;/dev/null &amp;&amp; echo &quot;jq is installed&quot;
+ls missing.txt || echo &quot;that file is missing&quot;</code></pre></section><section><h2>set -e, -u and -o pipefail</h2><p>A script that does not stop on a failed command will carry on and do the wrong thing later. `set -e` stops at the first failure, `set -u` stops at an unset variable and `set -o pipefail` makes a pipeline fail if any part of it does.</p><pre><code>#!/usr/bin/env bash
+set -euo pipefail
+
+echo &quot;${REQUIRED_TOKEN:?the token must be set}&quot;
+
+ls -la | grep notes    # fails the whole script if grep finds nothing</code></pre></section><section><h2>A whole script that fails loudly</h2><p>The parts of a script worth getting right are the parts that decide whether to continue. A script that always exits zero is a script that cannot tell you anything went wrong.</p><pre><code>#!/usr/bin/env bash
+set -euo pipefail
+
+BUILD_DIR=&quot;${1:-build}&quot;
+
+mkdir -p &quot;$BUILD_DIR&quot;
+if ! npm run build -- --out &quot;$BUILD_DIR&quot;; then
+    echo &quot;the build failed&quot; &gt;&amp;2
+    exit 1
+fi
+
+echo &quot;built into $BUILD_DIR&quot;</code></pre></section><section><h2>Check your understanding</h2><p>Write a script that checks a file exists, uses set -euo pipefail and exits non-zero when the check fails.</p></section><section><h2>Practice</h2><ul><li><a href="../../tooling.html?exercise=tooling-28-test-exit-code">Check the exit status</a></li></ul></section><nav aria-label="Chapter navigation"><a href="tooling-testing.html">Previous chapter</a><a href="tooling-pipelines.html">Next chapter</a></nav></main></body></html>

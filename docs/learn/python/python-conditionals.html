@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python · Conditionals · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Python &amp; Data Lab</a></p><h1>Python · Conditionals</h1><p>Choose between paths.</p><section><h2>if, elif, else</h2><p>The branches are tried in order and the first one that matches runs. The else branch is optional and runs when nothing else did.</p><pre><code>score = 72
+
+if score &gt;= 90:
+    print(&quot;A&quot;)
+elif score &gt;= 70:
+    print(&quot;B&quot;)
+else:
+    print(&quot;C&quot;)</code></pre></section><section><h2>Indentation is the syntax</h2><p>Python does not use braces. The block under a branch is whatever is indented under it, so the indentation is not decoration — it is the structure of the program.</p><pre><code>if ready:
+    print(&quot;starting&quot;)
+    print(&quot;still going&quot;)
+print(&quot;always runs&quot;)
+
+# four spaces is the convention, and a tab is a different character</code></pre></section><section><h2>The conditional expression</h2><p>A conditional expression is an if/else in the middle of a value. It is handy in an assignment, and it is worth keeping short, because a long one is harder to read than the block form.</p><pre><code>score = 72
+
+grade = &quot;A&quot; if score &gt;= 90 else &quot;B&quot; if score &gt;= 70 else &quot;C&quot;
+
+label = &quot;pass&quot; if score &gt;= 50 else &quot;fail&quot;
+print(label)</code></pre></section><section><h2>Chained conditions</h2><p>Boolean operators combine conditions, and `and` binds tighter than `or`. Parentheses make the order explicit, and when the meaning is not obvious you should write them.</p><pre><code>age = 21
+has_ticket = True
+
+if age &gt;= 18 and has_ticket:
+    print(&quot;in&quot;)
+
+if age &lt; 12 or age &gt; 65:
+    print(&quot;free&quot;)
+
+if (age &lt; 12 or age &gt; 65) and has_ticket:
+    print(&quot;child or senior, with a ticket&quot;)</code></pre></section><section><h2>Check your understanding</h2><p>Write an if/elif/else chain and a conditional expression, and say what the else branch runs when.</p></section><section><h2>Practice</h2><ul><li><a href="../../python.html?exercise=py-13-if-statement">Branch on a condition</a></li><li><a href="../../python.html?exercise=py-14-elif">Chain the conditions</a></li><li><a href="../../python.html?exercise=py-15-else">Add the other branch</a></li><li><a href="../../python.html?exercise=py-16-ternary">Write a conditional expression</a></li></ul></section><nav aria-label="Chapter navigation"><a href="python-booleans.html">Previous chapter</a><a href="python-loops.html">Next chapter</a></nav></main></body></html>

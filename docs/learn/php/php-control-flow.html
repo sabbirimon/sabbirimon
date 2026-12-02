@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PHP · Control flow · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">PHP Lab</a></p><h1>PHP · Control flow</h1><p>Make the script choose, and check the conditions properly.</p><section><h2>if, elseif and else</h2><p>An `if` runs its block when the condition is true, `elseif` tries another condition when the first fails, and `else` catches everything else. Only the first matching block runs, so the order matters.</p><pre><code>$score = 78;
+
+if ($score &gt;= 90) {
+    echo &quot;A&quot;;
+} elseif ($score &gt;= 75) {
+    echo &quot;B&quot;;
+} elseif ($score &gt;= 60) {
+    echo &quot;C&quot;;
+} else {
+    echo &quot;F&quot;;
+}
+
+# the curly braces are optional for one statement</code></pre></section><section><h2>The alternatives to if</h2><p>The ternary is the short form of an if that produces a value: `condition ? then : otherwise`. The null coalescing operator `??` gives the left side when it exists and the right side when it is null, which is the safe way to read a value that might be missing. The nullsafe operator `?-&gt;` does the same for a property on an object that might be null.</p><pre><code>$label = $score &gt;= 60 ? &quot;Pass&quot; : &quot;Fail&quot;;
+
+$name = $user[&quot;name&quot;] ?? &quot;Guest&quot;;
+$city = $user?-&gt;address?-&gt;city;</code></pre></section><section><h2>The comparison operators</h2><p>There are two sets and the difference matters. The loose ones compare after converting: `&quot;abc&quot; == 0` is true because &quot;abc&quot; becomes 0. The strict ones compare the type as well, so `&quot;abc&quot; === 0` is false. Always use the strict ones.</p><pre><code>&quot;abc&quot; == 0      true   (loose)
+&quot;abc&quot; === 0     false  (strict)
+&quot;10&quot; == 10      true   (loose)
+&quot;10&quot; === 10     false  (strict)
+
+0 == &quot;a&quot;    true, both become 0
+null == 0  true in PHP 7, false in PHP 8</code></pre></section><section><h2>Logical operators</h2><p>`&amp;&amp;` and `||` are the logical and and or. `and` and `or` do the same thing but bind differently, so `&amp;&amp;` and `||` are safer. `!` negates. The `xor` operator is true when exactly one side is true, and it is easy to misread, so use it sparingly.</p><pre><code>$age = 20;
+$hasTicket = true;
+
+if ($age &gt;= 18 &amp;&amp; $hasTicket) { echo &quot;Welcome&quot;; }
+if ($age &lt; 18 || $age &gt; 65) { echo &quot;Special price&quot;; }
+if (!($age &gt;= 18)) { echo &quot;Minor&quot;; }
+
+// short circuit: the right side is not evaluated if it is not needed
+if ($user !== null &amp;&amp; $user-&gt;isAdmin) { ... }</code></pre></section><section><h2>The switch</h2><p>A `switch` compares one value against a list of cases. The comparison is loose, so a string &quot;1&quot; matches the integer 1. Every case needs a `break`, because without it the code falls through into the next case.</p><pre><code>$status = &quot;live&quot;;
+
+switch ($status) {
+    case &quot;draft&quot;:
+        echo &quot;Not published&quot;;
+        break;
+    case &quot;live&quot;:
+        echo &quot;Published&quot;;
+        break;
+    default:
+        echo &quot;Unknown&quot;;
+}
+
+// the match expression is the strict alternative:
+$label = match ($status) {
+    &quot;draft&quot;, &quot;scheduled&quot; =&gt; &quot;Not published&quot;,
+    &quot;live&quot; =&gt; &quot;Published&quot;,
+    default =&gt; &quot;Unknown&quot;,
+};</code></pre></section><section><h2>The match expression</h2><p>The `match` expression is the modern way to do a switch. It is an expression, so it produces a value, it compares strictly, and it has no fall-through because each arm returns. It was added in PHP 8, and it throws an exception when nothing matches and there is no `default`.</p><pre><code>$fee = match (true) {
+    $amount &gt;= 1000 =&gt; 0,
+    $amount &gt;= 500  =&gt; 5,
+    default          =&gt; 10,
+};
+
+// unmatched with no default throws:
+// UnhandledMatchError</code></pre></section><section><h2>Check your understanding</h2><p>Write an if chain with three branches, say why the strict comparison is the right one, and explain what match does that switch does not.</p></section><section><h2>Practice</h2><ul><li><a href="../../php.html?exercise=php-05-if-statement">Branch on a condition</a></li><li><a href="../../php.html?exercise=php-06-if-else">Add the other branch</a></li><li><a href="../../php.html?exercise=php-07-elseif">Chain the conditions</a></li><li><a href="../../php.html?exercise=php-08-switch">The switch statement in PHP</a></li></ul></section><nav aria-label="Chapter navigation"><a href="php-basics.html">Previous chapter</a><a href="php-loops.html">Next chapter</a></nav></main></body></html>

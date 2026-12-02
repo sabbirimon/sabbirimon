@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>gRPC · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Python &amp; Data Lab</a></p><h1>gRPC</h1><p>Call a method on a service that is running somewhere else.</p><section><h2>What gRPC is</h2><p>gRPC is a way for one program to call a function in another program as if it were local. The interface is written in a `.proto` file, and both sides generate their code from it, so the two ends cannot drift apart.</p><pre><code>syntax = &quot;proto3&quot;;
+
+package topics;
+
+service TopicService {
+  rpc GetTopic (TopicRequest) returns (TopicReply) {}
+  rpc ListTopics (Empty) returns (stream TopicReply) {}
+}
+
+message TopicRequest {
+  string id = 1;
+}
+
+message TopicReply {
+  string id = 1;
+  string title = 2;
+  int32 exercises = 3;
+}</code></pre></section><section><h2>Generating the code</h2><p>The protobuf compiler reads the `.proto` file and writes the client and server stubs. Python gets them from the `grpcio-tools` package, and the generated files are usually kept out of the repository.</p><pre><code>pip install grpcio grpcio-tools
+
+python -m grpc_tools.protoc -I. \
+  --python_out=. --grpc_python_out=. \
+  topics.proto
+
+# generates topics_pb2.py and topics_pb2_grpc.py</code></pre></section><section><h2>The server</h2><p>The server implements the service, registers it and waits. The stub methods are named after the RPCs, and the server answers with the message the reply type asks for.</p><pre><code>import grpc
+import topics_pb2
+import topics_pb2_grpc
+
+class TopicService(topics_pb2_grpc.TopicServiceServicer):
+    def GetTopic(self, request, context):
+        return topics_pb2.TopicReply(id=request.id, title=&quot;Classes&quot;, exercises=12)
+
+def serve():
+    server = grpc.server(futures.ThreadPoolExecutor(max_workers=4))
+    topics_pb2_grpc.add_TopicServiceServicer_to_server(TopicService(), server)
+    server.add_insecure_port(&quot;localhost:50051&quot;)
+    server.start()
+    server.wait_for_termination()
+
+if __name__ == &quot;__main__&quot;:
+    serve()</code></pre></section><section><h2>The client</h2><p>The client creates a channel, makes a stub and calls the method. A channel is a connection to a server and it is cheap to make and should be made once, not once per call.</p><pre><code>import grpc
+import topics_pb2
+import topics_pb2_grpc
+
+with grpc.insecure_channel(&quot;localhost:50051&quot;) as channel:
+    stub = topics_pb2_grpc.TopicServiceStub(channel)
+    reply = stub.GetTopic(topics_pb2.TopicRequest(id=&quot;t-1&quot;), timeout=5.0)
+    print(reply.title, reply.exercises)</code></pre></section><section><h2>Streaming and deadlines</h2><p>A stream RPC sends many messages instead of one. Every call should have a deadline, because a call that never answers will hold the client up for as long as it lives.</p><pre><code>import grpc
+import topics_pb2
+import topics_pb2_grpc
+
+with grpc.insecure_channel(&quot;localhost:50051&quot;) as channel:
+    stub = topics_pb2_grpc.TopicServiceStub(channel)
+    for reply in stub.ListTopics(topics_pb2.Empty(), timeout=10.0):
+        print(reply.title)
+
+# an error is a gRPC exception with a code:
+try:
+    stub.GetTopic(topics_pb2.TopicRequest(id=&quot;missing&quot;), timeout=5.0)
+except grpc.RpcError as error:
+    print(error.code())   # grpc.StatusCode.NOT_FOUND</code></pre></section><section><h2>Check your understanding</h2><p>Write a `.proto` file with one method, say how the client and server stubs are generated from it, and describe how a call is made.</p></section><section><h2>Practice</h2><ul><li><a href="../../python.html?exercise=grpcpy-001-understanding-grpc-fundamentals">Understanding grpc fundamentals</a></li><li><a href="../../python.html?exercise=grpcpy-002-protocol-buffers-deep-dive-with-complex-">Protocol buffers deep dive with complex</a></li><li><a href="../../python.html?exercise=grpcpy-003-grpc-streaming-patterns">Grpc streaming patterns</a></li><li><a href="../../python.html?exercise=grpcpy-004-grpc-bidirectional-streaming">Grpc bidirectional streaming</a></li><li><a href="../../python.html?exercise=grpcpy-005-understanding-buf-with-grpc-service">Understanding buf with grpc Services</a></li></ul></section><nav aria-label="Chapter navigation"><a href="data-matplotlib.html">Previous chapter</a><a href="../../exams/?track=python">Take practical exam</a></nav></main></body></html>

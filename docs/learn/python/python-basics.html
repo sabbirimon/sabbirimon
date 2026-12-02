@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python · Basics · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Python &amp; Data Lab</a></p><h1>Python · Basics</h1><p>Hold values in Python and know what each type is for.</p><section><h2>Names and values</h2><p>A name is bound to a value with `=`. A name that does not change is written `const` in some languages and `uppercase` here by convention, but Python has no keyword for it — the convention is the rule.</p><pre><code>score = 42
+name = &quot;Imon&quot;
+ready = True
+
+print(score, name, ready)
+
+# PEP 8 says constants are written in capitals:
+MAX_SCORES = 100</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DrfscVS0vtbw">Learn Python — full course for beginners</a></p></section><section><h2>The types you will meet</h2><p>Python has an `int` for whole numbers, a `float` for decimals, a `str` for text, a `bool` for yes or no, and a `list` for a sequence. `type` tells you what a value is.</p><pre><code>print(type(42))       # &lt;class 'int'&gt;
+print(type(19.99))    # &lt;class 'float'&gt;
+print(type(&quot;hello&quot;))  # &lt;class 'str'&gt;
+print(type(True))     # &lt;class 'bool'&gt;
+print(type([1, 2]))    # &lt;class 'list'&gt;</code></pre></section><section><h2>Integers and decimals</h2><p>Python has two number types and the division operator behaves differently between them. Dividing two integers gives a float, while floor division rounds down toward negative infinity. For negative operands, that is different from dropping the fractional part.</p><pre><code>print(7 / 2)      # 3.5   a float, always
+print(7 // 2)     # 3     the whole part
+print(7 % 2)      # 1     the remainder
+
+print(-7 // 2)    # -4    rounds down, not toward zero
+print(10 ** 3)    # 1000  a power</code></pre></section><section><h2>The Decimal type</h2><p>A float is stored as a binary fraction, so 0.1 + 0.2 is not exactly 0.3. When the numbers are money or anything else that has to add up exactly, the Decimal type holds the value as a decimal instead.</p><pre><code>from decimal import Decimal
+
+print(0.1 + 0.2)                    # 0.30000000000000004
+
+a = Decimal(&quot;0.1&quot;)
+b = Decimal(&quot;0.2&quot;)
+print(a + b)                        # 0.3
+exact = Decimal(&quot;19.99&quot;) * 3        # 59.97</code></pre></section><section><h2>Several names at once</h2><p>Python can bind several names in one statement. The values on the right are evaluated before Python assigns them to the names on the left. That is why swapping two names works without a temporary variable.</p><pre><code>x, y = 10, 20
+x, y = y, x        # swap
+print(x, y)        # 20 10
+
+a = b = 0        # both start at zero
+
+first, *rest = [1, 2, 3, 4]
+print(first, rest)   # 1 [2, 3, 4]</code></pre></section><section><h2>Check your understanding</h2><p>Bind a name to each of the basic types, do a division that gives a float and one that gives a whole number, and say why Decimal is used for money.</p></section><section><h2>Practice</h2><ul><li><a href="../../python.html?exercise=py-01-hello-world">Print your first line</a></li><li><a href="../../python.html?exercise=py-02-variables">Hold a value in a variable</a></li><li><a href="../../python.html?exercise=py-03-numbers">Python Numbers</a></li><li><a href="../../python.html?exercise=py-04-float">Use a decimal number</a></li><li><a href="../../python.html?exercise=py-05-multiple-assignment">Give several names at once</a></li></ul></section><nav aria-label="Chapter navigation"><a href="python-strings.html">Next chapter</a></nav></main></body></html>

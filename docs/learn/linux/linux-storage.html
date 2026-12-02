@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linux · Storage · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Linux Lab</a></p><h1>Linux · Storage</h1><p>Understand the disks, the filesystem and how the space is used.</p><section><h2>The block devices and the partitions</h2><p>A disk appears as a block device such as `/dev/sda` or `/dev/nvme0n1`. It is divided into partitions, and each partition usually holds a filesystem. `/dev/sda1` is the first partition of the first disk, and `/dev/nvme0n1p1` is the first partition of an NVMe disk, where the `p` separates the partition from the disk name.</p><pre><code>lsblk              the disks and their partitions
+lsblk -f            with the filesystem and the label
+fdisk -l            the partition table in detail
+blkid               the UUIDs and the labels
+
+/dev/sda1      first partition of a SCSI or SATA disk
+/dev/nvme0n1p1  first partition of an NVMe disk</code></pre></section><section><h2>The filesystem and how it is mounted</h2><p>A filesystem is the structure that gives a partition its files. The mount table in `/etc/fstab` says which filesystem goes where at boot, and it is read by `mount -a`. The mount point `/` is the root of the tree. Everything else hangs off it, which is why a separate disk can be mounted anywhere inside it.</p><pre><code>mount                  what is mounted now
+df -h                  the space on each filesystem
+df -i                  the inodes, the number of files
+findmnt                the mount table, tidier
+cat /etc/fstab         what is mounted at boot
+
+UUID=xxxx  /  ext4  defaults  0  1</code></pre></section><section><h2>The space has gone somewhere</h2><p>When a disk is full, `df` tells you which filesystem is full and `du` tells you what inside it is using the space. `du` walks the tree and adds up; `ncdu` does the same interactively and is far faster when hunting. A deleted file that is still held open by a running process keeps the space used until the process lets go.</p><pre><code>du -sh *             the size of each thing here
+du -sh /var/* | sort -h   the biggest first
+ncdu /                the interactive version
+df -h                  the filesystem that is full
+
+lsof +L1               deleted files still held open</code></pre></section><section><h2>The inodes and the limit on files</h2><p>An inode is the record of one file. A filesystem can run out of inodes before it runs out of bytes, which shows up as a disk that has plenty of space but cannot create a file. The number of inodes is fixed when the filesystem is made, and `df -i` shows how many are left.</p><pre><code>df -i              the inodes used and free
+df -i /             just for the root filesystem
+
+An empty disk with no free inodes is a
+filesystem full of directory entries, not bytes.</code></pre></section><section><h2>Making and checking a filesystem</h2><p>`mkfs` makes a filesystem on a partition and `fsck` checks and repairs one. Both are destructive in the sense that you should know exactly which partition you are pointing at. `mke2fs` is the ext4 tool, and `fsck.ext4` is the checker for the same filesystem.</p><pre><code>sudo mkfs.ext4 /dev/sdb1
+sudo fsck.ext4 /dev/sdb1
+sudo blkid /dev/sdb1
+
+Always check the partition with lsblk first.
+A partition with the wrong name gets formatted.</code></pre></section><section><h2>Logical volumes and the snapshot</h2><p>LVM puts a layer of flexibility between the disk and the filesystem. A logical volume can be grown, shrunk and snapshotted, and several volumes can share one physical disk. A snapshot is a copy-on-write view of a volume at one moment, which is how you back up a database without stopping it.</p><pre><code>sudo vgs              the volume groups
+sudo vss /             the snapshots
+sudo lvcreate -L 10G -n data vg0
+sudo lvextend -L +5G /dev/vg0/data
+sudo lvconvert --merge vg0/snap1   merge a snapshot back
+
+LVM needs the LVM tools installed.</code></pre></section><section><h2>Check your understanding</h2><p>List the disks and their partitions, show the filesystem table, find the biggest directory under /var, and explain why a disk with free space can still refuse to create a file.</p></section><section><h2>Practice</h2><ul><li><a href="../../linux.html?exercise=linux-58-lsblk">List the disks and partitions</a></li><li><a href="../../linux.html?exercise=linux-59-df-h">Show the space on each filesystem</a></li><li><a href="../../linux.html?exercise=linux-60-df-inodes">Df inodes</a></li><li><a href="../../linux.html?exercise=linux-61-du-largest">Find where the space went</a></li><li><a href="../../linux.html?exercise=linux-62-mkfs">Make a filesystem</a></li><li><a href="../../linux.html?exercise=linux-63-fsck">Check a filesystem</a></li><li><a href="../../linux.html?exercise=linux-64-fstab">Read the mount table</a></li></ul></section><nav aria-label="Chapter navigation"><a href="linux-networking.html">Previous chapter</a><a href="linux-staying-safe.html">Next chapter</a></nav></main></body></html>

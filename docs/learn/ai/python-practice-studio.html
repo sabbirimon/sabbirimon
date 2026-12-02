@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python practice studio · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">AI Lab</a></p><h1>Python practice studio</h1><p>Turn a small problem into a Python function and test it on several inputs.</p><section><h2>Return a value</h2><p>Define solve with the parameters shown in the editor. Return the result from the function. To see it in the console, call the function inside print.</p><pre><code>def solve(number):
+    return number * 2
+
+print(solve(3))</code></pre></section><section><h2>Try the boundary</h2><p>Check an ordinary input, a limit and an input just beyond it. Predict each result before you run the example.</p><pre><code>print(solve(0))
+print(solve(1))</code></pre></section><section><h2>The name is the contract</h2><p>The function is called solve and takes the parameters the exercise names. Rename it and the checker cannot find it, so the name and the argument list are part of the specification, not a choice.</p><pre><code>def solve(number):   # the name and the parameter are fixed
+    return number * 2</code></pre></section><section><h2>Return, do not print</h2><p>The function should return its answer and the printing happens at the call site. A function that prints is hard to test, because the caller has to capture the output instead of using the result.</p><pre><code>def solve(number):
+    return number * 2     # the function returns
+
+print(solve(3))           # the caller prints</code></pre></section><section><h2>Read the failing case</h2><p>When a case fails the checker shows the input and the expected value. Take those two numbers and work backwards from the difference — that is where the bug is.</p><pre><code>input:        0
+expected:     0
+got:          0</code></pre></section><section><h2>Name the intermediate</h2><p>When the logic has more than one step, give each step a name. A named intermediate can be printed and checked on its own, which turns one failing case into one failing line.</p><pre><code>def solve(numbers):
+    total = sum(numbers)
+    average = total / len(numbers)
+    return average
+
+print(solve([2, 4, 6]))</code></pre></section><section><h2>Guard the empty case</h2><p>Most Python errors on real data come from an empty collection rather than a wrong number. Decide what the function should return for an empty list, and return it before dividing by its length.</p><pre><code>def solve(numbers):
+    if not numbers:
+        return 0
+    return sum(numbers) / len(numbers)</code></pre></section><section><h2>The three shapes of a loop</h2><p>A counted loop, a loop over a collection and a loop with a condition cover almost every exercise. Picking the right one first makes the body of the loop obvious.</p><pre><code>for i in range(3):        # counted
+for item in items:        # over a collection
+while not done:           # on a condition</code></pre></section><section><h2>Build a result, do not print a result</h2><p>A function that accumulates into a list is testable: the test looks at the list. A function that prints each line leaves the test reading the console, which is fragile.</p><pre><code>def solve(items):
+    result = []
+    for item in items:
+        result.append(item * 2)
+    return result</code></pre></section><section><h2>Make it a lookup</h2><p>When the answer is one of a fixed set, a dictionary is clearer and faster than a chain of comparisons. The key is the input and the value is the answer.</p><pre><code>def solve(word):
+    scores = {&quot;alpha&quot;: 10, &quot;beta&quot;: 20}
+    return scores.get(word, 0)</code></pre></section><section><h2>Read the error message</h2><p>A Python error names the line and the kind of problem. The kind tells you the shape of the fix: a TypeError is the wrong kind of value, an IndexError is one too far, a KeyError is a missing dictionary key.</p><pre><code>TypeError    the wrong kind of value
+IndexError   one position too far
+KeyError     the dictionary has no such key
+ValueError   the right kind of value, the wrong contents</code></pre></section><section><h2>Compare before and after</h2><p>When you fix a bug, run the same cases again and check that the ones that worked still work. A fix that breaks an earlier case has traded one bug for another.</p><pre><code>for case in cases:
+    print(case, solve(case.input), &quot;ok&quot; if solve(case.input) == case.expected else &quot;FAIL&quot;)</code></pre></section><section><h2>Check your understanding</h2><p>Check answer runs your function against the exercise’s local cases. A mismatch shows the input and expected value. Read the hint or reveal the worked answer to compare approaches.</p></section><section><h2>Practice</h2><ul><li><a href="../../ai-lab.html?exercise=exercism-twofer-two-fer">Two for tea</a></li><li><a href="../../ai-lab.html?exercise=exercism-leapyear-leap">Exercism leapyear leap</a></li><li><a href="../../ai-lab.html?exercise=exercism-convert-raindrops">Translate numbers into rain sounds</a></li><li><a href="../../ai-lab.html?exercise=exercism-squareofsum-difference-of-squares">Square a running total</a></li><li><a href="../../ai-lab.html?exercise=exercism-sumofsquares-difference-of-squares">Add the square numbers</a></li><li><a href="../../ai-lab.html?exercise=exercism-differenceofsquares-difference-of-squares">Compare two square totals</a></li><li><a href="../../ai-lab.html?exercise=exercism-ispangram-pangram">Check alphabet coverage</a></li><li><a href="../../ai-lab.html?exercise=exercism-isisogram-isogram">Find repeated letters</a></li><li><a href="../../ai-lab.html?exercise=exercism-steps-collatz-conjecture">Count a number sequence</a></li><li><a href="../../ai-lab.html?exercise=exercism-value-resistor-color-duo">Read a resistor color pair</a></li><li><a href="../../ai-lab.html?exercise=exercism-score-darts">Score a target by distance</a></li><li><a href="../../ai-lab.html?exercise=exercism-isarmstrongnumber-armstrong-numbers">Raise digits to a power</a></li></ul></section><nav aria-label="Chapter navigation"><a href="python-for-models.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PHP · JSON and dates · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">PHP Lab</a></p><h1>PHP · JSON and dates</h1><p>Encode and decode JSON, and handle dates and times properly.</p><section><h2>Encoding and decoding</h2><p>`json_encode` turns a PHP value into JSON and `json_decode` turns JSON back into a PHP value. Decoding gives an object by default, and passing `true` as the second argument gives an associative array instead, which is usually what you want.</p><pre><code>$data = [&quot;name&quot; =&gt; &quot;Sabbir&quot;, &quot;tags&quot; =&gt; [&quot;admin&quot;, &quot;dev&quot;]];
+
+$json = json_encode($data);
+// {&quot;name&quot;:&quot;Sabbir&quot;,&quot;tags&quot;:[&quot;admin&quot;,&quot;dev&quot;]}
+
+$back = json_decode($json, true);
+// [&quot;name&quot; =&gt; &quot;Sabbir&quot;, &quot;tags&quot; =&gt; [&quot;admin&quot;, &quot;dev&quot;]]</code></pre></section><section><h2>The pretty printer and the flags</h2><p>The second argument of `json_encode` takes flags. `JSON_PRETTY_PRINT` indents the output, `JSON_UNESCAPED_UNICODE` leaves the non-ASCII characters as they are, and `JSON_THROW_ON_ERROR` makes a failure throw instead of returning false. The last one is the habit worth forming.</p><pre><code>$json = json_encode(
+    $data,
+    JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR
+);
+
+try {
+    $data = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+} catch (JsonException $e) {
+    http_response_code(400);
+    exit(&quot;Bad JSON: &quot; . $e-&gt;getMessage());
+}</code></pre></section><section><h2>The date and the time</h2><p>A `DateTime` object holds a point in time and knows its own timezone. `new DateTime(&quot;now&quot;)` is the moment, and `new DateTime(&quot;2026-03-15 14:30:00&quot;)` is a given one. The `format` method takes a pattern of letters, each of which is a piece of the date.</p><pre><code>$now = new DateTime(&quot;now&quot;);
+$then = new DateTime(&quot;2026-03-15 14:30:00&quot;);
+
+$then-&gt;format(&quot;d/m/Y H:i:s&quot;);   // 15/03/2026 14:30:00
+$then-&gt;format(&quot;D, d M Y&quot;);    // Sun, 15 Mar 2026
+$then-&gt;format(&quot;Y-m-d\TH:i:sP&quot;);  // 2026-03-15T14:30:00+06:00</code></pre></section><section><h2>The format characters</h2><p>The letters in the format string are the pieces of the date: `d` the day with two digits, `j` without, `m` the month with two digits, `M` the short month name, `Y` the four digit year, `H` the hour on a 24 hour clock, `i` the minutes, `s` the seconds, `D` the day name and `A` for AM or PM. A backslash escapes a literal character.</p><pre><code>d  15   day, two digits
+j  15   day, no leading zero
+m  03   month, two digits
+M  Mar  month, short name
+Y  2026 year, four digits
+H  14   hour, 24 hour clock
+h  02   hour, 12 hour clock
+i  30   minutes
+s  00   seconds
+A  PM   AM or PM</code></pre></section><section><h2>Timezones and the clock</h2><p>The timezone matters and it is usually the cause of a date being off by a day. The default comes from `date_default_timezone_set` in the settings, and it should be set explicitly. `setTimezone` converts the same moment into a different zone, and `setTimestamp` moves to a specific point in time.</p><pre><code>date_default_timezone_set(&quot;Asia/Dhaka&quot;);
+
+$utc = new DateTime(&quot;2026-03-15 08:30:00&quot;, new DateTimeZone(&quot;UTC&quot;));
+$dhaka = $utc-&gt;setTimezone(new DateTimeZone(&quot;Asia/Dhaka&quot;));
+
+$dhaka-&gt;format(&quot;H:i&quot;);   // 14:30
+
+$stamp = $utc-&gt;getTimestamp();
+$later = (new DateTime())-&gt;setTimestamp($stamp + 86400);</code></pre></section><section><h2>The date functions and the intervals</h2><p>The procedural functions `date`, `strtotime` and `mktime` do the same work as the objects, and the objects are the better choice for anything that involves arithmetic. A `DateInterval` describes a span such as a month or a day, and adding it to a `DateTime` gives a new date.</p><pre><code>$today = new DateTime(&quot;2026-03-15&quot;);
+
+$month = new DateInterval(&quot;P1M&quot;);     // one month
+$later = $today-&gt;add($month);
+
+$days = new DateInterval(&quot;P7D&quot;);      // seven days
+$week = $today-&gt;add($days);
+
+// the difference:
+$diff = $today-&gt;diff($later);
+$diff-&gt;days;      $diff-&gt;m;      $diff-&gt;y;</code></pre></section><section><h2>Check your understanding</h2><p>Encode a value to JSON with the pretty print flag, decode it with an error thrown on bad input, and format a date in a chosen timezone.</p></section><section><h2>Practice</h2><ul><li><a href="../../php.html?exercise=php-27-json">JSON in PHP</a></li><li><a href="../../php.html?exercise=php-28-date">Dates and times in PHP</a></li></ul></section><nav aria-label="Chapter navigation"><a href="php-files.html">Previous chapter</a><a href="php-databases.html">Next chapter</a></nav></main></body></html>

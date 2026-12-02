@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Django · Apps · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Django Lab</a></p><h1>Django · Apps</h1><p>Structure a project into apps and know how Django finds them.</p><section><h2>What an app is for</h2><p>An app is a Python package with a name, and Django uses that name to find the models, the templates and the static files inside it. Splitting by feature rather than by kind is the better habit: a `shop` app holding its models, views and templates together beats a `models` package holding everybody's models.</p><pre><code>python manage.py startapp shop
+
+shop/
+  __init__.py
+  apps.py
+  models.py
+  views.py
+  urls.py
+  tests.py
+  admin.py</code></pre></section><section><h2>The app config</h2><p>Every app has an `AppConfig` class, which is where the app's readable name and its default model live. Django finds it by default in `apps.py`, so in most projects you never have to touch it.</p><pre><code># shop/apps.py
+from django.apps import AppConfig
+
+class ShopConfig(AppConfig):
+    default_auto_field = &quot;django.db.models.BigAutoField&quot;
+    name = &quot;shop&quot;
+    verbose_name = &quot;Online shop&quot;</code></pre></section><section><h2>Templates inside an app</h2><p>Templates live in a `templates` directory inside the app, and the directory names build the namespace. A file at `shop/templates/shop/product_list.html` is found by the name `shop/product_list.html`, which keeps two apps from having templates with the same name.</p><pre><code>shop/
+  templates/
+    shop/
+      product_list.html
+      product_detail.html
+
+# in a view:
+return render(request, &quot;shop/product_list.html&quot;, {&quot;products&quot;: products})</code></pre></section><section><h2>Namespaces in the URLs</h2><p>An app usually has its own `urls.py`, and the project includes it under a prefix. The prefix becomes part of the URL, so an app called `shop` included at `shop/` serves its pages under `/shop/`.</p><pre><code># mysite/urls.py
+from django.urls import include, path
+
+urlpatterns = [
+    path(&quot;admin/&quot;, admin.site.urls),
+    path(&quot;shop/&quot;, include(&quot;shop.urls&quot;)),
+]
+
+# shop/urls.py
+urlpatterns = [
+    path(&quot;&quot;, views.list_products, name=&quot;product_list&quot;),
+    path(&quot;&lt;int:pk&gt;/&quot;, views.product_detail, name=&quot;product_detail&quot;),
+]</code></pre></section><section><h2>The app registry</h2><p>Django keeps a registry of every installed app and everything it holds: the models, the templates, the translations. The registry is filled while the app registry is being set up, which happens before your code runs, and that is why models have to be imported in `apps.py` or in the module Django names for you.</p><pre><code># shop/apps.py
+from django.apps import AppConfig
+
+class ShopConfig(AppConfig):
+    name = &quot;shop&quot;
+
+    def ready(self):
+        from . import signals     # import here, not at the top
+</code></pre></section><section><h2>Signals</h2><p>A signal is a way for one piece of code to say &quot;when this happens, do that&quot; without either side knowing about the other. Django sends them for the model lifecycle, for requests and for the scheduler, and they are the reason a clean app does not have to import every other app.</p><pre><code># shop/signals.py
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+from .models import Product
+
+@receiver(post_save, sender=Product)
+def announce(sender, instance, created, **kwargs):
+    if created:
+        print(f&quot;New product: {instance.name}&quot;)</code></pre></section><section><h2>Check your understanding</h2><p>Create an app, name its templates namespace, include its URLs under a prefix and explain what the app registry holds.</p></section><section><h2>Practice</h2><ul><li><a href="../../django.html?exercise=django-04-create-an-app">Create an app</a></li><li><a href="../../django.html?exercise=django-05-write-the-app-config">Name the app in its config</a></li></ul></section><nav aria-label="Chapter navigation"><a href="django-setup.html">Previous chapter</a><a href="django-models.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Observability · Prometheus Labs · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Observability · Prometheus Labs</h1><p>Collect metrics and query them with PromQL.</p><section><h2>The three kinds of metric</h2><p>A counter only goes up and counts things: requests, errors, bytes. A gauge goes up and down and shows a level: memory used, queue depth. A histogram buckets the observations so you can ask for a percentile.</p><pre><code>counter   http_requests_total
+          gauge     process_resident_memory_bytes
+          histogram http_request_duration_seconds_bucket</code></pre></section><section><h2>The scrape model</h2><p>Prometheus pulls the metrics from each target on a schedule, and every metric is stored as a time series with labels. The target must expose a `/metrics` endpoint in the text format.</p><pre><code>scrape_configs:
+  - job_name: notes
+    static_configs:
+      - targets: [&quot;notes:8080&quot;]
+    scrape_interval: 15s</code></pre></section><section><h2>PromQL</h2><p>PromQL is the query language. The selectors pick the series, the functions transform them, and the operators join two series together. Instant and range vectors are the two kinds of result.</p><pre><code>up{job=&quot;notes&quot;}                       the instant value
+
+rate(http_requests_total[5m])           per second
+
+sum(rate(http_requests_total[5m])) by (status)
+
+histogram_quantile(0.95,
+  sum(rate(http_request_duration_seconds_bucket[5m])) by (le))</code></pre></section><section><h2>Recording and alerting rules</h2><p>A rule is a query that is evaluated on a schedule and stored under a new name. A recording rule makes a heavy query cheap, and an alerting rule fires when the result crosses a threshold.</p><pre><code>groups:
+  - name: notes
+    rules:
+      - record: job:notes:requests:rate5m
+        expr: sum(rate(http_requests_total{job=&quot;notes&quot;}[5m]))
+
+      - alert: NotesErrorRateHigh
+        expr: job:notes:errors:rate5m &gt; 1
+        for: 5m
+        labels:
+          severity: page</code></pre></section><section><h2>Instant and range vectors</h2><p>An instant vector is a set of series each with one value at the current moment. A range vector is a set of series each with a range of values, and it is what the range functions take. Almost every query is one of the two applied to the other.</p><pre><code>http_requests_total{job=&quot;notes&quot;}          instant
+http_requests_total{job=&quot;notes&quot;}[5m]      range
+
+rate() takes a range; sum() takes either</code></pre></section><section><h2>The selectors</h2><p>A selector picks the series by name and by labels. The `__name__` form is the explicit way to name a metric, and the matcher operators are `=`, `!=`, `=~` and `!~`, where the `~` ones are regular expressions.</p><pre><code>http_requests_total                    by name
+{__name__=&quot;http_requests_total&quot;}  the same thing
+http_requests_total{status=~&quot;5..&quot;}  a regex match</code></pre></section><section><h2>The rate function</h2><p>A counter only goes up, so the interesting number is how fast it is going up. `rate` is the average per second over the window, and the window has to be at least four times the scrape interval or the number is noisy.</p><pre><code>rate(http_requests_total[5m])
+
+the window must be at least 4x the scrape interval</code></pre></section><section><h2>The range functions</h2><p>`rate` is a per-second average over the window, `increase` is the total over the window, `irate` is the rate over the last two samples, and `delta` is the change in a gauge. The difference between rate and increase is the multiplier.</p><pre><code>rate()      per second
+increase()  the total over the window
+irate()     the last two samples only
+delta()    the change in a gauge</code></pre></section><section><h2>Aggregation</h2><p>`sum`, `avg`, `min`, `max` and `count` collapse the series, and `by` and `without` decide what is kept. The usual query sums the series and keeps the labels that identify the thing rather than the thing that made it unique.</p><pre><code>sum(rate(http_requests_total[5m])) by (status)
+
+sum(rate(http_requests_total[5m])) without (instance, pod)
+
+by keeps; without drops</code></pre></section><section><h2>The histogram query</h2><p>A histogram is a set of cumulative counters, one per bucket, and the `le` label is the upper bound. The percentile is computed from the bucket rates, and the `by (le)` is what makes it work.</p><pre><code>histogram_quantile(0.95,
+  sum(rate(http_request_duration_seconds_bucket[5m])) by (le)
+)
+
+the rate first, then the sum, then the quantile</code></pre></section><section><h2>The histogram needs the sum</h2><p>The quantile cannot be computed per instance, because the buckets of two instances are different series. The sum has to come before the quantile, and forgetting the `by (le)` is the most common PromQL mistake.</p><pre><code>wrong:  histogram_quantile(0.95, rate(..._bucket[5m]))
+right:  histogram_quantile(0.95, sum(rate(..._bucket[5m])) by (le))</code></pre></section><section><h2>Binary operators</h2><p>An operator between two vectors matches the series by their labels. The matching labels have to be the same on both sides, which is why a query that compares a rate to a constant needs `on()` or a vector with the same label set.</p><pre><code>rate(http_requests_total[5m]) / rate(http_requests_total{status=~&quot;5..&quot;}[5m])
+
+# the error ratio</code></pre></section><section><h2>Comparing against a target</h2><p>To compare a rate against a target you need the target to carry the same labels, or you have to drop them from one side. The `on()` clause says which labels are used for the match.</p><pre><code>rate(http_requests_total[5m]) &gt; 100
+
+# with a different label set on the right:
+(node_memory_MemAvailable_bytes &lt; bool 0.1)
+  * on(instance) group_left node_memory_MemTotal_bytes</code></pre></section><section><h2>The recording rule</h2><p>A recording rule stores the result of a query under a new name, so the dashboard and the alerts read a pre-computed series instead of running the heavy query every time they refresh. The name convention carries the meaning.</p><pre><code>- record: job:notes:requests:rate5m
+  expr: sum(rate(http_requests_total{job=&quot;notes&quot;}[5m]))
+
+# level:metric:operations:window</code></pre></section><section><h2>The alerting rule</h2><p>An alerting rule fires when its expression is true, and the `for` clause holds it true for a while before it fires. The labels say how severe it is and the annotations say what to do, which is the part that makes it useful at three in the morning.</p><pre><code>- alert: NotesErrorRateHigh
+  expr: job:notes:errors:rate5m &gt; 1
+  for: 10m
+  labels:
+    severity: page
+  annotations:
+    summary: &quot;notes is failing&quot;
+    description: &quot;{{ $value }} errors per second for 10 minutes&quot;</code></pre></section><section><h2>Testing a rule</h2><p>A rule that has never been tested fires at the wrong time or not at all. The unit test file gives a series of values and the expected result, and the rule is evaluated against it before it is deployed.</p><pre><code>promtool test rules tests.yml
+
+# the input series, the evaluation time and the expected result
+input_series:
+  - series: http_requests_total{status=&quot;500&quot;}
+    values: &quot;0+10x10&quot;</code></pre></section><section><h2>The Grafana query</h2><p>Grafana sends PromQL to Prometheus and draws the result. The variables in the dashboard are the same label matchers, and a dashboard variable lets one panel show several services without being rewritten.</p><pre><code>sum(rate(http_requests_total{job=~&quot;$job&quot;}[5m])) by (job)
+
+# $job comes from a variable built from label_values(...)</code></pre></section><section><h2>Federation</h2><p>Federation is one Prometheus scraping another, and it is how a small cluster of servers keeps a global view without every server holding every metric. The federating server exposes its own aggregate and the others scrape that.</p><pre><code>scrape_configs:
+  - job_name: federation
+    honor_labels: true
+    metrics_path: /federate
+    params:
+      match[]: &quot;{job=~&quot;notes.*&quot;}&quot;</code></pre></section><section><h2>Check your understanding</h2><p>Name the three metric types, write a PromQL query for the request rate and write an alerting rule.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=observability-027-prometheus-authentication-setup-and-conf">Prometheus authentication setup and configure</a></li><li><a href="../../devops.html?exercise=observability-028-prometheus-https-setup-for-secure-scrapi">Prometheus HTTPS setup for secure scrapi</a></li><li><a href="../../devops.html?exercise=observability-029-introduction-to-prometheus-metrics">Introduction to Prometheus metrics</a></li><li><a href="../../devops.html?exercise=observability-030-prometheus-in-docker-and-monitoring-cont">Prometheus in Docker and monitoring container</a></li><li><a href="../../devops.html?exercise=observability-031-aggregation-and-vector-matching-in-promq">Aggregation and vector matching in PromQL</a></li><li><a href="../../devops.html?exercise=observability-032-monitoring-requests-and-errors-with-coun">Monitoring requests and errors with coun</a></li><li><a href="../../devops.html?exercise=observability-033-tracking-app-performance-with-gauges">Tracking app performance with gauges</a></li><li><a href="../../devops.html?exercise=observability-034-recording-rules-in-prometheus">Recording rules in Prometheus</a></li><li><a href="../../devops.html?exercise=observability-035-understanding-application-instrumentatio">Start a Flask app with a Prometheus counter</a></li><li><a href="../../devops.html?exercise=observability-036-application-instrumentation-using-histog">Measure Flask request duration</a></li><li><a href="../../devops.html?exercise=observability-037-service-discovery-and-relabeling-in-prom">Service discovery and relabeling in Prometheus</a></li><li><a href="../../devops.html?exercise=observability-038-introduction-to-push-gateway">Introduction to push gateway</a></li><li><a href="../../devops.html?exercise=observability-039-pushing-metrics-to-push-gateway">Pushing metrics to push pushgateway</a></li><li><a href="../../devops.html?exercise=observability-040-alertmanager-configuration">Observability and monitoring (part 8)</a></li><li><a href="../../devops.html?exercise=observability-041-monitoring-ec2-instances">Observability and monitoring (part 9)</a></li><li><a href="../../devops.html?exercise=observability-042-introduction-to-monitoring-kubernetes">Introduction to monitoring Kubernetes</a></li><li><a href="../../devops.html?exercise=observability-043-deploying-demo-applications-and-service-">Deploying demo applications and Service</a></li><li><a href="../../devops.html?exercise=observability-044-building-a-prometheus-mcp-server-for-cla">Building a Prometheus mcp server for cla</a></li><li><a href="../../devops.html?exercise=observability-045-prometheus-monitoring-with-claude-mcp-in">Prometheus monitoring with claude mcp instantly</a></li><li><a href="../../devops.html?exercise=observability-046-monitor-rabbitmq-messaging-with-promethe">Monitor rabbitmq messaging with promethe</a></li></ul></section><nav aria-label="Chapter navigation"><a href="observability-loki-labs.html">Previous chapter</a><a href="observability-tempo-for-k8s.html">Next chapter</a></nav></main></body></html>

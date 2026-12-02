@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Algorithms · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Node.js Lab</a></p><h1>Algorithms</h1><p>Build the data structures that make a system verifiable and fast.</p><section><h2>What a Merkle tree is</h2><p>A Merkle tree hashes the leaves in pairs, then hashes the pairs, and keeps going until there is one hash left. That top hash is the root, and it commits to every leaf below it. Change one leaf and the root changes, and the path of the change can be proved with the sibling hashes along the way.</p><pre><code>func MerkleRoot(leaves [][]byte) []byte {
+	if len(leaves) == 0 {
+		return nil
+	}
+	level := leaves
+	for len(level) &gt; 1 {
+		next := make([][]byte, 0, (len(level)+1)/2)
+		for i := 0; i &lt; len(level); i += 2 {
+			left := level[i]
+			right := left
+			if i+1 &lt; len(level) {
+				right = level[i+1]
+			}
+			next = append(next, hashPair(left, right))
+		}
+		level = next
+	}
+	return level[0]
+}</code></pre></section><section><h2>The hash pair</h2><p>The pair hash has to be unambiguous, so the two halves are prefixed with a byte that says which side they are on. Without the prefix, a pair of hashes could be swapped and produce the same result, which would break the proof.</p><pre><code>func hashPair(left, right []byte) []byte {
+	h := sha256.New()
+	h.Write([]byte{0x01})
+	h.Write(left)
+	h.Write([]byte{0x02})
+	h.Write(right)
+	return h.Sum(nil)
+}</code></pre></section><section><h2>The proof</h2><p>A proof of inclusion is the sibling hash at every level from the leaf up to the root. The verifier hashes the leaf with the sibling at level one, then that result with the sibling at level two, and so on, and compares the final result with the root it was given. The proof is a few hundred bytes whatever the size of the tree.</p><pre><code>func VerifyProof(leaf []byte, proof [][]byte, root []byte) bool {
+	current := leaf
+	for _, sibling := range proof {
+		current = hashPair(current, sibling)
+	}
+	return bytes.Equal(current, root)
+}
+
+// the proof is built alongside the tree:
+func BuildProof(leaves [][]byte, index int) [][]byte { /* ... */ }</code></pre></section><section><h2>The caching</h2><p>Rebuilding the tree for every request is wasteful when the data barely changes. The service keeps the leaves, the root and the tree together, and rebuilds only when a leaf is added or removed. The cache is the difference between a service that holds a thousand files and one that holds a million.</p><pre><code>type Tree struct {
+	mu     sync.RWMutex
+	leaves [][]byte
+	root   []byte
+	dirty  bool
+}
+
+func (t *Tree) Root() []byte {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	if t.dirty {
+		t.root = MerkleRoot(t.leaves)
+		t.dirty = false
+	}
+	return t.root
+}</code></pre></section><section><h2>The use in a directory</h2><p>A file index that publishes a Merkle root lets a client hold only the root and ask for the proof of any file it wants to check. The server sends the file and its proof, and the client verifies the file against the root it already has. That is how a large set of files is checked for tampering without downloading all of it.</p><pre><code># the client asks for one file and its proof:
+GET /files/42/proof
+
+# the response carries the file, the sibling hashes and the path:
+{
+  &quot;file&quot;: &quot;...&quot;,
+  &quot;leaf_hash&quot;: &quot;a3f2...&quot;,
+  &quot;proof&quot;: [&quot;9b1c...&quot;, &quot;7de4...&quot;],
+  &quot;root&quot;: &quot;4f8a...&quot;
+}
+
+# the client verifies locally:
+VerifyProof(leafHash, proof, root) == root</code></pre></section><section><h2>The properties</h2><p>The tree is tamper-evident, which means any change to a leaf changes the root. It is also efficient: a proof is logarithmic in the number of leaves, so a million files need about twenty sibling hashes. And it is composable, because a tree of trees gives the same property over the leaves of both.</p><pre><code>tamper-evident   one changed leaf changes the root
+efficient        proof size is O(log n) hashes
+composable       hash the roots of two trees
+order sensitive  the position of a leaf matters</code></pre></section><section><h2>Check your understanding</h2><p>Build a Merkle root from a list of leaves, write a function that verifies an inclusion proof against a root, and say what property the tree gives you.</p></section><section><h2>Practice</h2><ul><li><a href="../../node.html?exercise=merkle-001-merkle-tree-service">Merkle tree Service</a></li><li><a href="../../node.html?exercise=merkle-002-merkle-tree-service-with-caching">Merkle tree Service with caching</a></li><li><a href="../../node.html?exercise=merkle-003-introduction-to-merkle-tree">Introduction to merkle tree</a></li><li><a href="../../node.html?exercise=merkle-004-merkle-proof-and-cli-tool-for-directorie">Merkle proof and CLI tool for directorie</a></li></ul></section><nav aria-label="Chapter navigation"><a href="building-a-web-framework.html">Previous chapter</a><a href="full-stack.html">Next chapter</a></nav></main></body></html>

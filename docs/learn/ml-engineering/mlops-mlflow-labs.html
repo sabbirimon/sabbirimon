@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MLOps · MLflow Labs · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">ML Engineering Lab</a></p><h1>MLOps · MLflow Labs</h1><p>Track what you ran and keep the models you liked.</p><section><h2>What a tracking server holds</h2><p>MLflow records the runs: the parameters they were given, the metrics they produced and the artifacts they produced. The point is that a run is not a thing you remember — it is a thing you look up.</p><pre><code>a run holds:
+  parameters   learning_rate=0.1, depth=6
+  metrics      logloss=0.31, accuracy=0.88
+  artifacts    model.pkl, confusion.png
+  tags         &quot;baseline&quot;, &quot;dataset=v3&quot;</code></pre></section><section><h2>Logging a run</h2><p>The API takes a run object, sets what you want on it and ends it. Autologging does the same thing for you when a library supports it, which saves a lot of typing.</p><pre><code>import mlflow
+
+mlflow.set_experiment(&quot;notes-churn&quot;)
+
+with mlflow.start_run(run_name=&quot;baseline&quot;) as run:
+    mlflow.log_param(&quot;learning_rate&quot;, 0.1)
+    mlflow.log_metric(&quot;logloss&quot;, 0.31)
+    mlflow.log_artifact(&quot;model.pkl&quot;)
+    run_id = run.info.run_id</code></pre></section><section><h2>Autologging</h2><p>Autologging hooks into the training call and records the parameters and the metrics without you naming them. It is the difference between a tracking system people use and one they forget about.</p><pre><code>import mlflow.sklearn
+
+mlflow.sklearn.autolog()   # every fit() is recorded from now on
+
+model = RandomForestClassifier().fit(X, y)</code></pre></section><section><h2>The model registry</h2><p>The registry is the store of the models themselves, with their versions and the stage each one is in. A model moves from staging to production, and a rollback is a change of the stage rather than a rebuild.</p><pre><code>client.create_registered_model(&quot;notes-churn&quot;)
+client.create_model_version(&quot;notes-churn&quot;, &quot;runs/abc/model.pkl&quot;, &quot;1.0.0&quot;)
+
+client.transition_model_version_stage(
+    &quot;notes-churn&quot;, &quot;1.0.0&quot;, &quot;Production&quot;
+)</code></pre></section><section><h2>Experiments and runs</h2><p>An experiment is a question — &quot;does the feature set help?&quot; — and a run is one attempt at answering it. Every run belongs to exactly one experiment, and comparing two runs means comparing two attempts at the same question.</p><pre><code>mlflow.set_experiment(&quot;notes-churn&quot;)
+
+# the experiment groups the runs that answer one question
+# the run is one attempt with its own parameters and metrics</code></pre></section><section><h2>Logging a metric over time</h2><p>A metric logged once is a number. A metric logged on every epoch is a curve, and the curve is where the training problems show: a loss that will not go down, a validation score that stops rising while the training score keeps climbing.</p><pre><code>with mlflow.start_run():
+    for epoch in range(100):
+        mlflow.log_metric(&quot;loss&quot;, loss, step=epoch)
+
+# the step is what makes it a curve</code></pre></section><section><h2>Evaluating a model</h2><p>The evaluation step runs a set of validators over the model and writes down what it found. It is the check that stands between a model and production, and it belongs in the pipeline rather than in the notebook.</p><pre><code>result = mlflow.evaluate(
+    model=&quot;models:/notes-churn/1&quot;,
+    data=validation_set,
+    targets=&quot;label&quot;,
+    model_type=&quot;classifier&quot;
+)
+
+# the result carries the metrics and the charts</code></pre></section><section><h2>Serving from the registry</h2><p>The model URI names a model, a version and a stage. The serving code loads by that URI, so the version in production is a name in a catalogue rather than a file somebody copied onto a server.</p><pre><code>model = mlflow.pyfunc.load_model(&quot;models:/notes-churn/Production&quot;)
+
+# the URI is the contract between the training pipeline
+# and the serving service</code></pre></section><section><h2>Tracing a prompt experiment</h2><p>A prompt is a parameter like any other, so it can be tracked the same way. The trace records the whole call — the prompt that went in, the model that answered, the tokens it cost and the tools it used — which is what makes a bad answer reproducible.</p><pre><code>mlflow.genai.autolog()
+
+with mlflow.start_run():
+    response = client.messages.create(
+        model=&quot;claude-sonnet-4-5&quot;,
+        max_tokens=1024,
+        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: question}],
+    )
+
+# the run holds the prompt, the answer, the tokens and the cost</code></pre></section><section><h2>Versioning a prompt</h2><p>When a prompt changes, the change has to be a version rather than an edit. A prompt is part of the model, so it is tracked the way a model is: registered, given a number, and promoted through the same stages.</p><pre><code>mlflow.genai.register_prompt(
+    name=&quot;support-answer&quot;,
+    template=&quot;Answer using only the handbook: {{text}}&quot;
+)
+
+# then: support-answer/3</code></pre></section><section><h2>Check your understanding</h2><p>Log a run with a parameter, a metric and an artifact, and say what the model registry is for.</p></section><section><h2>Practice</h2><ul><li><a href="../../ml-engineering.html?exercise=mlops-096-mlflow-fundamentals">MLflow fundamentals</a></li><li><a href="../../ml-engineering.html?exercise=mlops-097-experiment-tracking">Experiment tracking</a></li><li><a href="../../ml-engineering.html?exercise=mlops-098-model-registry">Model registry</a></li><li><a href="../../ml-engineering.html?exercise=mlops-099-mlflow-autologging">MLflow autologging</a></li><li><a href="../../ml-engineering.html?exercise=mlops-100-serving-a-ml-model-from-mlflow-model-reg">Serving a ML model from MLflow model registry</a></li><li><a href="../../ml-engineering.html?exercise=mlops-101-mlflow-model-evaluation">MLflow model evaluation</a></li><li><a href="../../ml-engineering.html?exercise=mlops-102-track-a-simple-prompt-experiment-with-ml">Track a simple prompt experiment with MLflow</a></li><li><a href="../../ml-engineering.html?exercise=mlops-103-prompt-versioning-with-mlflow-genai-trac">Prompt Versioning with MLflow GenAI Tracing</a></li></ul></section><nav aria-label="Chapter navigation"><a href="mlops-mlops-deployment-strategies.html">Previous chapter</a><a href="../../exams/?track=ml-engineering">Take practical exam</a></nav></main></body></html>

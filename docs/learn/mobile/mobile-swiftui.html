@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mobile · SwiftUI · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Mobile Lab</a></p><h1>Mobile · SwiftUI</h1><p>Build a screen out of views and keep the values that change.</p><section><h2>A view is a value that describes a piece of the screen</h2><p>A SwiftUI view is a struct with a `body` that returns other views. It is a description of what the screen should look like, not the screen itself, and the framework turns the description into pixels. That is why a view is cheap to make and why you never build one by hand.</p><pre><code>import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack {
+            Text(&quot;Hello&quot;)
+            Text(&quot;World&quot;)
+        }
+    }
+}
+
+@main
+struct NotesApp: App {
+    var body: some Scene {
+        WindowGroup { ContentView() }
+    }
+}</code></pre></section><section><h2>Stacks put things in a row or a column</h2><p>A stack is a view that arranges its children. `VStack` puts them in a column, `HStack` in a row, and `ZStack` puts them on top of each other. The spacing between them is set with `spacing`, and the alignment with `alignment`. Everything on a screen is a stack of things.</p><pre><code>VStack(alignment: .leading, spacing: 12) {
+    Text(&quot;Title&quot;).font(.title)
+    HStack {
+        Text(&quot;Subtitle&quot;)
+        Spacer()
+        Text(&quot;3 items&quot;)
+    }
+    .foregroundStyle(.secondary)
+}</code></pre></section><section><h2>State is a value the framework watches</h2><p>`@State` holds a value in a place the framework owns, so it survives the view being rebuilt and it tells the framework when it changes. Every view that reads the state is rebuilt when it does. The property wrapper is the whole mechanism: `@State var count = 0`.</p><pre><code>struct Counter: View {
+    @State private var count = 0
+
+    var body: some View {
+        VStack {
+            Text(&quot;\(count)&quot;)
+            Button(&quot;Add one&quot;) {
+                count += 1
+            }
+        }
+    }
+}</code></pre></section><section><h2>Bindings let a child change the parent value</h2><p>A binding is a two-way link to a value. The `$` prefix turns a state property into a binding, and a binding is what `TextField` and `Toggle` need, because they have to read the value and write it back. Passing the value itself would let the child change its own copy and the parent would never know.</p><pre><code>struct Form: View {
+    @State private var name = &quot;&quot;
+    @State private var isOn = false
+
+    var body: some View {
+        Form {
+            TextField(&quot;Name&quot;, text: $name)
+            Toggle(&quot;Enabled&quot;, isOn: $isOn)
+        }
+    }
+}</code></pre></section><section><h2>Lists repeat a row</h2><p>`List` draws a scrolling list and gives each row a fresh identity, so the framework knows which row changed. `ForEach` needs a stable identifier for each item, and a row is a view of its own. A list is lazy: the rows off the screen are not built until they scroll into view.</p><pre><code>struct Note: Identifiable {
+    let id = UUID()
+    let title: String
+}
+
+struct NotesList: View {
+    let notes: [Note]
+
+    var body: some View {
+        List(notes) { note in
+            HStack {
+                Text(note.title)
+                Spacer()
+            }
+        }
+    }
+}</code></pre></section><section><h2>Navigation and the toolbar</h2><p>`NavigationStack` holds a stack of screens, and `NavigationLink` pushes a new one. The toolbar is where the buttons of a screen live, and its placement is chosen with `ToolbarItemPlacement`. A sheet is a screen that arrives over the current one and can be dismissed.</p><pre><code>struct Root: View {
+    var body: some View {
+        NavigationStack {
+            List {
+                NavigationLink(&quot;Details&quot;) {
+                    DetailView()
+                }
+            }
+            .navigationTitle(&quot;Notes&quot;)
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    Button(&quot;Add&quot;) { print(&quot;add&quot;) }
+                }
+            }
+        }
+    }
+}</code></pre></section><section><h2>The environment and the observable object</h2><p>A plain view cannot change data it does not own. The modern way is an observable object: a class marked `@Observable` whose properties the framework watches, read anywhere with `@Environment`. The view asks for the model and the framework injects it, so the screen does not have to be handed the data.</p><pre><code>import Observation
+
+@Observable
+final class NotesModel {
+    var notes: [String] = []
+    func add(_ note: String) { notes.append(note) }
+}
+
+struct Root: View {
+    @Environment(NotesModel.self) private var model
+
+    var body: some View {
+        List(model.notes, id: \.self) { Text($0) }
+    }
+}</code></pre></section><section><h2>Check your understanding</h2><p>Write a SwiftUI screen with a state value, a button that changes it, a list of items and a navigation link.</p></section><section><h2>Practice</h2><ul><li><a href="../../mobile.html?exercise=mobile-11-swiftui-view-struct">Make the first screen</a></li><li><a href="../../mobile.html?exercise=mobile-12-swiftui-text-and-button">Show a label and a tappable control</a></li><li><a href="../../mobile.html?exercise=mobile-13-swiftui-state">Keep a value that can change</a></li><li><a href="../../mobile.html?exercise=mobile-14-swiftui-binding">Hand a value down to a child</a></li><li><a href="../../mobile.html?exercise=mobile-15-swiftui-list-foreach">Show repeating rows</a></li><li><a href="../../mobile.html?exercise=mobile-16-swiftui-navigationstack">Move between screens</a></li></ul></section><nav aria-label="Chapter navigation"><a href="mobile-swift-concurrency.html">Previous chapter</a><a href="mobile-android.html">Next chapter</a></nav></main></body></html>

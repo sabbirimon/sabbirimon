@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JavaScript · Quiz · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Code Lab</a></p><h1>JavaScript · Quiz</h1><p>Check what you know about the words JavaScript uses. Twenty-five questions, one topic at a time, and an answer that explains itself when you get it wrong.</p><section><h2>The topics this chapter covers</h2><p>The questions follow the order a beginner meets the language: the syntax first, then the data it holds, then the things you can do with it.</p><pre><code>Syntax &amp; comments
+Variables &amp; types
+Operators
+Strings
+Arrays
+Objects
+Functions
+Conditions &amp; loops</code></pre></section><section><h2>How the questions are marked</h2><p>You pick one of four answers. A wrong answer shows you the right one and why, and you can try the question again — so a mistake costs you nothing but the time to read it.</p><pre><code>const total = 42;
+// typeof total is &quot;number&quot;</code></pre></section><section><h2>Further reading</h2><p>Use the JavaScript quiz in this workbench to review values, functions and control flow. Each answer includes an explanation.</p><pre><code>const doubled = [2, 3].map(n =&gt; n * 2);</code></pre></section><section><h2>Syntax and comments</h2><p>A statement ends at a semicolon or a line break. A block is wrapped in braces. A comment runs to the end of the line, or to the matching closer for a block comment.</p><pre><code>// one line
+/* many
+   lines */
+
+const x = 1;
+if (x &gt; 0) {
+  console.log(&quot;positive&quot;);
+}</code></pre></section><section><h2>The declaration keywords</h2><p>const cannot be reassigned. let can be. var is the old one — it is function-scoped rather than block-scoped, and it allows redeclaration, which is why it is avoided in modern code.</p><pre><code>const a = 1;   // cannot be reassigned
+let b = 2;     // can be reassigned
+// var c = 3;   // old, function-scoped, avoid</code></pre></section><section><h2>The seven primitive types</h2><p>JavaScript has seven primitive types: string, number, boolean, null, undefined, symbol and bigint. typeof tells you which one you have, with one historical quirk it cannot tell null from object.</p><pre><code>typeof &quot;hi&quot;      // &quot;string&quot;
+typeof 42        // &quot;number&quot;
+typeof true      // &quot;boolean&quot;
+typeof undefined // &quot;undefined&quot;
+typeof null      // &quot;object&quot;  &lt;- a known bug
+typeof Symbol()  // &quot;symbol&quot;
+typeof 1n       // &quot;bigint&quot;</code></pre></section><section><h2>The operators and their precedence</h2><p>Arithmetic first, then comparison, then logical, then assignment. The one to watch is that === compares type as well as value, while == coerces first.</p><pre><code>1 + &quot;2&quot;     // &quot;12&quot;  (string wins)
+&quot;3&quot; * &quot;4&quot;   // 12    (number wins)
+1 == &quot;1&quot;     // true  (coerced)
+1 === &quot;1&quot;    // false (types differ)</code></pre></section><section><h2>Strings are immutable</h2><p>Every string method returns a new string. You cannot change a character in place, so you assign the result back.</p><pre><code>let s = &quot;hello&quot;;
+s = s.toUpperCase();   // &quot;HELLO&quot;
+
+const name = &quot;  imon  &quot;;
+name.trim();           // &quot;imon&quot;
+name.slice(0, 4);      // &quot;imon&quot;</code></pre></section><section><h2>Template literals</h2><p>Backticks interpolate, and they can span lines. This is the readable way to build a string out of values.</p><pre><code>const n = &quot;Imon&quot;;
+const greeting = `Hello ${n}, you are ${21 * 2} years old`;
+
+const multi = `line one
+line two`;</code></pre></section><section><h2>Arrays are lists</h2><p>An array is indexed from zero. The methods that matter most are the ones that return a new array rather than changing the old one.</p><pre><code>const xs = [3, 1, 2];
+xs.push(4);          // add to the end
+xs.map(x =&gt; x * 2);  // [6, 2, 4, 8]  (new array)
+xs.filter(x =&gt; x &gt; 1);
+xs.reduce((a, b) =&gt; a + b, 0);
+xs.includes(2);      // true</code></pre></section><section><h2>Objects are keyed pairs</h2><p>An object stores values under string or symbol keys. The dot and bracket notations both read a key; the bracket form also takes a variable.</p><pre><code>const u = { name: &quot;Imon&quot;, age: 21 };
+u.name;             // &quot;Imon&quot;
+const k = &quot;age&quot;;
+u[k];                 // 21
+
+const { name } = u;   // destructure</code></pre></section><section><h2>Functions</h2><p>A function takes parameters and returns a value. Arrow functions are a shorter syntax and do not have their own this, which is why they are the default in callbacks.</p><pre><code>function add(a, b) {
+  return a + b;
+}
+
+const add = (a, b) =&gt; a + b;
+
+const noReturn = () =&gt; {
+  console.log(&quot;side effect&quot;);
+};</code></pre></section><section><h2>Scope</h2><p>A variable is visible inside the function where it was declared and in every function inside that one. It is not visible the other way round.</p><pre><code>function outer() {
+  const secret = 1;
+  function inner() {
+    return secret;   // works
+  }
+  return inner();
+}
+
+// console.log(secret);  // ReferenceError</code></pre></section><section><h2>Hoisting</h2><p>Function declarations are hoisted to the top of their scope, so you can call one before its definition. Variables declared with let and const are not — touching them early is an error.</p><pre><code>greet();
+function greet() { console.log(&quot;hi&quot;); }   // works
+
+console.log(x);
+let x = 1;    // ReferenceError</code></pre></section><section><h2>Conditions</h2><p>if, else, the ternary operator and the logical operators all choose between paths. The ternary is an expression, so it produces a value.</p><pre><code>const label = age &gt;= 18 ? &quot;adult&quot; : &quot;minor&quot;;
+
+if (a &amp;&amp; b) { }
+if (a || b) { }
+if (!a) { }</code></pre></section><section><h2>Loops</h2><p>for counts, for...of walks the values of an iterable, for...in walks the keys of an object. A while loop runs until its condition turns false.</p><pre><code>for (let i = 0; i &lt; 3; i++) { }
+
+for (const x of xs) { }     // values
+for (const k in obj) { }    // keys
+
+let i = 0;
+while (i &lt; 3) { i++; }</code></pre></section><section><h2>The built-in objects</h2><p>Math, Date, JSON and String are the ones you reach for most. JSON.parse turns text into objects and JSON.stringify turns them back.</p><pre><code>Math.max(1, 5, 3);      // 5
+Math.round(2.5);          // 3
+new Date().getFullYear();
+
+JSON.stringify({ a: 1 });  // '{&quot;a&quot;:1}'
+JSON.parse('{&quot;a&quot;:1}').a;  // 1</code></pre></section><section><h2>Errors</h2><p>A thrown error stops the function unless something catches it. try catches, finally always runs, and the throw statement raises one yourself.</p><pre><code>try {
+  JSON.parse(bad);
+} catch (err) {
+  console.error(err.message);
+} finally {
+  console.log(&quot;always&quot;);
+}
+
+throw new Error(&quot;stop&quot;);</code></pre></section><section><h2>The this keyword</h2><p>this is the object the function was called on. An arrow function has no this of its own, so it takes the one from the scope around it.</p><pre><code>const user = {
+  name: &quot;Imon&quot;,
+  greet() { return this.name; },
+  greet2: () =&gt; &quot;no this here&quot;
+};</code></pre></section><section><h2>Modules</h2><p>export sends something out of a file, import brings it in. The name after export can be renamed on the way in.</p><pre><code>// math.js
+export const add = (a, b) =&gt; a + b;
+export default function mul(a, b) { return a * b; }
+
+// app.js
+nimport { add } from &quot;./math.js&quot;;
+import mul from &quot;./math.js&quot;;</code></pre></section><section><h2>The DOM</h2><p>The page is a tree of objects. querySelector finds one node, querySelectorAll finds a list, and textContent reads or writes the text inside a node.</p><pre><code>const h1 = document.querySelector(&quot;h1&quot;);
+h1.textContent = &quot;New&quot;;
+
+document.querySelectorAll(&quot;li&quot;).forEach(li =&gt; {
+  console.log(li.textContent);
+});</code></pre></section><section><h2>Events</h2><p>An event is something happening to an element. The handler receives the event, and you can stop it from travelling further.</p><pre><code>form.addEventListener(&quot;submit&quot;, (event) =&gt; {
+  event.preventDefault();
+  send();
+});
+
+button.addEventListener(&quot;click&quot;, fn, { once: true });</code></pre></section><section><h2>Numbers and rounding</h2><p>JavaScript has one number type. Floating point arithmetic gives odd answers, so rounding is something you do deliberately.</p><pre><code>0.1 + 0.2          // 0.30000000000000004
+(0.1 + 0.2).toFixed(2) // &quot;0.30&quot;
+Math.round(4.5)      // 5
+parseInt(&quot;42px&quot;)    // 42
+Number(&quot;42&quot;)        // 42</code></pre></section><section><h2>Truthiness and falsy values</h2><p>Eight values are falsy: false, 0, -0, 0n, &quot;&quot;, null, undefined and NaN. Everything else is truthy, including empty arrays and objects.</p><pre><code>if (&quot;&quot;) { }          // not taken
+if ([]) { }           // taken
+if (0) { }            // not taken
+if (NaN) { }          // not taken
+if ({}) { }           // taken</code></pre></section><section><h2>Spread and destructuring</h2><p>The spread pulls the contents of an array or object into a new one. Destructuring takes a structure apart into named variables.</p><pre><code>const more = [...xs, 4];
+const copy = { ...obj, id: 1 };
+
+const [first, ...rest] = xs;
+const { a, b = 2 } = obj;</code></pre></section><section><h2>Equality and the loose rules</h2><p>=== and !== are the ones to use. == coerces the types first, and the coercion rules are surprising enough that it is worth treating == as a bug rather than a shortcut.</p><pre><code>null == undefined   // true
+null === undefined  // false
+&quot;&quot; == 0             // true
+&quot;&quot; === 0            // false
+NaN === NaN        // false</code></pre></section><section><h2>Optional chaining and nullish coalescing</h2><p>Optional chaining stops a lookup from throwing when a value is missing. The nullish operator falls back only for null and undefined, not for other falsy values.</p><pre><code>const city = user?.address?.city;
+
+const name = input ?? &quot;anonymous&quot;;  // &quot;&quot; stays &quot;&quot;
+const name2 = input || &quot;anonymous&quot;; // &quot;&quot; becomes &quot;anonymous&quot;</code></pre></section><section><h2>Check your understanding</h2><p>You pick one of four answers. A wrong answer shows you the right one and the reason, and you can try again. You earn XP the first time you get a question right.</p></section><section><h2>Practice</h2><ul><li><a href="../../lab.html?exercise=js-quiz-01">Which HTML element holds JavaScript?</a></li><li><a href="../../lab.html?exercise=js-quiz-02">Which of these writes a comment that JavaScript ignores?</a></li><li><a href="../../lab.html?exercise=js-quiz-03">JavaScript is case-sensitive. Which of these names is not the same as `total`?</a></li><li><a href="../../lab.html?exercise=js-quiz-04">Which keyword declares a name whose value never changes?</a></li><li><a href="../../lab.html?exercise=js-quiz-05">What does `typeof &quot;hello&quot;` return?</a></li><li><a href="../../lab.html?exercise=js-quiz-06">What is the value of a variable that was declared but never given one?</a></li><li><a href="../../lab.html?exercise=js-quiz-07">What is `0 / 0` in JavaScript?</a></li><li><a href="../../lab.html?exercise=js-quiz-08">What does `5 === &quot;5&quot;` evaluate to?</a></li><li><a href="../../lab.html?exercise=js-quiz-09">What does the % operator do?</a></li><li><a href="../../lab.html?exercise=js-quiz-10">What does the + operator do when both sides are text?</a></li><li><a href="../../lab.html?exercise=js-quiz-11">How do you find how many characters a string has?</a></li><li><a href="../../lab.html?exercise=js-quiz-12">Which method turns text into upper case?</a></li><li><a href="../../lab.html?exercise=js-quiz-13">Which of these puts a value inside a string without joining it by hand?</a></li><li><a href="../../lab.html?exercise=js-quiz-14">What is the index of the first item in an array?</a></li><li><a href="../../lab.html?exercise=js-quiz-15">Which method adds an item to the end of an array?</a></li><li><a href="../../lab.html?exercise=js-quiz-16">What does `array.map()` give you back?</a></li><li><a href="../../lab.html?exercise=js-quiz-17">How do you read the `name` property of an object called `user`?</a></li><li><a href="../../lab.html?exercise=js-quiz-18">How do you add a new property to an object?</a></li><li><a href="../../lab.html?exercise=js-quiz-19">What is JSON?</a></li><li><a href="../../lab.html?exercise=js-quiz-20">What does the `return` keyword do?</a></li><li><a href="../../lab.html?exercise=js-quiz-21">What is a parameter?</a></li><li><a href="../../lab.html?exercise=js-quiz-22">Which of these is an arrow function?</a></li><li><a href="../../lab.html?exercise=js-quiz-23">What does an `if` statement do when its condition is false?</a></li><li><a href="../../lab.html?exercise=js-quiz-24">What does a `for` loop need to know to stop?</a></li><li><a href="../../lab.html?exercise=js-quiz-25">What does the `break` keyword do inside a loop?</a></li></ul></section><nav aria-label="Chapter navigation"><a href="challenges-freeform.html">Previous chapter</a><a href="../../exams/?track=code">Take practical exam</a></nav></main></body></html>

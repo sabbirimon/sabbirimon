@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Digital signals · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Systems Lab</a></p><h1>Digital signals</h1><p>Read the bits of a sample and work out how many readings a cycle really gets.</p><section><h2>The rightmost bit has weight one</h2><p>An unsigned eight-bit sample is written as eight binary digits, and the rightmost one is the least significant bit. It has weight one: it contributes one to the value, and every other bit contributes twice as much as the one to its left.</p><p>That makes the least significant bit trivial to compute — it is the remainder after dividing by two. Even numbers end in zero and odd numbers end in one. The practical use is parity: the bit tells you whether the count is even or odd, and it is what a parity check on a serial line is built from.</p><p>173 in binary is 10101101, so its least significant bit is 1. 172 is 10101100, so its least significant bit is 0. Changing only that bit changes the reading by exactly one count.</p><pre><code>173 = 1010 1101   LSB = 1
+172 = 1010 1100   LSB = 0
+
+LSB = sample mod 2
+
+Bit weights, left to right:
+  128  64  32  16  8  4  2  1</code></pre></section><section><h2>Samples per cycle is just a division</h2><p>Dividing the sampling rate by the signal frequency gives the number of readings you get in one cycle. A 4 Hz sine wave sampled at 32 Hz gives eight readings per cycle. At 8 Hz you get two, which is the minimum that can still show a shape at all: one reading on the way up and one on the way down.</p><p>Two samples per cycle is enough to tell you the frequency and roughly the amplitude, and nothing more. The shape between the samples is unknown, so a signal that looks like a triangle in the samples could be anything in between. Nyquist said this first: to reconstruct a waveform faithfully you need at least two samples per cycle, and in practice rather more than two.</p><pre><code>samples per cycle = sample rate / signal frequency
+
+32 Hz / 4 Hz = 8 readings per cycle
+ 8 Hz / 4 Hz = 2 readings per cycle
+
+Nyquist: at least 2 samples per cycle to
+reconstruct the shape, and more in practice.</code></pre></section><section><h2>Phase decides which values you capture</h2><p>The rate tells you how many readings you get, but the phase tells you which ones. If the sampling instants land exactly on the zero crossings, every reading is zero and the record looks flat even though the signal is large. Shift the phase by a quarter cycle and the same signal now shows its peaks and troughs clearly.</p><p>This is why an oscilloscope with a sampling rate only twice the signal frequency can show a trace that changes shape as you move the timebase: the sample positions are moving relative to the signal. It is also why a capture made with the wrong phase cannot be trusted even when the frequency is right.</p><pre><code>A 4 Hz sine, sampled at 8 Hz:
+  phase 0    -&gt;  0, 0, 0, 0     looks flat
+  phase pi/4 -&gt;  0.7, -0.7, 0.7, -0.7   shows the shape
+
+Right rate, wrong phase, wrong picture.</code></pre></section><section><h2>Aliasing lies to you</h2><p>When you sample slower than twice the signal frequency, the samples line up with a different, slower signal and the recorded waveform is not the one on the wire. This is aliasing, and it is the reason a sampling rate is not a quality setting you can lower for speed.</p><p>The practical rule is that the sample rate must be comfortably more than twice the highest frequency you care about. If you are interested in the shape of a 4 Hz wave, 32 Hz gives you eight points a cycle and leaves room to characterise it; 8 Hz gives you the minimum and no margin at all.</p><pre><code>Aliasing example:
+  true signal   4 Hz
+  sample rate   6 Hz
+  recorded as   2 Hz
+
+The record looks like a clean, slower sine.
+It is not the signal that is there.</code></pre></section><section><h2>Quantisation error is bounded by half a step</h2><p>Converting a continuous voltage into a number rounds to the nearest step. The worst case is half a step either side of the true value, so the error can never exceed half the step size however bad the signal gets.</p><p>That bound is the reason to use more bits. With a 12-bit converter over a 3.3 volt range the step is about 0.8 millivolts and the error is at most 0.4 millivolts. Going to 16 bits halves the step twice over and drops the worst-case error to about 25 microvolts. The cost is sixteen times as many values and a longer conversion, so the number of bits is a choice about how much of the signal you need.</p><pre><code>range 3.3 V, 12 bits
+  steps      2^12 = 4096
+  step       3.3 / 4096 = 0.806 mV
+  max error  half a step = 0.403 mV
+
+16 bits: step 0.050 mV, max error 0.025 mV</code></pre></section><section><h2>Nyquist is a floor, and the choice of rate decides what you see</h2><p>To reconstruct a signal you have to sample it at least twice as often as the highest frequency you care about. That is the Nyquist rate, and it is a floor, not a target. Sampling at exactly twice the frequency of a sine gives you samples that can land on the zero crossings every time, and the signal you reconstruct is a straight line.</p><p>In practice the rate is set with margin — twice the highest frequency you want, or more — because a real signal is never band-limited and the filter that removes everything above the cutoff needs room to roll off. The gap between the Nyquist rate and the rate you actually use is the room the anti-aliasing filter needs.</p><pre><code>highest frequency of interest  10 kHz
+
+Nyquist floor                20 kSa/s
+anti-alias filter needs room -&gt; use 50 kSa/s
+
+The band from 20 to 25 kHz is what the filter
+uses to roll off before the sampling folds it.</code></pre></section><section><h2>A two-wire link needs a way back</h2><p>A sensor that sends a reading over one wire has no way to tell the far end what it received. The far end cannot correct a corrupted sample, cannot acknowledge a good one, and cannot tell the sensor to slow down. The wire is unidirectional and the protocol has to work around that.</p><p>The usual workaround is to make the return path part of the signal: the sensor drives the line high, measures how much current the far end draws to pull it low, and reads the far end's bit out of the voltage that results. One wire, two directions. It is the same trick a 1-Wire device uses, and it is why the pull-up resistor is part of the circuit rather than an optional extra.</p><pre><code>1-Wire timing, microseconds
+  slot 0        1 to 60   (line released low)
+  slot 1        60 to 120 (line pulled low)
+
+The master pulls the line low, releases it, and
+measures how long it stays low. A short low means
+one, a long low means zero. The same wire carries
+the answer back to the device.</code></pre></section><section><h2>Check your understanding</h2><p>Convert a sample to binary and name its least significant bit, explain why the rightmost bit has weight one, and calculate the samples per cycle for a given rate and frequency. Say why two samples per cycle is the bare minimum and what aliasing is.</p></section><section><h2>Practice</h2><ul><li><a href="../../systems.html?exercise=signals-lsb">Read the least significant bit</a></li><li><a href="../../systems.html?exercise=signals-sampling">Measure samples per cycle</a></li><li><a href="../../systems.html?exercise=signals-quantise">Bound the quantisation error</a></li><li><a href="../../systems.html?exercise=signals-nyquist">Set the sampling rate above the floor</a></li></ul></section><nav aria-label="Chapter navigation"><a href="electronics.html">Previous chapter</a><a href="model-evaluation.html">Next chapter</a></nav></main></body></html>

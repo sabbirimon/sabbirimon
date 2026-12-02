@@ -442,7 +442,7 @@ function syllabusHtml() {
         </p>
         <details class="course-study-case"><summary>Study guide · ${escape(topic)}</summary><p>${escape(theory)}</p><p><strong>Worked example.</strong> ${escape(example)}</p><p><strong>Check your understanding.</strong> ${escape(question)}</p></details>
         <p class="syllabus-course-name">${escape(course.courseName)}</p>
-        <p><a class="syllabus-start" href="${course.url.replace(origin, '')}">Start the ${escape(course.title)} →</a></p>
+        <p><a class="syllabus-start" href="learn/${course.id}/">Start the ${escape(course.title)} →</a></p>
       </header>
 
       <div class="syllabus-columns">

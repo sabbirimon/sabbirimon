@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PHP · Files · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">PHP Lab</a></p><h1>PHP · Files</h1><p>Read and write files, and handle an upload.</p><section><h2>Reading a file</h2><p>`file_get_contents` reads a whole file into a string and `fopen` opens a handle for the bigger ones. The `file` function reads a file into an array of lines, which is the quickest way to work through a file line by line.</p><pre><code>$text = file_get_contents(&quot;notes.txt&quot;);
+$lines = file(&quot;notes.txt&quot;, FILE_IGNORE_NEW_LINES);
+
+$handle = fopen(&quot;big.log&quot;, &quot;r&quot;);
+while (($line = fgets($handle)) !== false) {
+    echo $line;
+}
+fclose($handle);</code></pre></section><section><h2>Writing a file</h2><p>`file_put_contents` writes a whole string in one call. `fopen` with a mode of &quot;w&quot; creates or truncates the file, &quot;a&quot; appends to it and &quot;x&quot; creates it and fails if it already exists. Writing with &quot;w&quot; overwrites everything, which is the mistake worth guarding against.</p><pre><code>file_put_contents(&quot;notes.txt&quot;, &quot;Hello\n&quot;);
+file_put_contents(&quot;notes.txt&quot;, &quot;More\n&quot;, FILE_APPEND);
+
+$handle = fopen(&quot;log.txt&quot;, &quot;a&quot;);
+fwrite($handle, &quot;2026-01-01 request\n&quot;);
+fclose($handle);
+
+// &quot;x&quot; fails if the file exists — safe for a one-time write
+if (file_put_contents(&quot;once.txt&quot;, &quot;data&quot;, LOCK_EX) === false) { ... }</code></pre></section><section><h2>The paths and the directory functions</h2><p>The magic constants `__DIR__` and `__FILE__` give the directory and the full path of the current file, which is how you build a path that does not depend on where the script was called from. The directory functions list, create, move and delete.</p><pre><code>__DIR__      the directory of this file
+__FILE__     the full path of this file
+
+$path = __DIR__ . &quot;/data/notes.txt&quot;;
+
+is_dir(&quot;uploads&quot;);      mkdir(&quot;uploads&quot;, 0755);
+scandir(&quot;uploads&quot;);
+rename(&quot;a.txt&quot;, &quot;b.txt&quot;);
+unlink(&quot;a.txt&quot;);
+rmdir(&quot;empty-dir&quot;);</code></pre></section><section><h2>The upload</h2><p>A file arrives in `$_FILES` as an array with the name, the type, the temporary path, the size and the error code. You must move it out of the temporary location with `move_uploaded_file`, and you must check the size and the type before you do. Never trust the type the browser sent.</p><pre><code>$file = $_FILES[&quot;avatar&quot;];
+
+if ($file[&quot;error&quot;] !== UPLOAD_ERR_OK) { die(&quot;upload failed&quot;); }
+if ($file[&quot;size&quot;] &gt; 2 * 1024 * 1024) { die(&quot;too big&quot;); }
+
+$info = pathinfo($file[&quot;name&quot;]);
+$ext = strtolower($info[&quot;extension&quot;]);
+if (!in_array($ext, [&quot;jpg&quot;, &quot;png&quot;, &quot;webp&quot;])) { die(&quot;bad type&quot;); }
+
+$name = bin2hex(random_bytes(8)) . &quot;.&quot; . $ext;
+move_uploaded_file($file[&quot;tmp_name&quot;], __DIR__ . &quot;/uploads/&quot; . $name);</code></pre></section><section><h2>Checking the type for real</h2><p>The type in `$_FILES` is sent by the browser and can be anything. `finfo` reads the file itself and reports the real type from its contents, and `getimagesize` gives the dimensions of an image. The name of the uploaded file is also not safe: it is written by the client and can contain a path.</p><pre><code>$finfo = new finfo(FILEINFO_MIME_TYPE);
+$realType = $finfo-&gt;file($_FILES[&quot;avatar&quot;][&quot;tmp_name&quot;]);
+
+if (!in_array($realType, [&quot;image/jpeg&quot;, &quot;image/png&quot;, &quot;image/webp&quot;])) {
+    die(&quot;not an allowed image&quot;);
+}
+
+[$width, $height] = getimagesize($_FILES[&quot;avatar&quot;][&quot;tmp_name&quot;]);</code></pre></section><section><h2>The locks and the atomic write</h2><p>Two processes writing the same file at the same time can interleave their writes and produce a half-written file. `flock` takes a lock for the duration, and writing to a temporary file and renaming it over the original makes the change atomic: a reader sees either the old file or the new one.</p><pre><code>$handle = fopen(&quot;config.json&quot;, &quot;c+&quot;);
+flock($handle, LOCK_EX);
+$content = stream_get_contents($handle);
+// ... change it ...
+ftruncate($handle, 0);
+rewind($handle);
+fwrite($handle, $newContent);
+flock($handle, LOCK_UN);
+fclose($handle);
+
+// atomic replace
+file_put_contents(&quot;config.json.tmp&quot;, $newContent);
+rename(&quot;config.json.tmp&quot;, &quot;config.json&quot;);</code></pre></section><section><h2>Check your understanding</h2><p>Write the file handling for an upload that checks the real file type and a generated name, and say why `move_uploaded_file` is used instead of `rename`.</p></section><section><h2>Practice</h2><ul><li><a href="../../php.html?exercise=php-24-file-handling">File handling</a></li><li><a href="../../php.html?exercise=php-25-file-write">File writes</a></li><li><a href="../../php.html?exercise=php-26-file-upload">File uploaded</a></li><li><a href="../../php.html?exercise=php-29-include">PHP Includes</a></li></ul></section><nav aria-label="Chapter navigation"><a href="php-sessions-and-cookies.html">Previous chapter</a><a href="php-json-and-dates.html">Next chapter</a></nav></main></body></html>

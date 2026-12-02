@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mobile · Swift concurrency · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Mobile Lab</a></p><h1>Mobile · Swift concurrency</h1><p>Do the slow work without freezing the screen, and keep the data safe.</p><section><h2>The main actor and the main thread</h2><p>Everything the user sees happens on the main thread, and a long task there freezes the screen. Swift concurrency lets the slow work happen elsewhere. The rule the compiler enforces is that anything touching the interface has to be on the main actor, so the fix for a frozen screen is usually to mark the method that does the slow work as `async` and to let the framework hop back.</p><pre><code>import SwiftUI
+
+struct Loader: View {
+    @State private var text = &quot;Loading…&quot;
+
+    var body: some View {
+        Text(text)
+            .task {                 // runs when the view appears
+                text = await fetch()
+            }
+    }
+}</code></pre></section><section><h2>async, await and a task</h2><p>`async` marks a function that can wait, and `await` marks the place where it does. A call to a network function is usually async because the answer is not known yet. A `Task` starts the work and can be cancelled, which is what `.task` and `.task(id:)` in SwiftUI use.</p><pre><code>func load() async throws -&gt; Data {
+    let (data, _) = try await URLSession.shared.data(from: url)
+    return data
+}
+
+// Start it and do not wait
+Task {
+    let result = try? await load()
+}
+
+// Wait for it
+let result = try await load()</code></pre></section><section><h2>Actors and the data they protect</h2><p>An actor is a reference type that only one piece of code may touch at a time, so the data inside it cannot be read while it is being changed. Accessing it from outside is always an `await`, because you have to wait until the actor is free. That is how a shared cache or a counter is written without a lock.</p><pre><code>actor Counter {
+    private var value = 0
+
+    func increment() {
+        value += 1
+    }
+
+    func current() -&gt; Int {
+        value
+    }
+}
+
+let counter = Counter()
+await counter.increment()
+let n = await counter.current()</code></pre></section><section><h2>async let and the task group</h2><p>When two slow things are independent, waiting for them one after the other is wasted time. `async let` starts both at once. A task group is the general form: it runs child tasks concurrently and collects their results, and if one throws, the group cancels the others.</p><pre><code>// Two independent calls at the same time
+async let user = fetchUser()
+async let posts = fetchPosts()
+
+let (u, p) = await (user, posts)
+
+// The general form
+await withTaskGroup(of: String.self) { group in
+    for url in urls {
+        group.addTask { await fetch(url) }
+    }
+    for await result in group {
+        print(result)
+    }
+}</code></pre></section><section><h2>Cancellation and timeouts</h2><p>A task that is no longer needed should stop, and that is what cancellation is for. The task itself is not killed: it checks whether it was cancelled and returns. A timeout is a task group where one child throws after a delay and the others are cancelled with it.</p><pre><code>func work() async throws -&gt; Data {
+    try Task.checkCancellation()
+    let data = try await fetch()
+    try Task.checkCancellation()
+    return data
+}
+
+// A timeout
+try await withThrowingTaskGroup(of: Data.self) { group in
+    group.addTask { try await work() }
+    group.addTask {
+        try await Task.sleep(for: .seconds(5))
+        throw TimeoutError()
+    }
+    return try await group.next()!
+}</code></pre></section><section><h2>The URLSession and the network</h2><p>A real request goes out through `URLSession`, which is async by nature. The response gives you the data, the response itself and an error, and the status code has to be checked by hand because the session does not throw for a 404. A JSON response is decoded with `JSONDecoder`, and the model has to match the JSON exactly.</p><pre><code>struct Note: Decodable {
+    let id: Int
+    let title: String
+}
+
+func fetchNotes() async throws -&gt; [Note] {
+    let (data, response) = try await URLSession.shared.data(from: url)
+    guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+        throw URLError(.badServerResponse)
+    }
+    return try JSONDecoder().decode([Note].self, from: data)
+}</code></pre></section><section><h2>Check your understanding</h2><p>Write an async function that loads a list of items over the network, and an actor that counts how many times it was called.</p></section><section><h2>Practice</h2><ul><li><a href="../../mobile.html?exercise=mobile-37-swift-async-await">Load a list over the network with async and await</a></li><li><a href="../../mobile.html?exercise=mobile-38-swift-actor">Guard shared state with an actor</a></li><li><a href="../../mobile.html?exercise=mobile-39-swift-task-group">Run two slow calls at the same time</a></li></ul></section><nav aria-label="Chapter navigation"><a href="mobile-swift-basics.html">Previous chapter</a><a href="mobile-swiftui.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Custom · Group01 · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Custom · Group01</h1><p>The first group of free-form exercises.</p><section><h2>A group, not a chapter</h2><p>These exercises came in as a group, so they share a set-up. Read the whole group before you start, because the state one exercise leaves behind is usually what the next one builds on.</p><pre><code># set the scene once, then work through the group</code></pre></section><section><h2>Work in order</h2><p>A group is normally a sequence: set something up, change it, break it, put it back. Running them out of order is the reason a later exercise in a group looks impossible.</p><pre><code>set up  -&gt;  change  -&gt;  observe  -&gt;  repair</code></pre></section><section><h2>Keep a scratch pad</h2><p>Because the exercises build on each other, it helps to keep the commands that worked and the output they produced. When the fourth exercise fails, the third one is usually the reason.</p><pre><code># scratch.md
+1. docker compose up -d      -&gt; 2 containers up
+2. break the env var          -&gt; service returned 500
+3. set it back                -&gt; service returned 200</code></pre></section><section><h2>Restore before you move on</h2><p>Finish each exercise by putting the environment back the way the next one expects it. A group where the third exercise leaves a broken network is a group where the fourth exercise fails for the wrong reason.</p><pre><code>docker compose down
+docker compose up -d
+docker compose ps   # all healthy before the next exercise</code></pre></section><section><h2>Read the group as one story</h2><p>The point of a group is that the exercises share one subject. Notice what the group is about as a whole, because that is what the group is testing and it is what you should be able to explain afterwards.</p><pre><code>group 01: configuration and secrets
+  ex 1  where config comes from
+  ex 2  how a secret is passed in
+  ex 3  what happens when it is missing</code></pre></section><section><h2>Read the whole group first</h2><p>A group of exercises shares one subject and one setup. Reading all of them before you start tells you what is being tested, which usually turns a sequence of unrelated-feeling tasks into one story with a point.</p><pre><code>read all of them first
+note: what does the group have in common?
+note: what does the last exercise leave behind?
+note: what would you be able to explain afterwards?</code></pre></section><section><h2>The shape of a group</h2><p>Most groups follow the same shape: build it, change one thing, observe what happened, break it, repair it. The middle three are where the learning is, and the last two are where the skill is.</p><pre><code>1  build the working thing
+2  change one variable
+3  observe the effect
+4  break it deliberately
+5  repair it and explain why</code></pre></section><section><h2>One variable at a time</h2><p>The reason a group breaks things one at a time is that a failure with two changes in it tells you nothing. Change one thing, observe, write down what happened, then change the next.</p><pre><code>change ONE thing
+observe
+write it down
+then change the next
+
+# two changes at once gives you a result you cannot explain</code></pre></section><section><h2>Write down what you expected</h2><p>Predicting the result before you run it is what turns an exercise into a test. If the outcome is different from what you expected, that difference is the thing to understand — and it is the thing you will remember later.</p><pre><code>expected: the service returns 200 with the new value
+actual:   the service returns 500
+why:     the new value has a type the parser rejects</code></pre></section><section><h2>The scratch pad</h2><p>Because the exercises build on each other, keep the commands that worked and the output they produced. When the fourth exercise fails, the third one is usually the reason, and the scratch pad is where that reason is.</p><pre><code># scratch.md
+1. docker compose up -d      -&gt; 2 containers up
+2. break the env var          -&gt; service returned 500
+3. set it back                -&gt; service returned 200
+4. change the port            -&gt; service not reachable
+   because the published port was still the old one</code></pre></section><section><h2>Restore between exercises</h2><p>Finish each exercise by putting the environment back the way the next one expects it. A group where the third exercise leaves a broken network is a group where the fourth exercise fails for the wrong reason.</p><pre><code>docker compose down
+docker compose up -d
+docker compose ps   # all healthy before the next exercise</code></pre></section><section><h2>Capture the state</h2><p>Before you break something, write down what it looked like when it worked: the manifest, the environment, the output. The working state is the reference you compare the broken one against.</p><pre><code>kubectl get deployment notes -o yaml &gt; notes-working.yaml
+docker compose config &gt; compose-working.yaml
+curl -s localhost:8080/health &gt; health-ok.txt</code></pre></section><section><h2>Read the error properly</h2><p>The error message is the answer to the exercise. The full stack trace, not the first line of it, and not a summary of it. Most of the time the exception names the file and the line that caused it.</p><pre><code># read the whole thing
+Traceback (most recent call last):
+  File &quot;/app/notes/config.py&quot;, line 42, in load
+    value = int(os.environ[&quot;NOTES_PORT&quot;])
+KeyError: &quot;NOTES_PORT&quot;</code></pre></section><section><h2>Explain it afterwards</h2><p>The last step of each exercise is saying what was happening and why. If you cannot explain it without looking at the output, the exercise is not finished — that is the test of whether it taught you anything.</p><pre><code>explain:
+  what the exercise set up
+  what the change did
+  what the symptom was
+  why that symptom followed from the change</code></pre></section><section><h2>Clean up at the end</h2><p>A group leaves things behind: containers, volumes, namespaces, files. Clean them up at the end rather than the start of the next session, because a leftover container with the same name is a confusing failure.</p><pre><code>docker compose down -v
+kubectl delete namespace practice
+rm -rf ./scratch &amp;&amp; git status</code></pre></section><section><h2>Check your understanding</h2><p>Work through the group in order and leave the environment in a working state.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=pukucli-006-mastering-slash-commands-session-workflo">Mastering slash commands session workflow</a></li><li><a href="../../devops.html?exercise=pukucli-007-context-window-management-in-puku-cli">Context window management in puku CLI</a></li><li><a href="../../devops.html?exercise=pukucli-008-mastering-persistent-context-in-puku-cli">Mastering persistent context in puku CLI</a></li><li><a href="../../devops.html?exercise=pukucli-009-working-with-puku-cli-skills">Working with puku CLI skills</a></li><li><a href="../../devops.html?exercise=pukucli-010-working-with-puku-cli-subagents">Working with puku CLI subagents</a></li><li><a href="../../devops.html?exercise=pukucli-011-working-with-mcp-servers-in-puku-cli">Working with mcp servers in puku CLI</a></li><li><a href="../../devops.html?exercise=puku-001-core-usage-and-session-fundamentals">Core usage and session fundamentals with Puku CLI</a></li><li><a href="../../devops.html?exercise=puku-002-session-control-and-context-management">Session control and context management with Puku CLI</a></li><li><a href="../../devops.html?exercise=instruction-001-the-vscode-and-puku-editor-guide">The VS Code and Puku editor guide</a></li><li><a href="../../devops.html?exercise=instruction-002-the-imon-user-manual">The IMON user manual</a></li></ul></section><nav aria-label="Chapter navigation"><a href="custom.html">Previous chapter</a><a href="kubernetes-old-labs-57d3daa3.html">Next chapter</a></nav></main></body></html>

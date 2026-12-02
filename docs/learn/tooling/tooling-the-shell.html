@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tooling · The shell · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Tooling Lab</a></p><h1>Tooling · The shell</h1><p>Move around a machine from the command line with confidence.</p><section><h2>Globs match names</h2><p>A glob is a pattern the shell expands before the command sees it. `*` matches any run of characters and `?` matches exactly one, and the expansion happens before the command runs, so the command receives many files where you typed one.</p><pre><code>ls *.txt            every file ending in .txt
+ls report-?.md      report-a.md, report-b.md
+ls data/*.csv       every .csv inside data
+ls [abc]*.log      a.log, b.log, c.log</code></pre></section><section><h2>Brace expansion and ranges</h2><p>Braces expand before globs do and can build a list. A range of letters or numbers is written with two dots, and it is how you generate a set of names in one command.</p><pre><code>ls {a,b,c}.txt        a.txt b.txt c.txt
+ls file{1..5}.log     file1.log ... file5.log
+mkdir -p src/{app,lib,test}   three folders at once
+cp notes.txt{,.bak}   notes.txt and notes.txt.bak</code></pre></section><section><h2>The history</h2><p>The shell keeps what you have typed. The up arrow walks back through it, and a search on the history lets you find an old command without remembering it exactly.</p><pre><code>history             everything you have run
+history | grep git
+
+Ctrl+R    search the history
+!!        run the last command again
+!$       the last argument of the last command</code></pre></section><section><h2>Aliases and functions</h2><p>An alias is a shortcut the shell expands before running anything. A function is a small script that can take arguments, which is what you want when the shortcut needs to know something.</p><pre><code>alias ll=&quot;ls -la&quot;
+alias gs=&quot;git status&quot;
+
+# in ~/.bashrc, so it survives a new shell
+ll() { ls -la &quot;$@&quot;; }
+
+unalias ll</code></pre></section><section><h2>Environment variables</h2><p>A variable set without `export` is only a shell variable; with `export` it is put into the environment and every command it runs can see it. `env` lists them all.</p><pre><code>export EDITOR=vim
+export API_KEY=secret-value
+
+env | grep API
+
+echo &quot;$EDITOR&quot;          always quote the expansion</code></pre></section><section><h2>Pipes and redirection</h2><p>A pipe sends the output of one command into the input of the next. The greater-than sign writes a command's output to a file, and the two greater-than signs append to it instead of replacing it.</p><pre><code>cat notes.txt | grep -c java      count the matches
+ls -la &gt; listing.txt                 write to a file
+ls -la &gt;&gt; listing.txt                append to it
+sort names.txt | uniq -c | sort -rn     the usual three</code></pre></section><section><h2>Check your understanding</h2><p>Match every .json file in a folder with a glob, recall an earlier command from the history and pipe one command into another.</p></section><section><h2>Practice</h2><ul><li><a href="../../tooling.html?exercise=tooling-14-shell-glob">Match names with a glob</a></li><li><a href="../../tooling.html?exercise=tooling-15-shell-brace">Expand a range</a></li><li><a href="../../tooling.html?exercise=tooling-16-shell-history">Recall the earlier commands</a></li><li><a href="../../tooling.html?exercise=tooling-17-shell-alias">Make an alias</a></li><li><a href="../../tooling.html?exercise=tooling-18-shell-env">Read the environment</a></li><li><a href="../../tooling.html?exercise=tooling-19-shell-quoting">Quote the spaces</a></li></ul></section><nav aria-label="Chapter navigation"><a href="tooling-version-control.html">Next chapter</a></nav></main></body></html>

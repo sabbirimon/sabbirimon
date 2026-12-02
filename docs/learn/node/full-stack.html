@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Full stack · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Node.js Lab</a></p><h1>Full stack</h1><p>Put the front end and the back end together and ship the result.</p><section><h2>The shape of the application</h2><p>A full stack application is a front end that talks to a back end over HTTP, and both are usually in their own container. The front end is built into static files and served by nginx or a CDN, the back end runs the API, and they are joined by a URL that is set at build time or at run time.</p><pre><code># the front end calls the API through the environment:
+const API = import.meta.env.VITE_API_URL;
+
+const res = await fetch(`${API}/api/tracks`);
+const tracks = await res.json();
+
+# the backend serves the API and the CORS header:
+const res = await fetch(&quot;http://localhost:3000/api/tracks&quot;, {
+  headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+});</code></pre></section><section><h2>The Dockerfile</h2><p>The Dockerfile has one job: reproduce the build exactly. The build stage installs the dependencies and builds the code, and the runtime stage copies only what is needed. Copying the lock file before the source means the dependency install is cached and only re-runs when the dependencies actually change.</p><pre><code>FROM node:22-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM nginx:alpine
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+EXPOSE 80</code></pre></section><section><h2>The compose file</h2><p>Compose describes the whole application: the front end, the API and the database, with the environment each one needs and the order they start in. The service names become the hostnames, so the API reaches the database at `db:5432` inside the network and the front end reaches the API at `api:3000`.</p><pre><code>services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_PASSWORD: secret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgres://postgres:secret@db:5432/shop
+    depends_on:
+      - db
+
+  web:
+    build: ./web
+    environment:
+      VITE_API_URL: http://localhost:3000
+    ports:
+      - &quot;8080:80&quot;
+
+volumes:
+  pgdata:</code></pre></section><section><h2>The Makefile</h2><p>A Makefile names the commands so that everyone runs the same one. The targets are usually the build, the test, the run and the deploy, and the variable at the top is where the configuration lives. It saves a lot of typing and, more importantly, saves a lot of mistakes.</p><pre><code>.PHONY: build run test lint deploy
+
+IMAGE := imon/fullstack
+TAG   := latest
+
+build:
+	docker build -t $(IMAGE):$(TAG) .
+
+run:
+	docker compose up --build
+
+test:
+	docker compose run --rm api npm test
+
+deploy:
+	docker buildx build --platform linux/amd64 -t $(IMAGE):$(TAG) --push .</code></pre></section><section><h2>The registry and the cluster</h2><p>A registry is where the images are stored so they can be pulled by a server. A container registry service holds them, and a cluster scheduler puts the pods on the nodes. The image is tagged with the commit hash so a running pod can always be traced back to the exact code that built it.</p><pre><code># tag the image with the commit and push it:
+docker tag $IMAGE:$SHA $REGISTRY/$IMAGE:$SHA
+docker push $REGISTRY/$IMAGE:$SHA
+
+# the deployment names that image:
+apiVersion: apps/v1
+kind: Deployment
+spec:
+  replicas: 3
+  template:
+    spec:
+      containers:
+        - name: api
+          image: registry.example.com/imon/api:4f8a91c
+          ports:
+            - containerPort: 3000</code></pre></section><section><h2>The production concerns</h2><p>A full stack application in production needs the environment outside the image: the secrets, the logs, the health checks and the scaling. The secrets come from a secret manager and are read at run time, the logs go to a collector, the health endpoint tells the platform whether the pod is alive, and the replicas are scaled on the CPU.</p><pre><code>env:
+  - name: DATABASE_URL
+    valueFrom:
+      secretKeyRef:
+        name: imon-secrets
+        key: database-url
+
+livenessProbe:
+  httpGet:
+    path: /healthz
+    port: 3000
+  initialDelaySeconds: 5
+
+resources:
+  requests: { cpu: &quot;100m&quot;, memory: &quot;128Mi&quot; }
+  limits:   { cpu: &quot;500m&quot;, memory: &quot;512Mi&quot; }</code></pre></section><section><h2>Check your understanding</h2><p>Write a Dockerfile and a compose file for a front end, an API and a database, and say where the secrets and the configuration come from in production.</p></section><section><h2>Practice</h2><ul><li><a href="../../node.html?exercise=fullstack-001-running-a-fullstack-app-using-docker-com">Running a fullstack app using Docker compose</a></li><li><a href="../../node.html?exercise=fullstack-002-deploy-a-full-stack-app-on-amazon-eks">Deploy a full stack app on amazon EKS</a></li><li><a href="../../node.html?exercise=fullstack-003-deploy-react-nodejs-app-in-ecr-and-run-a">Deploy React Node.js app in ecr and run a</a></li><li><a href="../../node.html?exercise=fullstack-004-dockerize-react-node-js-app-with-makefil">Dockerize React Node JavaScript app with makefile</a></li><li><a href="../../node.html?exercise=fullstack-005-dockerize-a-basic-full-stack-application">Dockerize a basic full stack application</a></li><li><a href="../../node.html?exercise=strapi-001-setting-up-and-creating-a-collection-typ">Setting up and creating a collection typ</a></li></ul></section><nav aria-label="Chapter navigation"><a href="algorithms.html">Previous chapter</a><a href="go.html">Next chapter</a></nav></main></body></html>

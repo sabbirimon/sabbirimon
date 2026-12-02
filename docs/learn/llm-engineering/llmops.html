@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LLMOps · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">LLM Engineering Lab</a></p><h1>LLMOps</h1><p>Watch, version and evaluate an application built on a language model.</p><section><h2>A language model app is not deterministic</h2><p>The same prompt can give a different answer, so you cannot test the output against a fixed value. The output has to be judged, and that judging is a set of scores rather than a pass or a fail.</p><pre><code>a unit test says: the output must be exactly &quot;42&quot;
+an evaluation says: the output must be accurate, complete
+               and on tone, judged on a scale</code></pre></section><section><h2>Tracing</h2><p>A trace records the whole call: the prompt, the model, the answer, the cost and the latency. It is the only way to find out why a particular answer came out badly, and it is the backbone of every other part of LLMOps.</p><pre><code>a trace holds:
+  the input
+  the model and its settings
+  the output
+  the tokens used and the cost
+  the latency
+  the tools that were called</code></pre></section><section><h2>Prompt management</h2><p>A prompt is part of the code, so it belongs in version control with the tests beside it. A prompt registry holds the versions, the environment they were tested in and the score each one got.</p><pre><code>a prompt version holds:
+  the text
+  the model and its settings
+  the dataset it was tested on
+  the score it got
+  who changed it and when</code></pre></section><section><h2>The three kinds of evaluation</h2><p>Exact match is for a single right answer. Heuristic evaluation uses rules and regular expressions and is cheap. Model-as-judge asks a language model to score the answer against a rubric, which is the one that catches quality.</p><pre><code>exact match     &quot;the capital is Paris&quot; -&gt; exactly right
+heuristic       contains a number, is under a length
+model as judge   score 1-5 against a rubric</code></pre></section><section><h2>Experiments</h2><p>An experiment runs a prompt over a dataset and records the scores, so two versions can be compared on the same data. Running the same experiment twice must give the same result, or nothing can be concluded from it.</p><pre><code>dataset: 200 questions with their expected answers
+
+run prompt_v3 against the dataset
+run prompt_v4 against the same dataset
+compare the two scores</code></pre></section><section><h2>What a trace is for</h2><p>A trace is the record you go back to when a user says the answer was wrong. It holds every input and output in order, so you can see the turn where it went wrong rather than guessing at the final message.</p><pre><code>trace
+  span 1  the retrieval        120ms   3 chunks
+  span 2  the model call      2400ms   1500 in / 300 out
+  span 3  the tool call        800ms   weather api
+
+the span where the answer went wrong is usually the first one</code></pre></section><section><h2>Versioning a prompt</h2><p>A prompt version is a frozen copy with a number, so a running application can be traced back to the exact text that produced an answer. Editing the prompt in place and losing the old copy means no incident can ever be explained.</p><pre><code>prompt_v3  &quot;Classify the ticket as one of: low, medium, high.&quot;
+prompt_v4  &quot;Classify the ticket. If no symptom is named, say unclear.&quot;
+
+the deployed app records the version id on every call</code></pre></section><section><h2>Offline evaluation</h2><p>Offline evaluation runs the prompt over a fixed dataset you know the answers to. It is slow and it is repeatable, which is exactly what makes it the one you put in the pipeline before a release.</p><pre><code>dataset = load(&quot;tickets-v1&quot;)   # 200 labelled rows
+
+scores = evaluate(prompt=&quot;prompt_v4&quot;, model=&quot;claude-sonnet-4-5&quot;, dataset=dataset)
+print(scores.accuracy, scores.cost_per_call)</code></pre></section><section><h2>Online evaluation</h2><p>Online evaluation watches the traffic that is actually arriving and samples it for review. It catches the question nobody thought to put in the dataset, and it is the only kind that sees the drift after a release.</p><pre><code>sample 1% of live requests
+send them to the judge with the rubric
+record the score against the prompt version</code></pre></section><section><h2>Human evaluation</h2><p>Some judgements a model cannot make: whether the answer is the right one for this customer, whether it would be safe to send. Human review is slow, so it is used to check the judge rather than to replace it.</p><pre><code>every week:
+  50 sampled answers
+  a human scores them 1-5
+  compare the human scores with the judge's
+  if they disagree, fix the rubric</code></pre></section><section><h2>The dataset</h2><p>The dataset is the thing the whole evaluation rests on, and it is where the real work is. It has to cover the common cases and the awkward ones, and it has to be versioned so a score means something six months later.</p><pre><code>rows:
+  question
+  expected answer or rubric
+  tags: [payment, failure, v2]
+
+the set is reviewed monthly and kept under version control</code></pre></section><section><h2>The judge model</h2><p>A model used to score another model is a judge, and the judge is only as good as its rubric. Give it the answer, the question and the criteria, and ask for a score with a reason, because the reason is what makes the score reviewable.</p><pre><code>rubric = &quot;Correct if the answer names the failing service. &quot;
+          &quot;Partial if it names the symptom only. Wrong otherwise.&quot;
+
+judge(prompt=question, answer=answer, rubric=rubric) -&gt; {&quot;score&quot;: 3, &quot;reason&quot;: &quot;...&quot;}</code></pre></section><section><h2>Regression testing a prompt</h2><p>A prompt change is a code change, so it needs the same guard: a suite of cases with a score that must not fall below a threshold. The suite runs on every change, the same way a unit test runs.</p><pre><code>def test_triage_prompt():
+    scores = evaluate(prompt=PROMPT, model=MODEL, dataset=load(&quot;tickets-v1&quot;))
+    assert scores.accuracy &gt;= 0.90, scores
+    assert scores.cost_per_call &lt;= 0.02, scores</code></pre></section><section><h2>Cost tracking</h2><p>Cost is a number you can watch like any other, and it changes when a prompt gets longer or a model gets bigger. Logging the tokens and the price per call per prompt version makes the bill explainable instead of surprising.</p><pre><code>per prompt version:
+  input tokens   1,400
+  output tokens    180
+  calls per day  12,000
+  cost per day   $38.40</code></pre></section><section><h2>Latency tracking</h2><p>A stream starts fast and finishes slow, and only the first number is what a user feels. Recording the time to the first token separately from the total is what tells you whether a change made the app feel slower.</p><pre><code>time to first token   380ms
+total time            2400ms
+tokens per second    45</code></pre></section><section><h2>The release path</h2><p>A prompt goes out the same way a model does: through the pipeline, against the evaluation, and behind a flag. The flag is what makes it safe, because it can be turned off without a deploy.</p><pre><code>ci      the evaluation suite passes
+staging the new version behind a flag at 5%
+canary  watch the score and the cost for a day
+full    raise the flag to 100%</code></pre></section><section><h2>Check your understanding</h2><p>Say why a language model output cannot be unit tested, name the three kinds of evaluation and describe what a trace holds.</p></section><section><h2>Practice</h2><ul><li><a href="../../llm-engineering.html?exercise=llmops-001-introduction-to-llm-observability-with-l">Introduction to LLM Observability with Langfuse</a></li><li><a href="../../llm-engineering.html?exercise=llmops-002-langfuse-prompt-management-and-cost-hand">Langfuse Prompt Management and Cost Handling</a></li><li><a href="../../llm-engineering.html?exercise=llmops-003-llm-evaluation-methods-with-langfuse">LLM evaluation methods with langfuse</a></li><li><a href="../../llm-engineering.html?exercise=llmops-004-langfuse-experiments-building-and-evalua">Langfuse Experiments: Building and Evaluating LLM Applications</a></li><li><a href="../../llm-engineering.html?exercise=llmops-005-introduction-to-rag-and-document-loaders">Introduction to RAG and document loaders</a></li><li><a href="../../llm-engineering.html?exercise=llmops-006-text-splitting">Text splitting</a></li><li><a href="../../llm-engineering.html?exercise=llmops-007-lab-3-vector-stores">Lab vector stores</a></li><li><a href="../../llm-engineering.html?exercise=llmops-008-retrieval-the-heart-of-a-rag-system">Retrieval the heart of a RAG system</a></li><li><a href="../../llm-engineering.html?exercise=llmops-009-building-a-simple-rag-pipeline">Building a simple RAG pipeline</a></li><li><a href="../../llm-engineering.html?exercise=llmops-010-semantic-chunking-advance-chunking-in-ra">Semantic chunking advance chunking in character</a></li><li><a href="../../llm-engineering.html?exercise=llmops-011-proposition-chunking-with-langchain">Proposition chunking with langchain</a></li><li><a href="../../llm-engineering.html?exercise=llmops-012-contextual-chunk-headers-with-langchain">Contextual Chunk Headers with LangChain</a></li><li><a href="../../llm-engineering.html?exercise=llmops-013-hierarchical-indices-for-rag-pipeline">Hierarchical indices for RAG pipeline</a></li><li><a href="../../llm-engineering.html?exercise=llmops-014-query-transformations-for-rag">Query transformations for RAG</a></li><li><a href="../../llm-engineering.html?exercise=llmops-015-hyde-hypothetical-document-embedding-rag">Hyde hypothetical document embedding RAG</a></li><li><a href="../../llm-engineering.html?exercise=llmops-016-reranking-in-rag">Reranking in RAG</a></li><li><a href="../../llm-engineering.html?exercise=llmops-017-graph-rag-a-knowledge-graph-on-top-of-yo">Graph RAG a knowledge graph on top of yo</a></li><li><a href="../../llm-engineering.html?exercise=llmops-018-corrective-rag-crag-a-self-grading-retri">Corrective RAG (CRAG): A Self-Grading Retriever</a></li><li><a href="../../llm-engineering.html?exercise=llmops-019-self-rag-self-reflective-rag-five-llm-as">Self RAG self reflective RAG five LLM as</a></li><li><a href="../../llm-engineering.html?exercise=llmops-020-rag-with-a-feedback-loop">RAG with a feedback loop</a></li><li><a href="../../llm-engineering.html?exercise=llmops-021-agentic-rag">Agentic RAG</a></li></ul></section><nav aria-label="Chapter navigation"><a href="claude.html">Next chapter</a></nav></main></body></html>

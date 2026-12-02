@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Containers · Docker Deep Dive · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Containers · Docker Deep Dive</h1><p>Go past the first run: networking, storage and debugging.</p><section><h2>How the network is wired</h2><p>A container is on a bridge network by default, and the host reaches it through that bridge. A user-defined network gives the containers on it their own DNS, so they can find each other by name.</p><pre><code>docker network create notes-net
+docker run --name api --network notes-net notes:latest
+docker run --name db --network notes-net postgres:16
+
+# now &quot;db&quot; resolves from inside &quot;api&quot;
+docker network inspect notes-net</code></pre></section><section><h2>Named volumes and bind mounts</h2><p>A named volume is managed by Docker and is the right answer for database data. A bind mount maps a path on the host into the container, which is the right answer for source code during development.</p><pre><code># a named volume, managed by docker
+docker volume create notes-data
+docker run -v notes-data:/var/lib/notes notes:latest
+
+# a bind mount, a path on the host
+docker run -v &quot;$PWD/src:/app/src&quot; notes:latest</code></pre></section><section><h2>Looking inside a container</h2><p>A running container has a shell, so you can go in and look. `exec` starts a second process inside a container that is already running, which is how you read a log or check a file without restarting anything.</p><pre><code>docker exec -it notes sh
+docker exec notes ls -la /app
+docker exec notes cat /var/log/app.log
+docker exec -u root notes apt-get update</code></pre></section><section><h2>The build context and .dockerignore</h2><p>The build context is everything sent to the daemon, and it is usually much bigger than the image needs. A `.dockerignore` file says what to leave out, and it makes the build faster and the image smaller.</p><pre><code># .dockerignore
+node_modules
+.git
+__pycache__
+*.log
+
+# what the context is
+docker build -t notes:latest .
+# the context is the current folder unless you name another one</code></pre></section><section><h2>Reading the image history</h2><p>Every layer in an image is recorded, and the history tells you what each one was and how big it was. It is how you find the layer that made the image twenty times too big.</p><pre><code>docker history notes:latest
+
+# the common mistake: copying everything, then deleting
+COPY . .
+RUN rm -rf /app/node_modules
+# better: never put it in
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev</code></pre></section><section><h2>Health checks and restart policy</h2><p>A health check is a command run inside the container to see whether it is actually working. A restart policy decides what happens when it stops: `unless-stopped` brings it back after a crash and after a reboot.</p><pre><code>docker run -d --restart unless-stopped \
+  --health-cmd &quot;curl -f http://localhost:8080/health || exit 1&quot; \
+  --health-interval 30s notes:latest
+
+docker ps        # the health column shows healthy or unhealthy</code></pre></section><section><h2>Filtering images</h2><p>A repository accumulates a lot of tags, and `docker images` lists all of them. The filter flag narrows the list by reference, by label, by dangling status or by size, and it saves scrolling through a hundred rows.</p><pre><code>docker images
+docker images --filter reference=&quot;notes:*&quot;
+docker images --filter dangling=true
+docker images --filter label=&quot;env=prod&quot;
+docker images --format &quot;{{.Repository}}:{{.Tag}}  {{.Size}}&quot;</code></pre></section><section><h2>Layers and how they are shared</h2><p>An image is a stack of layers, one per instruction in the Dockerfile. Layers are shared between images, so two images with the same base layer store it once. That is why the same base image appears in the layer table of many images.</p><pre><code>docker images --tree
+docker history notes:latest
+
+# the sizes are shared, the total is unique:
+#   &lt;missing&gt;   0B
+#   7d9f8c1a    84MB
+#   notes        12MB   &lt;- only this layer is new</code></pre></section><section><h2>Digests</h2><p>A digest is the hash of the image manifest, and it identifies the exact bytes that will be pulled. A tag can be moved; a digest cannot, so a deployment that pins a digest gets the same image every time.</p><pre><code>docker inspect --format=&quot;{{index .RepoDigests 0}}&quot; notes:latest
+#   notes@sha256:9f2b...
+
+docker pull notes@sha256:9f2b...
+docker tag notes:latest notes:1.4.0</code></pre></section><section><h2>Searching Docker Hub</h2><p>Docker Hub can be searched from the command line, which is how you find whether an image exists before writing a Dockerfile around it. The results carry a star count, an official marker and a description.</p><pre><code>docker search postgres
+#   NAME      DESCRIPTION        STARS   OFFICIAL
+#   postgres  Official image     16000   [OK]
+
+docker search --filter is-official=true redis</code></pre></section><section><h2>Pulling an image</h2><p>Pull fetches the layers the local machine does not have and skips the rest. The output is one line per layer, and a layer marked `Already exists` was already on disk.</p><pre><code>docker pull postgres:16
+docker pull --platform linux/arm64 postgres:16
+
+# remove it again to see the whole thing
+docker rmi postgres:16</code></pre></section><section><h2>Running nginx</h2><p>The nginx image is a common first one because it has no configuration to speak of and it serves something you can see. Publishing a port and then asking for the page is the whole loop.</p><pre><code>docker run -d --name web -p 8080:80 nginx:alpine
+curl -s http://localhost:8080 | head -3
+docker logs web
+docker stop web &amp;&amp; docker rm web</code></pre></section><section><h2>The lifecycle of a container</h2><p>A container is created, started, paused, stopped and removed. The names are worth knowing exactly, because &quot;stopped&quot; and &quot;removed&quot; mean very different things — a stopped container keeps its filesystem and its logs.</p><pre><code>docker create --name web nginx:alpine   # created
+docker start web                          # started
+docker pause web                          # paused, still running
+docker unpause web
+docker stop web                           # stopped, filesystem kept
+docker rm web                             # removed, filesystem gone</code></pre></section><section><h2>Stop and kill</h2><p>`stop` sends SIGTERM and gives the container ten seconds to shut down cleanly, then sends SIGKILL. `kill` sends the signal immediately. An application that needs longer than ten seconds gets a grace period.</p><pre><code>docker stop -t 30 web      # 30 seconds before SIGKILL
+docker kill -s SIGTERM web
+docker kill web              # SIGKILL
+
+# what the container was told:
+docker inspect --format=&quot;{{.Config.StopSignal}}&quot; web</code></pre></section><section><h2>Restart policies</h2><p>The restart policy decides what the daemon does when a container exits. `no` does nothing, `on-failure` restarts only on an error, `always` restarts on any exit, and `unless-stopped` also restarts it after a reboot.</p><pre><code>docker run -d --restart on-failure:5 notes:latest
+docker run -d --restart always notes:latest
+docker run -d --restart unless-stopped notes:latest
+
+docker inspect --format=&quot;{{.HostConfig.RestartPolicy.Name}}&quot; notes</code></pre></section><section><h2>A container that will not start</h2><p>When a container will not start, the logs are usually enough. If the log is empty, the container never reached its entrypoint, and the reason is in the inspect output or the events.</p><pre><code>docker ps -a
+#   STATUS      Exit 127
+
+docker logs web
+docker inspect --format=&quot;{{.State.Error}}&quot; web
+docker events --since 5m --until 1m</code></pre></section><section><h2>Containerizing an application</h2><p>A Dockerfile is a list of instructions, each one a layer. The order matters: copy the dependency manifest first so the install step is cached, and only then copy the source, so a code change does not reinstall everything.</p><pre><code>FROM node:22-alpine
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY . .
+EXPOSE 3000
+CMD [&quot;node&quot;, &quot;server.js&quot;]</code></pre></section><section><h2>Every Dockerfile instruction</h2><p>FROM picks the base, WORKDIR sets the working directory, COPY and ADD bring files in, RUN executes a command at build time, ENV sets an environment variable for the running container, EXPOSE documents a port, USER switches user, and CMD and ENTRYPOINT describe what to run.</p><pre><code>FROM python:3.12-slim
+WORKDIR /srv
+ENV PYTHONUNBUFFERED=1
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app/ ./app/
+USER appuser
+EXPOSE 8000
+CMD [&quot;python&quot;, &quot;-m&quot;, &quot;app&quot;]</code></pre></section><section><h2>CMD and ENTRYPOINT</h2><p>CMD is the default command, and the arguments given to `docker run` replace it entirely. ENTRYPOINT is the fixed part, and the arguments are appended to it. Together they make the image behave the same however it is started.</p><pre><code>ENTRYPOINT [&quot;python&quot;, &quot;-m&quot;, &quot;app&quot;]
+CMD [&quot;--port&quot;, &quot;8000&quot;]
+
+# docker run image --port 9000
+#   -&gt; python -m app --port 9000
+
+# CMD alone:
+CMD [&quot;node&quot;, &quot;server.js&quot;]
+#   docker run image --port 9000  -&gt;  node server.js
+#   (the arguments REPLACE the whole command)</code></pre></section><section><h2>Multi-stage builds</h2><p>The build happens in stages and only the last one is kept. The compiler and its toolchain stay in the earlier stage, so the image that ships has the runtime and nothing else.</p><pre><code>FROM golang:1.23 AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN go build -o /out/server ./cmd/server
+
+FROM gcr.io/distroless/static-debian12
+COPY --from=build /out/server /server
+ENTRYPOINT [&quot;/server&quot;]</code></pre></section><section><h2>Making the image small</h2><p>Size comes from what you copied and what you installed. A slim or alpine base helps, deleting the package cache helps, and using `--from=` to copy only the one binary out of a build stage helps most.</p><pre><code>FROM node:22-alpine
+RUN apk add --no-cache curl
+COPY --from=build /out/server /usr/local/bin/server
+
+# compare
+docker images --format &quot;{{.Repository}} {{.Size}}&quot;
+#   notes:alpine   156MB
+#   notes:distroless 12MB</code></pre></section><section><h2>The build context again</h2><p>The context is uploaded to the daemon before the build starts, and it includes everything in the folder unless `.dockerignore` says otherwise. Copying the context into the image is the same as copying the folder, so a stray `node_modules` lands in the image.</p><pre><code>docker build -t notes:latest .
+docker build -t notes:latest -f Dockerfile.prod .
+docker build -t notes:latest --no-cache .
+
+# what is in the context
+docker build -t notes:latest . &amp;&amp; docker history notes:latest</code></pre></section><section><h2>Docker Compose in depth</h2><p>A compose file is YAML with services, networks and volumes at the top level. Each service names an image or a build context, and the environment, ports, volumes and dependencies are settings on that service.</p><pre><code>services:
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgres://app@db:5432/notes
+    ports: [&quot;8080:8080&quot;]
+    depends_on:
+      db:
+        condition: service_healthy
+    deploy:
+      replicas: 2
+
+  db:
+    image: postgres:16
+    healthcheck:
+      test: [&quot;CMD&quot;, &quot;pg_isready&quot;]
+      interval: 5s</code></pre></section><section><h2>Compose networks and volumes</h2><p>Compose creates a network for the services automatically, and the service name is the hostname each service uses to reach the others. Named volumes declared in the file are created on first run and survive `down` unless you remove them.</p><pre><code>networks:
+  frontend:
+  backend:
+
+volumes:
+  db-data:
+
+services:
+  api:
+    networks: [frontend, backend]
+  web:
+    networks: [frontend]
+
+docker compose down -v    # removes the volumes too</code></pre></section><section><h2>A multi-container deployment</h2><p>A realistic deployment is a web server, an application and a database. The web server proxies to the application by service name, and the application reaches the database the same way. Nothing needs the host IP.</p><pre><code>services:
+  web:
+    image: nginx:alpine
+    ports: [&quot;80:80&quot;]
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgres://app@db:5432/notes
+
+  db:
+    image: postgres:16
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:</code></pre></section><section><h2>The container lifecycle commands</h2><p>The day-to-day commands are a small set: run, ps, logs, exec, stop, rm and images. Learning them as a set is enough to do most of the work, and the rest is reference.</p><pre><code>docker run -d --name web nginx:alpine
+docker ps
+docker logs -f web
+docker exec -it web sh
+docker stop web
+docker rm web
+docker images
+docker system df</code></pre></section><section><h2>Images, networks and volumes together</h2><p>The three things a container uses: an image to start from, a network to talk over, and a volume to write to. Listing all three is how you see what a container was actually given.</p><pre><code>docker inspect web --format=&quot;{{.Config.Image}}&quot;
+docker inspect web --format=&quot;{{range $k,$v := .NetworkSettings.Networks}}{{$k}} {{end}}&quot;
+docker inspect web --format=&quot;{{range .Mounts}}{{.Type}} {{.Name}}{{end}}&quot;
+
+docker network ls
+docker volume ls</code></pre></section><section><h2>Cleaning up</h2><p>Docker keeps everything: stopped containers, dangling images, unused networks and unused volumes. `system prune` removes the ones nothing refers to, and the volumes flag is separate because a volume holds data.</p><pre><code>docker system df
+docker container prune      # stopped containers
+docker image prune           # dangling images
+docker network prune
+docker volume prune          # unused volumes -- this deletes data
+docker system prune -a --volumes</code></pre></section><section><h2>Docker Compose commands</h2><p>The compose subcommands mirror the plain docker ones but operate on the whole file. `up` starts and builds, `down` stops and removes, and `pull` refreshes the images the file names.</p><pre><code>docker compose up -d --build
+docker compose ps
+docker compose logs -f api
+docker compose exec db psql -U postgres
+docker compose pull
+docker compose down
+docker compose config        # the resolved file, for checking</code></pre></section><section><h2>Resource limits</h2><p>A container can be given a share of the CPU and a hard cap on memory. The CPU limit is a fraction, the memory limit is in bytes, and going over the memory limit kills the container rather than swapping it.</p><pre><code>docker run -d --cpus=&quot;1.5&quot; --memory=&quot;512m&quot; --memory-swap=&quot;512m&quot; notes:latest
+
+docker stats        # live usage
+docker inspect --format=&quot;{{.HostConfig.Memory}}&quot; notes</code></pre></section><section><h2>Read-only and capabilities</h2><p>A container that only reads its filesystem is much harder to compromise, and dropping the Linux capabilities it does not need removes most of the ways an attacker could get out of it.</p><pre><code>docker run -d --read-only --tmpfs /tmp --cap-drop=ALL notes:latest
+
+docker inspect --format=&quot;{{.HostConfig.CapDrop}}&quot; notes
+#   [ALL]</code></pre></section><section><h2>Logging</h2><p>Everything a container writes to stdout and stderr is captured by the daemon and kept in a JSON file on the host. The driver decides where that goes, and `json-file` is the default with a size limit that is easy to forget.</p><pre><code>docker logs web
+docker logs --tail 100 web
+docker logs -f --since 10m web
+
+# the log driver and the size limit
+docker info | grep -i &quot;logging driver&quot;
+docker inspect --format=&quot;{{.HostConfig.LogConfig}}&quot; web</code></pre></section><section><h2>Resource usage at a glance</h2><p>`docker stats` shows the live CPU, memory, network and block usage of every running container. It is the quickest way to see which of several containers is the busy one.</p><pre><code>docker stats
+docker stats --no-stream   # one sample, for a script
+
+docker system df -v</code></pre></section><section><h2>Check your understanding</h2><p>Put two containers on a user-defined network and find one by name, inspect the image history, and say what a health check is for.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=dockerold-001-filtering-docker-images-with-filter-flag">List dangling images with a filter</a></li><li><a href="../../devops.html?exercise=dockerold-002-create-own-docker-image">Create own Docker image</a></li><li><a href="../../devops.html?exercise=dockerold-003-docker-image-layer-sharing-and-digests">Docker image layer sharing and digests</a></li><li><a href="../../devops.html?exercise=dockerold-004-searching-docker-hub-from-the-cli">Searching Docker hub from the CLI</a></li><li><a href="../../devops.html?exercise=dockerold-005-running-an-nginx-web-server-in-a-docker-">Running an Nginx web server in a Docker (Part 2)</a></li><li><a href="../../devops.html?exercise=dockerold-006-the-lifecycle-of-a-container">The lifecycle of a container</a></li><li><a href="../../devops.html?exercise=dockerold-007-differentiating-docker-stop-vs-kill">Differentiating Docker stop vs kill (Part 2)</a></li><li><a href="../../devops.html?exercise=dockerold-008-docker-container-restart-policies">Docker container restart policies (Part 2)</a></li><li><a href="../../devops.html?exercise=dockerold-009-docker-restarting-issues">Docker restarting issues</a></li><li><a href="../../devops.html?exercise=dockerold-010-containerize-a-single-container-app">Containerize a single container application</a></li><li><a href="../../devops.html?exercise=dockerold-011-multi-stage-builds-with-a-simple-node-js">Multi stage builds with a simple Node JavaScript</a></li><li><a href="../../devops.html?exercise=dockerold-012-introduction-to-docker-compose">Introduction to Docker compose</a></li><li><a href="../../devops.html?exercise=dockerold-013-deploy-the-multi-container-application-u">Deploy the multi container application u</a></li><li><a href="../../devops.html?exercise=docker-new-027-container-lifecycle-commands">The container lifecycle commands</a></li><li><a href="../../devops.html?exercise=docker-new-028-image-and-volume-commands">Images, networks and volumes</a></li><li><a href="../../devops.html?exercise=docker-new-029-dockerfile-instructions">The Dockerfile instructions that matter</a></li></ul></section><nav aria-label="Chapter navigation"><a href="containers-docker-in-action.html">Previous chapter</a><a href="ci-cd.html">Next chapter</a></nav></main></body></html>

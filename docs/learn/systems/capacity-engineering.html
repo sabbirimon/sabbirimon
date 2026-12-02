@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Capacity engineering · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Systems Lab</a></p><h1>Capacity engineering</h1><p>Find the peak a system reaches, size it for the loss of a zone, and read a tail percentile without being misled.</p><section><h2>Carry the backlog between seconds</h2><p>The mistake in burst sizing is to look only at the queue at the end. A burst is a spike, and the number that hurts is the highest the queue ever got, because that is when the user waited longest.</p><p>The rule is that arrivals enter before service in each second, the unfinished jobs carry forward, and unused capacity expires at the end of the second rather than banking up for later. With 3, 18, 20, 0 and 0 arrivals and four jobs per worker per second, three workers give a peak of 14 — and the final queue is zero, which is exactly the number that would have hidden the problem.</p><pre><code>Q[t] = max(0, Q[t-1] + arrivals[t] - 4 x workers)
+peak = max(Q[t])
+
+workers = 3:
+  t1  3 arrivals  -&gt;  Q = 0
+  t2 18 arrivals  -&gt;  Q = 6
+  t3 20 arrivals  -&gt;  Q = 14   &lt;- the peak
+  t4  0 arrivals  -&gt;  Q = 2
+  t5  0 arrivals  -&gt;  Q = 0</code></pre></section><section><h2>Size for the loss of a zone, not for the steady state</h2><p>A system that is comfortably sized when everything is healthy fails when one zone goes, because a third of the capacity disappears while the traffic does not. The sizing exercise is to compute the service rate with only the healthy zones and compare it with the arrival rate.</p><p>Three zones serve 75 requests a second. Lose one and you have two zones left. Each replica serves 8 requests a second, so four replicas per zone gives 64 requests a second against 75 arriving: a shortfall of 11 a second, which over ten seconds is 110 requests still waiting. Five replicas per zone gives 80 requests a second, which covers the arrival rate, so the queue never grows.</p><pre><code>Healthy zones        2 of 3
+Arrival rate         75 requests/s
+Replicas per zone    r
+Service rate = 2 x r x 8
+
+r = 4  -&gt;  64/s  -&gt;  shortfall 11/s  -&gt;  110 waiting
+r = 5  -&gt;  80/s  -&gt;  covers 75/s    -&gt;  0 waiting</code></pre></section><section><h2>The p95 is a rank, not a smoothed average</h2><p>The nearest-rank percentile is found by sorting the observations and taking the value at position ceil(0.95 x N). For 100 requests that is the 95th value from the bottom. It has no interpolation and no averaging, so one slow response can move it a long way.</p><p>Here 95 responses take 30 ms and the rest take 800 ms. With five slow responses the 95th value is still a fast one, so the p95 reads 30 ms. Add a sixth slow response and the 95th value becomes an 800 ms one, so the reported p95 jumps from 30 ms to 800 ms. The median does not move at all — which is exactly why a dashboard showing only the median can report a perfectly healthy system while a twentieth of its users wait nearly a second.</p><pre><code>rank = ceil(0.95 x 100) = 95
+
+slow count 5  -&gt;  95 fast values remain  -&gt;  p95 = 30 ms
+slow count 6  -&gt;  94 fast values remain  -&gt;  p95 = 800 ms
+
+The median is 30 ms in both cases.</code></pre></section><section><h2>Read the whole distribution, not one number</h2><p>A single percentile is a summary of a sorted list, and it hides the shape. A service with 95 per cent fast responses and 5 per cent very slow ones looks identical to a service where the slow ones are 100 times slower. The dashboard should show the median, the p95, the p99 and the error rate together, and the alert should be on the tail rather than on the median.</p><p>The other half of the discipline is that percentiles need a window and a population. A p95 computed over the last minute of a burst is not comparable with one computed over the last hour, and a p95 that mixes cache hits with database misses is a weighted average of two different things.</p><pre><code>Report together:
+  median   the typical user
+  p95      the slow tail most people feel
+  p99      the tail that hurts the worst cases
+  errors   requests that failed outright
+
+Always state the window: &quot;p95 over 5 min, 100k requests&quot;.</code></pre></section><section><h2>Average utilisation hides the worst minute of the hour</h2><p>A service that averages 40 per cent utilisation may still have minutes where every worker is busy and requests queue. The average says nothing about the worst case, because the failures and the bursts are the parts that matter, and averaging smooths them away.</p><p>The number to watch is the utilisation at the busiest minute of the busiest hour, and it should be well under 100 per cent. That headroom is what absorbs the burst and what carries the service through a single slow dependency without the queue growing. A system running at 95 per cent average has no headroom left for the surprise.</p><pre><code>Average utilisation over the hour   40%
+Busiest minute of the hour        95%
+
+The average hides the minute that matters.
+
+Headroom is measured at the peak, not on average.
+A service at 95% at its busiest minute has
+nowhere to put the next arrival.</code></pre></section><section><h2>Failure removes capacity, not just a machine</h2><p>When a replica dies, the load does not fall with it — the traffic keeps arriving and the surviving replicas now carry it. If the cluster was running at 80 per cent with the failed replica gone, the survivors are at 100 per cent, and any further failure tips it over.</p><p>This is why redundancy is not the same as headroom. The rule that works is to size the healthy case so that losing any one replica still leaves enough spare capacity to serve the peak. If N replicas each handle R requests per second and the peak is P, then (N − 1) × R must exceed P with room to spare.</p><pre><code>peak demand P          75 req/s
+replicas N               3
+per replica R           8 req/s
+
+healthy  N x R          = 24 req/s   too small
+after loss (N-1) x R   = 16 req/s   still too small
+
+need (N-1) x R &gt; P comfortably, so N = 9 replicas
+gives 64 req/s across the two survivors</code></pre></section><section><h2>Queueing makes latency grow faster than load</h2><p>This is the single most useful thing to know about a queue. When the arrival rate is below the service rate the queue stays empty and requests are served at the service time. As the rate approaches the service rate, the queue begins to grow, and latency climbs steeply. A service running at 95 per cent of capacity can see latency several times the service time, while the same service at 80 per cent sees almost none.</p><p>The practical consequence is that capacity is cheaper than latency engineering. Waiting until the p95 is bad and then optimising the code means paying for the optimising; adding headroom before the queue forms costs a fraction of it.</p><pre><code>service time per request   50 ms
+
+at 50% capacity   queue empty   latency  50 ms
+at 80% capacity   queue short   latency  55 ms
+at 95% capacity   queue grows   latency 400 ms
+
+The jump between 80% and 95% is where the
+queues start.</code></pre></section><section><h2>Check your understanding</h2><p>Compute the peak end-of-second backlog for a burst and explain why the final backlog is the wrong number to report. Compute the outstanding requests after a zone loss for a given replica count and name the smallest count that keeps the queue empty. Explain how the nearest-rank p95 is found and why it can jump.</p></section><section><h2>Practice</h2><ul><li><a href="../../systems.html?exercise=capacity-burst">Find the peak backlog during a burst</a></li><li><a href="../../systems.html?exercise=capacity-failover">Size the queue after losing a zone</a></li><li><a href="../../systems.html?exercise=capacity-tail">Locate the p95 latency cliff</a></li><li><a href="../../systems.html?exercise=capacity-peak">Read the peak, not the average</a></li><li><a href="../../systems.html?exercise=capacity-queue">See the latency cliff</a></li></ul></section><nav aria-label="Chapter navigation"><a href="system-design.html">Previous chapter</a><a href="defensive-cybersecurity.html">Next chapter</a></nav></main></body></html>

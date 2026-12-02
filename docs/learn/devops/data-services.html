@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data services · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Data services</h1><p>Store and move the data the service needs.</p><section><h2>The kinds of store</h2><p>A relational store holds rows and guarantees the relations. A document store holds JSON documents and gives up the joins. A key-value store is a very fast lookup. A warehouse holds columns of numbers for analysis. Picking the wrong one is expensive to undo.</p><pre><code>relational  PostgreSQL, MySQL
+document    MongoDB
+key-value   Redis
+warehouse  ClickHouse, BigQuery</code></pre></section><section><h2>Indexes</h2><p>An index is a sorted copy of a column, and it makes a lookup fast at the cost of every write. The index that matters is the one that matches the query, and a composite index is ordered by its columns from left to right.</p><pre><code>CREATE INDEX idx_orders_customer ON orders (customer_id, created_at);
+
+-- a query on customer_id alone uses it
+-- a query on created_at alone does not</code></pre></section><section><h2>Migrations</h2><p>A schema change has to happen while the old code is still running. The rule that makes it safe is to make it backwards compatible first, ship the code that works with both, and only then remove the old shape.</p><pre><code>1. add the new column, allow it to be null
+2. ship the code that writes both and reads the new one
+3. backfill the old rows
+4. stop reading the old column
+5. drop the old column</code></pre></section><section><h2>Caching</h2><p>A cache holds the answer to a question that is asked often. The two rules are to give it a time to live, so a stale value cannot live forever, and to be honest that a cached answer might be out of date.</p><pre><code>SET notes:42 '{&quot;title&quot;:&quot;Classes&quot;}' EX 300
+
+# a cache with no expiry is a correctness bug waiting for a change</code></pre></section><section><h2>Backups and the rest of the data story</h2><p>The store is not the only thing that matters: the schema, the migrations, the seeds and the backup all belong with it. A database that cannot be rebuilt from a script is a database that cannot be moved.</p><pre><code>the data story:
+  schema      the shape
+  migrations  how it changes
+  seeds       what a new install starts with
+  backup      how it is recovered</code></pre></section><section><h2>Redis</h2><p>Redis is an in-memory key-value store. Everything is a key and the value is one of a few structures: a string, a hash, a list, a set or a sorted set. It is fast because the work is done in memory, and it is limited because the memory is finite.</p><pre><code>SET user:42 &quot;amara&quot; EX 3600
+HSET user:42 email amara@example.com
+LPUSH feed:42 &quot;note-1&quot;
+ZADD leaderboard 120 &quot;amara&quot;
+
+TTL user:42   # 3599</code></pre></section><section><h2>The Redis data types</h2><p>The type is chosen by the operation. A sorted set gives a leaderboard for free because it keeps the scores in order. A hash gives a record without parsing JSON on every read. A bitmap counts things in one bit each, which is how unique visitors are counted cheaply.</p><pre><code>string   a value
+hash     a record with fields
+list     an ordered sequence
+set      unique members
+sorted set  members with scores, in order
+bitmap   one bit per member
+hyperloglog  an approximate count, 12 KB</code></pre></section><section><h2>Expiry and eviction</h2><p>A key with a time to live disappears. A key without one does not, and when the memory is full Redis evicts according to a policy — usually the least recently used. The two settings are different: the TTL is per key and the policy is the whole server.</p><pre><code>SET notes:42 &quot;...&quot; EX 300
+
+maxmemory-policy allkeys-lru
+
+ttl   the key expires
+evict  the server makes room</code></pre></section><section><h2>Persistence</h2><p>Redis holds the working set in memory and saves it to disk two ways. RDB is a snapshot taken at a point in time, and AOF is a log of every write. RDB is fast and loses the last seconds; AOF is slower to write and loses almost nothing.</p><pre><code>RDB  a snapshot: save 900 1
+      fast, loses the last writes
+AOF  a log: appendonly yes
+      slower, loses almost nothing</code></pre></section><section><h2>Replication</h2><p>A replica holds a copy of the primary and serves reads. The replication is asynchronous, which means a write can be lost if the primary dies before the replica catches up. That is the single most important thing to know about a Redis replica.</p><pre><code>primary  -&gt;  replica
+
+asynchronous: a write may not have reached the replica
+the replica can be promoted, and then it is behind</code></pre></section><section><h2>Redis cluster</h2><p>The cluster splits the keyspace across shards and each shard is a primary with its own replicas. The client computes which shard owns a key, so the routing is in the client library rather than in a proxy.</p><pre><code>16384 hash slots spread over the shards
+
+the client asks the cluster which node holds a slot
+then it talks to that node</code></pre></section><section><h2>Consistent hashing</h2><p>When a cache is spread over several nodes, the question is which node owns which key. Modulo hashing puts a key on a node by its number, and adding or removing a node moves most of the keys. Consistent hashing moves only the keys of the node that changed.</p><pre><code>modulo:          key % nodes      adding a node moves 3/4 of the keys
+consistent hash:  a ring of hashes   adding a node moves 1/n of the keys</code></pre></section><section><h2>Virtual nodes</h2><p>Consistent hashing on a small ring is uneven, because the nodes land at random distances around it. Giving each node several points on the ring — virtual nodes — evens it out, and it is why the ring is divided into many more points than there are nodes.</p><pre><code>node A gets 100 points on the ring, node B gets 100
+
+the distribution evens out
+without changing the algorithm</code></pre></section><section><h2>Pub/Sub</h2><p>Publish sends a message to a channel and every subscriber that is connected right now gets it. There is no history: a subscriber that was not connected missed the message, and there is no way to read it later. That is the difference between pub/sub and a queue.</p><pre><code>SUBSCRIBE notifications
+PUBLISH notifications &quot;order 42 shipped&quot;
+
+no history: a subscriber that was away missed it</code></pre></section><section><h2>Streams</h2><p>A stream is a log of messages with an id, and it is persisted. A consumer reads from a position and can acknowledge the message, which makes it a queue with a history — the middle ground between pub/sub and a plain queue.</p><pre><code>XADD events &quot;*&quot; order 42
+XREAD COUNT 10 STREAMS events 0
+XACK events 0-1
+
+persisted, with a read position</code></pre></section><section><h2>Redis transactions</h2><p>MULTI queues the commands and EXEC runs them in order, so nothing else interleaves. It is not an error rollback: a command that fails inside EXEC fails alone and the rest still run. The optimistic version uses WATCH and abandons the transaction if the key changed.</p><pre><code>MULTI
+INCR counter
+EXEC
+
+WATCH balance
+GET balance
+MULTI
+INCRBY balance -10
+EXEC    # fails if the key changed after the WATCH</code></pre></section><section><h2>A cache API with a load balancer</h2><p>A cache in front of a service is one node or several. With several, the client asks a load balancer which node, and the balancer spreads the requests. The thing to watch is the hit rate: it tells you whether the cache is earning its keep.</p><pre><code>client -&gt; load balancer -&gt; cache node (1..N) -&gt; service
+
+hit rate = hits / (hits + misses)
+below about 80% and it may not be worth it</code></pre></section><section><h2>Handling a node failure</h2><p>When a cache node dies, the client has to fail over to another one. The usual approach is to keep a list of nodes and try the next one on failure, and to rebuild the cache from the source of truth rather than trying to replicate it perfectly.</p><pre><code>for node in nodes:
+    try:
+        return get_from(node, key)
+    except ConnectionError:
+        continue
+
+# and the cache rebuilds from the database</code></pre></section><section><h2>RabbitMQ</h2><p>A broker with exchanges and queues. A producer publishes to an exchange, the exchange routes the message to a queue, and a consumer reads the queue. The routing is decided by the exchange type, and the queue is where the durability and the retry settings live.</p><pre><code>producer -&gt; exchange -&gt; queue -&gt; consumer
+
+the exchange decides; the queue remembers</code></pre></section><section><h2>The exchange types</h2><p>Four kinds. The default exchange routes by the queue name. A direct exchange routes by an exact routing key. A fanout exchange sends to every queue bound to it. A topic exchange routes by a pattern with wildcards, and it is the one that scales the routing rules.</p><pre><code>default  by queue name
+direct   by exact key:    order.created
+fanout   to every bound queue
+topic    by pattern:      order.*.eu</code></pre></section><section><h2>Binding</h2><p>A binding is the link between an exchange and a queue, and it carries the routing key. The consumer does not talk to the exchange — it reads the queue — so the queue is the durable part and the exchange is the router.</p><pre><code>channel.queue_bind(queue=&quot;eu-orders&quot;,
+                      exchange=&quot;orders&quot;,
+                      routing_key=&quot;order.created.eu&quot;)</code></pre></section><section><h2>Acknowledgements and durability</h2><p>A message is removed from the queue when it is acknowledged. A queue that is durable survives a broker restart, and a message marked persistent is written to disk. A consumer that dies before acknowledging causes the message to be redelivered, which is the mechanism that makes at-least-once delivery work.</p><pre><code>channel.queue_declare(queue=&quot;eu-orders&quot;, durable=True)
+channel.basic_publish(exchange=&quot;orders&quot;, routing_key=&quot;order.created.eu&quot;,
+                      body=payload, properties=p.BasicProperties(delivery_mode=2))
+channel.basic_ack(delivery_tag)</code></pre></section><section><h2>Kafka</h2><p>Kafka is a log. Producers append to a topic, consumers read it from a position, and the position is what makes it replayable. A consumer group is a set of consumers that share the partitions of a topic, and each partition goes to one consumer in the group.</p><pre><code>topic: orders
+  partition 0  -&gt; consumer A
+  partition 1  -&gt; consumer B
+
+the group shares the partitions; each partition is one consumer's</code></pre></section><section><h2>Partitions and ordering</h2><p>Ordering is guaranteed within a partition and not across partitions. If two events must arrive in order, they must go to the same partition, and the key that decides is the one you set on the producer.</p><pre><code>producer.send(&quot;orders&quot;, key=customer_id)
+
+same customer -&gt; same partition -&gt; ordered
+different customers -&gt; maybe different partitions</code></pre></section><section><h2>Consumer groups and offsets</h2><p>The consumer commits its offset, and the commit says how far it has read. If it crashes, it resumes from the last commit, so anything after that point is delivered again. That is why the processing has to be idempotent.</p><pre><code>consumer.commit()
+
+crash -&gt; restart from the last commit -&gt; the same messages again
+so the handler must be idempotent</code></pre></section><section><h2>The replication factor</h2><p>Each partition has replicas, and one of them is the leader that serves the reads and writes. The others follow. Setting the replication factor to three is the usual minimum, and setting the minimum in-sync replicas to two is what keeps a partition available when one broker dies.</p><pre><code>replication.factor = 3
+min.insync.replicas = 2
+
+the leader serves; the followers follow</code></pre></section><section><h2>Spark</h2><p>Spark is a distributed engine for data. You describe a transformation and it builds a plan, then the engine decides how to run it — in parallel, across partitions, with the data read from storage. The transformations are lazy until an action asks for a result.</p><pre><code>df = spark.read.parquet(&quot;s3://imons/events&quot;)
+result = df.filter(df.amount &gt; 100).groupBy(&quot;customer&quot;).count()
+result.show()   # the action: now it runs</code></pre></section><section><h2>Partitions and skew</h2><p>A partition is the unit of parallelism. When one partition has far more rows than the others, the job runs as slowly as that partition — and a join on a low-cardinality key is the usual cause. Salting the hot key is the usual fix.</p><pre><code>skew:  99% of the rows in one partition
+
+fix:   salt the hot key so it spreads
+a small random number is added to the key</code></pre></section><section><h2>Structured streaming</h2><p>The streaming API treats a stream as a table that keeps growing. The same operations work on it, and a checkpoint records the progress so the job can resume where it stopped rather than starting over.</p><pre><code>events = (spark.readStream.format(&quot;kafka&quot;)
+         .option(&quot;kafka.bootstrap.servers&quot;, &quot;broker:9092&quot;)
+         .load())
+
+query = events.writeStream.start()</code></pre></section><section><h2>Temporal</h2><p>Temporal is a workflow engine. A workflow is a durable function: the state is in the workflow history, so a process that dies mid-way resumes from where it was rather than starting again. That is what makes a long-running process survive a deploy.</p><pre><code>async def workflow(order_id: str):
+    await step_one()
+    await step_two()
+
+# each step is recorded; a crash resumes from the last one</code></pre></section><section><h2>Retries and signals</h2><p>A workflow activity retries with a backoff, and the retry policy is part of the definition rather than something each caller writes. A signal is how the outside world tells a running workflow something: approve this, cancel that.</p><pre><code>await workflow.execute_activity(
+    charge_card,
+    retry_policy=RetryPolicy(maximum_attempts=3),
+)
+
+await workflow.wait_signal(&quot;approval&quot;)</code></pre></section><section><h2>Parent and child workflows</h2><p>A child workflow is a workflow started by another workflow, and the parent waits for it. The advantage is that each has its own history, so a long job does not fill the parent's history, and the parent can start a thousand children without the parent becoming unreadable.</p><pre><code>results = await workflow.execute_child_workflow(
+    process_batch, batch_id,
+)
+
+# each child has its own history</code></pre></section><section><h2>A real-time inference pipeline</h2><p>The shape that comes up: Kafka for the events, Spark for the stateful part, and a model server for the prediction. Each stage is scaled on its own metric, which is the reason to split it at all.</p><pre><code>Kafka -&gt; Spark (features, windowed) -&gt; model server -&gt; Kafka -&gt; store
+
+the stages scale on different signals</code></pre></section><section><h2>Check your understanding</h2><p>Name four kinds of data store, write a composite index and explain why a migration has to be backwards compatible first.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=redis-001-redis-cluster-deployment-on-aws">Redis cluster Deployment on AWS</a></li><li><a href="../../devops.html?exercise=redis-002-integrate-nodejs-application-with-redis-">Integrate Node.js application with Redis</a></li><li><a href="../../devops.html?exercise=redis-003-understanding-redis-and-nodejs-integrati">Understanding Redis and Node.js integration</a></li><li><a href="../../devops.html?exercise=redis-004-basic-data-types-strings-lists-sets">Basic data types strings lists sets</a></li><li><a href="../../devops.html?exercise=redis-005-advanced-data-types-hashes-sorted-sets">Advanced data types hashes sorted sets</a></li><li><a href="../../devops.html?exercise=redis-006-specialized-data-types-bitmaps-hyperlogl">Specialized data types: bitmaps and HyperLogLog</a></li><li><a href="../../devops.html?exercise=redis-007-transactions-and-optimistic-locking-inve">Transactions and optimistic locking</a></li><li><a href="../../devops.html?exercise=redis-008-advanced-transactions-banking-system">Advanced transactions banking systems</a></li><li><a href="../../devops.html?exercise=redis-009-redis-data-persistence-lab">Redis data persistence lab</a></li><li><a href="../../devops.html?exercise=redis-010-redis-streams-message-queues-and-event-s">Redis streams message queues and event s</a></li><li><a href="../../devops.html?exercise=redis-011-redis-pub-sub-real-time-chat-system">Redis pub sub real time chat systems</a></li><li><a href="../../devops.html?exercise=rediscache-001-simple-modulo-hashing-with-redis">Simple modulo hashing with Redis</a></li><li><a href="../../devops.html?exercise=rediscache-002-consistent-hashing-with-redis">Consistent hashing with Redis</a></li><li><a href="../../devops.html?exercise=rediscache-003-virtual-nodes-with-redis-solving-load-im">Virtual Nodes with Redis solving load implemented</a></li><li><a href="../../devops.html?exercise=rediscache-004-distributed-cache-api-with-load-balancin">Distributed cache API with load balancing</a></li><li><a href="../../devops.html?exercise=rediscache-005-replication-understanding-cap-theorem">Replication understanding cap theorem</a></li><li><a href="../../devops.html?exercise=rediscache-006-handling-node-failures-automatic-recover">Handling Node failures automatic recover</a></li><li><a href="../../devops.html?exercise=redisscratch-001-building-a-minimal-tcp-server-in-python">Building a minimal TCP server in Python</a></li><li><a href="../../devops.html?exercise=redisscratch-002-monitoring-and-analyzing-the-tcp-server">Monitoring and analyzing the TCP server</a></li><li><a href="../../devops.html?exercise=redisscratch-003-single-threaded-tcp-server-with-event-lo">Single threaded TCP server with event loop</a></li><li><a href="../../devops.html?exercise=redisscratch-004-in-memory-storage-with-ttl-background-ke">In memory storage with TTL background key</a></li><li><a href="../../devops.html?exercise=redisscratch-005-redis-aof-persistence">Redis aof persistence</a></li><li><a href="../../devops.html?exercise=redisscratch-006-redis-rdb-persistence">Redis rdb persistence</a></li><li><a href="../../devops.html?exercise=redisscratch-007-implement-redis-native-data-structures">Implement Redis native data structures</a></li><li><a href="../../devops.html?exercise=redisscratch-008-publish-subscribe-messaging-system">Publish subscribe messaging system</a></li><li><a href="../../devops.html?exercise=kafka-001-kafka-node-js-application">Kafka Node JavaScript application</a></li><li><a href="../../devops.html?exercise=kafka-002-setting-up-apache-kafka-with-docker">Setting up Apache kafka with Docker</a></li><li><a href="../../devops.html?exercise=kafka-003-consumer-groups-in-apache-kafka">Consumer groups in Apache kafka</a></li><li><a href="../../devops.html?exercise=kafka-004-real-time-notification-system-with-go-an">Real time notification system with Go and</a></li><li><a href="../../devops.html?exercise=rabbitmq-001-introduction-to-rabbitmq-basics">Introduction to rabbitmq basics</a></li><li><a href="../../devops.html?exercise=rabbitmq-002-default-exchange-in-rabbitmq">Default exchange in rabbitmq</a></li><li><a href="../../devops.html?exercise=rabbitmq-003-direct-exchange-in-rabbitmq">Direct exchange in rabbitmq</a></li><li><a href="../../devops.html?exercise=rabbitmq-004-fanout-exchange-in-rabbitmq">Fanout exchange in rabbitmq</a></li><li><a href="../../devops.html?exercise=rabbitmq-005-topic-exchange-in-rabbitmq">Topic exchange in rabbitmq</a></li><li><a href="../../devops.html?exercise=rabbitmq-006-header-exchange-in-rabbitmq">Header exchange in rabbitmq</a></li><li><a href="../../devops.html?exercise=rabbitmq-007-exploring-payload-in-rabbitmq">Exploring payload in rabbitmq</a></li><li><a href="../../devops.html?exercise=rabbitmq-008-deploying-rabbitmq-in-kubernetes">Deploying rabbitmq in Kubernetes</a></li><li><a href="../../devops.html?exercise=spark-001-introduction-to-apache-spark">Introduction to Apache spark</a></li><li><a href="../../devops.html?exercise=spark-002-apache-spark-for-data-partitioning">Apache spark for data partitioning</a></li><li><a href="../../devops.html?exercise=spark-003-graph-algorithms-with-graphframe">Graph algorithms with graphframe</a></li><li><a href="../../devops.html?exercise=spark-004-mllib-machine-learning-with-spark">Mllib machine learning with spark</a></li><li><a href="../../devops.html?exercise=spark-005-feature-engineering-with-spark">Feature engineering with PySpark</a></li><li><a href="../../devops.html?exercise=spark-006-structured-streaming-with-apache-spark">Structured streaming with Apache spark</a></li><li><a href="../../devops.html?exercise=spark-007-building-a-real-time-streaming-pipeline-">Building a real time streaming pipeline</a></li><li><a href="../../devops.html?exercise=spark-008-real-time-ml-inference-with-kafka-and-sp">Real time ML inference with kafka and spark</a></li><li><a href="../../devops.html?exercise=temporal-001-building-resilient-workflows-with-retry-">Building resilient workflows with retry</a></li><li><a href="../../devops.html?exercise=temporal-002-interactive-workflow-control-with-signal">Interactive workflow control with signals</a></li><li><a href="../../devops.html?exercise=temporal-003-building-scalable-workflows-with-parent-">Building scalable workflows with parent</a></li><li><a href="../../devops.html?exercise=gotemporal-001-building-resilient-workflows-with-retry-">Building resilient workflows with retry (Part 2)</a></li><li><a href="../../devops.html?exercise=gotemporal-002-interactive-workflow-control-with-signal">Interactive workflow control with signals (Part 2)</a></li><li><a href="../../devops.html?exercise=gotemporal-003-building-scalable-workflows-with-parent-">Building scalable workflows with parent (Part 2)</a></li></ul></section><nav aria-label="Chapter navigation"><a href="system-design-merkle-tree-file-sync.html">Previous chapter</a><a href="../../exams/?track=devops">Take practical exam</a></nav></main></body></html>

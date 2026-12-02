@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloudflare · D1 · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cloudflare Lab</a></p><h1>Cloudflare · D1</h1><p>Put relational data on the edge and query it.</p><section><h2>A SQLite database with a binding</h2><p>D1 is a SQLite database that lives with the Worker. You create it once, bind it by name, and from then on `env.DB` is the database. The queries are ordinary SQLite, and the binding API is a thin wrapper around a prepared statement rather than a string you interpolate into SQL.</p><pre><code>const stmt = env.DB.prepare(&quot;SELECT * FROM customers WHERE id = ?&quot;);
+const customer = await stmt.bind(7).first();</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DegBdW6vBIhM">Build a Comments API with Cloudflare D1</a></p></section><section><h2>The four ways to run a statement</h2><p>`all` returns every row as an array of objects. `first` returns the first row, or the first column of it if you name a column, or null when there is no row. `run` is for writes and returns the full result object with the success flag and the metadata. `raw` returns the rows as arrays rather than objects, and with the column names option it puts a header row in front.</p><pre><code>const rows   = await stmt.all();
+const one    = await stmt.first();
+const name   = await stmt.first(&quot;name&quot;);
+const result = await stmt.run();
+const raw    = await stmt.raw({ columnNames: true });</code></pre></section><section><h2>What a write gives back</h2><p>The result of a write has a `success` flag, a `meta` object and a `results` array. The metadata is where the interesting numbers are: how many rows changed, the last row id, how long it took, how many rows were read and written, and the size of the database afterwards. The `results` array is empty for a write.</p><pre><code>{
+  &quot;success&quot;: true,
+  &quot;meta&quot;: {
+    &quot;served_by&quot;: &quot;d1&quot;,
+    &quot;duration&quot;: 1,
+    &quot;changes&quot;: 1,
+    &quot;last_row_id&quot;: 42,
+    &quot;rows_read&quot;: 4,
+    &quot;rows_written&quot;: 0,
+    &quot;size_after&quot;: 8192
+  },
+  &quot;results&quot;: []
+}</code></pre></section><section><h2>Batching</h2><p>Several statements can run together in one batch, and that is much faster than running them one at a time, because the database is only reached once. A batch is also transactional on the remote database: if one statement fails the whole batch fails, so a batch is the right way to move a thousand rows.</p><pre><code>await env.DB.batch([
+  env.DB.prepare(&quot;INSERT INTO customers (name) VALUES (?)&quot;).bind(&quot;Ada&quot;),
+  env.DB.prepare(&quot;INSERT INTO customers (name) VALUES (?)&quot;).bind(&quot;Grace&quot;)
+]);</code></pre></section><section><h2>Migrations are versioned files</h2><p>A schema change is a numbered SQL file in a migrations folder. You create one with a name, you apply it, and the applied state is recorded so it never runs twice. The `--local` flag applies it to the local copy, `--remote` to the real database and `--preview` to the preview environment. Never edit an applied migration; write another one.</p><pre><code>npx wrangler d1 migrations create shop &quot;add customers table&quot;
+# -&gt; migrations/0001_add_customers_table.sql
+
+npx wrangler d1 migrations apply shop --local
+npx wrangler d1 migrations apply shop --remote
+npx wrangler d1 migrations list shop</code></pre></section><section><h2>Strict tables</h2><p>A SQLite table can be declared STRICT, which refuses a value of the wrong type instead of quietly storing it. The Cloudflare documentation recommends STRICT tables, and it is worth using one: it turns a data bug into an error at the point it happens rather than a strange value three screens later.</p><pre><code>CREATE TABLE customers (
+  id   INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT
+) STRICT;</code></pre></section><section><h2>The limits</h2><p>A database is 500 MB on the free plan and 10 GB on the paid one, and the cap cannot be raised. A query runs for at most 30 seconds, and that limit covers a whole batch as well. A table holds at most 100 columns, a statement is at most 100 KB, a row or a string or a blob is at most 2 MB, a query binds at most 100 values and returns at most 50 MB. On the free plan a Worker invocation may run 50 queries.</p><pre><code>Limits:
+  database      500 MB free, 10 GB paid
+  query time    30 seconds (and a whole batch)
+  columns       100 per table
+  statement     100,000 bytes
+  row           2 MB
+  bound values  100 per query
+  result        50 MB
+  queries       50 per invocation on free</code></pre></section><section><h2>The free tier and the type rules</h2><p>The free plan gives 5 million rows read a day and 100,000 rows written a day, with 5 GB of storage and 10 databases. The type conversion is one-way and permanent: null stays null, a number becomes a REAL or an INTEGER, a string becomes TEXT, a boolean becomes 0 or 1, an ArrayBuffer becomes a BLOB, and `undefined` is not supported at all and raises a type error. BigInt is not supported either, so a number past the safe integer range has to be stored as text.</p><pre><code>null        -&gt; NULL
+Number      -&gt; REAL, or INTEGER if it has no fraction
+String      -&gt; TEXT
+Boolean     -&gt; INTEGER (0 or 1)
+ArrayBuffer -&gt; BLOB
+undefined   -&gt; D1_TYPE_ERROR
+BigInt      -&gt; not supported</code></pre></section><section><h2>Time travel</h2><p>The remote database keeps a week of history, so you can look at what the data was at a point in the past and restore it. That is what makes a bad migration recoverable. The restore is a new operation rather than an undo, and it is not available in local development.</p><pre><code>npx wrangler d1 time-travel info shop --remote
+npx wrangler d1 time-travel restore shop --timestamp &quot;2026-11-28 09:00:00&quot; --remote</code></pre></section><section><h2>Check your understanding</h2><p>Write the code that inserts a customer and reports how many rows changed. Say the command that applies a migration to the remote database and the limit on a query.</p></section><section><h2>Practice</h2><ul><li><a href="../../cloudflare.html?exercise=cf-41-d1-prepare">Prepare a statement</a></li><li><a href="../../cloudflare.html?exercise=cf-42-d1-bind">Bind a value</a></li><li><a href="../../cloudflare.html?exercise=cf-43-d1-all">Read the rows back</a></li><li><a href="../../cloudflare.html?exercise=cf-44-d1-first">Read a single row</a></li><li><a href="../../cloudflare.html?exercise=cf-45-d1-run-result">Read the write result</a></li><li><a href="../../cloudflare.html?exercise=cf-46-d1-batch">Run a batch of statements</a></li><li><a href="../../cloudflare.html?exercise=cf-47-d1-migration-create">Write a migration</a></li><li><a href="../../cloudflare.html?exercise=cf-48-d1-migration-apply">Apply the migrations</a></li><li><a href="../../cloudflare.html?exercise=cf-49-d1-create">Create the database</a></li><li><a href="../../cloudflare.html?exercise=cf-50-d1-strict-table">Write a strict table</a></li><li><a href="../../cloudflare.html?exercise=cf-51-d1-parameter-limit">Respect the parameter limit</a></li><li><a href="../../cloudflare.html?exercise=cf-52-d1-no-bigint">Keep the numbers in range</a></li><li><a href="../../cloudflare.html?exercise=cf-53-d1-execute">Run raw SQL from the command line</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloudflare-workers-kv.html">Previous chapter</a><a href="cloudflare-r2.html">Next chapter</a></nav></main></body></html>

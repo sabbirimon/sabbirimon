@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Observability · K8s-monitoring-grafana · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Observability · K8s-monitoring-grafana</h1><p>See what the cluster and the workloads in it are doing.</p><section><h2>What to watch</h2><p>The cluster answers four questions: is everything scheduled, is anything failing, what are the error rates and how close is anything to its limit. The node and container metrics answer them.</p><pre><code>kube_node_status_condition
+kube_pod_status_phase
+kube_deployment_status_replicas_available
+container_cpu_usage_seconds_total
+container_memory_working_set_bytes</code></pre></section><section><h2>The scraping pattern</h2><p>The metrics are gathered from the cluster itself and from the pods, and the annotations tell Prometheus where to find them. A pod annotation is added to a service manifest to make it scrape itself.</p><pre><code>metadata:
+  annotations:
+    prometheus.io/scrape: &quot;true&quot;
+    prometheus.io/port: &quot;8080&quot;
+    prometheus.io/path: &quot;/metrics&quot;</code></pre></section><section><h2>The dashboard</h2><p>The dashboard is a row of panels: the cluster state at the top, then the workloads, then the resources. The percentages are computed in the query, so the panel shows the number that matters rather than the raw one.</p><pre><code>sum(rate(container_cpu_usage_seconds_total{namespace=&quot;practice&quot;}[5m]))
+  / sum(kube_pod_container_resource_requests{namespace=&quot;practice&quot;})
+
+# the same idea for memory</code></pre></section><section><h2>The recording rules</h2><p>The queries behind the panels are recorded as rules so the dashboard reads a pre-computed series instead of running the heavy query every time it refreshes.</p><pre><code>groups:
+  - name: kubernetes
+    rules:
+      - record: cluster:cpu_usage:rate5m
+        expr: sum(rate(container_cpu_usage_seconds_total[5m]))
+      - record: cluster:memory_usage:ratio
+        expr: sum(container_memory_working_set_bytes) / sum(kube_node_status_allocatable{resource=&quot;memory&quot;})</code></pre></section><section><h2>The node metrics</h2><p>Every node reports whether it is ready, whether it is under pressure, and how much of each resource is allocatable. The allocatable figure is the one to compare against, because it is what the scheduler actually gives away.</p><pre><code>kube_node_status_condition{condition=&quot;Ready&quot;,status=&quot;true&quot;}
+kube_node_status_allocatable{resource=&quot;cpu&quot;}
+kube_node_status_capacity{resource=&quot;memory&quot;}
+kube_node_spec_taint</code></pre></section><section><h2>The pod metrics</h2><p>The pod-level metrics come from the kubelet and describe what is scheduled and what is running. The phase counters are the cheapest way to see a cluster where something is stuck in Pending.</p><pre><code>kube_pod_status_phase{phase=&quot;Pending&quot;}
+kube_pod_status_phase{phase=&quot;Running&quot;}
+kube_pod_container_status_restarts_total
+kube_pod_container_status_last_terminated_reason{reason=&quot;OOMKilled&quot;}</code></pre></section><section><h2>The deployment metrics</h2><p>The deployment metrics compare what was asked for with what is running. A gap between the desired and the available count is the definition of a degraded service, and it is one number.</p><pre><code>kube_deployment_status_replicas_desired
+kube_deployment_status_replicas_available
+kube_deployment_status_replicas_unavailable
+
+# the gap
+expr: kube_deployment_status_replicas_desired - kube_deployment_status_replicas_available</code></pre></section><section><h2>The state set</h2><p>The kube-state-metrics service turns the API objects into metrics. Without it there is no way to chart what the cluster contains, because the API server does not expose its state as metrics.</p><pre><code>kubectl -n monitoring get deploy kube-state-metrics
+kubectl -n monitoring port-forward svc/kube-state-metrics 8080
+curl localhost:8080/metrics | head -20</code></pre></section><section><h2>Service discovery in the cluster</h2><p>Prometheus needs to find the pods to scrape. The annotation tells it a pod should be scraped, and the service discovery config tells it which pods to look at — together they make the scraping work without a hand-written list.</p><pre><code>- job_name: kubernetes-pods
+  kubernetes_sd_configs:
+    - role: pod
+  relabel_configs:
+    - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
+      action: keep
+      regex: true
+    - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_port]
+      target_label: __address__
+      replacement: $1:8080</code></pre></section><section><h2>The Grafana deployment</h2><p>Grafana is deployed with a ConfigMap holding its configuration and a Secret holding the admin password, and a PersistentVolume for the database. The admin password in a Secret rather than in the YAML is the whole point.</p><pre><code>volumes:
+  - name: config
+    configMap: {name: grafana-config}
+  - name: storage
+    persistentVolumeClaim: {claimName: grafana-pvc}
+volumeMounts:
+  - {name: config, mountPath: /etc/grafana/provisioning}
+  - {name: storage, mountPath: /var/lib/grafana}</code></pre></section><section><h2>The namespace dashboard</h2><p>The dashboard is in three bands: what the cluster looks like, what the workloads look like, and how close everything is to its limit. Reading it from the top down is the habit that makes it useful.</p><pre><code>band 1  node ready, pod phase counts, restarts
+band 2  requests per second, error rate, latency by route
+band 3  cpu and memory against requests and limits</code></pre></section><section><h2>The panel query</h2><p>A panel query should compute the number that matters rather than the raw one. The ratio of used memory to requested memory is the useful figure; the raw bytes are not.</p><pre><code>sum(container_memory_working_set_bytes{namespace=&quot;$namespace&quot;})
+  / sum(kube_pod_container_resource_requests{namespace=&quot;$namespace&quot;, resource=&quot;memory&quot;})
+
+# and the same for cpu
+sum(rate(container_cpu_usage_seconds_total{namespace=&quot;$namespace&quot;}[5m]))
+  / sum(kube_pod_container_resource_requests{namespace=&quot;$namespace&quot;, resource=&quot;cpu&quot;})</code></pre></section><section><h2>The dashboard as code</h2><p>The dashboard JSON is committed next to the application, and the Grafana sidecar in the pod applies it. That way the dashboard changes in the same pull request as the service it describes.</p><pre><code>volumes:
+  - name: dashboards
+    configMap: {name: grafana-dashboards}
+containers:
+  - name: grafana
+    image: grafana/grafana:11.0.0
+    volumeMounts:
+      - {name: dashboards, mountPath: /var/lib/grafana/dashboards}</code></pre></section><section><h2>Seeing the cluster in the terminal</h2><p>A quick cluster check does not need a dashboard. `kubectl top` and `kubectl describe node` give the state of the machines, and the events give the state of the workloads — together they answer most questions.</p><pre><code>kubectl top nodes
+kubectl top pods -A --sort-by=memory | head -10
+kubectl describe node node-1 | sed -n &quot;/Allocated resources/,/Events/p&quot;</code></pre></section><section><h2>What to alert on</h2><p>Alert on the things that mean users are affected: the error rate, the latency and the pod availability. Alerting on a node being busy generates noise, because the cluster reschedules and nothing is wrong.</p><pre><code>alert on    error rate, p99 latency, unavailable replicas
+do not alert on  node cpu, pod restarts, disk usage
+
+# the last three are context, not symptoms</code></pre></section><section><h2>Check your understanding</h2><p>Name four Kubernetes metrics worth watching, show how a pod is annotated for scraping and say what a recording rule is for.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=observability-016-k3s-cluster-monitoring-with-prometheus-a">K3s cluster monitoring with Prometheus a</a></li><li><a href="../../devops.html?exercise=observability-017-advanced-k3s-monitoring-alerting-and-cus">Advanced k3s monitoring alerting and custom</a></li></ul></section><nav aria-label="Chapter navigation"><a href="observability-grafana-git-sync.html">Previous chapter</a><a href="observability-loki-labs.html">Next chapter</a></nav></main></body></html>

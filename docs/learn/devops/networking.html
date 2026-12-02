@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Networking · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Networking</h1><p>Let the pods talk to each other, and to the outside, correctly.</p><section><h2>The service types</h2><p>A ClusterIP service is only reachable inside the cluster. A NodePort opens a port on every node. A LoadBalancer gets a real address from the cloud. An Ingress is a router in front of many services and handles the TLS.</p><pre><code>ClusterIP    inside the cluster only
+NodePort     a port on every node
+LoadBalancer a real external address
+Ingress      a router in front of many services</code></pre></section><section><h2>The pod network</h2><p>Every pod gets an address on a virtual network that spans the cluster, and the pod network is usually an overlay: a tunnel over the real network. The pod can talk to any other pod directly, and to the world through the node.</p><pre><code>kubectl get pods -o wide    the IP column is the pod address
+kubectl get services
+kubectl get networkpolicy</code></pre></section><section><h2>Ingress</h2><p>An Ingress is one rule for many services, and it needs a controller behind it. The host in the rule decides where the traffic goes, and the path decides which service.</p><pre><code>apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: notes
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+    - host: notes.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: notes
+                port:
+                  number: 80</code></pre></section><section><h2>Network policies</h2><p>By default every pod can talk to every other pod. A network policy says which connections are allowed, and once one exists for a pod, everything not allowed is denied.</p><pre><code>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: notes-only-from-gateway
+spec:
+  podSelector:
+    matchLabels:
+      app: notes
+  policyTypes: [&quot;Ingress&quot;]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: gateway
+      ports:
+        - port: 8080</code></pre></section><section><h2>DNS inside the cluster</h2><p>Every service gets a name in the cluster DNS, and that name is how one service finds another. The name is the service name and the namespace, and it is resolved by CoreDNS.</p><pre><code>http://notes.practice.svc.cluster.local:8080
+
+# short form, inside the same namespace:
+http://notes:8080</code></pre></section><section><h2>The overlay network</h2><p>The pod network is an overlay: a tunnel over the real network, usually VXLAN or IPIP. The pods think they are on their own flat network, and the tunnel is what carries the traffic between nodes.</p><pre><code>pod 10.244.1.5  &lt;- the pod thinks this is its address
+node 10.0.1.10 &lt;- the real address
+
+the tunnel carries the pod traffic over the node network</code></pre></section><section><h2>The CNI plugin</h2><p>The CNI plugin is what gives the pods their addresses and wires the network. It is installed separately from the cluster, and the choice of plugin decides how the routing works and which features are available.</p><pre><code>calico   policies and routing, the most common
+cilium   eBPF based, fast, good policies
+flannel  simple, layer 2 only
+
+kubectl get pods -n kube-system -l k8s-app=calico-node</code></pre></section><section><h2>The service proxy</h2><p>kube-proxy watches the services and the endpoints and programs the rules on every node, so a pod on any node can reach the cluster address. In iptables mode it writes rules; in IPVS mode it uses a virtual server; in eBPF mode the CNI plugin does it.</p><pre><code>iptables  the default; simple, slow at scale
+ipvs      a virtual server; better at scale
+eBPF      in the kernel; fastest, needs a newer kernel</code></pre></section><section><h2>Ingress path routing</h2><p>Path routing sends different paths to different services behind one address. It is the cheapest way to split a service, and it is a layer 7 rule, so the controller has to understand HTTP.</p><pre><code>paths:
+  - path: /api
+    pathType: Prefix
+    backend: {service: {name: api, port: {number: 80}}}
+  - path: /
+    pathType: Prefix
+    backend: {service: {name: web, port: {number: 80}}}</code></pre></section><section><h2>Ingress host routing</h2><p>Host routing sends different names to different services. It is what makes several sites on one address possible, and it is also what the certificate has to match, so the TLS secret is per host.</p><pre><code>rules:
+  - host: notes.example.com
+    http: {paths: [{path: /, backend: {service: {name: notes}}}]}
+  - host: shop.example.com
+    http: {paths: [{path: /, backend: {service: {name: shop}}}]}</code></pre></section><section><h2>TLS termination at the ingress</h2><p>The ingress controller usually holds the certificate and terminates TLS, so the pods behind it speak plain HTTP. That is the common arrangement and it is fine unless the traffic inside the cluster must also be encrypted.</p><pre><code>spec:
+  tls:
+    - hosts: [notes.example.com]
+      secretName: notes-tls
+  rules:
+    - host: notes.example.com
+      http: {paths: [...]}</code></pre></section><section><h2>The ingress annotations</h2><p>Annotations are how the controller is configured for the things the Ingress object does not cover: rewrites, timeouts, the body size, whether to redirect HTTP to HTTPS. They are controller-specific, which is the cost of using them.</p><pre><code>annotations:
+  nginx.ingress.kubernetes.io/rewrite-target: /
+  nginx.ingress.kubernetes.io/proxy-body-size: 10m
+  nginx.ingress.kubernetes.io/proxy-read-timeout: &quot;60&quot;</code></pre></section><section><h2>WebSocket through the ingress</h2><p>A WebSocket is an HTTP request that stays open, and a proxy that times out will cut it. The annotations that raise the timeout and disable buffering are what keep a real-time connection alive.</p><pre><code>nginx.ingress.kubernetes.io/proxy-read-timeout: &quot;3600&quot;
+nginx.ingress.kubernetes.io/proxy-send-timeout: &quot;3600&quot;
+nginx.ingress.kubernetes.io/proxy-buffering: &quot;off&quot;</code></pre></section><section><h2>Network policy with egress</h2><p>The example policies are all about what comes in. An egress policy says what a pod may reach, and it is the one that stops a compromised pod calling home.</p><pre><code>spec:
+  podSelector:
+    matchLabels: {app: notes}
+  policyTypes: [&quot;Egress&quot;]
+  egress:
+    - to:
+        - podSelector: {matchLabels: {app: db}}
+      ports:
+        - port: 5432</code></pre></section><section><h2>A policy with namespaces</h2><p>A `namespaceSelector` picks pods by the namespace they are in rather than by their labels. It is how you say &quot;only the pods in the payments namespace may reach the database&quot;.</p><pre><code>from:
+  - namespaceSelector:
+      matchLabels:
+        name: payments
+    podSelector:
+      matchLabels:
+        app: db</code></pre></section><section><h2>How a policy is enforced</h2><p>The policy is evaluated on every connection. The order is: does a policy select this pod at all, and then is this connection allowed by any of them? A pod with no policy allows everything, which surprises people who add one policy and expect the cluster to become closed.</p><pre><code>no policy selects the pod -&gt; everything is allowed
+some policy selects it  -&gt; only what is allowed is allowed
+
+the default is open</code></pre></section><section><h2>The rate limiters</h2><p>A rate limiter caps how much a client may ask for. There are three common shapes and they differ in how they treat the boundary: the fixed window counts in blocks, the sliding window counts the last N seconds, and the token bucket allows a burst but smooths the average.</p><pre><code>fixed window    100 per minute, counted 00:00-01:00
+sliding window  100 in any 60 seconds
+token bucket    100 per minute, burst of 20</code></pre></section><section><h2>Why the fixed window has a boundary problem</h2><p>A client can send a hundred requests at 59 seconds and a hundred more at 61, and the limiter sees a hundred in each window. The sliding window fixes it by counting the last sixty seconds rather than the current block, at the cost of keeping more state.</p><pre><code>fixed:    |---- 100 ----|---- 100 ----|
+           59s              61s      200 in two seconds
+
+sliding:  the last 60 seconds, always</code></pre></section><section><h2>The token bucket</h2><p>The bucket holds tokens and refills at a steady rate. A request takes a token, and when the bucket is empty the request waits or is refused. The burst size is the depth of the bucket, so a bucket of twenty allows twenty requests at once and then the steady rate.</p><pre><code>capacity = 20      the burst
+rate     = 5 / sec  the refill
+
+take a token or wait for one</code></pre></section><section><h2>Where the limiter state lives</h2><p>A limiter in one process only limits that process. With several instances the limit has to be shared, and the shared state is a Redis counter — which is why the rate limiter chapter is next to the Redis chapter.</p><pre><code>one process:  the counter is in memory
+several:      the counter is in Redis
+
+# INCR with an expiry
+const count = await redis.incr(key);
+if (count === 1) await redis.expire(key, 60);</code></pre></section><section><h2>Limiting per session</h2><p>Limiting per IP punishes people behind a shared address. Limiting per session or per API key is fairer and it needs an identifier the client actually has. The trade is that a client can get a new identifier and start again, which is why the two are used together.</p><pre><code>key = &quot;rl:&quot; + (sessionId || apiKey || ip)
+
+# the stricter of the two limits applies</code></pre></section><section><h2>WebSockets</h2><p>A WebSocket is one long connection, so the things that matter are different: the handshake, the ping interval that detects a dead connection, and how many connections one client may hold open.</p><pre><code>io.on(&quot;connection&quot;, (socket) =&gt; {
+  socket.on(&quot;message&quot;, (m) =&gt; broadcast(m));
+  socket.pingInterval = 25000;
+});</code></pre></section><section><h2>Sharing a session across servers</h2><p>With several servers behind a load balancer, the session has to live somewhere shared. Storing it in Redis is the usual answer, and the alternative — a sticky session — is simpler but breaks when the server dies.</p><pre><code>// every server reads the same session store
+const session = await redis.get(&quot;sess:&quot; + sid);
+
+// or: the balancer pins the client to one server
+// which works until that server goes down</code></pre></section><section><h2>Real-time with Socket.IO and Redis</h2><p>Socket.IO keeps the connection and emits events. The Redis adapter lets several nodes share the same room, so a message published on one node reaches the clients connected to another.</p><pre><code>io.adapter(createAdapter(redisClient));
+
+io.to(&quot;room:42&quot;).emit(&quot;message&quot;, payload);</code></pre></section><section><h2>VXLAN</h2><p>VXLAN is the overlay that carries pod traffic between nodes. It wraps an inner Ethernet frame in a UDP packet, so a pod address works across the physical network without the physical network knowing anything about it.</p><pre><code>inner frame  the pod-to-pod packet
+outer        UDP with a VXLAN header
+
+the outer address is the node address</code></pre></section><section><h2>Multi-tenant VXLAN</h2><p>When several clusters share the same physical network, each one gets its own VXLAN network identifier. The identifier is what keeps their traffic apart, and it is the part that has to be planned rather than chosen.</p><pre><code>cluster A  VNI 100010
+cluster B  VNI 100020
+
+the VNI separates the tenants</code></pre></section><section><h2>Mininet</h2><p>Mininet makes a network of virtual hosts and switches in one command. It is the tool for practising routing and switching without physical machines, and the hosts are processes, so a command on one is a command on the machine.</p><pre><code>mn --topo single,3 --switch ovs --controller none
+
+# the hosts
+h1 ping h2
+h1 ip addr</code></pre></section><section><h2>Building a topology</h2><p>A Mininet topology names the hosts, the switches and the links, and it is Python. The controller is what programs the forwarding, and a dumb switch forwards by MAC while a controller can make it behave like a router.</p><pre><code>class MyTopo(Topo):
+    def build(self):
+        h1 = self.addHost(&quot;h1&quot;)
+        h2 = self.addHost(&quot;h2&quot;)
+        s1 = self.addSwitch(&quot;s1&quot;)
+        self.addLink(h1, s1)
+        self.addLink(h2, s1)</code></pre></section><section><h2>Layer 2 and layer 3</h2><p>Layer 2 forwarding is by MAC address and stays inside a broadcast domain. Layer 3 forwarding is by IP address and needs a router, because the destination is on a different subnet. The exercise pairs are usually the same topology seen from each layer.</p><pre><code>layer 2:  by MAC, inside the subnet
+layer 3:  by IP, across subnets, needs a gateway
+
+ping h2 works in both; the path is not the same</code></pre></section><section><h2>VLANs</h2><p>A VLAN splits one switch into several logical switches, and the tag in the frame is what keeps them apart. Two hosts on different VLANs cannot talk without a router, which is the whole point of putting them apart.</p><pre><code>s1 vlan 10
+s1 vlan 20
+
+h1 in vlan 10 and h2 in vlan 20 need a router</code></pre></section><section><h2>ARP</h2><p>ARP resolves an IP address to a MAC address, and it only works inside a subnet. Every host keeps an ARP cache, and the entry is what a switch uses to send a frame to the right port.</p><pre><code>arp -n
+# the mapping from IP to MAC, per subnet</code></pre></section><section><h2>A NAT in Mininet</h2><p>A NAT gateway rewrites the source address on the way out and the destination on the way back. It is the same mechanism as the cloud NAT gateway, and the masquerade rule is what implements it.</p><pre><code>iptables -t nat -A POSTROUTING -s 10.0.0.0/24 -j MASQUERADE
+
+# the private side cannot be reached from outside</code></pre></section><section><h2>Two subnets with routing</h2><p>Two subnets need a router between them, and the router needs a route to each. In Mininet the router is a host with two interfaces and the forwarding turned on, which is the cleanest way to see what a router actually is.</p><pre><code>cat /proc/sys/net/ipv4/ip_forward
+
+# 1
+# and a route on each side</code></pre></section><section><h2>Check your understanding</h2><p>Name the four service types, write an ingress rule and write a network policy that only lets one pod talk to another.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=vxlan-001-multi-host-container-networking-with-vxl">Multi-Host Container Networking with VXLAN</a></li><li><a href="../../devops.html?exercise=vxlan-002-multi-tenant-vxlan">Multi tenant vxlan</a></li><li><a href="../../devops.html?exercise=socketlabs-001-introduction-to-socket-io">Introduction to socket bidirectional</a></li><li><a href="../../devops.html?exercise=socketlabs-002-chat-app-with-socket-io">Chat app with socket previous</a></li><li><a href="../../devops.html?exercise=socketlabs-003-chat-app-with-socket-io-and-redis">Chat app with socket io and Redis</a></li><li><a href="../../devops.html?exercise=socketlabs-004-session-sharing-across-multiple-servers-">Session sharing across multiple servers</a></li><li><a href="../../devops.html?exercise=ratelimit-001-fixed-window-rate-limiter-in-node-js">Fixed window rate limiter in Node JavaScript</a></li><li><a href="../../devops.html?exercise=ratelimit-002-sliding-window-rate-limiter-in-node-js">Sliding window rate limiter in Node JavaScript</a></li><li><a href="../../devops.html?exercise=ratelimit-003-token-bucket-rate-limiter-in-node-js">Token bucket rate limiter in Node JavaScript</a></li><li><a href="../../devops.html?exercise=ratelimit-004-user-session-based-rate-limiter-in-node-">User session based rate limiter in Node</a></li><li><a href="../../devops.html?exercise=ratelimit-005-scalable-user-session-based-rate-limiter">Scalable user session based rate limiter</a></li><li><a href="../../devops.html?exercise=mininet-001-simulating-a-simple-network-with-mininet">Simulating a simple network with mininet</a></li><li><a href="../../devops.html?exercise=mininet-002-configure-and-manage-network-flows-at-di">Configure and manage network flows at different</a></li><li><a href="../../devops.html?exercise=mininet-003-layer-2-traffic-forwarding-setup-in-mini">Layer traffic forwarding setup in mini</a></li><li><a href="../../devops.html?exercise=mininet-004-layer-3-traffic-forwarding-setup-in-mini">Layer traffic forwarding setup in mini (Part 2)</a></li><li><a href="../../devops.html?exercise=mininet-005-layer-4-traffic-forwarding-setup-in-mini">Layer traffic forwarding setup in mininet</a></li><li><a href="../../devops.html?exercise=mininet-006-simulating-a-two-subnet-network-topology">Simulating a two subnet network topology</a></li><li><a href="../../devops.html?exercise=mininet-007-arp-fundamentals-and-advanced-topologies">ARP fundamentals and advanced topologies</a></li><li><a href="../../devops.html?exercise=mininet-008-simulating-vlan-networks-with-mininet">Simulating VLAN networks with mininet</a></li><li><a href="../../devops.html?exercise=mininet-009-mininet-network-topologies">Mininet network topologies</a></li><li><a href="../../devops.html?exercise=mininet-010-mininet-custom-network-topologies">Mininet custom network topologies</a></li><li><a href="../../devops.html?exercise=mininet-011-two-subnet-network-topology-with-routing">Two subnet network topology with routing</a></li><li><a href="../../devops.html?exercise=mininet-012-configuring-a-nat-gateway-in-mininet">Configuring a NAT gateway in mininet</a></li></ul></section><nav aria-label="Chapter navigation"><a href="observability-tempo-for-k8s.html">Previous chapter</a><a href="aws-and-the-vpc-simulator.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PHP · Loops · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">PHP Lab</a></p><h1>PHP · Loops</h1><p>Repeat work, and stop when it is time to stop.</p><section><h2>for</h2><p>A `for` loop has three parts: the starting value, the condition that is checked before each turn, and the step that runs after each turn. It is the right loop when you know how many times you are going around.</p><pre><code>for ($i = 0; $i &lt; 5; $i++) {
+    echo &quot;Line $i\n&quot;;
+}
+
+// count down
+for ($i = 10; $i &gt; 0; $i -= 2) {
+    echo $i;
+}</code></pre></section><section><h2>foreach</h2><p>`foreach` walks an array or an object, and it is the loop you will use most. With one variable you get the value, and with two you get the key and the value. The `key =&gt; value` form is the one that shows the keys.</p><pre><code>$scores = [&quot;ali&quot; =&gt; 88, &quot;sara&quot; =&gt; 74];
+
+foreach ($scores as $name =&gt; $score) {
+    echo &quot;$name scored $score\n&quot;;
+}
+
+foreach ([1, 2, 3] as $n) {
+    echo $n;
+}</code></pre></section><section><h2>while and do while</h2><p>A `while` loop checks the condition before each turn, so it may run zero times. A `do while` runs the body first and then checks, so it always runs at least once. That difference matters when the loop body sets up the condition.</p><pre><code>$i = 0;
+while ($i &lt; 3) {
+    echo $i++;
+}
+
+$j = 10;
+do {
+    echo $j--;
+} while ($j &gt; 8);   // runs three times, not zero</code></pre></section><section><h2>break and continue</h2><p>`break` leaves the loop entirely. `continue` skips the rest of this turn and starts the next one. In a nested loop, `break 2` leaves both loops and `continue 2` continues the outer one, which is how you leave a double loop early.</p><pre><code>foreach ($rows as $row) {
+    foreach ($row as $cell) {
+        if ($cell === &quot;skip&quot;) {
+            continue 2;   // skip to the next row
+        }
+        if ($cell === &quot;stop&quot;) {
+            break 2;      // leave both loops
+        }
+    }
+}</code></pre></section><section><h2>The loop functions</h2><p>`array_map` applies a function to every element and returns a new array. `array_filter` keeps the elements for which the callback is true. `array_reduce` folds the array into a single value. They take a callback, so the loop is written as a function rather than as a block.</p><pre><code>$prices = [1200, 800, 1500];
+$withTax = array_map(fn($p) =&gt; $p * 1.15, $prices);
+
+$cheap = array_filter($prices, fn($p) =&gt; $p &lt; 1000);
+
+$total = array_reduce($prices, fn($carry, $p) =&gt; $carry + $p, 0);
+
+$upper = array_map(&quot;strtoupper&quot;, [&quot;ali&quot;, &quot;sara&quot;]);</code></pre></section><section><h2>Iterating over the keys</h2><p>When you need the key of the current element inside the body, use `array_key_first` and `array_key_last`, or the `key` and `current` functions with a pointer that you move with `next`. The modern way to loop over an array with its keys is `foreach` with two variables, which is what you should reach for.</p><pre><code>$items = [&quot;a&quot; =&gt; 1, &quot;b&quot; =&gt; 2];
+
+foreach ($items as $key =&gt; $value) {
+    echo &quot;$key =&gt; $value\n&quot;;
+}
+
+$first = array_key_first($items);   // &quot;a&quot;
+$last  = array_key_last($items);    // &quot;b&quot;
+
+// flipping the pairs:
+$flipped = array_flip($items);</code></pre></section><section><h2>Check your understanding</h2><p>Write a foreach over an associative array, say the difference between while and do while, and name what array_map returns.</p></section><section><h2>Practice</h2><ul><li><a href="../../php.html?exercise=php-09-while-loop">While loop</a></li><li><a href="../../php.html?exercise=php-10-for-loop">For loop</a></li><li><a href="../../php.html?exercise=php-11-foreach-loop">Walk through an array</a></li></ul></section><nav aria-label="Chapter navigation"><a href="php-control-flow.html">Previous chapter</a><a href="php-arrays.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloudflare · Durable Objects · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cloudflare Lab</a></p><h1>Cloudflare · Durable Objects</h1><p>Hold state that has to be correct, for one thing at a time.</p><section><h2>One name, one instance</h2><p>A Durable Object is a Worker with persistent storage attached, and it has a globally unique name. Every request for that name goes to the same instance, wherever it is running, and an instance handles its events one at a time. That is the whole idea: state that has to be strongly consistent and belongs to one thing, a room, a tenant, a user, a booking.</p><pre><code>import { DurableObject } from &quot;cloudflare:workers&quot;;
+
+export class Counter extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);   // required when you extend the base class
+  }
+
+  async fetch(request) {
+    return new Response(&quot;ok&quot;);
+  }
+}
+
+export default {
+  async fetch(request, env) {
+    const stub = env.COUNTER.getByName(&quot;room-1&quot;);
+    return new Response(await stub.increment());
+  }
+};</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dk4UXEfZf3sc">Durable Objects Finally Make Sense</a></p></section><section><h2>Calling it over RPC</h2><p>A public method on the class is an RPC method and it can be called straight on the stub. The types are checked against the class, so the call reads like an ordinary method call. This is much easier than the old pattern of building a request and handling a response body.</p><pre><code>const stub = env.COUNTER.getByName(&quot;room-1&quot;);
+const value = await stub.increment();
+const joined = await stub.add(&quot;sabbir&quot;);</code></pre></section><section><h2>The SQLite storage</h2><p>The storage on a Durable Object can be SQLite-backed, and that is the recommended backend and the only one available on the free plan. You reach it through `this.ctx.storage.sql` and run plain SQL. The cursor you get back has `next`, `toArray`, `one` and `raw`, and you should consume it before you await anything, because a cursor does not hold a stable snapshot.</p><pre><code>async count() {
+  const cursor = this.ctx.storage.sql.exec(
+    &quot;SELECT count FROM visitors&quot;
+  );
+  return cursor.one().count;
+}</code></pre></section><section><h2>Transactions</h2><p>You cannot run `BEGIN TRANSACTION` or `SAVEPOINT` through the `exec` call. Instead there is a `transaction` function, synchronous or asynchronous, and on a SQLite-backed object the direct SQL calls are part of the transaction automatically. The synchronous KV API is also there on a SQLite object, backed by a hidden table that SQL cannot see.</p><pre><code>// Synchronous:
+this.ctx.storage.transactionSync(() =&gt; {
+  this.ctx.storage.sql.exec(&quot;UPDATE counters SET n = n + 1&quot;);
+});
+
+// Asynchronous:
+await this.ctx.storage.transaction(async () =&gt; {
+  await this.ctx.storage.put(&quot;key&quot;, &quot;value&quot;);
+});</code></pre></section><section><h2>Why the single thread is a feature</h2><p>Because one instance handles its events one at a time, a counter needs no lock and a booking needs no distributed mutex. That is the reason to reach for a Durable Object rather than KV: the consistency is exact and the ordering is guaranteed. The cost is that the work per name is serialised, so a hot key is a bottleneck by design.</p><pre><code>// No lock needed: the events arrive one at a time.
+async increment() {
+  const row = this.ctx.storage.sql.exec(
+    &quot;SELECT n FROM counters WHERE id = 1&quot;
+  ).one();
+  const next = (row?.n ?? 0) + 1;
+  this.ctx.storage.sql.exec(
+    &quot;UPDATE counters SET n = ? WHERE id = 1&quot;, next
+  );
+  return next;
+}</code></pre></section><section><h2>WebSockets and hibernation</h2><p>A Durable Object is the natural home for a WebSocket, because it holds the state for one connection set. The pair is made with `WebSocketPair`, and the server side is handed to the context with `acceptWebSocket`. Hibernation is what makes it affordable: an idle object is evicted from memory, the connection stays open, and the billable duration stops accumulating while it sleeps.</p><pre><code>async fetch(request) {
+  const pair = new WebSocketPair();
+  const [client, server] = Object.values(pair);
+  this.ctx.acceptWebSocket(server);      // not server.accept()
+
+  return new Response(null, { status: 101, webSocket: client });
+}
+
+async webSocketMessage(ws, message) {
+  ws.send(`you said ${message}`);
+}</code></pre></section><section><h2>Attachments and the close codes</h2><p>An attachment holds per-connection state across hibernation, up to 16,384 bytes, and it must survive structured cloning. The close codes 1004, 1005, 1006 and 1015 cannot be sent explicitly, because 1006 in particular is the abnormal disconnect and there is no close frame to acknowledge it.</p><pre><code>// Keep the state on the connection.
+server.serializeAttachment({ userId: &quot;u-1&quot; });
+
+// And read it back:
+const state = ws.deserializeAttachment();
+
+// Close codes 1004, 1005, 1006 and 1015 cannot be sent.</code></pre></section><section><h2>The configuration</h2><p>The config names the binding, the class and the storage backend. The `exports` map is what tells the runtime that the class is a Durable Object and that its storage is SQLite. A class that is not declared here cannot be bound, and the deploy fails rather than leaving a broken object in place.</p><pre><code>{
+  &quot;durable_objects&quot;: {
+    &quot;bindings&quot;: [
+      { &quot;name&quot;: &quot;COUNTER&quot;, &quot;class_name&quot;: &quot;Counter&quot; }
+    ]
+  },
+  &quot;exports&quot;: {
+    &quot;Counter&quot;: { &quot;type&quot;: &quot;durable-object&quot;, &quot;storage&quot;: &quot;sqlite&quot; }
+  }
+}</code></pre></section><section><h2>What it costs and what it is for</h2><p>The SQLite backend also gives point-in-time recovery, so the SQL and the KV contents can be restored to any point in the previous 30 days. The use cases are the ones where a name owns a piece of state: collaborative editing, chat, bookings, rate limiting, per-tenant settings and the WebSocket fan-out that goes with them.</p><pre><code>// Where a Durable Object earns its place:
+// chat rooms, collaborative documents
+// bookings and reservations
+// rate limiters
+// per-user and per-tenant state
+// WebSocket fan-out
+
+// SQLite objects support PITR back 30 days.</code></pre></section><section><h2>Check your understanding</h2><p>Write a Durable Object with a method that increments a counter held in its SQLite storage, and say why the counter does not need a lock.</p></section><section><h2>Practice</h2><ul><li><a href="../../cloudflare.html?exercise=cf-65-do-class">Write the Durable Object class</a></li><li><a href="../../cloudflare.html?exercise=cf-66-do-rpc">Call the object over RPC</a></li><li><a href="../../cloudflare.html?exercise=cf-67-do-sql">Read the state with SQL</a></li><li><a href="../../cloudflare.html?exercise=cf-68-do-exec-one">Take the first row</a></li><li><a href="../../cloudflare.html?exercise=cf-69-do-websocket">Accept a WebSocket</a></li><li><a href="../../cloudflare.html?exercise=cf-70-do-hibernation">Turn on WebSocket hibernation</a></li><li><a href="../../cloudflare.html?exercise=cf-71-do-attachments">Keep state on the connection</a></li><li><a href="../../cloudflare.html?exercise=cf-72-do-config">Declare the Durable Object</a></li><li><a href="../../cloudflare.html?exercise=cf-73-do-single-threaded">Reason about the single thread</a></li><li><a href="../../cloudflare.html?exercise=cf-74-do-alarm">Set an alarm</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloudflare-r2.html">Previous chapter</a><a href="cloudflare-cdn-caching.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data services · Comparing two trees · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">SQL Lab</a></p><h1>Data services · Comparing two trees</h1><p>Find the files that differ between two devices by walking down from the root, instead of comparing every file.</p><section><h2>The comparison, from the top</h2><p>Two devices are in step when their root hashes are equal, and that is the only case where nothing has to be transferred. When the roots differ, the client asks the server for the children of the root, compares those hashes, and descends only into the pairs that differ. Each level costs a round trip, and the tree is shallow, so the number of round trips is small no matter how many files there are.</p><pre><code>// The client holds rootA, the server holds rootB
+if (rootA === rootB) return [];      // identical, nothing to do
+
+const missing = [];
+walk(clientNode, serverNode):
+  if (clientNode.hash === serverNode.hash) return;
+  if (clientNode.isLeaf) { missing.push(clientNode.path); return; }
+  for (const child of clientNode.children)
+    walk(child, serverChild(child.path));</code></pre></section><section><h2>Only the differing files are transferred</h2><p>The walk stops as soon as a pair matches, so a branch that is identical is never expanded. What is left at the end is exactly the set of files that are on one device and not the other, or that differ between them. Those are the only files transferred, which is what makes the sync proportional to the change rather than to the size of the directory.</p><pre><code>// The walk produced exactly the differing files
+[
+  &quot;notes/todo.md&quot;,      // changed on the client
+  &quot;photos/new.jpg&quot;       // exists only on the client
+]</code></pre></section><section><h2>A file that exists on one side only</h2><p>A missing node is a difference in itself, and it is not hashed against anything. If the client has a file the server has never seen, the whole branch is missing, and the client sends those files without asking about them one at a time. If the server has a file the client has never seen, the server sends it down instead. The comparison decides who has what; the transfer moves it.</p><pre><code>// The client asks about a path it does not know
+GET /sync/file?path=photos/new.jpg
+
+// 404 means the server has never seen it, so the client uploads
+// 200 means the server has it, so the client downloads</code></pre></section><section><h2>When the roots match but the files do not</h2><p>This should not happen: the root is a hash of everything under it. If the roots match and a file differs, then the hash function has collided or something has corrupted the tree. The practical response is to trust the tree and re-upload the odd file, and the useful lesson is that the tree is only as good as the hash function under it — which is why the hash function is part of the design and not an implementation detail.</p><pre><code>// Roots match: the trees agree
+if (rootA === rootB) {
+  // A file that still differs is a collision or a corrupt node.
+  // Re-hash it and, if it really changed, force it through.
+  const fresh = await hashFile(path);
+  if (fresh !== knownHash(path)) await upload(path, fresh);
+}</code></pre></section><section><h2>Check your understanding</h2><p>Describe how two devices find the files that differ by comparing their roots, and explain what happens when one device has a file the other has never seen.</p></section><section><h2>Practice</h2><ul><li><a href="../../sql.html?exercise=metadatasync-005-sync-two-devices-by-comparing-root-hashes">Sync two devices by comparing root hashes</a></li></ul></section><nav aria-label="Chapter navigation"><a href="data-services-merkle-tree-state.html">Previous chapter</a><a href="../../exams/?track=sql">Take practical exam</a></nav></main></body></html>

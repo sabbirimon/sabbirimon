@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI engineering · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">ML Engineering Lab</a></p><h1>AI engineering</h1><p>Fine-tune a pretrained model cheaply, and know why that works.</p><section><h2>What fine-tuning changes</h2><p>Fine-tuning continues the training of a pretrained model on your own data. The weights change, so the model learns a new behaviour rather than being told one, and the cost is far lower than training from scratch because only a small part of the model moves.</p><pre><code>Full fine-tuning     every weight changes, most of the GPU time
+Adapter / LoRA       a small extra set of weights is trained
+Prompting           no weights change at all</code></pre></section><section><h2>Low-rank adaptation</h2><p>LoRA works on the observation that the change a fine-tune makes to a weight matrix is often low rank. Instead of training the whole matrix, it trains two thin matrices whose product is the change, and adds that to the original weights.</p><pre><code>W  is d x d, frozen
+A  is d x r, trained     A @ B is d x d and low rank
+B  is r x d, trained     r is much smaller than d
+
+W_effective = W + (alpha / r) * (A @ B)</code></pre></section><section><h2>Preparing the data</h2><p>The examples are pairs of a prompt and the answer you want. The formatting has to match what the model saw in training, or the fine-tune is teaching it a new format at the same time as a new behaviour.</p><pre><code>{
+  &quot;instruction&quot;: &quot;Summarise the ticket in one line.&quot;,
+  &quot;input&quot;: &quot;Customer cannot log in after the update.&quot;,
+  &quot;output&quot;: &quot;Login is broken since the update.&quot;
+}
+
+# the template matters more than the data size</code></pre></section><section><h2>Training the adapter</h2><p>Only the adapter weights are trainable, so the optimiser is much smaller and the memory needed for the gradients drops by a wide margin. The base model stays frozen and can be shared between many adapters.</p><pre><code>from peft import LoraConfig, get_peft_model
+
+config = LoraConfig(
+    r=16,
+    lora_alpha=32,
+    target_modules=[&quot;q_proj&quot;, &quot;v_proj&quot;],
+    lora_dropout=0.05,
+    task_type=&quot;CAUSAL_LM&quot;,
+)
+
+model = get_peft_model(base_model, config)
+model.print_trainable_parameters()
+# trainable params: 0.4% of all params</code></pre></section><section><h2>Check your understanding</h2><p>Say what LoRA trains and why it is cheaper than a full fine-tune, and show the adapter configuration for a rank of sixteen.</p></section><section><h2>Practice</h2><ul><li><a href="../../ml-engineering.html?exercise=aieng-001-parameter-efficient-fine-tuning-peft-wit">Parameter-Efficient Fine-Tuning (PEFT) with LoRA</a></li></ul></section><nav aria-label="Chapter navigation"><a href="ai-engineering-minitorch-labs.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java · Control flow · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Java &amp; Kotlin Lab</a></p><h1>Java · Control flow</h1><p>Choose between paths with if, else and switch.</p><section><h2>if, else if, else</h2><p>A condition is a boolean expression. The block that matches runs and the rest are skipped, and a chain stops at the first match.</p><pre><code>int score = 72;
+
+if (score &gt;= 90) {
+    System.out.println(&quot;A&quot;);
+} else if (score &gt;= 70) {
+    System.out.println(&quot;B&quot;);
+} else {
+    System.out.println(&quot;C&quot;);
+}</code></pre></section><section><h2>The comparison operators</h2><p>Java compares with `==` and `!=`, and orders with `&lt;`, `&gt;`, `&lt;=` and `&gt;=`. The equality operator is different from the assignment operator, and mixing them up is a classic bug.</p><pre><code>int a = 5, b = 5;
+
+if (a == b) { }   // true: the values are equal
+if (a = b) { }    // compiles, but assigns b to a — a mistake
+
+// For strings, compare the contents, not the references
+if (name.equals(&quot;Imon&quot;)) { }</code></pre></section><section><h2>switch</h2><p>A switch picks one branch by the value of a single expression. Without `break` it falls through to the next case, and the `default` branch handles everything else.</p><pre><code>int day = 3;
+
+switch (day) {
+    case 1:
+        System.out.println(&quot;Monday&quot;);
+        break;
+    case 2:
+        System.out.println(&quot;Tuesday&quot;);
+        break;
+    default:
+        System.out.println(&quot;Another day&quot;);
+}</code></pre></section><section><h2>The switch expression</h2><p>Since Java 14 a switch can be an expression that produces a value. It still needs `break` unless it is an arrow form, and the arrow form is the one people write now.</p><pre><code>int day = 3;
+
+String name = switch (day) {
+    case 1, 7 -&gt; &quot;Weekend start&quot;;
+    case 2, 3, 4, 5, 6 -&gt; &quot;Weekday&quot;;
+    default -&gt; &quot;Unknown&quot;;
+};
+
+System.out.println(name);</code></pre></section><section><h2>Check your understanding</h2><p>Write an if/else chain and a switch that picks the right branch for a given value.</p></section><section><h2>Practice</h2><ul><li><a href="../../java.html?exercise=java-06-if-statement">Branch on a condition</a></li><li><a href="../../java.html?exercise=java-07-else-branch">Else branch</a></li><li><a href="../../java.html?exercise=java-08-switch">The switch statement in Java</a></li></ul></section><nav aria-label="Chapter navigation"><a href="java-basics.html">Previous chapter</a><a href="java-loops.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JavaScript · Timers &amp; storage · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Code Lab</a></p><h1>JavaScript · Timers &amp; storage</h1><p>Learn to run code later, and to remember something between visits.</p><section><h2>setTimeout runs once, later</h2><p>The delay is in milliseconds, so half a second is 500.</p><pre><code>setTimeout(() =&gt; {
+  console.log(&quot;Ready&quot;);
+}, 500);</code></pre></section><section><h2>setInterval runs again and again</h2><p>It keeps going until you stop it with clearInterval.</p><pre><code>const id = setInterval(() =&gt; {
+  counter += 1;
+}, 1000);
+clearInterval(id);</code></pre></section><section><h2>localStorage keeps a value between visits</h2><p>It holds strings only, and it belongs to the origin the page came from.</p><pre><code>localStorage.setItem(&quot;score&quot;, &quot;42&quot;);
+localStorage.getItem(&quot;score&quot;);</code></pre></section><section><h2>Remove it when it is no longer wanted</h2><p>removeItem deletes one key and clear empties the whole store.</p><pre><code>localStorage.removeItem(&quot;score&quot;);
+localStorage.clear();</code></pre></section><section><h2>Read it back safely</h2><p>A key that was never set gives back null, so check before you use the value.</p><pre><code>const saved = localStorage.getItem(&quot;score&quot;);
+if (saved === null) {
+  console.log(&quot;nothing saved yet&quot;);
+}</code></pre></section><section><h2>Check your understanding</h2><p>The checker looks for the timer and storage calls the exercise names: setTimeout, setInterval, localStorage, setItem or getItem.</p></section><section><h2>Practice</h2><ul><li><a href="../../lab.html?exercise=w3-js-timers-01-settimeout">Run it later</a></li><li><a href="../../lab.html?exercise=w3-js-timers-02-setinterval">W3 JavaScript timers setinterval</a></li><li><a href="../../lab.html?exercise=w3-js-storage-01-setitem">Remember a value</a></li><li><a href="../../lab.html?exercise=w3-js-storage-02-getitem">Read it back</a></li></ul></section><nav aria-label="Chapter navigation"><a href="javascript-events.html">Previous chapter</a><a href="javascript-error-handling.html">Next chapter</a></nav></main></body></html>

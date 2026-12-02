@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PHP · Arrays · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">PHP Lab</a></p><h1>PHP · Arrays</h1><p>Use the two kinds of array PHP has, and the functions that work on them.</p><section><h2>An indexed array</h2><p>An indexed array is an ordered list with numeric keys that start at zero and are added as you go. The short syntax `[]` builds one, and `$array[] = $value` appends. The `array()` syntax is the older form of the same thing.</p><pre><code>$fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;];
+$fruits[] = &quot;date&quot;;
+
+$old = array(&quot;apple&quot;, &quot;banana&quot;);
+
+echo $fruits[0];       // apple
+echo count($fruits);  // 4</code></pre></section><section><h2>An associative array</h2><p>An associative array is a map of keys to values, and the keys are strings or integers you choose. It is the workhorse of PHP, used for configuration, for a row of data and for named arguments alike. You can also build one by converting an indexed array with `array_combine`.</p><pre><code>$user = [
+    &quot;name&quot; =&gt; &quot;Sabbir&quot;,
+    &quot;role&quot; =&gt; &quot;admin&quot;,
+    &quot;active&quot; =&gt; true,
+];
+
+echo $user[&quot;name&quot;];
+
+$keys = [&quot;id&quot;, &quot;name&quot;];
+$values = [1, &quot;Sabbir&quot;];
+$row = array_combine($keys, $values);</code></pre></section><section><h2>Adding, changing and removing</h2><p>You set a value with the square brackets, `unset` removes a key, and `array_key_exists` checks whether a key is there. The `??` operator is the short way to read a key that might not be there without a notice.</p><pre><code>$user[&quot;email&quot;] = &quot;s@example.com&quot;;   // add or change
+unset($user[&quot;active&quot;]);              // remove
+
+if (array_key_exists(&quot;email&quot;, $user)) { echo $user[&quot;email&quot;]; }
+
+echo $user[&quot;nickname&quot;] ?? &quot;none&quot;;    // no warning if it is missing</code></pre></section><section><h2>The functions that reshape an array</h2><p>`array_slice` takes a part of it, `array_merge` joins two, `array_keys` and `array_values` swap between the two halves, `array_reverse` turns it around and `array_unique` drops the duplicates. Most of them return a new array, which is why you assign the result.</p><pre><code>$numbers = [1, 2, 3, 4, 5];
+
+$middle = array_slice($numbers, 1, 3);   // [2, 3, 4]
+$all = array_merge($numbers, [6, 7]);
+$keys = array_keys($user);
+$vals = array_values($user);
+$uniq = array_unique([1, 2, 2, 3]);</code></pre></section><section><h2>Searching and counting</h2><p>`in_array` looks for a value, `array_search` gives the key where it was found, and `array_key_exists` checks for a key. `count` gives the number of elements and `array_count_values` counts how often each value appears. `isset` is the quick check that a key exists and is not null.</p><pre><code>in_array(&quot;admin&quot;, $roles);            // true or false
+$key = array_search(&quot;Sabbir&quot;, $names);
+array_key_exists(&quot;email&quot;, $user);
+isset($user[&quot;email&quot;]);
+
+count($items);
+array_count_values([&quot;a&quot;, &quot;b&quot;, &quot;a&quot;]);   // [&quot;a&quot; =&gt; 2, &quot;b&quot; =&gt; 1]</code></pre></section><section><h2>Sorting and the array functions</h2><p>There is a whole family of sort functions, and the choice between them is about what happens to the keys. `sort` reindexes from zero, `rsort` sorts the other way, `asort` keeps the keys and sorts by value, `ksort` keeps the keys and sorts by key, and `usort` sorts with a comparison function of your own.</p><pre><code>sort($numbers);        // reindexed, ascending
+rsort($numbers);       // reindexed, descending
+asort($user);          // keeps the keys, sorted by value
+ksort($user);          // keeps the keys, sorted by key
+arsort($user);
+krsort($user);
+
+usort($items, fn($a, $b) =&gt; $a[&quot;age&quot;] &lt;=&gt; $b[&quot;age&quot;]);</code></pre></section><section><h2>Check your understanding</h2><p>Build an associative array, add and remove a key safely, and say the difference between sort and asort.</p></section><section><h2>Practice</h2><ul><li><a href="../../php.html?exercise=php-12-arrays">Make an array</a></li><li><a href="../../php.html?exercise=php-13-associative-array">Associative array</a></li><li><a href="../../php.html?exercise=php-14-array-functions">Array functions</a></li></ul></section><nav aria-label="Chapter navigation"><a href="php-loops.html">Previous chapter</a><a href="php-functions.html">Next chapter</a></nav></main></body></html>

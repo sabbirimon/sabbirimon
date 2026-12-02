@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mobile · Testing and release · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Mobile Lab</a></p><h1>Mobile · Testing and release</h1><p>Prove the app works before it ships, and get it into a store.</p><section><h2>The three kinds of test</h2><p>A unit test checks one piece of logic on its own, and it is fast and has no device involved. A widget or component test puts the screen in front of you and checks what it draws. An integration or UI test drives the real app on a real device or emulator and checks the whole journey. The order of cost is unit, then widget, then integration, so the bulk of the tests belong at the cheap end.</p><pre><code>// A unit test, in Xcode
+func testTotalIsSumOfLines() {
+    let cart = Cart(items: [Line(price: 5), Line(price: 7)])
+    XCTAssertEqual(cart.total, 12)
+}
+
+// A widget test, in Flutter
+testWidgets('shows the note title', (tester) async {
+  await tester.pumpWidget(const NotesApp());
+  expect(find.text('First note'), findsOneWidget);
+});</code></pre></section><section><h2>What to test</h2><p>Test the things that are easy to get wrong and expensive when they break: the money, the dates, the state transitions and the parsing. Testing that a button is a button proves nothing. The rule is that a test should fail when the behaviour is wrong, so a test that cannot fail is a test that has to be deleted.</p><pre><code>// Worth testing
+func testRoundingHalfUp() { XCTAssertEqual(round(2.5), 3) }
+func testExpiredTokenIsRejected() { ... }
+
+// Not worth testing
+func testButtonHasTitle() { XCTAssertEqual(button.title, &quot;Add&quot;) }</code></pre></section><section><h2>The emulator and the real device</h2><p>The emulator is a computer pretending to be a phone, and it is good for the layout and the logic. It is not good for the camera, the push notifications, the Bluetooth or the performance, because it is not doing the real work. Before a release the app has to be on a real device, because that is where the bugs are that the store reviewers will find.</p><pre><code># Android
+flutter devices
+flutter run -d emulator-5554
+flutter run -d &lt;device-id&gt;
+
+# iOS
+xcrun simctl list devices available
+xcrun simctl boot &quot;iPhone 15&quot;
+
+# A real device on the network
+adb devices
+adb install -r app-release.apk</code></pre></section><section><h2>The signing identity</h2><p>An app is signed with a private key, and the store uses that signature to know the app is really yours and to allow an update later. The key is the most important secret in the project: the one on the machine is the development key and it expires, and the upload key is the one that has to be backed up for years. A lost upload key means a new app in the store under a new name.</p><pre><code># Android: the upload key
+keytool -genkey -v -keystore upload.keystore \
+  -alias upload -keyalg RSA -keysize 2048 -validity 10000
+
+# Never commit it: keep it out of the repository
+# android/app/build.gradle reads it from the environment</code></pre></section><section><h2>The version and the build number</h2><p>The version is the number the reader sees and it goes up when the app changes. The build number is a separate counter the store uses to order the uploads, and it has to go up every time even when the version has not. An upload with the same build number as the last one is refused.</p><pre><code># Android, in build.gradle
+defaultConfig {
+    versionCode 42       // the build number, goes up every upload
+    versionName &quot;1.4.0&quot;  // the version the reader sees
+}
+
+# iOS, in project.pbxproj
+CURRENT_PROJECT_VERSION = 42;
+MARKETING_VERSION = 1.4.0;</code></pre></section><section><h2>The store listing</h2><p>The listing is the shop window: the title, the subtitle, the description, the screenshots, the icon and the privacy note. The screenshots are the whole pitch, and they are taken from the app rather than drawn by hand. The privacy note has to say what data is collected and why, and the store rejects an app that says one thing and does another.</p><pre><code>The listing needs:
+  - an icon, 1024 by 1024, no alpha
+  - 5 to 8 screenshots, taken from the app
+  - a description that says what the app does in the first line
+  - the privacy note: what is collected, and whether it is shared
+  - the age rating
+  - the export compliance answer</code></pre></section><section><h2>The release and the rollback</h2><p>A release is a build, a version and an upload, and the store takes a while to review it. That is why the first release should be small: get the app in, watch what the readers report, and fix the problems. A bad release can be pulled, and a bad update can be stopped before it reaches everybody, which is the reason to keep the version and the build number under control.</p><pre><code># Android
+cd android &amp;&amp; ./gradlew assembleRelease
+cd app/build/outputs/apk/release/
+
+# iOS
+xcodebuild -scheme Notes -configuration Release \
+  -archivePath build/Notes.xcarchive
+
+# Stop a rollout that is going wrong
+# The store console lets you halt the phased release</code></pre></section><section><h2>Check your understanding</h2><p>Write a unit test for a piece of logic, say what a real device is needed for that the emulator cannot do, and name the two version numbers an upload needs.</p></section><section><h2>Practice</h2><ul><li><a href="../../mobile.html?exercise=mobile-53-unit-test">Write a unit test for the logic that matters</a></li><li><a href="../../mobile.html?exercise=mobile-54-version-numbers">Set the version and the build number</a></li><li><a href="../../mobile.html?exercise=mobile-55-upload-key">Make the upload key and keep it out of the repository</a></li></ul></section><nav aria-label="Chapter navigation"><a href="mobile-react-native-in-depth.html">Previous chapter</a><a href="../../exams/?track=mobile">Take practical exam</a></nav></main></body></html>

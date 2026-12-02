@@ -1,0 +1,195 @@
+[
+  {
+    "title": "TypeScript in 100 seconds",
+    "url": "https://www.youtube.com/watch?v=zQnBQ4tB3ZA",
+    "provider": "YouTube",
+    "topics": [
+      "TypeScript Lab"
+    ]
+  },
+  {
+    "title": "JavaScript visualized: event loop, web APIs and the task queues",
+    "url": "https://www.youtube.com/watch?v=eiC58R16hb8",
+    "provider": "YouTube",
+    "topics": [
+      "Node.js Lab"
+    ]
+  },
+  {
+    "title": "Docker in 100 seconds",
+    "url": "https://www.youtube.com/watch?v=Gjnup-PuquQ",
+    "provider": "YouTube",
+    "topics": [
+      "Node.js Lab",
+      "DevOps Lab"
+    ]
+  },
+  {
+    "title": "React tutorial for beginners",
+    "url": "https://www.youtube.com/watch?v=Ke90Tje7VS0",
+    "provider": "YouTube",
+    "topics": [
+      "React Lab"
+    ]
+  },
+  {
+    "title": "React rendering and the lifecycle",
+    "url": "https://www.youtube.com/watch?v=WeBwQNPhEOE",
+    "provider": "YouTube",
+    "topics": [
+      "React Lab"
+    ]
+  },
+  {
+    "title": "10 React hooks explained",
+    "url": "https://www.youtube.com/watch?v=TNhaISOUy6Q",
+    "provider": "YouTube",
+    "topics": [
+      "React Lab"
+    ]
+  },
+  {
+    "title": "Django tutorial for beginners",
+    "url": "https://www.youtube.com/watch?v=rHux0gMZ3Eg",
+    "provider": "YouTube",
+    "topics": [
+      "Django Lab"
+    ]
+  },
+  {
+    "title": "CI/CD explained in 100 seconds",
+    "url": "https://www.youtube.com/watch?v=scEDHsr3APg",
+    "provider": "YouTube",
+    "topics": [
+      "DevOps Lab"
+    ]
+  },
+  {
+    "title": "Kubernetes explained in 100 seconds",
+    "url": "https://www.youtube.com/watch?v=PziYflu8cB8",
+    "provider": "YouTube",
+    "topics": [
+      "DevOps Lab"
+    ]
+  },
+  {
+    "title": "Learn Python — full course for beginners",
+    "url": "https://www.youtube.com/watch?v=rfscVS0vtbw",
+    "provider": "YouTube",
+    "topics": [
+      "Python & Data Lab"
+    ]
+  },
+  {
+    "title": "PHP and MySQL tutorial for beginners",
+    "url": "https://www.youtube.com/watch?v=KliovApjIDs",
+    "provider": "YouTube",
+    "topics": [
+      "PHP Lab"
+    ]
+  },
+  {
+    "title": "Object-oriented programming, simplified",
+    "url": "https://www.youtube.com/watch?v=pTB0EiLXUC8",
+    "provider": "YouTube",
+    "topics": [
+      "Java & Kotlin Lab"
+    ]
+  },
+  {
+    "title": "ACID properties in databases",
+    "url": "https://www.youtube.com/watch?v=GAe5oB742dw",
+    "provider": "YouTube",
+    "topics": [
+      "Java & Kotlin Lab"
+    ]
+  },
+  {
+    "title": "You will never ask about pointers again",
+    "url": "https://www.youtube.com/watch?v=2ybLD6_2gKM",
+    "provider": "YouTube",
+    "topics": [
+      "C & C++ Lab"
+    ]
+  },
+  {
+    "title": "Learn CSS grid — a 13 minute deep dive",
+    "url": "https://www.youtube.com/watch?v=EiNiSFIPIQE",
+    "provider": "YouTube",
+    "topics": [
+      "Frontend Lab"
+    ]
+  },
+  {
+    "title": "Learn flexbox in 8 minutes",
+    "url": "https://www.youtube.com/watch?v=phWxA89Dy94",
+    "provider": "YouTube",
+    "topics": [
+      "Frontend Lab"
+    ]
+  },
+  {
+    "title": "Linux file permissions: chmod, umask and ACLs",
+    "url": "https://www.youtube.com/watch?v=o_2aXxEqtao",
+    "provider": "YouTube",
+    "topics": [
+      "Linux Lab"
+    ]
+  },
+  {
+    "title": "Cloudflare Workers Explained",
+    "url": "https://www.youtube.com/watch?v=WDhruDqb5nM",
+    "provider": "YouTube",
+    "topics": [
+      "Cloudflare Lab"
+    ]
+  },
+  {
+    "title": "The Cloudflare Stack",
+    "url": "https://www.youtube.com/watch?v=FH5-m0aiO5g",
+    "provider": "YouTube",
+    "topics": [
+      "Cloudflare Lab"
+    ]
+  },
+  {
+    "title": "Build a Comments API with Cloudflare D1",
+    "url": "https://www.youtube.com/watch?v=egBdW6vBIhM",
+    "provider": "YouTube",
+    "topics": [
+      "Cloudflare Lab"
+    ]
+  },
+  {
+    "title": "Getting started with R2",
+    "url": "https://www.youtube.com/watch?v=TIp5sUZO4Uo",
+    "provider": "YouTube",
+    "topics": [
+      "Cloudflare Lab"
+    ]
+  },
+  {
+    "title": "Durable Objects Finally Make Sense",
+    "url": "https://www.youtube.com/watch?v=k4UXEfZf3sc",
+    "provider": "YouTube",
+    "topics": [
+      "Cloudflare Lab"
+    ]
+  },
+  {
+    "title": "What is DNS and how does it work?",
+    "url": "https://www.youtube.com/watch?v=p6XyztwXbr4",
+    "provider": "YouTube",
+    "topics": [
+      "Cloudflare Lab"
+    ]
+  },
+  {
+    "title": "How Cloudflare secures remote workforces with Zero Trust",
+    "url": "https://www.youtube.com/watch?v=RT5lXJvpjqQ",
+    "provider": "YouTube",
+    "topics": [
+      "Cloudflare Lab"
+    ]
+  }
+]

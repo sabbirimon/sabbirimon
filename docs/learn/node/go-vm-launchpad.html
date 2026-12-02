@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Go · VM-LaunchPad · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Node.js Lab</a></p><h1>Go · VM-LaunchPad</h1><p>Run Go on a cloud machine and keep it running.</p><section><h2>The concurrency patterns</h2><p>A Go service usually does many things at once: it accepts a request, calls three other services and writes the result. The patterns for this are a worker pool, a fan-out with a wait group, and a channel as a pipeline between the stages. The wait group is how you know when the parallel work has all finished.</p><pre><code>var wg sync.WaitGroup
+results := make(chan Result, len(ids))
+
+for _, id := range ids {
+	wg.Add(1)
+	go func(id string) {
+		defer wg.Done()
+		res, err := fetch(ctx, id)
+		if err != nil {
+			return
+		}
+		results &lt;- res
+	}(id)
+}
+
+wg.Wait()
+close(results)
+
+for r := range results {
+	// ...
+}</code></pre></section><section><h2>The worker pool</h2><p>A worker pool is a fixed set of workers reading from one channel. It bounds the number of things happening at once, which is what stops a burst of traffic from opening a thousand connections. The pool size is usually a small multiple of the number of cores.</p><pre><code>jobs := make(chan Job, 100)
+results := make(chan Result, 100)
+
+for i := 0; i &lt; runtime.NumCPU()*2; i++ {
+	go func() {
+		for job := range jobs {
+			results &lt;- process(job)
+		}
+	}()
+}
+
+for _, job := range allJobs {
+	jobs &lt;- job
+}
+close(jobs)</code></pre></section><section><h2>The context and the shutdown</h2><p>A service has to stop cleanly. A context with a cancel is passed down from the main function, and when the signal arrives the cancel is called, the handlers finish and the server shuts down. Without this, a deploy kills the requests that are in flight.</p><pre><code>ctx, stop := signal.NotifyContext(context.Background(),
+	os.Interrupt, syscall.SIGTERM)
+defer stop()
+
+go func() {
+	&lt;-ctx.Done()
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	srv.Shutdown(shutdownCtx)
+}()
+
+if err := srv.ListenAndServe(); err != nil &amp;&amp; err != http.ErrServerClosed {
+	log.Fatal(err)
+}</code></pre></section><section><h2>The virtual machine</h2><p>A cloud instance is just a Linux machine with a public address. The steps are the same as for any server: install the runtime, copy the binary, put it behind a proxy and keep it running. The build happens on your machine and only the binary goes over, which is why a static Go binary is so convenient.</p><pre><code>GOOS=linux GOARCH=amd64 go build -o bin/api ./cmd/api
+
+scp bin/api ubuntu@203.0.113.10:/home/ubuntu/api
+ssh ubuntu@203.0.113.10
+chmod +x api
+./api</code></pre></section><section><h2>The process manager</h2><p>A process manager keeps the program running: it restarts it when it crashes and it starts it again after a reboot. `systemd` is the usual one on a Linux server, and a unit file describes the service, the user it runs as and how to restart it.</p><pre><code># /etc/systemd/system/api.service
+[Unit]
+Description=IMON API
+After=network.target
+
+[Service]
+User=api
+WorkingDirectory=/srv/api
+ExecStart=/srv/api/api
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target</code></pre></section><section><h2>The proxy and the health check</h2><p>The instance should sit behind a proxy such as nginx or Caddy, which terminates TLS and forwards the traffic. The proxy talks to the instance on the local port, so the application itself does not handle certificates. A health endpoint is what the proxy and the load balancer use to decide whether to send traffic to that instance.</p><pre><code># /etc/nginx/sites-available/api
+server {
+  listen 443 ssl;
+  server_name api.imon.world;
+  location / {
+    proxy_pass http://127.0.0.1:8080;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  }
+}
+
+# the health endpoint in Go:
+mux.HandleFunc(&quot;GET /healthz&quot;, func(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusOK)
+	w.Write([]byte(&quot;ok&quot;))
+})</code></pre></section><section><h2>Check your understanding</h2><p>Write a worker pool with a bounded job channel, say how a service shuts down cleanly on a signal, and name what the proxy is for.</p></section><section><h2>Practice</h2><ul><li><a href="../../node.html?exercise=go-084-go-concurrency-patterns-building-an-ec2-">Go concurrency patterns building an EC2</a></li></ul></section><nav aria-label="Chapter navigation"><a href="go-go-grpc-labs.html">Previous chapter</a><a href="../../exams/?track=node">Take practical exam</a></nav></main></body></html>

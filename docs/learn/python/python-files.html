@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python · Files · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Python &amp; Data Lab</a></p><h1>Python · Files</h1><p>Read from and write to files.</p><section><h2>Reading a whole file</h2><p>The `open` function opens a file and gives you a handle. The `read` method takes the whole thing, `readline` takes one line and `readlines` takes a list of them. The file is closed with `with`.</p><pre><code>with open(&quot;notes.txt&quot;, &quot;r&quot;) as handle:
+    text = handle.read()
+
+with open(&quot;notes.txt&quot;) as handle:
+    lines = handle.readlines()
+
+with open(&quot;notes.txt&quot;) as handle:
+    first = handle.readline()</code></pre></section><section><h2>Writing</h2><p>The mode decides what happens. `w` writes and replaces the file, `a` appends to the end, and `x` fails if the file is already there. The `with` block closes the file for you.</p><pre><code>with open(&quot;notes.txt&quot;, &quot;w&quot;) as handle:
+    handle.write(&quot;Classes\n&quot;)
+    handle.write(&quot;Lists\n&quot;)
+
+with open(&quot;notes.txt&quot;, &quot;a&quot;) as handle:
+    handle.write(&quot;Streams\n&quot;)
+
+with open(&quot;new.txt&quot;, &quot;x&quot;) as handle:   # fails if it exists
+    handle.write(&quot;hello&quot;)</code></pre></section><section><h2>Walking a file line by line</h2><p>A file object is iterable, so a for loop over it gives one line at a time. This is the way to read a file that is too big to hold in memory.</p><pre><code>with open(&quot;notes.txt&quot;) as handle:
+    for number, line in enumerate(handle, start=1):
+        print(f&quot;{number}: {line.rstrip()}&quot;)</code></pre></section><section><h2>Paths</h2><p>The `pathlib` module handles paths as objects rather than strings, so joining them and asking whether a file is there does not need string surgery.</p><pre><code>from pathlib import Path
+
+path = Path(&quot;data&quot;) / &quot;notes.txt&quot;
+
+print(path.name)          # notes.txt
+print(path.parent)        # data
+print(path.exists())
+print(path.suffix)        # .txt
+
+for file in Path(&quot;data&quot;).glob(&quot;*.txt&quot;):
+    print(file)</code></pre></section><section><h2>Check your understanding</h2><p>Write a file, read it back line by line and say why the `with` form is the right one.</p></section><section><h2>Practice</h2><ul><li><a href="../../python.html?exercise=py-41-file-write">File writes</a></li><li><a href="../../python.html?exercise=py-42-file-read">File reading</a></li></ul></section><nav aria-label="Chapter navigation"><a href="python-classes-and-objects.html">Previous chapter</a><a href="data-numpy.html">Next chapter</a></nav></main></body></html>

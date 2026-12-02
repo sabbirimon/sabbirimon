@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloud · Networking · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cloud Lab</a></p><h1>Cloud · Networking</h1><p>Build the network the application sits in, and control what can reach what.</p><section><h2>The three clouds, the same seven things</h2><p>Every cloud is the same set of ideas with different names. A virtual network is a VPC in AWS, a virtual network in Azure and a VPC network in GCP. A subnet is a subnet in all three. The point of learning them as one course is that you learn the idea once and then look up the name, rather than learning four separate networks.</p><pre><code>AWS    VPC, subnet, internet gateway, NAT gateway, route table, security group
+Azure  Virtual network, subnet, gateway, NAT gateway, route table, NSG
+GCP    VPC network, subnetwork, Cloud NAT, Cloud Router, route, firewall rule</code></pre></section><section><h2>The address plan comes before the machines</h2><p>A virtual network is one block of addresses, carved into subnets. The carving is a design decision, not an accident: a public subnet for the things the internet reaches, private subnets for the things it does not, and enough address space left over to grow into. Understating the address space is the mistake that costs the most, because renumbering a live network is painful.</p><pre><code>10.0.0.0/16   the whole VPC
+10.0.1.0/24   public   — load balancer, NAT gateway
+10.0.2.0/24   private  — application instances
+10.0.3.0/24   private  — databases
+10.0.4.0/24   spare    — room to grow</code></pre></section><section><h2>Public and private, and the NAT gateway</h2><p>An instance in a public subnet has a public address and can be reached from the internet. An instance in a private subnet cannot, which is what you want for a database. But the private instances still need to reach the internet to download packages and call APIs. The NAT gateway is the way out: it lives in a public subnet, the private route sends traffic to it, and nothing comes back in.</p><pre><code>resource &quot;aws_nat_gateway&quot; &quot;this&quot; {
+  subnet_id     = aws_subnet.public.id
+  allocation_id = aws_eip.this.id
+}
+
+# and the private route table sends 0.0.0.0/0 to it
+  destination_cidr_block = &quot;0.0.0.0/0&quot;
+  nat_gateway_id         = aws_nat_gateway.this.id</code></pre></section><section><h2>The route table decides the path</h2><p>A route table is a list of destination and target pairs, and the most specific destination wins. A route to `10.0.2.0/24` sends that traffic inside the VPC; a route to `0.0.0.0/0` sends everything else to the internet gateway. The default route in a private subnet points at the NAT gateway rather than the internet gateway, and that one word is the difference between a private instance and a public one.</p><pre><code>resource &quot;aws_route&quot; &quot;private_default&quot; {
+  route_table_id         = aws_route_table.private.id
+  destination_cidr_block = &quot;0.0.0.0/0&quot;
+  nat_gateway_id         = aws_nat_gateway.this.id
+}</code></pre></section><section><h2>The security group is the stateful firewall</h2><p>A security group is a set of rules attached to the instances. It is stateful: if you allow a request in, the reply is allowed out automatically, so you never write a return rule. It only ever denies implicitly — there is no deny rule, and a rule with a source of `0.0.0.0/0` is how a group becomes the reason for an incident.</p><pre><code>resource &quot;aws_security_group&quot; &quot;web&quot; {
+  name = &quot;web-sg&quot;
+  ingress {
+    from_port   = 443
+    to_port     = 443
+    protocol    = &quot;tcp&quot;
+    cidr_blocks = [&quot;0.0.0.0/0&quot;]
+  }
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = &quot;-1&quot;
+    cidr_blocks = [&quot;0.0.0.0/0&quot;]
+  }
+}</code></pre></section><section><h2>The load balancer and the health check</h2><p>A load balancer takes one address and spreads the traffic over several instances, so you can replace an instance without the caller noticing. Its health check is the part that matters: it decides which instances are in rotation. A health check on a path that returns 404 tells the load balancer the healthy instances are broken, and it takes all of them out of service.</p><pre><code>resource &quot;aws_lb&quot; &quot;public&quot; {
+  name               = &quot;public-lb&quot;
+  load_balancer_type = &quot;application&quot;
+  internal           = false
+}
+
+health_check {
+  path     = &quot;/healthz&quot;
+  protocol = &quot;HTTP&quot;
+  port     = &quot;80&quot;
+}</code></pre></section><section><h2>The name that points at the load balancer</h2><p>An alias record points a DNS name at a load balancer rather than at an address, so the name survives the load balancer being replaced. A normal `A` record with an address is a trap: the moment that instance is resized the name is wrong, and nothing tells you.</p><pre><code>resource &quot;aws_route53_record&quot; &quot;api&quot; {
+  name = &quot;api.example.com&quot;
+  type = &quot;A&quot;
+  alias {
+    name                   = aws_lb.public.dns_name
+    zone_id                = aws_lb.public.zone_id
+    evaluate_target_health = true
+  }
+}</code></pre></section><section><h2>Reaching the cloud from the office</h2><p>A site-to-site VPN joins the office network to the cloud network so the office can address the cloud instances as if they were local. A peering connection joins two VPCs inside one cloud. Neither is the same as a transit gateway, which joins many of them and is where the routing starts to matter.</p><pre><code>aws ec2 create-vpn-connection --type ipsec.1 \
+  --connection-options '{&quot;StaticRoutesOnly&quot;:true}' \
+  --tag-specifications 'ResourceType=&quot;vpn-connection&quot;,Tags=[{Key=Name,Value=office-link}]'</code></pre></section><section><h2>One resolver for two networks</h2><p>In a hybrid network the same name can mean different things inside and outside. The cloud resolver forwards the private zones to the office resolver and answers the public ones itself, so a machine in the cloud reaches the office by name without a hosts file.</p><pre><code>aws route53 create-vpc-association-authorization \
+  --vpc-id vpc-12345678 \
+  --hosted-zone-id Z123456789
+
+aws route53 create-resolver-rule \
+  --domain-name &quot;corp.example.com&quot; \
+  --rule-type FORWARD \
+  --target-addresses Id=rt-12345678</code></pre></section><section><h2>Check your understanding</h2><p>Plan an address space for a VPC, create the VPC and a public and a private subnet, write the route table that sends private traffic through a NAT gateway, write a security group that opens only 443, and put a load balancer with a correct health check in front of it.</p></section><section><h2>Practice</h2><ul><li><a href="../../cloud.html?exercise=cl-01-vpc-cidr">Plan the address space</a></li><li><a href="../../cloud.html?exercise=cl-02-vpc-create">Create the network</a></li><li><a href="../../cloud.html?exercise=cl-03-subnet-public">Split out the public subnet</a></li><li><a href="../../cloud.html?exercise=cl-04-route-table">Send the outbound traffic out</a></li><li><a href="../../cloud.html?exercise=cl-05-security-group">Open only the port you need</a></li><li><a href="../../cloud.html?exercise=cl-06-private-subnet-nat">Give the private subnet a way out</a></li><li><a href="../../cloud.html?exercise=cl-07-load-balancer">Put a load balancer in front</a></li><li><a href="../../cloud.html?exercise=cl-08-dns-record">Point the name at the load balancer</a></li><li><a href="../../cloud.html?exercise=cl-09-vpn-connection">Connect the office to the cloud</a></li><li><a href="../../cloud.html?exercise=cl-10-peering">Join two networks</a></li><li><a href="../../cloud.html?exercise=cl-11-hybrid-dns">Resolve the on-premise names</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloud-identity.html">Next chapter</a></nav></main></body></html>

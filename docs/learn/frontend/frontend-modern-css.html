@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Frontend · Modern CSS · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Frontend Lab</a></p><h1>Frontend · Modern CSS</h1><p>Use the CSS that is now in every browser.</p><section><h2>Custom properties</h2><p>A custom property is a value you name yourself, written with `--`, and it is inherited, so it can be set once at the root and read anywhere. Unlike a Sass variable, it is a real CSS value at runtime, which means it can be changed by JavaScript and it can be changed by a media query.</p><pre><code>:root {
+  --brand: #2563eb;
+  --surface: #ffffff;
+  --radius: 12px;
+  --space: 1rem;
+}
+
+.card {
+  background: var(--surface);
+  color: var(--brand);
+  border-radius: var(--radius);
+  padding: var(--space);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --surface: #0f172a; --brand: #93c5fd; }
+}</code></pre></section><section><h2>Grid</h2><p>CSS Grid lays out in two dimensions at once. The columns are named with `grid-template-columns`, and the rows with `grid-template-rows`. The `fr` unit is a share of the free space, `repeat()` writes a repeating pattern, and `minmax()` sets a floor and a ceiling. `auto-fit` with `minmax` is the responsive card grid without a single media query.</p><pre><code>.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+/* named areas */
+.layout {
+  display: grid;
+  grid-template-areas:
+    &quot;header header&quot;
+    &quot;sidebar main&quot;;
+  grid-template-columns: 240px 1fr;
+}
+.header { grid-area: header; }</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DEiNiSFIPIQE">Learn CSS grid — a 13 minute deep dive</a></p></section><section><h2>Flexbox</h2><p>Flexbox lays out along one axis. The `flex-direction` picks the axis, `justify-content` places the items along it and `align-items` places them across it. The `flex` shorthand sets how much a child grows, shrinks and how big its base size is, and `gap` sets the space between the items.</p><pre><code>.row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.child { flex: 1 1 0; }   /* grow 1, shrink 1, base 0 */
+.child-fixed { flex: 0 0 200px; }   /* do not grow or shrink */</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DphWxA89Dy94">Learn flexbox in 8 minutes</a></p></section><section><h2>Nesting and the selector functions</h2><p>CSS now has its own nesting, so the rules for a component can live together without a preprocessor. `:is()`, `:where()` and `:not()` take a list of selectors and make the stylesheets shorter and easier to read. `:where()` has no specificity of its own, which makes it the right one for a reset.</p><pre><code>.card {
+  padding: 1rem;
+
+  &amp; .title { font-weight: 600; }
+  &amp;.is-active { border-color: #2563eb; }
+}
+
+h1, h2, h3 { margin: 0; }
+:is(h1, h2, h3) { font-family: system-ui; }
+:where(button, input) { font: inherit; }
+button:not(:disabled) { cursor: pointer; }</code></pre></section><section><h2>The cascade layers and the container queries</h2><p>A cascade layer is a named group of rules, and the last layer declared wins over the earlier ones regardless of the specificity inside them. That makes a reset safe to override. A container query asks about the size of the container rather than the screen, which is what a reusable component needs.</p><pre><code>@layer reset, base, components, utilities;
+
+@layer base {
+  h1 { margin: 0; }
+}
+
+@layer utilities {
+  .text-center { text-align: center; }
+}
+
+.card { container-type: inline-size; }
+@container (min-width: 400px) {
+  .card { grid-template-columns: 120px 1fr; }
+}</code></pre></section><section><h2>The modern colour and the logical properties</h2><p>The colour functions now work in different spaces and can mix a colour with transparency without a separate variable. `color-mix()` blends two colours, and the relative colour syntax adjusts a colour from another one. The logical properties are `margin-inline` and `padding-block` rather than left and right, so the same rule works for a right to left language.</p><pre><code>.badge {
+  color: color-mix(in oklab, var(--brand), white 80%);
+  background: color-mix(in srgb, var(--brand) 15%, transparent);
+}
+
+.card {
+  margin-inline: 1rem;    /* left and right, whichever is logical */
+  padding-block: 0.5rem;  /* top and bottom */
+}</code></pre></section><section><h2>Check your understanding</h2><p>Write a responsive card grid with one CSS rule and no media query, and say what a custom property does that a Sass variable does not.</p></section><section><h2>Practice</h2><ul><li><a href="../../frontend.html?exercise=frontend-31-css-grid">Lay out with CSS grid</a></li><li><a href="../../frontend.html?exercise=frontend-32-css-flexbox">Lay out with flexbox</a></li><li><a href="../../frontend.html?exercise=frontend-33-css-variables">Use a custom property</a></li><li><a href="../../frontend.html?exercise=frontend-34-css-media-query">Change the style for a wide screen</a></li><li><a href="../../frontend.html?exercise=frontend-35-dark-mode">Support a dark colour scheme</a></li></ul></section><nav aria-label="Chapter navigation"><a href="frontend-forms.html">Next chapter</a></nav></main></body></html>

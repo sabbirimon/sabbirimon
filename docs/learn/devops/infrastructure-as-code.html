@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Infrastructure as code · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Infrastructure as code</h1><p>Write the environment down instead of clicking it into existence.</p><section><h2>The idea</h2><p>Infrastructure as code means the servers, networks and databases are described in files that live in version control. The description is then applied, so the same description gives the same environment every time.</p><pre><code># before: click through a console, and nothing is recorded
+# after:
+resource &quot;aws_instance&quot; &quot;notes&quot; {
+  ami           = &quot;ami-0c55b159cbfafe1f0&quot;
+  instance_type = &quot;t3.micro&quot;
+  tags = {
+    Name = &quot;notes&quot;
+  }
+}</code></pre></section><section><h2>The workflow</h2><p>Four commands do all the work. `init` downloads the provider, `plan` shows what would change, `apply` makes it so and `destroy` takes it away. You should always read the plan before you apply.</p><pre><code>terraform init
+terraform plan -out=tfplan
+terraform show tfplan
+terraform apply tfplan
+
+terraform destroy</code></pre></section><section><h2>Variables and outputs</h2><p>A variable takes an input and an output gives a value back for the next piece. The state file remembers what was created, and it is the one file that must never be committed.</p><pre><code>variable &quot;region&quot; {
+  type    = string
+  default = &quot;eu-west-1&quot;
+}
+
+output &quot;notes_public_ip&quot; {
+  value = aws_instance.notes.public_ip
+}
+
+# terraform.tfvars holds the values for your own environment</code></pre></section><section><h2>State and drift</h2><p>The state file records what Terraform thinks it made. If something is changed outside Terraform, the two disagree, and that is drift. A plan will show it and an apply will put it right.</p><pre><code>terraform state list
+terraform refresh
+
+# remote state, with locking so two people do not fight
+git:  commit the code, not the state
+s3:   a remote state file with a lock</code></pre></section><section><h2>Modules</h2><p>A module is a reusable piece of infrastructure. It takes inputs and gives outputs, and calling one is how you stop repeating the same resource block in every environment.</p><pre><code>module &quot;network&quot; {
+  source = &quot;./modules/network&quot;
+  cidr   = &quot;10.0.0.0/16&quot;
+}
+
+module &quot;database&quot; {
+  source      = &quot;./modules/db&quot;
+  subnet_ids  = module.network.private_subnet_ids
+  environment = var.environment
+}</code></pre></section><section><h2>Providers</h2><p>A provider is the plugin that talks to a platform. Terraform does not know what an EC2 instance is; the AWS provider does. Installing the provider is what `init` does, and the lock file records exactly which version was used so the next run uses the same one.</p><pre><code>terraform {
+  required_providers {
+    aws = {
+      source  = &quot;hashicorp/aws&quot;
+      version = &quot;~&gt; 5.0&quot;
+    }
+  }
+}
+
+terraform init    # downloads the providers</code></pre></section><section><h2>The resource block</h2><p>A resource declares one thing and gives it a name. The name is the address Terraform uses to refer to it, and it is the key in the state file, so renaming a resource makes Terraform destroy the old one and create a new one.</p><pre><code>resource &quot;aws_s3_bucket&quot; &quot;notes&quot; {
+  bucket = &quot;imons-notes-prod&quot;
+}
+
+# the address is aws_s3_bucket.notes</code></pre></section><section><h2>References and dependencies</h2><p>One resource can refer to another's attribute, and that reference is what makes Terraform know the order. The dependency is inferred, so you never write the order down.</p><pre><code>resource &quot;aws_subnet&quot; &quot;public&quot; {
+  vpc_id = aws_vpc.main.id
+}
+
+resource &quot;aws_route_table_association&quot; &quot;public&quot; {
+  subnet_id      = aws_subnet.public.id
+  route_table_id = aws_route_table.public.id
+}</code></pre></section><section><h2>Interpolation and expressions</h2><p>Values are built with expressions. The `${}` form interpolates a string, the functions transform a value, and the `for` expression builds a list or a map from another one. Most Terraform errors are a string where a list was wanted.</p><pre><code>name = &quot;notes-${var.environment}&quot;
+ids  = [for s in aws_subnet.main : s.id]
+map  = { for s in aws_subnet.main : s.availability_zone =&gt; s.id }
+
+tags = merge(var.common_tags, { Name = &quot;notes&quot; })</code></pre></section><section><h2>The variable blocks</h2><p>A variable declares the input; a `terraform.tfvars` file gives it a value. The default is what happens when nothing is given, and the type is what makes a wrong value fail early rather than halfway through the apply.</p><pre><code>variable &quot;environment&quot; {
+  type        = string
+  default     = &quot;dev&quot;
+  description = &quot;Which environment this is.&quot;
+
+  validation {
+    condition     = contains([&quot;dev&quot;, &quot;staging&quot;, &quot;prod&quot;], var.environment)
+    error_message = &quot;environment must be dev, staging or prod.&quot;
+  }
+}</code></pre></section><section><h2>Count and for_each</h2><p>`count` makes several copies of a resource from a number and `for_each` from a set or a map. `for_each` is usually the better of the two because each copy gets a stable address, and a resource with a stable address is one you can move rather than replace.</p><pre><code>resource &quot;aws_subnet&quot; &quot;public&quot; {
+  count = 2
+  ...
+}
+
+resource &quot;aws_subnet&quot; &quot;by_zone&quot; {
+  for_each = toset([&quot;eu-west-1a&quot;, &quot;eu-west-1b&quot;])
+  ...
+}</code></pre></section><section><h2>Outputs</h2><p>An output publishes a value so other configurations can use it. The output is also what a human reads, so a good one names the thing you would otherwise go and look up.</p><pre><code>output &quot;notes_public_ip&quot; {
+  value       = aws_instance.notes.public_ip
+  description = &quot;The address to point the DNS record at.&quot;
+  sensitive   = false
+}</code></pre></section><section><h2>Data sources</h2><p>A resource creates something; a data source reads something that already exists. A data source is not managed by Terraform and is not in the state as a thing it owns, so it is the way to look up an existing AMI or a route table.</p><pre><code>data &quot;aws_ami&quot; &quot;ubuntu&quot; {
+  most_recent = true
+  owners      = [&quot;099720109477&quot;]
+}
+
+resource &quot;aws_instance&quot; &quot;notes&quot; {
+  ami = data.aws_ami.ubuntu.id
+}</code></pre></section><section><h2>Lifecycle rules</h2><p>The lifecycle block says what happens when the resource changes and when it is destroyed. `create_before_destroy` is what a load balancer needs, because a name cannot be held by two things at once, and `prevent_destroy` protects the one thing that must not be removed by accident.</p><pre><code>resource &quot;aws_db_instance&quot; &quot;notes&quot; {
+  lifecycle {
+    create_before_destroy = true
+    prevent_destroy       = true
+    ignore_changes        = [password]
+  }
+}</code></pre></section><section><h2>Provisioners</h2><p>A provisioner runs a command after a resource is created or destroyed. It is a last resort, because the command is not tracked and a change to it does not produce a change in the plan. A cloud-init script or a configuration management tool is usually better.</p><pre><code>resource &quot;aws_instance&quot; &quot;notes&quot; {
+  provisioner &quot;local-exec&quot; {
+    command = &quot;echo hello &gt; /tmp/provisioned.txt&quot;
+  }
+}</code></pre></section><section><h2>The state file</h2><p>The state is Terraform's memory: it records what it believes it has made, and it is what makes an apply an update rather than a creation. It contains secrets, so it is never committed and it is always stored somewhere with access control.</p><pre><code>terraform state list
+terraform state show aws_instance.notes
+terraform state rm aws_instance.notes   # forget it
+
+# never commit terraform.tfstate</code></pre></section><section><h2>Remote state and locking</h2><p>A remote backend puts the state somewhere shared, so a team is not working from two files. Locking is the part that matters: without it, two applies at once can both try to create the same resource.</p><pre><code>terraform {
+  backend &quot;s3&quot; {
+    bucket         = &quot;imons-tfstate&quot;
+    key            = &quot;prod/terraform.tfstate&quot;
+    region         = &quot;eu-west-1&quot;
+    dynamodb_table = &quot;imons-tf-locks&quot;    # the lock table
+    encrypt        = true
+  }
+}</code></pre></section><section><h2>Drift</h2><p>Drift is the gap between what the code says and what is running. Somebody edited a security group in the console, or a resource was changed by hand, and the two descriptions no longer match. A plan shows it and an apply puts it right — which is also why a plan must be read carefully.</p><pre><code>terraform plan
+#  ~ aws_security_group.web
+  - ingress {from_port = 22 ... }   # the drift
+
+terraform apply    # puts it back</code></pre></section><section><h2>Workspaces</h2><p>A workspace is a named state file. It is how one codebase holds several environments, but the better pattern is one directory per environment with its own backend, because the workspace name is easy to forget and the directory is not.</p><pre><code>terraform workspace list
+terraform workspace new staging
+terraform workspace select staging
+
+# better: one directory per environment</code></pre></section><section><h2>Environments as directories</h2><p>The usual layout: a module directory with the reusable pieces, and an environment directory per deployment that calls them and holds the values. Each environment has its own state and its own variables, and the module is the same in all of them.</p><pre><code>modules/network/
+environments/
+  staging/
+    main.tf
+    terraform.tfvars
+  production/
+    main.tf
+    terraform.tfvars</code></pre></section><section><h2>The plan output</h2><p>A plan says what will change: create, update, replace or destroy. A replacement is the expensive one, because it destroys and recreates, and it usually means a change to a property that cannot be changed in place.</p><pre><code>  + create      the new resource
+  ~ update      change in place
+  +- replace    destroy and create: the id changes
+  - destroy     will be removed</code></pre></section><section><h2>Terraform in a pipeline</h2><p>The pipeline validates the code and produces the plan; a human approves the plan; the apply runs with the approved file. The plan file is what gets applied, so the thing that was reviewed is the thing that runs.</p><pre><code>terraform fmt -check
+terraform validate
+terraform plan -out=tfplan
+
+# apply the same file
+terraform apply tfplan</code></pre></section><section><h2>Pulumi</h2><p>Pulumi does the same job in a real programming language instead of a configuration language. The resources are the same and the state is the same, and the difference is the language you have to write it in.</p><pre><code>import * as aws from &quot;@pulumi/aws&quot;;
+
+const vpc = new aws.ec2.Vpc(&quot;main&quot;, {cidrBlock: &quot;10.0.0.0/16&quot;});
+export const vpcId = vpc.id;</code></pre></section><section><h2>Pulumi in a pipeline</h2><p>Pulumi has a preview step that shows the changes before they are made, and it reads the cloud credentials from the environment rather than from a state file on the machine. It behaves like Terraform with the plan step called preview.</p><pre><code>pulumi preview --stack prod
+pulumi up --stack prod --yes
+
+PULUMI_ACCESS_TOKEN and PULUMI_CONFIG_PASSPHRASE in the environment</code></pre></section><section><h2>Check your understanding</h2><p>Write a Terraform resource, say what the four commands do and why the state file must not be committed.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=terraform-001-updating-and-destroying-infrastructure-u">Updating and destroying infrastructure u</a></li><li><a href="../../devops.html?exercise=terraform-002-providers-in-terraform">Providers in Terraform</a></li><li><a href="../../devops.html?exercise=terraform-003-input-variables-and-variable-blocks-in-t">Input variables and variable blocks input t</a></li><li><a href="../../devops.html?exercise=terraform-004-using-variables-in-terraform">Using variables in Terraform</a></li><li><a href="../../devops.html?exercise=terraform-005-resource-dependencies-and-interpolation-">Resource dependencies and interpolation</a></li><li><a href="../../devops.html?exercise=terraform-006-output-variables-in-terraform">Output variables in Terraform</a></li><li><a href="../../devops.html?exercise=terraform-007-managing-terraform-state">Managing Terraform state</a></li><li><a href="../../devops.html?exercise=terraform-008-exploring-terraform-commands">Exploring Terraform commands</a></li><li><a href="../../devops.html?exercise=terraform-009-managing-resource-lifecycle-in-terraform">Managing resource lifecycle in Terraform</a></li><li><a href="../../devops.html?exercise=terraform-010-understanding-data-sources-in-terraform">Understanding data sources in Terraform</a></li><li><a href="../../devops.html?exercise=terraform-011-creating-an-s3-bucket-in-aws-with-terraf">Creating an S3 bucket in AWS with Terraform</a></li><li><a href="../../devops.html?exercise=terraform-012-creating-an-iam-role-and-policy-in-aws-w">Creating an IAM role and policy in AWS w</a></li><li><a href="../../devops.html?exercise=terraform-013-remote-state-remote-backends-with-terraf">Remote state remote backends with Terraform</a></li><li><a href="../../devops.html?exercise=terraform-014-deploying-an-ec2-instance-on-aws-using-t">Deploying an EC2 instance on AWS using t</a></li><li><a href="../../devops.html?exercise=terraform-015-understanding-terraform-provisioners">Understanding Terraform provisioners</a></li><li><a href="../../devops.html?exercise=terraform-016-terraform-modules-with-the-local-provide">Terraform modules with the local provider</a></li><li><a href="../../devops.html?exercise=terraform-017-multi-environment-infrastructure-with-sh">Multi environment infrastructure with sharing</a></li><li><a href="../../devops.html?exercise=terraform-018-aws-network-infrastructure-using-terrafo">AWS network infrastructure using Terraform</a></li><li><a href="../../devops.html?exercise=terraform-019-exploring-and-using-terraform-built-in-f">Exploring and using Terraform built infrastructure f</a></li><li><a href="../../devops.html?exercise=terraform-020-securing-private-subnet-access-with-a-ba">Securing private subnet access with a ba</a></li><li><a href="../../devops.html?exercise=terraform-021-aws-3-tier-architecture-using-terraform-">AWS tier architecture using Terraform</a></li><li><a href="../../devops.html?exercise=terraform-022-vpc-peering-using-terraform">VPC peering using Terraform</a></li><li><a href="../../devops.html?exercise=terraform-023-automating-aws-vpc-deployment-with-ec2-u">Automating AWS VPC Deployment with EC2 u</a></li><li><a href="../../devops.html?exercise=terraform-024-application-load-balancer-in-aws-using-t">Application load balancer in AWS using t</a></li><li><a href="../../devops.html?exercise=terraform-025-aws-autoscaling-ec2-instance-using-terra">AWS autoscaling EC2 instance using Terraform</a></li><li><a href="../../devops.html?exercise=terraform-026-deploying-a-simple-aws-lambda-function-u">Deploying a simple AWS lambda function u</a></li><li><a href="../../devops.html?exercise=terraform-027-terraform-remote-state-state-locking-wit">Terraform remote state state locking with</a></li><li><a href="../../devops.html?exercise=pulumi-001-lab-1-vpc-public-subnet-public-route-tab">Lab VPC public subnet public route tab</a></li><li><a href="../../devops.html?exercise=pulumi-002-lab-2-vpc-with-public-and-private-subnet">Lab VPC with public and private subnets</a></li><li><a href="../../devops.html?exercise=pulumi-003-lab-3-launch-ec2-instances-in-public-and">Lab launch EC2 instances in public and</a></li><li><a href="../../devops.html?exercise=pulumi-004-configure-aws-cli">Configure AWS CLI</a></li><li><a href="../../devops.html?exercise=pulumi-005-setting-up-a-vpc-with-a-public-subnet-ro">Setting up a VPC with a public subnet through</a></li><li><a href="../../devops.html?exercise=pulumi-006-vpc-with-public-and-private-subnets-rout">VPC with public and private subnets rout</a></li><li><a href="../../devops.html?exercise=pulumi-007-launch-ec2-instances-in-public-and-priva">Launch EC2 instances in public and private</a></li><li><a href="../../devops.html?exercise=pulumi-008-aws-infrastructure-with-github-actions-a">AWS infrastructure with GitHub actions a</a></li><li><a href="../../devops.html?exercise=pulumi-009-ssh-key-based-authentication-to-access-m">SSH key based authentication to access m</a></li><li><a href="../../devops.html?exercise=pulumi-010-aws-network-infrastructure-setup-with-pu">AWS network infrastructure setup with pulumi</a></li></ul></section><nav aria-label="Chapter navigation"><a href="secrets.html">Previous chapter</a><a href="orchestration.html">Next chapter</a></nav></main></body></html>

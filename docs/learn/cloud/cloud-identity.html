@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloud · Identity · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cloud Lab</a></p><h1>Cloud · Identity</h1><p>Control who may do what, and make the machine identities as disciplined as the human ones.</p><section><h2>The identity is the boundary</h2><p>In a cloud, the security boundary is the identity, not the network. A network rule can be forgotten; an identity policy is evaluated every time a request is made and is attached to the thing that made it. That is why the identity is the first thing to design and the last thing to loosen.</p><pre><code>the request arrives
+  → who is making it?  (the principal)
+  → what are they allowed to do?  (the policy)
+  → on which resource?  (the resource ARN)
+  → allowed or denied</code></pre></section><section><h2>Users, roles and the difference between them</h2><p>A user is a person and has credentials. A role is not a person and has no credentials of its own — it is a set of permissions that something borrows for a limited time. Service roles are the reason a workload does not need a stored key, and policies attached to roles are the reason its permissions can be reviewed in one place.</p><pre><code>aws iam create-user --user-name reporter \
+  --permissions-boundary arn:aws:iam::aws:policy/ReadOnlyAccess
+
+aws iam create-role --role-name app-role \
+  --assume-role-policy-document '{&quot;Version&quot;:&quot;2012-10-17&quot;,&quot;Statement&quot;:[{&quot;Effect&quot;:&quot;Allow&quot;,&quot;Principal&quot;:{&quot;Service&quot;:&quot;ec2.amazonaws.com&quot;},&quot;Action&quot;:&quot;sts:AssumeRole&quot;}]}'</code></pre></section><section><h2>The least-privilege policy</h2><p>A policy has three parts: the effect, the actions and the resources. The commonest mistake is `Action: &quot;*&quot;` on `Resource: &quot;*&quot;`, which is the same as having no policy at all. The useful question is not &quot;what does this role need to do?&quot; but &quot;what does it need to do, and to which resources?&quot; — and the answer is usually a small list of specific actions on a specific bucket.</p><pre><code>{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [{
+    &quot;Effect&quot;: &quot;Allow&quot;,
+    &quot;Action&quot;: [&quot;s3:GetObject&quot;],
+    &quot;Resource&quot;: &quot;arn:aws:s3:::reports/*&quot;
+  }]
+}</code></pre></section><section><h2>Federation and OIDC</h2><p>A CI system, a laptop and a partner application should all sign in with an identity they already have rather than with a key you stored. OpenID Connect is the protocol that turns &quot;I am the CI system&quot; into a token the cloud trusts. The trust policy names the issuer and the audience, and both must match exactly, because a mismatch is a way in.</p><pre><code>resource &quot;aws_iam_openid_connect_provider&quot; &quot;ci&quot; {
+  url             = &quot;https://token.actions.githubusercontent.com&quot;
+  client_id_list  = [&quot;sts.amazonaws.com&quot;]
+  thumbprint_list = [&quot;6938fd4d98bab03faadb97b34396831e3780aea1&quot;]
+}</code></pre></section><section><h2>The second factor</h2><p>A password is one factor. Requiring a second one changes the arithmetic for an attacker: a stolen password is no longer enough. It is worth requiring it for the accounts that can change money, change permissions or change the perimeter, and worth enforcing it centrally rather than asking people to remember to turn it on.</p><pre><code>{
+  &quot;Conditions&quot;: {
+    &quot;users&quot;: {
+      &quot;include&quot;: [ &quot;admin&quot; ],
+      &quot;requireMfa&quot;: true
+    }
+  }
+}</code></pre></section><section><h2>The secrets and the rotation</h2><p>A password in the configuration file is in the repository, in every clone and in every build log. It belongs in the secret store, and it should rotate — not because the current value is known to be wrong, but because a password that never rotates is a password that will be leaked eventually. The rotation has to be designed so the old and the new both work during the switch.</p><pre><code>def rotate_secret(secret_name, generate):
+    version = generate()
+    store.write(secret_name, version, stage=&quot;AWSCURRENT&quot;)
+    return version</code></pre></section><section><h2>The permissions nobody uses</h2><p>Every granted permission is risk with no benefit until it is used. Access review finds the permissions that were granted for a project that has ended, the roles that were attached for an incident that is over, and the keys that were issued for a machine that was replaced. It is dull work and it is the work that keeps the boundary meaningful.</p><pre><code>def unused_permissions(policies, usage):
+    granted = {a for p in policies for a in p[&quot;actions&quot;]}
+    used = set(usage)
+    return sorted(granted - used)</code></pre></section><section><h2>Check your understanding</h2><p>Create a user with a permissions boundary, write a least-privilege policy for a role, attach that role to an instance through an instance profile, set up OIDC federation for the CI system, require MFA for the administrators, and write the function that finds the permissions nobody uses.</p></section><section><h2>Practice</h2><ul><li><a href="../../cloud.html?exercise=cl-12-iam-user">Create a user, not a key</a></li><li><a href="../../cloud.html?exercise=cl-13-iam-policy">Write a least-privilege policy</a></li><li><a href="../../cloud.html?exercise=cl-14-iam-role">Let the service act for itself</a></li><li><a href="../../cloud.html?exercise=cl-15-oidc-federation">Federate the CI identity</a></li><li><a href="../../cloud.html?exercise=cl-16-mfa-enforce">Require the second factor</a></li><li><a href="../../cloud.html?exercise=cl-17-azure-identity">Make the Azure identity</a></li><li><a href="../../cloud.html?exercise=cl-18-gcp-service-account">Name the service account</a></li><li><a href="../../cloud.html?exercise=cl-19-secret-rotation">Rotate the secret</a></li><li><a href="../../cloud.html?exercise=cl-20-least-privilege-review">Find the permissions nobody uses</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloud-networking.html">Previous chapter</a><a href="cloud-compute.html">Next chapter</a></nav></main></body></html>

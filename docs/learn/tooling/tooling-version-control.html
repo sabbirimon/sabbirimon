@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tooling · Version control · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Tooling Lab</a></p><h1>Tooling · Version control</h1><p>Use Git properly: record what changed, and read the history back.</p><section><h2>Three places a file can be</h2><p>A file is in the working tree, in the staging area, or in the repository. `git add` moves it from the working tree to the staging area, and `git commit` moves it from the staging area into the repository. Knowing which place a file is in explains what each command will do.</p><pre><code>git status          where each file is right now
+git add notes.txt    working tree -&gt; staging area
+git commit -m &quot;...&quot;  staging area -&gt; repository</code></pre></section><section><h2>init, status and the first commit</h2><p>A repository is a folder with a `.git` directory inside it. `git init` makes one and `git status` tells you everything you need to know about it, which is the command to run whenever you are unsure.</p><pre><code>git init
+git status
+
+# Untracked files: the file is new and not in the staging area
+# Changes not staged for commit: the file is tracked but edited</code></pre></section><section><h2>A commit is a snapshot with a message</h2><p>A commit records the files that were staged, together with a message, an author and a parent. The message says what changed and why, and it is the thing you will read in six months.</p><pre><code>git add src/topic.js src/topic.test.js
+git commit -m &quot;Add the Topic class and its tests&quot;
+
+git log --oneline
+git show HEAD            the last commit in full</code></pre></section><section><h2>Branches are labels on the history</h2><p>A branch is a name that points at a commit, so making one is instant and costs nothing. Committing on a branch moves only that label, which is what lets you work on something risky without disturbing the main line.</p><pre><code>git branch feature/topics
+git switch feature/topics   # or: git checkout feature/topics
+
+# do the work and commit on the branch
+git switch main
+git merge feature/topics</code></pre></section><section><h2>Merging and conflicts</h2><p>A merge brings the work of two branches together. When both branches changed the same lines, Git stops and asks you to write the result, marking the conflict with three markers.</p><pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+score = 42;
+&#61;======
+score = 91;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/topics
+
+# choose one side, delete the markers, then:
+git add file.txt
+git commit</code></pre></section><section><h2>Reading and undoing</h2><p>The history is the safety net. `git log --oneline --graph` shows the shape of it, `git show` shows one commit, and `git restore` throws away edits you have not committed yet.</p><pre><code>git log --oneline --graph --all
+git diff                    unstaged changes
+git diff --staged           staged changes
+git restore file.txt       throw away the edit
+git revert &lt;commit&gt;         record an undo as a new commit</code></pre></section><section><h2>Check your understanding</h2><p>Start a repository, stage a file, make a commit with a message, and read the history back with log.</p></section><section><h2>Practice</h2><ul><li><a href="../../tooling.html?exercise=tooling-01-git-init">Start a repository</a></li><li><a href="../../tooling.html?exercise=tooling-02-git-status">See what has changed</a></li><li><a href="../../tooling.html?exercise=tooling-03-git-add">Stage a file</a></li><li><a href="../../tooling.html?exercise=tooling-04-git-commit">Make a commit</a></li><li><a href="../../tooling.html?exercise=tooling-05-git-log">Read the history</a></li><li><a href="../../tooling.html?exercise=tooling-06-git-diff">See the difference</a></li><li><a href="../../tooling.html?exercise=tooling-07-git-branch">Make a branch</a></li><li><a href="../../tooling.html?exercise=tooling-08-git-merge">Merge a branch</a></li><li><a href="../../tooling.html?exercise=tooling-09-git-remote">Look at the remotes</a></li><li><a href="../../tooling.html?exercise=tooling-10-git-push">Send the work up</a></li><li><a href="../../tooling.html?exercise=tooling-11-git-clone">Copy a repository</a></li><li><a href="../../tooling.html?exercise=tooling-12-git-stash">Put the work aside</a></li><li><a href="../../tooling.html?exercise=tooling-13-git-tag">Mark a version</a></li></ul></section><nav aria-label="Chapter navigation"><a href="tooling-the-shell.html">Previous chapter</a><a href="tooling-regular-expressions.html">Next chapter</a></nav></main></body></html>

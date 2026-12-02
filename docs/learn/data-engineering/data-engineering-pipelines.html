@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data Engineering · Pipelines · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Data Engineering Lab</a></p><h1>Data Engineering · Pipelines</h1><p>Run the pipeline on time, in the right order, and safely when something goes wrong.</p><section><h2>The DAG</h2><p>A pipeline is a directed acyclic graph: tasks are the nodes and the dependencies are the edges. The scheduler works out the order from the edges, not from the order of the code. Two tasks that do not depend on each other run at the same time, and a task that fails stops everything downstream of it and leaves everything else alone.</p><pre><code>from airflow import DAG
+from airflow.operators.python import PythonOperator
+
+with DAG(&quot;daily_load&quot;, schedule=&quot;0 * * * *&quot;, catchup=False) as dag:
+    extract = PythonOperator(task_id=&quot;extract&quot;, python_callable=extract_rows)
+    transform = PythonOperator(task_id=&quot;transform&quot;, python_callable=transform_rows)
+    load = PythonOperator(task_id=&quot;load&quot;, python_callable=load_rows)
+
+    extract &gt;&gt; transform &gt;&gt; load</code></pre></section><section><h2>Retries and timeouts</h2><p>A task that calls a service will fail sometimes for reasons that have nothing to do with your code: a timeout, a blip, a rolling restart. A retry policy says how many times to try again and how long to wait between attempts. An exponential backoff waits longer each time, so a service that is briefly overloaded is not hit harder than it can bear.</p><pre><code>from airflow.decorators import task, retry
+
+@task(retries=3, retry_delay=timedelta(minutes=5), retry_exponential_backoff=True)
+def call_api(context):
+    ...</code></pre></section><section><h2>Idempotency</h2><p>An idempotent task does the same thing whether it runs once or three times. Without it, a retry doubles the rows, a backfill corrupts the training set and the numbers quietly disagree with the source. The usual technique is to make the write a merge on a key rather than an append, so a second run updates the row instead of adding another.</p><pre><code>def load_rows(exercises):
+    # a merge on the key, not an append
+    for row in exercises:
+        db.execute(&quot;&quot;&quot;
+            INSERT INTO events (event_id, user_id, occurred_at)
+            VALUES (:event_id, :user_id, :occurred_at)
+            ON CONFLICT (event_id) DO UPDATE SET
+                user_id = EXCLUDED.user_id,
+                occurred_at = EXCLUDED.occurred_at
+        &quot;&quot;&quot;, row)</code></pre></section><section><h2>The backfill</h2><p>A backfill runs the pipeline over a window it missed, with the same parameters it would have used. It is only safe when the tasks are idempotent, and it is only correct when the code has not changed in a way that changes the output. Backfilling a window that a newer version of the model would compute differently means two different answers for the same day.</p><pre><code># backfill a missed window
+airflow dags trigger daily_load \
+  --exec-date 2026-01-01 \
+  --conf '{&quot;reason&quot;: &quot;backfill&quot;}'
+
+# and check that it worked
+airflow tasks states-for-dag-run daily_load 2026-01-01</code></pre></section><section><h2>The schedule</h2><p>A schedule is a cron expression or a timedelta. The question behind it is &quot;how long may the data be stale before it matters?&quot; A dashboard refreshed hourly needs a schedule that matches the hour; a report that runs at 02:00 needs the upstream to have finished by then, which is what the dependencies and the schedule together decide.</p><pre><code>schedule=&quot;0 * * * *&quot;      # every hour on the hour
+schedule=&quot;*/15 * * * *&quot;  # every fifteen minutes
+schedule=&quot;0 2 * * *&quot;     # 02:00 every day
+schedule=timedelta(hours=1)</code></pre></section><section><h2>Data quality as a gate</h2><p>A check that only warns is a check nobody reads. A check that fails the task stops the pipeline before the bad data reaches the model, which is the only place it can still be stopped cheaply. The checks worth having are the ones that would be expensive to fix later: a required column that is suddenly null, a row count that fell by half, a schema that lost a field.</p><pre><code>def check_not_null(rows, column):
+    for row in rows:
+        if row.get(column) is None:
+            raise ValueError(f&quot;{column} is null in row {row}&quot;)
+
+# the next task does not run when this raises</code></pre></section><section><h2>The schema contract</h2><p>Upstream systems change their schemas without telling anyone. A contract says what the columns are and what they must look like, and it is checked on every run. The alternative is finding out at 03:00 that a column was renamed and every downstream model has been broken since yesterday.</p><pre><code>def check_schema(actual, expected):
+    missing = [c for c in expected if c not in actual]
+    if missing:
+        raise ValueError(f&quot;missing columns: {missing}&quot;)
+    return missing</code></pre></section><section><h2>Check your understanding</h2><p>Write a DAG with an extract, a transform and a load task, give the network task three retries, make the load task idempotent with a merge, trigger a backfill for a missed day and add a check that fails the run when a required column is null.</p></section><section><h2>Practice</h2><ul><li><a href="../../data-engineering.html?exercise=de-11-dag-task">Write the pipeline task</a></li><li><a href="../../data-engineering.html?exercise=de-12-task-dependency">Declare the dependency</a></li><li><a href="../../data-engineering.html?exercise=de-13-retry-policy">Retry a flaky task</a></li><li><a href="../../data-engineering.html?exercise=de-14-idempotent-task">Make the task safe to rerun</a></li><li><a href="../../data-engineering.html?exercise=de-15-backfill-window">Backfill the missed window</a></li><li><a href="../../data-engineering.html?exercise=de-16-schedule-interval">Run it on a schedule</a></li><li><a href="../../data-engineering.html?exercise=de-17-data-quality-check">Fail the run on a bad row</a></li><li><a href="../../data-engineering.html?exercise=de-18-schema-contract">Check the schema contract</a></li></ul></section><nav aria-label="Chapter navigation"><a href="data-engineering-transformation.html">Previous chapter</a><a href="data-engineering-streaming.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java · Loops · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Java &amp; Kotlin Lab</a></p><h1>Java · Loops</h1><p>Repeat work with while, for and the enhanced for.</p><section><h2>The while loop</h2><p>A while loop repeats as long as its condition is true. The condition is checked before every pass, so a loop whose condition starts false never runs at all.</p><pre><code>int i = 0;
+while (i &lt; 5) {
+    System.out.println(i);
+    i++;
+}
+
+// The body must change the condition, or it never ends.</code></pre></section><section><h2>The for loop</h2><p>A for loop keeps the initialisation, the condition and the update in one place, so there is no way to forget the update and hang the program.</p><pre><code>for (int i = 0; i &lt; 5; i++) {
+    System.out.println(i);
+}
+
+for (int i = 10; i &gt; 0; i -= 2) {
+    System.out.println(i);   // 10, 8, 6, 4, 2
+}</code></pre></section><section><h2>Breaking and continuing</h2><p>Break leaves the loop entirely. Continue skips to the next pass. Both work on the loop they are written in, and only that one.</p><pre><code>for (int i = 0; i &lt; 10; i++) {
+    if (i == 5) continue;   // skip this one
+    if (i == 8) break;      // stop the loop
+    System.out.println(i);
+}</code></pre></section><section><h2>The enhanced for loop</h2><p>The enhanced for walks an array or a collection without an index. It cannot be used to change the size of the collection while it runs, and it gives you the element rather than its position.</p><pre><code>int[] scores = {42, 91, 77};
+
+for (int score : scores) {
+    System.out.println(score);
+}
+
+String[] names = {&quot;Ada&quot;, &quot;Grace&quot;};
+for (String name : names) {
+    System.out.println(name.toUpperCase());
+}</code></pre></section><section><h2>Check your understanding</h2><p>Write a while loop and a for loop that count from one to ten, and say what break and continue do.</p></section><section><h2>Practice</h2><ul><li><a href="../../java.html?exercise=java-09-while-loop">While loop</a></li><li><a href="../../java.html?exercise=java-10-for-loop">For loop</a></li><li><a href="../../java.html?exercise=java-11-for-each-loop">Walk through an array</a></li></ul></section><nav aria-label="Chapter navigation"><a href="java-control-flow.html">Previous chapter</a><a href="java-arrays-and-lists.html">Next chapter</a></nav></main></body></html>

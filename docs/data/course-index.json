@@ -20935,7 +20935,7 @@
           "id": "de-02-partition-by-date",
           "title": "Partition by the event date",
           "chapter": "Data Engineering · Warehousing",
-          "brief": "A large events table is split into partitions so a query only reads the ones it needs. Write a `CREATE TABLE` statement for `events_partitioned` with the same three columns and a `PARTITION BY` clause on `occurred_at`.",
+          "brief": "A large events table is split into partitions so a query only reads the ones it needs. Write a `CREATE TABLE` statement for `events_partitioned` with the same three columns and a PostgreSQL `PARTITION BY RANGE` clause on `occurred_at`. For this parent table, leave the primary key out because a unique constraint must include the partition key.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/data-engineering.html?exercise=de-02-partition-by-date"
@@ -21034,7 +21034,7 @@
           "id": "de-13-retry-policy",
           "title": "Retry a flaky task",
           "chapter": "Data Engineering · Pipelines",
-          "brief": "A task that calls a network service needs to be retried. Write a task called `call_api` decorated with the Airflow retry decorator, giving it `retries=3` and a `retry_delay` of five minutes.",
+          "brief": "A task that calls a network service needs to be retried. Write a task called `call_api` decorated with the Airflow TaskFlow task decorator, giving it `retries=3` and a `retry_delay` of five minutes.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/data-engineering.html?exercise=de-13-retry-policy"
@@ -21160,7 +21160,7 @@
           "id": "de-27-kafka-producer",
           "title": "Publish an event",
           "chapter": "Data Engineering · Streaming",
-          "brief": "A producer sends a message to a topic. Write the code that sends the record `{\"id\": 1}` to the topic `orders` using the `send` method of the producer object.",
+          "brief": "A producer sends a message to a topic. Write the code that sends the record `{\"id\": 1}` to the topic `orders` using the `send` method of a producer configured with a JSON value serializer.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/data-engineering.html?exercise=de-27-kafka-producer"
@@ -21250,7 +21250,7 @@
           "id": "de-37-freshness",
           "title": "Check the freshness",
           "chapter": "Data Engineering · Operations",
-          "brief": "A dashboard is stale when the newest data is older than it should be. Write a function called `check_freshness` that takes `max_timestamp` and `threshold_minutes` and returns a boolean saying whether the data is fresh enough.",
+          "brief": "A dashboard is stale when the newest data is older than it should be. Write a function called `check_freshness` that takes `max_timestamp` and `threshold_minutes` and returns a boolean saying whether the data is fresh enough. Treat timestamps as timezone-aware and reject timestamps in the future.",
           "origin": "",
           "source": "",
           "url": "https://imon.com.bd/data-engineering.html?exercise=de-37-freshness"

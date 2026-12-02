@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Operations · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Operations</h1><p>Keep a running system healthy and be ready when it is not.</p><section><h2>What running well means</h2><p>A service is healthy when it does what it should, quickly, and stays that way. The measures are the golden signals: latency, traffic, errors and saturation. Every other metric is a detail underneath one of them.</p><pre><code>latency      how long a request takes
+traffic      how much work is arriving
+errors       how much is failing
+saturation   how close to the limit you are</code></pre></section><section><h2>The runbook</h2><p>A runbook is the document that says what to do when a thing breaks. It should name the alert, the first three checks and the safe fix, because it is written at three in the morning by someone tired.</p><pre><code># Notes service is returning 5xx
+1. check the error rate:  kubectl logs deployment/notes | tail -100
+2. check the recent deploy: kubectl rollout history deployment/notes
+3. if the deploy is the cause: kubectl rollout undo deployment/notes</code></pre></section><section><h2>Health checks</h2><p>A liveness probe asks whether to restart the container and a readiness probe asks whether to send it traffic. Getting them the wrong way round is a common way to cause an outage rather than fix one.</p><pre><code>liveness:  /health   the process is alive
+readiness: /ready    it can serve right now
+
+# if readiness fails, the pod stays up but gets no traffic</code></pre></section><section><h2>Backups and restores</h2><p>A backup that has not been restored is a hope, not a backup. The restore has to be run on a schedule against a copy, and the time it takes has to be written down.</p><pre><code># the schedule that matters
+RPO  how much data you can afford to lose
+RTO  how long you can afford to be down
+
+pg_dump -Fc notes &gt; notes.dump
+pg_restore -d notes_restored notes.dump    # the real test</code></pre></section><section><h2>The incident and the timeline</h2><p>An incident has a start, an end and a cause. Writing the timeline as it happens — when the alert fired, what changed, what was tried — turns a scramble into a record, and the record is what makes the next occurrence shorter.</p><pre><code>14:02  alert fired, error rate above 5%
+14:05  rollback of notes:1.4.1
+14:08  error rate back to normal
+14:20  incident closed
+14:40  write-up: the release failed the readiness probe</code></pre></section><section><h2>Blameless postmortems</h2><p>A postmortem asks what made the mistake easy to make, not who made it. Blame stops people from saying what they saw, and the near-misses that people hide are exactly the ones worth hearing about.</p><pre><code>write:  what happened, why, what we will change
+not:    who did it
+
+action items have an owner and a date</code></pre></section><section><h2>SLOs and error budgets</h2><p>An SLO is a target for how often the service works, and the error budget is the time it is allowed not to. Spending the budget is a decision to ship faster; keeping it in reserve is a decision to be careful.</p><pre><code>SLO       99.9% of requests succeed over 30 days
+budget    0.1% of requests may fail
+
+43.2 minutes of failure per 30 days</code></pre></section><section><h2>On-call</h2><p>On-call is a rota of people who carry a pager. A primary and a secondary share it, the handover is written down, and the rotation is long enough that the person on it is not permanently tired.</p><pre><code>primary    first responder, owns the incident
+secondary   second pair of eyes, takes over when needed
+handover    what happened overnight, what is still broken</code></pre></section><section><h2>Escalation</h2><p>An alert that nobody acts on is noise. The escalation path says who is told after how long, and the answer is usually a person rather than a dashboard, because a dashboard does not make a decision.</p><pre><code>page the on-call  -&gt;  5 min no ack  -&gt;  page the secondary
+                  -&gt;  15 min no ack  -&gt;  escalate to the lead</code></pre></section><section><h2>The incident review</h2><p>The review looks at the response rather than the failure: how long it took to notice, to understand, to act and to recover. Those four numbers are worth tracking, because they improve even when the failure rate does not.</p><pre><code>time to detect
+time to acknowledge
+time to mitigate
+time to resolve</code></pre></section><section><h2>Capacity planning</h2><p>Capacity is measured in the units of the work — requests per second, jobs per hour, gigabytes per day — and it is projected forward rather than examined when it runs out. The projection is what lets you buy the machine before the outage.</p><pre><code>now        400 req/s at 60% cpu
+headroom   600 req/s
+plan       1000 req/s by Q2
+action     add 3 nodes in March</code></pre></section><section><h2>The maintenance window</h2><p>Planned work is scheduled, announced and reversible. The opposite — a change on a Friday afternoon with no rollback — is how a small mistake becomes an incident that nobody can fix in time.</p><pre><code>window     Tuesday 10:00-12:00
+notice     a week ahead, in the channel
+rollback   the command, written down before you start</code></pre></section><section><h2>Change and what went wrong</h2><p>Most incidents are a change. The link between a deploy and the metrics that broke afterwards is the one piece of information that makes the cause obvious, and it is worth building that link before you need it.</p><pre><code>deploy 14:00  -&gt;  error rate 14:05
+rollback 14:08  -&gt;  error rate 14:10
+
+# correlate deploys with metrics, not with memory</code></pre></section><section><h2>The status page</h2><p>A status page is for customers, and it is different from the dashboards. It says what is affected and when it will be fixed, and it should be updated during the incident rather than after it, because silence reads as &quot;nobody is working on it&quot;.</p><pre><code># status page entry
+Investigating  14:10  Elevated error rates on the notes API
+Identified     14:25  A failed readiness check after the latest release
+Monitoring    14:40  Rollback applied, error rates returning to normal</code></pre></section><section><h2>The dashboard that answers a question</h2><p>A dashboard is worth building when it answers a question that gets asked during an incident. A wall of charts nobody looks at is a maintenance cost with no return, and each panel should have a name that says what it shows.</p><pre><code>panel  &quot;requests per second, by status code&quot;
+panel  &quot;p99 latency, by route&quot;
+panel  &quot;pod restarts, by namespace&quot;</code></pre></section><section><h2>Preparing for the worst</h2><p>The questions worth answering in advance are the boring ones: who can authorise a change at three in the morning, where is the runbook, how do you get into the cluster, and what happens if the region is down.</p><pre><code>access    who else has a break-glass credential
+runbooks  one per alert, in the repo
+failover  a second region, tested quarterly</code></pre></section><section><h2>Check your understanding</h2><p>Name the four golden signals, write a runbook for one alert and say why a backup is not proven until it is restored.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=ops-001-measure-the-four-golden-signals">Measure the four golden signals</a></li><li><a href="../../devops.html?exercise=ops-002-write-the-runbook">Write the runbook</a></li><li><a href="../../devops.html?exercise=ops-003-set-the-two-health-probes">Set the two health probes</a></li><li><a href="../../devops.html?exercise=ops-004-back-it-up-and-prove-the-restore">Back it up and prove the restore</a></li></ul></section><nav aria-label="Chapter navigation"><a href="aws-and-the-vpc-simulator.html">Previous chapter</a><a href="operations-container-snapshoot-labs.html">Next chapter</a></nav></main></body></html>

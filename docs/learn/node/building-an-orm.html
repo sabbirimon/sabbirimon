@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Building an ORM · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Node.js Lab</a></p><h1>Building an ORM</h1><p>Write a small object relational mapper, and see what the real ones are doing.</p><section><h2>The tables</h2><p>An ORM maps a class to a table and its attributes to columns. The schema is created with a migration rather than by hand, and the primary key is the identity of the row. The mapping is usually declared with decorators or a base class, so the model reads like the data it holds.</p><pre><code>class Product(Base):
+    __tablename__ = &quot;products&quot;
+
+    id = Column(Integer, primary_key=True)
+    name = Column(String(120), nullable=False)
+    price = Column(Numeric(10, 2), default=0)
+
+    def __repr__(self):
+        return f&quot;&lt;Product {self.name}&gt;&quot;</code></pre></section><section><h2>The session and the unit of work</h2><p>The session holds the objects that have been loaded and tracks which of them have changed. Nothing reaches the database until the session is flushed or committed, and then it works out what to do: an insert for a new object, an update for a changed one and nothing for an unchanged one. That tracking is the whole trick of an ORM.</p><pre><code>session = Session()
+
+product = Product(name=&quot;Shirt&quot;, price=1200)
+session.add(product)
+
+product.price = 1100      # the session notices the change
+
+session.commit()          # now the database is told
+session.rollback()        # or throw it away</code></pre></section><section><h2>The queries</h2><p>A query is built with a session method and a filter, and it returns a query object that is lazy until it is used. `filter` keeps the rows that match, `all` runs it, `first` takes one, `order_by` sorts and `limit` takes a number. The filter is an expression that the ORM turns into SQL.</p><pre><code>products = session.query(Product).filter(
+    Product.price &gt; 100,
+    Product.name.like(&quot;%shirt%&quot;)
+).order_by(Product.price.desc()).limit(10).all()
+
+one = session.query(Product).filter_by(slug=&quot;shirt&quot;).first()</code></pre></section><section><h2>The update and the delete</h2><p>An update can be done on one object, which is then saved, or on a whole query, which issues a single statement and does not touch the objects. The bulk form is far faster on a large table because it does not load the rows into memory first.</p><pre><code># one row
+product = session.get(Product, 7)
+product.price = 999
+session.commit()
+
+# many rows, one statement
+session.query(Product).filter(
+    Product.stock == 0
+).update({&quot;in_stock&quot;: False})
+session.commit()
+
+# delete
+session.query(Product).filter_by(slug=&quot;old&quot;).delete()</code></pre></section><section><h2>The relations</h2><p>A foreign key becomes a relationship, and the ORM loads the related rows for you. The relationship has a direction, and the lazy option says whether the related rows are loaded when the parent is loaded or when they are first used. The lazy choice is a performance decision, and the wrong one causes the N+1 query.</p><pre><code>class Author(Base):
+    __tablename__ = &quot;authors&quot;
+    id = Column(Integer, primary_key=True)
+    books = relationship(&quot;Book&quot;, back_populates=&quot;author&quot;)
+
+class Book(Base):
+    id = Column(Integer, primary_key=True)
+    author_id = Column(Integer, ForeignKey(&quot;authors.id&quot;))
+    author = relationship(&quot;Author&quot;, back_populates=&quot;books&quot;)
+
+# avoid the N+1:
+session.query(Book).options(joinedload(Book.author)).all()</code></pre></section><section><h2>The framework around it</h2><p>An ORM on its own is a library. In a web application it needs a session per request, a way to create the tables and a way to change them. That is what an ORM toolkit adds: the session is opened and closed around the request, the models are declared, and the migrations are generated from the model definitions.</p><pre><code>class Base(DeclarativeBase):
+    pass
+
+engine = create_engine(&quot;sqlite:///shop.db&quot;, echo=True)
+Session = sessionmaker(bind=engine)
+
+# the migration is generated from the models:
+alembic revision --autogenerate -m &quot;add price&quot;
+alembic upgrade head
+
+# and the session is closed after the request:
+@app.get(&quot;/products&quot;)
+def list_products():
+    with Session() as session:
+        return session.query(Product).all()</code></pre></section><section><h2>Check your understanding</h2><p>Write a model, create a row, update it and delete it through the session, and say what the session is tracking.</p></section><section><h2>Practice</h2><ul><li><a href="../../node.html?exercise=orm-001-database-and-table-creation-with-sqlite">Database and table creation with sqlite</a></li><li><a href="../../node.html?exercise=orm-002-creating-instances-and-inserting-rows-in">Creating instances and inserting rows instances</a></li><li><a href="../../node.html?exercise=orm-003-querying-data-with-select-statements">Querying data with select statements</a></li><li><a href="../../node.html?exercise=orm-004-implementing-update-and-delete-operation">Implementing update and delete operations</a></li><li><a href="../../node.html?exercise=orm-005-integrating-orm-with-web-framework-and-p">Integrating ORM with web framework hands p</a></li></ul></section><nav aria-label="Chapter navigation"><a href="node-js-node-modules.html">Previous chapter</a><a href="building-a-web-framework.html">Next chapter</a></nav></main></body></html>

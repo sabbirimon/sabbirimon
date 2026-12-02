@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data services · Metadata storage · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">SQL Lab</a></p><h1>Data services · Metadata storage</h1><p>Keep the facts about a file — where it is, how big it is, what it hashes to — in the database, so the server never has to guess.</p><section><h2>What a metadata row holds</h2><p>The tree says what changed; the metadata says what the file is. A metadata row carries the path the user knows the file by, the size and the modification time the client reported, the hash that puts the file in the tree, and the permanent key that names it in the object store. The object itself is not in the database. The database holds the pointer, and the pointer is the cheap thing to query.</p><pre><code>CREATE TABLE files (
+  id          BIGSERIAL PRIMARY KEY,
+  path        TEXT NOT NULL UNIQUE,
+  size        BIGINT NOT NULL,
+  hash        TEXT NOT NULL,
+  object_key  TEXT NOT NULL,
+  updated_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);</code></pre></section><section><h2>The path is the identity</h2><p>A file is identified by its path, so the path is unique. That uniqueness is what lets the client ask &quot;have I got this file?&quot; with one lookup, and it is what stops the same path being stored twice with different contents. The object key is separate, because the path is the user-facing name and the key is the server-side name; the two are allowed to drift apart when a file moves.</p><pre><code>-- Is this file already known?
+SELECT id, object_key FROM files WHERE path = $1;
+
+-- The path is unique, so this can never happen
+INSERT INTO files (path, size, hash, object_key)
+VALUES ($1, $2, $3, $4)
+ON CONFLICT (path) DO UPDATE
+  SET size = EXCLUDED.size, hash = EXCLUDED.hash, updated_at = now();</code></pre></section><section><h2>Storing a hash</h2><p>A hash is not text to be searched, it is a fingerprint to be compared. Postgres has a `bytea` type for binary and a `text` type for the hex form. The choice matters less than the discipline: store the hash the same way every time, and index it if you will look rows up by it. A `text` column with a fixed length is fine and is much easier to read in a query.</p><pre><code>CREATE TABLE files (
+  id   BIGSERIAL PRIMARY KEY,
+  hash TEXT NOT NULL          -- 64 hex characters for sha256
+);
+
+CREATE INDEX files_hash_idx ON files (hash);</code></pre></section><section><h2>When a file changes</h2><p>A changed file is not a new row. It is the same path with a new hash and a new modification time, so the update is an upsert on the unique path. The old hash leaves the tree and the new one enters it, which is exactly the change the Merkle comparison will find. Keeping the history in a separate table is optional; most sync systems keep only the current state, because the tree already tells you what changed.</p><pre><code>-- The client reports the same path with a new hash
+INSERT INTO files (path, size, hash, object_key, updated_at)
+VALUES ($1, $2, $3, $4, now())
+ON CONFLICT (path) DO UPDATE SET
+  size       = EXCLUDED.size,
+  hash       = EXCLUDED.hash,
+  object_key = EXCLUDED.object_key,
+  updated_at = EXCLUDED.updated_at;</code></pre></section><section><h2>Check your understanding</h2><p>Design the metadata table for a sync service, say which column identifies a file, and write the query that records a file that has changed.</p></section><section><h2>Practice</h2><ul><li><a href="../../sql.html?exercise=metadatasync-002-store-the-metadata-in-postgres">Store the file metadata in Postgres</a></li></ul></section><nav aria-label="Chapter navigation"><a href="subqueries-ctes-and-views.html">Previous chapter</a><a href="data-services-permanent-object-keys.html">Next chapter</a></nav></main></body></html>

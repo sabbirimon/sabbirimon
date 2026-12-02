@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python · Functions · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Python &amp; Data Lab</a></p><h1>Python · Functions</h1><p>Write functions that take what they need and return what they produce.</p><section><h2>Defining and calling</h2><p>`def` names a function, the parameters go in the brackets and `return` hands a value back. A function that returns nothing just ends.</p><pre><code>def greet(name):
+    return f&quot;Hello, {name}&quot;
+
+def log(message):
+    print(message)
+
+print(greet(&quot;Imon&quot;))</code></pre></section><section><h2>Default arguments</h2><p>A parameter can have a default, and then the caller may leave it out. The defaults have to come after the ones that do not, because Python matches the arguments by position.</p><pre><code>def greet(name, greeting=&quot;Hello&quot;):
+    return f&quot;{greeting}, {name}&quot;
+
+print(greet(&quot;Imon&quot;))
+print(greet(&quot;Imon&quot;, &quot;Good morning&quot;))</code></pre></section><section><h2>Keyword arguments</h2><p>A call can name the arguments, and then the order stops mattering. This is what makes a function with several parameters readable at the call site.</p><pre><code>def connect(host, port=5432, timeout=30, secure=False):
+    return f&quot;{host}:{port} timeout={timeout} secure={secure}&quot;
+
+print(connect(&quot;db.internal&quot;))
+print(connect(&quot;db.internal&quot;, timeout=5, secure=True))</code></pre></section><section><h2>*args and **kwargs</h2><p>A parameter with a single star collects any extra positional arguments into a tuple, and a parameter with a double star collects any extra keyword arguments into a dictionary. It is how a function takes any number of things.</p><pre><code>def total(*args):
+    return sum(args)
+
+def report(**fields):
+    for key, value in fields.items():
+        print(key, value)
+
+print(total(1, 2, 3))          # 6
+report(name=&quot;Imon&quot;, score=42)</code></pre></section><section><h2>Scope</h2><p>A name assigned inside a function is local to it, and a name assigned outside is global. Reading a global works; assigning to one needs the `global` keyword, and the usual advice is not to.</p><pre><code>count = 0
+
+def add(n):
+    global count      # assignment, so it says so
+    count += n
+
+def read():
+    return count      # reading a global is fine
+
+add(5)
+print(read())        # 5</code></pre></section><section><h2>Check your understanding</h2><p>Write a function with a default argument, call it with a keyword argument and write one that takes any number of arguments.</p></section><section><h2>Practice</h2><ul><li><a href="../../python.html?exercise=py-30-function">Python Function</a></li><li><a href="../../python.html?exercise=py-31-function-default">Function defaults</a></li><li><a href="../../python.html?exercise=py-32-function-keyword">Function keyword</a></li><li><a href="../../python.html?exercise=py-33-function-args">Take any number of arguments</a></li><li><a href="../../python.html?exercise=py-34-function-kwargs">Take named arguments</a></li><li><a href="../../python.html?exercise=py-35-lambda">Python Lambda</a></li></ul></section><nav aria-label="Chapter navigation"><a href="python-dictionaries.html">Previous chapter</a><a href="python-modules.html">Next chapter</a></nav></main></body></html>

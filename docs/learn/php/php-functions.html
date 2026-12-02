@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PHP · Functions · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">PHP Lab</a></p><h1>PHP · Functions</h1><p>Write functions, pass arguments properly and keep the code readable.</p><section><h2>Defining and calling</h2><p>A function is named, takes arguments and returns a value. The `return` statement ends the function and gives back the value. A function that returns nothing returns null, which is different from returning false.</p><pre><code>function add(int $a, int $b): int
+{
+    return $a + $b;
+}
+
+$total = add(2, 3);   // 5
+
+function log(string $message): void
+{
+    echo &quot;[$message]\n&quot;;
+}</code></pre></section><section><h2>The types in the signature</h2><p>PHP 7 added types to the parameters and the return, and PHP 8 added the union types and the `mixed` type. The types are checked when the function is called, and with `declare(strict_types=1)` at the top of the file they are checked strictly rather than converting the values.</p><pre><code>declare(strict_types=1);
+
+function add(int $a, int $b): int { return $a + $b; }
+
+function describe(int|string $value): string { return gettype($value); }
+
+// without strict_types, &quot;5&quot; would be accepted for an int parameter</code></pre></section><section><h2>Default values and named arguments</h2><p>A parameter can have a default, and then it is optional. The parameters with defaults come last, because everything after them would be impossible to pass positionally. PHP 8 added named arguments, so you can pass them by name and skip the ones in between.</p><pre><code>function connect(string $host, int $port = 5432, bool $ssl = false): string
+{
+    return &quot;$host:$port&quot; . ($ssl ? &quot;?ssl&quot; : &quot;&quot;);
+}
+
+connect(&quot;db.local&quot;);
+connect(&quot;db.local&quot;, 3306);
+connect(host: &quot;db.local&quot;, ssl: true);   // named arguments</code></pre></section><section><h2>Passing by value and by reference</h2><p>PHP passes arguments by value, so the function gets a copy and the caller's variable is unchanged. Adding an `&amp;` to the parameter makes it a reference, so the function can change the original. References are useful for returning several values but are easy to misuse.</p><pre><code>function addOne(int $n): int { return $n + 1; }
+
+$x = 5;
+addOne($x);
+echo $x;   // still 5
+
+function bump(int &amp;$n): void { $n++; }
+bump($x);
+echo $x;   // 6</code></pre></section><section><h2>The return values</h2><p>A function can return more than one value, and it does it with an array. `list()` or the short array syntax pulls the values apart. It is the old way of doing what an object or an array return does better today, but it is everywhere in older code.</p><pre><code>function stats(array $numbers): array
+{
+    return [count($numbers), array_sum($numbers) / count($numbers)];
+}
+
+[$count, $average] = stats([80, 90, 70]);
+
+// the older form:
+list($count, $average) = stats([80, 90, 70]);</code></pre></section><section><h2>The arrow functions and the closures</h2><p>A closure is a function with no name, written with `function () use ($var)`. An arrow function is the short form: `fn($x) =&gt; $x * 2`, and it captures the outer variables automatically, so there is no `use` clause. Arrow functions always return their expression.</p><pre><code>$factor = 3;
+
+$multiply = fn(int $x): int =&gt; $x * $factor;   // $factor is captured
+echo $multiply(4);   // 12
+
+$double = function (int $x) use ($factor): int {
+    return $x * 2 * $factor;
+};</code></pre></section><section><h2>Check your understanding</h2><p>Write a typed function with a default and a named argument, and say the difference between passing by value and by reference.</p></section><section><h2>Practice</h2><ul><li><a href="../../php.html?exercise=php-15-function">PHP Function</a></li><li><a href="../../php.html?exercise=php-16-function-arguments">Pass an argument by reference</a></li><li><a href="../../php.html?exercise=php-17-return-types">Return types</a></li></ul></section><nav aria-label="Chapter navigation"><a href="php-arrays.html">Previous chapter</a><a href="php-superglobals.html">Next chapter</a></nav></main></body></html>

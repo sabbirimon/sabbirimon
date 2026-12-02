@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>System design · Introduction · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>System design · Introduction</h1><p>Know the vocabulary a design conversation uses.</p><section><h2>Latency and throughput</h2><p>Latency is how long one request takes; throughput is how many requests are handled in a second. They trade off: batching many requests together raises throughput and raises the latency of each one.</p><pre><code>latency    50ms per request
+throughput  20,000 requests a second
+
+batching raises throughput and raises latency</code></pre></section><section><h2>Availability</h2><p>Availability is the share of the time the service works, written as a percentage of nines. Three nines is 99.9%, which is about seven hours of downtime a year, and four nines is under an hour.</p><pre><code>99%    two nines     3.6 days a year
+99.9%  three nines    8.8 hours a year
+99.99% four nines     52 minutes a year</code></pre></section><section><h2>Consistency and availability</h2><p>A replicated store can either always answer or always be up to date, but not both at once. CAP says that when the network splits you have to choose which one to keep.</p><pre><code>CP  consistent and partition tolerant, sometimes unavailable
+AP  available and partition tolerant, eventually consistent
+
+the network will split, so you choose</code></pre></section><section><h2>The parts you will be asked about</h2><p>Every design conversation comes back to the same handful: the load balancer, the cache, the database, the queue, the CDN and the object store. Knowing what each one is for is most of what you need.</p><pre><code>load balancer   spreads the requests
+cache            answers from memory
+database         holds the truth
+queue            smooths the bursts
+CDN              serves from near the user
+object store     holds the files</code></pre></section><section><h2>Tail latency</h2><p>The average hides the problem. A service with a 50ms average and a 5% chance of a 2-second wait is a service where one in twenty requests feels broken, and the average never shows it.</p><pre><code>p50   the typical request
+p95   the slow request
+p99   the one everybody complains about
+
+always quote p99, never the average</code></pre></section><section><h2>Queueing delay</h2><p>When a service is at capacity the requests wait, and the waiting is not evenly distributed. The time in the queue grows much faster than the load — at 50% utilisation the wait is small, at 90% it is enormous.</p><pre><code>utilisation  wait
+50%          tiny
+80%          noticeable
+90%          very large
+100%         unbounded
+
+run at 60% and the latency stays flat</code></pre></section><section><h2>The limits of a single machine</h2><p>A single machine has a CPU limit, a memory limit and a network limit. The design question is which of the three you hit first, because that is the one that needs scaling and the other two are then wasted.</p><pre><code>CPU-bound     the computation is the limit
+memory-bound   the working set is too big
+I/O-bound      the waiting is the limit
+
+scale the one that is actually the limit</code></pre></section><section><h2>Synchronous against asynchronous</h2><p>A synchronous call waits for the answer, and the latency is the sum of every hop. An asynchronous one hands the work off and returns, and the latency is the hand-off. The trade is a slower single request for a system that does not block.</p><pre><code>sync    the caller waits    latency = the sum of the hops
+async   the caller returns   latency = the hand-off
+
+async for the work, sync for the answer the user is waiting for</code></pre></section><section><h2>The read path and the write path</h2><p>Most designs have two paths and they do not look alike. The read path is about serving quickly and is usually where the cache and the replicas are. The write path is about correctness and is usually where the queue and the reconciliation are.</p><pre><code>read    cache -&gt; replica -&gt; primary
+write   primary -&gt; queue -&gt; downstream
+
+design them separately</code></pre></section><section><h2>Idempotency</h2><p>An operation is idempotent when doing it twice leaves the same state as doing it once. It is what makes a retry safe, and a retry is unavoidable — networks drop responses after the work was done.</p><pre><code>POST /orders  with Idempotency-Key: r-8f21
+
+the key is stored with the result
+the second call returns the first result</code></pre></section><section><h2>Backpressure</h2><p>Backpressure is how a slow part of the system tells the fast part to slow down. A bounded queue does it by refusing work when it is full, and the refusal has to be an error the caller can retry, not a hang.</p><pre><code>queue full -&gt; 429 or 503 with Retry-After
+
+# an unbounded queue just moves the failure to the memory limit</code></pre></section><section><h2>Consistency models</h2><p>Strong consistency means every read sees the latest write. Eventual consistency means it will, given time. The middle ground is read-your-writes, which is what a user actually expects: their own change is visible to them.</p><pre><code>strong      every read sees the latest write
+evertual      it will, given time
+read-your-writes   your own change is visible to you</code></pre></section><section><h2>Partition tolerance is not optional</h2><p>In a system with more than one machine, the network will split. Assuming it will not is the assumption that fails at three in the morning, so every design has to say what it does when the machines cannot talk.</p><pre><code>during a partition:
+  give up writes -&gt; consistent, some requests fail
+  accept writes   -&gt; available, some reads are stale</code></pre></section><section><h2>The estimation questions</h2><p>A design interview asks how many users, how much data and how much traffic. The point is not the exact number — it is that you write the assumption down and design against it, so the design can be checked against it later.</p><pre><code>DAU           1,000,000
+requests/user  50 a day
+write QPS     580 average, 3,000 at the peak
+data          10 GB a year</code></pre></section><section><h2>The answer that gets you started</h2><p>Every design starts with the requirements and the scale, then a sketch, then the API, then the parts. Talking about the cache or the queue before the requirements is how a design ends up solving the wrong problem.</p><pre><code>1  functional requirements
+2  non-functional: how much, how fast, how available
+3  the sketch
+4  the API
+5  the parts and their scale
+6  the failure cases</code></pre></section><section><h2>Check your understanding</h2><p>Say what latency and throughput are, work out how much downtime three nives allows and name the six parts of a typical design.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=sysdesign-012-abstraction-in-system-design">Abstraction in system design</a></li><li><a href="../../devops.html?exercise=sysdesign-013-network-abstractions-with-remote-procedu">Network abstractions with remote procedure</a></li><li><a href="../../devops.html?exercise=sysdesign-014-understanding-consistency-models-in-dist">Understanding consistency models in distributed</a></li><li><a href="../../devops.html?exercise=sysdesign-015-non-functional-system-characteristics">Non functional system characteristics</a></li><li><a href="../../devops.html?exercise=sysdesign-016-node-js-application-performance-monitori">Node JavaScript application performance monitoring</a></li></ul></section><nav aria-label="Chapter navigation"><a href="system-design-design-problems.html">Previous chapter</a><a href="system-design-merkle-tree-file-sync.html">Next chapter</a></nav></main></body></html>

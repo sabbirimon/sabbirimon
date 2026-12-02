@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloudflare · Shipping it · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cloudflare Lab</a></p><h1>Cloudflare · Shipping it</h1><p>Put it into the pipeline and take it back out if it goes wrong.</p><section><h2>The pipeline needs two things</h2><p>A deploy needs the account id and an API token with the right permissions, and both belong in the pipeline secret store rather than in the repository. The token should have an expiry date and the narrowest permissions that still work: the Workers Scripts edit permission for the deploy, the D1 edit permission for the migrations, and the R2 edit permission for the buckets.</p><pre><code>jobs:
+  deploy:
+    steps:
+      - run: npx wrangler deploy
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}</code></pre></section><section><h2>The order that avoids a broken deploy</h2><p>Migrations first, then the Worker. If the deploy goes first and the migration fails, the new code is running against the old schema. Running the migration first is safe in the other direction, because the old code usually tolerates a column it does not read. The check that costs nothing is a dry run before the real deploy.</p><pre><code>npx wrangler deploy --dry-run   # catch the build error
+npx wrangler d1 migrations apply shop --remote
+npx wrangler deploy               # then publish</code></pre></section><section><h2>Rolling back without a rebuild</h2><p>Every deploy creates a version, and a version can be given a share of the traffic. That makes a rollback a traffic change rather than a rebuild, and it is much faster than rebuilding and shipping the old code again. The percentage is how much of the traffic the version takes, so ten percent is a canary and a hundred percent is the whole thing.</p><pre><code>npx wrangler versions deploy --version-id abc123 --percentage 10
+npx wrangler versions deploy --version-id abc123 --percentage 100</code></pre></section><section><h2>Preview environments</h2><p>A named environment in the config deploys to its own Worker with its own address, which is how the staging environment is kept separate from production. The bindings are not inherited, so the environment block has to name its own database and its own bucket. The names of the environments are yours to choose; `production` and `preview` are common.</p><pre><code>npx wrangler deploy --env preview
+
+// The Worker is then reachable at:
+// imon-api-preview.&lt;account-subdomain&gt;.workers.dev</code></pre></section><section><h2>The token never goes near the repository</h2><p>The API token is a credential with a real scope, and the rules that keep a secret out of git are the same ones that keep it out of the logs. It goes in the pipeline secret store, it is not echoed, and it is given an expiry date so that a leaked token stops working on its own. The `.env` file is gitignored and the token is never written into a config file.</p><pre><code># .gitignore
+.env
+.dev.vars
+
+# The token lives in the pipeline secret store,
+# with an expiry date, and it is never echoed.</code></pre></section><section><h2>Logpush</h2><p>The request logs are the record of what the edge did. Logpush ships them to a bucket, where they can be kept for longer than the live log and queried later. The destination is written as `r2://` followed by the bucket name, and the dataset and the sampling rate are chosen to match how much you want to keep.</p><pre><code>POST /zones/$ZONE_ID/logpush/encrypt
+{
+  &quot;destination_conf&quot;: &quot;r2://logs&quot;,
+  &quot;dataset&quot;: &quot;http_requests&quot;,
+  &quot;sampling_rate&quot;: 1
+}</code></pre></section><section><h2>A health check</h2><p>A route that answers with a status and nothing else is what a load balancer or an uptime check calls. Keep it cheap and keep it out of the cache, because a cached 200 is a health check that stopped checking anything.</p><pre><code>if (new URL(request.url).pathname === &quot;/health&quot;) {
+  return new Response(&quot;ok&quot;, {
+    status: 200,
+    headers: { &quot;cache-control&quot;: &quot;no-store&quot; }
+  });
+}</code></pre></section><section><h2>Check your understanding</h2><p>Say the order the migration and the deploy run in and why, and say how a rollback is done without rebuilding.</p></section><section><h2>Practice</h2><ul><li><a href="../../cloudflare.html?exercise=cf-106-ci-deploy">Deploy from the pipeline</a></li><li><a href="../../cloudflare.html?exercise=cf-107-gitignore">Keep the token out of the repository</a></li><li><a href="../../cloudflare.html?exercise=cf-108-secrets-in-ci">Hold the token in the pipeline secret store</a></li><li><a href="../../cloudflare.html?exercise=cf-109-rollback">Roll the deploy back</a></li><li><a href="../../cloudflare.html?exercise=cf-110-preview-deploy">Open a preview deploy</a></li><li><a href="../../cloudflare.html?exercise=cf-111-logpush">Ship the logs off the edge</a></li><li><a href="../../cloudflare.html?exercise=cf-112-healthcheck">Add a health check route</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloudflare-zero-trust.html">Previous chapter</a><a href="../../exams/?track=cloudflare">Take practical exam</a></nav></main></body></html>

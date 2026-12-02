@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kubernetes · Scheduling · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Kubernetes &amp; Containers Lab</a></p><h1>Kubernetes · Scheduling</h1><p>Put the pod on the node it belongs on, and understand why it did not.</p><section><h2>The scheduler and the requests</h2><p>The scheduler places a pod by looking at the requests, not the limits. A pod requesting 500m of CPU and 1Gi of memory fits on a node that has that much free, and the limits are only what the pod may use. A pod with no requests is scheduled as if it asked for nothing, so it can be packed onto a node that is already full.</p><pre><code>resources:
+  requests:
+    cpu: 500m
+    memory: 1Gi
+  limits:
+    cpu: &quot;2&quot;
+    memory: 2Gi</code></pre></section><section><h2>The node selector</h2><p>A node selector is a hard requirement expressed as a label match. The pod goes to a node with that label or it does not run, and it stays Pending if no node has it. It is simple and it is unforgiving: a node that is relabelled takes the workload with it.</p><pre><code>nodeSelector:
+  disktype: ssd
+
+# the node must carry it
+kubectl label node worker-2 disktype=ssd</code></pre></section><section><h2>The affinity and the anti-affinity</h2><p>An affinity is a soft requirement: the scheduler prefers a node that matches but will use one that does not if it has to. A pod anti-affinity spreads the pods apart, so two replicas of the same application do not land on the same machine and one failure does not take both. The `topologyKey` says what &quot;apart&quot; means — a host, a zone, a rack.</p><pre><code>affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          topologyKey: kubernetes.io/hostname
+          labelSelector:
+            matchLabels:
+              app: api</code></pre></section><section><h2>The taint and the toleration</h2><p>A taint says &quot;this node is for something special&quot; and the scheduler will not put an ordinary pod there. A toleration says &quot;this pod can live with that taint&quot;. Together they are how a GPU node, a dedicated node or a compliance-isolated node is reserved without anyone having to know which nodes those are.</p><pre><code># mark the node
+kubectl taint nodes gpu-01 dedicated=gpu:NoSchedule
+
+# and allow the pod to use it
+tolerations:
+  - key: dedicated
+    value: gpu
+    effect: NoSchedule</code></pre></section><section><h2>The topology spread</h2><p>A topology spread constraint asks for the pods to be spread across a domain, and unlike the anti-affinity it is a hard constraint with a soft limit. It exists for the case where spreading is not a preference but a requirement — when a zone failure must not take the service down.</p><pre><code>topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: topology.kubernetes.io/zone
+    whenUnsatisfiable: ScheduleAnyway
+    labelSelector:
+      matchLabels:
+        app: api</code></pre></section><section><h2>Reading why a pod will not start</h2><p>A pod in `Pending` has a reason, and the reason is in the events. `kubectl describe` prints the scheduling conditions and the messages the scheduler wrote: not enough CPU, the node was already selected, the volume is not attached yet, the taint was not tolerated. The message is usually specific enough to act on.</p><pre><code>kubectl describe pod api-7d9f -n production
+
+# and the cluster's view of the resources
+kubectl describe node worker-2
+kubectl top nodes
+kubectl top pods --sort-by=cpu</code></pre></section><section><h2>Check your understanding</h2><p>Write the requests that let the scheduler place the pod, the node selector that keeps it on the fast disk, the anti-affinity that spreads the replicas, the toleration that lets it use the tainted node, and read the describe output that explains why a pod is Pending.</p></section><section><h2>Practice</h2><ul><li><a href="../../kubernetes.html?exercise=k8s-37-node-selector">Send the pod to the right node</a></li><li><a href="../../kubernetes.html?exercise=k8s-38-affinity">Ask for a node, do not demand one</a></li><li><a href="../../kubernetes.html?exercise=k8s-39-toleration">Let the pod use the tainted node</a></li><li><a href="../../kubernetes.html?exercise=k8s-40-resource-requests">Ask for what the pod needs</a></li><li><a href="../../kubernetes.html?exercise=k8s-41-describe-pod">Read why a pod will not start</a></li><li><a href="../../kubernetes.html?exercise=k8s-42-top-pods">Find what is using the node</a></li></ul></section><nav aria-label="Chapter navigation"><a href="kubernetes-storage.html">Previous chapter</a><a href="kubernetes-operations.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TypeScript · Modules · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">TypeScript Lab</a></p><h1>TypeScript · Modules</h1><p>Split a program into files and keep the imports and exports typed.</p><section><h2>Export and import</h2><p>A named export puts a name in the module, and a default export puts one value under the name `default`. Named exports are the better default: the import says where the thing comes from, renaming is easy and a file can have as many as it needs. `import type` brings in a type without a runtime import at all.</p><pre><code>// user.ts
+export interface User { id: number; name: string }
+export const admin: User = { id: 1, name: &quot;Sabbir&quot; };
+export default class UserService {}
+
+// app.ts
+import UserService, { admin, type User } from &quot;./user&quot;;</code></pre></section><section><h2>Re-exporting, which is how a library is shaped</h2><p>An `export ... from` line forwards a name from one module to another without importing it into the current file first. A barrel file gathers the public API of a folder into one place, so the rest of the codebase imports from one file rather than from every file in the folder.</p><pre><code>// index.ts (the barrel)
+export { UserService } from &quot;./user-service&quot;;
+export { admin, type User } from &quot;./user&quot;;
+export * from &quot;./errors&quot;;
+
+// app.ts
+import { UserService, type User } from &quot;./models&quot;;</code></pre></section><section><h2>CommonJS and the interoperability gap</h2><p>Node used CommonJS, where `require` returns the module and `module.exports` sets it. ES modules use `import` and `export`, and they are statically analysed, so the shape of a module is known before it runs. TypeScript compiles to either, and `esModuleInterop` makes the default import of a CommonJS module work the way you expect.</p><pre><code>// tsconfig.json
+{ &quot;compilerOptions&quot;: { &quot;module&quot;: &quot;commonjs&quot;, &quot;esModuleInterop&quot;: true } }
+
+import express from &quot;express&quot;;        // works with interop on
+const fs = require(&quot;fs&quot;);          // still fine</code></pre></section><section><h2>The resolution modes</h2><p>When you write `./user`, the compiler has to find the file. The `bundler` mode follows the rules a bundler like Vite uses, `node16` follows Node's own rules, and `nodenext` is the modern version of that. With `node16` and `nodenext` the `type` field in package.json decides whether a file is an ES module or CommonJS.</p><pre><code>{ &quot;compilerOptions&quot;: { &quot;module&quot;: &quot;nodenext&quot;, &quot;moduleResolution&quot;: &quot;nodenext&quot; } }
+
+// package.json decides the flavour:
+{ &quot;type&quot;: &quot;module&quot; }</code></pre></section><section><h2>Declaration files for code you do not own</h2><p>A `.d.ts` file describes a module that has no types of its own. You write the shapes of the things you import, and the compiler then checks your use of them. This is how the types for a plain JavaScript library are written, and it is also how a project publishes its own public types.</p><pre><code>// legacy-lib.d.ts
+declare module &quot;legacy-lib&quot; {
+  export function send(payload: string): boolean;
+  export const timeout: number;
+}</code></pre></section><section><h2>The barrel file and the cycle</h2><p>A barrel is convenient but it hides where a thing really comes from, and a circular import between two files produces values that are undefined at the moment they are used. Import from the specific file when the code is shared widely, and keep the dependency direction one way.</p><pre><code>// risky: a.js imports b.js and b.js imports a.js
+export const a = () =&gt; b();   // b may be undefined at call time
+
+// safer: import the concrete module, not the barrel</code></pre></section><section><h2>Check your understanding</h2><p>Name three export forms and say when you would use each, and explain what a declaration file is for.</p></section><section><h2>Practice</h2><ul><li><a href="../../typescript.html?exercise=ts-25-namespace">TypeScript Namespace</a></li><li><a href="../../typescript.html?exercise=ts-26-module-export">Module export</a></li><li><a href="../../typescript.html?exercise=ts-27-default-export">Default export</a></li><li><a href="../../typescript.html?exercise=ts-28-declaration-file">Declare types for a module</a></li></ul></section><nav aria-label="Chapter navigation"><a href="typescript-classes.html">Previous chapter</a><a href="typescript-async.html">Next chapter</a></nav></main></body></html>

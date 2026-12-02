@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Networking · Switching · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Networking Lab</a></p><h1>Networking · Switching</h1><p>Put ports in the right VLAN, keep the tree stable and learn where frames go.</p><section><h2>VLANs split one switch into several</h2><p>A VLAN is a broadcast domain that spans switches. A port is either an access port, carrying one VLAN untagged, or a trunk port, carrying several tagged. The native VLAN on a trunk is the one that travels untagged.</p><pre><code>Access port:  one VLAN, untagged. Used for a host.
+Trunk port:   many VLANs, tagged. Used between switches.
+VLAN ids:     1 to 4094</code></pre></section><section><h2>Spanning tree stops the loops</h2><p>Two switches with two links between them make a loop, and a loop makes a storm. Spanning tree picks one root bridge, gives each switch a root port with the lowest cost, and puts every other port into blocking. STP converges slowly; Rapid STP converges much faster.</p><pre><code>Port states:  blocking, listening, learning, forwarding, disabled
+Root bridge:  lowest bridge ID
+Root port:    lowest root path cost</code></pre></section><section><h2>The switch learns by watching</h2><p>A switch forwards by MAC address. It learns from the source address of every frame it receives, and sends unknown destinations out every port except the one they arrived on. That last one is called flooding.</p><pre><code>Frame arrives on Gi0/1, source aa:bb:cc:dd:ee:01
+  -&gt; table: aa:bb:cc:dd:ee:01 -&gt; Gi0/1
+  -&gt; destination unknown?  flood out every other port</code></pre></section><section><h2>ARP is the bridge between the two</h2><p>A host knows an IP address and needs a MAC address. It broadcasts an ARP request and the owner answers with its MAC address. The mapping is cached in the ARP table, which is why a stale table gives strange faults.</p><pre><code>Who has 192.0.2.10?  Tell 192.0.2.1
+192.0.2.10 is at aa:bb:cc:dd:ee:10</code></pre></section><section><h2>Port security and link aggregation</h2><p>Port security limits how many MAC addresses a port may learn, and the default action is to shut the port down. Link aggregation does the opposite: it bundles several links into one logical link so you get more bandwidth and one failure domain.</p><pre><code>port-security maximum 2
+port-security violation shutdown
+
+interface port-channel 1
+  switchport mode trunk</code></pre></section><section><h2>How the frame moves through the switch</h2><p>Every frame that arrives is checked against the source MAC table, then against the destination. If the destination is known the frame goes out one port; if it is not, it is flooded everywhere except the port it came in on. If the destination is on the same port the frame is dropped, because the switch never sends a frame back out the port it arrived on.</p><pre><code>1. Frame arrives on Gi0/1
+2. Learn: source MAC -&gt; Gi0/1
+3. Look up destination MAC
+   a. known, same port -&gt; drop
+   b. known, other port -&gt; send there only
+   c. unknown -&gt; flood out every other port</code></pre></section><section><h2>The MAC address table</h2><p>The table is what makes a switch a switch instead of a hub. It is built automatically, it ages out, and reading it is the first thing to do when a host cannot reach anything.</p><pre><code>show mac address-table
+
+Vlan  Mac Address       Type       Ports
+  10  aabb.ccdd.ee01    DYNAMIC    Gi0/1
+  10  aabb.ccdd.ee02    DYNAMIC    Gi0/2
+  20  aabb.ccdd.ee03    DYNAMIC    Gi1/1
+
+Age time: 300 seconds by default</code></pre></section><section><h2>The broadcast domain and the VLAN</h2><p>A VLAN is one broadcast domain. A frame sent as a broadcast stays inside its VLAN and never crosses a trunk into another one, which is exactly why VLANs are used to separate departments.</p><pre><code>Broadcast frames reach every port in the same VLAN only.
+Unicast frames follow the MAC table.
+
+show vlan brief
+show interfaces trunk</code></pre></section><section><h2>The 802.1Q tag</h2><p>A frame that crosses a trunk carries a four-byte tag inserted after the source MAC address. The tag holds the VLAN id, and the type field changes to 0x8100 to say a tag is present. The native VLAN carries frames untagged.</p><pre><code>| dst MAC | src MAC | 8100 | PCP | DEI | VID | payload |
+                 4 bytes  2 bytes  1  1 bit  1 bit  12 bits
+
+VLAN id: 12 bits -&gt; 4094 usable ids</code></pre></section><section><h2>The native VLAN and the mismatch</h2><p>The native VLAN is the one VLAN on a trunk that travels untagged. If the two ends of a trunk disagree about the native VLAN, frames go to the wrong VLAN and the symptom is a device that works for some users and not others.</p><pre><code>switchport trunk native vlan 99
+switchport mode trunk
+
+show interfaces trunk
+  Port  Mode  Encapsulation  Status  Native vlan
+  Gi1/1  on   802.1q         trunk   99</code></pre></section><section><h2>Configuring a VLAN end to end</h2><p>The VLAN has to exist on the switch, the access port has to be assigned to it, and the trunk has to carry it. Missing the first step is the most common reason a port stays in VLAN 1.</p><pre><code>vlan 10
+  name DATA
+  exit
+
+interface GigabitEthernet0/1
+  switchport mode access
+  switchport access vlan 10
+
+interface GigabitEthernet0/24
+  switchport mode trunk
+  switchport trunk allowed vlan 10,20</code></pre></section><section><h2>The voice VLAN</h2><p>Some switches can carry a voice VLAN on the same wire as the data VLAN by tagging the voice traffic with a second priority. The host is told which VLAN to use for its voice traffic by the switch, and the traffic then crosses the trunk as ordinary tagged traffic.</p><pre><code>interface GigabitEthernet0/2
+  switchport mode access
+  switchport voice vlan 110
+  switchport priority extend 0
+  switchport voice vlan priority 0
+
+show interfaces status</code></pre></section><section><h2>Spanning tree, the numbers</h2><p>Each switch has a bridge ID made of its priority and its MAC address. The switch with the lowest bridge ID becomes the root. Every switch then picks the port with the lowest path cost to the root as its root port, and every remaining port is blocked or made redundant.</p><pre><code>Bridge ID = priority (default 32768) + MAC address
+
+Port cost is the inverse of the link speed:
+  10 Mbps -&gt; 100      1 Gbps -&gt; 4
+  100 Mbps -&gt; 19     10 Gbps -&gt; 2
+
+show spanning-tree
+show spanning-tree root</code></pre></section><section><h2>The choices you make</h2><p>You can choose which switch is root by setting its priority, and you can make a port a preferred root port by setting its cost. These two commands fix a topology that converged the wrong way.</p><pre><code>spanning-tree mode rapid-pvst
+
+interface GigabitEthernet0/1
+  spanning-tree cost 4
+
+spanning-tree vlan 10 priority 24576</code></pre></section><section><h2>EtherChannel</h2><p>Several physical links can be bundled into one logical link. The switch needs the same number of links and the same configuration on both ends for the bundle to come up, and the configuration is made on the port-channel, not on the members.</p><pre><code>interface range GigabitEthernet0/1-2
+  channel-group 1 mode active
+
+interface port-channel 1
+  switchport mode trunk
+
+show etherchannel summary
+  1: Po1(SU)  LACP  Gi0/1(P)  Gi0/2(P)</code></pre></section><section><h2>Reading the running config</h2><p>A switch running-config reads as a list of interfaces with their settings. Learning to read it is the difference between being able to configure a switch and being able to repair one.</p><pre><code>show running-config
+
+interface GigabitEthernet0/1
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ shutdown
+
+The last line is the reason a port is down.</code></pre></section><section><h2>The port states in order</h2><p>A port moves through the states in order, and only forwarding ports carry traffic. Blocking is the state a redundant port sits in, listening is when the switch is deciding, and learning is when it is building the MAC table.</p><pre><code>disabled -&gt; blocking -&gt; listening -&gt; learning -&gt; forwarding
+
+RSTP skips listening and learning on the edge ports,
+which is why it converges in a second rather than a minute.</code></pre></section><section><h2>What a switch does with a frame it cannot use</h2><p>A frame smaller than 64 bytes is padded, because the minimum Ethernet frame size is what gives the collision detection time to work. A frame larger than the maximum is dropped. Unknown unicast frames are flooded; broadcast and multicast are flooded within the VLAN.</p><pre><code>Minimum frame: 64 bytes (60 bytes of payload + 4 of FCS)
+Maximum frame: 1518 bytes on Ethernet
+Jumbo frames: up to 9000 bytes, if both ends agree</code></pre></section><section><h2>The tools you reach for</h2><p>Most switching problems are found by looking at the table, the trunk and the counters. The counters tell you whether a port is dropping frames, which is faster than guessing from the configuration.</p><pre><code>show mac address-table
+show interfaces trunk
+show interfaces counters errors
+show vlan brief
+show spanning-tree summary
+show ip interface brief
+
+clear counters interface Gi0/1</code></pre></section><section><h2>Check your understanding</h2><p>Explain the difference between an access port and a trunk port, say how spanning tree blocks a loop, and describe how a switch learns MAC addresses.</p></section><section><h2>Practice</h2><ul><li><a href="../../networking.html?exercise=ccna-switching-01-vlan-range">CCNA: Switching — VLAN range</a></li><li><a href="../../networking.html?exercise=ccna-switching-02-access-trunk">CCNA: Switching — Access trunk</a></li><li><a href="../../networking.html?exercise=ccna-switching-03-vlan-database">CCNA: Switching — VLAN database</a></li><li><a href="../../networking.html?exercise=ccna-switching-04-stp-root">CCNA: Switching — Blocking ports in STP</a></li><li><a href="../../networking.html?exercise=ccna-switching-05-stp-cost">CCNA: Switching — Spanning tree (Part 2)</a></li><li><a href="../../networking.html?exercise=ccna-switching-06-etherchannel">CCNA: Switching — EtherChannel</a></li><li><a href="../../networking.html?exercise=ccna-switching-07-mac-table">CCNA: Switching — MAC table</a></li><li><a href="../../networking.html?exercise=ccna-switching-08-arp-table">CCNA: Switching — ARP table</a></li><li><a href="../../networking.html?exercise=ccna-switching-09-port-security">CCNA: Switching — Port security</a></li><li><a href="../../networking.html?exercise=ccna-switching-10-stp-convergence">CCNA: Switching — STP convergence</a></li><li><a href="../../networking.html?exercise=cnetwork-001-virtual-local-area-network-vlan">Virtual local area network VLANs</a></li><li><a href="../../networking.html?exercise=cnetwork-002-a-network-topology-using-linux-network-n">A network topology using Linux network n</a></li><li><a href="../../networking.html?exercise=cnetwork-003-understanding-ethernet-broadcast-domains">Understanding ethernet broadcast domains</a></li><li><a href="../../networking.html?exercise=cnetwork-004-ethernet-broadcast-domains-using-linux-v">Ethernet broadcast domains using Linux v</a></li><li><a href="../../networking.html?exercise=cnetwork-005-configuring-multiple-ip-subnets-over-a-s">Configuring multiple IP subnets over a s</a></li><li><a href="../../networking.html?exercise=cnetwork-006-setting-up-a-vlan-using-linux-virtualiza">Setting up a VLAN using Linux virtualiza</a></li><li><a href="../../networking.html?exercise=cnetwork-007-observing-address-resolution-protocol-ar">Observing address resolution protocol ARP</a></li><li><a href="../../networking.html?exercise=cnetwork-008-multi-tenant-vxlan">Multi tenant vxlan</a></li><li><a href="../../networking.html?exercise=cnetwork-020-linux-network-namespaces">Linux network namespaces</a></li><li><a href="../../networking.html?exercise=cnetwork-021-linux-bridge-backbone">Linux bridges for a two-rack topology</a></li><li><a href="../../networking.html?exercise=cnetwork-022-veth-pairs-and-bridge-enslavement">Veth pairs and bridge enslavement</a></li><li><a href="../../networking.html?exercise=cnetwork-025-collision-and-broadcast-domain">Collision domains and broadcast domains</a></li></ul></section><nav aria-label="Chapter navigation"><a href="networking-routing.html">Previous chapter</a><a href="networking-network-services.html">Next chapter</a></nav></main></body></html>

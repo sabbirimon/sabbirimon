@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Networking · Security · Security · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Networking Lab</a></p><h1>Networking · Security · Security</h1><p>Find, explain and fix the security faults that live in the application and the infrastructure, not just in the network device.</p><section><h2>Three kinds of cross-site scripting</h2><p>Cross-site scripting means the browser is made to run code the attacker wrote, inside your page, with the user's session. Where the payload travels decides what kind it is.</p><p>A DOM XSS never touches the server. The payload sits in the URL, the page reads it with `location.search` or `location.hash`, and the script writes it into the page. The server served a perfectly ordinary page, so a scan of the server response finds nothing, and the request never leaves the browser.</p><p>A reflected XSS goes through the server. The payload is sent in a request, echoed back in the response body, and runs when that response is rendered. Because it needs a response, it can be found by reading the server side.</p><p>A stored XSS is the same as reflected except the payload is written to the database first. It runs for every later visitor, so one poisoned comment reaches every user of the page. It is the worst of the three to clean up, because the fix is a data migration as well as a code change.</p><p>The fix is the same shape in all three: decide what the output is allowed to be, and make the page treat it as that and nothing else.</p><pre><code>DOM        payload lives in the page, never sent to the server
+Reflected  payload sent in the request, echoed in the response
+Stored    payload saved in the database, echoed for every visitor
+
+Read the page source and it tells you which you are looking at:
+  the payload is in the URL     -&gt;  DOM
+  the payload is in the response -&gt;  reflected
+  the payload is in the data    -&gt;  stored</code></pre></section><section><h2>textContent writes text, innerHTML writes markup</h2><p>These two look alike and behave completely differently. `element.textContent = value` gives the browser a string and the browser shows the string as characters. The angle brackets in the string are shown, not obeyed.</p><p>`element.innerHTML = value` gives the browser a fragment of markup and the browser parses it. If the string contains a tag, that tag is now part of the document, and a script tag in it runs.</p><p>So the rule is simple. If the value is data — a name, a comment, a query string — use `textContent`. If it is markup you built yourself, then and only then, use `innerHTML`.</p><p>The dangerous middle ground is building markup with a variable in it, where the variable came from the user. That is the bug, and it is worth grepping for in every review.</p><pre><code>const value = urlParams.get(&quot;name&quot;);
+
+// Safe: the browser shows the characters, it does not obey them.
+element.textContent = value;
+
+// Unsafe: the browser parses this as markup and runs what it finds.
+element.innerHTML = value;
+
+// Safe way to build markup yourself:
+element.innerHTML = &quot;&lt;strong&gt;&quot; + escapeHtml(value) + &quot;&lt;/strong&gt;&quot;;</code></pre></section><section><h2>Sanitising is cleaning, encoding is quoting</h2><p>Two different jobs, often confused.</p><p>Encoding answers a different question: given this value, how do I write it into this context so the browser reads it back as the original text? In an HTML body `&lt;` becomes `&amp;lt;`. In an HTML attribute, `&quot;` also becomes `&amp;quot;`. Inside a JavaScript string a quote or a backslash is escaped. The context decides the encoding, which is why one encoding cannot cover every case.</p><p>Sanitising answers a different question: given this value, which parts of it are allowed? A sanitiser strips what it does not recognise, or a library rewrites the dangerous parts into safe equivalents. It is what you use when the value is genuinely markup and you still want to keep some of it.</p><p>For ordinary data, encoding is the right answer and it is the one you should reach for by default. Reach for a sanitiser when the value really is markup, and then use a library rather than your own regular expression.</p><pre><code>Encoding (quoting) — make the value survive a round trip:
+  HTML body      &amp;  &lt;  &gt;  &quot;  '   -&gt;  &amp;amp; &amp;lt; &amp;gt; &amp;quot; &amp;#39;
+  HTML attribute &amp;  &lt;  &gt;  &quot;           -&gt;  &amp;amp; &amp;lt; &amp;gt; &amp;quot;
+  JS string      &quot;  \  newline       -&gt;  \&quot;  \\  \n
+  URL            &amp;  #  ?  space       -&gt;  %26 %23 %3F %20
+
+Sanitising (cleaning) — keep what is allowed, drop the rest:
+  html.parser   strips disallowed tags and attributes
+  DOMPurify     the same, in the browser</code></pre></section><section><h2>Allowlist, never blocklist</h2><p>A blocklist says what to remove. It is written down every attack you already know, so anything new gets through. `&amp;lt;script&amp;gt;` was blocked, so now block `&amp;lt;img onerror=`, then `&lt;svg onload=`, then a new one you have not met yet. The list is always behind the attacker.</p><p>An allowlist says what to allow, and everything else is dropped by default. The SVG sanitiser in these labs works exactly this way: `ALLOWED_SVG_ELEMENTS` names the handful of drawing elements that are permitted, and `ALLOWED_SVG_ATTRIBUTES` names the handful of attributes that may be kept on them.</p><p>That is the whole trick. `&lt;svg&gt;` is allowed, `&lt;script&gt;` is not in the list so it is removed, and an `onload` handler is not in the attribute list so it is removed too. An element the author has never heard of is dropped, because the default is no.</p><p>The same reasoning applies well beyond SVG: a firewall rule that permits port 443 and denies everything else is safer than one that denies 23, 3389 and 3306 and hopes.</p><pre><code>const ALLOWED_SVG_ELEMENTS = new Set([
+  &quot;svg&quot;, &quot;g&quot;, &quot;path&quot;, &quot;circle&quot;, &quot;rect&quot;, &quot;line&quot;, &quot;polyline&quot;, &quot;polygon&quot;, &quot;text&quot;
+]);
+
+const ALLOWED_SVG_ATTRIBUTES = new Set([
+  &quot;viewBox&quot;, &quot;width&quot;, &quot;height&quot;, &quot;x&quot;, &quot;y&quot;, &quot;cx&quot;, &quot;cy&quot;, &quot;r&quot;,
+  &quot;d&quot;, &quot;points&quot;, &quot;fill&quot;, &quot;stroke&quot;, &quot;stroke-width&quot;, &quot;transform&quot;
+]);
+
+// Anything not in the set is dropped, so a new tag or a new event
+// handler does not get in by being unfamiliar.</code></pre></section><section><h2>The infrastructure is the attack surface</h2><p>The application is only half the picture. The files that build and describe it are just as worth reading, because a secret written into a file is a secret that ends up in a log, a backup and a chat message.</p><p>Terraform state records what the infrastructure is and how it was built. It can hold the access key, the database password and the private key path for every resource, and it is written to disk in plain text. The state file belongs in a locked bucket with encryption, and it is never committed to a repository.</p><p>Kubernetes manifests describe the cluster. A `deploy.yml`, a `svc.yml`, a `pv.yml` and a `pvc.yml` describe what runs, how it is reached, and where its data lives. The service file decides whether the workload is reachable from the internet: a `NodePort` or a `LoadBalancer` type publishes it, a `ClusterIP` keeps it inside the cluster.</p><p>The `.tfvars` file holds the values for one environment. It is the place a real secret should never be, because a variable file is meant to be committed so the team can share it.</p><pre><code>terraform state list
+terraform show -json            what the state knows
+terraform.tfvars               values for one environment
+
+The manifest set for one workload:
+  deploy.yml   the Deployment: image, replicas, env
+  svc.yml      the Service: ClusterIP, NodePort or LoadBalancer
+  pv.yml       the PersistentVolume: where the bytes live
+  pvc.yml      the PersistentVolumeClaim: the claim on it
+
+Service types decide who can reach it:
+  ClusterIP     inside the cluster only
+  NodePort      published on every node port
+  LoadBalancer  published on a cloud load balancer</code></pre></section><section><h2>A Kubernetes Secret is base64, not encryption</h2><p>This is the single most misunderstood thing in the platform. A `Secret` holds its value in base64, which is an encoding, not a cipher. Anyone who can read the manifest can read the value:</p><p>`echo cGFzc3dvcmQ= | base64 -d` prints the password.</p><p>Base64 exists so a value with newlines or quotes can live inside a YAML file. It was never meant to keep anything secret. The bytes are still there, in plain sight, and a scanner will find them in the file as easily as it finds a password typed into a README.</p><p>So a Secret protects a value from being casually read, and from showing up in some log formats. It does not protect it from anyone who can read the object, and it does not protect it from anyone who can read the repository, the backup or the state file.</p><p>What to do instead. Encrypt the value before it goes in, with a key held outside the cluster — a sealed secret, an external secret operator, or a cloud KMS that decrypts at start-up. Turn on encryption at rest for the etcd store. Give the workload the narrowest access to the one secret it needs, rather than cluster-wide list. And rotate, because a secret that is committed once stays in the history for ever.</p><pre><code># What a Secret really contains:
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-credentials
+stringData:
+  password: cGFzc3dvcmQ=      # base64, read it back with:
+
+# echo cGFzc3dvcmQ= | base64 -d
+
+# What to do instead:
+  encrypt the value before it is written, with a key outside the cluster
+  encrypt etcd at rest
+  give the workload access to one secret, not to all of them
+  rotate the value, and scrub it from the history</code></pre></section><section><h2>Finding what is exposed with a wordlist</h2><p>A wordlist is a list of likely names, and a directory scanner tries them all and reports what answered. The reason it works is that people name things predictably: `/admin`, `/backup`, `/api`, `/config`, `/.git`, `/wp-login.php`. Nobody has to be clever; they just have to try the obvious names, all of them, quickly.</p><p>`gobuster` does this against a directory, a subdomain list, a virtual host list or a bucket name list. The `-w` flag gives the wordlist, `-x` gives the file extensions to try, `-s` gives the status codes to report, `-t` sets how many requests run at once, and `-o` writes the result to a file.</p><p>The same idea runs in reverse for the other jobs. `subdomains.txt` is the wordlist for subdomains, `vhosts.txt` for virtual hosts, `bucket-names.txt` for cloud storage. The output is a `results.txt` you read afterwards.</p><p>Set the rate honestly. `-t 50` on a target you do not own is a denial-of-service attack dressed up as recon; on your own lab it is simply fast.</p><pre><code>gobuster -u http://example.com -w wordlist.txt dir
+
+gobuster -u http://example.com -w wordlist.txt -x php,html,txt dir
+gobuster -u http://example.com -w wordlist.txt -s 200,301,302,307 dir
+
+gobuster -u http://example.com -w wordlist.txt -x php,html -t 50 -o results.txt dir
+
+DNS:    gobuster -u example.com -w subdomains.txt dns
+Vhosts: gobuster -u http://example.com -w vhosts.txt vhost
+Buckets gobuster -u https://s3.amazonaws.com -w bucket-names.txt s3
+
+What comes back:  styles.css  script.js  favicon.ico  admin  backup</code></pre></section><section><h2>Reading a capture for signs of tampering</h2><p>A packet capture is the ground truth. When the page in front of you says one thing and the capture says another, the capture wins.</p><p>Capture first, then read. `tcpdump` writes the file and `termshark` opens it. Filter at capture time with `tcp.port` to keep only the conversation you care about, and `tcp.len` to see how much payload each packet carried.</p><p>When you turn the payload into text, the bytes are not always printable, so decode them safely. Read them big-endian, replace the bytes that cannot be decoded rather than raising an error, and turn them into hex with `binascii.hexlify` when you need to see exactly what was on the wire.</p><p>What to look for in the capture: a request that carries a script tag the user never typed, a response with a much larger body than the page it is supposed to return, a second session cookie after the login, plaintext credentials on a port that should be encrypted, or a request to an address outside the target range.</p><pre><code>tcpdump -i any -w postgres_capture.pcap &quot;tcp.port 5432&quot;
+termshark -r postgres_capture.pcap
+
+Filter by port and by payload length:
+  tcp.port == 5432
+  tcp.len  &gt; 0
+
+Turn the payload into readable text:
+  data = bytes(packet[TCP].payload)
+  text = data.decode(&quot;utf-8&quot;, errors=&quot;replace&quot;)
+  hex  = binascii.hexlify(data).decode()
+
+What a tampered response looks like:
+  Content-Length: 812   but the page should be 260
+  a &lt;script&gt; in the body that the source on disk does not contain</code></pre></section><section><h2>Only on systems you own or have permission to test</h2><p>Everything in this chapter is written for a lab you control: a container on your own machine, a k3s cluster in your own account, a Terraform stack in your own AWS account, a deliberately vulnerable image published for the exercise. Keep it that way. The techniques are the same on a system that is not yours, and the difference between the two is permission, not difficulty.</p><p>Before you test anything, get four things in writing: the exact targets, which addresses and paths are in scope, the time window, and the contact for the emergency. &quot;Find as much as you can&quot; is not a scope. A scope of `example.com` without `staging.example.com` is not a scope either.</p><p>Two rules follow from that. Do not touch what is out of scope, even when it is obviously interesting, because the interesting thing next door is somebody else's system. And do not disrupt anything — no deleting data, no stopping a service, no flooding a host. Read the data, prove the finding, leave the system running.</p><p>This is the professional standard and it is not optional: in most places, running a scanner against a system you have no permission to test is a criminal offence under computer-misuse law, quite apart from what it does to the person on the other end.</p><pre><code>Before you start, in writing:
+  1. The targets        exact hosts, addresses and URLs
+  2. The scope          what is in and what is out
+  3. The window         dates and hours
+  4. The contact        who to call if something breaks
+  5. The rules          read only, no denial of service
+
+A finding you can prove is worth more than a finding you cannot:
+  how to reproduce it
+  what the impact is
+  what it should be instead</code></pre></section><section><h2>Reporting a finding honestly</h2><p>A security test produces a report, and the report is the deliverable. The trick is not finding the fault; it is describing it so the owner can act on it.</p><p>Write what you actually did, not what would be a worse story. &quot;Sent a marker payload in the `name` parameter and the value appeared unescaped in the response body&quot; is a report. &quot;Got the cookies&quot; is a report. &quot;Could have defaced the site&quot; is speculation, and speculation is what makes people discount a report.</p><p>Keep the evidence: the request, the response, the capture, the timestamp and the version of the software. Then give the fix in terms of the code, because the fix is the part the owner can act on this afternoon.</p><p>If the system belongs to someone else, follow their disclosure process rather than publishing. Report it privately, give them a reasonable window to fix it, and publish only after they have had that chance — or after they have said they will not fix it. A responsible disclosure timeline is normally 30 to 90 days, and it starts from the first report, not from the deadline.</p><pre><code>A finding, in the order the owner needs it:
+  Summary     one sentence, no jargon
+  Target      the exact URL, host and version
+  Steps       how to reproduce it
+  Evidence    the request, the response, the capture
+  Impact      what an attacker gets, concretely
+  Fix         the change, in code
+
+Disclosure:
+  report privately      follow their process
+  give a window        30 to 90 days from the first report
+  publish afterwards   only if it is not being fixed</code></pre></section><section><h2>Check your understanding</h2><p>Say where a DOM, a reflected and a stored XSS differ, explain why `textContent` is safe and `innerHTML` is not, describe an allowlist, say what a Kubernetes Secret really does, and list the four things you need in writing before you test anything.</p></section><section><h2>Practice</h2><ul><li><a href="../../networking.html?exercise=security-001-dom-based-cross-site-scripting-dom-xss">DOM-based cross-site scripting</a></li><li><a href="../../networking.html?exercise=security-002-k3s-cluster-deployment-on-aws">Deploying a K3s cluster on AWS</a></li><li><a href="../../networking.html?exercise=security-003-deploying-a-vulnerable-application-in-k8">Deploying a vulnerable application in Kubernetes</a></li><li><a href="../../networking.html?exercise=security-004-k8s-cluster-credentials-exploitation">Exploiting Kubernetes cluster credentials</a></li><li><a href="../../networking.html?exercise=security-005-deploying-and-exposing-an-nginx-service">Deploying and exposing an Nginx service</a></li><li><a href="../../networking.html?exercise=security-006-deploying-a-mysql-in-k8s-cluster">Deploying MySQL in a Kubernetes cluster</a></li><li><a href="../../networking.html?exercise=security-007-listing-and-decoding-secrets-across-name">Listing and decoding secrets across namespaces</a></li><li><a href="../../networking.html?exercise=security-008-ethical-login-testing-with-python-and-cs">Ethical login testing with Python and CSRF</a></li><li><a href="../../networking.html?exercise=security-009-kubernetes-cluster-exploitation">Exploring Kubernetes cluster exploitation</a></li><li><a href="../../networking.html?exercise=security-010-payment-status-application">Building a payment status application</a></li><li><a href="../../networking.html?exercise=security-011-gobuster-a-tool-for-offensive-security">Gobuster, a tool for offensive security</a></li><li><a href="../../networking.html?exercise=security-012-exploring-offensive-security">Exploring offensive security</a></li><li><a href="../../networking.html?exercise=security-013-pre-security-lab-from-tryhackme">Pre-security lab from TryHackMe</a></li><li><a href="../../networking.html?exercise=security-014-tcp-ip-protocol-analysis">TCP/IP protocol analysis with tcpdump</a></li><li><a href="../../networking.html?exercise=security-015-cross-site-scripting-xss">Cross-site scripting (XSS)</a></li><li><a href="../../networking.html?exercise=security-016-reflected-xss-in-aws">Reflected XSS in AWS</a></li><li><a href="../../networking.html?exercise=security-017-reflected-xss-attack-simulation-in-kuber">Reflected XSS attack simulation in Kubernetes</a></li><li><a href="../../networking.html?exercise=security-018-reflected-xss-via-html-encoded-attribute">Reflected XSS via HTML-encoded attributes</a></li><li><a href="../../networking.html?exercise=security-019-reflected-xss-in-js-string-with-html-enc">Reflected XSS in a JavaScript string with HTML encoding</a></li><li><a href="../../networking.html?exercise=security-020-bypassing-html-encoding">Bypassing HTML encoding</a></li><li><a href="../../networking.html?exercise=security-021-bypassing-html-encoding-in-aws">Bypassing HTML encoding in AWS</a></li><li><a href="../../networking.html?exercise=security-022-bypassing-html-encoding-in-kubernetes">Bypassing HTML encoding in Kubernetes</a></li><li><a href="../../networking.html?exercise=security-023-svg-based-xss-vulnerabilities">SVG-based XSS vulnerabilities</a></li><li><a href="../../networking.html?exercise=security-024-stored-xss-attack">Stored XSS attacks</a></li><li><a href="../../networking.html?exercise=security-025-stored-xss-attack-in-aws">Stored XSS attack in AWS</a></li><li><a href="../../networking.html?exercise=security-026-stored-xss-attack-simulation-in-kubernet">Stored XSS attack simulation in Kubernetes</a></li></ul></section><nav aria-label="Chapter navigation"><a href="networking-security.html">Previous chapter</a><a href="networking-wireless.html">Next chapter</a></nav></main></body></html>

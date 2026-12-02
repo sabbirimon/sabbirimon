@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C · Basics · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">C &amp; C++ Lab</a></p><h1>C · Basics</h1><p>Write a C program and be sure what every type holds.</p><section><h2>Every program starts at main</h2><p>A C program begins with the `main` function and execution starts there. The headers come first, and each one declares the functions you are allowed to call from that part of the standard library.</p><pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf(&quot;Hello, world\n&quot;);
+    return 0;
+}
+
+// gcc -Wall -Wextra -o hello hello.c &amp;&amp; ./hello</code></pre></section><section><h2>The types you will use</h2><p>C has a handful of types and the sizes depend on the machine. `int` is the default whole number, `double` the default decimal, and `char` is a single byte. `size_t` is the type of a size and it is never negative.</p><pre><code>int    count = 42;          // whole number
+double price = 19.99;        // decimal
+char   grade = 'A';         // one byte
+float  ratio = 0.5f;         // smaller decimal
+
+size_t len = strlen(&quot;Imon&quot;);  // a size, unsigned
+long   big = 9000000000L;    // a big whole number</code></pre></section><section><h2>Constants</h2><p>The keyword `const` says a value will not change, and the compiler will refuse to let you change it. `#define` is the older way and is done by the preprocessor before the compiler sees anything.</p><pre><code>const int MAX_SCORES = 100;
+
+#define PI 3.14159
+#define SQUARE(x) ((x) * (x))
+
+// const is checked by the compiler; #define is text substitution</code></pre></section><section><h2>printf and scanf</h2><p>printf prints and scanf reads. The format string says what the values are, and the types in the arguments have to match the conversions exactly, or the values are printed wrong.</p><pre><code>#include &lt;stdio.h&gt;
+
+int score = 42;
+double price = 19.99;
+char name[20];
+
+printf(&quot;%s scored %d points (%.2f)\n&quot;, &quot;Imon&quot;, score, price);
+scanf(&quot;%19s&quot;, name);   // the 19 stops it reading past the buffer</code></pre></section><section><h2>The compiler is the teacher</h2><p>C will let you write a lot of things that are wrong, and most of them are found at compile time. The warnings are not noise: `-Wall -Wextra` turns on nearly all of them, and a program that compiles with no warnings is one worth trusting.</p><pre><code>gcc -Wall -Wextra -std=c17 -o prog prog.c
+
+// Common warnings worth reading:
+//   implicit declaration of function
+//   unused variable
+//   comparison between signed and unsigned
+//   format '%d' expects int but argument has type long</code></pre></section><section><h2>Check your understanding</h2><p>Write a program with a main function that prints a formatted line and reads a value from the keyboard, and compile it with the warnings on.</p></section><section><h2>Practice</h2><ul><li><a href="../../c.html?exercise=c-01-hello-world">Print your first line</a></li><li><a href="../../c.html?exercise=c-02-variables">C Variables</a></li><li><a href="../../c.html?exercise=c-03-const">Fix a value in place</a></li><li><a href="../../c.html?exercise=c-04-float-and-double">Hold a number with a fraction</a></li><li><a href="../../c.html?exercise=c-05-scanf">Read a value from the keyboard</a></li><li><a href="../../c.html?exercise=c-06-if-else">Choose between two paths</a></li><li><a href="../../c.html?exercise=c-07-switch">The switch statement in C</a></li><li><a href="../../c.html?exercise=c-08-while">The while loop in C</a></li><li><a href="../../c.html?exercise=c-09-for">The for loop in C</a></li><li><a href="../../c.html?exercise=c-10-do-while">Do while</a></li><li><a href="../../c.html?exercise=c-11-break-continue">Break continue</a></li><li><a href="../../c.html?exercise=c-12-function-return">Function returns</a></li><li><a href="../../c.html?exercise=c-13-function-parameters">Function parameters</a></li><li><a href="../../c.html?exercise=c-14-void-function">Void function</a></li></ul></section><nav aria-label="Chapter navigation"><a href="c-arrays-and-strings.html">Next chapter</a></nav></main></body></html>

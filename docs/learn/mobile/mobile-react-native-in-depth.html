@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mobile · React Native in depth · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Mobile Lab</a></p><h1>Mobile · React Native in depth</h1><p>Reach the device, keep the data in one place, and know what the platform gives you.</p><section><h2>The style array and conditional styles</h2><p>The style prop takes an array, and the later entries win. That is how a style is changed by a condition without building the object again: put the base style first and the changed one second. The `StyleSheet.create` call is still worth it, because it validates the names at build time.</p><pre><code>&lt;View style={[styles.row, isActive &amp;&amp; styles.activeRow]}&gt;
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', padding: 12 },
+  activeRow: { backgroundColor: '#1f2933' },
+});</code></pre></section><section><h2>Dimensions and the screen changing</h2><p>The screen size is not known at build time and it changes when the phone is turned. `useWindowDimensions` gives the current size and re-renders the component when it changes, which is the right way to lay out for the screen you have rather than the one you assumed.</p><pre><code>import { useWindowDimensions } from 'react-native';
+
+const { width, height } = useWindowDimensions();
+const columns = width &gt; 600 ? 3 : 1;
+
+&lt;View style={{ flexDirection: 'row', flexWrap: 'wrap' }}&gt;
+  {items.map(item =&gt; (
+    &lt;View style={{ width: width / columns }} key={item.id} /&gt;
+  ))}
+&lt;/View&gt;</code></pre></section><section><h2>Permissions, and saying why</h2><p>A permission has to be asked for at the moment it is needed, and the system shows the app's own explanation. The library that does this is the permissions module, and the flow is: check whether it is granted, ask if it is not, and handle the answer either way.</p><pre><code>import { PermissionsAndroid } from 'react-native';
+
+const granted = await PermissionsAndroid.request(
+  PermissionsAndroid.PERMISSIONS.CAMERA,
+  {
+    title: 'Take a photo',
+    message: 'The camera is used to attach a photo to a note.',
+    buttonPositive: 'Allow',
+  },
+);
+
+if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+  openCamera();
+}</code></pre></section><section><h2>Storing data on the device</h2><p>The device has its own storage, and an app that only keeps its data in memory loses everything when it is closed. The AsyncStorage module is a simple key-value store for small values, and it is asynchronous, so every read is awaited. Anything larger belongs in a real database.</p><pre><code>import AsyncStorage from '@react-native-async-storage/async-storage';
+
+await AsyncStorage.setItem('token', token);
+const token = await AsyncStorage.getItem('token');
+await AsyncStorage.removeItem('token');</code></pre></section><section><h2>The context, for the data every screen needs</h2><p>Prop drilling is passing the same data down through every component in between, and it is what happens when there is nowhere else for the data to live. A context holds it once and any screen below can read it. The value has to be held outside the component tree, or every change re-creates it.</p><pre><code>const AuthContext = createContext(null);
+
+function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  return (
+    &lt;AuthContext.Provider value={{ user, setUser }}&gt;
+      {children}
+    &lt;/AuthContext.Provider&gt;
+  );
+}
+
+const { user } = useContext(AuthContext);</code></pre></section><section><h2>Touching the native side</h2><p>Most of what a phone can do has a JavaScript API, but not all of it. A native module is written in Swift or Kotlin and reached from JavaScript, and it is what you write when there is no package for what you need. The older bridge is called Turbo Native Modules and the new one is the New Architecture.</p><pre><code>// The JavaScript side
+import { NativeModules } from 'react-native';
+const { Biometrics } = NativeModules;
+
+const result = await Biometrics.authenticate();
+
+// The native side, in Swift
+@objc(Biometrics)
+class Biometrics: NSObject {
+  @objc func authenticate(resolve: RCTPromiseResolveBlock, reject: RCTPromiseRejectBlock) {
+    resolve(true)
+  }
+}</code></pre></section><section><h2>Fetching data and showing three states</h2><p>A screen that loads something has three states, not one: loading, loaded and failed. Most bugs in a mobile app are a screen that handles only one of them. The rule is to write all three, and to say what the reader can do when it fails.</p><pre><code>const [notes, setNotes] = useState([]);
+const [status, setStatus] = useState('loading');
+
+useEffect(() =&gt; {
+  fetch('https://api.example.com/notes')
+    .then(r =&gt; r.json())
+    .then(data =&gt; { setNotes(data); setStatus('ready'); })
+    .catch(() =&gt; setStatus('failed'));
+}, []);
+
+if (status === 'loading') return &lt;ActivityIndicator /&gt;;
+if (status === 'failed') return &lt;Text&gt;Could not load. Pull to retry.&lt;/Text&gt;;</code></pre></section><section><h2>The bundle and the first load</h2><p>A phone app is downloaded before it runs, so its size is the first thing a user notices. The bundle holds the JavaScript, the images and the fonts, and it is loaded over the network. Hermes is the JavaScript engine that makes it start faster, and a release build with the resources compressed is smaller than a debug build.</p><pre><code># The release build
+npx react-native build-android --mode=release
+npx react-native build-ios --mode=Release
+
+# Hermes is on by default in recent versions
+// react-native.config.js
+module.exports = { project: { ios: {}, android: {} } };
+
+# What the bundle holds
+npx react-native bundle --platform android --dev false --entry-file index.js</code></pre></section><section><h2>Check your understanding</h2><p>Write a screen that loads a list over the network and shows a loading state, a failed state and the list itself.</p></section><section><h2>Practice</h2><ul><li><a href="../../mobile.html?exercise=mobile-46-react-native-loading-states">Handle the three states of a loading screen</a></li><li><a href="../../mobile.html?exercise=mobile-47-react-native-permissions">Ask for a permission and say why</a></li><li><a href="../../mobile.html?exercise=mobile-48-react-native-dimensions">Change the layout with the screen width</a></li></ul></section><nav aria-label="Chapter navigation"><a href="mobile-react-native.html">Previous chapter</a><a href="mobile-testing-and-release.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Go · Docker-Go-Labs · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Node.js Lab</a></p><h1>Go · Docker-Go-Labs</h1><p>Run Go in a container, with the database beside it.</p><section><h2>The multi-stage build</h2><p>A Go build produces a static binary with nothing in it but the program. The Dockerfile therefore compiles in one stage and copies the binary into a tiny second stage, so the image that ships has no compiler and no source in it. The result is a few megabytes rather than a few hundred.</p><pre><code>FROM golang:1.23 AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -o /out/api ./cmd/api
+
+FROM alpine:3.20
+RUN adduser -D app
+COPY --from=build /out/api /usr/local/bin/api
+USER app
+EXPOSE 8080
+ENTRYPOINT [&quot;api&quot;]</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DGjnup-PuquQ">Docker in 100 seconds</a></p></section><section><h2>The database beside it</h2><p>A container that needs a database needs two containers, and compose is how they are described in one file. The service names become the hostnames, so the API reaches the database at `db:5432` rather than at localhost. The health check tells compose when the database is ready.</p><pre><code>services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shop
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: secret
+    healthcheck:
+      test: [&quot;CMD-SHELL&quot;, &quot;pg_isready -U shop&quot;]
+      interval: 5s
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgres://shop:secret@db:5432/shop
+    depends_on:
+      db:
+        condition: service_healthy</code></pre></section><section><h2>Running the REST API with Postgres</h2><p>The API connects with the `pg` driver, using the connection string from the environment. The pool is created once and closed when the server stops, and every handler uses it. The Docker port mapping is what makes the service reachable from outside the container.</p><pre><code>pool, err := pgxpool.New(ctx, os.Getenv(&quot;DATABASE_URL&quot;))
+if err != nil {
+	log.Fatalf(&quot;connect: %v&quot;, err)
+}
+defer pool.Close()
+
+http.HandleFunc(&quot;GET /products&quot;, func(w http.ResponseWriter, r *http.Request) {
+	rows, err := pool.Query(r.Context(), &quot;SELECT id, name FROM products&quot;)
+	if err != nil {
+		http.Error(w, &quot;database error&quot;, http.StatusInternalServerError)
+		return
+	}
+	defer rows.Close()
+	// ... write the rows out
+})</code></pre></section><section><h2>The container in the container</h2><p>A container is just a process with its own view of the filesystem, its own network stack and its own list of processes. Docker uses namespaces for the isolation and cgroups for the limits. A container shares the kernel of the host, which is why it starts instantly and why it cannot run a different operating system.</p><pre><code>docker run --rm --name web nginx:alpine
+docker exec -it web sh
+docker ps
+docker stats
+
+docker run --rm -it --pid=host alpine ps aux</code></pre></section><section><h2>The isolation</h2><p>The mount namespace gives a container its own filesystem, so a path inside it is a different path outside it. The process namespace gives it its own process list, so a process inside cannot see the host's. The network namespace gives it its own interfaces and its own address, which is why a container talks to another container by its service name.</p><pre><code>docker run --rm -it --network=host alpine ip addr
+docker run --rm -it --pid=host alpine ps
+
+# a container with its own mount
+docker run --rm -v /host/data:/data alpine ls /data</code></pre></section><section><h2>The limits</h2><p>The cgroups control subsystem caps the memory and the CPU of a container. The memory limit is enforced by the kernel and an over-limit process is killed rather than swapped. The `--memory` and `--cpus` flags set the limits, and `--pids` caps the number of processes so a fork bomb cannot take the host down.</p><pre><code>docker run --rm \
+  --memory=256m \
+  --memory-swap=256m \
+  --cpus=0.5 \
+  --pids=100 \
+  alpine sleep 60
+
+docker stats</code></pre></section><section><h2>Check your understanding</h2><p>Write a multi-stage Dockerfile that produces a small image, and say what the three namespaces give a container.</p></section><section><h2>Practice</h2><ul><li><a href="../../node.html?exercise=go-031-go-rest-api-with-postgresql-in-docker-co">Go REST API with PostgreSQL in Docker complete</a></li></ul></section><nav aria-label="Chapter navigation"><a href="go.html">Previous chapter</a><a href="go-framework-labs.html">Next chapter</a></nav></main></body></html>

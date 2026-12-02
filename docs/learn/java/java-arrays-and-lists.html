@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java · Arrays and lists · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Java &amp; Kotlin Lab</a></p><h1>Java · Arrays and lists</h1><p>Hold a fixed number of values and a changing number of values.</p><section><h2>An array has a fixed size</h2><p>An array holds values of one type and its length never changes. The size is part of its type, so an array of three ints cannot hold a fourth.</p><pre><code>int[] scores = new int[3];
+scores[0] = 42;
+scores[1] = 91;
+scores[2] = 77;
+
+int[] more = {42, 91, 77};
+
+System.out.println(scores.length);   // 3
+System.out.println(scores[0]);       // 42, and the first index is 0</code></pre></section><section><h2>A list grows</h2><p>The ArrayList is the list you will use most. It is written as `List&lt;String&gt;` where `String` is the type it holds, and it can be added to after it is made.</p><pre><code>import java.util.ArrayList;
+import java.util.List;
+
+List&lt;String&gt; topics = new ArrayList&lt;&gt;();
+topics.add(&quot;Classes&quot;);
+topics.add(&quot;Lists&quot;);
+
+System.out.println(topics.size());      // 2
+System.out.println(topics.get(0));       // Classes
+
+topics.remove(&quot;Lists&quot;);
+System.out.println(topics.contains(&quot;Classes&quot;));   // true</code></pre></section><section><h2>Reading a list</h2><p>The index goes from zero to size minus one. Reading past the end throws an exception rather than returning something odd, which is why the bounds check is written by hand.</p><pre><code>List&lt;String&gt; topics = List.of(&quot;Classes&quot;, &quot;Lists&quot;, &quot;Streams&quot;);
+
+for (int i = 0; i &lt; topics.size(); i++) {
+    System.out.println(i + &quot;: &quot; + topics.get(i));
+}
+
+for (String topic : topics) {
+    System.out.println(topic);
+}</code></pre></section><section><h2>Arrays are fixed, lists are not</h2><p>An array is faster and holds primitives directly; a list is easier and holds objects. When the size is known and fixed, an array is the right answer.</p><pre><code>int[] fast = {1, 2, 3};        // holds ints, fixed length
+List&lt;Integer&gt; easy = List.of(1, 2, 3); // holds objects, fixed too
+List&lt;Integer&gt; growing = new ArrayList&lt;&gt;(List.of(1, 2, 3));
+growing.add(4);                    // now four</code></pre></section><section><h2>Check your understanding</h2><p>Make an array of three values and read the middle one, then make a list, add to it and walk through it.</p></section><section><h2>Practice</h2><ul><li><a href="../../java.html?exercise=java-12-array">Arrays in Java</a></li><li><a href="../../java.html?exercise=java-13-arraylist">Make a list</a></li><li><a href="../../java.html?exercise=java-14-list-operations">List operations</a></li></ul></section><nav aria-label="Chapter navigation"><a href="java-loops.html">Previous chapter</a><a href="java-methods.html">Next chapter</a></nav></main></body></html>

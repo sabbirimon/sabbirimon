@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TypeScript · Basics · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">TypeScript Lab</a></p><h1>TypeScript · Basics</h1><p>Understand what the compiler does with your JavaScript and run a TypeScript file.</p><section><h2>TypeScript is a superset</h2><p>Every valid JavaScript file is a valid TypeScript file. TypeScript adds a type system on top and removes it again when it emits JavaScript, so nothing about the runtime changes. The compiler checks your types and then throws them away, which is why the output runs anywhere JavaScript runs.</p><pre><code>// input.ts
+const greet = (name: string): string =&gt; `Hello ${name}`;
+
+// output.js — the types are gone
+greet = (name) =&gt; `Hello ${name}`;</code></pre></section><section><h2>The compiler and the config file</h2><p>The compiler is driven by tsconfig.json, and the setting that matters most is `strict`. It turns on the null checks, the implicit any errors and the missing-property checks all at once. A project without `strict` is a project where the compiler mostly does nothing.</p><pre><code>// tsconfig.json
+{
+  &quot;compilerOptions&quot;: {
+    &quot;strict&quot;: true,
+    &quot;target&quot;: &quot;ES2022&quot;,
+    &quot;module&quot;: &quot;ESNext&quot;,
+    &quot;moduleResolution&quot;: &quot;bundler&quot;,
+    &quot;outDir&quot;: &quot;dist&quot;
+  },
+  &quot;include&quot;: [&quot;src&quot;]
+}</code></pre></section><section><h2>The three places a type goes</h2><p>A type annotation can sit on a parameter, on a return type or on a variable. Parameters and returns are worth annotating always, because they are the contract other code depends on. A variable annotation is often unnecessary, because the compiler can work the type out from the value you gave it.</p><pre><code>function add(a: number, b: number): number {
+  return a + b;
+}
+
+const total: number = add(2, 3);   // the annotation is optional here
+const message = &quot;hello&quot;;           // inferred as string</code></pre></section><section><h2>Running a file</h2><p>You have three options. `tsc` compiles the whole project to JavaScript in the outDir, `ts-node` runs a single file straight away, and a bundler or a framework handles it for you. For learning, `tsc --noEmit` to check and `ts-node` to run is the quickest loop.</p><pre><code>npx tsc --noEmit        check, write nothing
+npx tsc                 build into dist/
+npx ts-node src/app.ts   run one file</code></pre></section><section><h2>What strict turns on</h2><p>The strict flag is a bundle. `strictNullChecks` says a value cannot be null unless you say so, `noImplicitAny` refuses to guess a type when it cannot infer one, and `strictFunctionTypes` stops a function accepting a wider type than it should. Together they catch the majority of real bugs.</p><pre><code>strictNullChecks   null and undefined are their own types
+noImplicitAny      an untyped parameter is an error
+strictFunctionTypes   parameter types are checked contravariantly
+
+// without strictNullChecks:
+function len(s: string) { return s.length; }
+len(undefined);   // no error. With it, an error.</code></pre></section><section><h2>Check your understanding</h2><p>Explain what the compiler does with the types you write, name three settings the strict flag turns on, and say how to check a project without emitting files.</p></section><section><h2>Practice</h2><ul><li><a href="../../typescript.html?exercise=ts-01-type-annotation">Annotate a variable</a></li><li><a href="../../typescript.html?exercise=ts-02-string-annotation">String annotation</a></li><li><a href="../../typescript.html?exercise=ts-03-boolean-annotation">Boolean annotation</a></li><li><a href="../../typescript.html?exercise=ts-04-const-declaration">Const declaration</a></li><li><a href="../../typescript.html?exercise=ts-05-infer-a-type">Infer a TypeScript</a></li></ul></section><nav aria-label="Chapter navigation"><a href="typescript-types.html">Next chapter</a></nav></main></body></html>

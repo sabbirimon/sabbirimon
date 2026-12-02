@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloud · Running an application under systemd · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Cloud · Running an application under systemd</h1><p>Run a web application as a service, with the environment and the virtual environment set up properly.</p><section><h2>An application is a process like any other</h2><p>A Flask or FastAPI application is a Python process that listens on a port. systemd does not care what it is; it starts the command, watches the process and restarts it if it exits. The unit file is where the details live: which interpreter, which virtual environment, which working directory and which environment variables.</p><pre><code>[Service]
+User=app
+WorkingDirectory=/srv/app
+Environment=&quot;PATH=/srv/app/.venv/bin&quot;
+ExecStart=/srv/app/.venv/bin/gunicorn app:wsgi --bind 127.0.0.1:8000
+Restart=always
+RestartSec=5</code></pre></section><section><h2>The virtual environment is part of the command</h2><p>The line that goes wrong most often is the interpreter. If the unit runs `python` instead of the virtual environment's `python`, the application loads the system packages and fails on an import that looked fine in the terminal. Naming the full path removes the ambiguity, and the environment file can set `PATH` so the shebang of any script also resolves inside the environment.</p><pre><code># the wrong way: the system python
+ExecStart=/usr/bin/python3 app.py
+
+# the right way: the environment's python
+ExecStart=/srv/app/.venv/bin/python /srv/app/app.py
+
+Environment=&quot;PATH=/srv/app/.venv/bin:/usr/local/bin:/usr/bin:/bin&quot;</code></pre></section><section><h2>The environment file keeps the secrets out</h2><p>Configuration and secrets belong in a file with tight permissions, not in the unit and not in the code. systemd reads an environment file, and the unit names it. The file is owned by root and readable only by root, so a compromise of the application does not hand over the database password.</p><pre><code># /etc/imon/app.env, mode 0600
+DATABASE_URL=postgres://app:secret@10.0.2.50/app
+SECRET_KEY=...
+
+[Service]
+EnvironmentFile=/etc/imon/app.env</code></pre></section><section><h2>FastAPI is an ASGI application</h2><p>A Flask application is WSGI and runs under gunicorn. A FastAPI application is ASGI and needs an ASGI server, which is uvicorn. Running uvicorn directly is fine, and gunicorn with uvicorn workers is better when there is more than one worker, because each worker is a separate process with its own memory.</p><pre><code># Flask: WSGI
+gunicorn app:wsgi --bind 127.0.0.1:8000 --workers 4
+
+# FastAPI: ASGI
+uvicorn main:app --host 127.0.0.1 --port 8000 --workers 4</code></pre></section><section><h2>Binding to localhost</h2><p>The application binds to 127.0.0.1 and nginx binds to the public address. The application is then not reachable from the internet at all — only nginx can reach it, and nginx is the thing that terminates TLS and serves the files that do not need a process. This is the arrangement the chapter before this one set up, and the two together are what make the deployment safe.</p><pre><code>app      -&gt; 127.0.0.1:8000    (private)
+nginx    -&gt; 0.0.0.0:443       (public)
+
+nginx proxies to the application</code></pre></section><section><h2>Check your understanding</h2><p>Write a unit file that runs a Flask application under gunicorn from a virtual environment, say why the full path matters, and say why the application binds to localhost.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=awsnet-009-serve-a-flask-app-under-systemd">Serve a Flask app under systemd</a></li><li><a href="../../devops.html?exercise=awsnet-010-serve-a-fastapi-app-under-systemd">Serve a FastAPI app under systemd</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloud-running-a-service-under-systemd.html">Previous chapter</a><a href="system-design.html">Next chapter</a></nav></main></body></html>

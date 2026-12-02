@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloudflare · CDN &amp; caching · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cloudflare Lab</a></p><h1>Cloudflare · CDN &amp; caching</h1><p>Control what the edge keeps and what it does on the way past.</p><section><h2>The cache status header</h2><p>Every response that passes through the edge carries `cf-cache-status`, and it is the first thing to look at when a page is slow. HIT means it came from the cache. MISS means it was cacheable but was not there. BYPASS means the origin made it uncacheable. DYNAMIC means it was never eligible. EXPIRED means it was cached but stale. STALE means the origin could not be reached and the old copy was served. UPDATING means the stale copy is being refreshed in the background.</p><pre><code>cf-cache-status:
+  HIT         served from the cache
+  MISS        cacheable but absent
+  BYPASS      the origin made it uncacheable
+  DYNAMIC     never eligible, straight to the origin
+  EXPIRED     cached but stale, the origin answered
+  STALE       the origin was unreachable, stale served
+  UPDATING    stale served while it refreshes
+  REVALIDATED a conditional request confirmed it
+  NONE        made before the cache was consulted</code></pre></section><section><h2>Cache-Control and the two clocks</h2><p>`max-age` is the browser clock and `s-maxage` is the edge clock. They are separate, and most of the trouble with a cached site comes from confusing them. The edge TTL is what the shared cache honours and the browser TTL is what the browser of the visitor honours. `no-store` means the edge never caches it at all, and `private` means it is not stored in a shared cache.</p><pre><code>// One hour at the edge, one minute in the browser.
+&quot;cache-control&quot;: &quot;public, max-age=60, s-maxage=3600&quot;
+
+// Never cached, anywhere.
+&quot;cache-control&quot;: &quot;private, no-store&quot;</code></pre></section><section><h2>Serving stale while it refreshes</h2><p>`stale-while-revalidate` lets the edge answer with the old copy straight away and refresh it in the background, so the visitor never waits. The first request to trigger it sees `UPDATING` and the ones after it see `HIT`. The companion directive `stale-if-error` serves the stale copy when the origin answers with a 5xx, which is what keeps a site up while the origin is down.</p><pre><code>&quot;cache-control&quot;: &quot;public, max-age=60, stale-while-revalidate=86400&quot;
+
+// And when the origin breaks:
+&quot;cache-control&quot;: &quot;public, max-age=60, stale-if-error=604800&quot;
+
+// stale-if-error=0 turns it off.</code></pre></section><section><h2>The Cache API from inside a Worker</h2><p>A Worker can read and write the edge cache directly with the standard Cache API. It is the same cache the CDN uses, so an object you put there is served to visitors. The free plan allows 50 cache calls per request and the cached object may be at most 512 MB.</p><pre><code>const cache = await caches.open(&quot;my-cache&quot;);
+
+let response = await cache.match(request);
+if (!response) {
+  response = await fetch(request);
+  await cache.put(request, response.clone());
+}
+
+return response;</code></pre></section><section><h2>Cache rules, and the end of the page rules</h2><p>Page Rules are deprecated. They still work and nothing breaks, but Cloudflare now recommends the modern rules: a Cache Rule for anything about caching, a Redirect Rule for a forwarding rule, and a Configuration Rule for the settings that used to be page rule toggles. The migration is not automatic for five settings, so a zone with page rules needs them looked at by hand.</p><pre><code>Page Rule                      Modern replacement
+  Cache Everything              Cache Rule: eligible for cache
+  Always Use HTTPS               Single Redirect
+  Browser Integrity, Polish     Configuration Rules
+  Forwarding rules              Redirect Rules
+
+# Not migrated automatically:
+# Disable Performance, Disable Railgun,
+# Disable Security, Response Buffering,
+# Web Application Firewall</code></pre></section><section><h2>The tiered cache</h2><p>The tiered cache is a hierarchy of edge caches between the visitor and the origin. A lower tier that misses asks an upper tier before it goes to the origin, so a popular file is fetched from the origin far fewer times. Smart Tiered Cache picks the upper tier for you based on the measured latency to the origin, and a region hint tells it which provider and region the origin is in, which helps when anycast makes a latency probe unreliable. It is on every plan.</p><pre><code>PATCH /zones/$ZONE_ID/argo/tiered_caching
+{&quot;value&quot;: &quot;on&quot;}
+
+# Verify with the CacheTieredFill field in the
+# http_requests logs.</code></pre></section><section><h2>Cache Reserve</h2><p>Cache Reserve is durable storage behind the tiered cache, built on R2, and it keeps eligible assets around far longer than the normal cache would. The default retention is 30 days and it resets on each request. It needs a paid plan, and Cloudflare recommends using it together with the tiered cache rather than on its own, because without the tier the storage operations cost more.</p><pre><code>Cache Reserve
+  built on R2
+  30 day default retention, reset on each request
+  paid plan only
+
+# Use it with the tiered cache, not instead of it.</code></pre></section><section><h2>Compression</h2><p>Cloudflare compresses on delivery, so the origin does not have to. The `Accept-Encoding` of the visitor decides between Gzip, Brotli and Zstandard, and the default differs by plan: Brotli on Pro and Business, Zstandard on Free, Gzip on Enterprise. There is a minimum size of 48 bytes for Gzip and 50 for the other two. A `no-transform` from the origin switches the whole thing off.</p><pre><code>Accept-Encoding: br, gzip
+
+// The origin is asked for:
+Accept-Encoding: br, gzip
+
+// Minimum sizes:
+// 48 bytes for Gzip
+// 50 bytes for Brotli and Zstandard</code></pre></section><section><h2>Early Hints and the other performance settings</h2><p>Early Hints sends a 103 response with the preload links while the origin is still making the main response, so the browser starts fetching the assets sooner. It is on every plan but off by default, it needs HTTP/2 or HTTP/3, and there is a caveat worth knowing: because the hints can go out before the authentication is checked, a visitor who should get a 403 can see a 103 first. Polish optimises the images from the origin and is a paid feature. Mirage, which used to do the mobile image optimisation, was deprecated on 15 September 2025 and is no longer available.</p><pre><code>// Early Hints: a 103 with the preloads.
+Link: &lt;/style.css&gt;; rel=preload; as=style
+
+// Polish: paid. On Free it is not there.
+// Mirage: deprecated 15 September 2025.
+//   Use native lazy loading and srcset instead.</code></pre></section><section><h2>Check your understanding</h2><p>Say what `cf-cache-status` reports on a request that missed, and write the cache-control header for an asset that may be cached at the edge for an hour but in the browser for a minute.</p></section><section><h2>Practice</h2><ul><li><a href="../../cloudflare.html?exercise=cf-75-cache-control">Set the cache header</a></li><li><a href="../../cloudflare.html?exercise=cf-76-cf-cache-status">Read the cache status</a></li><li><a href="../../cloudflare.html?exercise=cf-77-cache-api">Use the Cache API</a></li><li><a href="../../cloudflare.html?exercise=cf-78-s-maxage">Set the edge TTL apart from the browser TTL</a></li><li><a href="../../cloudflare.html?exercise=cf-79-stale-while-revalidate">Serve stale while it refreshes</a></li><li><a href="../../cloudflare.html?exercise=cf-80-tiered-cache">Turn on the tiered cache</a></li><li><a href="../../cloudflare.html?exercise=cf-81-cache-rules">Write a cache rule</a></li><li><a href="../../cloudflare.html?exercise=cf-82-cache-bypass">Bypass the cache for one path</a></li><li><a href="../../cloudflare.html?exercise=cf-83-early-hints">Send the early hints</a></li><li><a href="../../cloudflare.html?exercise=cf-84-compression">Compress at the edge</a></li><li><a href="../../cloudflare.html?exercise=cf-105-page-rules-deprecated">Know that page rules are deprecated</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloudflare-durable-objects.html">Previous chapter</a><a href="cloudflare-dns-the-zone.html">Next chapter</a></nav></main></body></html>

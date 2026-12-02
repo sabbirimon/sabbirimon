@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloud · Running a service under systemd · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Cloud · Running a service under systemd</h1><p>Hand a long-running program to systemd, so it starts at boot, restarts when it fails and stops cleanly.</p><section><h2>What a unit file is</h2><p>A unit file is a description of a service: what to run, as whom, from where, and what has to happen before and after it. systemd reads it, starts the program, watches it and restarts it if it dies. The description is separate from the program, which is why the same MySQL install can be run by systemd, by Docker, or by hand in a terminal and still be the same database.</p><pre><code>[Unit]
+Description=MySQL database server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+ExecStart=/usr/sbin/mysqld
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target</code></pre></section><section><h2>The sections, and what each one does</h2><p>`[Unit]` says what it is and what it depends on. `[Service]` says how to run it: the command, the user, the working directory, the restart policy, the limits. `[Install]` says where it should be hooked in when it is enabled. The `After=` line is the important one for a database: systemd has to bring the network up before the database tries to use it.</p><pre><code>[Unit]    what it is, what it needs first
+[Service] how to run it, as whom, and what to do when it dies
+[Install] where it is hooked in when enabled</code></pre></section><section><h2>Running as a user, not as root</h2><p>A service that runs as root has root for the whole time it is running, and anything that gets into it is root too. Every service should have a `User=` line for an unprivileged account that owns only the files it needs. The database process, the nginx workers and the application are all better off as a named user with no login.</p><pre><code>[Service]
+User=mysql
+Group=mysql
+
+# no shell, no home, a home directory that is not writable
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true</code></pre></section><section><h2>The four commands</h2><p>`daemon-reload` tells systemd the files changed. `enable` hooks the service into boot. `start` runs it now. `status` shows what is happening, and it is where the last few log lines are. The order that matters: reload before start, or systemd will run the old file and you will be debugging a change that was never loaded.</p><pre><code>systemctl daemon-reload
+systemctl enable --now mysql
+systemctl status mysql
+systemctl restart mysql
+
+journalctl -u mysql -n 50 --no-pager</code></pre></section><section><h2>Logging and troubleshooting</h2><p>systemd collects the standard output and standard error of every service into the journal, so there is no log file to find. `journalctl -u` is where you look. The two commands that answer most questions are `systemctl status` for the current state and `journalctl -u &lt;name&gt;` for what it said before it stopped.</p><pre><code>systemctl status mysql
+journalctl -u mysql -f          # follow it live
+journalctl -u mysql --since &quot;10 min ago&quot;
+
+# the exit code tells systemd whether to restart
+Restart=on-failure</code></pre></section><section><h2>Check your understanding</h2><p>Write a unit file for a database service, say which section does what, and name the four commands you need after editing the file.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=awsnet-006-run-mysql-on-ec2-with-systemd">Run MySQL on EC2 under systemd</a></li><li><a href="../../devops.html?exercise=awsnet-007-run-mongodb-on-ec2-under-systemd">Run MongoDB on EC2 under systemd</a></li><li><a href="../../devops.html?exercise=awsnet-008-serve-a-website-with-nginx-under-systemd">Serve a website with nginx under systemd</a></li><li><a href="../../devops.html?exercise=awsnet-011-run-redis-on-ec2-under-systemd">Run Redis on EC2 under systemd</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloud-peering-two-networks.html">Previous chapter</a><a href="cloud-running-an-application-under-systemd.html">Next chapter</a></nav></main></body></html>

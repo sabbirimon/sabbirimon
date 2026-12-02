@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloud · Operations · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cloud Lab</a></p><h1>Cloud · Operations</h1><p>Know what the cloud is charging you for, catch it when it breaks, and leave when you need to.</p><section><h2>The budget is the first control</h2><p>A budget is not a limit — it is an alarm. A hard limit that stops a production system because of a traffic spike is worse than no limit, because it takes the outage away from you and gives it to an automation. The alarm should reach a person who can decide, and the cost action should be the one you have already agreed.</p><pre><code>aws budgets create-budget \
+  --budget-name monthly \
+  --budget-type COST \
+  --budget-limit Amount=500,Unit=USD</code></pre></section><section><h2>The tags are what make the bill readable</h2><p>A bill divided by service tells you which service costs the most. A bill divided by tag tells you which team, environment or product costs the most, which is the question that decides whether anything is done about it. Tags have to be applied at creation, because the resource that is untagged is the one nobody can attribute.</p><pre><code>def cost_by_tag(line_items, tag):
+    totals = {}
+    for item in line_items:
+        key = item[&quot;tags&quot;].get(tag, &quot;untagged&quot;)
+        totals[key] = totals.get(key, 0) + item[&quot;cost&quot;]
+    return totals
+
+# &quot;untagged&quot; appearing at the top is the finding</code></pre></section><section><h2>The instance-hour</h2><p>Compute is metered in instance-hours: the number of instances multiplied by the hours they run. It is why the same work can cost the same or half as much depending on how it is spread. Eight million records takes six hours on two instances and two hours on six — twelve instance-hours either way. What changes the bill is the parallelism you use to finish the window, not the amount of work.</p><pre><code>instance-hours = instances × hours
+
+# and the useful number is the bill divided by the work
+cost_per_record = total_cost / records_processed</code></pre></section><section><h2>The alarm that finds the broken thing</h2><p>An alarm watches a metric and notifies when it crosses a threshold. The metric has to be one that means something to the user: the error rate, not the CPU. A CPU alarm on a service that is slow because it is waiting on a database tells you the instance is busy, which you already knew. The error rate is the one that maps to the complaint.</p><pre><code>resource &quot;aws_cloudwatch_metric_alarm&quot; &quot;api_errors&quot; {
+  alarm_name          = &quot;api-errors&quot;
+  namespace           = &quot;AWS/ApplicationELB&quot;
+  metric_name         = &quot;5XXError&quot;
+  statistic           = &quot;Sum&quot;
+  comparison_operator = &quot;GreaterThanThreshold&quot;
+  threshold           = 5
+  evaluation_periods  = 2
+}</code></pre></section><section><h2>The health check and the deployment</h2><p>A deployment replaces the instances behind a service. The safe version replaces them a few at a time and watches the error rate between each step, and rolls back if it rises. The unsafe version replaces them all at once, which turns a small mistake into an outage. The percentage that is replaced at once is the difference between a deployment and an incident.</p><pre><code>strategy {
+  type = &quot;rollingUpdate&quot;
+  maxSurge         = &quot;25%&quot;
+  maxUnavailable = &quot;0&quot;
+}
+
+# maxUnavailable of 0 means the capacity never drops</code></pre></section><section><h2>The backup that has to be tested</h2><p>A snapshot taken on a schedule proves nothing. A restore proves the snapshot was complete, that the credentials still work and that the schema has not moved on since. The test has to be on a schedule too, and it has to be a real restore into a real instance — not a check that the snapshot exists.</p><pre><code>def backup_plan(rpo_minutes, retention_days):
+    return {
+        &quot;snapshot_interval_minutes&quot;: max(rpo_minutes, 60),
+        &quot;retention_days&quot;: retention_days,
+        &quot;restore_test_days&quot;: [1, 15],
+        &quot;rpo_minutes&quot;: rpo_minutes
+    }</code></pre></section><section><h2>The drift</h2><p>Someone changes a resource in the console, and now the code and the reality disagree. The next apply overwrites the change, silently. The drift check compares the code with what is deployed without changing anything, and it is how a change made in a hurry during an incident becomes a permanent, invisible difference.</p><pre><code>terraform plan -refresh-only
+
+# &quot;Note: Objects have changed outside of Terraform&quot; is the finding</code></pre></section><section><h2>Leaving the cloud</h2><p>Getting out is harder than getting in, and the reason is always the same: the dependencies. A database depends on a security group, which depends on a network, which depends on a name. The exit plan starts with the dependency graph and works outward, and the last thing to go is the thing everything depended on. The single biggest cause of a cloud migration running over is not the data — it is the network rules nobody wrote down.</p><pre><code>def exit_plan(service, dependencies):
+    return {
+        &quot;order&quot;: list(reversed(dependencies)),
+        &quot;last&quot;: service,
+        &quot;verify&quot;: [&quot;snapshot retained&quot;, &quot;no active connections&quot;, &quot;dns record removed&quot;]
+    }</code></pre></section><section><h2>Check your understanding</h2><p>Set the budget and the cost alarm, tag the resources and group the bill by the tag, write the rolling update strategy, write the backup plan with the restore test, run the drift check and write the exit plan for a service with three dependencies.</p></section><section><h2>Practice</h2><ul><li><a href="../../cloud.html?exercise=cl-51-budget-alert">Set a budget alarm</a></li><li><a href="../../cloud.html?exercise=cl-52-tag-policy">Tag what you spend on</a></li><li><a href="../../cloud.html?exercise=cl-53-cloudwatch-alarm">Alarm on the error rate</a></li><li><a href="../../cloud.html?exercise=cl-54-health-check">Point the health check at the right path</a></li><li><a href="../../cloud.html?exercise=cl-55-backup-plan">Write the backup plan</a></li><li><a href="../../cloud.html?exercise=cl-56-drift-detection">Catch the drift</a></li><li><a href="../../cloud.html?exercise=cl-57-multicloud-abstraction">Compare the three clouds</a></li><li><a href="../../cloud.html?exercise=cl-58-exit-strategy">Write the exit plan</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloud-data.html">Previous chapter</a><a href="../../exams/?track=cloud">Take practical exam</a></nav></main></body></html>

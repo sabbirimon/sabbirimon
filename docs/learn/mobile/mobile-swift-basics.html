@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mobile · Swift basics · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Mobile Lab</a></p><h1>Mobile · Swift basics</h1><p>Hold values in Swift and know what the type system is doing for you.</p><section><h2>let and var</h2><p>Swift has two ways to make a name. `let` makes a constant, whose value is set once and never changed. `var` makes a variable, whose value can change. Swift is strict here: a constant that is never changed is not a warning but an error, so the compiler tells you when a value should have been a constant.</p><pre><code>let name = &quot;Sabbir&quot;
+var count = 3
+
+count = count + 1   // fine
+name = &quot;Someone&quot;    // error: name is a constant</code></pre></section><section><h2>The types you will meet first</h2><p>Swift is strongly typed and the type is usually written out. `Int` is a whole number, `Double` is a decimal, `String` is text, `Bool` is true or false, and `Char` is one character. The compiler infers the type from the value, so `let count = 3` is an Int without you saying so, and the type is fixed once it is set.</p><pre><code>let count = 3           // Int
+let price = 19.99       // Double
+let title = &quot;Notes&quot;     // String
+let isDone = false      // Bool
+let letter: Character = &quot;S&quot;
+
+let total = 1 + 2       // Int
+let sum = 1 + 2.5      // Double, because 2.5 is</code></pre></section><section><h2>Optionals: the value or nothing</h2><p>An optional is a value that may or may not be there. It is written with a question mark, and reading it always needs the unwrapping, which is the compiler insisting you say what happens when there is nothing. `if let` unwraps and only runs the block when the value is there, and `guard let` does the same but leaves the function when there is not.</p><pre><code>let maybeName: String? = &quot;Sabbir&quot;
+
+if let name = maybeName {
+    print(&quot;Hello \(name)&quot;)
+}
+
+func greet(from value: String?) {
+    guard let value = value else { return }
+    print(&quot;Hello \(value)&quot;)
+}</code></pre></section><section><h2>String interpolation</h2><p>A string can hold a computed value inside it with `\( )`. The expression inside the brackets is any Swift expression, and its result is turned into text. It is the only way to build a sentence out of a number and a name.</p><pre><code>let name = &quot;Sabbir&quot;
+let count = 3
+
+let message = &quot;\(name) has \(count) notes&quot;
+let total = &quot;\(count * 2) items&quot;
+
+print(&quot;The file is \(#file)&quot;)</code></pre></section><section><h2>Collections</h2><p>An array holds values in order, and a dictionary holds values under keys. Both are written with brackets, and the type of the contents is written after the colon. A dictionary has no order, so when you need one you sort it yourself.</p><pre><code>var notes: [String] = [&quot;first&quot;, &quot;second&quot;]
+notes.append(&quot;third&quot;)
+
+var counts: [String: Int] = [&quot;notes&quot;: 3, &quot;photos&quot;: 12]
+counts[&quot;notes&quot;] = counts[&quot;notes&quot;] ?? 0 + 1
+
+for (index, note) in notes.enumerated() {
+    print(&quot;\(index): \(note)&quot;)
+}</code></pre></section><section><h2>Functions</h2><p>A function takes parameters and returns a value. Swift names the type of each parameter and the type of the result, so the compiler checks every call. A parameter with a default value can be left out, and a function with no return value is written with `Void` or with nothing at all.</p><pre><code>func greet(name: String, greeting: String = &quot;Hello&quot;) -&gt; String {
+    return &quot;\(greeting), \(name)&quot;
+}
+
+let message = greet(name: &quot;Sabbir&quot;)
+let other = greet(name: &quot;Sabbir&quot;, greeting: &quot;Salaam&quot;)
+
+func log(_ message: String) {   // _ hides the label
+    print(message)
+}</code></pre></section><section><h2>Structs, classes and the difference</h2><p>A struct is a value: copying it copies the contents, and two copies never share anything. A class is a reference: copying it makes a second name for the same object. That one difference explains why a struct passed into a function cannot be changed by it, and why a class can. Most Swift types are structs, and the value behaviour is the safer default.</p><pre><code>struct Point {
+    var x: Int
+    var y: Int
+}
+
+var a = Point(x: 1, y: 2)
+var b = a
+b.x = 99
+print(a.x)   // 1, because a was copied
+
+final class Counter {
+    var value = 0
+}
+
+let c1 = Counter()
+let c2 = c1
+c2.value = 5
+print(c1.value)  // 5, because both names point at one object</code></pre></section><section><h2>Protocols and extensions</h2><p>A protocol is a list of requirements that a type promises to meet, and a type conforms to it with a colon. Extensions add methods to a type you did not write, which is how Swift gives every type a `map` and a `filter`. Together they are how Swift gets its flexibility without inheritance.</p><pre><code>protocol Describable {
+    var description: String { get }
+}
+
+struct Point: Describable {
+    let x: Int, y: Int
+    var description: String { return &quot;(\(x), \(y))&quot; }
+}
+
+// Add to a type you did not write
+extension Int {
+    var isEven: Bool { return self % 2 == 0 }
+}</code></pre></section><section><h2>Check your understanding</h2><p>Write a struct with two fields, a function that takes it and returns a string, and a piece of code that unwraps an optional safely.</p></section><section><h2>Practice</h2><ul><li><a href="../../mobile.html?exercise=mobile-01-swift-let-binding">Hold a value with a constant binding</a></li><li><a href="../../mobile.html?exercise=mobile-02-swift-string-interpolation">Put a value inside a string</a></li><li><a href="../../mobile.html?exercise=mobile-03-swift-array">Collect values in an ordered list</a></li><li><a href="../../mobile.html?exercise=mobile-04-swift-dictionary">Look values up by key</a></li><li><a href="../../mobile.html?exercise=mobile-05-swift-for-in-loop">Walk through the items</a></li><li><a href="../../mobile.html?exercise=mobile-06-swift-conditionals">Branch on a condition</a></li><li><a href="../../mobile.html?exercise=mobile-07-swift-class-initializer">Build a type and set it up</a></li><li><a href="../../mobile.html?exercise=mobile-08-swift-function-return">Write a function that gives a value back</a></li><li><a href="../../mobile.html?exercise=mobile-09-swift-optionals">Handle a value that may be missing</a></li><li><a href="../../mobile.html?exercise=mobile-10-swift-struct-and-enum">Group values into a type</a></li></ul></section><nav aria-label="Chapter navigation"><a href="mobile-swift-concurrency.html">Next chapter</a></nav></main></body></html>

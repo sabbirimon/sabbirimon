@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kotlin · Basics · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Java &amp; Kotlin Lab</a></p><h1>Kotlin · Basics</h1><p>Write Kotlin and let the type system carry the null check for you.</p><section><h2>val and var</h2><p>Kotlin uses `val` for a value that will not change and `var` for one that will. The type can be left out when the compiler can work it out, which is almost always.</p><pre><code>val name: String = &quot;Imon&quot;
+var score = 42
+score = score + 1
+
+val topics = listOf(&quot;Classes&quot;, &quot;Lists&quot;)   // List&lt;String&gt;</code></pre></section><section><h2>Null is part of the type</h2><p>A Kotlin type is nullable or not, and the compiler will not let you touch a nullable value without saying what happens when it is null. That check is the whole reason people move to Kotlin.</p><pre><code>val name: String = &quot;Ada&quot;
+val maybe: String? = null
+
+println(name.length)        // fine
+// println(maybe.length)     // error: it might be null
+
+println(maybe?.length)      // null if maybe is null
+println(maybe?.length ?: 0) // a default instead of null
+println(maybe!!.length)      // assert: crashes if it is null</code></pre></section><section><h2>Functions</h2><p>A function names its parameter types and its return type. When the body is one expression, the `return` and the braces can both be left out.</p><pre><code>fun greet(name: String, greeting: String = &quot;Hello&quot;): String {
+    return &quot;$greeting, $name!&quot;
+}
+
+fun double(n: Int): Int = n * 2
+
+val a = greet(&quot;Imon&quot;)
+val b = greet(greeting: &quot;Good morning&quot;, name: &quot;Ada&quot;)</code></pre></section><section><h2>String templates</h2><p>A dollar sign puts a value into a string. It replaces the concatenation that Java needs, and it works with any expression inside braces.</p><pre><code>val name = &quot;Imon&quot;
+val score = 42
+
+val line = &quot;$name scored $score points&quot;
+val money = &quot;The price is ${19.99 * 2}&quot;</code></pre></section><section><h2>Lists and the standard library</h2><p>A list holds values in order. The standard library has a function for each thing you want to do to it, and each one takes a lambda that says what to do with each element.</p><pre><code>val topics = listOf(&quot;Kotlin&quot;, &quot;Android&quot;, &quot;Compose&quot;)
+
+val upper = topics.map { it.uppercase() }
+val long = topics.filter { it.length &gt; 6 }
+val joined = topics.joinToString(&quot;, &quot;)
+
+for ((index, topic) in topics.withIndex()) {
+    println(&quot;$index: $topic&quot;)
+}</code></pre></section><section><h2>Check your understanding</h2><p>Write a Kotlin function with a default parameter, declare a nullable value and handle both cases without crashing.</p></section><section><h2>Practice</h2><ul><li><a href="../../java.html?exercise=java-34-kotlin-val">Kotlin value</a></li><li><a href="../../java.html?exercise=java-35-kotlin-function">Kotlin function</a></li><li><a href="../../java.html?exercise=java-36-kotlin-null-safety">Say what may be null</a></li></ul></section><nav aria-label="Chapter navigation"><a href="java-generics.html">Previous chapter</a><a href="../../exams/?track=java">Take practical exam</a></nav></main></body></html>

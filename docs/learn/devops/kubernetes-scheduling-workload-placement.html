@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kubernetes · Scheduling &amp; Workload Placement · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Kubernetes · Scheduling &amp; Workload Placement</h1><p>Decide which machine each workload runs on, and why.</p><section><h2>The scheduler</h2><p>The scheduler looks at every pod that has no node yet and finds the one that fits. It scores each node against the pod's requirements and its own taints and labels, and picks the best.</p><pre><code>kubectl get pods -o wide          the NODE column says where
+kubectl describe pod notes | grep -A 3 &quot;Events&quot;
+kubectl get nodes -o wide</code></pre></section><section><h2>Node selectors and affinity</h2><p>A node selector says &quot;this pod only goes on nodes with these labels&quot; and it is hard: no match means the pod stays pending. Affinity is the soft version, and it is what most things use.</p><pre><code>nodeSelector:
+  disktype: ssd
+
+affinity:
+  nodeAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: topology.kubernetes.io/zone
+              operator: In
+              values: [&quot;zone-a&quot;]</code></pre></section><section><h2>Taints and tolerations</h2><p>A taint repels pods from a node and a toleration lets a particular pod ignore one taint. Together they keep the dedicated nodes for the workloads that belong on them.</p><pre><code>kubectl taint nodes node-1 dedicated=notes:NoSchedule
+
+tolerations:
+  - key: dedicated
+    operator: Equal
+    value: notes
+    effect: NoSchedule</code></pre></section><section><h2>Topology spread</h2><p>Spread constraints keep replicas apart, so losing one node does not take the whole service with it. The pod anti-affinity rule is the older way of saying the same thing.</p><pre><code>topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: kubernetes.io/hostname
+    whenUnsatisfiable: DoNotSchedule
+    labelSelector:
+      matchLabels:
+        app: notes</code></pre></section><section><h2>The two phases of scheduling</h2><p>The scheduler runs in two passes. The first filters out the nodes that cannot run the pod at all, and the second scores the ones that are left. A pod with no node after filtering stays pending and the reason is reported.</p><pre><code>kubectl get pods -o wide
+#   NODE column empty  -&gt; still pending
+
+kubectl describe pod notes | grep -A2 FailedScheduling
+#   0/4 nodes are available: 1 Insufficient cpu, 2 node(s) had untolerated taint {gpu: true}, 1 node(s) didn't match Pod's node affinity/selector.</code></pre></section><section><h2>The built-in node labels</h2><p>Every node carries labels that describe it: which zone and region it is in, the instance type, the operating system and the architecture. The architecture label is the one that matters most, because a pod built for one architecture cannot run on the other.</p><pre><code>kubectl get nodes --show-labels
+
+kubernetes.io/arch=amd64
+kubernetes.io/os=linux
+node.kubernetes.io/instance-type=m5.large
+topology.kubernetes.io/zone=us-east-1a
+topology.kubernetes.io/region=us-east-1</code></pre></section><section><h2>Required and preferred affinity</h2><p>Required affinity is a hard rule like a node selector but more expressive. Preferred affinity is a score: the scheduler adds to the node's rating if the preference matches and ignores it if it does not.</p><pre><code>affinity:
+  nodeAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/arch
+              operator: In
+              values: [&quot;arm64&quot;]
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        preference:
+          matchExpressions:
+            - key: node.kubernetes.io/instance-type
+              operator: In
+              values: [&quot;m6g.large&quot;]</code></pre></section><section><h2>Pod affinity and anti-affinity</h2><p>Node affinity decides which node a pod goes on. Pod affinity decides which node a pod goes on relative to other pods, and pod anti-affinity keeps two pods apart — the rule that spreads a service across nodes.</p><pre><code>affinity:
+  podAntiAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchLabels:
+            app: notes
+        topologyKey: kubernetes.io/hostname
+        namespaces: [&quot;production&quot;]</code></pre></section><section><h2>The three taint effects</h2><p>A taint has an effect that decides what happens to a pod that does not tolerate it. `NoSchedule` keeps it off and leaves it pending, `PreferNoSchedule` is a soft hint the scheduler tries to honour, and `NoExecute` evicts the pod that is already there.</p><pre><code>kubectl taint nodes node-1 dedicated=notes:NoSchedule
+kubectl taint nodes node-1 maintenance=true:NoExecute
+kubectl taint nodes node-1 slow=true:PreferNoSchedule
+
+kubectl get nodes -o custom-columns=NAME:.metadata.name,TAINTS:.spec.taints</code></pre></section><section><h2>Evicting a workload for maintenance</h2><p>A `NoExecute` taint drains the node: the pods that do not tolerate it are evicted, and the controllers make new ones somewhere else. The drain command does the same thing on purpose before a node is taken down for maintenance.</p><pre><code>kubectl drain node-1 --ignore-daemonsets --delete-emptydir-data
+
+kubectl taint nodes node-1 dedicated=notes:NoSchedule
+kubectl get pods -o wide   # the pods moved</code></pre></section><section><h2>Tolerating a taint</h2><p>A toleration matches a taint by key, value and effect. A toleration with no effect matches all effects of that key, and `operator: Exists` with no value tolerates any value of that key — which is the broad form to use carefully.</p><pre><code>tolerations:
+  - key: dedicated
+    operator: Equal
+    value: notes
+    effect: NoSchedule
+  - key: node.kubernetes.io/unreachable
+    operator: Exists
+    effect: NoExecute
+    tolerationSeconds: 60</code></pre></section><section><h2>The scheduler name</h2><p>A pod can ask for a scheduler other than the default one by naming it in `spec.schedulerName`. That is how a second scheduler is added to a cluster without replacing the first.</p><pre><code>spec:
+  schedulerName: custom-scheduler
+
+# the default is usually:
+#   schedulerName: default-scheduler</code></pre></section><section><h2>Priority and preemption</h2><p>A pod with a high priority can take the place of a lower-priority pod on a node, evicting it. Priorities are namespaced and the system has its own set for the control plane, so a pod that evicts everything is a serious thing to have in a cluster.</p><pre><code>apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: high-priority
+value: 100000
+preemptionPolicy: PreemptLowerPriority
+
+kubectl get pods -o custom-columns=NAME:.metadata.name,PRIORITY:.spec.priorityClassName</code></pre></section><section><h2>The scheduler configuration</h2><p>The scheduler reads a configuration file for the plugin list and the scoring weights. Changing it changes which node gets picked among the ones that all fit, and it is the tuning knob behind balancing a heterogeneous cluster.</p><pre><code>apiVersion: kubescheduler.config.k8s.io/v1
+kind: KubeSchedulerConfiguration
+profiles:
+  - schedulerName: default-scheduler
+    plugins:
+      score:
+        enabled:
+          - name: NodeResourcesFit
+            weight: 2
+          - name: ImageLocality
+            weight: 1</code></pre></section><section><h2>Reading the scheduler log</h2><p>The scheduler logs every decision at a high verbosity, and it names the plugins that scored each node. Turning the verbosity up is how you find out why a pod went where it did.</p><pre><code>kubectl logs -n kube-system kube-scheduler-1 --tail=100
+
+# with more detail
+kubectl logs -n kube-system kube-scheduler-1 --since=1h | grep &quot;notes&quot;</code></pre></section><section><h2>Check your understanding</h2><p>Read the node a pod landed on, write a node selector and a toleration, and say what a taint does.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=k8scloud-013-nodeselector-in-kubernetes-for-pod-sched">Nodeselector in Kubernetes for Pod scheduling</a></li></ul></section><nav aria-label="Chapter navigation"><a href="kubernetes-labels-namespaces-access-boundaries.html">Previous chapter</a><a href="kubernetes-kubernetes-workload-fundamentals-and-lifecycle.html">Next chapter</a></nav></main></body></html>

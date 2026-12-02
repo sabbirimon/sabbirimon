@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloudflare · Workers · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cloudflare Lab</a></p><h1>Cloudflare · Workers</h1><p>Understand the runtime and write a Worker that answers a request.</p><section><h2>Isolates, not containers</h2><p>A Worker does not run in a container. It runs in an isolate, which is a lightweight context inside V8. The memory of one isolate is completely separate from every other one, and a single runtime instance can hold hundreds or thousands of them. An isolate starts about a hundred times faster than a Node process on a virtual machine, which is why a Worker has no cold start to speak of.</p><pre><code>// This is the whole Worker.
+export default {
+  async fetch(request, env, ctx) {
+    return new Response(&quot;Hello&quot;);
+  }
+};
+
+// workerd is the runtime. It is V8 with a small set of
+// Web-standard APIs on top, and it runs at the edge.</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DWDhruDqb5nM">Cloudflare Workers Explained</a></p></section><section><h2>The three arguments</h2><p>The fetch handler takes the request, the environment and the execution context. The request is a standard Request object. The environment holds the bindings: your variables, your secrets, your databases, your buckets. The context is how you talk to the runtime itself, and `waitUntil` on it keeps the Worker alive after the response has gone out.</p><pre><code>export default {
+  async fetch(request, env, ctx) {
+    // request: the incoming Request
+    // env:    the bindings, by name
+    // ctx:    the execution context
+    ctx.waitUntil(writeAuditLog(request));
+    return new Response(&quot;ok&quot;);
+  }
+};</code></pre></section><section><h2>There is no shared memory</h2><p>Your Worker is served from hundreds of locations, and there is no guarantee that two requests land in the same place or the same isolate. A module-level counter is therefore not a counter: each isolate has its own copy, and most of them are thrown away shortly after. If you need a value to be the same for everyone, it has to live in a binding: KV, D1, R2 or a Durable Object.</p><pre><code>// This is not a counter.
+let count = 0;
+
+// This is. The value lives in the binding, which is shared.
+export default {
+  async fetch(request, env) {
+    const current = Number(await env.KV.get(&quot;count&quot;) || &quot;0&quot;);
+    await env.KV.put(&quot;count&quot;, String(current + 1));
+    return new Response(String(current + 1));
+  }
+};</code></pre></section><section><h2>The limits on the free plan</h2><p>The free plan gives you 100,000 requests a day, resetting at midnight UTC. Each request gets 10 milliseconds of CPU time and 128 MB of memory, and you may make 50 subrequests in one invocation. Exceeding the CPU or the memory limit is error 1102, and exceeding the daily request quota is error 1027. The script may be 64 MiB uncompressed, and you may declare 64 environment variables of 5 KB each.</p><pre><code>Free plan, per day:
+  100,000 requests
+  10 ms CPU per request
+  128 MB memory per isolate
+  50 subrequests per invocation
+  64 MiB script
+
+Errors:
+  1102  out of CPU or memory
+  1027  out of daily requests</code></pre></section><section><h2>Web-standard APIs on the edge</h2><p>The runtime is not Node and it is not a browser. It has the web standards: fetch, Request, Response, Headers, URL, Streams, Web Crypto, TextEncoder and the timer APIs. It has the Cache API, HTMLRewriter and WebSockets. It also has Cloudflare-specific pieces: the bindings, the execution context, RPC between Workers, TCP sockets, and a subset of the Node APIs behind the `nodejs_compat` compatibility flag. What it does not have is the filesystem or a real socket server.</p><pre><code>// The APIs you can rely on:
+fetch, Request, Response, Headers, URL
+crypto.subtle, TextEncoder, streams
+caches, HTMLRewriter, WebSocket
+scheduler, performance, timers
+WebAssembly
+
+// The Node subset, behind a flag:
+// compatibility_flags: [&quot;nodejs_compat&quot;]</code></pre></section><section><h2>Streaming instead of buffering</h2><p>A Response body can be a stream, and that is usually the right answer. `HTMLRewriter` rewrites a stream of HTML as it passes, which is how a Worker rewrites a third-party page without holding it in memory. A body that you read with `request.text()` or `request.formData()` can only be read once, so if you need it twice, clone the request first.</p><pre><code>export default {
+  async fetch(request, env) {
+    const response = await fetch(request.url);
+    return new HTMLRewriter()
+      .on(&quot;a[href]&quot;, {
+        element(el) {
+          el.setAttribute(&quot;rel&quot;, &quot;noopener&quot;);
+        }
+      })
+      .transform(response.body);
+  }
+};</code></pre></section><section><h2>The other entry points</h2><p>A Worker can also be woken on a schedule, fed a queue of messages, or connected to a Durable Object or another Worker as a service binding. The scheduled handler takes a controller and a scheduledTime, and the free plan gives it the same 10 milliseconds of CPU as a request.</p><pre><code>export default {
+  // Runs on a cron schedule from the config.
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(doNightlyWork(env));
+  },
+
+  // Fed by a queue binding.
+  async queue(batch, env, ctx) {
+    for (const message of batch.messages) {
+      await handle(message.body);
+    }
+  }
+};</code></pre></section><section><h2>Check your understanding</h2><p>Write a Worker that reads a path from the request URL, reads a counter from a binding, and returns the counter incremented. Say why a module-level variable cannot be used for the counter.</p></section><section><h2>Practice</h2><ul><li><a href="../../cloudflare.html?exercise=cf-01-fetch-handler">Write the fetch handler</a></li><li><a href="../../cloudflare.html?exercise=cf-02-request-method">Read the method off the request</a></li><li><a href="../../cloudflare.html?exercise=cf-03-url-parse">Parse the request URL</a></li><li><a href="../../cloudflare.html?exercise=cf-04-json-response">Answer with JSON</a></li><li><a href="../../cloudflare.html?exercise=cf-05-status-code">Set the status code</a></li><li><a href="../../cloudflare.html?exercise=cf-06-env-binding">Read a binding</a></li><li><a href="../../cloudflare.html?exercise=cf-07-no-global-state">Do not count in a global variable</a></li><li><a href="../../cloudflare.html?exercise=cf-08-subrequest">Make a subrequest</a></li><li><a href="../../cloudflare.html?exercise=cf-09-waituntil">Finish work after the response</a></li><li><a href="../../cloudflare.html?exercise=cf-10-headers">Set response headers</a></li><li><a href="../../cloudflare.html?exercise=cf-11-stream-response">Stream the response</a></li><li><a href="../../cloudflare.html?exercise=cf-12-cron-trigger">Handle a scheduled run</a></li><li><a href="../../cloudflare.html?exercise=cf-13-html-rewriter">Rewrite the HTML on the way past</a></li><li><a href="../../cloudflare.html?exercise=cf-14-custom-domain-route">Route a path to the Worker</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloudflare-configuration.html">Next chapter</a></nav></main></body></html>

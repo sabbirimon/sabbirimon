@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java · Collections · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Java &amp; Kotlin Lab</a></p><h1>Java · Collections</h1><p>Use the collection framework and the stream that sits on top of it.</p><section><h2>The interfaces you will use</h2><p>Java says what a collection is through interfaces. `List` is ordered and can hold duplicates, `Set` holds each thing once, and `Map` holds pairs. You pick the implementation when you make it.</p><pre><code>List&lt;String&gt; list = new ArrayList&lt;&gt;();
+Set&lt;String&gt; set = new HashSet&lt;&gt;();
+Map&lt;String, Integer&gt; map = new HashMap&lt;&gt;();
+
+list.add(&quot;a&quot;); list.add(&quot;a&quot;);   // two copies
+set.add(&quot;a&quot;); set.add(&quot;a&quot;);     // one copy
+map.put(&quot;a&quot;, 1);                 // a key and a value</code></pre></section><section><h2>Working with a map</h2><p>A map is looked up by key. Getting a key that is not there returns null, and `getOrDefault` gives you a value to fall back on instead.</p><pre><code>Map&lt;String, Integer&gt; scores = new HashMap&lt;&gt;();
+scores.put(&quot;Imon&quot;, 42);
+
+System.out.println(scores.get(&quot;Imon&quot;));            // 42
+System.out.println(scores.get(&quot;Ada&quot;));              // null
+System.out.println(scores.getOrDefault(&quot;Ada&quot;, 0));  // 0
+
+for (Map.Entry&lt;String, Integer&gt; entry : scores.entrySet()) {
+    System.out.println(entry.getKey() + &quot; -&gt; &quot; + entry.getValue());
+}</code></pre></section><section><h2>The stream pipeline</h2><p>A stream takes a collection, pushes each element through a series of operations and gives back a result. `filter` keeps some, `map` changes each, and `collect` gathers the answer.</p><pre><code>List&lt;String&gt; topics = List.of(&quot;Classes&quot;, &quot;Lists&quot;, &quot;Streams&quot;, &quot;Generics&quot;);
+
+List&lt;String&gt; long = topics.stream()
+    .filter(t -&gt; t.length() &gt; 6)
+    .map(String::toUpperCase)
+    .sorted()
+    .collect(Collectors.toList());
+
+System.out.println(long);   // [GENERICS, STREAMS]</code></pre></section><section><h2>collect into other shapes</h2><p>The collector decides what comes out. `toList` gives a list, `joining` gives a string, `groupingBy` gives a map, and `counting` gives a number.</p><pre><code>import static java.util.stream.Collectors.*;
+
+long count = topics.stream().filter(t -&gt; t.startsWith(&quot;S&quot;)).count();
+String joined = topics.stream().collect(joining(&quot;, &quot;));
+
+Map&lt;Integer, List&lt;String&gt;&gt; byLength = topics.stream()
+    .collect(groupingBy(String::length));
+
+System.out.println(joined);   // Classes, Lists, Streams, Generics</code></pre></section><section><h2>Check your understanding</h2><p>Build a list, a set and a map, and write a stream that filters and maps a collection into a new list.</p></section><section><h2>Practice</h2><ul><li><a href="../../java.html?exercise=java-26-collections">Use a collection</a></li><li><a href="../../java.html?exercise=java-27-hashmap">Use a map</a></li><li><a href="../../java.html?exercise=java-28-stream">Java Stream</a></li></ul></section><nav aria-label="Chapter navigation"><a href="java-exceptions.html">Previous chapter</a><a href="java-strings.html">Next chapter</a></nav></main></body></html>

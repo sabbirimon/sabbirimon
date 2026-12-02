@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>React · Hooks · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">React Lab</a></p><h1>React · Hooks</h1><p>Use the hooks properly, with their rules understood.</p><section><h2>The rules of hooks</h2><p>There are two rules and they are not advice. Call hooks only at the top level of a component or a custom hook, never inside a condition, a loop or a nested function. Call them only from a function whose name starts with `use`. React relies on the order of the calls, not on names, and the second rule is what makes the linter able to check the first.</p><pre><code>// wrong: the hook count changes between renders
+if (isOpen) {
+  const [x, setX] = useState(0);
+}
+
+// right: always call, then decide what to do with it
+const [x, setX] = useState(0);
+if (isOpen) { /* ... */ }</code></pre></section><section><h2>useState</h2><p>`useState` returns the current value and a setter. A value that is an object must be replaced, not edited, so the setter takes the next value. The functional form is what you use when the next value depends on the current one, especially in a chain of updates.</p><pre><code>const [count, setCount] = useState(0);
+setCount(c =&gt; c + 1);
+
+const [form, setForm] = useState({ name: &quot;&quot; });
+setForm(f =&gt; ({ ...f, name: &quot;Sabbir&quot; }));</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DTNhaISOUy6Q">10 React hooks explained</a></p></section><section><h2>useEffect</h2><p>The effect runs after the render. Its dependency list decides when. The cleanup function runs before the next run and on unmount. The most common mistake is a missing dependency, which causes an effect to read a stale value.</p><pre><code>useEffect(() =&gt; {
+  const controller = new AbortController();
+  fetch(`./api/users/${id}`, { signal: controller.signal })
+    .then(r =&gt; r.json())
+    .then(setUser)
+    .catch(err =&gt; { if (err.name !== &quot;AbortError&quot;) setError(err); });
+  return () =&gt; controller.abort();
+}, [id]);</code></pre></section><section><h2>useRef</h2><p>A ref holds a value across renders that does not cause a render when it changes. That makes it the right place for a DOM node, a timer id, or any value the current render does not need to know about. Changing a ref does not re-render the component.</p><pre><code>const inputRef = useRef(null);
+
+useEffect(() =&gt; {
+  inputRef.current.focus();
+}, []);
+
+&lt;input ref={inputRef} /&gt;</code></pre></section><section><h2>useMemo and useCallback</h2><p>`useMemo` remembers the result of a calculation and `useCallback` remembers a function, so their identity only changes when a dependency changes. They are for expensive work and for stable identities that a memoised child depends on. They are not free: React still has to check the dependencies every render.</p><pre><code>const filtered = useMemo(
+  () =&gt; tracks.filter(t =&gt; t.status === status),
+  [tracks, status]
+);
+
+const handleSelect = useCallback(
+  (id) =&gt; select(id),
+  [select]
+);</code></pre></section><section><h2>A custom hook</h2><p>A custom hook is a function whose name starts with `use` and which calls other hooks. It is how you share stateful logic between components without sharing the state itself: two components can each call `useToggle()` and get their own independent value.</p><pre><code>function useToggle(initial = false) {
+  const [on, setOn] = useState(initial);
+  const toggle = useCallback(() =&gt; setOn(o =&gt; !o), []);
+  return [on, toggle];
+}
+
+const [open, toggleOpen] = useToggle();</code></pre></section><section><h2>Check your understanding</h2><p>Name the two rules of hooks, say what useRef is for that useState is not, and write a custom hook.</p></section><section><h2>Practice</h2><ul><li><a href="../../react.html?exercise=react-26-read-a-context-value">Read a context value</a></li><li><a href="../../react.html?exercise=react-27-create-a-context">Create a createContext</a></li><li><a href="../../react.html?exercise=react-28-reduce-state-with-a-reducer">Reduce state with a counterReducer</a></li><li><a href="../../react.html?exercise=react-29-dispatch-an-action">Dispatch an action</a></li><li><a href="../../react.html?exercise=react-30-keep-a-value-in-a-ref">Keep a value in a useRef</a></li><li><a href="../../react.html?exercise=react-31-remember-a-calculated-value">Remember a calculated value</a></li><li><a href="../../react.html?exercise=react-32-remember-a-handler">Remember a handler</a></li></ul></section><nav aria-label="Chapter navigation"><a href="react-lifecycle.html">Previous chapter</a><a href="react-styling.html">Next chapter</a></nav></main></body></html>

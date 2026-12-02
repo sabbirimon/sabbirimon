@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kubernetes · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Kubernetes</h1><p>Run containers at scale and let the cluster do the work.</p><section><h2>The declarative idea</h2><p>You do not tell Kubernetes what to do; you tell it what you want and it works out the steps. The state you declare is the state you get, and the controller keeps making it true.</p><pre><code>kubectl apply -f deployment.yaml
+kubectl apply -f service.yaml
+
+kubectl get all
+kubectl describe deployment notes</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DPziYflu8cB8">Kubernetes explained in 100 seconds</a></p></section><section><h2>A deployment and a pod</h2><p>A Pod is the smallest thing Kubernetes runs, and it holds one or more containers that share a network. A Deployment manages a set of identical pods and keeps the number of them matching what you asked for.</p><pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notes
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: notes
+  template:
+    metadata:
+      labels:
+        app: notes
+    spec:
+      containers:
+        - name: notes
+          image: notes:1.4.0
+          ports:
+            - containerPort: 8080</code></pre></section><section><h2>A service</h2><p>The address of a pod changes when it is replaced, so a Service gives a set of pods one stable name and address. The label selector is what ties the two together.</p><pre><code>apiVersion: v1
+kind: Service
+metadata:
+  name: notes
+spec:
+  type: ClusterIP
+  selector:
+    app: notes
+  ports:
+    - port: 80
+      targetPort: 8080</code></pre></section><section><h2>Rolling the version</h2><p>A rolling update replaces the pods a few at a time, so the service never goes down. The rollout status tells you whether it worked and the history keeps the old version.</p><pre><code>kubectl set image deployment/notes notes=notes:1.5.0
+kubectl rollout status deployment/notes
+kubectl rollout undo deployment/notes
+kubectl rollout history deployment/notes</code></pre></section><section><h2>Reading what is happening</h2><p>`get` shows the current state and `describe` shows the events, which is where the reason for a failure usually is. `logs` reads what a pod printed.</p><pre><code>kubectl get pods
+kubectl get pods -o wide
+kubectl describe pod notes-7d9f8c-abcde
+kubectl logs deployment/notes
+kubectl logs -f deployment/notes</code></pre></section><section><h2>The objects and what each one is for</h2><p>Almost every exercise in this chapter uses one of a dozen objects. Knowing which one you want is most of the skill: a Deployment for stateless servers, a StatefulSet for anything with an identity, a Job for work that finishes, a DaemonSet for one per node.</p><pre><code>Deployment     stateless servers, scaled by the replicas field
+StatefulSet   servers with an identity: a database, a queue
+Job           work that runs to completion and then stops
+CronJob       a Job on a schedule
+DaemonSet    one pod on every node: a log shipper, a metrics agent
+Service      a stable name in front of a set of pods
+ConfigMap    settings
+Secret       credentials</code></pre></section><section><h2>The API server and the controllers</h2><p>Everything you do goes through the API server, and it is the only thing that holds the state of the cluster. The controllers are loops that read what you declared, compare it with what exists, and act on the difference.</p><pre><code>you  -&gt;  API server  -&gt;  stored in etcd
+                    ^
+                    |
+              controllers read the desired state
+              and reconcile the real state toward it</code></pre></section><section><h2>Reconciliation</h2><p>A controller does not act once. It keeps comparing. If a pod dies, the controller notices the count is short and makes another. If you delete a pod by hand, it comes back, because the declaration still says it should exist.</p><pre><code>desired: 3 replicas
+actual:  2 pods running
+
+the controller creates one more
+
+delete a pod by hand and it reappears</code></pre></section><section><h2>A pod is disposable</h2><p>A pod is not a machine. It can be scheduled, rescheduled and deleted at any moment, and nothing outside it should depend on its address or on its filesystem surviving. A Deployment exists so that the set of pods can be replaced freely.</p><pre><code>never:  point a client at a pod address
+never:  keep state in a container filesystem
+always: put the state in a database or a volume
+always: reach the service, not the pod</code></pre></section><section><h2>Resource requests and limits</h2><p>A request is what the scheduler reserves for the pod and what the pod is guaranteed. A limit is the ceiling. The scheduler uses requests to place pods, and the kubelet enforces limits — a container over its memory limit is killed, not slowed.</p><pre><code>resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+requests decide where it runs
+limits decide what happens when it misbehaves</code></pre></section><section><h2>Probes</h2><p>Three probes answer three different questions. A liveness probe asks whether to restart the container. A readiness probe asks whether to send traffic to it. A startup probe holds off the other two while a slow application starts.</p><pre><code>livenessProbe:   is it wedged?      -&gt; restart it
+readinessProbe:  can it take traffic? -&gt; take it out of the service
+startupProbe:    has it started yet?  -&gt; wait
+
+livenessProbe:
+  httpGet: {path: /healthz, port: 8080}
+  initialDelaySeconds: 5
+  periodSeconds: 10</code></pre></section><section><h2>Choosing the right probe</h2><p>A liveness probe that checks a dependency is a common mistake: when the dependency fails, every pod restarts, and the restarts make the dependency slower to recover. Liveness should check the process, not the world around it.</p><pre><code>liveness  -&gt; &quot;is this process still working?&quot;
+readiness -&gt; &quot;can this process serve right now?&quot;
+
+never put a database check in the liveness probe</code></pre></section><section><h2>Jobs and CronJobs</h2><p>A Job runs a pod until it succeeds, and retries it a set number of times. A CronJob creates Jobs on a schedule. The backoff limit is what stops a job that will never succeed from retrying forever.</p><pre><code>apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+spec:
+  backoffLimit: 4
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: app:1.4.0
+          command: [&quot;python&quot;, &quot;migrate.py&quot;]</code></pre></section><section><h2>Init containers</h2><p>An init container runs to completion before the main containers start. It is how a job waits for a database, fetches a schema, or writes a config file that the application then reads.</p><pre><code>spec:
+  initContainers:
+    - name: wait-for-db
+      image: busybox
+      command: [&quot;sh&quot;, &quot;-c&quot;, &quot;until nc -z db 5432; do sleep 2; done&quot;]
+  containers:
+    - name: app
+      image: app:1.4.0</code></pre></section><section><h2>StatefulSets</h2><p>A StatefulSet gives each pod a stable name and a stable place in the volume list, so pod zero is always the same pod with the same disk. That is what a database or a broker needs and what a Deployment cannot give.</p><pre><code>apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+spec:
+  serviceName: postgres
+  replicas: 3
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [&quot;ReadWriteOnce&quot;]
+        resources: {requests: {storage: 10Gi}}</code></pre></section><section><h2>DaemonSets</h2><p>A DaemonSet runs one pod on every node that matches its rules. It is how a log shipper, a network agent or a metrics collector gets onto every machine without being deployed by hand on each one.</p><pre><code>apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: log-agent
+spec:
+  selector:
+    matchLabels: {app: log-agent}
+  template:
+    metadata:
+      labels: {app: log-agent}
+    spec:
+      containers:
+        - name: agent
+          image: fluent-bit:3.0</code></pre></section><section><h2>Persistent volumes</h2><p>A PersistentVolume is the storage, a PersistentVolumeClaim is the request for it, and a StorageClass says how storage is provisioned. The claim binds to the volume, and that binding is what lets a pod be moved to another node and keep its data.</p><pre><code>kind: PersistentVolumeClaim
+metadata:
+  name: data
+spec:
+  accessModes: [&quot;ReadWriteOnce&quot;]
+  storageClassName: standard
+  resources:
+    requests:
+      storage: 10Gi
+
+the claim binds to a volume; the pod mounts the claim</code></pre></section><section><h2>Storage classes</h2><p>A StorageClass describes a tier of storage: what it costs, how it is backed, whether it expands. The default class is what a claim gets when it does not name one, so changing the default changes what every new claim becomes.</p><pre><code>kind: StorageClass
+metadata:
+  name: fast
+provisioner: ebs.csi.aws.com
+parameters:
+  type: gp3
+reclaimPolicy: Delete
+volumeBindingMode: WaitForFirstConsumer</code></pre></section><section><h2>ConfigMaps</h2><p>A ConfigMap holds settings that are not secret. It can be mounted as a file or exposed as environment variables, and the difference matters: environment variables are read once at start, files are read again when they change.</p><pre><code>kubectl create configmap app-config \
+  --from-literal=LOG_LEVEL=info \
+  --from-file=nginx.conf=./nginx.conf
+
+envFrom:
+  - configMapRef:
+      name: app-config</code></pre></section><section><h2>Secrets</h2><p>A Secret holds credentials. By default it is only base64 encoded, which is encoding and not encryption, so it should be encrypted at rest and its access should be limited with RBAC.</p><pre><code>kubectl create secret generic db-creds \
+  --from-literal=username=app \
+  --from-literal=password=...   # base64, not encrypted
+
+# enable encryption at rest for secrets in the cluster</code></pre></section><section><h2>Service accounts and RBAC</h2><p>A pod runs as a service account, and RBAC decides what that account may do. The rule is a verb, a resource and a group, and the binding grants a set of rules to a set of subjects.</p><pre><code>rules:
+  - apiGroups: [&quot;&quot;]
+    resources: [&quot;secrets&quot;]
+    verbs: [&quot;get&quot;]
+
+roleRef:
+  kind: Role
+  name: secret-reader
+subjects:
+  - kind: ServiceAccount
+    name: app</code></pre></section><section><h2>Namespaces</h2><p>A namespace is a boundary inside one cluster: names do not collide across namespaces and a resource quota can be set per namespace. It is not a security boundary on its own — that is what RBAC and network policies are for.</p><pre><code>kubectl create namespace payments
+kubectl get all -n payments
+kubectl quota create --hard pods=50 -n payments</code></pre></section><section><h2>Scheduling</h2><p>The scheduler places each pod on a node that fits: the resources are there, the taints are tolerated, the affinity rules agree and the topology spread is satisfied. It is a constraint problem, not a preference.</p><pre><code>nodeSelector:        a hard &quot;must be on a node with this label&quot;
+affinity:             a more expressive version of the same idea
+taints and tolerations &quot;this node is reserved, unless someone tolerates it&quot;
+topologySpreadConstraints &quot;spread the pods out across zones&quot;</code></pre></section><section><h2>Taints and tolerations</h2><p>A taint marks a node as special; a toleration lets a pod stay anyway. Together they reserve a node for a workload — a GPU node, or the control plane — without having to change the node.</p><pre><code>kubectl taint nodes gpu-01 gpu=true:NoSchedule
+
+spec:
+  tolerations:
+    - key: gpu
+      operator: Equal
+      value: &quot;true&quot;
+      effect: NoSchedule</code></pre></section><section><h2>Affinity</h2><p>Node affinity says where a pod may run; pod affinity says what it should run near. The `required` form is a hard rule like a node selector; the `preferred` form is a hint the scheduler tries to honour.</p><pre><code>affinity:
+  nodeAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: disk
+              operator: In
+              values: [&quot;ssd&quot;]</code></pre></section><section><h2>Service types</h2><p>Four types, and they differ in who does the routing. ClusterIP is inside the cluster. NodePort opens a port on every node. LoadBalancer asks the cloud for one. ExternalName is a DNS alias to somewhere else.</p><pre><code>ClusterIP      an internal virtual address
+NodePort        the same port on every node
+LoadBalancer   a cloud load balancer in front
+ExternalName   a DNS name pointing elsewhere
+
+type: LoadBalancer</code></pre></section><section><h2>ClusterIP in practice</h2><p>The kube-proxy watches the service and the endpoints and programs the routing on every node, so the same internal address works from any pod. A headless service drops the virtual address and returns the pod addresses directly, which is what a StatefulSet wants.</p><pre><code>clusterIP: None    # headless: returns the pod addresses
+
+the service selects pods by label
+the endpoints are the pods that match</code></pre></section><section><h2>Ingress</h2><p>An Ingress is a rule set that maps a host and a path to a service. The controller in front of the cluster watches the rules and does the routing, so an Ingress object on its own does nothing until a controller is installed.</p><pre><code>spec:
+  rules:
+    - host: notes.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: notes
+                port: {number: 80}</code></pre></section><section><h2>Network policies</h2><p>A network policy is a firewall for pods. A pod that is selected by any policy accepts only the traffic that policy allows; a pod that is selected by none accepts everything. That last rule is the one that surprises people.</p><pre><code>kind: NetworkPolicy
+metadata:
+  name: only-from-the-api
+spec:
+  podSelector:
+    matchLabels: {app: db}
+  policyTypes: [&quot;Ingress&quot;]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app: api}}
+      ports:
+        - protocol: TCP
+          port: 5432</code></pre></section><section><h2>DNS inside the cluster</h2><p>Every service gets a name in DNS: the service name, the fully qualified name with the namespace, and a short form that works inside the same namespace. The record points at the cluster IP for a normal service and at the pod addresses for a headless one.</p><pre><code>notes             the same namespace
+notes.payments    across namespaces
+notes.payments.svc.cluster.local   fully qualified</code></pre></section><section><h2>Helm</h2><p>Helm is a package manager for Kubernetes. A chart is a directory of templates plus values, and `helm install` renders the templates with the values and applies the result. The template language lets the same chart produce different manifests for different environments.</p><pre><code>mychart/
+  Chart.yaml
+  values.yaml
+  templates/
+    deployment.yaml
+    service.yaml
+
+helm install notes ./mychart -f values-prod.yaml</code></pre></section><section><h2>The chart values</h2><p>Values are the variables of the chart. The defaults live in values.yaml, the overrides live in another file passed with `-f`, and the rendered output is what actually reaches the cluster.</p><pre><code># values.yaml
+replicaCount: 1
+image:
+  repository: notes
+  tag: &quot;1.4.0&quot;
+
+# templates/deployment.yaml
+replicas: {{ .Values.replicaCount }}
+image: {{ .Values.image.repository }}:{{ .Values.image.tag }}</code></pre></section><section><h2>Chart templates</h2><p>A template is Go text with a few pieces of syntax: a value, a pipeline, a condition and a range. The conditionals are what let one chart serve staging and production, and they are also what makes a chart hard to read when they get long.</p><pre><code>{{- if .Values.ingress.enabled }}
+kind: Ingress
+{{- end }}
+
+{{- range .Values.env }}
+- name: {{ .name }}
+  value: {{ .value | quote }}
+{{- end }}</code></pre></section><section><h2>The release lifecycle</h2><p>A Helm release has a history. `upgrade` renders the new chart and applies it, `history` lists the revisions, and `rollback` returns to an earlier one. The revision number is the thing to quote when a release has gone wrong.</p><pre><code>helm upgrade notes ./mychart -f values-prod.yaml
+helm history notes
+helm rollback notes 3
+helm uninstall notes</code></pre></section><section><h2>Kustomize</h2><p>Kustomize patches resources rather than templating them. A base holds the shared parts and an overlay holds the differences for one environment, and the result is plain YAML with no template language in it.</p><pre><code>base/          the shared deployment
+overlays/
+  staging/     patches and a namePrefix
+  production/  patches and a namePrefix
+
+kustomize build overlays/production</code></pre></section><section><h2>Kustomize overlays</h2><p>An overlay says what is different: the replicas, the image tag, the resource limits, the namespace. Everything not mentioned stays as the base has it, which is what makes the base the thing that is reviewed.</p><pre><code>apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: production
+resources:
+  - ../../base
+patches:
+  - path: replicas.yaml</code></pre></section><section><h2>Autoscaling</h2><p>The horizontal autoscaler scales a deployment on a metric, usually CPU use. It needs the metrics server in the cluster, and it only reacts after the metric has been above the target for a window — so it is always a little late.</p><pre><code>kubectl autoscale deployment notes --min=3 --max=20 --cpu-percent=70
+
+the target is a percentage of the request, not of the machine</code></pre></section><section><h2>Scaling on a custom metric</h2><p>KEDA scales on queue depth or on a Prometheus metric rather than on CPU, which is what a queue consumer actually needs. It reads the metric, keeps a scaled object between zero and a maximum, and scales to zero when there is nothing to do.</p><pre><code>apiVersion: kestra.io/v1alpha1
+kind: ScaledObject
+spec:
+  minReplicaCount: 0
+  maxReplicaCount: 50
+  triggers:
+    - type: prometheus
+      metadata:
+        query: &quot;sum(queue_depth)&quot;</code></pre></section><section><h2>The vertical autoscaler</h2><p>The vertical autoscaler looks at the requests a pod has and recommends better ones, and it can apply them by restarting the pod. It is the answer to a pod that is permanently right at its limit, because the limit is what makes it slow.</p><pre><code>kubectl describe vpa notes
+
+Recommendations:
+  target:
+    cpu: 250m      # was 100m
+    memory: 384Mi   # was 128Mi</code></pre></section><section><h2>Debugging a distroless container</h2><p>A distroless image has no shell and no package manager, so `kubectl exec` fails with an error that looks like the container is broken. The way in is a temporary container that shares the pod's namespaces.</p><pre><code>kubectl debug -it notes-7d9f8c-abcde --image=busybox --target=notes
+
+kubectl debug --copy-to notes-debug --image=nicolaka/netshoot</code></pre></section><section><h2>Reading the events</h2><p>The events are the cluster telling you what it tried and what happened. They are the first thing to read when a pod will not start, because the reason is almost always in the last few lines.</p><pre><code>kubectl get events --sort-by=.lastTimestamp
+kubectl describe pod notes-7d9f8c-abcde
+
+FailedScheduling   no nodes match the node selector
+FailedMount        the volume was not found
+BackOff            the container keeps crashing</code></pre></section><section><h2>A troubleshooting order</h2><p>When something is broken, work outside in: the deployment, the pods, the events, the logs of the previous container, and only then inside the container. The order saves time because the outer layers explain the inner ones.</p><pre><code>kubectl get deployment notes
+kubectl get pods -l app=notes
+kubectl describe pod &lt;pod&gt;
+kubectl logs &lt;pod&gt; --previous
+kubectl exec -it &lt;pod&gt; -- sh</code></pre></section><section><h2>The previous container</h2><p>When a container restarts, the log of the crashed one is still there. `--previous` reads it, and it is usually where the reason for the crash actually is.</p><pre><code>kubectl logs &lt;pod&gt; --previous
+kubectl get pod &lt;pod&gt; -o jsonpath='{.status.containerStatuses[0].lastState.terminated.reason}'</code></pre></section><section><h2>The control plane</h2><p>The control plane is an API server, a scheduler, a controller manager and etcd. In a managed cluster the provider runs them; in a self-managed one you build them, and that is what &quot;Kubernetes the hard way&quot; is.</p><pre><code>kube-apiserver    the only way in
+kube-controller-manager
+kube-scheduler
+etcd              where the state lives</code></pre></section><section><h2>Building the cluster by hand</h2><p>A hand-built cluster is: certificates for the API server and the nodes, an etcd cluster, a control plane, the workers joining with a token, and the pod network routes. Every piece is the same in principle and different in detail, which is why it is a good exercise.</p><pre><code>ca and certificates   the identity of every component
+etcd                 three members, a quorum of two
+control plane         apiserver, scheduler, controller
+workers              kubelet, kube-proxy, container runtime
+pod network          the CNI plugin and the routes</code></pre></section><section><h2>The pod network</h2><p>Every pod gets an address from a range that does not overlap with the node addresses, and the routes have to be in place so the traffic arrives. A CNI plugin does the addressing; the routes are the part that is usually hand-written.</p><pre><code>node   10.0.1.10/24
+pods   10.244.1.0/24
+
+the node needs a route for 10.244.1.0/24
+or the pods on other nodes are unreachable</code></pre></section><section><h2>Testing the cluster</h2><p>A smoke test is the shortest thing that proves the cluster works: a pod that starts, a service that answers, a rollout that completes. Write it once and run it after every change to the cluster.</p><pre><code>kubectl run smoke --image=nginx --restart=Never
+kubectl get pod smoke -o wide
+kubectl expose pod smoke --port=80 --target-port=80
+kubectl run check --rm -it --image=curlimages/curl -- curl smoke</code></pre></section><section><h2>Check your understanding</h2><p>Write a deployment and a service that point at each other, roll a new version out and read the status of the rollout.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=k8s-001-passing-environment-variables-to-pods-in">Passing Environment Variables to Pods in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-002-autoscaling-a-kubernetes-deployment">Autoscaling a Kubernetes Deployment</a></li><li><a href="../../devops.html?exercise=k8s-003-creating-a-kubernetes-deployment-object">Write a Kubernetes Deployment manifest</a></li><li><a href="../../devops.html?exercise=k8s-004-creating-kubernetes-deployment-object">Creating Kubernetes Deployment object</a></li><li><a href="../../devops.html?exercise=k8s-005-creating-and-executing-commands-in-a-kub">Creating and Executing Commands in a Kubernetes Pod</a></li><li><a href="../../devops.html?exercise=k8s-006-creating-and-scaling-a-statefulset-in-ku">Creating and Scaling a StatefulSet in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-007-creating-configmap-object-in-kubernetes">Creating a ConfigMap Object in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-008-managing-pods-with-replicasets-in-kubern">Managing Pods with ReplicaSets in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-009-debugging-distroless-containers-using-ku">Debugging distroless containers using ku</a></li><li><a href="../../devops.html?exercise=k8s-010-editing-a-kubernetes-pod">Editing a Kubernetes Pod</a></li><li><a href="../../devops.html?exercise=k8s-011-inspecting-and-editing-a-kubernetes-depl">Inspecting and Editing a Kubernetes Deployment</a></li><li><a href="../../devops.html?exercise=k8s-012-init-containers-in-kubernetes">Init containers in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-013-injecting-secrets-as-environment-variabl">Injecting Secrets as Environment Variables</a></li><li><a href="../../devops.html?exercise=k8s-014-deploying-a-kubernetes-job-with-multiple">Deploying a Kubernetes job with multiple</a></li><li><a href="../../devops.html?exercise=k8s-015-kubernetes-jobs-overview-and-usage">Kubernetes jobs overview and usage</a></li><li><a href="../../devops.html?exercise=k8s-016-kubernetes-networking-service-kube-proxy">Kubernetes Networking Service kube proxy</a></li><li><a href="../../devops.html?exercise=k8s-017-consuming-a-configmap-as-environment-var">Consuming a ConfigMap as Environment Variables</a></li><li><a href="../../devops.html?exercise=k8s-018-mounting-a-configmap-as-a-volume-in-kube">Mounting a ConfigMap as a Volume in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-019-multi-container-shared-volume">Multi container shared volumes</a></li><li><a href="../../devops.html?exercise=k8s-020-understanding-network-policies-in-kubern">Understanding network policies in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-021-setting-up-persistent-storage-in-kuberne">Setting up persistent storage in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-022-understanding-persistent-volumes-in-kube">Understanding persistent volumes in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-023-rolling-updates-and-rollbacks-in-kuberne">Rolling Updates and Rollbacks in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-024-scaling-the-kubernetes-deployment">Scaling the Kubernetes Deployment (Part 2)</a></li><li><a href="../../devops.html?exercise=k8s-025-record-and-rollback-deployment">Record and Rollback a Deployment</a></li><li><a href="../../devops.html?exercise=k8s-026-troubleshooting-logs">Troubleshooting logs</a></li><li><a href="../../devops.html?exercise=k8s-027-scenario-5-labels-and-selectors">Scenario labels and selectors</a></li><li><a href="../../devops.html?exercise=k8s-028-understanding-secret">Understanding a Kubernetes Secret</a></li><li><a href="../../devops.html?exercise=k8s-029-mounting-a-secret-as-a-volume-in-kuberne">Mounting a Secret as a Volume in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-030-taints-and-tolerations-in-kubernetes">Taints and tolerations in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-031-nodeselector-in-kubernetes-for-pod-sched">nodeSelector in Kubernetes for Pod Scheduling</a></li><li><a href="../../devops.html?exercise=k8s-032-understanding-pod-affinity-in-kubernetes">Understanding Pod affinity in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-033-understanding-clusterip-in-kubernetes-in">Understanding clusterip in Kubernetes internally</a></li><li><a href="../../devops.html?exercise=k8s-034-deploying-a-daemonset-to-run-a-pod-on-ev">Deploying a DaemonSet to Run a Pod on Every Node</a></li><li><a href="../../devops.html?exercise=k8s-035-the-ultimate-guide-to-create-helm-charts">The ultimate guide to create helm charts</a></li><li><a href="../../devops.html?exercise=k8s-036-nginx-web-server-deployment-in-developme">Nginx web server Deployment in development</a></li><li><a href="../../devops.html?exercise=k8s-037-exposing-kubernetes-applications-using-a">Exposing Kubernetes applications using a</a></li><li><a href="../../devops.html?exercise=k8s-038-create-namespace-in-kubernetes">Create a Namespace in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-039-accessing-a-pod-from-a-different-namespa">Accessing a Pod from a Different Namespace</a></li><li><a href="../../devops.html?exercise=k8s-040-switching-contexts-between-kubernetes-na">Switching Contexts Between Kubernetes Namespaces</a></li><li><a href="../../devops.html?exercise=k8s-041-nodeaffinity-in-kubernetes">Nodeaffinity in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-042-exposing-kubernetes-services-using-nodep">Exposing Kubernetes Services using NodePort</a></li><li><a href="../../devops.html?exercise=k8s-043-create-a-pod-with-specific-service-accou">Create a Pod with a Specific Service Account</a></li><li><a href="../../devops.html?exercise=k8s-044-assign-a-pod-name-demo-image-nginx-to-a-">Assign a Pod name demo image Nginx to a</a></li><li><a href="../../devops.html?exercise=k8s-045-exploring-cronjobs-in-kubernetes">Exploring cronjobs in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-046-understanding-kubernetes-storageclass">Understanding Kubernetes StorageClasses</a></li><li><a href="../../devops.html?exercise=k8stask-001-autoscaling-with-keda-and-prometheus-usi">Autoscaling with keda and Prometheus using</a></li><li><a href="../../devops.html?exercise=k8stask-002-step-1-update-system-packages">Step update system packages</a></li><li><a href="../../devops.html?exercise=k8stask-003-infrastructure-setup-for-kubernetes-clus">Infrastructure setup for Kubernetes cluster</a></li><li><a href="../../devops.html?exercise=k8stask-004-kubernetes-cluster-setup-on-aws-ec2-inst">Kubernetes cluster setup on AWS EC2 instances</a></li><li><a href="../../devops.html?exercise=k8stask-005-network-interfaces-for-kubernetes-pod-co">Network interfaces for Kubernetes Pod communication</a></li><li><a href="../../devops.html?exercise=k8stask-006-dynamic-ip-assignment-for-kubernetes-pod">Dynamic IP assignment for Kubernetes Pods</a></li><li><a href="../../devops.html?exercise=k8stask-007-fixing-pod-connectivity-and-external-acc">Fixing Pod connectivity and external access</a></li><li><a href="../../devops.html?exercise=k8stask-008-autoscaling-with-keda-and-prometheus-usi">Autoscaling with keda and Prometheus using (Part 2)</a></li><li><a href="../../devops.html?exercise=k8stask-009-creating-a-controller-to-send-curl-reque">Creating a controller to send curl requests</a></li><li><a href="../../devops.html?exercise=k8stask-010-prometheus-operator">Prometheus operator</a></li><li><a href="../../devops.html?exercise=k8stask-011-setting-up-prometheus-operator-and-grafa">Setting up Prometheus operator and Grafana</a></li><li><a href="../../devops.html?exercise=k8stask-012-kubernetes-the-hard-way-on-aws-infrastru">Kubernetes the hard way on AWS infrastructure</a></li><li><a href="../../devops.html?exercise=k8stask-013-provisioning-ca-and-generating-tls-certi">Provisioning ca and generating TLS certificates</a></li><li><a href="../../devops.html?exercise=k8stask-014-kubernetes-configuration-files-for-authe">Kubernetes configuration files for authenticate</a></li><li><a href="../../devops.html?exercise=k8stask-015-bootstrapping-the-etcd-cluster">Bootstrapping the etcd cluster</a></li><li><a href="../../devops.html?exercise=k8stask-016-bootstrapping-the-kubernetes-control-pla">Bootstrapping the Kubernetes control plane</a></li><li><a href="../../devops.html?exercise=k8stask-017-bootstrapping-the-kubernetes-worker-node">Bootstrapping the Kubernetes worker Nodes</a></li><li><a href="../../devops.html?exercise=k8stask-018-provisioning-pod-network-routes">Provisioning Pod network routes</a></li><li><a href="../../devops.html?exercise=k8stask-019-smoke-test">Kubernetes tasks</a></li><li><a href="../../devops.html?exercise=kustomize-001-introduction-to-kustomize">Introduction to kustomize</a></li><li><a href="../../devops.html?exercise=kustomize-002-kustomization-yaml-and-transformers">Kustomization YAML and transformers</a></li><li><a href="../../devops.html?exercise=kustomize-003-patches-customizing-resources">Patches customizing resources</a></li><li><a href="../../devops.html?exercise=kustomize-004-base-and-overlays-multi-environment-depl">Base and overlays multi environment depl</a></li><li><a href="../../devops.html?exercise=kustomize-005-configmap-secret-generators">ConfigMap secret generators</a></li><li><a href="../../devops.html?exercise=kustomize-006-components-reusable-features">Components reusable features</a></li><li><a href="../../devops.html?exercise=kustomize-007-advanced-patching-techniques">Advanced patching techniques</a></li><li><a href="../../devops.html?exercise=k8smicro-001-building-your-first-microservice-with-fa">Building your first microservice with FastAPI</a></li><li><a href="../../devops.html?exercise=k8smicro-002-lab-2-kubernetes-service-discovery-and-a">Lab Kubernetes Service discovery understand a</a></li><li><a href="../../devops.html?exercise=k8smicro-003-deploy-a-microservices-based-e-commerce-">Deploy a microservices based e commerce</a></li><li><a href="../../devops.html?exercise=k8smicro-004-kubernetes-stateful-services-and-asynchr">Kubernetes stateful Services and asynchronous</a></li><li><a href="../../devops.html?exercise=k8smicro-005-lab-5-kubernetes-observability-with-daem">Lab Kubernetes observability with daem</a></li><li><a href="../../devops.html?exercise=k8smicro-006-deploying-minio-as-an-s3-compatible-stor">Deploying minio as an S3 compatible stor</a></li><li><a href="../../devops.html?exercise=k8smicro-007-centralized-log-collection-with-fluent-b">Centralized log collection with fluent b</a></li><li><a href="../../devops.html?exercise=k8smicro-008-visualizing-container-logs-with-fluent-b">Visualizing container logs with fluent b</a></li><li><a href="../../devops.html?exercise=k8singress-001-nginx-reverse-proxy-fundamentals">Nginx reverse proxy fundamentals</a></li><li><a href="../../devops.html?exercise=k8singress-002-introduction-to-kubernetes-ingress">Introduction to Kubernetes ingress</a></li><li><a href="../../devops.html?exercise=k8singress-003-ingress-path-based-routing">Ingress path based routing</a></li><li><a href="../../devops.html?exercise=k8singress-004-ingress-host-based-routing">Ingress host based routing</a></li><li><a href="../../devops.html?exercise=k8singress-005-ingress-tls-ssl-termination">Ingress TLS SSL termination</a></li><li><a href="../../devops.html?exercise=k8singress-006-nginx-load-balancer-with-k3s-on-aws">Nginx load balancer with k3s on AWS</a></li><li><a href="../../devops.html?exercise=k8singress-007-ingress-annotations-advanced-configurati">Ingress annotations advanced configurati</a></li><li><a href="../../devops.html?exercise=k8singress-008-nginx-with-dynamic-upstreams-for-k3s-clu">Nginx with dynamic upstreams for k3s cluster</a></li><li><a href="../../devops.html?exercise=k8singress-009-labs-planning-document-sections-1-3-labs">Labs planning document sections 3 labs</a></li><li><a href="../../devops.html?exercise=k3s-001-running-kubernetes-clusters-with-k3s-on-">Running Kubernetes clusters with k3s amazon</a></li><li><a href="../../devops.html?exercise=k3s-002-automate-k3s-cluster-deployment-on-aws-u">Automate k3s cluster Deployment on AWS u</a></li><li><a href="../../devops.html?exercise=k3s-003-nginx-as-a-layer-4-load-balancer">Nginx as a layer load balancer</a></li><li><a href="../../devops.html?exercise=k3s-004-nginx-as-a-layer-7-load-balancer">Nginx as a layer load balancer (Part 2)</a></li><li><a href="../../devops.html?exercise=k3s-005-full-stack-application-deployment-in-k3s">Full stack application Deployment in k3s</a></li><li><a href="../../devops.html?exercise=helm-001-introduction-to-helm-installation">Introduction to helm installation</a></li><li><a href="../../devops.html?exercise=helm-002-chart-structure-creating-your-first-char">Chart structure creating your first chart</a></li><li><a href="../../devops.html?exercise=helm-003-helm-templating-deep-dive">Helm templating deep dive</a></li><li><a href="../../devops.html?exercise=helm-004-chart-validation-multi-environment-confi">Chart validation multi environment configurations</a></li><li><a href="../../devops.html?exercise=helm-005-release-lifecycle-deploy-upgrade-rollbac">Release lifecycle deploy upgrade rollbacks</a></li><li><a href="../../devops.html?exercise=helm-006-package-version-publish-helm-charts">Package version publish helm charts</a></li><li><a href="../../devops.html?exercise=helm-007-deploying-a-fastapi-microservice-to-kube">Deploying a FastAPI microservice to kube</a></li><li><a href="../../devops.html?exercise=helm-008-deploying-a-scalable-node-js-application">Deploying a scalable Node JavaScript application</a></li><li><a href="../../devops.html?exercise=helm-009-deploying-mysql-database-with-persistenc">Deploying MySQL database with persistenc</a></li><li><a href="../../devops.html?exercise=helm-010-deploying-redis-cache-layer-using-helm">Deploying Redis cache layer using helm</a></li><li><a href="../../devops.html?exercise=helm-011-multi-tier-application-deployment-with-h">Multi tier application Deployment with h</a></li><li><a href="../../devops.html?exercise=helm-012-project-setup-multi-tier-application">Project setup multi tier application</a></li><li><a href="../../devops.html?exercise=k8s-047-daemonset-every-node">DaemonSet in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-048-daemonset-tolerations-for-control-plane">DaemonSet tolerations for the control plane</a></li><li><a href="../../devops.html?exercise=k8s-049-clusterip-service">ClusterIP service in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8s-050-deployment-behind-a-service">Deployment behind a ClusterIP service</a></li><li><a href="../../devops.html?exercise=k8s-task-020-prometheus-operator-crds">Installing the Prometheus Operator custom resources</a></li><li><a href="../../devops.html?exercise=k8s-task-021-servicemonitor-and-podmonitor">ServiceMonitor and PodMonitor</a></li></ul></section><nav aria-label="Chapter navigation"><a href="orchestration.html">Previous chapter</a><a href="custom.html">Next chapter</a></nav></main></body></html>

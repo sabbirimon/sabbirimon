@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data · pandas · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Python &amp; Data Lab</a></p><h1>Data · pandas</h1><p>Put data in tables and ask questions of them.</p><section><h2>A Series</h2><p>A Series is a labelled column of values. The label is the index, and it is what makes a pandas object different from a NumPy array: every value has a name.</p><pre><code>import pandas as pd
+
+scores = pd.Series([42, 91, 77], index=[&quot;Imon&quot;, &quot;Ada&quot;, &quot;Grace&quot;])
+
+print(scores[&quot;Ada&quot;])       # 91
+print(scores.mean())
+print(scores.sort_values(ascending=False))</code></pre></section><section><h2>A DataFrame</h2><p>A DataFrame is a table of columns, each one a Series with the same index. The most common way to make one is from a dictionary of lists, and the keys become the column names.</p><pre><code>import pandas as pd
+
+data = {
+    &quot;name&quot;: [&quot;Imon&quot;, &quot;Ada&quot;, &quot;Grace&quot;],
+    &quot;score&quot;: [42, 91, 77],
+    &quot;passed&quot;: [False, True, True]
+}
+
+df = pd.DataFrame(data)
+print(df)
+print(df.columns.tolist())
+print(df.shape)        # (3, 3)</code></pre></section><section><h2>Selecting</h2><p>A column is picked with square brackets and the row index with `loc`. `iloc` selects by position instead of by label, which matters when the index is not a plain range.</p><pre><code>import pandas as pd
+
+df = pd.DataFrame({&quot;name&quot;: [&quot;Imon&quot;, &quot;Ada&quot;], &quot;score&quot;: [42, 91]})
+
+print(df[&quot;score&quot;])             # a column
+print(df[[&quot;name&quot;, &quot;score&quot;]])    # two columns
+print(df.loc[0, &quot;name&quot;])        # a cell, by label
+print(df.iloc[0, 1])           # a cell, by position
+print(df.head(1))</code></pre></section><section><h2>Filtering rows</h2><p>A boolean mask picks the rows where the condition is true. The `.loc` version is the usual one because it reads as &quot;the rows where&quot;.</p><pre><code>import pandas as pd
+
+df = pd.DataFrame({&quot;name&quot;: [&quot;Imon&quot;, &quot;Ada&quot;, &quot;Grace&quot;], &quot;score&quot;: [42, 91, 77]})
+
+passed = df[df[&quot;score&quot;] &gt;= 70]
+print(passed)
+
+print(df[(df[&quot;score&quot;] &gt;= 70) &amp; (df[&quot;score&quot;] &lt; 90)])
+
+# .query() reads a little more like SQL:
+print(df.query(&quot;score &gt;= 70&quot;))</code></pre></section><section><h2>Grouping and summarising</h2><p>`groupby` splits the rows by a key and `agg` collapses each group into a summary. This is the step that turns a table of events into the numbers you actually wanted.</p><pre><code>import pandas as pd
+
+df = pd.DataFrame({
+    &quot;team&quot;: [&quot;red&quot;, &quot;red&quot;, &quot;blue&quot;],
+    &quot;score&quot;: [42, 91, 77]
+})
+
+summary = df.groupby(&quot;team&quot;)[&quot;score&quot;].agg([&quot;count&quot;, &quot;mean&quot;, &quot;max&quot;])
+print(summary)</code></pre></section><section><h2>Check your understanding</h2><p>Build a DataFrame from a dictionary, select a column, filter the rows with a condition and group the result.</p></section><section><h2>Practice</h2><ul><li><a href="../../python.html?exercise=py-46-pandas-series">pandas series</a></li><li><a href="../../python.html?exercise=py-47-pandas-dataframe">pandas dataframe</a></li><li><a href="../../python.html?exercise=py-48-pandas-filter">pandas filter</a></li></ul></section><nav aria-label="Chapter navigation"><a href="data-numpy.html">Previous chapter</a><a href="data-matplotlib.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kubernetes · Old Labs · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Kubernetes · Old Labs</h1><p>The earlier orchestration exercises, kept as they were.</p><section><h2>Cleaning up after yourself</h2><p>The cluster keeps everything you create, and the earlier exercises leave pods and deployments behind. Deleting by label is the way to clear a lab without touching anything else.</p><pre><code>kubectl get pods --show-labels
+kubectl delete pods -l app=notes
+kubectl delete deployment notes
+kubectl delete all -l app=notes</code></pre></section><section><h2>Running a job to completion</h2><p>A Job is the simplest thing that runs and stops. It is worth doing once because it separates the two lifecycles — the pod that ends, and the pod that is supposed to stay.</p><pre><code>kubectl create job report --image=notes:1.4.0 -- /bin/sh -c &quot;echo done&quot;
+kubectl get jobs
+kubectl logs job/report</code></pre></section><section><h2>Reading a namespace</h2><p>The whole state of a namespace can be listed at once, and the output is worth knowing by heart because it is what you read when something has gone wrong.</p><pre><code>kubectl get all -n practice
+kubectl describe all -n practice | head -40
+kubectl get events -n practice --sort-by=.lastTimestamp</code></pre></section><section><h2>The events at the end</h2><p>The events are the last thing in the describe output and they are usually the answer. They say what the scheduler did, what the image puller did and what the readiness probe did, each with the time it happened.</p><pre><code>Events:
+  Type     Reason     From               Message
+  ----     ------     ----               -------
+  Normal   Scheduled  default-scheduler  Successfully assigned practice/notes to node-1
+  Normal   Pulled     kubelet             Container image &quot;notes:1.4.0&quot; already present
+  Warning   BackOff   kubelet             Back-off restarting failed container</code></pre></section><section><h2>Getting a shell in a pod</h2><p>A running pod can be given a shell, and that is where you look when the application log does not say enough. The container has to have a shell in it, or the command fails.</p><pre><code>kubectl exec -it notes-7d9f8c-abcde -- sh
+kubectl exec -it notes-7d9f8c-abcde -- printenv | grep DB
+
+# a pod that will not start cannot be exec-ed into:
+# kubectl exec --help</code></pre></section><section><h2>Check your understanding</h2><p>Delete the resources an earlier exercise left behind, run a Job to completion and read the events of a namespace.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=helm-013-helm-fundamentals-creating-your-first-ch">Helm fundamentals creating your first ch</a></li><li><a href="../../devops.html?exercise=helm-014-helm-chart-validation-testing-multi-envi">Helm chart validation testing multi environment</a></li><li><a href="../../devops.html?exercise=helm-015-deploy-upgrade-manage-helm-releases-in-p">Deploy upgrade manage helm releases initial p</a></li></ul></section><nav aria-label="Chapter navigation"><a href="kubernetes-old-labs-57d3daa3.html">Previous chapter</a><a href="kubernetes-configuration-secrets-runtime-settings.html">Next chapter</a></nav></main></body></html>

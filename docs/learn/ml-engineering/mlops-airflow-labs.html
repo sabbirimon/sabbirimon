@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MLOps · Airflow Labs · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">ML Engineering Lab</a></p><h1>MLOps · Airflow Labs</h1><p>Schedule and watch the work that feeds the model.</p><section><h2>What Airflow is</h2><p>Airflow is a scheduler for workflows. You write the steps as Python, declare the dependencies between them and Airflow works out the order, runs them on the schedule and retries the ones that fail.</p><pre><code>from airflow import DAG
+from airflow.operators.python import PythonOperator
+from datetime import datetime
+
+with DAG(
+    &quot;daily-retrain&quot;,
+    schedule_interval=&quot;0 3 * * *&quot;,
+    start_date=datetime(2026, 1, 1),
+    catchup=False,
+) as dag:
+    extract = PythonOperator(task_id=&quot;extract&quot;, python_callable=extract_fn)
+    train = PythonOperator(task_id=&quot;train&quot;, python_callable=train_fn)
+
+    extract &gt;&gt; train</code></pre></section><section><h2>The DAG</h2><p>A DAG is a directed acyclic graph of tasks. The `&gt;&gt;` operator says task A must finish before task B, and Airflow works out the schedule from that. A cycle is impossible, which is the point.</p><pre><code>extract &gt;&gt; transform &gt;&gt; load &gt;&gt; train &gt;&gt; evaluate
+
+# a task with no upstream runs as soon as the schedule fires</code></pre></section><section><h2>ETL against object storage</h2><p>The pattern is the same whatever the store. List the objects, read them, clean them and write them back somewhere else. The raw data is never overwritten, so a bad run can be replayed.</p><pre><code>raw/2026-11-28/orders-01.csv  -&gt;  cleaned/orders.parquet
+
+# the raw layer is append only and never edited</code></pre></section><section><h2>Retraining on a schedule</h2><p>A model that was trained three months ago is a model for three months ago. A scheduled retraining job keeps the model current, and the same DAG shape is used to check the new model before it goes out.</p><pre><code>schedule: 0 3 * * *
+
+pull data -&gt; train -&gt; evaluate -&gt; compare with the live model
+                                    |
+                             only deploy if it is better</code></pre></section><section><h2>Check your understanding</h2><p>Write a DAG with three tasks and the dependencies between them, and describe how a scheduled retraining job decides whether to deploy.</p></section><section><h2>Practice</h2><ul><li><a href="../../ml-engineering.html?exercise=mlops-027-introduction-to-apache-airflow">Introduction to Apache airflow</a></li><li><a href="../../ml-engineering.html?exercise=mlops-028-integration-of-s3-with-apache-airflow">Integration of S3 with Apache airflow</a></li><li><a href="../../ml-engineering.html?exercise=mlops-029-ml-pipeline-orchestration-with-apache-ai">ML Pipeline Orchestration with Apache Airflow</a></li><li><a href="../../ml-engineering.html?exercise=mlops-030-airflow-for-etl-and-data-lake-management">Airflow for ETL and Data Lake Management</a></li><li><a href="../../ml-engineering.html?exercise=mlops-031-scheduling-with-apache-airflow-scheduled">Scheduling retraining with Apache Airflow</a></li></ul></section><nav aria-label="Chapter navigation"><a href="mlops.html">Previous chapter</a><a href="mlops-data-engineering.html">Next chapter</a></nav></main></body></html>

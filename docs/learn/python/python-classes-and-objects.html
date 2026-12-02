@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python · Classes and objects · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Python &amp; Data Lab</a></p><h1>Python · Classes and objects</h1><p>Bundle data and behaviour into a type of your own.</p><section><h2>A class and an object</h2><p>A class is a blueprint and an object is one thing made from it. `self` is the object being worked on, and it is the first parameter of every method.</p><pre><code>class Topic:
+    def __init__(self, title):
+        self.title = title
+        self.exercises = 0
+
+    def add_exercise(self):
+        self.exercises += 1
+
+java = Topic(&quot;Classes&quot;)
+java.add_exercise()
+
+print(java.title)        # Classes
+print(java.exercises)    # 1</code></pre></section><section><h2>A class attribute</h2><p>A variable defined in the body of the class belongs to the class itself and is shared by every object. A variable defined with `self` in a method belongs to that one object.</p><pre><code>class Topic:
+    collection = &quot;Notes&quot;     # a class attribute
+
+    def __init__(self, title):
+        self.title = title  # an instance attribute
+
+print(Topic.collection)     # Notes
+print(Topic(&quot;Classes&quot;).collection)   # Notes, shared</code></pre></section><section><h2>Methods and the string form</h2><p>A method is a function defined in the class. `__str__` says how the object should look when it is printed or turned into a string, and it is worth writing.</p><pre><code>class Topic:
+    def __init__(self, title, exercises):
+        self.title = title
+        self.exercises = exercises
+
+    def __str__(self):
+        return f&quot;{self.title} ({self.exercises} exercises)&quot;
+
+    def is_complete(self):
+        return self.exercises &gt;= 10
+
+java = Topic(&quot;Classes&quot;, 12)
+print(java)             # Classes (12 exercises)
+print(java.is_complete())   # True</code></pre></section><section><h2>Inheritance</h2><p>A class can extend another and inherit its methods. `super()` calls the parent's version, which is how a child constructor runs the parent's setup first.</p><pre><code>class CourseItem:
+    def __init__(self, title):
+        self.title = title
+
+    def describe(self):
+        return f&quot;Item: {self.title}&quot;
+
+class Topic(CourseItem):
+    def __init__(self, title, exercises):
+        super().__init__(title)
+        self.exercises = exercises
+
+    def describe(self):
+        return super().describe() + f&quot; with {self.exercises} exercises&quot;
+
+print(Topic(&quot;Classes&quot;, 12).describe())</code></pre></section><section><h2>Check your understanding</h2><p>Write a class with an initialiser, a method and an instance attribute, and say what a class attribute is.</p></section><section><h2>Practice</h2><ul><li><a href="../../python.html?exercise=py-37-class">Classes in Python</a></li><li><a href="../../python.html?exercise=py-38-object">Python Object</a></li><li><a href="../../python.html?exercise=py-39-class-attribute">Class attribute</a></li><li><a href="../../python.html?exercise=py-40-inheritance">Inherit from a class</a></li></ul></section><nav aria-label="Chapter navigation"><a href="python-modules.html">Previous chapter</a><a href="python-files.html">Next chapter</a></nav></main></body></html>

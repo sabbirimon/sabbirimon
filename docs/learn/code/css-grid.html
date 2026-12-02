@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CSS · Grid · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Code Lab</a></p><h1>CSS · Grid</h1><p>Learn to lay a page out in rows and columns, and to rearrange it for a small screen.</p><section><h2>A grid container lays out its children</h2><p>Setting display to grid turns the element into a container and its direct children into items.</p><pre><code>.grid {
+  display: grid;
+}</code></pre></section><section><h2>grid-template-columns sets the columns</h2><p>A value in fr shares the leftover space between the columns. repeat() saves you writing the same value over and over.</p><pre><code>.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}</code></pre></section><section><h2>gap puts space between the tracks</h2><p>It works the same way in both directions, and it never adds space outside the container.</p><pre><code>.grid {
+  display: grid;
+  gap: 16px;
+}</code></pre></section><section><h2>Place items by name</h2><p>grid-template-areas draws a map of named regions, and grid-area puts an item into one of them.</p><pre><code>.grid {
+  display: grid;
+  grid-template-areas:
+    &quot;header header&quot;
+    &quot;side   main&quot;;
+}
+.side { grid-area: side; }</code></pre></section><section><h2>Change the layout for a small screen</h2><p>A media query applies a rule only when the screen is a certain width or narrower, so the phone gets a different layout.</p><pre><code>@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}</code></pre></section><section><h2>Check your understanding</h2><p>The checker looks for the grid properties the exercise names — display: grid, grid-template-columns, gap, grid-area or @media.</p></section><section><h2>Practice</h2><ul><li><a href="../../lab.html?exercise=w3-css-grid-01-container">Start a grid</a></li><li><a href="../../lab.html?exercise=w3-css-grid-02-columns">Set the columns</a></li><li><a href="../../lab.html?exercise=w3-css-grid-03-gap">Leave a gap</a></li><li><a href="../../lab.html?exercise=w3-css-grid-04-area">Place an item by name</a></li><li><a href="../../lab.html?exercise=w3-css-responsive-02-media">Answer the screen size</a></li></ul></section><nav aria-label="Chapter navigation"><a href="css-flexbox.html">Previous chapter</a><a href="javascript-the-basics.html">Next chapter</a></nav></main></body></html>

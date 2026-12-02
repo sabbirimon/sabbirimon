@@ -102,8 +102,8 @@ export const PYTHON_CHAPTERS = {
       },
       {
         title: 'Integers and decimals',
-        body: 'Python has two number types and the division operator behaves differently between them. Dividing two integers gives a float, and the floor division operator gives the whole part back.',
-        code: 'print(7 / 2)      # 3.5   a float, always\nprint(7 // 2)     # 3     the whole part\nprint(7 % 2)      # 1     the remainder\n\nprint(10 ** 3)    # 1000  a power',
+        body: 'Python has two number types and the division operator behaves differently between them. Dividing two integers gives a float, while floor division rounds down toward negative infinity. For negative operands, that is different from dropping the fractional part.',
+        code: 'print(7 / 2)      # 3.5   a float, always\nprint(7 // 2)     # 3     the whole part\nprint(7 % 2)      # 1     the remainder\n\nprint(-7 // 2)    # -4    rounds down, not toward zero\nprint(10 ** 3)    # 1000  a power',
         chart: {
           kind: 'bar',
           title: 'What the two number types get wrong',
@@ -121,7 +121,7 @@ export const PYTHON_CHAPTERS = {
       },
       {
         title: 'Several names at once',
-        body: 'Python can bind several names in one statement. The `=` on the right is an assignment, not an equality test, and the names on the left take the values in order.',
+        body: 'Python can bind several names in one statement. The values on the right are evaluated before Python assigns them to the names on the left. That is why swapping two names works without a temporary variable.',
         code: 'x, y = 10, 20\nx, y = y, x        # swap\nprint(x, y)        # 20 10\n\na = b = 0        # both start at zero\n\nfirst, *rest = [1, 2, 3, 4]\nprint(first, rest)   # 1 [2, 3, 4]'
       }
     ],

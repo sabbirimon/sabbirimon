@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloud · Data · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cloud Lab</a></p><h1>Cloud · Data</h1><p>Put the data where the right queries run, and let the parts of the system that do not need to be together be apart.</p><section><h2>The managed database</h2><p>A managed database is a database the cloud patches, backs up and monitors, and the one thing it still lets you get wrong is the size. The instance class sets the memory and the compute, and memory is the one that runs out first: a query that spills to disk is a query that is a hundred times slower.</p><pre><code>aws rds create-db-instance \
+  --db-instance-identifier analytics-db \
+  --db-instance-class db.t3.micro \
+  --engine postgres \
+  --allocated-storage 20 \
+  --master-username admin \
+  --master-user-password &quot;$DB_PASSWORD&quot;</code></pre></section><section><h2>The read replica</h2><p>A read replica is a copy that serves reads. Reporting queries, exports and analytics go to the replica so they cannot slow the application down, and they can be scaled separately. The price is that the replica lags: it is asynchronous, so a write is not immediately visible on the replica. A flow that writes and then immediately reads from the replica will sometimes miss its own write.</p><pre><code>aws rds create-db-read-replica \
+  --db-instance-identifier analytics-db-replica \
+  --source-db-instance-identifier analytics-db \
+  --db-instance-class db.t3.micro</code></pre></section><section><h2>The key-value table</h2><p>A key-value table is a hash table that scales out by splitting the key space into partitions. It is right for data you address by key — a session, a setting, a lookup — and wrong for data you want to query by anything else, because there is no join and no secondary index to speak of. Choosing it is choosing to give up the query language.</p><pre><code>aws dynamodb create-table \
+  --table-name sessions \
+  --attribute-definitions AttributeName=user_id,AttributeType=S \
+  --key-schema AttributeName=user_id,KeyType=HASH \
+  --billing-mode PAY_PER_REQUEST</code></pre></section><section><h2>The queue</h2><p>A queue holds the work between the thing that produces it and the thing that does it. The point is that the producer and the consumer no longer have to know about each other, so one can be slow or down without the other caring. The cost is that the delivery is at least once, so the consumer has to cope with the same message twice.</p><pre><code>aws sqs create-queue --queue-name orders-queue
+aws sns create-topic --name order-events
+
+# and the queue subscribed to the topic
+aws sns subscribe --topic-arn arn:aws:sns:ap-south-1:123456789012:order-events \
+  --protocol sqs --notification-endpoint arn:aws:sqs:ap-south-1:123456789012:orders-queue</code></pre></section><section><h2>The event from the file</h2><p>The most common serverless pattern is a file landing in a bucket and a pipeline starting because of it. The bucket sends a notification to the queue, the queue holds it, and a worker picks it up. Doing this by polling is the version that costs money all night and misses the file half the time.</p><pre><code>def notify_on_upload(bucket, key):
+    return {
+        &quot;Events&quot;: [{
+            &quot;Event&quot;: &quot;s3:ObjectCreated:*&quot;,
+            &quot;Bucket&quot;: bucket,
+            &quot;Key&quot;: key
+        }]
+    }
+
+# aws s3api put-bucket-notification-configuration</code></pre></section><section><h2>The cache</h2><p>A cache holds the answers to the questions that are asked most often. It is worth adding in front of a database when the read is frequent, the answer is expensive to compute and the answer is not different for every reader. It is worth adding before a page that is rendered on every request. It is not worth adding in front of a write, and a cache that is never invalidated is a bug that waits.</p><pre><code>aws elasticache create-replication-group \
+  --replication-group-id analytics-cache \
+  --replication-group-description &quot;Analytics cache&quot; \
+  --engine redis \
+  --cache-node-type cache.t3.micro \
+  --num-cache-clusters 2</code></pre></section><section><h2>The analytical warehouse</h2><p>A warehouse is a different shape of database: columns instead of rows, scanned in batches instead of indexed point lookups, and priced on the data scanned rather than on the storage. The consequence is that the query that reads a whole table is expensive and the query that reads one partition of one column is cheap. Partitioning and clustering are not optimisations there, they are the difference between affordable and not.</p><pre><code># a partitioned and clustered table
+CREATE TABLE events (
+  event_date DATE,
+  customer_id STRING,
+  revenue    DECIMAL(12,2)
+)
+PARTITION BY event_date
+CLUSTER BY customer_id;</code></pre></section><section><h2>The spread-out cluster</h2><p>A serverless warehouse keeps the compute and the storage apart, so the query scales out for the length of the query and then stops costing anything. The bill is per query and per terabyte scanned, so the same query written badly costs ten times the same query written well. Partition filters and column selection are not good manners there; they are the bill.</p><pre><code>-- always partition-filter and select only the columns you need
+SELECT customer_id, SUM(revenue) AS revenue
+FROM `analytics.events`
+WHERE event_date BETWEEN '2026-01-01' AND '2026-01-31'
+GROUP BY customer_id</code></pre></section><section><h2>Check your understanding</h2><p>Create the managed database and a read replica, create the key-value table with its partition key, create the queue and the topic and subscribe one to the other, add the cache, and write the bucket notification that starts the pipeline when a file lands.</p></section><section><h2>Practice</h2><ul><li><a href="../../cloud.html?exercise=cl-41-rds-instance">Create the managed database</a></li><li><a href="../../cloud.html?exercise=cl-42-rds-read-replica">Add a read replica</a></li><li><a href="../../cloud.html?exercise=cl-43-dynamodb-table">Create the key-value table</a></li><li><a href="../../cloud.html?exercise=cl-44-sqs-queue">Create the queue</a></li><li><a href="../../cloud.html?exercise=cl-45-sns-topic">Create the topic</a></li><li><a href="../../cloud.html?exercise=cl-46-s3-event-notification">Fire the queue on a new file</a></li><li><a href="../../cloud.html?exercise=cl-47-redis-cache">Add the cache tier</a></li><li><a href="../../cloud.html?exercise=cl-48-aurora-global">Spread the database across regions</a></li><li><a href="../../cloud.html?exercise=cl-49-bigquery-dataset">Make the analytics dataset</a></li><li><a href="../../cloud.html?exercise=cl-50-synapse-workspace">Make the Synapse workspace</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloud-storage.html">Previous chapter</a><a href="cloud-operations.html">Next chapter</a></nav></main></body></html>

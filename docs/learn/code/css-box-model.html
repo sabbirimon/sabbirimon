@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CSS · Box Model · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Code Lab</a></p><h1>CSS · Box Model</h1><p>Learn how every element is a box, and how that box takes up space.</p><section><h2>Four layers, from the inside out</h2><p>Content is in the middle. Padding is inside the border, border is the line itself, and margin is the space outside it all.</p><pre><code>┌─ margin ────────────┐
+│ ┌─ border ─────────┐ │
+│ │ ┌─ padding ────┐ │ │
+│ │ │   content    │ │ │
+│ │ └───────────────┘ │ │
+│ └───────────────────┘ │
+└───────────────────────┘</code></pre></section><section><h2>Padding and margin are not the same</h2><p>Padding is inside the border and takes the background with it. Margin is outside and is always transparent.</p><pre><code>.card {
+  padding: 12px;   /* inside */
+  margin: 0 0 16px; /* outside */
+}</code></pre></section><section><h2>Margins collapse</h2><p>Two margins next to each other do not add up. They collapse into the larger of the two.</p><pre><code>.a { margin-bottom: 20px; }
+.b { margin-top: 10px; }
+/* the gap between them is 20px, not 30px */</code></pre></section><section><h2>The box model can be changed</h2><p>By default padding and border sit outside the width you set. border-box makes the width include them, which is what you usually want.</p><pre><code>* { box-sizing: border-box; }</code></pre></section><section><h2>Check your understanding</h2><p>The checker looks for the box property the exercise asks for — padding, margin, border — on the selector it names.</p></section><section><h2>Practice</h2><ul><li><a href="../../lab.html?exercise=cx-3-box-model-14-profile-status">Profile status</a></li><li><a href="../../lab.html?exercise=cx-3-box-model-15-wiggle-room">Wiggle room</a></li><li><a href="../../lab.html?exercise=cx-3-box-model-16-spaced-out">Spaced out</a></li><li><a href="../../lab.html?exercise=cx-3-box-model-17-make-it-count">Box model Make it count</a></li><li><a href="../../lab.html?exercise=cx-3-box-model-18-local-library">Local library</a></li></ul></section><nav aria-label="Chapter navigation"><a href="css-properties.html">Previous chapter</a><a href="css-layout.html">Next chapter</a></nav></main></body></html>

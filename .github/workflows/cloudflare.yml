@@ -75,6 +75,8 @@ jobs:
 
       - name: Check the published course catalog matches the labs
         run: node scripts/course-catalog.mjs --check
+      - name: Check generated study pages and video index
+        run: node scripts/build-study-pages.mjs --check
       - name: Check language practice pages match the problem lists
         run: node scripts/build-interview-practice.mjs --check
 

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Security · Response · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Cybersecurity Lab</a></p><h1>Security · Response</h1><p>Run the incident: contain it, prove it, remove the cause and bring the service back.</p><section><h2>The shape of an incident</h2><p>An incident has phases and they are not optional. Preparation is the controls and the playbooks. Detection is the alert. Containment stops the spread without destroying the evidence. Eradication removes the route in. Recovery brings the service back and watches it. Lessons learned changes the preparation. Skipping a phase is how a contained incident becomes a breach that is reported.</p><pre><code>preparation  the controls, the backups, the playbooks
+detection     the alert that fires
+containment   stop the spread, keep the evidence
+eradication   remove the route in
+recovery      restore and watch
+lessons       change the preparation</code></pre></section><section><h2>Contain before you investigate</h2><p>The instinct after an alert is to look. The instinct after an alert should be to stop the bleeding first, because the investigation can take hours and the attacker is still in. Containment has to be reversible, and it has to be recorded, because the containment is itself evidence of what was happening.</p><pre><code>def contain(affected_hosts, actions):
+    steps = []
+    for host in affected_hosts:
+        steps.append({&quot;host&quot;: host, &quot;action&quot;: &quot;isolate&quot;})
+        steps.append({&quot;host&quot;: host, &quot;action&quot;: &quot;snapshot&quot;})
+    return steps
+
+# isolate first, then look</code></pre></section><section><h2>The evidence</h2><p>The evidence is the volatile part: memory holds the running process, the network holds the connections, and both are gone when the machine is rebooted or the session ends. The order of collection matters because each step changes the state. Memory first, because it holds the process; the disk second; and the logs from the network third, because they live somewhere else.</p><pre><code>avml memory.dmp            # memory first
+sha256sum disk.img disk.sha256   # then hash it
+
+# and the hash is what proves it did not change afterwards</code></pre></section><section><h2>The timeline</h2><p>One log tells you one moment. The incident is in the timeline: the first sign, the entry, the persistence, the actions and the exit, put in order and correlated across the systems. Building it from several sources is what turns a pile of alerts into a story, and the story is what tells you what to fix.</p><pre><code>def build_timeline(events):
+    return sorted(events, key=lambda e: e[&quot;timestamp&quot;])
+
+# then look for the gaps: a gap is where the attacker was quiet</code></pre></section><section><h2>Eradicate the cause</h2><p>Removing the intruder is not the same as removing the route in. The process is killed, the account is disabled, the key is revoked — and the vulnerability that let them in is still there, so they come back. The remediation closes the hole, and it is the part of the incident that is worth the most afterwards.</p><pre><code>def eradicate(root_cause, remediation):
+    return {
+        &quot;root_cause&quot;: root_cause,
+        &quot;actions&quot;: remediation,
+        &quot;verify&quot;: &quot;the same technique fails against the fixed system&quot;
+    }</code></pre></section><section><h2>Recovery and the watch</h2><p>The recovery restores the service, and the recovery is not finished when the service is back. It is finished when the system has been watched for long enough to be reasonably sure the attacker is not coming back. Coming back is common, because the persistence that was missed is usually still there, and the incident repeats a few days later in a different form.</p><pre><code>def recovery_plan(services, monitoring_days):
+    return {
+        &quot;restore&quot;: services,
+        &quot;monitor_for_days&quot;: monitoring_days,
+        &quot;watch_for&quot;: [&quot;re-authentication from new addresses&quot;, &quot;new accounts&quot;, &quot;outbound traffic&quot;]
+    }</code></pre></section><section><h2>The logging that makes the investigation possible</h2><p>An incident that cannot be investigated is an incident that cannot be closed. The logs have to be in a place the attacker cannot reach — off the machine, with a retention long enough to cover the discovery delay, which is measured in weeks more often than anyone expects. The retention is a cost, and it is cheaper than the incident it is there to answer.</p><pre><code>retentionInDays: 365
+storageClass: archive
+
+# and the logs go to the account, not to the host</code></pre></section><section><h2>The evidence the auditor wants</h2><p>An audit asks for evidence, not for assurance. &quot;We have a policy&quot; is an assurance; &quot;here is the report from the last quarter showing every privileged account reviewed and every exception closed&quot; is evidence. The distinction is the difference between a control that exists and a control that operates, and only the second one can be evidenced.</p><pre><code>def control_evidence(control, period, records):
+    return {
+        &quot;control&quot;: control,
+        &quot;period&quot;: period,
+        &quot;records&quot;: records,
+        &quot;exceptions&quot;: [r for r in records if not r[&quot;compliant&quot;]]
+    }</code></pre></section><section><h2>The findings that will not get fixed</h2><p>A vulnerability scanner reports thousands of findings and a team can fix three. The findings that get fixed are the ones that are exposed and severe; the ones that stay are the internal ones on systems nobody can reach. Sorting by exploitability rather than by raw severity is what makes the list actionable, and it is what stops the report being read once and filed.</p><pre><code>def prioritise(findings):
+    def score(f):
+        return f[&quot;severity&quot;] * (2 if f[&quot;exposed&quot;] else 1)
+    return sorted(findings, key=score, reverse=True)</code></pre></section><section><h2>The baseline</h2><p>A baseline is the list of settings that must hold on every machine. Checking it is a script, and the script is the control: it runs on every machine on a schedule and reports the ones that have drifted. The list of settings that matter is short — the accounts, the services, the logging, the firewall, the patch level, the permissions — and it should be short, because a long baseline is a baseline nobody reads.</p><pre><code>def check_baseline(settings, baseline):
+    drift = []
+    for key, expected in baseline.items():
+        if settings.get(key) != expected:
+            drift.append({&quot;setting&quot;: key, &quot;expected&quot;: expected, &quot;actual&quot;: settings.get(key)})
+    return drift</code></pre></section><section><h2>Check your understanding</h2><p>Build the timeline from the events, write the containment that isolates the affected hosts, collect the memory and hash it, write the eradication that closes the root cause, write the recovery plan with the monitoring window, set the log retention, and write the baseline check.</p></section><section><h2>Practice</h2><ul><li><a href="../../security.html?exercise=sec-46-isolate-host">Isolate the host</a></li><li><a href="../../security.html?exercise=sec-47-collect-evidence">Collect the evidence</a></li><li><a href="../../security.html?exercise=sec-48-hash-evidence">Hash the evidence</a></li><li><a href="../../security.html?exercise=sec-49-incident-timeline">Build the timeline</a></li><li><a href="../../security.html?exercise=sec-50-containment">Contain the incident</a></li><li><a href="../../security.html?exercise=sec-51-eradication">Eradicate the cause</a></li><li><a href="../../security.html?exercise=sec-52-recovery">Restore and watch</a></li><li><a href="../../security.html?exercise=sec-53-log-retention">Keep the logs long enough</a></li><li><a href="../../security.html?exercise=sec-54-compliance-evidence">Prove the control works</a></li><li><a href="../../security.html?exercise=sec-55-vulnerability-scan">Read the scan report</a></li><li><a href="../../security.html?exercise=sec-56-secure-baseline">Check the baseline</a></li></ul></section><nav aria-label="Chapter navigation"><a href="security-endpoint.html">Previous chapter</a><a href="../../exams/?track=security">Take practical exam</a></nav></main></body></html>

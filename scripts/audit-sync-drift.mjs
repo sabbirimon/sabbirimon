@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { allExercises, addImportedExercises } from '../docs/lab.js';
-import { toExercises, TRACK_CURRICULUM } from '../docs/lab-curriculum.js';
+import { toExercises, TRACK_CURRICULUM, firstSentence } from '../docs/lab-curriculum.js';
 import { scenarios } from '../docs/systems-models.js';
 import { loadEnv } from './load-env.mjs';
 
@@ -29,6 +29,7 @@ const DEFAULT_URL = 'https://zscjhwxeshnbslvqmpui.supabase.co';
 const url = (process.env.SUPABASE_URL || DEFAULT_URL).replace(/\/+$/, '');
 const key = process.env.SUPABASE_SERVICE_KEY || '';
 const remove = process.argv.includes('--delete');
+const compare = process.argv.includes('--compare');
 
 if (!key) {
   console.error('Set SUPABASE_SERVICE_KEY to the secret key of the project.');
@@ -53,7 +54,7 @@ async function rest(path, options = {}) {
 async function readAll(table, columns) {
   const rows = [];
   for (let offset = 0; ; offset += 1000) {
-    const page = await rest(table + '?select=' + columns + '&limit=1000&offset=' + offset);
+    const page = await rest(table + '?select=' + columns + '&order=id&limit=1000&offset=' + offset);
     rows.push(...page);
     if (page.length < 1000) break;
   }
@@ -95,18 +96,25 @@ const tracks = await readTracks();
 const onDisk = new Map();
 for (const track of tracks) {
   for (const exercise of exercisesFor(track)) {
-    onDisk.set(track.id + '--' + exercise.id, { track: track.id, exercise_id: exercise.id });
+    onDisk.set(track.id + '--' + exercise.id, { title: exercise.title || firstSentence(exercise.brief || '') || exercise.id, brief: exercise.brief || '', track: track.id, exercise_id: exercise.id });
   }
 }
 
 /* The exercises the database holds. */
-const inDb = await readAll('course_exercises', 'id,track,exercise_id');
+const inDb = await readAll('course_exercises', compare ? 'id,track,exercise_id,title,brief,revision' : 'id,track,exercise_id');
 const stale = inDb.filter(row => !onDisk.has(row.id));
 
 console.log('on disk: ' + onDisk.size + ', in the database: ' + inDb.length + ', leftovers: ' + stale.length);
 
+if (compare) {
+  const shared = inDb.filter(row => onDisk.has(row.id));
+  const changed = shared.filter(row => ['title','brief'].some(field => row[field] !== onDisk.get(row.id)[field]));
+  console.log('shared exercise IDs: '+shared.length+', title or brief differs: '+changed.length);
+  console.log('differing rows with revision above 1: '+changed.filter(row => row.revision > 1).length);
+}
+
 if (!stale.length) {
-  console.log('the database holds exactly what the site serves');
+  console.log('no database-only exercise IDs');
   process.exit(0);
 }
 

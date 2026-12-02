@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Networking · Containerlab · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Networking Lab</a></p><h1>Networking · Containerlab</h1><p>Build a real network out of containers, from a file, and take it apart again.</p><section><h2>A lab you can keep in git</h2><p>Containerlab builds a network lab out of containers. You describe the lab in a YAML file: which devices exist, what image each one runs, and which interface is cabled to which. Because the lab is a file, you can commit it, share it, or launch it from a pipeline with one command. There is no GUI and no click-and-drag: the file is the lab.</p><pre><code>name: ccna-lab
+topology:
+  nodes:
+    r1:
+      kind: nokia_srlinux
+      image: ghcr.io/nokia/srlinux:24.10
+    r2:
+      kind: nokia_srlinux
+      image: ghcr.io/nokia/srlinux:24.10
+  links:
+    - endpoints: [&quot;r1:e1-1&quot;, &quot;r2:e1-1&quot;]</code></pre></section><section><h2>The commands you actually need</h2><p>The binary is `containerlab`, usually shortened to `clab`. Six commands cover almost everything: deploy brings the lab up, destroy takes it down, inspect shows what is running, graph draws it, exec runs a command inside a node, and validate checks the file before you commit to it. The `-t` flag names the topology file.</p><pre><code>clab deploy -t lab.clab.yml      bring the lab up
+clab destroy -t lab.clab.yml    take it down
+clab inspect                   what is running now
+clab graph -t lab.clab.yml      draw it
+clab exec --cmd &quot;show version&quot;  run a command
+clab validate -t lab.clab.yml   check the file first</code></pre></section><section><h2>A kind says what a node pretends to be</h2><p>The `kind` key decides how a node is started, how its interfaces are named and how you reach its CLI. `nokia_srlinux` is a router, `cisco_iol` is an IOL switch or router, `arista_ceos` is an Arista switch, `linux` is a plain Linux box, and `frr` is the open source routing suite. Some kinds are switches rather than devices, and some need a licence you have to buy.</p><pre><code>kind: nokia_srlinux   a router, free image
+kind: cisco_iol        IOL, needs a Cisco download
+kind: arista_ceos      cEOS, needs a manual docker import
+kind: linux            a plain client or traffic source
+kind: frr               open source routing, free image
+kind: bridge           a Linux bridge acting as a switch</code></pre></section><section><h2>Pin the image tag</h2><p>The `image` key names the container image and the tag. Leave the tag off and you get `latest`, which moves under you: the lab you wrote last month may not deploy the same way today. Pin a version and the lab is reproducible, which is the whole point of keeping it in git.</p><pre><code>image: ghcr.io/nokia/srlinux:24.10     pinned, good
+image: ghcr.io/nokia/srlinux             latest, will move
+
+The freely pullable core of the course:
+  SR Linux, plain Linux, FRR</code></pre></section><section><h2>The same cable in two vocabularies</h2><p>A link endpoint is written `node:interface`. The interface can be given in the Linux form you see inside the container, or in the vendor form you type into the device CLI, and containerlab translates between them. On SR Linux the first data port is `e1-1` inside the container and `ethernet-1/1` in the CLI. On cEOS it is `eth1` and `Ethernet1/1`. The aliases can be mixed freely in one file.</p><pre><code>links:
+  - endpoints: [&quot;r1:ethernet-1/1&quot;, &quot;r2:e1-1&quot;]   both forms work
+
+SR Linux   e1-1        &lt;-&gt;  ethernet-1/1
+cEOS      eth1        &lt;-&gt;  Ethernet1/1
+cRPD      eth1        &lt;-&gt;  no alias
+Juniper   eth1        &lt;-&gt;  ge-0/0/0</code></pre></section><section><h2>The management network is not the data plane</h2><p>Every node gets an address on a management network so you can reach its CLI. It is separate from the cables in `links`, and traffic between nodes must never be sent over it. The default management network is `clab` on 172.20.20.0/24, with `eth0` inside every container reserved for it, so data interfaces start at `eth1`.</p><pre><code>mgmt:
+  network: clab
+  ipv4-subnet: 172.20.20.0/24
+  ipv6-subnet: 3fff:172:20:20::/64
+
+eth0  = management, always
+eth1  = first data interface</code></pre></section><section><h2>Give a link its addresses</h2><p>A link can carry addresses for both ends. The brief form takes two lists, and the addresses line up positionally with the endpoints. The extended form attaches each address to its endpoint by name, which is clearer once a link has more than one property on it.</p><pre><code>links:
+  - endpoints: [&quot;r1:e1-1&quot;, &quot;r2:e1-1&quot;]
+    ipv4: [&quot;192.0.2.1/24&quot;, &quot;192.0.2.2/24&quot;]
+    ipv6: [&quot;2001:db8::1/64&quot;, &quot;2001:db8::2/64&quot;]</code></pre></section><section><h2>Set a property once for everybody</h2><p>Writing the same image on every node gets old. The `defaults`, `groups` and `kinds` blocks let you set it once. The precedence runs from most specific to least: a property on the node beats the group it belongs to, which beats the kind, which beats the defaults.</p><pre><code>topology:
+  defaults:
+    kind: nokia_srlinux
+    image: ghcr.io/nokia/srlinux:24.10
+  groups:
+    clients:
+      kind: linux
+      image: alpine:latest
+
+precedence:  node -&gt; group -&gt; kind -&gt; defaults</code></pre></section><section><h2>Other kinds of link</h2><p>Most links are a veth pair, which is the default when you leave `type` off. A `mgmt-net` link attaches an interface to the management bridge. A `host` link reaches an interface on the machine running containerlab. A `vxlan` link spans two sites over a tunnel, and `macvlan` gives a container its own address on the physical network.</p><pre><code>type: veth        the default, a cable between two nodes
+type: mgmt-net    attach to the management network
+type: host        attach to a host interface
+type: macvlan    give the container its own LAN address
+type: vxlan      tunnel to a remote site</code></pre></section><section><h2>There is no topology kind</h2><p>Containerlab has no list of named topologies. A point-to-point link, a ring, a mesh and a hub-and-spoke are all built the same way: with links. One link entry is a point-to-point cable, a ring is a set of links where the last closes the loop, and a mesh is one link per peer pair. The `generate` command builds a CLOS fabric from a node count.</p><pre><code>point-to-point   1 link
+star             N links, all to the hub
+ring             N links, last one closes it
+full mesh        N x (N-1) / 2 links
+
+clab generate --name clos --nodes 8,4,2</code></pre></section><section><h2>Look at the lab</h2><p>Three commands tell you what is really there. `inspect` lists the labs and their nodes, `inspect interfaces` lists every interface with its alias, MAC, MTU and state, and `inspect -f json` gives the same thing to a script. The interface list is how you find out what the device actually calls its ports, rather than guessing.</p><pre><code>clab inspect --all              every lab on the host
+clab inspect interfaces          every port of every node
+clab inspect -f json              the same, for a script
+clab capture --list               what can be captured</code></pre></section><section><h2>Reach inside a node</h2><p>The nodes are containers, so you can get a shell on them. `exec` runs a command inside the nodes of a lab, and `--label` picks out which one. From there you configure the routers exactly as you would on real hardware, and the whole thing is scriptable.</p><pre><code>clab exec --cmd &quot;ip -4 a show&quot;
+clab exec --label clab-node-name=r1 --cmd &quot;show version&quot;
+
+ssh admin@clab-ccna-lab-r1</code></pre></section><section><h2>Record the traffic</h2><p>Because the lab is real containers on real veth pairs, a packet capture is genuine. `capture` writes a pcap file from a named interface, and it can read both ends of the same wire, which is exactly what you need to see the source MAC change. Piping into tshark means you never touch the disk.</p><pre><code>clab capture -t lab.clab.yml \
+  --target r1:e1-1 --target r2:e1-1 \
+  --duration 30s -w lab.pcapng
+
+clab capture --name ccna-lab --target r1:e1-1 -w - | tshark -r -</code></pre></section><section><h2>Make the wire worse on purpose</h2><p>A perfect link teaches you little. The netem tool applies delay, jitter, loss, rate limits and corruption to an interface, so you can watch what a bad link does to a protocol. This is how you learn to tell a latency problem from a loss problem from a bandwidth problem.</p><pre><code>clab tools netem set -n r1 -t lab.clab.yml \
+  -i eth1 --delay 50ms --jitter 10ms --loss 5
+
+clab tools netem show</code></pre></section><section><h2>Tear it down cleanly</h2><p>A lab left running holds containers, networks and addresses. `destroy` takes the nodes down, and `--cleanup` also removes the lab directory with its saved configurations. `stop` pauses the nodes but keeps the links, so you can start them again without rebuilding the lab.</p><pre><code>clab destroy -t lab.clab.yml
+clab destroy -t lab.clab.yml --cleanup   also removes the directory
+clab stop -t lab.clab.yml --node r1     pause one node
+clab save --copy ./configs               keep the settings first</code></pre></section><section><h2>Keep the configuration</h2><p>The commands you type at a node live only in that container. `save` writes the running configuration into the lab directory, and `--copy` puts it somewhere else as well. This is how you keep a working router setup alongside the file that built the lab.</p><pre><code>clab save --name ccna-lab
+clab save -t lab.clab.yml --copy ./saved-configs</code></pre></section><section><h2>Check your understanding</h2><p>Write a topology file with two routers and a link, say which `kind` each node uses and how the interface names map between the container and the CLI, and describe the commands that validate, deploy, inspect and destroy a lab.</p></section><section><h2>Practice</h2><ul><li><a href="../../networking.html?exercise=ccna-containerlab-01-what-it-is">CCNA: Containerlab — What it is</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-02-the-clab-alias">CCNA: Containerlab — the short name for the binary</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-03-topology-file-name">CCNA: Containerlab — the file that describes the lab</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-04-nodes-and-links">CCNA: Containerlab — the devices and the cables</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-05-node-kind-srlinux">CCNA: Containerlab — The kind of a node</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-06-other-kinds">CCNA: Containerlab — The other kinds of node</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-07-pin-the-image-tag">CCNA: Containerlab — hold the container at one version</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-08-link-types">CCNA: Containerlab — Link types</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-09-addresses-on-a-wire">CCNA: Containerlab — Addresses on a wire</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-10-inheritance">CCNA: Containerlab — Inheritance</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-11-management-network">CCNA: Containerlab — Management network</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-12-check-the-file">CCNA: Containerlab — Check the file</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-13-bring-the-lab-up">CCNA: Containerlab — Bring the lab up</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-14-take-the-lab-apart">CCNA: Containerlab — Take the lab apart</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-15-clear-the-directory">CCNA: Containerlab — Clear the directory</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-16-look-at-the-lab">CCNA: Containerlab — Look at the labs</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-17-draw-the-lab">CCNA: Containerlab — Draw the clab</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-18-run-a-command-inside">CCNA: Containerlab — Run a command inside</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-19-record-and-keep">CCNA: Containerlab — Record and keep</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-20-lifecycle">CCNA: Containerlab — Lifecycle</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-21-generate-a-fabric">CCNA: Containerlab — Generate a fabric</a></li><li><a href="../../networking.html?exercise=ccna-containerlab-22-slow-the-link-down">CCNA: Containerlab — Make the wire worse on purpose</a></li></ul></section><nav aria-label="Chapter navigation"><a href="networking-packet-tracer-and-wireshark.html">Previous chapter</a><a href="networking-aws-vpc.html">Next chapter</a></nav></main></body></html>

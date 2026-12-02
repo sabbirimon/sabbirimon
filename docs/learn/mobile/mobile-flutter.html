@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mobile · Flutter · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Mobile Lab</a></p><h1>Mobile · Flutter</h1><p>Build a Flutter screen out of widgets and make it rebuild when state changes.</p><section><h2>A widget describes a piece of the screen</h2><p>Everything in Flutter is a widget, and a widget is an immutable description of a piece of the screen. A stateless widget is a class with a `build` method and no state of its own. It is rebuilt whenever its parent rebuilds, and it holds nothing that survives.</p><pre><code>class Greeting extends StatelessWidget {
+  const Greeting({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Text(&quot;Hello&quot;);
+  }
+}</code></pre></section><section><h2>Column, Row and Stack</h2><p>A column puts its children in a vertical line, a row in a horizontal one, and a stack puts them on top of each other. A column takes all the height it is given unless it is inside something that constrains it, and the two ways to say &quot;take what you need&quot; are `mainAxisSize` and `mainAxisAlignment`.</p><pre><code>Column(
+  mainAxisAlignment: MainAxisAlignment.center,
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    const Text(&quot;Title&quot;, style: TextStyle(fontSize: 24)),
+    const SizedBox(height: 8),
+    const Text(&quot;Body&quot;),
+  ],
+)</code></pre></section><section><h2>State that survives a rebuild</h2><p>A stateful widget holds a value that survives the rebuilds. The value lives in the `State` object and is changed with `setState`, which tells the framework that this widget has to be rebuilt. The rule is that a stateful widget is a pair: the widget is the description and the state is the memory.</p><pre><code>class Counter extends StatefulWidget {
+  const Counter({super.key});
+  @override
+  State&lt;Counter&gt; createState() =&gt; _CounterState();
+}
+
+class _CounterState extends State&lt;Counter&gt; {
+  int count = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(&quot;\(count)&quot;);
+  }
+}</code></pre></section><section><h2>Lists build only what is on screen</h2><p>A `ListView.builder` builds the rows as they scroll into view, so a list of a million items costs about as much as a list of ten. A plain `ListView` with children builds all of them at once, which is fine for a short list and wrong for a long one.</p><pre><code>ListView.builder(
+  itemCount: notes.length,
+  itemBuilder: (context, index) {
+    final note = notes[index];
+    return ListTile(
+      title: Text(note.title),
+      onTap: () =&gt; open(note),
+    );
+  },
+)</code></pre></section><section><h2>Reading the state from the tree</h2><p>Flutter keeps its state in a tree above the screen, and a widget reads it with `Provider`, `Bloc` or a plain `InheritedWidget`. The value is read with `context.watch` or `context.select`, and a change rebuilds only what reads it.</p><pre><code>final count = context.watch&lt;CounterModel&gt;().count;
+final name = context.select&lt;NoteModel, String&gt;((m) =&gt; m.title);
+
+// Change it from anywhere that has the model
+context.read&lt;CounterModel&gt;().increment();</code></pre></section><section><h2>The navigation routes</h2><p>Flutter has two navigation libraries in common use. The older Navigator pushes a `Route` onto a stack of pages, and the newer go_router works with named paths. Either way the route is declared once and the screen is built when it is opened.</p><pre><code>// The Navigator
+Navigator.push(
+  context,
+  MaterialPageRoute(builder: (context) =&gt; const DetailScreen()),
+);
+
+// go_router
+GoRouter(
+  routes: [
+    GoRoute(path: &quot;/&quot;, builder: (c, s) =&gt; const HomeScreen()),
+    GoRoute(path: &quot;/detail/:id&quot;, builder: (c, s) =&gt; DetailScreen(id: s.pathParameters[&quot;id&quot;]!)),
+  ],
+)</code></pre></section><section><h2>Async work and the future builder</h2><p>A build method may not wait, so anything slow is started and the result arrives later. The older way is a `FutureBuilder`, which takes the future and rebuilds when it finishes. The newer way is a `FutureProvider`, which does the same thing through the state tree.</p><pre><code>FutureBuilder&lt;List&lt;Note&gt;&gt;(
+  future: repository.fetch(),
+  builder: (context, snapshot) {
+    if (snapshot.connectionState == ConnectionState.waiting) {
+      return const CircularProgressIndicator();
+    }
+    if (snapshot.hasError) {
+      return Text(&quot;Error: ${snapshot.error}&quot;);
+    }
+    return ListView(children: snapshot.data!.map((n) =&gt; Text(n.title)).toList());
+  },
+)</code></pre></section><section><h2>Check your understanding</h2><p>Write a Flutter screen with a column and a list, and hold a counter in state that survives a rebuild.</p></section><section><h2>Practice</h2><ul><li><a href="../../mobile.html?exercise=mobile-29-flutter-stateless-widget">Make the first screen</a></li><li><a href="../../mobile.html?exercise=mobile-30-flutter-appbar-and-text">Give the screen a bar and some words</a></li><li><a href="../../mobile.html?exercise=mobile-31-flutter-column-layout">Stack widgets one under the other</a></li><li><a href="../../mobile.html?exercise=mobile-32-flutter-stateful-widget">Keep a value that can change</a></li><li><a href="../../mobile.html?exercise=mobile-33-flutter-setstate">Redraw the screen after a change</a></li><li><a href="../../mobile.html?exercise=mobile-34-flutter-button-action">React to a tap</a></li></ul></section><nav aria-label="Chapter navigation"><a href="mobile-android-architecture.html">Previous chapter</a><a href="mobile-flutter-in-depth.html">Next chapter</a></nav></main></body></html>

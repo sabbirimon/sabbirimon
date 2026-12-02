@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TypeScript · Generics · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">TypeScript Lab</a></p><h1>TypeScript · Generics</h1><p>Write a type that stays generic until the moment it is used.</p><section><h2>A generic is a type parameter</h2><p>A generic is a placeholder for a type. `function first&lt;T&gt;(items: T[]): T` promises to return the same type it was given, whatever that type turns out to be at the call site. Without the generic you would have to write `any[]` and lose the type, or write a separate function for every type.</p><pre><code>function first&lt;T&gt;(items: T[]): T {
+  return items[0];
+}
+
+const n = first([1, 2, 3]);        // number
+const s = first([&quot;a&quot;, &quot;b&quot;]);      // string</code></pre></section><section><h2>Generic functions and inference</h2><p>The compiler infers the type argument from the arguments, so you rarely write it out. When the inference is wrong you can name it explicitly, either at the call with `first&lt;string&gt;(...)` or in the declaration with a default. A default type argument is also a way to make the type optional.</p><pre><code>function pick&lt;T, K extends keyof T&gt;(obj: T, key: K): T[K] {
+  return obj[key];
+}
+
+const title = pick({ id: 1, title: &quot;Go&quot; }, &quot;title&quot;);   // string
+
+function log&lt;T = string&gt;(msg: T) { /* ... */ }</code></pre></section><section><h2>Constraints with extends</h2><p>A constraint says what the type parameter must satisfy. `extends keyof T` lets a second parameter be only the keys of the first, which is what makes a safe property lookup possible. `extends string | number` restricts a parameter to a small set of types while still letting the compiler narrow it.</p><pre><code>function longest&lt;T extends { length: number }&gt;(a: T, b: T): T {
+  return a.length &gt;= b.length ? a : b;
+}
+
+function pluck&lt;T, K extends keyof T&gt;(row: T, keys: K[]): Pick&lt;T, K&gt; {
+  return Object.fromEntries(keys.map(k =&gt; [k, row[k]])) as Pick&lt;T, K&gt;;
+}</code></pre></section><section><h2>Generic interfaces and type aliases</h2><p>A generic interface describes a container whose element type is decided by the user. `Box&lt;T&gt;` could hold a string or a number, and the type argument tells you which at the point of use. This is the pattern behind arrays, promises and maps in the standard library.</p><pre><code>interface Box&lt;T&gt; {
+  value: T;
+  map&lt;U&gt;(fn: (item: T) =&gt; U): Box&lt;U&gt;;
+}
+
+type Page&lt;T&gt; = {
+  items: T[];
+  total: number;
+  next?: string;
+};</code></pre></section><section><h2>Generic functions with the shape of the array</h2><p>The built-in array methods are generic, which is why `map` knows the type it returns. Writing your own generic version of `map` teaches you what the signature is doing: `U` is the output type, `T` is the input type and the callback maps one to the other.</p><pre><code>function mapAll&lt;T, U&gt;(items: T[], fn: (item: T, index: number) =&gt; U): U[] {
+  const out: U[] = [];
+  items.forEach((item, i) =&gt; out.push(fn(item, i)));
+  return out;
+}
+
+const lengths = mapAll([&quot;a&quot;, &quot;bb&quot;], s =&gt; s.length);   // number[]</code></pre></section><section><h2>When to stop being generic</h2><p>Generics are for code that behaves the same way for many types. If your function takes one specific type and never varies, write that type. If you find yourself writing a generic with four type parameters and a conditional type in the signature, a plain `unknown` with a guard will usually be clearer.</p><pre><code>// generic: many types, one behaviour
+function pluck&lt;T, K extends keyof T&gt;(row: T, keys: K[]) { /* ... */ }
+
+// not generic: one type, no variation
+function formatUser(user: User): string { /* ... */ }
+
+// not generic: unknown types, checked by hand
+function handle(raw: unknown) { /* ... */ }</code></pre></section><section><h2>Check your understanding</h2><p>Write a generic function with a constraint, say what the constraint buys you, and explain when a generic is the wrong answer.</p></section><section><h2>Practice</h2><ul><li><a href="../../typescript.html?exercise=ts-11-generic-function">Generic function</a></li><li><a href="../../typescript.html?exercise=ts-12-generic-constraint">Constrain a type parameter</a></li></ul></section><nav aria-label="Chapter navigation"><a href="typescript-types.html">Previous chapter</a><a href="typescript-functions.html">Next chapter</a></nav></main></body></html>

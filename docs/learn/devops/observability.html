@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Observability · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Observability</h1><p>See what the running system is doing, from outside it.</p><section><h2>The three signals</h2><p>Metrics are numbers over time, logs are events with detail, and traces are the journey of one request through the services. You need all three: a metric says something is wrong, a log says why, and a trace says where.</p><pre><code>metrics   what is the rate, the error rate, the latency
+logs      what happened, in detail
+traces    one request, hop by hop</code></pre></section><section><h2>Metrics</h2><p>A metric is a number with labels on it. The four to start with are the request rate, the error rate and the latency distribution, plus whatever resource is closest to its limit.</p><pre><code>rate   http_requests_total{job=&quot;notes&quot;}[5m]
+errors rate(http_requests_total{status=~&quot;5..&quot;}[5m])
+latency histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))</code></pre></section><section><h2>Logs</h2><p>A log line should carry the things you will want to search on: a timestamp, a level, a service name and a request identifier. Structured logs, in JSON, are searchable in a way free text is not.</p><pre><code>{
+  &quot;timestamp&quot;: &quot;2026-11-28T09:14:22Z&quot;,
+  &quot;level&quot;: &quot;error&quot;,
+  &quot;service&quot;: &quot;notes&quot;,
+  &quot;request_id&quot;: &quot;r-8f21&quot;,
+  &quot;message&quot;: &quot;database connection refused&quot;
+}</code></pre></section><section><h2>Traces</h2><p>A trace is one request followed through every service it touches. The spans nest, and the slowest span is usually the one worth looking at. The identifier travels with the request, which is what joins the three signals together.</p><pre><code>trace_id  r-8f21
+  span gateway     4ms
+  span notes-api  182ms
+    span db-query 176ms
+
+# the trace id is also written into every log line</code></pre></section><section><h2>Black box and white box</h2><p>A black box metric comes from the outside: the request rate and the latency as a client sees them. A white box metric comes from inside: how many connections are open, how much of the heap is used. You need the black box to know it is broken and the white box to know why.</p><pre><code>black box  request rate, error rate, latency
+white box  connections, threads, heap, queue depth
+
+the first says broken; the second says why</code></pre></section><section><h2>The golden signals</h2><p>Four numbers cover most services: latency, traffic, errors and saturation. They are the ones to put on the dashboard, because a change in any of them is a change in how the service behaves for a user.</p><pre><code>latency      how long
+traffic      how much
+errors       how much is failing
+saturation   how close to the limit</code></pre></section><section><h2>Latency is a distribution</h2><p>The average hides the problem. A service with a 50 ms average and a 5-second tail is broken for the people in the tail, and the average will not tell you. The percentiles are what you want, and p99 is usually the one that matches the complaint.</p><pre><code>p50  the typical request
+p95  the slow one in twenty
+p99  the slow one in a hundred
+
+the complaint is about p99</code></pre></section><section><h2>Cardinality</h2><p>Every unique combination of label values is a separate time series, so a label with a value per user creates a series per user and Prometheus runs out of memory. The rule is that a label holds a bounded set of values, and a user id belongs in a log line rather than in a metric label.</p><pre><code>good:  http_requests_total{service=&quot;notes&quot;,status=&quot;200&quot;}
+bad:   http_requests_total{user_id=&quot;a8f21&quot;}
+
+bad creates one series per user</code></pre></section><section><h2>What to log</h2><p>A log line should answer what happened, where, and how to find the request that caused it. The format is JSON so that the fields are searchable, and the level is one of a small set so that the query is predictable.</p><pre><code>{&quot;ts&quot;:&quot;2026-11-28T09:14:22Z&quot;,&quot;level&quot;:&quot;error&quot;,&quot;service&quot;:&quot;notes&quot;,
+ &quot;request_id&quot;:&quot;r-8f21&quot;,&quot;user&quot;:&quot;a8f21&quot;,&quot;msg&quot;:&quot;db connection refused&quot;,
+ &quot;error&quot;:&quot;ECONNREFUSED&quot;}</code></pre></section><section><h2>Log levels</h2><p>The levels are a filter. An error is something somebody must look at, a warning is something that will be an error later, and info is the narration of what normally happens. The common failure is logging everything at error, which makes the error filter useless.</p><pre><code>error    somebody must act
+warn     it will become an error
+info     the normal narration
+debug    the detail, off in production</code></pre></section><section><h2>Structured logging</h2><p>The logger takes named fields rather than a formatted string. The result is JSON, and the fields are queryable: `level=&quot;error&quot; AND service=&quot;notes&quot;` finds exactly the lines you want without reading every line.</p><pre><code>logger.info(&quot;order created&quot;, {order_id: id, total: total})
+
+# vs
+logger.info(`order created ${id}`)   # not searchable</code></pre></section><section><h2>The correlation identifier</h2><p>One identifier is generated at the edge and carried through every service, every log line and every span. It is what turns &quot;something failed&quot; into &quot;here are the eleven log lines and the trace for one request&quot;.</p><pre><code>const requestId = req.headers[&quot;x-request-id&quot;] ?? crypto.randomUUID();
+res.setHeader(&quot;x-request-id&quot;, requestId);
+
+logger.info(&quot;handling&quot;, {request_id: requestId});</code></pre></section><section><h2>Where the metrics live</h2><p>Prometheus is a pull system: it asks each target for its metrics. The alternative is push, where the application sends them to a collector. Pull is simpler to reason about and it means an application that is down is visibly down rather than silently silent.</p><pre><code>pull:  prometheus scrapes http://notes:8080/metrics
+push:  the application pushes to a collector
+
+prometheus is a pull system</code></pre></section><section><h2>The scrape and the target</h2><p>A scrape configuration names the job and the targets and how often to scrape. The job name is a label on every metric from that job, which is what lets one query filter across services.</p><pre><code>scrape_configs:
+  - job_name: notes
+    metrics_path: /metrics
+    scrape_interval: 15s
+    static_configs:
+      - targets: [&quot;notes-1:8080&quot;, &quot;notes-2:8080&quot;]
+        labels:
+          env: prod</code></pre></section><section><h2>Service discovery</h2><p>Prometheus has to know the targets. Static lists work for a fixed set of machines; service discovery finds them from Kubernetes, Consul or the cloud, which is what keeps the list right when the machines change.</p><pre><code>kubernetes_sd_configs:
+  - role: pod
+    namespaces:
+      names: [notes]
+
+# the pod annotations say what to scrape</code></pre></section><section><h2>Alerting</h2><p>An alert is a rule that fires when a query crosses a threshold, and the `for` clause is what stops it firing on a blip. The important part is that an alert says what a human should do, not just that a number is high.</p><pre><code>alert: NotesErrorRateHigh
+  expr: sum(rate(http_requests_total{status=~&quot;5..&quot;}[5m])) &gt; 1
+  for: 10m
+  labels: {severity: page}
+  annotations:
+    summary: &quot;The notes service is failing&quot;
+    runbook: &quot;https://runbooks.example/notes-error-rate&quot;</code></pre></section><section><h2>Alert fatigue</h2><p>An alert that is always on is an alert nobody reads. The cure is to make each alert actionable, to route the severe ones to a page and the rest to a ticket, and to delete the ones nobody has ever acted on.</p><pre><code>page    a human is needed now
+ticket  it can wait until morning
+delete  nobody has ever done anything about it</code></pre></section><section><h2>The dashboard</h2><p>A dashboard answers a question. The top row is the service from the outside — rate, errors, latency — and the rows below are the parts. It should be readable at a glance, because the person looking at it is usually doing something else at the same time.</p><pre><code>row 1  request rate, error rate, p95 latency
+row 2  cpu, memory, network
+row 3  dependency latency, queue depth
+
+the top row is what to look at first</code></pre></section><section><h2>What to instrument in a service</h2><p>The request count, the error count and the duration, plus the resources that are closest to their limit. Everything else is a candidate for later, and the test is whether you would ever look at it while something is on fire.</p><pre><code>http_requests_total{path,method,status}
+http_request_duration_seconds{path,method}
+process_resident_memory_bytes
+http_requests_in_flight</code></pre></section><section><h2>Check your understanding</h2><p>Name the three signals, write a query for the error rate and say what joins a log line to a trace.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=observability-007-grafana-labs">Observability and monitoring (part 5)</a></li><li><a href="../../devops.html?exercise=observability-008-getting-started-with-grafana-and-your-fi">Getting started with Grafana and your first</a></li><li><a href="../../devops.html?exercise=observability-009-exploring-panel-types-with-testdata">Exploring panel types with testdata</a></li><li><a href="../../devops.html?exercise=observability-010-panel-configuration-deep-dive">Panel configuration deep dive</a></li><li><a href="../../devops.html?exercise=observability-011-dynamic-dashboards-variables-transformat">Dynamic dashboards variables transformations</a></li><li><a href="../../devops.html?exercise=observability-012-grafana-alerting-rules-contact-points-an">Grafana alerting rules contact points and</a></li><li><a href="../../devops.html?exercise=observability-013-grafana-mcp-server-for-claude-code">Grafana mcp server for claude code</a></li><li><a href="../../devops.html?exercise=observability-014-advanced-grafana-observability-with-clau">Advanced Grafana observability with claude</a></li><li><a href="../../devops.html?exercise=observability-015-slo-engineering-with-claude-code-mcp">Slo engineering with claude code mcp</a></li><li><a href="../../devops.html?exercise=observability-022-intro-to-opentelemetry">Observability and monitoring (part 6)</a></li><li><a href="../../devops.html?exercise=observability-023-provisioning-the-grafana-dashboard-using">Provisioning the Grafana dashboard using</a></li><li><a href="../../devops.html?exercise=observability-024-context-propagation-in-microservices">Context propagation in microservices</a></li><li><a href="../../devops.html?exercise=observability-025-opentelemetry-logging-and-tracing">Opentelemetry logging and tracing</a></li><li><a href="../../devops.html?exercise=observability-026-opentelemetry-metrics">Observability and monitoring (part 7)</a></li></ul></section><nav aria-label="Chapter navigation"><a href="custom-kubernetes.html">Previous chapter</a><a href="observability-distributed-log-collecting.html">Next chapter</a></nav></main></body></html>

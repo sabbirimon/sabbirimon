@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linux · Staying safe · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Linux Lab</a></p><h1>Linux · Staying safe</h1><p>Work on a server without losing data or leaving a door open.</p><section><h2>The keys and the lock</h2><p>A key pair is the way in. The private key stays on your machine and never leaves it; the public key goes into the `authorized_keys` file on the server. The server keeps the public key, so a stolen server file gives nothing away. Password login is turned off once the keys work.</p><pre><code>ssh-keygen -t ed25519 -C &quot;sara@laptop&quot;
+ssh-copy-id sara@server
+ssh sara@server
+
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/authorized_keys
+chmod 700 ~/.ssh/id_ed25519
+
+In authorized_keys one key per line.</code></pre></section><section><h2>Hardening the ssh daemon</h2><p>The sshd configuration lives in `/etc/ssh/sshd_config`. The settings that matter most are the ones that stop a password being guessed a thousand times a minute. After any change, test the file with `sshd -t` before reloading, because a broken config locks you out.</p><pre><code>sudo nano /etc/ssh/sshd_config
+
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+Port 22
+
+sudo sshd -t              test the config first
+sudo systemctl reload ssh</code></pre></section><section><h2>The firewall and the ports</h2><p>Only the ports that have to be open should be open, and the firewall should refuse everything else by default. The ssh port must stay open or you lock yourself out, so allow it before you enable the firewall and before you turn off the passwords.</p><pre><code>sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow OpenSSH
+sudo ufw allow 80/tcp
+sudo ufw enable
+sudo ufw status verbose
+
+Allow ssh BEFORE enabling, or you lose the session.</code></pre></section><section><h2>The updates and the unattended ones</h2><p>Security updates come out every day and a machine that has not been updated is a machine waiting to be found. `unattended-upgrades` installs the security ones by itself. The automatic reboot is worth thinking about carefully, because a service that comes back after a reboot may not be the one you expect.</p><pre><code>sudo apt update &amp;&amp; sudo apt upgrade
+
+sudo apt install unattended-upgrades
+sudo dpkg-reconfigure -plow unattended-upgrades
+
+cat /etc/apt/apt.conf.d/20auto-upgrades
+
+Unattended-Upgrade::Automatic-Reboot &quot;true&quot;;</code></pre></section><section><h2>Logs and the audit trail</h2><p>The journal records what the system and its services did, and the auth log records who logged in. When something has happened that you did not do, these are the first places to look. The journal is not stored forever, so a machine that matters should ship its logs somewhere else.</p><pre><code>journalctl -u ssh --since yesterday
+journalctl _UID=0               what root did
+last                      the login history
+lastb                     the failed logins
+auth.log                  the authentication log
+
+journalctl --vacuum-time=30d   keep 30 days</code></pre></section><section><h2>Backups that have been tried</h2><p>A backup that has never been restored is a hope, not a backup. The three numbers that matter are the three copies: the live copy, the local copy and the copy somewhere else. `rsync` copies trees well, `tar` makes an archive, and the restore is the part you must practise.</p><pre><code>rsync -avz --delete /home/sara/ /backup/sara/
+tar -czf backup-$(date +%F).tar.gz /home/sara
+
+# Then prove it works:
+tar -tzf backup-2026-01-12.tar.gz | head
+
+3-2-1: three copies, two media, one off-site.</code></pre></section><section><h2>Least privilege, in practice</h2><p>Run as the least privileged account that does the job. A service that only serves static files does not need to be root. A script that reads a file does not need to write anywhere. Every privilege given away is a privilege an attacker inherits, and root makes that inheritance total.</p><pre><code>Run the service as its own user:
+systemctl edit nginx
+
+[Service]
+User=www-data
+Group=www-data
+
+Give the script only what it needs:
+chmod 750 deploy.sh
+chown deploy:deploy deploy.sh
+
+Do not run the whole thing as root to save time.</code></pre></section><section><h2>Check your understanding</h2><p>Set up a key pair, check the ssh config with `sshd -t`, allow only the ports that are needed in the firewall, and confirm that the updates are set to install themselves.</p></section><section><h2>Practice</h2><ul><li><a href="../../linux.html?exercise=ssh-001-introduction-to-secure-shell-ssh">Introduction to secure Shell SSH</a></li><li><a href="../../linux.html?exercise=ssh-002-ssh-authentication-methods">SSH authentication methods</a></li><li><a href="../../linux.html?exercise=ssh-003-linux-user-creation-ssh-authentication-o">Linux user creation SSH authentication o</a></li><li><a href="../../linux.html?exercise=ssh-004-secure-server-communication-and-file-man">Secure server communication and file management</a></li><li><a href="../../linux.html?exercise=sshtunnel-001-local-port-forwarding-using-ssh-tunnel-i">Local port forwarding using SSH tunneling i</a></li><li><a href="../../linux.html?exercise=sshtunnel-002-local-port-forwarding-with-bastion-host">Local port forwarding with bastion host</a></li><li><a href="../../linux.html?exercise=sshtunnel-003-remote-port-forwarding-using-ssh-tunnel-">Remote port forwarding using SSH tunnel</a></li><li><a href="../../linux.html?exercise=sshtunnel-004-ssh-dynamic-port-forwarding-socks-proxy-">SSH dynamic port forwarding socks proxy</a></li><li><a href="../../linux.html?exercise=linux-77-ssh-keygen">Make a key pair</a></li><li><a href="../../linux.html?exercise=linux-78-ssh-copy-id">Put the public key on the server</a></li><li><a href="../../linux.html?exercise=linux-79-sshd-config">Sshd configured</a></li><li><a href="../../linux.html?exercise=linux-80-sshd-test">Sshd test</a></li><li><a href="../../linux.html?exercise=linux-81-disable-passwords">Turn off password login</a></li><li><a href="../../linux.html?exercise=linux-82-unattended-upgrades">Let the updates install themselves</a></li><li><a href="../../linux.html?exercise=linux-83-backup-with-rsync">Back a tree up</a></li><li><a href="../../linux.html?exercise=linux-84-verify-backup">Verify backup</a></li><li><a href="../../linux.html?exercise=linux-85-journal-auth">Read the login history</a></li><li><a href="../../linux.html?exercise=linux-86-failed-logins">Failed logins</a></li></ul></section><nav aria-label="Chapter navigation"><a href="linux-storage.html">Previous chapter</a><a href="linux-the-shell-in-earnest.html">Next chapter</a></nav></main></body></html>

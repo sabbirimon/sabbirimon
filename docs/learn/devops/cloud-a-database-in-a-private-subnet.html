@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cloud · A database in a private subnet · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Cloud · A database in a private subnet</h1><p>Run a database where nothing outside the private subnet can reach it, and keep it running.</p><section><h2>Where it goes and who may talk to it</h2><p>The database runs in the private subnet. Its security group allows the database port only from the security group of the application that uses it, and nothing from the internet. That single rule is the difference between a database and a database that is on the internet, and it is the rule that is missing when a database gets compromised.</p><pre><code>db sg:  3306 from sg-app    (the application)
+      3306 from 0.0.0.0/0  never
+
+the database has no public address either</code></pre></section><section><h2>The compose file describes the database</h2><p>A compose file is a description of a service: which image, which port, which volume, which environment. It is not a process manager and it does not survive a reboot on its own — but it describes the database well enough that the same description can be handed to systemd.</p><pre><code>services:
+  db:
+    image: mysql:8.4
+    ports:
+      - &quot;3306:3306&quot;
+    volumes:
+      - dbdata:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: app
+volumes:
+  dbdata:</code></pre></section><section><h2>The environment is not the place for a secret</h2><p>The compose file reads the password from the environment, so the password is not written into the file. In production that environment comes from a secret store, and the file on disk holds a reference rather than the value. A password that sits in a compose file on disk is a password that ends up in a git history.</p><pre><code>DB_PASSWORD=$(cat /etc/imon/db.env)
+export DB_PASSWORD
+
+docker compose up -d
+
+# the file holds a reference, not the value</code></pre></section><section><h2>The check that proves it worked</h2><p>The test is not &quot;did the container start&quot; but &quot;can anything from outside reach it&quot;. Connecting from the bastion should fail, and connecting from the application should succeed. If the port is reachable from the internet, the security group is wrong, and no amount of container configuration will fix it.</p><pre><code># from the bastion: should fail
+nc -zv 10.0.2.50 3306
+
+# from the application host: should succeed
+mysql -h 10.0.2.50 -u app -p</code></pre></section><section><h2>Check your understanding</h2><p>Run a database in the private subnet with Docker Compose, write the security group rule that protects it, and say how you prove it is not reachable from the internet.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=awsnet-005-run-mysql-in-a-private-subnet">Run MySQL in a private subnet with Docker Compose</a></li></ul></section><nav aria-label="Chapter navigation"><a href="cloud-reaching-a-private-instance.html">Previous chapter</a><a href="cloud-a-three-tier-network.html">Next chapter</a></nav></main></body></html>

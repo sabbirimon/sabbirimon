@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Django · Middleware · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Django Lab</a></p><h1>Django · Middleware</h1><p>Run your own code around every request, and understand the ones already there.</p><section><h2>What a middleware is</h2><p>A middleware is a callable that gets the request before the view and the response after it. It can change the request, change the response, or refuse the request entirely. The list in `MIDDLEWARE` is the order they run in, and the order is the order of the requests as well.</p><pre><code># settings.py
+MIDDLEWARE = [
+    &quot;django.middleware.security.SecurityMiddleware&quot;,
+    &quot;django.contrib.sessions.middleware.SessionMiddleware&quot;,
+    &quot;django.middleware.common.CommonMiddleware&quot;,
+    &quot;django.middleware.csrf.CsrfViewMiddleware&quot;,
+    &quot;django.contrib.auth.middleware.AuthenticationMiddleware&quot;,
+    &quot;django.contrib.messages.middleware.MessageMiddleware&quot;,
+    &quot;django.middleware.clickjacking.XFrameOptionsMiddleware&quot;,
+]</code></pre></section><section><h2>The new-style middleware</h2><p>The modern form is a class with an `__init__` that takes the next handler and a `__call__` that does the work. The class form lets the middleware be configured with settings, which the old function form could not.</p><pre><code>class TimingMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        start = time.monotonic()
+        response = self.get_response(request)
+        duration = time.monotonic() - start
+        response[&quot;X-Response-Time&quot;] = f&quot;{duration:.3f}s&quot;
+        return response</code></pre></section><section><h2>The order matters</h2><p>The request travels down the list and the response travels back up it. `SessionMiddleware` has to come before `AuthenticationMiddleware`, because the authentication middleware reads the user out of the session, and the session has to be there first. `SecurityMiddleware` has to be first, so the security headers are applied to every response.</p><pre><code>request  -&gt;  Security -&gt; Session -&gt; Auth -&gt; ... -&gt; View
+response &lt;-  Security &lt;- Session &lt;- Auth &lt;- ... &lt;- View
+
+Session before Auth, or there is no user to authenticate.</code></pre></section><section><h2>The ones that are already there</h2><p>The security middleware sets the headers that stop a browser doing things it should not. The common middleware redirects a request that is missing the trailing slash, and serves the file for an `APPEND_SLASH` URL. The CSRF middleware checks the token on every POST, and that check is why the `{% csrf_token %}` tag has to be in every form.</p><pre><code># the CSRF token in the form:
+&lt;form method=&quot;post&quot;&gt;
+  {% csrf_token %}
+  {{ form.as_p }}
+  &lt;button type=&quot;submit&quot;&gt;Save&lt;/button&gt;
+&lt;/form&gt;
+
+# and in a fetch:
+fetch(url, { method: &quot;POST&quot;, headers: { &quot;X-CSRFToken&quot;: getCookie(&quot;csrftoken&quot;) }, body })</code></pre></section><section><h2>Writing your own</h2><p>A middleware is the right place for something that applies to every request: a request id in the logs, a header, a check for a maintenance flag, or a simple redirect. It should be cheap, because it runs on every single request.</p><pre><code>class RequestIdMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        request.request_id = uuid.uuid4().hex
+        response = self.get_response(request)
+        response[&quot;X-Request-Id&quot;] = request.request_id
+        return response
+
+MIDDLEWARE = [&quot;shop.middleware.RequestIdMiddleware&quot;, ...]</code></pre></section><section><h2>Where to add it</h2><p>To add a middleware, write the class and put its dotted path in the `MIDDLEWARE` list. The path is the module and the class name, which is how Django imports it. Placing it above or below the built-in ones decides whether it sees the session and the authenticated user.</p><pre><code>MIDDLEWARE = [
+    &quot;shop.middleware.RequestIdMiddleware&quot;,      # before: sees no session
+    &quot;django.contrib.sessions.middleware.SessionMiddleware&quot;,
+    &quot;django.contrib.auth.middleware.AuthenticationMiddleware&quot;,
+    &quot;shop.middleware.AuditMiddleware&quot;,            # after: sees the user
+]</code></pre></section><section><h2>Check your understanding</h2><p>Say what a middleware does, name the order two of the built-in ones have to be in, and write a middleware that adds a header.</p></section><section><h2>Practice</h2><ul><li><a href="../../django.html?exercise=django-32-add-middleware">Add middleware</a></li></ul></section><nav aria-label="Chapter navigation"><a href="django-forms.html">Previous chapter</a><a href="django-admin.html">Next chapter</a></nav></main></body></html>

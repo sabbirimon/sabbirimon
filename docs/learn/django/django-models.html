@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Django · Models · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Django Lab</a></p><h1>Django · Models</h1><p>Describe the data as classes and let Django build the tables.</p><section><h2>A model is a table</h2><p>A model class describes a table: its name, its columns and the relations between it and the other tables. Django derives the table name from the class name, so `Product` becomes `shop_product`. Each field on the class becomes a column, with a type that Django maps to the database.</p><pre><code>from django.db import models
+
+class Product(models.Model):
+    name = models.CharField(max_length=200)
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+    in_stock = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = [&quot;name&quot;]
+        verbose_name = &quot;product&quot;</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DrHux0gMZ3Eg">Django tutorial for beginners</a></p></section><section><h2>The field types</h2><p>The common ones: `CharField` for short text, `TextField` for long text, `IntegerField` and `DecimalField` for numbers, `BooleanField` for a yes or no, `DateField` and `DateTimeField` for dates, and `EmailField`, `URLField` and `SlugField` for their special forms. `DecimalField` is the right one for money and `FloatField` is the wrong one, because binary floating point cannot represent 0.10 exactly.</p><pre><code>name     = models.CharField(max_length=200)
+slug     = models.SlugField(unique=True)
+price    = models.DecimalField(max_digits=10, decimal_places=2)
+stock    = models.IntegerField(default=0)
+email    = models.EmailField()
+url      = models.URLField(blank=True)
+notes    = models.TextField(blank=True)</code></pre></section><section><h2>Keys and relations</h2><p>Every model gets a primary key by default. A foreign key holds a reference to a row in another table and gives you the joins for free. `OneToOneField` is a unique reference, used for a profile that belongs to exactly one user. `ManyToManyField` is a link through a third table, which is how tags work.</p><pre><code>class Author(models.Model):
+    name = models.CharField(max_length=120)
+
+class Book(models.Model):
+    title = models.CharField(max_length=200)
+    author = models.ForeignKey(Author, on_delete=models.CASCADE, related_name=&quot;books&quot;)
+    tags = models.ManyToManyField(&quot;Tag&quot;, blank=True)
+
+class Profile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)</code></pre></section><section><h2>What on_delete means</h2><p>When a row is deleted, the foreign keys pointing at it have to do something. `CASCADE` deletes them too, `PROTECT` refuses the deletion, `SET_NULL` clears the reference and leaves the row, and `SET_DEFAULT` puts a default back. The default is `CASCADE`, and choosing `PROTECT` on an order line is often the safer choice.</p><pre><code>on_delete=models.CASCADE     delete the children too
+on_delete=models.PROTECT     refuse to delete the parent
+on_delete=models.SET_NULL    clear the reference
+on_delete=models.SET_DEFAULT  restore the default
+on_delete=models.DO_NOTHING  leave it to the database</code></pre></section><section><h2>Choices, defaults and null</h2><p>A `choices` argument limits a field to a fixed set of values, and the value is stored as the short key while the label is what you show. `null=True` means the column can hold SQL NULL, which is different from the empty string. Use `blank=True` for validation in forms and `null=True` for the database column.</p><pre><code>STATUS = [(&quot;draft&quot;, &quot;Draft&quot;), (&quot;live&quot;, &quot;Live&quot;)]
+
+status = models.CharField(max_length=10, choices=STATUS, default=&quot;draft&quot;)
+subtitle = models.CharField(max_length=200, blank=True)   # forms
+note = models.TextField(null=True)                      # database</code></pre></section><section><h2>The methods on a model</h2><p>`__str__` decides how a row prints, and it is what appears in the admin and the shell. A custom method on the model is the right place for a calculation that belongs to the data, rather than in a view or a template.</p><pre><code>class Product(models.Model):
+    name = models.CharField(max_length=200)
+    price = models.DecimalField(max_digits=10, decimal_places=2)
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def is_cheap(self):
+        return self.price &lt; 100
+
+    def apply_discount(self, percent):
+        return self.price * (1 - percent / 100)</code></pre></section><section><h2>Check your understanding</h2><p>Write a model with a foreign key, a many-to-many field and a `__str__` method, and say what `on_delete=CASCADE` does.</p></section><section><h2>Practice</h2><ul><li><a href="../../django.html?exercise=django-06-create-a-model">Create a model</a></li><li><a href="../../django.html?exercise=django-07-add-a-foreign-key">Add a foreign key</a></li><li><a href="../../django.html?exercise=django-08-add-a-many-to-many-field">Add a many to many field</a></li><li><a href="../../django.html?exercise=django-09-set-the-string-representation">Set the string representation</a></li></ul></section><nav aria-label="Chapter navigation"><a href="django-apps.html">Previous chapter</a><a href="django-orm.html">Next chapter</a></nav></main></body></html>

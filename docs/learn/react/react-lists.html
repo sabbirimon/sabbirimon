@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>React · Lists · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">React Lab</a></p><h1>React · Lists</h1><p>Render a collection, keep the keys right and handle the empty and long cases.</p><section><h2>Mapping over data</h2><p>A list is `map` over an array producing one element per item. The key goes on the element returned by the map, and React uses it to work out what changed between renders.</p><pre><code>function TrackList({ tracks }) {
+  return (
+    &lt;ul&gt;
+      {tracks.map(track =&gt; (
+        &lt;li key={track.id}&gt;{track.name}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre></section><section><h2>Choosing a key</h2><p>The key has to be stable, unique among the siblings and come from the data. A database id is the right answer. The array index works only when the list never reorders, never grows in the middle and never loses items, because React reuses the DOM by position.</p><pre><code>// good
+{tracks.map(t =&gt; &lt;Track key={t.id} track={t} /&gt;)}
+
+// fragile: fine only for a list that never reorders
+{tracks.map((t, i) =&gt; &lt;Track key={i} track={t} /&gt;)}</code></pre></section><section><h2>The empty list</h2><p>An empty array maps to nothing at all, so the user sees a blank space. Rendering an explicit message is nearly always better. The check goes before the map, not inside it.</p><pre><code>function TrackList({ tracks }) {
+  if (tracks.length === 0) {
+    return &lt;p className=&quot;empty&quot;&gt;No tracks yet.&lt;/p&gt;;
+  }
+  return &lt;ul&gt;{tracks.map(t =&gt; &lt;Track key={t.id} track={t} /&gt;)}&lt;/ul&gt;;
+}</code></pre></section><section><h2>Filtering and sorting</h2><p>Filtering and sorting are ordinary array methods before the map. Filter first, because it is the cheaper operation, and remember that `sort` changes the array in place, so copy it first if the array is a prop.</p><pre><code>const visible = tracks
+  .filter(t =&gt; t.status === &quot;active&quot;)
+  .sort((a, b) =&gt; a.name.localeCompare(b.name));
+
+// safe copy first:
+const sorted = [...tracks].sort((a, b) =&gt; a.name.localeCompare(b.name));</code></pre></section><section><h2>Long lists</h2><p>A list of ten thousand rows will be slow, because React creates an element for every row. Virtualisation renders only the rows that are on screen, and the rest are replaced by a spacer of the right height. The rows need a fixed height for this to work.</p><pre><code>import { FixedSizeList } from &quot;react-window&quot;;
+
+&lt;FixedSizeList
+  height={400}
+  width=&quot;100%&quot;
+  itemCount={rows.length}
+  itemSize={48}
+  itemData={rows}
+  itemRenderer={({ index, style }) =&gt; &lt;Row style={style} row={rows[index]} /&gt;}
+/&gt;</code></pre></section><section><h2>Keys and state</h2><p>The key decides which state belongs to which row. With an index key, the first row keeps its state when the list is reordered, so the wrong input shows the wrong text. This is the practical reason the index key is only safe for a static list.</p><pre><code>// reorder the list and the input keeps the old value
+{rows.map((row, i) =&gt; &lt;Row key={i} row={row} /&gt;)}
+
+// with an id key the input follows its row
+{rows.map(row =&gt; &lt;Row key={row.id} row={row} /&gt;)}</code></pre></section><section><h2>Check your understanding</h2><p>Render a list with stable keys, handle the empty case, and say why an index key is wrong for a list that reorders.</p></section><section><h2>Practice</h2><ul><li><a href="../../react.html?exercise=react-19-give-list-items-a-key">Give list items a key</a></li><li><a href="../../react.html?exercise=react-20-filter-a-list-before-mapping">Filter a list before mapping</a></li><li><a href="../../react.html?exercise=react-21-sort-a-list-without-changing-the-original">Sort a list without changing the original</a></li></ul></section><nav aria-label="Chapter navigation"><a href="react-conditional-rendering.html">Previous chapter</a><a href="react-forms.html">Next chapter</a></nav></main></body></html>

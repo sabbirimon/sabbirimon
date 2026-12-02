@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data services · Merkle tree state · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">SQL Lab</a></p><h1>Data services · Merkle tree state</h1><p>Represent a whole directory of files with a single hash, so two devices can be compared without reading every file.</p><section><h2>What a Merkle tree is for</h2><p>A Merkle tree is a way of summarising a lot of data with one small value. Every file becomes a leaf that holds its hash. Every parent holds the hash of its children. The root holds the hash of its children, and so on to the top. Two directories are identical exactly when their root hashes are identical, and comparing two root hashes is one string comparison no matter how many gigabytes sit underneath.</p><pre><code>leaf(file)   = sha256(file contents)
+parent(a, b) = sha256(a || b)
+root         = the hash at the top of the tree</code></pre></section><section><h2>Why the shape matters</h2><p>The value of the tree is that the hash of a parent depends only on its children. Change one leaf and only the path from that leaf to the root changes — a tree of a million files has a depth of about twenty, so a single changed file rewrites twenty hashes, not a million. That is what makes the comparison cheap: when two roots differ, the paths that differ point at the files that differ.</p><pre><code>// The root changed, so walk down to find what changed
+compare(rootA, rootB):
+  if rootA == rootB: return &quot;identical&quot;
+  for each child pair:
+    if childA.hash != childB.hash:
+      compare(childA, childB)</code></pre></section><section><h2>Storing the tree</h2><p>The tree is usually kept in a table with one row per node: the node id, its parent, its hash, and for the leaves the path and the hash of the file. The parent column is what makes it a tree rather than a list, and an index on it makes the walk down the tree cheap. The root is found by asking for the node that has no parent.</p><pre><code>CREATE TABLE sync_nodes (
+  id        BIGSERIAL PRIMARY KEY,
+  parent_id BIGINT REFERENCES sync_nodes(id),
+  path      TEXT,
+  hash      TEXT NOT NULL,
+  is_leaf   BOOLEAN NOT NULL DEFAULT FALSE
+);
+
+CREATE INDEX sync_nodes_parent_idx ON sync_nodes (parent_id);
+
+-- The root is the only node with no parent
+SELECT id, hash FROM sync_nodes WHERE parent_id IS NULL;</code></pre></section><section><h2>The root hash is the sync state</h2><p>A client holds a root hash. It sends that hash to the server and asks for the files the server has that the client does not. The server compares hashes and answers with a list of paths. The client stores the new root, and the next request is cheap again. The hash is a fingerprint of the whole tree, so it stands for the state of the directory without standing for the directory itself.</p><pre><code>// The client sends its root, the server answers with what is missing
+POST /sync { &quot;root&quot;: &quot;9f2b...&quot; }
+
+// The server walks its own tree against that root
+// and answers:
+{ &quot;missing&quot;: [&quot;docs/notes.md&quot;, &quot;src/app.js&quot;], &quot;root&quot;: &quot;4c71...&quot; }</code></pre></section><section><h2>Check your understanding</h2><p>Explain what a Merkle root hash stands for, say why changing one file changes only a small part of the tree, and describe how two devices find the files that differ by comparing their roots.</p></section><section><h2>Practice</h2><ul><li><a href="../../sql.html?exercise=metadatasync-001-track-file-state-with-a-merkle-tree">Track the file state with a Merkle tree</a></li></ul></section><nav aria-label="Chapter navigation"><a href="performance-and-the-plan.html">Previous chapter</a><a href="data-services-comparing-two-trees.html">Next chapter</a></nav></main></body></html>

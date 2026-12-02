@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Networking · CCNA foundations · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Systems Lab</a></p><h1>Networking · CCNA foundations</h1><p>Size a subnet from a prefix length and work out how far a broadcast travels inside a VLAN.</p><section><h2>The prefix fixes the network, the rest is for hosts</h2><p>An IPv4 address is 32 bits. The prefix length says how many of the leading bits belong to the network; everything after them is available for hosts. That is why the prefix is the only thing you need to do arithmetic on — the address itself tells you nothing extra.</p><p>With the default convention, the first and last addresses in a subnet are reserved for the network address and the broadcast address. So a /24 gives 256 addresses and 254 usable hosts, and a /30 gives four addresses and two usable hosts.</p><pre><code>/24 -&gt; 8 host bits -&gt; 256 addresses -&gt; 254 usable
+/26 -&gt; 6 host bits -&gt;  64 addresses -&gt;  62 usable
+/30 -&gt; 2 host bits -&gt;   4 addresses -&gt;   2 usable
+
+usable = 2 ** (32 - prefix) - 2</code></pre></section><section><h2>A classroom of fifty needs a /26</h2><p>Fifty hosts is a real requirement, not a guess. Work backwards: you need at least 50 usable addresses, so 2^(h) − 2 must be 50 or more. 2^6 − 2 = 62, so six host bits, which is a /26. A /25 would give 126 usable, which is twice what you need and leaves a hundred addresses empty.</p><p>The habit worth keeping is to size up to the requirement and then check the plan still leaves room to grow. A /26 with 12 addresses spare can take a further device or two; a /27 with 30 usable cannot hold fifty at all.</p><pre><code>Need 50 usable hosts:
+  /27 -&gt; 30 usable   too small
+  /26 -&gt; 62 usable   fits, 12 spare
+  /25 -&gt; 126 usable  fits, 76 wasted
+
+Answer: /26</code></pre></section><section><h2>A broadcast stays inside its VLAN</h2><p>A switch does not forward a broadcast beyond the VLAN it arrived in, unless a router is configured to route it and no vendor does that by default. This is the whole point of splitting a switch into VLANs: a broadcast storm or a noisy device stays in its own segment.</p><p>The count is simple. If a VLAN has eight ports in it and one of them is the sender, the other seven receive the frame. The ingress port already supplied it, so it is not a recipient. That is one less than the port count, and it is why the switch does not flood to ports outside the VLAN at all.</p><pre><code>12 access ports, all forwarding, no trunks
+
+VLAN has 3 ports  -&gt;  2 recipients
+VLAN has 8 ports  -&gt;  7 recipients
+VLAN has 12 ports -&gt; 11 recipients
+
+recipients = ports in the VLAN - 1</code></pre></section><section><h2>Why the two decisions belong together</h2><p>Subnetting and VLANs are usually planned in the same meeting because they divide the same thing in two different ways. The subnet decides how many addresses exist; the VLAN decides who can hear a broadcast. When a subnet is spread across several VLANs — for instance a /26 carved into two /27s — the broadcast domain is the VLAN, not the subnet, so the frame count follows the VLAN size.</p><pre><code>Layer 3: the subnet   -&gt; how many addresses, which network
+Layer 2: the VLAN      -&gt; who hears the broadcast
+
+A /26 split across two /27 VLANs:
+  each VLAN has 30 usable addresses
+  a broadcast reaches 29 ports, not 61</code></pre></section><section><h2>The mask is just the prefix written out</h2><p>A subnet mask is the prefix length written as a full 32-bit number, with one bit set for every network bit and a zero for every host bit. A /26 is 255.255.255.192. The number of set bits is the prefix; nothing else in the mask matters to the arithmetic.</p><p>This matters because the same mask appears in three places that are easy to confuse: the address itself, the mask in the interface configuration, and the prefix in the routing table. When a subnet disagrees with itself, a host on the wrong side of a mask will treat its own address as being on the network and refuse to talk to anyone.</p><pre><code>/26 -&gt; 255.255.255.192
+      11111111.11111111.11111111.11000000
+      |&lt;-- 24 bits --&gt;|&lt;-- 8 --&gt;|
+                          ^^^^ 2 host bits
+
+set bits = 24 + 2 = 26</code></pre></section><section><h2>The smallest and largest addresses in the block</h2><p>The network address is the prefix with every host bit set to zero, and the broadcast address is the prefix with every host bit set to one. For a 192.168.10.0/26 they are 192.168.10.0 and 192.168.10.63, and the usable addresses run from .1 to .62.</p><p>Finding them by hand is quicker than it looks. The network address is the base address with the host part zeroed. The broadcast address is the network address plus the number of addresses minus one. Once you have those two, every address you assign has to come from the range between them, and anything outside that range is either the network itself or a duplicate.</p><pre><code>Network   192.168.10.0    host bits all zero
+Broadcast 192.168.10.63   host bits all one
+Usable    192.168.10.1  ..  192.168.10.62
+
+broadcast = network + 2^(32-prefix) - 1</code></pre></section><section><h2>A routed VLAN needs a gateway, and the gateway is outside the block</h2><p>A host sends anything that leaves its own subnet to its default gateway. The gateway is the router interface inside the VLAN, and it has to hold an address from the same subnet as the hosts that use it. That address is one of the usable addresses, not one of the reserved ones.</p><p>So a /26 with 62 usable addresses loses one of them to the gateway, leaving 61 for hosts. This is the step most sizing plans skip: they subtract two for the network and broadcast and then forget that the router is one of the machines in the room.</p><pre><code>A /26 gives 62 usable addresses
+  minus 1 for the gateway  -&gt; 61 for hosts
+
+A /27 gives 30 usable addresses
+  minus 1 for the gateway  -&gt; 29 for hosts</code></pre></section><section><h2>Check your understanding</h2><p>Given a prefix length, state the number of usable addresses and show the calculation. Given a VLAN size, state how many ports receive a broadcast and explain why the sender is not one of them.</p></section><section><h2>Practice</h2><ul><li><a href="../../systems.html?exercise=network-subnet">Size an IPv4 subnet</a></li><li><a href="../../systems.html?exercise=network-switch">Divide a switch into VLANs</a></li><li><a href="../../systems.html?exercise=network-gateway">Reserve an address for the gateway</a></li><li><a href="../../systems.html?exercise=network-mask">Read a mask as a prefix</a></li></ul></section><nav aria-label="Chapter navigation"><a href="device-support-a-foundations.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linux · Packages · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Linux Lab</a></p><h1>Linux · Packages</h1><p>Install, update and remove software the way the distribution intends.</p><section><h2>apt is the front door</h2><p>Debian and Ubuntu use apt to install software from a list of known-good repositories. The list itself lives in `/etc/apt/sources.list` and in the `.list` files under `/etc/apt/sources.list.d`. The package database is a local index that apt updates before it installs, so the index is what tells apt which versions are available.</p><pre><code>sudo apt update                 refresh the package lists
+sudo apt upgrade                upgrade what is installed
+sudo apt install nginx           install a package
+sudo apt remove nginx            remove it, keeping the config
+sudo apt autoremove              remove what nothing needs
+apt search nginx                 search the index
+apt show nginx                  the details of one package</code></pre></section><section><h2>Where a package comes from</h2><p>The repositories are declared with a line that names the source, the suite and the components. On Ubuntu the suite is the release name such as `noble` or `jammy`, and the components are `main`, `restricted`, `universe` and `multiverse`. A package from `universe` is community-maintained, which is fine but worth knowing when you care about support.</p><pre><code>deb http://archive.ubuntu.com/ubuntu noble main universe
+
+main         free, the core of the distribution
+restricted    free but with a licence that blocks some uses
+universe     community maintained, not the same support
+multiverse  packages whose licence allows more than one thing</code></pre></section><section><h2>Finding what is installed and what depends on it</h2><p>`dpkg` is the low-level tool that actually unpacks a package, and `apt` sits on top of it. `dpkg -l` lists everything installed, `dpkg -L` lists the files a package owns, and `dpkg -S` finds which package owns a file. `apt list --installed` gives the same list in a form that is easier to read.</p><pre><code>dpkg -l                  everything installed
+dpkg -L nginx              the files a package owns
+dpkg -S /usr/sbin/nginx    which package owns this file
+dpkg -S nginx              search for a package name
+apt list --installed       the installed list, tidier
+which nginx                where the program actually is</code></pre></section><section><h2>Adding a repository the right way</h2><p>A third-party repository needs a key and a source line, and the key has to be stored in a file under `/etc/apt/keyrings` that apt can read. Adding the source without the key gives a warning that apt ignores, and the install fails later with a confusing message about the signature.</p><pre><code>sudo apt install curl gpg
+sudo mkdir -p /etc/apt/keyrings
+sudo curl -fsSL &lt;url&gt; | sudo gpg --dearmor \
+     -o /etc/apt/keyrings/&lt;vendor&gt;.gpg
+echo &quot;deb [signed-by=/etc/apt/keyrings/&lt;vendor&gt;.gpg] &lt;url&gt;&quot; | \
+     sudo tee /etc/apt/sources.list.d/&lt;vendor&gt;.list
+sudo apt update</code></pre></section><section><h2>Snap, flatpak and the difference</h2><p>Apt installs packages that were built for the release, which is the right choice for a server. Snap and flatpak install self-contained bundles that carry their own dependencies, so they are bigger but do not disturb the rest of the system. They also update on their own schedule, which is a surprise on a machine where you want to pin a version.</p><pre><code>snap list              the installed snaps
+sudo snap install &lt;name&gt;
+sudo snap refresh       update them all
+
+Apt packages integrate with the system.
+Snap packages are isolated but update themselves.</code></pre></section><section><h2>Building from source</h2><p>Some software is not packaged and has to be built. The steps are the same nearly every time: configure, make, install. `configure` works out where everything goes and what the machine supports, `make` builds it, and `make install` copies the result into place. Read the `INSTALL` file first — it is there because the order is not always the standard one.</p><pre><code>tar xzf package.tar.gz
+cd package-1.2.3
+./configure --prefix=/usr/local
+make -j$(nproc)
+sudo make install
+
+The prefix decides where the files end up.</code></pre></section><section><h2>Check your understanding</h2><p>Refresh the package lists, install a small package, find which package owns a particular program, and list the files one installed package owns.</p></section><section><h2>Practice</h2><ul><li><a href="../../linux.html?exercise=linux-35-apt-update">Refresh the package lists</a></li><li><a href="../../linux.html?exercise=linux-36-apt-install">Apt installs</a></li><li><a href="../../linux.html?exercise=linux-37-apt-remove">Apt remove</a></li><li><a href="../../linux.html?exercise=linux-38-apt-search">Apt search</a></li><li><a href="../../linux.html?exercise=linux-39-dpkg-list">Dpkg lists</a></li><li><a href="../../linux.html?exercise=linux-40-dpkg-files">Dpkg files</a></li></ul></section><nav aria-label="Chapter navigation"><a href="linux-users-and-groups.html">Previous chapter</a><a href="linux-processes-and-services.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kubernetes · kubernetes Workload Fundamentals And Lifecycle · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Kubernetes · kubernetes Workload Fundamentals And Lifecycle</h1><p>Know the objects a workload is made of and how they come and go.</p><section><h2>Pod, ReplicaSet, Deployment</h2><p>A Deployment owns a ReplicaSet, which owns the Pods. You almost never write a ReplicaSet yourself; the Deployment is the thing you touch, and it keeps the pod count where you asked for it.</p><pre><code>kubectl get deployment
+kubectl get replicaset
+kubectl get pods --show-labels
+
+kubectl scale deployment/notes --replicas=3</code></pre></section><section><h2>Jobs and CronJobs</h2><p>A Job runs a pod until it finishes and then stops. A CronJob runs a job on a schedule. A Job that has finished stays in the history until you clean it up.</p><pre><code>apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nightly-report
+spec:
+  schedule: &quot;0 2 * * *&quot;
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: report
+              image: notes:1.4.0
+              restartPolicy: OnFailure</code></pre></section><section><h2>The pod lifecycle</h2><p>A pod moves through Pending, then Running, then Succeeded or Failed, then it is gone. The phase and the conditions tell you which part of the journey it is on, and the events explain it.</p><pre><code>kubectl get pod notes -o jsonpath=&quot;{.status.phase}&quot;
+kubectl describe pod notes
+
+# Pending  -&gt; no node yet
+# Running  -&gt; the containers are up
+# Succeeded-&gt; it finished successfully
+# Failed   -&gt; it finished with an error</code></pre></section><section><h2>Probes</h2><p>A liveness probe asks whether the container should be restarted, a readiness probe asks whether it should receive traffic, and a startup probe gives a slow application time to come up before the liveness probe starts.</p><pre><code>livenessProbe:
+  httpGet:
+    path: /health
+    port: 8080
+  initialDelaySeconds: 10
+readinessProbe:
+  httpGet:
+    path: /ready
+    port: 8080
+startupProbe:
+  httpGet:
+    path: /health
+    port: 8080
+  failureThreshold: 30</code></pre></section><section><h2>Rolling back</h2><p>A bad rollout is undone with `rollout undo`, which goes back to the previous revision. The revision history keeps the last few, so you can go back further than one.</p><pre><code>kubectl rollout history deployment/notes
+kubectl rollout undo deployment/notes
+kubectl rollout undo deployment/notes --to-revision=3
+kubectl rollout restart deployment/notes</code></pre></section><section><h2>The name in the manifest</h2><p>Every object needs a name and a namespace. The name identifies the object inside its namespace, so `notes` in `default` and `notes` in `practice` are two different things. Most commands take both, separated by a slash.</p><pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notes
+  namespace: practice
+  labels:
+    app: notes
+
+# the same object, named three ways
+kubectl get deployment notes -n practice
+kubectl get deployment practice/notes
+kubectl get deployment notes --namespace practice</code></pre></section><section><h2>The desired state and the observed state</h2><p>A manifest is a claim about what should exist. The cluster compares that claim with what it observes, and the gap is what the controllers work to close. A deployment with three replicas and one ready pod has a gap of two.</p><pre><code>kubectl get deployment notes
+# READY   UP-TO-DATE   AVAILABLE   AGE
+# 1/3     3            1           5m
+
+kubectl describe deployment notes
+#   Replicas: 3 desired | 1 updated | 1 total | 1 available | 0 unavailable</code></pre></section><section><h2>Reading a pod condition</h2><p>A pod carries a list of conditions, each of them saying yes or no. The ones that matter are Ready, Initialized, ContainersReady and PodScheduled, and each has a reason and a message when the answer is no.</p><pre><code>kubectl get pod notes-7d9f8c-abcde -o jsonpath=&quot;{.status.conditions}&quot;
+
+kubectl describe pod notes-7d9f8c-abcde | grep -A5 Conditions
+#   Type:           Ready
+#   Status:         False
+#   Reason:         ContainersNotReady
+#   Message:        containers with unready status: [notes]</code></pre></section><section><h2>A pod that is pending</h2><p>Pending means the pod exists but has not been scheduled or its containers are not running yet. The reason is always in the events, and it is usually one of four things: no node fits, the image will not pull, the volume will not bind, or the container is still starting.</p><pre><code>kubectl describe pod notes-7d9f8c-abcde | sed -n &quot;/Events:/,$ p&quot;
+#   Warning  FailedScheduling  default-scheduler  0/3 nodes are available: 3 Insufficient cpu.
+#   Warning  Failed           kubelet            Failed to pull image &quot;notes:1.4.0&quot;</code></pre></section><section><h2>A pod that is running but not ready</h2><p>Running means the container process is up. Ready means it should be sent traffic. A pod that runs but never becomes ready is usually waiting on a readiness probe, a secret that has not arrived, or a dependency that is not up yet.</p><pre><code>kubectl get pods
+# NAME                    READY   STATUS    RESTARTS   AGE
+# notes-7d9f8c-abcde      0/1     Running   0          2m
+
+kubectl describe pod notes-7d9f8c-abcde | grep -i readiness
+#   Readiness probe failed: HTTP probe failed with statuscode: 503</code></pre></section><section><h2>A pod that keeps restarting</h2><p>A container that exits with an error is restarted by the kubelet under the pod's restart policy. The restart count climbs, the back-off time between attempts grows, and the previous logs are still there to read.</p><pre><code>kubectl get pods
+# NAME                    READY   STATUS             RESTARTS   AGE
+# notes-7d9f8c-abcde      0/1     CrashLoopBackOff   5          4m
+
+kubectl logs notes-7d9f8c-abcde --previous
+kubectl logs notes-7d9f8c-abcde --tail=20</code></pre></section><section><h2>The exit code</h2><p>The exit code is the number the process returned, and it is the fastest clue about why a container stopped. Zero is success, one is usually a generic application error, and 137 is the one that means killed.</p><pre><code>kubectl logs notes-7d9f8c-abcde --previous
+#   Error: listen tcp :8080: bind: address already in use
+
+# 137 = 128 + 9 = killed by SIGKILL, usually the OOM killer
+kubectl describe pod notes-7d9f8c-abcde | grep -i -A3 &quot;last state&quot;
+#   Reason:  Error
+#   Exit Code: 137</code></pre></section><section><h2>The three restart policies</h2><p>A pod's restart policy decides what happens when a container exits. `Always` restarts it, `OnFailure` restarts it only on an error, and `Never` leaves it alone. A Deployment pod always uses `Always`; a Job uses `OnFailure` or `Never`.</p><pre><code>spec:
+  restartPolicy: Always   # Deployments and StatefulSets
+  # restartPolicy: OnFailure  # Jobs
+  # restartPolicy: Never     # Jobs that must not retry
+
+kubectl get pod notes -o jsonpath=&quot;{.spec.restartPolicy}&quot;</code></pre></section><section><h2>Why a Deployment never fully settles</h2><p>If old pods linger in `Terminating`, something is holding the finalizer or the node is unreachable. A pod in `Terminating` for more than a minute is worth looking at, because it usually means a stuck volume mount.</p><pre><code>kubectl get pods
+# NAME                    READY   STATUS     AGE
+# notes-7d9f8c-abcde      0/1     Terminating  12m
+
+kubectl get pod notes-7d9f8c-abcde -o jsonpath=&quot;{.metadata.finalizers}&quot;
+kubectl describe pod notes-7d9f8c-abcde | grep -i -A3 &quot;finalizers&quot;</code></pre></section><section><h2>How a rollout actually happens</h2><p>A rolling update creates new pods, waits for them to become ready, and only then removes old ones. The two knobs are the maximum surge and the maximum unavailable, and together they decide how much of the service is replaced at once.</p><pre><code>spec:
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1        # at most 1 extra pod above the desired count
+      maxUnavailable: 0  # never drop below the desired count
+
+kubectl rollout status deployment/notes</code></pre></section><section><h2>Pausing and resuming a rollout</h2><p>A rollout can be paused partway through, which is how you inspect a half-finished change before it goes any further. Resuming lets the controller carry on from where it stopped.</p><pre><code>kubectl rollout pause deployment/notes
+kubectl get pods
+#   old pod   1/1 Running
+#   new pod   1/1 Running     &lt;- both are serving
+
+kubectl rollout resume deployment/notes
+kubectl rollout undo deployment/notes</code></pre></section><section><h2>The revision history</h2><p>Each change to a Deployment's pod template creates a revision. The history shows which revision is live, which was live before, and what changed — which is often the fastest way to find the commit that broke things.</p><pre><code>kubectl rollout history deployment/notes
+# REVISION  CHANGE-CAUSE
+# 3         image updated to notes:1.5.0
+# 2         &lt;none&gt;
+# 1         &lt;none&gt;
+
+kubectl rollout history deployment/notes --revision=3</code></pre></section><section><h2>A failed rollout</h2><p>When new pods never become ready, the rollout stalls with the old pods still serving. The progress deadline is how long it waits before calling the deployment failed, and the events say whether the image was pulled at all.</p><pre><code>kubectl describe deployment notes | sed -n &quot;/Events:/,$ p&quot;
+#   Normal   ScalingReplicaSet  deployment-controller  Scaled up replica set notes-6c9 to 1
+#   Warning  ProgressDeadlineExceeded  deployment-controller  ReplicaSet &quot;notes-6c9&quot; has timed out progressing.
+
+kubectl rollout undo deployment/notes</code></pre></section><section><h2>Scaling by hand</h2><p>A Deployment holds the replica count in its spec, so scaling it changes the spec and the controller does the rest. A change made by hand is reverted the next time anybody applies a manifest, which is why a scaling change should go through the manifest.</p><pre><code>kubectl scale deployment/notes --replicas=3
+kubectl get deployment notes
+
+# and in the manifest, so it survives the next apply:
+# spec:
+#   replicas: 3</code></pre></section><section><h2>The ReplicaSet underneath</h2><p>A ReplicaSet owns pods and keeps a count, and it is what a Deployment is built on. A pod with no owner is not managed by anything, so it survives a Deployment rollout — which is how you notice a stray pod left behind by an old lab.</p><pre><code>kubectl get rs
+# NAME                   DESIRED   CURRENT   READY   AGE
+# notes-6c9              3         3        3       5m
+
+# who owns a pod?
+kubectl get pod notes-7d9f8c-abcde -o jsonpath=&quot;{.metadata.ownerReferences}&quot;
+
+# an ownerless pod
+kubectl get pods --field-selector=status.phase=Running</code></pre></section><section><h2>Deleting a workload</h2><p>Deleting a Deployment cascades: the ReplicaSet goes, then the pods. Deleting a pod directly does not — the ReplicaSet just makes another one, because the desired count has not changed.</p><pre><code>kubectl delete deployment notes
+kubectl get pods -l app=notes   # eventually empty
+
+# deleting one pod of three:
+kubectl delete pod notes-7d9f8c-abcde
+#   a new pod appears, because the ReplicaSet wants three</code></pre></section><section><h2>A deployment with zero replicas</h2><p>Scaling to zero takes the service out of service without deleting anything. It is the cheapest way to stop a workload that should not be running, and it keeps the object and its history in place.</p><pre><code>kubectl scale deployment/notes --replicas=0
+kubectl get deployment notes
+#   0/0   0   0
+
+# back again
+kubectl scale deployment/notes --replicas=2</code></pre></section><section><h2>Watching things change</h2><p>A watch streams the changes instead of giving you one snapshot. It is the fastest way to see what a rollout is doing without polling, and `kubectl get --watch` is the same thing for a single resource.</p><pre><code>kubectl get pods --watch
+
+kubectl get deployment notes -w
+
+# and the newer form, which also shows the reason
+kubectl get events -w --field-selector involvedObject.name=notes</code></pre></section><section><h2>Editing a running workload</h2><p>Editing a Deployment in place changes the pod template, which starts a rollout. It is quick and it is not recorded anywhere, so the change disappears the next time the manifest is applied — which is how a live cluster drifts from its source.</p><pre><code>kubectl edit deployment notes
+#   change the image, save
+#   a rollout starts
+
+kubectl rollout undo deployment/notes   # back to the manifest</code></pre></section><section><h2>Applying a manifest</h2><p>`apply` compares the manifest with what is stored and changes what differs. `create` fails if the object already exists. Apply is idempotent, so running it twice changes nothing the second time.</p><pre><code>kubectl apply -f deployment.yaml
+kubectl apply -f .
+
+# what would change, without changing it
+kubectl diff -f deployment.yaml
+
+# server-side apply, which keeps field ownership straight
+kubectl apply --server-side -f deployment.yaml</code></pre></section><section><h2>Labels and selectors</h2><p>A Deployment finds its pods by label, not by name. The template labels have to match the selector or the Deployment cannot own anything, and the error message says so in a way that sounds alarming but is harmless.</p><pre><code>spec:
+  selector:
+    matchLabels:
+      app: notes
+  template:
+    metadata:
+      labels:
+        app: notes
+
+# the error when they disagree:
+#   The Deployment &quot;notes&quot; is invalid: selector does not match template labels</code></pre></section><section><h2>When a pod will not schedule</h2><p>A pod that cannot be placed usually does not fit. The scheduler reads requests, taints, affinity and node selectors and reports why each node was rejected. The message names the constraint, so it usually says what to change.</p><pre><code>kubectl describe pod notes-7d9f8c-abcde | grep -A3 FailedScheduling
+#   0/3 nodes are available: 3 Insufficient cpu, 1 node(s) had taint {dedicated: db} that the pod didn't tolerate.</code></pre></section><section><h2>A job that succeeded</h2><p>A completed Job stays in the cluster until its history limit or its TTL removes it. The condition on the Job is what says whether it worked; the pod status is what says how.</p><pre><code>kubectl get jobs
+# NAME      COMPLETIONS   DURATION   AGE
+# report    1/1           12s        2m
+
+kubectl get job report -o jsonpath=&quot;{.status.conditions}&quot;
+#   [{&quot;type&quot;:&quot;Complete&quot;,&quot;status&quot;:&quot;True&quot;}]</code></pre></section><section><h2>A job that failed</h2><p>A Job with backoffLimit set tries the pod again before giving up. The failure reason counts pods and looks at the exit codes, so a failing Job usually tells you whether the application errored or was killed.</p><pre><code>spec:
+  backoffLimit: 3
+  activeDeadlineSeconds: 600
+
+kubectl get job report
+#   0/1   1   1   Failed
+
+kubectl describe job report | grep -i -A5 &quot;events&quot;</code></pre></section><section><h2>A CronJob that runs on time</h2><p>A CronJob creates a Job on its schedule in its own time zone, and the schedule is the standard five-field cron expression. The controller also caps how many of its jobs may run at once and how many finished ones it keeps.</p><pre><code>spec:
+  schedule: &quot;0 2 * * *&quot;
+  timeZone: &quot;Asia/Dhaka&quot;
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+
+kubectl get cronjob
+kubectl get jobs --sort-by=.metadata.creationTimestamp</code></pre></section><section><h2>The exercise in one file</h2><p>The whole chapter comes down to a handful of objects with a clear owner between them. Writing it out once makes the relationship obvious: a Deployment wants three pods, a ReplicaSet makes them, and the pods are disposable.</p><pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notes
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: notes
+  template:
+    metadata:
+      labels:
+        app: notes
+    spec:
+      containers:
+        - name: notes
+          image: notes:1.4.0
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8080
+            periodSeconds: 5</code></pre></section><section><h2>Check your understanding</h2><p>Say what a Deployment owns, describe the pod phases and explain what each of the three probes is for.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=k8scloud-014-creating-and-executing-commands-in-a-kub">Creating and executing commands in a kub</a></li><li><a href="../../devops.html?exercise=k8scloud-015-editing-a-kubernetes-pod">Kubernetes with new cloud (with new cloud, part 2)</a></li><li><a href="../../devops.html?exercise=k8scloud-016-managing-pods-with-replicasets-in-kubern">Managing Pods with ReplicaSets in Kubernetes (with New Cloud, Part 2)</a></li><li><a href="../../devops.html?exercise=k8scloud-017-creating-a-kubernetes-deployment-object">Prepare the editor for a Deployment manifest</a></li><li><a href="../../devops.html?exercise=k8scloud-018-creating-a-kubernetes-deployment-object">Prepare the editor for a Deployment manifest (review)</a></li><li><a href="../../devops.html?exercise=k8scloud-019-inspecting-and-editing-a-kubernetes-depl">Inspecting and editing a Kubernetes Deployment</a></li><li><a href="../../devops.html?exercise=k8scloud-020-scaling-the-kubernetes-deployment">Scaling the Kubernetes Deployment</a></li><li><a href="../../devops.html?exercise=k8scloud-021-record-and-rollback-deployment">Record and rollback Deployment</a></li><li><a href="../../devops.html?exercise=k8scloud-022-rolling-updates-and-rollbacks-in-kuberne">Rolling updates and rollbacks in Kubernetes</a></li><li><a href="../../devops.html?exercise=k8scloud-023-autoscaling-a-kubernetes-deployment">Autoscaling a Kubernetes Deployment (with New Cloud, Part 2)</a></li><li><a href="../../devops.html?exercise=k8scloud-024-deploying-a-daemonset-to-run-a-pod-on-ev">Deploying a daemonset to run a Pod on every</a></li></ul></section><nav aria-label="Chapter navigation"><a href="kubernetes-scheduling-workload-placement.html">Previous chapter</a><a href="custom-docker.html">Next chapter</a></nav></main></body></html>

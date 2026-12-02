@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Go · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Node.js Lab</a></p><h1>Go</h1><p>Write Go, from the goroutine and the struct to a service that runs.</p><section><h2>The shape of a Go program</h2><p>A Go file starts with a package declaration and then the imports. Everything starts with `func`, and there is no semicolon at the end of a line. The `main` function is the entry point and it must be in a package called `main`.</p><pre><code>package main
+
+import (
+	&quot;fmt&quot;
+	&quot;os&quot;
+)
+
+func main() {
+	if len(os.Args) &lt; 2 {
+		fmt.Println(&quot;usage: greet &lt;name&gt;&quot;)
+		return
+	}
+	fmt.Println(&quot;Hello&quot;, os.Args[1])
+}</code></pre></section><section><h2>The types</h2><p>Go has the basic types: `int`, `int64`, `float64`, `bool`, `string`, and the byte and rune aliases. There are no classes; a struct is the data and a method is a function with a receiver. The zero value of every type exists without being declared, which is what makes a struct safe to declare empty.</p><pre><code>type Product struct {
+	Name  string
+	Price float64
+	InStock bool
+}
+
+func (p Product) Label() string {
+	return p.Name
+}
+
+var p Product   // every field is the zero value
+fmt.Println(p.Name == &quot;&quot;)   // true</code></pre></section><section><h2>The errors</h2><p>Go has no exceptions. A function that can fail returns an error as its last value, and the caller checks it with `if err != nil`. The convention is to return the error unchanged rather than wrapping it with text, because the caller often wants to test it with `errors.Is`.</p><pre><code>data, err := os.ReadFile(&quot;config.json&quot;)
+if err != nil {
+	return fmt.Errorf(&quot;read config: %w&quot;, err)
+}
+
+if errors.Is(err, fs.ErrNotExist) {
+	// the file is simply not there
+}</code></pre></section><section><h2>The goroutines and the channels</h2><p>A goroutine is a lightweight thread, started with `go`. A channel is the pipe between them, and a channel operation blocks until the other side is ready, which is how Go avoids the shared-state problem. The `select` statement waits on several channels at once.</p><pre><code>go func() {
+	results &lt;- fetch(&quot;https://example.com&quot;)
+}()
+
+select {
+case r := &lt;-results:
+	fmt.Println(r)
+case &lt;-time.After(2 * time.Second):
+	fmt.Println(&quot;timed out&quot;)
+}</code></pre></section><section><h2>The HTTP server in Go</h2><p>The standard library has an HTTP server, and a handler is a function that takes a writer and a request. The `net/http` package routes with a mux, and there is no framework needed for a service of any ordinary size.</p><pre><code>mux := http.NewServeMux()
+mux.HandleFunc(&quot;GET /tracks&quot;, func(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set(&quot;Content-Type&quot;, &quot;application/json&quot;)
+	json.NewEncoder(w).Encode(tracks)
+})
+
+http.ListenAndServe(&quot;:8080&quot;, mux)</code></pre></section><section><h2>The modules and the build</h2><p>A Go project is a module, and `go.mod` names it and its dependencies. `go mod init` creates the file, `go get` adds a dependency and `go mod tidy` removes the ones that are not used. The build produces a single static binary with no runtime to install, which is why Go deploys so cleanly.</p><pre><code>go mod init github.com/imon/api
+go get github.com/go-chi/chi/v5
+go mod tidy
+
+go build -o bin/api ./cmd/api
+./bin/api
+
+go test ./...
+go vet ./...</code></pre></section><section><h2>The slices</h2><p>A slice is a view into an array: a pointer, a length and a capacity. Appending past the capacity copies the whole thing, which is why appending to a slice you did not mean to grow is a subtle bug.</p><pre><code>s := []int{1, 2, 3}
+s = append(s, 4)          // may or may not copy
+
+b := make([]int, 0, 100)   // room for 100, length 0
+b = append(b, x)
+
+s2 := s[1:3]   // a view, shares the same array</code></pre></section><section><h2>The maps</h2><p>A map is a hash table, and reading a missing key gives the zero value rather than an error — which is why the comma-ok form exists. The comma-ok form is the only way to tell &quot;not there&quot; from &quot;there and it is empty&quot;.</p><pre><code>m := map[string]int{&quot;a&quot;: 1}
+
+v := m[&quot;missing&quot;]   // 0, and no error
+v, ok := m[&quot;missing&quot;]  // 0, false
+
+delete(m, &quot;a&quot;)
+for k, v := range m { ... }</code></pre></section><section><h2>The pointers</h2><p>A pointer is an address. Go passes copies, so a function that has to change the caller's value takes a pointer to it. The exception is a slice, a map, a channel and a function, which are already reference types.</p><pre><code>func setName(p *Product) {
+	p.Name = &quot;new&quot;
+}
+
+p := &amp;Product{}
+setName(p)
+
+// the pointer is not needed for a slice
+func add(s []int) { s[0] = 99 }   // this changes the caller's slice</code></pre></section><section><h2>The interfaces</h2><p>An interface is a set of methods, and any type with those methods satisfies it implicitly. The interface is defined by the consumer, not the producer, which is why the standard library interfaces are small.</p><pre><code>type Reader interface {
+	Read(p []byte) (int, error)
+}
+
+// os.File, strings.Reader and bytes.Buffer all satisfy it
+
+func readAll(r Reader) { ... }</code></pre></section><section><h2>The defer</h2><p>A deferred call runs when the function returns, not when the statement is reached. The arguments are evaluated at the moment of the defer, so `defer f(x)` captures the value of x now, while `defer f()` evaluates it later.</p><pre><code>defer file.Close()          // runs at the end
+defer fmt.Println(i)        // prints the value of i now
+defer fmt.Println()          // prints at the end
+
+// and the order is LIFO
+defer fmt.Println(&quot;first&quot;)
+defer fmt.Println(&quot;second&quot;)
+// second, then first</code></pre></section><section><h2>The goroutine</h2><p>A goroutine is a function that runs concurrently with the one that started it. It is cheap — a few kilobytes of stack — so the idiom is to start one per connection rather than to pool them.</p><pre><code>go handle(conn)
+
+// it starts and the caller carries on
+// and it is not waited for unless something waits for it</code></pre></section><section><h2>How the scheduler runs them</h2><p>The runtime has a small number of OS threads and many goroutines. A goroutine that blocks on a channel or a syscall hands its thread to another goroutine, so the thread count stays small while the goroutine count is large.</p><pre><code>GOMAXPROCS   the OS threads to use
+GOMAXPROCS=1  a single thread, still many goroutines
+
+runtime.NumGoroutine()   how many are running
+runtime.Gosched()        yield</code></pre></section><section><h2>The unbuffered channel</h2><p>An unbuffered channel has no space, so a send blocks until a receiver takes the value. That makes the handoff itself the synchronisation point, and it is why an unbuffered channel is a way to pass work without a lock.</p><pre><code>ch := make(chan int)
+
+go func() { ch &lt;- 42 }()   // blocks until someone reads
+
+v := &lt;-ch   // the handoff happens here</code></pre></section><section><h2>The buffered channel</h2><p>A buffered channel has room, so the sender does not block until the buffer is full. The buffer size is the number of items that can be in flight, and it is the knob that controls how much work is outstanding.</p><pre><code>ch := make(chan int, 100)
+
+ch &lt;- 1   // does not block
+
+// the buffer decouples the producer from the consumer</code></pre></section><section><h2>The channel directions</h2><p>A channel can be declared as send-only or receive-only, and the compiler enforces it. A function that only sends is given a send-only channel, so it cannot accidentally drain the queue.</p><pre><code>func produce(out chan&lt;- int) { out &lt;- 1 }
+func consume(in &lt;-chan int) { v := &lt;-in }
+
+ch := make(chan int)
+go produce(ch)
+consume(ch)</code></pre></section><section><h2>Closing a channel</h2><p>The sender closes the channel and the receiver notices. A closed channel returns the zero value immediately, which is why a `for range` over it ends rather than blocking forever. Closing a channel twice panics.</p><pre><code>ch := make(chan int)
+go func() {
+	defer close(ch)
+	for i := 0; i &lt; 10; i++ {
+		ch &lt;- i
+	}
+}()
+
+for v := range ch { fmt.Println(v) }   // ends when closed</code></pre></section><section><h2>The select</h2><p>A select waits on several channel operations at once and takes the first that becomes ready. It is how a goroutine handles a timeout, a cancellation and a result in one place, and the default case makes it non-blocking.</p><pre><code>select {
+case v := &lt;-results:
+	return v
+case &lt;-ctx.Done():
+	return ctx.Err()
+case &lt;-time.After(2 * time.Second):
+	return errors.New(&quot;timeout&quot;)
+default:
+	return nil   // nothing was ready
+}</code></pre></section><section><h2>The WaitGroup</h2><p>A WaitGroup counts the goroutines that are running and waits for the count to reach zero. Add before you start the goroutine and Done at the end of it, and the count going negative is a panic.</p><pre><code>var wg sync.WaitGroup
+
+for _, item := range items {
+	wg.Add(1)
+	go func(i Item) {
+		defer wg.Done()
+		process(i)
+	}(item)
+}
+
+wg.Wait()</code></pre></section><section><h2>The mutex</h2><p>A mutex protects a shared variable. The `sync.Mutex` is not reentrant, so a function that locks must not call another that locks, and the `defer Unlock` is what makes the unlock happen on every path out.</p><pre><code>var mu sync.Mutex
+
+mu.Lock()
+value++
+mu.Unlock()
+
+// in a function:
+mu.Lock()
+defer mu.Unlock()</code></pre></section><section><h2>The RWMutex</h2><p>A RWMutex allows many readers or one writer, and it is only worth it when the reads are frequent and the writes are rare. Holding the read lock for a long time starves the writer.</p><pre><code>var mu sync.RWMutex
+
+mu.RLock()
+value := m[k]
+mu.RUnlock()
+
+mu.Lock()
+m[k] = value
+mu.Unlock()</code></pre></section><section><h2>sync.Once</h2><p>A Once runs its function exactly once, however many goroutines call it. It is how a lazily initialised value is set up safely without a lock around every read.</p><pre><code>var once sync.Once
+
+func setup() {
+	once.Do(func() {
+		pool = NewPool()
+	})
+}
+
+// safe to call from many goroutines</code></pre></section><section><h2>sync.Cond</h2><p>A condition variable lets goroutines wait for something to become true. It is used with a mutex, and the `Wait` call releases the lock and takes it back, which is the part that is easy to get wrong.</p><pre><code>mu.Lock()
+for !ready {
+	cond.Wait()   // releases mu, waits, takes mu back
+}
+mu.Unlock()
+
+// the writer:
+mu.Lock()
+ready = true
+cond.Broadcast()
+mu.Unlock()</code></pre></section><section><h2>sync.Pool</h2><p>A pool holds objects that can be reused, and it is emptied at every garbage collection. It is for the short-lived objects in a hot path — buffers, encoders — and not for anything that has to stay alive.</p><pre><code>var bufPool = sync.Pool{
+	New: func() any { return new(bytes.Buffer) },
+}
+
+buf := bufPool.Get().(*bytes.Buffer)
+buf.Reset()
+// use it
+bufPool.Put(buf)</code></pre></section><section><h2>The context</h2><p>A context carries a deadline, a cancellation signal and values across the call chain. It is passed as the first argument to every function that does I/O, and the rule is that the callee never creates the context — it only receives and forwards one.</p><pre><code>ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+defer cancel()
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	// the request is cancelled when the client goes away
+}</code></pre></section><section><h2>The deadline and the values</h2><p>A context can carry a deadline and a value, and both are read through methods. The value key has to be a type of its own, which is how two packages avoid colliding on the same key.</p><pre><code>ctx, cancel := context.WithTimeout(ctx, time.Second)
+defer cancel()
+
+deadline, ok := ctx.Deadline()
+
+type ctxKey string
+ctx = context.WithValue(ctx, ctxKey(&quot;user&quot;), userID)
+id := ctx.Value(ctxKey(&quot;user&quot;))</code></pre></section><section><h2>context.AfterFunc</h2><p>AfterFunc runs a function when the context is cancelled, and it returns a stop function so the caller can cancel it. It is the way to clean up a resource when the work it belongs to is abandoned.</p><pre><code>stop := context.AfterFunc(ctx, func() {
+	conn.Close()
+})
+defer stop()
+
+// stop() returns true if it prevented the function from running</code></pre></section><section><h2>The pipeline pattern</h2><p>A pipeline is a chain of stages connected by channels. Each stage reads from its input channel and writes to its output one, and the stages run concurrently, so the slow one sets the throughput.</p><pre><code>gen := func() &lt;-chan int { ... }(out chan int)
+
+square := func(in &lt;-chan int, out chan int) { ... }
+
+out := make(chan int)
+go square(in, out)
+go square(out, out2)</code></pre></section><section><h2>Fan-out and fan-in</h2><p>Fan-out sends the same work to several goroutines and fan-in collects the results back into one channel. Together they are how one slow input is turned into many parallel operations without the caller managing any of it.</p><pre><code>// fan-out
+for i := 0; i &lt; 5; i++ {
+	go func() { results &lt;- work() }()
+}
+
+// fan-in
+for i := 0; i &lt; 5; i++ {
+	go func() { results &lt;- work() }()
+}
+// results is one channel, five writers</code></pre></section><section><h2>The bounded worker pool</h2><p>A worker pool is a fixed number of workers reading from one channel. The bound is the point: it caps the concurrency, so the downstream service sees a steady rate rather than a spike.</p><pre><code>jobs := make(chan Job, 100)
+results := make(chan Result, 100)
+
+for w := 1; w &lt;= 10; w++ {
+	go func() {
+		for job := range jobs {
+			results &lt;- process(job)
+		}
+	}()
+}
+
+for _, j := range items { jobs &lt;- j }
+close(jobs)</code></pre></section><section><h2>The race detector</h2><p>The race detector finds the data races that the compiler cannot. It is a build flag rather than a setting, and it is the only way to be sure that two goroutines are not touching the same variable.</p><pre><code>go test -race ./...
+go run -race ./cmd/api
+
+# it reports both goroutines and the line each one was on</code></pre></section><section><h2>The atomic operations</h2><p>The atomic operations do a read or a write without a lock. A counter incremented from many goroutines needs one, and it is much cheaper than a mutex for a single value.</p><pre><code>var count atomic.Int64
+
+count.Add(1)
+v := count.Load()
+count.Store(0)
+count.CompareAndSwap(1, 2)</code></pre></section><section><h2>The graceful shutdown</h2><p>A server that is killed mid-request drops the connection. The graceful shutdown listens for the interrupt signal, stops accepting new work, waits for the in-flight requests and then closes — and that is what the `http.Server` methods are for.</p><pre><code>srv := &amp;http.Server{Addr: &quot;:8080&quot;, Handler: mux}
+
+go srv.ListenAndServe()
+
+&lt;-sigChan
+ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+defer cancel()
+srv.Shutdown(ctx)</code></pre></section><section><h2>The containers are processes</h2><p>The first seven exercises are about what a container actually is: a process, with the kernel features used to isolate it. Everything else in the chapter builds on that idea.</p><pre><code>a container is a normal process
+the isolation comes from the kernel:
+  namespaces   what it can see
+  cgroups      how much it can use
+  chroot       which filesystem it sees</code></pre></section><section><h2>The namespaces</h2><p>A namespace gives a process its own view of a kernel resource. The pid namespace gives it its own process list starting at one, the mount namespace its own filesystem view, and the network namespace its own interfaces.</p><pre><code>unshare --pid --fork --mount-proc sleep 100
+unshare --net ip link
+unshare --uts hostname
+
+lsns --target $$</code></pre></section><section><h2>The filesystem isolation</h2><p>Chroot changes the root of the filesystem view, and pivot_root replaces it properly so the old root is gone. Chroot is enough to confuse a program that uses absolute paths, and pivot_root is enough to actually contain it.</p><pre><code>chroot /var/lib/notes chroot
+pivot_root new_root put_old
+
+unshare --mount chroot /var/lib/notes /bin/sh</code></pre></section><section><h2>Mounting proc, sys and dev</h2><p>A container needs `/proc` for the process list, `/sys` for the kernel state and `/dev` for the devices. Mounting them into the new root is a required step in building a container by hand, and getting the flags wrong is what causes the classic &quot;no such file or directory&quot; on `/proc`.</p><pre><code>mount -t proc proc $ROOT/proc
+mount -t sysfs sys $ROOT/sys
+mount --bind /dev $ROOT/dev
+mount -t tmpfs tmpfs $ROOT/dev/shm</code></pre></section><section><h2>The cgroups</h2><p>A cgroup limits what a group of processes may use. The memory limit is a hard cap and the CPU limit is a share of the time, and the accounting is what the container runtime reads to decide whether to kill a container.</p><pre><code>mkdir /sys/fs/cgroup/notes
+
+# the memory limit
+echo $((128 * 1024 * 1024)) &gt; /sys/fs/cgroup/notes/memory.max
+
+# the cpu share
+echo 50000 &gt; /sys/fs/cgroup/notes/cpu.weight
+
+cat /sys/fs/cgroup/notes/memory.current</code></pre></section><section><h2>The pid limit and the cleanup</h2><p>A cgroup has to be cleaned up or the limits stay applied to everything that starts afterwards. The reliable pattern is to kill everything in the group first and then remove it, and to make sure the cleanup happens even when the process fails.</p><pre><code>echo 100 &gt; /sys/fs/cgroup/notes/pids.max
+
+# the cleanup, and it has to happen on every path
+kill $(cat /sys/fs/cgroup/notes/cgroup.procs) 2&gt;/dev/null
+rmdir /sys/fs/cgroup/notes</code></pre></section><section><h2>The user namespace</h2><p>A user namespace maps the users inside the container onto the users outside it. It is what lets a process inside appear as root without being root on the host, and it is the last of the isolation pieces.</p><pre><code>unshare --user --map-root-user id
+#   uid=0(root) gid=0(root)
+
+cat /proc/self/uid_map
+#   0 1000 1</code></pre></section><section><h2>The CNI plugin</h2><p>The CNI is the plugin that puts a container on a network. The runtime calls it with four arguments — the container id, the namespace, the network name and the configuration — and the plugin sets up the interface and returns the result.</p><pre><code>CNI_COMMAND=ADD
+CNI_CONTAINERID=abc123
+CNI_NETNS=/var/run/netns/cni-abc123
+CNI_IFNAME=eth0
+CNI_PATH=/opt/cni/bin
+
+./cnictl add eth0 net1</code></pre></section><section><h2>The IPAM</h2><p>IPAM is the part that hands out the addresses. A file-based one keeps a small JSON file of the allocations, which is enough for a lab and shows exactly what the real ones do with a database instead.</p><pre><code>{
+  &quot;cni.dev/allocations&quot;: [
+    {
+      &quot;containerID&quot;: &quot;abc123&quot;,
+      &quot;ip&quot;: &quot;10.244.1.7/24&quot;,
+      &quot;gateway&quot;: &quot;10.244.1.1&quot;
+    }
+  ]
+}</code></pre></section><section><h2>The network namespace and the veth pair</h2><p>A veth pair is two ends of a virtual cable. One end goes in the container namespace and the other on the bridge, and the pair is how a container reaches the network.</p><pre><code>ip netns add cni-abc123
+
+ip link add veth0 type veth peer name veth1
+ip link set veth1 netns cni-abc123
+
+ip addr add 10.244.1.7/24 dev veth1
+ip netns exec cni-abc123 ip link set veth1 up</code></pre></section><section><h2>The bridge</h2><p>A Linux bridge is a software switch. The veth ends and the physical interface are all ports on it, and the bridge is what makes the containers on it able to reach each other.</p><pre><code>ip link add name br0 type bridge
+ip link set br0 up
+
+ip link set veth0 master br0
+ip addr add 10.244.1.0/24 dev br0</code></pre></section><section><h2>The routing and the NAT</h2><p>To leave the bridge the traffic has to be routed, so IP forwarding is switched on and a masquerade rule rewrites the source address on the way out. Without the rule the outside world cannot answer the container.</p><pre><code>sysctl -w net.ipv4.ip_forward=1
+
+iptables -t nat -A POSTROUTING -s 10.244.1.0/24 ! -o br0 -j MASQUERADE
+iptables -A FORWARD -i br0 -o eth0 -j ACCEPT</code></pre></section><section><h2>The DNS</h2><p>The DNS inside the container is a resolver that points at the cluster DNS, and the resolver is configured with the cluster domain and the service domain. It is the last piece that makes the container a first-class member of the cluster network.</p><pre><code>cat /etc/resolv.conf
+#   nameserver 10.96.0.10
+#   search default.svc.cluster.local svc.cluster.local cluster.local
+
+ip netns exec cni-abc123 ping notes.default.svc.cluster.local</code></pre></section><section><h2>The VXLAN overlay</h2><p>VXLAN carries the pod traffic over the physical network in an encapsulated packet. It is what lets pods on different machines reach each other while the machines stay on one flat layer-2 network.</p><pre><code>ip link add vxlan0 type vxlan id 100 \
+  dstport 4789 \
+  local 192.168.1.10 \
+  remote 192.168.1.11 \
+  dev eth0
+
+ip addr add 10.244.2.0/24 dev vxlan0</code></pre></section><section><h2>The CNI in Kubernetes</h2><p>The plugin that runs in Kubernetes is the same contract: the runtime calls it and it returns the interfaces and the routes. The difference is the configuration, which comes from the cluster network and the pod spec rather than from a file.</p><pre><code>cniVersion: 0.4.0
+name: &quot;mycni&quot;
+type: &quot;mycni&quot;
+
+ipam:
+  type: &quot;host-local&quot;
+  subnet: &quot;10.244.1.0/24&quot;
+  dataDir: &quot;/run/cni/ipam&quot;</code></pre></section><section><h2>Check your understanding</h2><p>Write a Go program that reads a file, handles the error and serves it over HTTP, and say how a goroutine and a channel work together.</p></section><section><h2>Practice</h2><ul><li><a href="../../node.html?exercise=go-001-containers-are-just-processes">Containers are just processes</a></li><li><a href="../../node.html?exercise=go-002-process-isolation-with-linux-namespaces">Process isolation with Linux namespaces</a></li><li><a href="../../node.html?exercise=go-003-filesystem-isolation-with-chroot-and-piv">Filesystem isolation with chroot and piv</a></li><li><a href="../../node.html?exercise=go-004-mounting-proc-sys-and-dev">Mounting proc sys and dev</a></li><li><a href="../../node.html?exercise=go-005-limiting-memory-and-cpu-with-cgroups">Limiting memory and CPU with cgroups</a></li><li><a href="../../node.html?exercise=go-006-pid-limits-and-reliable-cgroup-cleanup">Pid limits and reliable cgroup cleanup</a></li><li><a href="../../node.html?exercise=go-007-user-namespace-and-id-mapping">User namespace and id mapping</a></li><li><a href="../../node.html?exercise=go-008-lab-07-diagram-sources">Lab diagram sources</a></li><li><a href="../../node.html?exercise=go-009-lab-series-building-docker-from-scratch-">Lab series building Docker from scratch</a></li><li><a href="../../node.html?exercise=go-010-building-docker-from-scratch-detailed-la">Building Docker from scratch detailed lab</a></li><li><a href="../../node.html?exercise=go-011-prerequisites-building-docker-from-scrat">Prerequisites building Docker from scrat</a></li><li><a href="../../node.html?exercise=go-012-lab-01-cni-fundamentals-project-bootstra">Lab cni fundamentals project bootstra</a></li><li><a href="../../node.html?exercise=go-013-lab-02-implement-file-based-ipam">Lab implement file based ipam</a></li><li><a href="../../node.html?exercise=go-014-lab-03-network-namespace-operations">Lab network namespace operations</a></li><li><a href="../../node.html?exercise=go-015-lab-04-virtual-ethernet-veth-pairs">Lab virtual ethernet veth pairs</a></li><li><a href="../../node.html?exercise=go-016-lab-05-linux-bridge-setup">Lab Linux bridge setup</a></li><li><a href="../../node.html?exercise=go-017-lab-06-single-container-e2e-connectivity">Lab single container e2e connectivity</a></li><li><a href="../../node.html?exercise=go-018-lab-07-multi-container-on-same-bridge">Lab multi container on same bridge</a></li><li><a href="../../node.html?exercise=go-019-lab-08-routing-ip-forwarding">Lab routing IP forwarding</a></li><li><a href="../../node.html?exercise=go-020-lab-09-nat-internet-access">Lab NAT internet access</a></li><li><a href="../../node.html?exercise=go-021-lab-10-dns-configuration">Lab DNS configuration</a></li><li><a href="../../node.html?exercise=go-022-lab-11-build-cnictl-debug-cli">Lab build cnictl debug CLI</a></li><li><a href="../../node.html?exercise=go-023-lab-12-vxlan-overlay-fundamentals">Lab vxlan overlay fundamentals</a></li><li><a href="../../node.html?exercise=go-024-lab-13-multi-node-cni-with-vxlan">Lab multi Node cni with vxlan</a></li><li><a href="../../node.html?exercise=go-025-lab-14-docker-runtime-integration">Lab Docker runtime integration</a></li><li><a href="../../node.html?exercise=go-026-lab-15-kubernetes-integration-with-custo">Lab Kubernetes integration with custom</a></li><li><a href="../../node.html?exercise=go-027-lab-15-diagrams">Lab diagrams</a></li><li><a href="../../node.html?exercise=go-028-cni-plugin-development-lab-list">Cni plugin development lab list</a></li><li><a href="../../node.html?exercise=go-029-cni-plugin-development-complete-labs-pla">Cni plugin development complete labs pla</a></li><li><a href="../../node.html?exercise=go-030-lab-11-build-cnictl-debug-cli">Lab build cnictl debug CLI (Part 2)</a></li><li><a href="../../node.html?exercise=go-042-goroutines">Node.js Goroutines</a></li><li><a href="../../node.html?exercise=go-043-how-go-schedules-goroutines">How Go schedules goroutines</a></li><li><a href="../../node.html?exercise=go-044-channels-unbuffered-channels">Channels unbuffered channels</a></li><li><a href="../../node.html?exercise=go-045-buffered-channels-channel-directions">Buffered channels channel directions</a></li><li><a href="../../node.html?exercise=go-046-closing-channels-range-over-channels">Closing channels range over channels</a></li><li><a href="../../node.html?exercise=go-047-understanding-select-statement">Understanding select statement</a></li><li><a href="../../node.html?exercise=go-048-waitgroups">Node.js Waitgroups</a></li><li><a href="../../node.html?exercise=go-049-mutexes-mutex-rwmutex">Mutexes mutex rwmutex</a></li><li><a href="../../node.html?exercise=go-050-sync-once-cond-pool-in-sync-package">Sync once cond pool in sync package</a></li><li><a href="../../node.html?exercise=go-051-context-basics-cancellation">Context basics cancellation</a></li><li><a href="../../node.html?exercise=go-052-context-timeout-deadline-values">Context timeout deadline values</a></li><li><a href="../../node.html?exercise=go-053-afterfunc-withoutcancel-real-world-usage">Afterfunc withoutcancel real world usage</a></li><li><a href="../../node.html?exercise=go-054-concurrency-pattern-pipeline">Concurrency pattern pipeline</a></li><li><a href="../../node.html?exercise=go-055-concurrency-pattern-fan-out-fan-in">Concurrency pattern fan out fan pipeline</a></li><li><a href="../../node.html?exercise=go-056-concurrency-pattern-worker-pools">Concurrency pattern worker pools</a></li><li><a href="../../node.html?exercise=go-057-race-conditions-detection">Race conditions detection</a></li><li><a href="../../node.html?exercise=go-058-atomic-operations">Atomic operations</a></li><li><a href="../../node.html?exercise=go-059-error-handling-graceful-shutdown">Error handling graceful shutdown</a></li><li><a href="../../node.html?exercise=go-060-go-concurrency-labs-learning-plan">Go concurrency labs learning plan</a></li><li><a href="../../node.html?exercise=go-061-lab-1-test-driven-development-in-go-hell">Lab test driven development in Go hell</a></li><li><a href="../../node.html?exercise=go-062-lab-2-for-loops-arrays-and-slices">Lab for loops arrays and slices</a></li><li><a href="../../node.html?exercise=go-063-structs-methods-interfaces">Structs methods interfaces</a></li><li><a href="../../node.html?exercise=go-064-introduction">Node.js Introduction</a></li><li><a href="../../node.html?exercise=go-065-go-maps">Go maps</a></li><li><a href="../../node.html?exercise=go-066-maps">Set up the Go phone book</a></li><li><a href="../../node.html?exercise=go-067-maps">Store contacts in a Go map</a></li><li><a href="../../node.html?exercise=go-068-pointers">Node.js Pointers</a></li><li><a href="../../node.html?exercise=go-069-go-arrays-memory-internals">Go arrays memory internals</a></li><li><a href="../../node.html?exercise=go-070-go-slices">Go slices</a></li><li><a href="../../node.html?exercise=go-077-rest-api-using-go-postgresql-with-docker">REST API using Go PostgreSQL with Docker</a></li><li><a href="../../node.html?exercise=go-078-instrumenting-go-applications-with-prome">Instrumenting Go applications with prome</a></li><li><a href="../../node.html?exercise=go-079-integrating-prometheus-for-metrics-colle">Integrating Prometheus for metrics collects</a></li><li><a href="../../node.html?exercise=go-080-building-grafana-dashboards-for-visualiz">Building Grafana dashboards for visualizations</a></li><li><a href="../../node.html?exercise=go-081-deploying-go-rest-api-on-kubernetes">Deploying Go REST API on Kubernetes</a></li><li><a href="../../node.html?exercise=go-082-deploying-go-rest-api-with-prometheus-on">Deploying Go REST API with Prometheus application</a></li><li><a href="../../node.html?exercise=go-083-deploying-go-rest-api-with-prometheus-an">Deploying Go REST API with Prometheus and</a></li><li><a href="../../node.html?exercise=go-085-gobox-process-manager-lab">Gobox process manager lab</a></li><li><a href="../../node.html?exercise=go-086-gobox-process-manager-lab">Gobox process manager lab (Part 2)</a></li></ul></section><nav aria-label="Chapter navigation"><a href="full-stack.html">Previous chapter</a><a href="go-docker-go-labs.html">Next chapter</a></nav></main></body></html>

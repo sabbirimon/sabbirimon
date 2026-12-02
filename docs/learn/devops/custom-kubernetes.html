@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Custom · Kubernetes · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">DevOps Lab</a></p><h1>Custom · Kubernetes</h1><p>The free-form Kubernetes exercises.</p><section><h2>Put it in the cluster</h2><p>The manifests for the workload, the service and the configuration. A working set applies with one command and the service answers inside the cluster.</p><pre><code>kubectl apply -f .
+kubectl get all
+kubectl port-forward svc/notes 8080:80</code></pre></section><section><h2>Make it survive</h2><p>The health checks, the resource limits and the rollout strategy are what turn a deployment that works into one that keeps working. A pod with no liveness probe is a pod that stays broken.</p><pre><code>livenessProbe:
+  httpGet:
+    path: /health
+    port: 8080
+
+strategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxUnavailable: 0
+    maxSurge: 1</code></pre></section><section><h2>Choose the right resource</h2><p>A Deployment is for a stateless service that must keep a set number of replicas running. A StatefulSet is for something with an identity that has to be stable, such as a database. A Job is for work that finishes.</p><pre><code>Deployment  stateless service, N replicas
+StatefulSet stable identity, ordered start, persistent volume
+Job         run to completion, then exit</code></pre></section><section><h2>Keep the configuration out of the image</h2><p>The image holds the same bits every time; the environment holds what changes. ConfigMaps for plain settings, Secrets for credentials, and the deployment references them rather than baking them into the image.</p><pre><code>kubectl create configmap notes-config --from-literal=LOG_LEVEL=info
+kubectl create secret generic notes-secret --from-literal=TOKEN=...
+
+envFrom:
+  - secretRef:
+      name: notes-secret</code></pre></section><section><h2>Prove the rollout works</h2><p>Change the image, watch the rollout, and check the old pods went away cleanly. `kubectl rollout undo` puts the last good version back, which is the difference between a bad release and an outage.</p><pre><code>kubectl set image deployment/notes notes=notes:v2
+kubectl rollout status deployment/notes
+kubectl rollout undo deployment/notes</code></pre></section><section><h2>The namespace first</h2><p>A resource that goes into the wrong namespace is a resource you will not find. Creating the namespace and putting everything in it is the first line of every manifest, and it makes the cleanup at the end one command.</p><pre><code>kubectl create namespace notes
+kubectl apply -n notes -f .
+
+kubectl get all -n notes
+kubectl delete namespace notes   # takes everything with it</code></pre></section><section><h2>A manifest that applies</h2><p>A manifest that applies cleanly is one whose kinds are right, whose names are unique in their namespace and whose references point at things that exist. The dry-run is how you find out before the cluster does.</p><pre><code>kubectl apply --dry-run=server -f deployment.yaml
+kubectl apply --dry-run=client -f deployment.yaml
+
+# the server dry run validates against the real API</code></pre></section><section><h2>The service and the port</h2><p>The Service points at the pods by label and the port, and the container port in the pod is what the target port refers to. A Service whose selector does not match the pod labels has no endpoints, and that is the usual reason a service answers nothing.</p><pre><code>apiVersion: v1
+kind: Service
+metadata:
+  name: notes
+spec:
+  selector:
+    app: notes
+  ports:
+    - port: 80
+      targetPort: 8080
+
+kubectl get endpoints notes
+#   NAME    ENDPOINTS
+#   notes   10.244.1.7:8080</code></pre></section><section><h2>The ingress</h2><p>An Ingress is a router in front of the services. It needs an ingress controller to run in the cluster, and without one the Ingress object exists and nothing happens — which is a common confusion.</p><pre><code>apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: notes
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+    - host: notes.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: notes
+                port: {number: 80}
+
+kubectl get ingress</code></pre></section><section><h2>The resource requests</h2><p>A request is what the pod reserves and a limit is what it may use. A request with no limit lets the pod take the whole node, and one pod can then take the cluster down.</p><pre><code>resources:
+  requests:
+    memory: &quot;128Mi&quot;
+    cpu: &quot;100m&quot;
+  limits:
+    memory: &quot;512Mi&quot;
+    cpu: &quot;500m&quot;
+
+kubectl top pod notes</code></pre></section><section><h2>The disruption budget</h2><p>A disruption budget says how many pods may be taken down at once. It is what stops a node drain from taking the whole service with it, and it is worth adding to anything with more than one replica.</p><pre><code>apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: notes
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: notes
+
+kubectl drain node-1   # respects the budget</code></pre></section><section><h2>The HPA</h2><p>The horizontal autoscaler watches a metric and changes the replica count. It needs the metrics server, and it reacts on a window, so it is always a little behind the load that caused it.</p><pre><code>kubectl autoscale deployment/notes --min=3 --max=20 --cpu-percent=70
+
+kubectl get hpa
+#   TARGETS   MINPODS  MAXPODS  REPLICAS  AGE
+#   62%/70%   3        20       3         5m</code></pre></section><section><h2>The network policy</h2><p>A network policy is a firewall for the pods, and the default is to allow everything. Adding one policy for one pod puts that pod behind a firewall and every other pod is still open.</p><pre><code>apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: notes-from-gateway
+spec:
+  podSelector:
+    matchLabels: {app: notes}
+  policyTypes: [&quot;Ingress&quot;]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app: gateway}}
+      ports:
+        - {protocol: TCP, port: 8080}</code></pre></section><section><h2>Checking the rollout</h2><p>A rollout that is stuck is usually new pods that never become ready. The status command says which, and the describe of one of the new pods says why.</p><pre><code>kubectl rollout status deployment/notes
+#   waiting for rollout to finish: 1 of 3 updated...
+
+kubectl get pods -l app=notes
+kubectl describe pod &lt;new-pod&gt; | grep -A5 Conditions</code></pre></section><section><h2>Tearing it down</h2><p>Deleting the namespace removes everything in it, which is the cleanest way to leave a cluster as you found it. The order matters when there are finalizers: the namespace waits for its contents.</p><pre><code>kubectl delete namespace notes
+kubectl get namespace notes
+#   Terminating   (it waits for the contents to go)
+
+kubectl get all -n notes   # empty</code></pre></section><section><h2>A checklist</h2><p>Every one of these exercises needs the same things: the workload, the service, the configuration, the probes, the resources and the rollback. Writing them down once turns each exercise into filling in the same six slots.</p><pre><code>1  deployment   replicas, image, resources
+2  service      selector, port
+3  config       configmap, secret
+4  probes       liveness, readiness
+5  policy       networkpolicy, pdb
+6  rollback     kubectl rollout undo</code></pre></section><section><h2>Check your understanding</h2><p>Deploy a service to a cluster with health checks and a rolling strategy, and say what each one is for.</p></section><section><h2>Practice</h2><ul><li><a href="../../devops.html?exercise=custom-002-nginx-log-monitoring-with-sidecar-contai">Nginx log monitoring with sidecar container</a></li><li><a href="../../devops.html?exercise=custom-003-kubernetes-network-traffic-path">Kubernetes network traffic path</a></li></ul></section><nav aria-label="Chapter navigation"><a href="custom-docker.html">Previous chapter</a><a href="observability.html">Next chapter</a></nav></main></body></html>

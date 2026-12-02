@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java · Exceptions · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">Java &amp; Kotlin Lab</a></p><h1>Java · Exceptions</h1><p>Deal with failure in a way the compiler is happy with.</p><section><h2>An exception is an object</h2><p>When something goes wrong the JVM throws an object. If nothing catches it, the program stops and prints a stack trace. Catching it lets the program carry on.</p><pre><code>public static void main(String[] args) {
+    try {
+        int value = Integer.parseInt(&quot;not a number&quot;);
+        System.out.println(value);
+    } catch (NumberFormatException error) {
+        System.out.println(&quot;That was not a number&quot;);
+    }
+}</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DGAe5oB742dw">ACID properties in databases</a></p></section><section><h2>Throwing one yourself</h2><p>A method that cannot do what it was asked says so by throwing. `throws` in the signature tells the caller that it might happen, so the caller has to deal with it.</p><pre><code>public static int scoreOf(String[] rows) throws IOException {
+    if (rows.length == 0) {
+        throw new IOException(&quot;the file was empty&quot;);
+    }
+    return Integer.parseInt(rows[0]);
+}</code></pre></section><section><h2>finally and try-with-resources</h2><p>A `finally` block runs whether or not the try succeeded. When a try block opens something that has to be closed, try-with-resources closes it for you, even when the code throws.</p><pre><code>try (BufferedReader reader = new BufferedReader(new FileReader(&quot;scores.txt&quot;))) {
+    String line = reader.readLine();
+    System.out.println(line);
+} catch (IOException error) {
+    System.out.println(&quot;could not read the file&quot;);
+}
+
+// try {
+//     ...
+// } finally {
+//     System.out.println(&quot;always runs&quot;);
+// }</code></pre></section><section><h2>Checked and unchecked</h2><p>A checked exception must be caught or declared. An unchecked one — a RuntimeException such as NullPointerException — is a programming mistake, and the compiler does not force you to handle it.</p><pre><code>Checked:    IOException, SQLException — must catch or declare
+Unchecked:  NullPointerException, ArrayIndexOutOfBoundsException
+
+public static void main(String[] args) throws IOException {
+    // declaring it is handling it
+}</code></pre></section><section><h2>Check your understanding</h2><p>Catch an exception that can be thrown, throw one of your own and say what a finally block is for.</p></section><section><h2>Practice</h2><ul><li><a href="../../java.html?exercise=java-24-exceptions">Catch an exception</a></li><li><a href="../../java.html?exercise=java-25-throw-exception">Throw IllegalArgumentException</a></li></ul></section><nav aria-label="Chapter navigation"><a href="java-classes.html">Previous chapter</a><a href="java-collections.html">Next chapter</a></nav></main></body></html>

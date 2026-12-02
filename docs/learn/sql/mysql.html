@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MySQL · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">SQL Lab</a></p><h1>MySQL</h1><p>Install MySQL, move between databases and use the commands that are specific to it.</p><section><h2>The server, the client and the socket</h2><p>MySQL is also a server and a client, and it talks over a Unix socket on the same machine and over TCP to everything else. A local connection with no host uses the socket; a connection with `-h 127.0.0.1` uses TCP. That distinction explains why a user allowed from localhost can be refused over TCP.</p><pre><code>mysql -u root -p                 local, over the socket
+mysql -u root -p -h 127.0.0.1   over TCP
+mysql -u root -p -P 3306        TCP on another port
+
+SHOW VARIABLES LIKE &quot;socket&quot;;</code></pre></section><section><h2>Reaching the console and choosing a database</h2><p>The `mysql` command takes you straight into the console. From there `SHOW DATABASES` lists what is there and `USE` picks one, which every later statement applies to. If you forget the `USE`, the server says &quot;No database selected&quot;, which is the clearest error message in the trade.</p><pre><code>mysql -u root -p
+SHOW DATABASES;
+USE shop;
+SHOW TABLES;
+SELECT DATABASE();</code></pre></section><section><h2>The statement you use to see everything</h2><p>`SHOW CREATE TABLE` prints the full definition of a table, exactly as the server holds it. It is the quickest way to check a column type or a foreign key without guessing, and it is the answer to most &quot;what does this table look like&quot; questions.</p><pre><code>SHOW CREATE TABLE customers\G
+
+DESCRIBE customers;
+SHOW COLUMNS FROM orders;</code></pre></section><section><h2>The MySQL types worth knowing</h2><p>MySQL has types for numbers, strings, dates and JSON. `VARCHAR` is a string with a length limit, `TEXT` is a long string, `INT` and `DECIMAL` are numbers, and `JSON` stores a document and lets you query inside it with `-&gt;` and `-&gt;&gt;`. `AUTO_INCREMENT` is the MySQL way of numbering rows automatically.</p><pre><code>CREATE TABLE products (
+  id         INT AUTO_INCREMENT PRIMARY KEY,
+  name       VARCHAR(180) NOT NULL,
+  price      DECIMAL(10, 2) NOT NULL,
+  attrs      JSON,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);</code></pre></section><section><h2>Reading rows, MySQL style</h2><p>The syntax is the same standard SQL, with a few MySQL touches. `LIMIT` takes a count and an offset, `LIKE` matches a pattern with `%` for anything and `_` for one character, and `IS NULL` finds the rows where a column was never filled in. `NOW()` and `CURDATE()` give the current date and time.</p><pre><code>SELECT id, name, price FROM products
+WHERE name LIKE '%shirt%' AND created_at &gt;= CURDATE() - INTERVAL 30 DAY
+ORDER BY price DESC
+LIMIT 10 OFFSET 20;</code></pre></section><section><h2>Users and privileges</h2><p>MySQL keeps its own users, separate from the operating system accounts, and each one is given privileges on a schema. `CREATE USER` makes one, `GRANT` gives it rights and `FLUSH PRIVILEGES` applies them. Granting only what is needed is the whole point: a reporting user should not be able to drop tables.</p><pre><code>CREATE USER 'report'@'localhost' IDENTIFIED BY 's3cret';
+GRANT SELECT, INSERT ON shop.* TO 'report'@'localhost';
+SHOW GRANTS FOR 'report'@'localhost';
+FLUSH PRIVILEGES;</code></pre></section><section><h2>Check your understanding</h2><p>Install MySQL, log into the console, switch databases with USE, print a table definition with SHOW CREATE TABLE, and create a user with only the privileges it needs.</p></section><section><h2>Practice</h2><ul><li><a href="../../sql.html?exercise=mysql-001-connect-flask-app-with-mysql">Connect Flask app with MySQL</a></li><li><a href="../../sql.html?exercise=mysql-002-flask-rest-api-with-mysql-container">Flask REST API with MySQL container</a></li><li><a href="../../sql.html?exercise=mysql-003-flask-rest-api-with-sqlalchemy-mysql-and">A Flask REST API with SQLAlchemy and MySQL</a></li><li><a href="../../sql.html?exercise=mysql-004-use-init-sql-to-automate-database-creati">Using init SQL to automate database creation</a></li><li><a href="../../sql.html?exercise=mysql-005-mount-docker-volume-to-store-mysql-data">Mount Docker volume to store MySQL database</a></li><li><a href="../../sql.html?exercise=mysql-006-save-this-install-sh">Save this install sh</a></li></ul></section><nav aria-label="Chapter navigation"><a href="postgresql.html">Previous chapter</a><a href="queries-and-filters.html">Next chapter</a></nav></main></body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TypeScript · Types · IMON World</title><link rel="stylesheet" href="../../study.css"></head>
+<body><header><nav aria-label="Site"><a href="../../courses.html">Course catalog</a><a href="../../watch/">Video library</a><a href="../../progress.html">My progress</a></nav></header><main><p><a href="./">TypeScript Lab</a></p><h1>TypeScript · Types</h1><p>Name every value you write and describe its shape precisely.</p><section><h2>The primitive types</h2><p>There are seven primitive types: string, number, boolean, bigint, symbol, null and undefined. `number` is a double-precision float, so there is no separate integer type. `null` and `undefined` are types in their own right in TypeScript, and under strictNullChecks they are not assignable to anything else.</p><pre><code>let name: string = &quot;Sabbir&quot;;
+let age: number = 29;
+let active: boolean = true;
+let id: bigint = 9007199254740993n;
+let token: symbol = Symbol(&quot;token&quot;);
+let nothing: null = null;
+let missing: undefined = undefined;</code></pre></section><section><h2>Arrays, tuples and the unknown index</h2><p>An array is written `T[]` or `Array&lt;T&gt;`, and both mean the same thing. A tuple is an array with a fixed length and a type for each position. Reading past the end of an array gives `T | undefined` under strictNullChecks, which is the compiler telling you the index might not exist.</p><pre><code>const scores: number[] = [88, 91, 76];
+const point: [number, number] = [10, 24];
+
+function first(items: string[]): string | undefined {
+  return items[0];          // string | undefined, not string
+}</code></pre></section><section><h2>Interfaces describe objects</h2><p>An interface describes the shape an object must have. It can be extended, it can be implemented by a class, and it can be declared in a declaration file for a library that has no types of its own. An object literal that matches the interface is accepted; one with a missing property is not.</p><pre><code>interface User {
+  id: number;
+  name: string;
+  email?: string;      // optional
+  readonly createdAt: Date;   // cannot be reassigned
+}
+
+const user: User = { id: 1, name: &quot;Sabbir&quot;, createdAt: new Date() };</code></pre><p><a href="../../watch/?video=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DzQnBQ4tB3ZA">TypeScript in 100 seconds</a></p></section><section><h2>Type aliases are more flexible</h2><p>A type alias can name any type, not just an object shape: a union, a tuple, a function signature, a mapped type. `interface` can be extended and augmented, `type` cannot. The convention is to use `interface` for object shapes and `type` for everything else.</p><pre><code>type Id = string | number;
+type Handler = (event: string) =&gt; void;
+type Nullable&lt;T&gt; = T | null;
+type Point = { x: number; y: number };
+
+interface Big { id: number }
+type Huge = Big &amp; { tag: string };   // intersection</code></pre></section><section><h2>Unions, intersections and narrowing</h2><p>A union is a value that is one of several types, and the compiler narrows it for you as you check. An intersection is a value that satisfies both types at once. Narrowing is the whole trick: `typeof`, `in` and the truthiness check all narrow a union down until one member is left.</p><pre><code>function print(value: string | number) {
+  if (typeof value === &quot;string&quot;) {
+    return value.toUpperCase();     // value is string here
+  }
+  return value.toFixed(2);         // value is number here
+}
+
+type Cat = { meow(): void };
+type Dog = { bark(): void };
+function speak(pet: Cat | Dog) {
+  if (&quot;meow&quot; in pet) pet.meow(); else pet.bark();
+}</code></pre></section><section><h2>Defensive types</h2><p>`unknown` is the safe version of `any`: it can be anything, but you have to check it before you use it, which makes it the right type for data coming from outside your code. `any` turns the type checker off for that value. A type assertion, written `as`, tells the compiler to trust you, and it is unchecked.</p><pre><code>function parse(input: unknown): string {
+  if (typeof input !== &quot;string&quot;) throw new Error(&quot;not a string&quot;);
+  return input;
+}
+
+const value = raw as string;   // unchecked. Prefer a guard.</code></pre></section><section><h2>Check your understanding</h2><p>Write an interface for an object, a type alias for a union, and a function that narrows a union with typeof.</p></section><section><h2>Practice</h2><ul><li><a href="../../typescript.html?exercise=ts-06-union-type">Union type</a></li><li><a href="../../typescript.html?exercise=ts-07-type-alias">Type alias</a></li><li><a href="../../typescript.html?exercise=ts-08-interface">Interfaces in TypeScript</a></li><li><a href="../../typescript.html?exercise=ts-09-optional-property">Optional property</a></li><li><a href="../../typescript.html?exercise=ts-10-readonly-property">Readonly property</a></li><li><a href="../../typescript.html?exercise=ts-13-enum">Enums in TypeScript</a></li><li><a href="../../typescript.html?exercise=ts-14-type-guard">Type guard</a></li><li><a href="../../typescript.html?exercise=ts-15-type-assertion">Type assertion</a></li><li><a href="../../typescript.html?exercise=ts-29-narrowing-with-in">Narrowing with in</a></li><li><a href="../../typescript.html?exercise=ts-30-keyof-and-indexed-access">Read the keys of a type</a></li><li><a href="../../typescript.html?exercise=ts-31-mapped-type">Mapped type</a></li><li><a href="../../typescript.html?exercise=ts-32-conditional-type">Conditional type</a></li></ul></section><nav aria-label="Chapter navigation"><a href="typescript-basics.html">Previous chapter</a><a href="typescript-generics.html">Next chapter</a></nav></main></body></html>
