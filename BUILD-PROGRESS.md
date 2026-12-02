@@ -4,7 +4,7 @@ Updated 2026-12-02. Status applies to the working tree unless a deployment is li
 
 | Deliverable | Status | Evidence or remaining work |
 | --- | --- | --- |
-| Course catalog and navigation | Implemented | 27 illustrated cards with topic search and subject filters. Each opens a dedicated syllabus and links to the corresponding workbench and exam. Course overviews include quizzes, tutorials and language practice where available. |
+| Course catalog and navigation | Verified live | 27 illustrated cards with topic search and subject filters. Each opens a dedicated syllabus and links to the corresponding workbench and exam. Course overviews include quizzes, tutorials and language practice where available. Verified all 27 course routes and tested filters and lesson navigation at 320px, 390px and 1440px. |
 | Syllabus ordering | Published | Generated syllabus uses explicit curriculum order across 27 courses, 87 modules and 317 chapters. The 30 syllabus tests passed. Individual lesson correctness still needs review. |
 | Interview practice | Published | 14 language pages, 14 shared algorithm problems with paired provider links, four SQL problems and four shell problems. Each language saves its checklist separately on the device. Exercise submissions run on the linked provider. |
 | Practice validation | Checked locally | Generated pages match their source. All 14 NeetCode question URLs were present in its sitemap. Site checker passed for 80 HTML pages and all 1,148 repository tests passed. At 320px the Python course opened its practice sheet without overflow, and checklist state persisted across reloads independently of Java. |
@@ -14,6 +14,6 @@ Updated 2026-12-02. Status applies to the working tree unless a deployment is li
 | Video discovery and System Design Primer | Built | Search the indexed chapter videos by title, provider or course, or open a shareable player link. The System Design chapter links the Primer fork and includes a cache-sizing review. |
 | Topic playlists and independent media players | Built | Curated tutorials are searchable by channel and topic. Video and audio popouts can stay open across site navigation. Direct video, direct audio and CORS-enabled podcast feeds can be imported. |
 | Supabase and admin | Read-only audit | The dry run found all 27 tracks, 317 chapters and 2,511 exercises by ID. The database also contains 214 extra exercises. Titles or briefs differ on 180 shared exercise rows. The signed-in editing workflow and broader field parity still need verification. |
-| Production | Verified live | [Cloudflare release f3868fb](https://github.com/sabbirimon/sabbirimon/actions/runs/46801303661) and [Pages release](https://github.com/sabbirimon/sabbirimon/actions/runs/46801303688) succeeded. All 15 public practice pages returned the expected content. |
+| Production | Verified live | [Cloudflare release 20a9958](https://github.com/sabbirimon/sabbirimon/actions/runs/46843799309) and [Pages release](https://github.com/sabbirimon/sabbirimon/actions/runs/46843799369) succeeded. All 1,157 repository tests passed and all 27 updated course pages were verified on imon.com.bd. |
 
 For each release, record the commit, the checks that actually ran, the deployment URL, and outstanding curriculum or device checks.
