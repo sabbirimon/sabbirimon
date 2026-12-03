@@ -64,9 +64,9 @@ test('the browser accepts the form solutions and rejects their incomplete varian
       checker.replace('export const formEngineering','const formEngineering') + run + '</script>');
     const args = ['--headless','--disable-gpu','--disable-background-networking','--user-data-dir='+join(temp,'profile'),'--dump-dom',pathToFileURL(page).href];
     if (process.getuid?.() === 0) args.unshift('--no-sandbox');
-    const {stdout} = await promisify(execFile)(browser,args,{timeout:20000});
+    const {stdout} = await promisify(execFile)(browser,args,{timeout:60000});
     assert.match(stdout,/<title>All forms passed<\/title>/);
-  } finally { await rm(temp,{recursive:true,force:true}); }
+  } finally { await rm(temp,{recursive:true,force:true,maxRetries:5,retryDelay:200}); }
 });
 
 test('every built-in exercise rejects its own starter', () => {

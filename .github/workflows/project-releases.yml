@@ -12,11 +12,12 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - name: Request a Pages build when the public releases change
+      - name: Publish to both hosts when public releases change
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           state=$(python3 scripts/project-releases.py --check-live)
           if [ "$state" = changed ]; then
             gh workflow run pages.yml --ref main
+            gh workflow run cloudflare.yml --ref main
           fi

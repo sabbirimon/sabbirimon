@@ -67,6 +67,10 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Refresh public product releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/project-releases.py
       - name: Refresh public daily content
         run: python3 scripts/refresh-daily.py
 
