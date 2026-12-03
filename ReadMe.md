@@ -92,16 +92,32 @@ An open-source builder from **Dhaka, Bangladesh**, exploring the space between *
 
 Follow the yellow power lines from the solar panels and wind turbines, then trace the cyan data packets between towers. Open the Systems Lab to predict what happens when a service loses capacity, or [build your own city grid in Gridworks](https://imon.com.bd/gridworks/).
 
-#### Four ways to practice
+### Pick a lab challenge
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="https://imon.com.bd/lab.html"><img src="docs/art/lab-code.webp" width="360" alt="Pixel-art coding desk"><br><strong>Code Lab</strong></a><br>Write HTML, CSS and JavaScript and run your changes in the browser.<br><a href="https://imon.com.bd/lab.html?exercise=html-remote-date">Build a form with a date window →</a></td>
-    <td width="50%" valign="top"><a href="https://imon.com.bd/ai-lab.html"><img src="docs/art/lab-ai.webp" width="360" alt="Robot at a purple observatory workbench"><br><strong>AI Lab</strong></a><br>Use Python to inspect data and measure how well a model performs.<br><a href="https://imon.com.bd/ai-lab.html?exercise=ai-eval-ranking">Score a set of ranked search results →</a></td>
+    <td width="50%" valign="top">
+      <a href="https://imon.com.bd/lab.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile-labs/code.png"><img src="assets/profile-labs/code.svg" width="450" alt="Code Lab"></picture></a><br>
+      Build a booking form that accepts leap day and rejects dates outside the booking window.<br>
+      <a href="https://imon.com.bd/lab.html?exercise=html-remote-date"><strong>Test the date picker</strong></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://imon.com.bd/ai-lab.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile-labs/ai.png"><img src="assets/profile-labs/ai.svg" width="450" alt="AI Lab"></picture></a><br>
+      Write a Python scorer that rewards a search engine when its first relevant result appears near the top.<br>
+      <a href="https://imon.com.bd/ai-lab.html?exercise=ai-eval-ranking"><strong>Score a search ranking</strong></a>
+    </td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="https://imon.com.bd/circuits.html"><img src="docs/art/lab-circuits.webp" width="360" alt="Oscilloscope on an electronics bench"><br><strong>Circuits &amp; Signals</strong></a><br>Wire components, predict a reading, then check it on the virtual bench.<br><a href="https://imon.com.bd/circuits.html?exercise=circuit-bench-bridge">Balance a bridge circuit →</a></td>
-    <td width="50%" valign="top"><a href="https://imon.com.bd/systems.html"><img src="docs/art/lab-systems.webp" width="360" alt="Pixel-art network and data center"><br><strong>Systems Lab</strong></a><br>Change a network or cloud setting and measure the effect on the system.<br><a href="https://imon.com.bd/systems.html?exercise=capacity-failover">Measure the backlog after a failover →</a></td>
+    <td width="50%" valign="top">
+      <a href="https://imon.com.bd/circuits.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile-labs/circuits.png"><img src="assets/profile-labs/circuits.svg" width="450" alt="Circuits and Signals"></picture></a><br>
+      Choose resistors for a 6 V bridge. Can you bring both midpoints to 4 V while drawing 3 mA?<br>
+      <a href="https://imon.com.bd/circuits.html?exercise=circuit-bench-bridge"><strong>Balance the bridge</strong></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://imon.com.bd/systems.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile-labs/systems.png"><img src="assets/profile-labs/systems.svg" width="450" alt="Systems Lab"></picture></a><br>
+      Take one zone offline. Adjust the replicas in the surviving zones and see how many requests queue up.<br>
+      <a href="https://imon.com.bd/systems.html?exercise=capacity-failover"><strong>Run the failover drill</strong></a>
+    </td>
   </tr>
 </table>
 
