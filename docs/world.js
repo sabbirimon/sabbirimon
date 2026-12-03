@@ -1,5 +1,9 @@
 /** Original pixel worlds: procedural scenes and locally hosted, original illustrated landscapes. */
 export const WORLD_ART = {
+  'basalt-lighthouse': { name: 'Basalt Lighthouse', file: 'basalt-lighthouse', focus: .87, landmarkEffects: true },
+  'bamboo-tram': { name: 'Bamboo Sky Tram', file: 'bamboo-tram', focus: .67, landmarkEffects: true },
+  'orbital-garden': { name: 'Orbital Conservatory', file: 'orbital-garden', focus: .58, landmarkEffects: true },
+  'desert-observatory': { name: 'Desert Observatory', file: 'desert-observatory', focus: .75, landmarkEffects: true },
   'jungle-camp': { name: 'Jungle Campfire', file: 'jungle-camp', focus: .68 },
   'coastal-boardwalk': { name: 'Sunset Boardwalk', file: 'coastal-boardwalk', focus: .70 },
   'neon-coast': { name: 'Neon Coast', file: 'neon-coast', focus: .72 },
@@ -660,6 +664,37 @@ export function initWorld(canvas, { onCollect = () => {} } = {}) {
     ctx.globalAlpha = scene === 'neon-forest' ? .07 + (1-light)*.1 : .035 + (1-light)*.23;
     rect(0,0,width,height,p.sky[0]);ctx.globalAlpha=1;
     const t = motion ? clock : 0;
+    if (WORLD_ART[scene].landmarkEffects) {
+      ctx.save();
+      // Anchor effects to the painting, including when the portrait view crops it.
+      ctx.translate(-sx*fit, pictureTop-sy*fit);
+      ctx.scale(iw*fit, ih*fit);
+      if (scene === 'basalt-lighthouse') {
+        const sweep = Math.sin(t*.8)*.09;
+        ctx.fillStyle = 'rgba(255,214,132,.15)';
+        ctx.beginPath(); ctx.moveTo(.875,.13); ctx.lineTo(-.05,.17+sweep);
+        ctx.lineTo(-.05,.24+sweep); ctx.fill();
+      } else if (scene === 'bamboo-tram') {
+        for(let i=0;i<16;i++){
+          ctx.fillStyle=i%2?'#a9c664':'#e4ca6b';
+          ctx.fillRect((i*.117+t*.025)%1+Math.sin(t+i)*.008,(i*.211+t*.045)%1,.007,.003);
+        }
+      } else if (scene === 'orbital-garden') {
+        for(let i=0;i<21;i++){
+          ctx.fillStyle='rgba(121,255,232,'+(.4+.32*Math.sin(t*1.6+i))+')';
+          ctx.fillRect((i*.137)%1+Math.sin(t*.55+i)*.014,.42+(i*.097)%.50+Math.cos(t*.75+i)*.016,.004,.005);
+        }
+      } else if (scene === 'desert-observatory') {
+        for(let i=0;i<3;i++){
+          const phase=(t*.18+i/3)%1;
+          ctx.strokeStyle='rgba(255,225,166,'+((1-phase)*.46)+')'; ctx.lineWidth=.002;
+          ctx.beginPath(); ctx.arc(.76,.31,.03+.22*phase,3.5,4.7); ctx.stroke();
+        }
+      }
+      ctx.restore();
+      robot(width*(portrait?.5:.7),height-(portrait?85:30));
+      return;
+    }
     if (scene === 'jungle-camp') {
       const fireX = (iw*.678-sx)*fit, fireY = pictureTop+(ih*.75-sy)*fit;
       ctx.save();

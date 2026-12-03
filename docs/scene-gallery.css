@@ -74,3 +74,9 @@
 .landscape-layer { position:absolute; inset:0; overflow:hidden; isolation:isolate }
 .hero>.landscape-layer { z-index:-2 }
 .landscape-layer #pixel-world { z-index:0 }
+
+.world-variants { display:inline-flex; gap:.55rem; align-items:center; font:600 1rem/1.5 system-ui,sans-serif; padding:.45rem 0; }
+.world-variants input { inline-size:1.1rem; block-size:1.1rem; }
+.world-studio .studio-preset[hidden] { display:none; }
+.scene-cover.painted-cover { background-size:cover; background-position:center; }
+body[data-motion=on] .scene-cover.painted-cover { animation:none; }

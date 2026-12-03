@@ -7,9 +7,9 @@ import { createFieldPlayer } from './field-audio.js';
  */
 export function initAmbient() {
   let enabled = false, unlocked = false, destroyed = false, volume = .35;
-  let fields, nextOwl = 0;
-  const layerKeys = ['camp','weather','rain', 'wind', 'water', 'birds', 'crickets', 'music'];
-  let layers = { camp:true, weather:true,rain: false, wind: false, water: false, birds: false, crickets: true, music: false };
+  let fields, nextOwl = 0, nextLandmark = 0;
+  const layerKeys = ['landmark','camp','weather','rain', 'wind', 'water', 'birds', 'crickets', 'music'];
+  let layers = { landmark:true, camp:true, weather:true,rain: false, wind: false, water: false, birds: false, crickets: true, music: false };
   let scene = 'islands', weather = 'clear', context = null, master = null;
   let wind = null, surf = null, rain = null, rainBody = null, water = null, hum = null;
   let timer = null, musicTimer = null, suspendTimer = null, nextGlassTap = 0, nextChirp = 0, nextBird = 0, nextCricket = 0, lastThunder = -Infinity, musicStep = 0;
@@ -18,6 +18,7 @@ export function initAmbient() {
   const outputLevel = () => volume * .34;
 
   function sceneFamily() {
+    if (scene === 'basalt-lighthouse') return 'beach';
     if (scene === 'neon-coast') return 'coastal-drive';
     if (/cyberpunk|dystopia/.test(scene)) return 'cyberpunk';
     if (/cave|cavern|underground/.test(scene)) return 'cave';
@@ -132,6 +133,20 @@ export function initAmbient() {
     if (!active()) return;
     const t = context.currentTime, family = sceneFamily();
     fields.sync(scene, weather, layers);
+    if ((!layers || layers.landmark) && t >= nextLandmark) {
+      if (scene === 'basalt-lighthouse') {
+        tone(123,1.6,.047,'triangle',480); tone(185,1.45,.018,'sine',600);
+        nextLandmark=t+12;
+      } else if (scene === 'bamboo-tram') {
+        tone(880,.45,.027,'sine',1600); tone(1320,.26,.014,'sine',1900);
+        nextLandmark=t+8;
+      } else if (scene === 'orbital-garden') {
+        tone(196,1.9,.025,'sine',750); tone(293.66,1.4,.017,'sine',750);
+        nextLandmark=t+5;
+      } else if (scene === 'desert-observatory') {
+        tone(740,.16,.026,'sine',1500); nextLandmark=t+4;
+      }
+    }
     if (scene === 'jungle-camp' && (!layers || layers.camp) && t >= nextOwl) {
       nextOwl = t + 32 + Math.random() * 20;
       void fields.play('owl', .55);
@@ -285,7 +300,7 @@ export function initAmbient() {
     unlock, setEnabled, setVolume, setLayers, getLayers, thunder, hailImpact,
     isEnabled: () => enabled,
     getVolume: () => volume,
-    setScene(name) { const next=String(name || 'islands').toLowerCase(); if(scene!==next){scene=next;musicStep=0;nextOwl=0;update();} },
+    setScene(name) { const next=String(name || 'islands').toLowerCase(); if(scene!==next){scene=next;musicStep=0;nextOwl=0;nextLandmark=0;update();} },
     setWeather(name) { if(name==='glass-fog')name='fog';if(name==='lightning')name='storm';weather = ['glass-rain','drizzle', 'rain', 'heavy-rain', 'storm', 'cloudy','light-snow','snow','heavy-snow','blizzard', 'fog', 'sandstorm', 'wind', 'hail', 'cyclone', 'flood', 'earthquake', 'aurora', 'meteors', 'fireflies', 'leaves'].includes(name) ? name : 'clear'; update(); },
     destroy() {
       if (destroyed) return;

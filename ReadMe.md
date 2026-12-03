@@ -25,50 +25,58 @@
 
 ### Choose your world
 
-Pick a scene to open its animated landscape with the time and weather shown.
+Pick a landscape to explore it in motion. Turn on ambience in the viewer to hear its surroundings.
 
 <table>
   <tr>
-    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=waterfall-valley&amp;phase=daylight&amp;weather=wind&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/waterfall-valley.webp" width="280" alt=""><br><strong>Waterfall Valley ↗</strong></a><br><sub>Daylight · Wind</sub></td>
-    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=twilight-lake&amp;phase=sunset&amp;weather=clear&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/twilight-lake.webp" width="280" alt=""><br><strong>Twilight Lake ↗</strong></a><br><sub>Sunset · Clear / calm</sub></td>
-    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=neon-forest&amp;phase=twilight&amp;weather=clear&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/neon-forest.webp" width="280" alt=""><br><strong>Neon Forest ↗</strong></a><br><sub>Night · Clear / calm</sub></td>
+    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=basalt-lighthouse&amp;phase=twilight&amp;weather=drizzle&amp;view=scenery#scene-stage"><img src="docs/art/basalt-lighthouse.webp" width="280" alt=""><br><strong>Basalt Lighthouse</strong></a><br><sub>Night · Sea drizzle</sub></td>
+    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=bamboo-tram&amp;phase=morning&amp;weather=wind&amp;view=scenery#scene-stage"><img src="docs/art/bamboo-tram.webp" width="280" alt=""><br><strong>Bamboo Sky Tram</strong></a><br><sub>Morning · Wind</sub></td>
+    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=orbital-garden&amp;phase=twilight&amp;weather=clear&amp;view=scenery#scene-stage"><img src="docs/art/orbital-garden.webp" width="280" alt=""><br><strong>Orbital Conservatory</strong></a><br><sub>Night · Clear</sub></td>
   </tr>
   <tr>
-    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=jungle-camp&amp;phase=twilight&amp;weather=clear&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/jungle-camp.webp" width="280" alt=""><br><strong>Jungle Campfire ↗</strong></a><br><sub>Night · Clear / calm</sub></td>
-    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=riverbend-mills&amp;phase=daylight&amp;weather=wind&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/riverbend-mills.webp" width="280" alt=""><br><strong>Riverbend Mills ↗</strong></a><br><sub>Daylight · Wind</sub></td>
-    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=coastal-boardwalk&amp;phase=sunset&amp;weather=clear&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/coastal-boardwalk.webp" width="280" alt=""><br><strong>Sunset Boardwalk ↗</strong></a><br><sub>Sunset · Clear / calm</sub></td>
+    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=desert-observatory&amp;phase=twilight&amp;weather=meteors&amp;view=scenery#scene-stage"><img src="docs/art/desert-observatory.webp" width="280" alt=""><br><strong>Desert Observatory</strong></a><br><sub>Night · Meteor shower</sub></td>
+    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=waterfall-valley&amp;phase=daylight&amp;weather=wind&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/waterfall-valley.webp" width="280" alt=""><br><strong>Waterfall Valley ↗</strong></a><br><sub>Daylight · Wind</sub></td>
+    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=twilight-lake&amp;phase=sunset&amp;weather=clear&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/twilight-lake.webp" width="280" alt=""><br><strong>Twilight Lake ↗</strong></a><br><sub>Sunset · Clear / calm</sub></td>
   </tr>
 </table>
 
 <details>
-<summary>Explore 12 more worlds</summary>
+<summary>Explore 16 more worlds</summary>
 
 <table>
   <tr>
+    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=neon-forest&amp;phase=twilight&amp;weather=clear&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/neon-forest.webp" width="280" alt=""><br><strong>Neon Forest ↗</strong></a><br><sub>Night · Clear / calm</sub></td>
+    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=jungle-camp&amp;phase=twilight&amp;weather=clear&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/jungle-camp.webp" width="280" alt=""><br><strong>Jungle Campfire ↗</strong></a><br><sub>Night · Clear / calm</sub></td>
+    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=riverbend-mills&amp;phase=daylight&amp;weather=wind&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/riverbend-mills.webp" width="280" alt=""><br><strong>Riverbend Mills ↗</strong></a><br><sub>Daylight · Wind</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=coastal-boardwalk&amp;phase=sunset&amp;weather=clear&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/coastal-boardwalk.webp" width="280" alt=""><br><strong>Sunset Boardwalk ↗</strong></a><br><sub>Sunset · Clear / calm</sub></td>
     <td align="center" width="33%"><a href="https://imon.com.bd/?scene=energy-ridge&amp;phase=daylight&amp;weather=wind&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/energy-ridge.webp" width="280" alt=""><br><strong>Energy Ridge ↗</strong></a><br><sub>Daylight · Wind</sub></td>
     <td align="center" width="33%"><a href="https://imon.com.bd/?scene=islands&amp;phase=morning&amp;weather=clear&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/islands.webp" width="280" alt=""><br><strong>Floating Islands ↗</strong></a><br><sub>Morning · Clear / calm</sub></td>
-    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=neon-coast&amp;phase=sunset&amp;weather=clear&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/neon-coast.webp" width="280" alt=""><br><strong>Neon Coast ↗</strong></a><br><sub>Sunset · Clear / calm</sub></td>
   </tr>
   <tr>
+    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=neon-coast&amp;phase=sunset&amp;weather=clear&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/neon-coast.webp" width="280" alt=""><br><strong>Neon Coast ↗</strong></a><br><sub>Sunset · Clear / calm</sub></td>
     <td align="center" width="33%"><a href="https://imon.com.bd/?scene=sakura&amp;phase=morning&amp;weather=leaves&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/sakura.webp" width="280" alt=""><br><strong>Cherry Grove ↗</strong></a><br><sub>Morning · Falling leaves</sub></td>
     <td align="center" width="33%"><a href="https://imon.com.bd/?scene=forest&amp;phase=twilight&amp;weather=fireflies&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/forest.webp" width="280" alt=""><br><strong>Woodland ↗</strong></a><br><sub>Night · Fireflies</sub></td>
-    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=beach&amp;phase=daylight&amp;weather=clear&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/beach.webp" width="280" alt=""><br><strong>Ocean Shore ↗</strong></a><br><sub>Daylight · Clear / calm</sub></td>
   </tr>
   <tr>
+    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=beach&amp;phase=daylight&amp;weather=clear&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/beach.webp" width="280" alt=""><br><strong>Ocean Shore ↗</strong></a><br><sub>Daylight · Clear / calm</sub></td>
     <td align="center" width="33%"><a href="https://imon.com.bd/?scene=mountains&amp;phase=twilight&amp;weather=aurora&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/mountains.webp" width="280" alt=""><br><strong>Alpine Peaks ↗</strong></a><br><sub>Night · Aurora</sub></td>
     <td align="center" width="33%"><a href="https://imon.com.bd/?scene=desert&amp;phase=sunset&amp;weather=clear&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/desert.webp" width="280" alt=""><br><strong>Canyon Desert ↗</strong></a><br><sub>Sunset · Clear / calm</sub></td>
-    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=cave&amp;phase=twilight&amp;weather=fog&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/cave.webp" width="280" alt=""><br><strong>Crystal Cavern ↗</strong></a><br><sub>Night · Fog</sub></td>
   </tr>
   <tr>
+    <td align="center" width="33%"><a href="https://imon.com.bd/?scene=cave&amp;phase=twilight&amp;weather=fog&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/cave.webp" width="280" alt=""><br><strong>Crystal Cavern ↗</strong></a><br><sub>Night · Fog</sub></td>
     <td align="center" width="33%"><a href="https://imon.com.bd/?scene=city&amp;phase=sunset&amp;weather=hail&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/city.webp" width="280" alt=""><br><strong>Metro City ↗</strong></a><br><sub>Sunset · Hailstorm</sub></td>
     <td align="center" width="33%"><a href="https://imon.com.bd/?scene=cyberpunk&amp;phase=twilight&amp;weather=glass-rain&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/cyberpunk.webp" width="280" alt=""><br><strong>Cyberpunk City ↗</strong></a><br><sub>Night · Rain on glass</sub></td>
+  </tr>
+  <tr>
     <td align="center" width="33%"><a href="https://imon.com.bd/?scene=space&amp;phase=twilight&amp;weather=meteors&amp;view=scenery#scene-stage"><img src="assets/profile-worlds/space.webp" width="280" alt=""><br><strong>Outer Space ↗</strong></a><br><sub>Night · Meteor shower</sub></td>
   </tr>
 </table>
 
 </details>
 
-[Browse all 43 scenarios and change the weather in World Studio →](https://imon.com.bd/#worlds)
+[Browse all 47 scenarios and change the weather in World Studio →](https://imon.com.bd/#worlds)
 
 ## IMON · Let’s Code Together
 
@@ -167,7 +175,7 @@ Meshlit and OmniCast approach the same phone from two directions. Meshlit gives 
 | --- | --- |
 | [Gridworks](https://imon.com.bd/gridworks/) | Place power stations and network towers, then keep the city connected as its population grows. |
 | [Retro arcade](https://imon.com.bd/#arcade) | Play Snake, Surf, 2048 and Rally with touch controls. The [cartridge cabinet](https://imon.com.bd/arcade/) holds Signal Runner, Prism Breaker and Star Patrol. |
-| [Pixel landscapes](https://imon.com.bd/#worlds) | Explore 43 scenarios across 18 worlds, or [sit by the jungle campfire](https://imon.com.bd/?scene=jungle-camp&phase=twilight&weather=clear&view=scenery#scene-stage). |
+| [Pixel landscapes](https://imon.com.bd/#worlds) | Explore 47 scenarios across 22 worlds, or [sit by the jungle campfire](https://imon.com.bd/?scene=jungle-camp&phase=twilight&weather=clear&view=scenery#scene-stage). |
 | [Daily Dispatch](https://imon.com.bd/#news) | Read technology, AI and science headlines, or try the daily quiz. |
 | [Illustrated player guide](https://imon.com.bd/guide/) | Follow Rafi and his robot through the labs and quests. |
 
