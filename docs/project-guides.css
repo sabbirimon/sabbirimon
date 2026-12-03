@@ -111,3 +111,10 @@ details p { margin-top: .6rem; }
 #formats dl { max-width: 78ch; }
 #formats dt { margin-top: .8rem; color: var(--accent); }
 #formats dd { margin: .1rem 0 0; }
+.hw-list article { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr) minmax(0,2.4fr); gap:.85rem; align-items:baseline; border-top:1px solid var(--line); padding:1rem 0; }
+.hw-list article .label { color:var(--accent); font-size:.72rem; }
+.hw-list article p { margin:0; }
+.compare { margin-top:1.35rem; }
+@media(max-width:720px) {
+  .hw-list article { grid-template-columns:1fr; gap:.18rem; }
+}
