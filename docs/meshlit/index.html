@@ -1,27 +1,68 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meshlit · Local AI for Android and desktop · IMON</title>
-<meta name="description" content="Local AI for Android and desktop with GGUF models, agent tools and a dedicated coding workspace in Meshlit Studio.">
-<link rel="canonical" href="https://imon.com.bd/meshlit/"><meta property="og:title" content="Meshlit by IMON">
-<meta property="og:description" content="Local AI for Android and desktop with GGUF models, agent tools and a dedicated coding workspace in Meshlit Studio."><meta property="og:url" content="https://imon.com.bd/meshlit/">
-<link rel="stylesheet" href="../project-downloads.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Meshlit", "url": "https://imon.com.bd/meshlit/", "description": "Local AI for Android and desktop with GGUF models, agent tools and a dedicated coding workspace in Meshlit Studio.", "codeRepository": "https://github.com/sabbirimon/meshlit", "programmingLanguage": ["Kotlin", "Rust", "JavaScript"], "author": {"@type": "Person", "name": "IMON", "url": "https://imon.com.bd/"}}</script>
-<link rel="stylesheet" href="../studio.css">
+<title>Meshlit · Product guide and benchmarks · IMON</title>
+<meta name="description" content="Start in chat. Choose a local model, call a connected provider or run a small calculation offline on your phone or desktop.">
+<link rel="canonical" href="https://imon.com.bd/meshlit/">
+<meta property="og:title" content="Meshlit · Product guide"><meta property="og:description" content="Start in chat. Choose a local model, call a connected provider or run a small calculation offline on your phone or desktop."><meta property="og:url" content="https://imon.com.bd/meshlit/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Meshlit", "url": "https://imon.com.bd/meshlit/", "description": "Start in chat. Choose a local model, call a connected provider or run a small calculation offline on your phone or desktop.", "applicationCategory": "ProductivityApplication", "operatingSystem": "macOS, Linux, Windows, Android"}</script>
 <link rel="stylesheet" href="../quests.css"><script type="module" src="../quests.js" data-quest-page="meshlit"></script>
-<link rel="stylesheet" href="../site-public.css"><script type="module" src="../site-public.js" data-public-page="meshlit"></script></head><body class="download-page"><main>
-<nav aria-label="Breadcrumb"><a href="../#projects">IMON / Projects</a></nav>
-<h1>Meshlit</h1><p class="summary">Local AI for Android and desktop with GGUF models, agent tools and a dedicated coding workspace in Meshlit Studio.</p><p>The Android app uses Kotlin and Jetpack Compose. Native Meshlit Studio uses a Rust launcher, a JavaScript coding workbench and llama.cpp inference. In Studio, you can chat with a local GGUF model, open a coding project, or pair approved devices to share models and stream replies. Pairing over the internet uses a configured HTTPS relay.</p>
-<h2>Download Meshlit Studio</h2>
-<p>Preview v2.0.49-studio.1. Choose Windows Setup for a per-user installation. For portable downloads, extract the entire archive.</p>
-<div class="links"><a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.49-studio.1/Meshlit-Studio-Windows-X64-Setup.exe">Windows x64 installer</a><a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.49-studio.1/Meshlit-Studio-Windows-X64.zip">Windows portable ZIP</a><a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.49-studio.1/Meshlit-Studio-Linux-X64.tar.gz">Linux x64</a><a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.49-studio.1/Meshlit-Studio-macOS-ARM64.tar.gz">macOS Apple Silicon</a><a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.49-studio.1/Meshlit-Studio-macOS-X64.tar.gz">macOS Intel</a></div>
-<p>Run <strong>Meshlit-Studio-Windows-X64-Setup.exe</strong> and open Meshlit Studio from Start. The portable ZIP also contains a Meshlit.exe launcher.</p>
-<p><a href="https://github.com/sabbirimon/meshlit/releases/tag/v2.0.49-studio.1">Release notes</a> · <a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.49-studio.1/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/sabbirimon/meshlit/tree/v2.0.49-studio.1">Source for this build</a> · <a href="https://github.com/sabbirimon/meshlit/tree/main">Main branch</a></p>
-<h2>Android ARM64</h2>
-<p>Build 48 preview APKs use a debug signing certificate. Full and Core install under separate package names.</p>
-<div class="links"><a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.48-studio.1/Meshlit-Android-Full-ARM64-debug.apk">Android Full</a><a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.48-studio.1/Meshlit-Android-Core-ARM64.apk">Android Core</a><a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.48-studio.1/SHA256SUMS-Intel-Android.txt">Android preview checksums</a></div>
-<h2>Verify your download</h2>
-<p>Use GitHub CLI to verify the Windows installer. For a portable archive, substitute its filename.</p>
-<pre><code>gh attestation verify "Meshlit-Studio-Windows-X64-Setup.exe" --repo sabbirimon/meshlit --signer-workflow sabbirimon/meshlit/.github/workflows/full-studio.yml --source-digest a7951b38f846dd677fd05159957f4d8c9352f1d1</code></pre>
-<p><a href="https://cli.github.com/manual/gh_attestation_verify">GitHub CLI verification reference</a></p>
-</main><nav class="site-utilities" aria-label="Site information"><a href="../sitemap.html">Site map</a><a href="../quests.html">Quest journal</a><a href="../privacy.html">Privacy policy</a><button type="button" data-open-privacy>Cookie settings</button></nav></body></html>
+<link rel="stylesheet" href="../site-public.css"><script type="module" src="../site-public.js" data-public-page="meshlit"></script><link rel="stylesheet" href="../project-guides.css"></head><body class="mesh"><a class="skip" href="#content">Skip to guide</a>
+<header class="wrap mast"><a class="home" href="../#projects">IMON / Projects</a>
+<nav aria-label="Products"><a href="../hyperl/">HyperL</a><a href="../meshlit/" aria-current="page">Meshlit</a></nav></header>
+<main class="wrap" id="content">
+<section class="hero"><div><div class="kicker"><img src="logo.svg" alt="">Chat workspace for desktop &amp; Android</div>
+<h1>Meshlit</h1><p class="lede">Start in chat. Choose a local model, call a connected provider or run a small calculation offline on your phone or desktop.</p><div class="actions"><a class="primary" href="#releases">Get Meshlit ↓</a><a href="#start">Follow the guide</a></div></div>
+<figure class="diagram"><p class="figure-label">Inside a sandbox request</p><div class="figure-body"><div class="unit packet"><b>[3,5,7]</b>Composer</div><span class="signal" aria-hidden="true">→</span><div class="unit packet"><b>Wasm</b>Local worker</div><span class="signal" aria-hidden="true">→</span><div class="unit packet"><b>5</b>Chat result</div></div><figcaption>The numeric task returns the median to chat. It runs locally without loading a language model.</figcaption></figure></section>
+<nav class="jump" aria-label="On this page"><a href="#start">Getting started</a><a href="#formats">Model formats</a><a href="#applications">Use cases</a><a href="#tradeoffs">Pros and cons</a><a href="#benchmarks">Benchmarks</a></nav>
+<section class="section" id="releases">
+<h2>Latest public release</h2><!-- public-release:start -->
+<article class="release-entry"><p class="label">Release · <time>2026-12-03</time></p><h3>Meshlit Studio 2.0.50 · Offline sandbox tasks</h3><p>Desktop Studio and the Android ARM64 preview now run three offline tasks from chat. Count words and lines, summarize numeric samples, or compare baseline and candidate predictions on labelled examples.</p><p><a href="https://github.com/sabbirimon/meshlit/releases/tag/v2.0.50-studio.1">Full release notes for v2.0.50-studio.1</a></p><details><summary>Release files (3)</summary><ul><li><a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.50-studio.1/Meshlit-Android-arm64-debug.apk">Meshlit-Android-arm64-debug.apk</a></li><li><a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.50-studio.1/Meshlit-Studio.vsix">Meshlit-Studio.vsix</a></li><li><a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.50-studio.1/SHA256SUMS.txt">SHA256SUMS.txt</a></li></ul></details></article>
+<!-- public-release:end --></section>
+<section class="section" id="start">
+<h2>Run your first sandbox task</h2><div class="cols">
+<article>
+<h3>Desktop Studio</h3>
+<ol><li>For a fresh install, extract the desktop base for your OS or run Windows Setup.</li><li>In Studio choose <strong>Extensions → … → Install from VSIX</strong>, select the 2.0.50 extension, then reload.</li><li>In General Chat type <code>/sandbox [3,5,7]</code> and choose <strong>Numeric statistics</strong>.</li></ol><div class="links"><a href="https://github.com/sabbirimon/meshlit/releases/tag/v2.0.49-studio.2">Full desktop base installers</a><a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.50-studio.1/Meshlit-Studio.vsix">Studio 2.0.50 extension</a></div></article>
+<article>
+<h3>Android ARM64</h3>
+<ol><li>Compare the APK digest with the release checksums. Install the 2.0.50 debug preview on a compatible device.</li><li>Open <strong>Chat → + → Task sandbox → Summarize numbers</strong>.</li><li>Enter <code>[3,5,7]</code> and choose <strong>Run locally</strong>.</li></ol><div class="links"><a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.50-studio.1/Meshlit-Android-arm64-debug.apk">Android ARM64 preview</a><a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.50-studio.1/SHA256SUMS.txt">Release checksums</a></div></article></div><p>Expect count <strong>3</strong>, mean <strong>5</strong>, median <strong>5</strong> and p95 <strong>7</strong>. If Android reports a signing conflict, keep your existing installation and use a compatible build.</p></section>
+<section class="section" id="formats">
+<h2>Choose a model and runtime</h2><p>GGUF is the bundled first-chat path. Desktop Studio also includes five optional local adapters. In Models &amp; providers, choose Import model folder… to register a compatible package, select an installed Python environment for its adapter and verify a short reply. The optional Python workers load the model per request.</p>
+<dl>
+<dt><strong>GGUF</strong></dt>
+<dd>Open a supported GGUF model with the bundled llama.cpp route. This is the shortest path to a first offline chat.</dd>
+<dt><strong>Transformers SafeTensors</strong></dt>
+<dd>Select a supported causal language model folder with config, tokenizer and all weight shards. Choose a Python environment with Transformers, PyTorch and SafeTensors.</dd>
+<dt><strong>Flax checkpoints</strong></dt>
+<dd>Use a compatible Transformers folder with flax_model.msgpack and tokenizer files. The selected environment must provide Transformers with Flax support, JAX and jaxlib.</dd>
+<dt><strong>ONNX GenAI</strong></dt>
+<dd>Use an exported model directory containing genai_config.json and its referenced files. The desktop adapter uses ONNX Runtime GenAI.</dd>
+<dt><strong>OpenVINO IR</strong></dt>
+<dd>Use an OpenVINO GenAI export with model, tokenizer and detokenizer IR files. This worker generates on CPU.</dd>
+<dt><strong>MLX checkpoints</strong></dt>
+<dd>Use a compatible MLX-LM folder and an Apple Silicon Python environment. The model must use a built-in architecture.</dd></dl><p>On Android, start with a supported GGUF model. ONNX support depends on the runtime and model input schema. Connecting a provider instead sends prompts to that endpoint and uses the formats its server supports.</p><div class="refs"><a href="https://github.com/sabbirimon/meshlit/blob/v2.0.50-studio.1/companions/native-studio/extension/model_worker.py">Desktop adapter implementations</a><a href="https://github.com/sabbirimon/meshlit/blob/v2.0.50-studio.1/docs/desktop/FULL_STUDIO.md">Studio model management</a></div></section>
+<section class="section" id="applications">
+<h2>Where Meshlit fits</h2><div class="use-grid">
+<article>
+<h3>Review text offline</h3><p>Paste a draft into Text statistics to count words, lines and UTF-8 bytes. No model download is needed for this task.</p></article>
+<article>
+<h3>Inspect latency samples</h3><p>Paste measurements into Numeric statistics to see the range, median and p95. Keep the same units across all inputs.</p></article>
+<article>
+<h3>Compare predictions</h3><p>Give Compare predictions labelled rows with expected, baseline and candidate strings. Review how many exact matches improved or regressed.</p></article></div><div class="futures">
+<h3>Future applications</h3><p>A field team could summarize readings offline once its instruments export numeric arrays. A model team could compare labelled predictions from two runtimes in the same chat. A shared device pool could eventually route larger jobs through HyperL once discovery, recovery and end-to-end performance have been qualified for that workload.</p></div></section>
+<section class="section" id="tradeoffs">
+<h2>Pros and cons</h2><div class="cols">
+<article>
+<h3>What you gain</h3><p>You can run the three fixed calculations from chat without starting a model. General Chat remains the entry point, with the coding workspace available when you need it.</p></article>
+<article>
+<h3>Where it stops</h3><p>Sandbox input is limited to 256 KiB with 320 KiB of guest memory. Exact label matching cannot judge free-form answer quality. The Android artifact is a debug preview and the desktop VSIX needs an existing Studio installation.</p></article></div></section>
+<section class="section" id="benchmarks">
+<h2>Measured performance</h2><p>Node.js 24.18.0 called the numeric statistics worker extracted from the Studio 2.0.50 VSIX. Each call started a worker and summarized consecutive integers. The script checked count, mean, median and p95 after every call. Desktop UI rendering and Android execution are outside this measurement.</p>
+<figure class="bench"><figcaption>Desktop sandbox time by input length</figcaption><div class="key"><span>Median (ms)</span><span>95th percentile (ms)</span></div><div class="plot-row"><strong class="plot-label">8 values</strong><div class="track"><span aria-hidden="true" class="bar " style="--width:62.00%"></span><span class="plot-value" aria-label="median 37.2 milliseconds">37.2</span><span aria-hidden="true" class="bar tail" style="--width:74.86%"></span><span class="plot-value" aria-label="p95 44.9 milliseconds">44.9</span></div></div><div class="plot-row"><strong class="plot-label">512 values</strong><div class="track"><span aria-hidden="true" class="bar " style="--width:79.10%"></span><span class="plot-value" aria-label="median 47.5 milliseconds">47.5</span><span aria-hidden="true" class="bar tail" style="--width:88.87%"></span><span class="plot-value" aria-label="p95 53.3 milliseconds">53.3</span></div></div><div class="plot-row"><strong class="plot-label">8,192 values</strong><div class="track"><span aria-hidden="true" class="bar " style="--width:77.23%"></span><span class="plot-value" aria-label="median 46.3 milliseconds">46.3</span><span aria-hidden="true" class="bar tail" style="--width:81.57%"></span><span class="plot-value" aria-label="p95 48.9 milliseconds">48.9</span></div></div><p class="axis">Linear scale · 0–60 ms · shorter is faster</p></figure><p class="method">Intel Core i9-9880H · macOS 15.8.3 · 3 December 2026. Each size ran twice to warm up, then 20 times in sequence. The 95th percentile is the 19th ordered sample. These timings cover a single host.</p>
+<details><summary>Repeat this benchmark</summary><p>Download the measured release and the script. Run from the extracted engine directory or the directory containing the VSIX.</p><pre tabindex="0"><code>unzip Meshlit-Studio.vsix -d studio-package
+node benchmark.cjs studio-package/extension</code></pre></details><div class="refs"><a href="benchmark.cjs">Benchmark script</a><a href="benchmark.json">Raw timing samples</a></div></section>
+<section class="section" id="resources">
+<h2>Guides and source</h2><p>Meshlit owns chat, model selection and permissions. HyperL is a separate compute engine. The local sandbox example above runs in Meshlit.</p><div class="refs"><a href="https://github.com/sabbirimon/meshlit/blob/v2.0.50-studio.1/docs/USER_GUIDE.md">Release guide</a><a href="https://github.com/sabbirimon/meshlit">Public repository</a><a href="../hyperl/">HyperL product guide</a><a href="https://github.com/sabbirimon/meshlit/blob/v2.0.50-studio.1/NOTICE">Notices and attribution</a></div><p>Meshlit Studio’s icon adapts “paulo22s” by @psergiojr under CC BY-SA 4.0. See the linked notice for the artwork and license.</p></section>
+</main>
+<nav class="site-utilities" aria-label="Site information"><a href="../sitemap.html">Site map</a><a href="../quests.html">Quest journal</a><a href="../privacy.html">Privacy policy</a><button type="button" data-open-privacy>Cookie settings</button></nav></body></html>

@@ -1,24 +1,60 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HyperL · Native AI compute · IMON</title>
-<meta name="description" content="Experimental model execution and heterogeneous compute: sharding, memory-tier planning, SafeTensors tooling and authenticated worker cells.">
-<link rel="canonical" href="https://imon.com.bd/hyperl/"><meta property="og:title" content="HyperL by IMON">
-<meta property="og:description" content="Experimental model execution and heterogeneous compute: sharding, memory-tier planning, SafeTensors tooling and authenticated worker cells."><meta property="og:url" content="https://imon.com.bd/hyperl/">
-<link rel="stylesheet" href="../project-downloads.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "HyperL", "url": "https://imon.com.bd/hyperl/", "description": "Experimental model execution and heterogeneous compute: sharding, memory-tier planning, SafeTensors tooling and authenticated worker cells.", "codeRepository": "https://github.com/sabbirimon/HyperL", "programmingLanguage": ["Rust", "Python"], "author": {"@type": "Person", "name": "IMON", "url": "https://imon.com.bd/"}}</script>
-<link rel="stylesheet" href="../studio.css">
+<title>HyperL · Product guide and benchmarks · IMON</title>
+<meta name="description" content="Run a matrix projection on your CPU. Check the memory plan, inspect the output and repeat the same calculation across machines.">
+<link rel="canonical" href="https://imon.com.bd/hyperl/">
+<meta property="og:title" content="HyperL · Product guide"><meta property="og:description" content="Run a matrix projection on your CPU. Check the memory plan, inspect the output and repeat the same calculation across machines."><meta property="og:url" content="https://imon.com.bd/hyperl/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "HyperL", "url": "https://imon.com.bd/hyperl/", "description": "Run a matrix projection on your CPU. Check the memory plan, inspect the output and repeat the same calculation across machines.", "applicationCategory": "DeveloperApplication", "operatingSystem": "macOS, Linux, Windows"}</script>
 <link rel="stylesheet" href="../quests.css"><script type="module" src="../quests.js" data-quest-page="hyperl"></script>
-<link rel="stylesheet" href="../site-public.css"><script type="module" src="../site-public.js" data-public-page="hyperl"></script></head><body class="download-page"><main>
-<nav aria-label="Breadcrumb"><a href="../#projects">IMON / Projects</a></nav>
-<h1>HyperL</h1><p class="summary">Experimental model execution and heterogeneous compute: sharding, memory-tier planning, SafeTensors tooling and authenticated worker cells.</p>
-<p><a href="https://github.com/sabbirimon/HyperL/blob/v0.1.0-alpha.6/docs/NATIVE_ENGINE.md">Engine documentation</a> · <a href="https://github.com/sabbirimon/HyperL/blob/v0.1.0-alpha.6/LICENSE">License</a></p>
-<h2>Download HyperL Studio</h2>
-<p>Preview v0.1.0-alpha.6. Extract the entire archive before opening the application.</p>
-<div class="links"><a href="https://github.com/sabbirimon/HyperL/releases/download/v0.1.0-alpha.6/HyperL-Studio-Windows-X64.zip">Windows x64</a><a href="https://github.com/sabbirimon/HyperL/releases/download/v0.1.0-alpha.6/HyperL-Studio-Linux-X64.zip">Linux x64</a><a href="https://github.com/sabbirimon/HyperL/releases/download/v0.1.0-alpha.6/HyperL-Studio-macOS-ARM64.zip">macOS Apple Silicon</a></div>
-<p><a href="https://github.com/sabbirimon/HyperL/releases/tag/v0.1.0-alpha.6">Release notes</a> · <a href="https://github.com/sabbirimon/HyperL/releases/download/v0.1.0-alpha.6/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/sabbirimon/HyperL/tree/v0.1.0-alpha.6">Source for this build</a> · <a href="https://github.com/sabbirimon/HyperL/tree/main">Main branch</a></p>
-<h2>Verify your download</h2>
-<p>To verify the Windows archive, run this command with GitHub CLI. On Linux or macOS, substitute the filename you downloaded.</p>
-<pre><code>gh attestation verify "HyperL-Studio-Windows-X64.zip" --repo sabbirimon/HyperL --signer-workflow sabbirimon/HyperL/.github/workflows/ci.yml --source-digest 1942f287b805c939be85de4a8765ac8f354ce2e1</code></pre>
-<p><a href="https://cli.github.com/manual/gh_attestation_verify">GitHub CLI verification reference</a></p>
-</main><nav class="site-utilities" aria-label="Site information"><a href="../sitemap.html">Site map</a><a href="../quests.html">Quest journal</a><a href="../privacy.html">Privacy policy</a><button type="button" data-open-privacy>Cookie settings</button></nav></body></html>
+<link rel="stylesheet" href="../site-public.css"><script type="module" src="../site-public.js" data-public-page="hyperl"></script><link rel="stylesheet" href="../project-guides.css"></head><body class="hyper"><a class="skip" href="#content">Skip to guide</a>
+<header class="wrap mast"><a class="home" href="../#projects">IMON / Projects</a>
+<nav aria-label="Products"><a href="../hyperl/" aria-current="page">HyperL</a><a href="../meshlit/">Meshlit</a></nav></header>
+<main class="wrap" id="content">
+<section class="hero"><div><div class="kicker"><img src="logo.svg" alt="">Standalone compute engine</div>
+<h1>HyperL</h1><p class="lede">Run a matrix projection on your CPU. Check the memory plan, inspect the output and repeat the same calculation across machines.</p><div class="actions"><a class="primary" href="#releases">Get HyperL ↓</a><a href="#start">Follow the guide</a></div></div>
+<figure class="diagram"><p class="figure-label">Inside a projection</p><div class="figure-body"><div class="unit matrix"><b><i>1</i><i>2</i><i>3</i><i>4</i></b>Input · FP32</div><span class="signal">×</span><div class="unit matrix"><b><i>2</i><i>0.5</i><i>−1</i><i>1</i></b>Weightsᵀ</div><span class="signal">=</span><div class="unit matrix"><b><i>0</i><i>2.5</i><i>2</i><i>5.5</i></b>Output</div></div><figcaption>Each output cell is the dot product of an input row and a weight row.</figcaption></figure></section>
+<nav class="jump" aria-label="On this page"><a href="#start">Getting started</a><a href="#applications">Use cases</a><a href="#tradeoffs">Pros and cons</a><a href="#benchmarks">Benchmarks</a></nav>
+<section class="section" id="releases">
+<h2>Latest public release</h2><!-- public-release:start -->
+<article class="release-entry"><p class="label">Release · <time>2026-12-03</time></p><h3>HyperL native engine 0.2.1</h3><p>HyperL native engine 0.2.1 runs bounded CPU projections from a standalone executable. This release adds a dedicated FP32-input/BF16-weight path with ordered accumulation and cancellation checks. It also introduces the HyperL monogram.</p><p><a href="https://github.com/sabbirimon/HyperL/releases/tag/engine-v0.2.1">Full release notes for engine-v0.2.1</a></p><details><summary>Release files (9)</summary><ul><li><a href="https://github.com/sabbirimon/HyperL/releases/download/engine-v0.2.1/HyperL-engine-0.2.1-aarch64-apple-darwin.zip">HyperL-engine-0.2.1-aarch64-apple-darwin.zip</a></li><li><a href="https://github.com/sabbirimon/HyperL/releases/download/engine-v0.2.1/HyperL-engine-0.2.1-aarch64-apple-darwin.zip.json">HyperL-engine-0.2.1-aarch64-apple-darwin.zip.json</a></li><li><a href="https://github.com/sabbirimon/HyperL/releases/download/engine-v0.2.1/HyperL-engine-0.2.1-x86_64-apple-darwin.zip">HyperL-engine-0.2.1-x86_64-apple-darwin.zip</a></li><li><a href="https://github.com/sabbirimon/HyperL/releases/download/engine-v0.2.1/HyperL-engine-0.2.1-x86_64-apple-darwin.zip.json">HyperL-engine-0.2.1-x86_64-apple-darwin.zip.json</a></li><li><a href="https://github.com/sabbirimon/HyperL/releases/download/engine-v0.2.1/HyperL-engine-0.2.1-x86_64-pc-windows-msvc.zip">HyperL-engine-0.2.1-x86_64-pc-windows-msvc.zip</a></li><li><a href="https://github.com/sabbirimon/HyperL/releases/download/engine-v0.2.1/HyperL-engine-0.2.1-x86_64-pc-windows-msvc.zip.json">HyperL-engine-0.2.1-x86_64-pc-windows-msvc.zip.json</a></li><li><a href="https://github.com/sabbirimon/HyperL/releases/download/engine-v0.2.1/HyperL-engine-0.2.1-x86_64-unknown-linux-gnu.zip">HyperL-engine-0.2.1-x86_64-unknown-linux-gnu.zip</a></li><li><a href="https://github.com/sabbirimon/HyperL/releases/download/engine-v0.2.1/HyperL-engine-0.2.1-x86_64-unknown-linux-gnu.zip.json">HyperL-engine-0.2.1-x86_64-unknown-linux-gnu.zip.json</a></li><li><a href="https://github.com/sabbirimon/HyperL/releases/download/engine-v0.2.1/SHA256SUMS.txt">SHA256SUMS.txt</a></li></ul></details></article>
+<!-- public-release:end --></section>
+<section class="section" id="start">
+<h2>Run your first projection</h2><div class="cols">
+<article>
+<h3>Choose an engine 0.2.1 archive</h3><div class="links"><a href="https://github.com/sabbirimon/HyperL/releases/download/engine-v0.2.1/HyperL-engine-0.2.1-aarch64-apple-darwin.zip">macOS · Apple Silicon</a><a href="https://github.com/sabbirimon/HyperL/releases/download/engine-v0.2.1/HyperL-engine-0.2.1-x86_64-apple-darwin.zip">macOS · Intel</a><a href="https://github.com/sabbirimon/HyperL/releases/download/engine-v0.2.1/HyperL-engine-0.2.1-x86_64-unknown-linux-gnu.zip">Linux · x64</a><a href="https://github.com/sabbirimon/HyperL/releases/download/engine-v0.2.1/HyperL-engine-0.2.1-x86_64-pc-windows-msvc.zip">Windows · x64</a></div></article>
+<article>
+<h3>Verify and extract</h3><p>Compare the archive’s SHA-256 with its release entry. On macOS use <code>shasum -a 256 FILE</code>, on Linux use <code>sha256sum FILE</code>, or in PowerShell use <code>Get-FileHash FILE -Algorithm SHA256</code>. Extract the archive into a writable directory.</p><div class="refs"><a href="https://github.com/sabbirimon/HyperL/releases/download/engine-v0.2.1/SHA256SUMS.txt">Release checksums</a><a href="projection-example.safetensors">Download the 2 × 2 input fixture</a></div></article></div>
+<h3>Plan, then execute</h3><p>Place the fixture beside the executable. Run these commands from that directory on macOS or Linux. The budget is 64 MiB and the final worker count is one.</p><pre tabindex="0"><code>./hyperl-engine --version
+./hyperl-engine processors
+SHA=2b4d4e37035caf306489f019b32f75d6fbaf54bca816258a207336fc65a429d4
+./hyperl-engine plan projection-example.safetensors &quot;$SHA&quot; x w 67108864 1
+./hyperl-engine project projection-example.safetensors &quot;$SHA&quot; x w 67108864 1 result.safetensors</code></pre>
+<details><summary>Windows PowerShell commands</summary><pre tabindex="0"><code>.\hyperl-engine.exe --version
+.\hyperl-engine.exe processors
+$SHA = &#x27;2b4d4e37035caf306489f019b32f75d6fbaf54bca816258a207336fc65a429d4&#x27;
+.\hyperl-engine.exe plan projection-example.safetensors &quot;$SHA&quot; x w 67108864 1
+.\hyperl-engine.exe project projection-example.safetensors &quot;$SHA&quot; x w 67108864 1 result.safetensors</code></pre></details><p>The plan reports 16 output bytes. The result file contains the four FP32 values <code>[0, 2.5, 2, 5.5]</code>. On a second run, give the output a new filename.</p><div class="refs"><a href="https://github.com/sabbirimon/HyperL/blob/engine-v0.2.1/docs/PUBLIC_NATIVE_ENGINE.md">Engine manual</a><a href="https://github.com/sabbirimon/HyperL/releases/tag/v0.1.0-alpha.6">Earlier graphical Studio release</a></div></section>
+<section class="section" id="applications">
+<h2>Where HyperL fits</h2><div class="use-grid">
+<article>
+<h3>Check a numerical change</h3><p>Save a tiny reference projection with known outputs. Rerun it after changing a model export and investigate the first differing cell.</p></article>
+<article>
+<h3>Plan a batch job</h3><p>Point the planner at your two named tensors with an explicit byte budget before you start writing output.</p></article>
+<article>
+<h3>Reproduce a result offline</h3><p>Send a colleague the fixture digest, engine version and worker count. They can repeat the calculation with the native binary.</p></article></div><div class="futures">
+<h3>Future applications</h3><p>A model conversion service could gate each export on reference projections. A device fleet could route projections according to measured memory and latency. That second use needs qualified device backends, transfer measurements and recovery tests before an automatic placement policy is dependable.</p></div></section>
+<section class="section" id="tradeoffs">
+<h2>Pros and cons</h2><div class="cols">
+<article>
+<h3>What you gain</h3><p>The released executable needs no Python environment. Hash checks bind each run to an input file, and the planner exposes the proposed output size before execution.</p></article>
+<article>
+<h3>Where it stops</h3><p>Engine 0.2.1 ships a CPU projection primitive. Full text generation, training and automatic multi-device placement require additional software. Small jobs also pay the CLI startup cost.</p></article></div></section>
+<section class="section" id="benchmarks">
+<h2>Measured performance</h2><p>Each call started the 0.2.1 CLI, read two square matrices, computed a one-worker projection and wrote a new output. The FP32 result matched the input byte for byte with BF16 identity weights. Time includes process startup and file I/O.</p>
+<figure class="bench"><figcaption>CPU projection time by matrix width</figcaption><div class="key"><span>Median (ms)</span><span>95th percentile (ms)</span></div><div class="plot-row"><strong class="plot-label">16 × 16</strong><div class="track"><span aria-hidden="true" class="bar " style="--width:49.61%"></span><span class="plot-value" aria-label="median 34.7 milliseconds">34.7</span><span aria-hidden="true" class="bar tail" style="--width:55.31%"></span><span class="plot-value" aria-label="p95 38.7 milliseconds">38.7</span></div></div><div class="plot-row"><strong class="plot-label">64 × 64</strong><div class="track"><span aria-hidden="true" class="bar " style="--width:50.55%"></span><span class="plot-value" aria-label="median 35.4 milliseconds">35.4</span><span aria-hidden="true" class="bar tail" style="--width:52.91%"></span><span class="plot-value" aria-label="p95 37.0 milliseconds">37.0</span></div></div><div class="plot-row"><strong class="plot-label">256 × 256</strong><div class="track"><span aria-hidden="true" class="bar " style="--width:83.08%"></span><span class="plot-value" aria-label="median 58.2 milliseconds">58.2</span><span aria-hidden="true" class="bar tail" style="--width:92.35%"></span><span class="plot-value" aria-label="p95 64.6 milliseconds">64.6</span></div></div><p class="axis">Linear scale · 0–70 ms · shorter is faster</p></figure><p class="method">Intel Core i9-9880H · macOS 15.8.3 · 3 December 2026. Each size ran twice to warm up, then 20 times in sequence. The 95th percentile is the 19th ordered sample. These timings cover a single host.</p>
+<details><summary>Repeat this benchmark</summary><p>Download the measured release and the script. Run from the extracted engine directory or the directory containing the VSIX.</p><pre tabindex="0"><code>python3 benchmark.py ./hyperl-engine</code></pre></details><div class="refs"><a href="benchmark.py">Benchmark script</a><a href="benchmark.json">Raw timing samples</a></div></section>
+<section class="section" id="resources">
+<h2>Guides and source</h2><p>HyperL runs independently. Meshlit is a separate client that can call HyperL for compute work.</p><div class="refs"><a href="https://github.com/sabbirimon/HyperL/blob/engine-v0.2.1/docs/PUBLIC_NATIVE_ENGINE.md">Release guide</a><a href="https://github.com/sabbirimon/HyperL">Public repository</a><a href="../meshlit/">Meshlit product guide</a><a href="https://github.com/sabbirimon/HyperL/blob/engine-v0.2.1/NOTICE">Notices and attribution</a></div></section>
+</main>
+<nav class="site-utilities" aria-label="Site information"><a href="../sitemap.html">Site map</a><a href="../quests.html">Quest journal</a><a href="../privacy.html">Privacy policy</a><button type="button" data-open-privacy>Cookie settings</button></nav></body></html>
