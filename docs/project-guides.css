@@ -6,8 +6,15 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
-.mesh { --ink: #202942; --muted: #47556f; --line: #d1d6e5; --paper: #f7f8fd;
-  --accent: #304fac; --bright: #92c6ff; --second: #ffb4cf; background: var(--paper); color: var(--ink); }
+.mesh {
+  color-scheme: dark;
+  --ink: #e3eafa; --muted: #bbcad8; --line: #42546a; --paper: #101827;
+  --accent: #94e5d5; --bright: #92c6ff; --second: #ffb4cf;
+}
+.mesh body { min-height: 100vh; background: linear-gradient(145deg, #192f36, #101827 38%); }
+.mesh h1 { color: #85eed1; }
+.mesh .primary { background: var(--accent); color: var(--paper); }
+.mesh .skip,.mesh .futures { background: #192c3b; }
 .wrap { width: min(1140px, 90%); margin-inline: auto; }
 a { color: var(--accent); text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: 2px; }
