@@ -11,6 +11,7 @@
  * a reader.
  */
 
+import { execFileSync } from 'node:child_process';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -115,6 +116,6 @@ test('the environment file with the project key is not committed', () => {
   assert.ok(ignored.includes('.env'), 'the environment file must be ignored');
   // The file exists on a working checkout, because the scripts need
   // it. What matters is that git does not know about it.
-  const tracked = fs.readFileSync(new URL('.git/index', root), 'latin1').includes('/.env');
+  const tracked = execFileSync('git', ['ls-files', '--', '.env'], {cwd: root, encoding:'utf8'}).trim();
   assert.ok(!tracked, 'the environment file must not be tracked');
 });
