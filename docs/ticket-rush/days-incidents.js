@@ -101,10 +101,19 @@ const INCIDENT_SRC={
  oktapayroll:"Okta Threat Advisory, 'Payroll Pirates'",
  ftcelder:"FTC Data Spotlight, 'False alarm, real scam', August 2025",
  cisa_jit:"CISA joint guidance on business email compromise",
- mitre1621:"MITRE ATT&CK T1621.001, MFA push bombing",
+ mitre1621:"MITRE ATT&CK T1621, Multi-Factor Authentication Request Generation",
  mitre1110:"MITRE ATT&CK T1110.003, password spraying",
  netskope:"Netskope insider-risk reporting on sync-to-personal-cloud",
- cisa_scanner:"CISA guidance on scanner and service-account credentials"
+ cisa_scanner:"CISA guidance on scanner and service-account credentials",
+ cisa_scattered:"CISA AA23-320A, joint advisory on the Scattered Spider threat group",
+ fbi_simswap:"FBI PSA I-041124-PSA, SIM swapping and carrier account abuse",
+ citrixbleed:"CISA guidance on Citrix NetScaler CVE-2023-4966, Citrix Bleed",
+ ms_consent:"Microsoft Entra guidance on protecting against consent phishing",
+ ms_devicecode:"Microsoft Entra guidance on the OAuth device code flow",
+ gtig_salesloft:"Google GTIG on data theft via Salesloft Drift, UNC6395",
+ cisa_offboard:"CISA AA24-046A, compromised account of a former employee",
+ impossibletravel:"Microsoft Entra impossible-travel detection and published SOC investigations",
+ everyday:"An everyday service desk ticket, included so a shift is not only an attack"
 };
 
 /* =========================================================
