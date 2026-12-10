@@ -23,6 +23,7 @@
 import {
   handleFiles,
   handleHealth,
+  handleNotify,
   handleProgress,
   handleScores,
   json,
@@ -78,7 +79,8 @@ const REDIRECTS = {
  * canonical link inside the page too.
  */
 const DIRECTORY_PAGES = {
-  '/exams': '/exams/'
+  '/exams': '/exams/',
+  '/ticket-rush': '/ticket-rush/'
 };
 
 /**
@@ -207,6 +209,11 @@ async function handleApi(request, env, url) {
   // The daily score and the leaderboard.
   if (path === 'scores') {
     return handleScores(request, env);
+  }
+
+  // The "tell me when the next update opens" list.
+  if (path === 'notify') {
+    return handleNotify(request, env);
   }
 
   // The large files, kept in the bucket.

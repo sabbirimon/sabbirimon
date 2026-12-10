@@ -142,6 +142,18 @@ const trackFiles = () => {
     if (clip.endsWith('.mp3')) files.add('sounds/' + clip);
   }
 
+  // Ticket Rush: all 6 chapters, 132 tickets, 5 mini games, and its local audio/images.
+  files.add('ticket-rush/');
+  files.add('ticket-rush/index.html');
+  files.add('ticket-rush/ticket-rush.css');
+  files.add('ticket-rush/ticket-rush.js');
+  for (const clip of fs.readdirSync(new URL('docs/ticket-rush/audio/', root))) {
+    if (clip.endsWith('.mp3')) files.add('ticket-rush/audio/' + clip);
+  }
+  for (const img of fs.readdirSync(new URL('docs/ticket-rush/img/', root))) {
+    if (/\.(png|jpg|jpeg|webp)$/i.test(img)) files.add('ticket-rush/img/' + img);
+  }
+
   // The licence texts. The credits page links to each of them, so a
   // reader who is offline and follows one of those links should find
   // the text rather than a failure. The list is read from the credits

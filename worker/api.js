@@ -229,6 +229,65 @@ export async function handleScores(request, env) {
 }
 
 /**
+ * The "tell me when the next update opens" list.
+ *
+ * Ticket Rush has a small signup box that asks for an email address.
+ * The port had no back end for it, so the form answered itself with a
+ * hard-coded success. This is the real thing: the address goes into the
+ * database and the site says it is on the list because it is.
+ *
+ * A GET returns only the size of the list. It never returns an address,
+ * because an address is personal data and a public counter is enough to
+ * prove the endpoint works.
+ */
+export async function handleNotify(request, env) {
+  const db = env.COURSE_DB;
+  if (!db) {
+    return json({ error: 'the signup list is not set up' }, { status: 503 });
+  }
+
+  if (request.method === 'GET') {
+    const row = await db.prepare('select count(*) as n from notify_signups').first();
+    return json({ ok: true, count: row?.n ?? 0 });
+  }
+
+  if (request.method === 'POST') {
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return badRequest('the body is not JSON');
+    }
+
+    const email = String(body?.email ?? '').trim().toLowerCase();
+    // A honeypot field: a real person never fills in a field they
+    // cannot see, so a filled one is a bot and is quietly accepted.
+    if (body?.hp) return json({ ok: true });
+
+    if (email.length < 3 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return badRequest('that email address does not look right');
+    }
+
+    const source = String(body?.source ?? '').slice(0, 40);
+
+    // Signing up twice is not an error and must not lose the first
+    // signup date, so the row is updated rather than replaced.
+    await db
+      .prepare(
+        `insert into notify_signups (email, source, created_at)
+         values (?, ?, datetime('now'))
+         on conflict (email) do update set source = excluded.source`
+      )
+      .bind(email, source)
+      .run();
+
+    return json({ ok: true });
+  }
+
+  return json({ error: 'that method is not allowed here' }, { status: 405 });
+}
+
+/**
  * The rate limit.
  *
  * The count is kept in the edge store, which is fast and eventually

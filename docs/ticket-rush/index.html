@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ticket Rush · Help Desk Simulator &amp; IT Mini Games · IMON.world</title>
+<meta name="description" content="Play Ticket Rush on IMON.world: all 6 help desk chapters (132 tickets), Active Directory, CLI troubleshooting, laptop hardware bench, and 5 IT mini games.">
+<meta name="author" content="AmirHussein Akhwand (Ported to IMON.world by Sabbir Hassan Imon)">
+<meta name="theme-color" content="#1d3540">
+<link rel="canonical" href="https://imon.com.bd/ticket-rush/">
+<link rel="icon" type="image/png" href="./img/favicon.png">
+<link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IMON.world · Ticket Rush">
+<meta property="og:url" content="https://imon.com.bd/ticket-rush/">
+<meta property="og:title" content="Ticket Rush · Help Desk Simulator &amp; IT Mini Games">
+<meta property="og:description" content="Work 132 real-world help desk tickets across 6 chapters plus 5 quick IT mini games: Prompt Panic, Phish or Trust, Trust or Verify, Port Authority, and Plug It In.">
+<meta property="og:image" content="https://imon.com.bd/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ticket-rush.css">
+<link rel="stylesheet" href="../site-public.css">
+<script type="module" src="../site-public.js" data-public-page="ticket-rush"></script>
+</head>
+<body>
+<!-- IMON addition: real anchor targets for the routes this page handles in
+     JavaScript. The game reads #play, #minigames, #home and #game/days from
+     location.hash, so a link from another IMON page lands correctly anyway.
+     These ids exist so the link checker can see the targets, and so a browser
+     that cannot run the script still has something to jump to. They are empty
+     and out of the way. -->
+<div id="tr-anchors" hidden aria-hidden="true">
+  <span id="home"></span><span id="play"></span><span id="minigames"></span><span id="game/days"></span><span id="learn"></span><span id="work"></span><span id="updates"></span><span id="about"></span>
+</div>
+<div id="screen" class="screen sitemode">
+  <div class="tr-imonbar"><div class="tr-imonin"><a href="../" class="tr-imonbrand"><span class="tr-imonmark" aria-hidden="true">I</span><span>IMON.WORLD</span></a><nav class="tr-imonlinks" aria-label="IMON navigation"><a href="../courses.html">Courses</a><a href="../support.html">Device Support Lab</a><a href="../arcade/">Pixel Arcade</a><a href="#play">Play Shift</a><a href="#minigames">5 Mini Games</a></nav></div></div>
+  <main class="w"><section class="w-hero"><div class="w-wrap"><h1>Ticket Rush: Help Desk Simulator</h1><p class="w-lead">Loading all 6 chapters (132 tickets) and 5 IT mini games...</p><p><a href="#play" class="w-btn w-btn-go w-btn-lg">Play free</a></p></div></section></main>
+</div>
+<div id="game" class="wrap" hidden>
+  <div class="hud">
+    <div class="logo"><a href="#home" class="hudlogo" title="Save and go to the Ticket Rush home page">Ticket Rush</a></div>
+    <div class="stats">
+      <span class="stat"><b>Time</b> <span id="h-time">9:00 AM</span></span>
+      <span class="stat"><b>Score</b> <span id="h-score">0</span></span>
+      <span class="stat"><b>Open</b> <span id="h-open">0</span></span>
+      <span class="stat" id="h-wavewrap"><b>Wave</b> <span id="h-wave">1/5</span></span>
+      <button class="hbtn" id="h-skip" data-a="skip" hidden>Skip ahead</button>
+      <button class="hbtn" data-a="pause" id="h-pause">Pause</button>
+      <button class="hbtn" data-a="hud-music" id="h-music" aria-pressed="true">Music on</button>
+      <button class="hbtn" data-a="np-toggle">Notes</button>
+      <button class="hbtn" data-a="help">Help</button>
+      <button class="hbtn" data-a="settings">Settings</button>
+      <button class="hbtn admbtn" data-a="admin" id="h-admin" hidden>Admin</button>
+    </div>
+  </div>
+  <div class="stage" id="stage"><canvas id="cv"></canvas><div id="dlgbox"></div><div id="pausebox"></div><div id="coach-stage"></div></div>
+  <div class="hint" id="h-hint" role="status" aria-live="polite"><span class="goalw"><span class="goaltag" aria-hidden="true">&#9654; What to do</span><span id="h-goal" class="obj"></span></span><span class="faceh"><span id="h-face"></span></span></div>
+  <div class="legend kbhint" aria-label="Controls">
+    <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>&#8593;</kbd><kbd>&#8592;</kbd><kbd>&#8595;</kbd><kbd>&#8594;</kbd> Move</span>
+    <span><kbd>Enter</kbd> or <kbd>Space</kbd> Talk / Use</span>
+    <span><kbd>Esc</kbd> Back</span>
+    <span><kbd>P</kbd> Pause</span>
+    <span><kbd>M</kbd> Music</span>
+    <span><kbd>&minus;</kbd> <kbd>+</kbd> Zoom</span>
+  </div>
+  <div class="pad">
+    <div class="dpad">
+      <span></span><button data-dir="3" aria-label="Up">&#9650;</button><span></span>
+      <button data-dir="1" aria-label="Left">&#9664;</button><span></span><button data-dir="2" aria-label="Right">&#9654;</button>
+      <span></span><button data-dir="0" aria-label="Down">&#9660;</button><span></span>
+    </div>
+    <div class="keys">Arrows / WASD to move<br>Space = A, Esc = B</div>
+    <div class="ab"><button class="b" data-btn="b" aria-label="B button: back">B</button><button class="a" data-btn="a" aria-label="A button: talk or use">A</button></div>
+    <div class="ss"><button data-a="settings" aria-label="Menu">MENU</button><button data-a="np-toggle" aria-label="Notes">NOTES</button><button data-a="help-pill" aria-label="Help">HELP</button></div>
+  </div>
+</div>
+<div id="pc" class="pc" hidden></div>
+<div id="rotatenote" aria-live="polite"><div><div class="rphone" aria-hidden="true"></div><p><b>Turn your phone sideways</b></p><p>Your work computer fits the screen best in landscape.</p><button class="btn" data-a="rotate-ok">Use it upright anyway</button></div></div>
+<div id="modal"></div>
+<div id="coach"></div>
+<div id="cutcard" hidden></div>
+<button id="skipintro" class="hbtn" data-a="skip-intro" hidden>Skip intro &#9193;</button>
+<div id="waveban" hidden></div>
+<div id="callpanel"></div>
+<div id="tutring" hidden></div>
+<div id="notepad" class="np" hidden><div class="nph" id="np-drag"><span>Notepad</span><button data-a="np-stamp" title="Insert the current game time">+ Time</button><button data-a="np-clear">Clear</button><button data-a="np-toggle" aria-label="Close notepad">X</button></div><textarea id="np-text" placeholder="Jot down names, employee IDs, error messages, what you tried..." spellcheck="false"></textarea></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="ticket-rush.js" defer></script>
+<!-- IMON addition: the security alert layer. It must load after the game so the
+     TicketRush bridge exists, and it never edits the ported game file. -->
+<script src="alert.js" defer></script>
+</body>
+</html>
