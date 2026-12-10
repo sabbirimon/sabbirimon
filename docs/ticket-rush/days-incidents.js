@@ -82,7 +82,29 @@ const INCIDENT_SRC={
  nist:"NIST IR 8547, transition to post-quantum cryptography",
  polaris:"arXiv POLARIS, agent containment",
  deepfake:"Deepfake voice verification research",
- lookalike:"Look-alike domain payroll leak · email security guidance"
+ lookalike:"Look-alike domain payroll leak · email security guidance",
+ /* IMON addition: the sources for Day 9 (business email compromise and
+    vendor fraud), Day 10 (identity) and Day 11 (supply chain). Each one
+    names the report it came from. The guide page carries the links. */
+ ic3psa:"FBI IC3 PSA I-091124-PSA, 'Business Email Compromise: The $55 Billion Scam'",
+ ic3invoice:"FBI IC3 PSA I-032423-PSA, BEC tactics used to defrauding vendors",
+ mobile:"City of Mobile, Alabama, $14.7M vendor-payment fraud · city timeline",
+ portland:"City of Portland, Oregon, $6.7M vendor-payment fraud · recovered by US Marshals",
+ philadelphia:"Philadelphia School District, $700K vendor-payment wire fraud",
+ texarkana:"Texarkana Arkansas school district, $286K in fraudulent ACH payments",
+ storm2657:"Microsoft Storm-2657, 'payroll pirate' attacks on US universities",
+ ironscales:"IronScales, W-2 payroll heist via a look-alike Reply-To domain",
+ proofpoint:"Proofpoint, BEC supplier invoicing fraud and thread hijacking",
+ mddr:"Microsoft Digital Defense Report 2025",
+ wpp:"WPP deepfake CEO on WhatsApp and Teams · The Guardian, May 2024",
+ netragard:"Netragard payroll heist via malvertising and look-alike domains",
+ oktapayroll:"Okta Threat Advisory, 'Payroll Pirates'",
+ ftcelder:"FTC Data Spotlight, 'False alarm, real scam', August 2025",
+ cisa_jit:"CISA joint guidance on business email compromise",
+ mitre1621:"MITRE ATT&CK T1621.001, MFA push bombing",
+ mitre1110:"MITRE ATT&CK T1110.003, password spraying",
+ netskope:"Netskope insider-risk reporting on sync-to-personal-cloud",
+ cisa_scanner:"CISA guidance on scanner and service-account credentials"
 };
 
 /* =========================================================
