@@ -88,6 +88,10 @@
 <div id="notepad" class="np" hidden><div class="nph" id="np-drag"><span>Notepad</span><button data-a="np-stamp" title="Insert the current game time">+ Time</button><button data-a="np-clear">Clear</button><button data-a="np-toggle" aria-label="Close notepad">X</button></div><textarea id="np-text" placeholder="Jot down names, employee IDs, error messages, what you tried..." spellcheck="false"></textarea></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <script src="ticket-rush.js" defer></script>
+<!-- IMON addition: the incident chapters (Days 7 to 12) live in their own file
+     so the ported game file stays re-syncable from upstream. It has to load
+     after the game, because it registers itself into the game's tables. -->
+<script src="days-incidents.js" defer></script>
 <!-- IMON addition: the security alert layer. It must load after the game so the
      TicketRush bridge exists, and it never edits the ported game file. -->
 <script src="alert.js" defer></script>

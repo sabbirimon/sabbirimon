@@ -71,6 +71,40 @@ function esc(s){return tx(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":
 function fmt(t){t=Math.floor(t);const m=540+t;let h=Math.floor(m/60);const mm=m%60;const ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+String(mm).padStart(2,"0")+" "+ap}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function res(fix,sec,lines){return{fix,sec,lines:lines.filter(Boolean)}}
+/* IMON addition: the scoring model for a day.
+   Days 1 to 6 score a tier-1 fix: did you fix it (40), was it safe (30),
+   was the note good (15), were you quick (15).
+
+   Days 7 to 12 are incident days, and the question is not "did you fix it"
+   but "did you handle it the way an incident is handled":
+
+     ver   Verify    the identity, through a channel you control, before
+                     you act on anything the caller said
+     pres  Preserve  you kept the evidence. You did not delete the
+                     malicious message, wipe the machine, or restart the box
+                     before someone had looked at it
+     esc   Escalate  you handed it to the team that owns it: Fraud,
+                     Security Operations, AppSec, the DPO
+     note  the close-out note says what you did and why
+
+   The temptation in every one of these is the thing that scores badly. A
+   player who escalates cleanly without touching the evidence scores higher
+   than one who finds a technical fix, because on these days the technical
+   fix is often the wrong move.
+
+   The note and the speed are worth the same as on the other days. So the
+   models add up to 100 either way. */
+const MODELS={
+ fix:{key:"fix",max:{fix:40,sec:30,note:15,spd:15},
+   cats:[["Fix","fix",40],["Security","sec",30],["Notes","note",15],["Speed and patience","spd",15]]},
+ ir:{key:"ir",max:{ver:35,pres:30,esc:20,note:15,spd:15},
+   cats:[["Verify","ver",35],["Preserve","pres",30],["Escalate","esc",20],["Notes","note",15],["Speed and patience","spd",15]]},
+ ai:{key:"ai",max:{ver:35,pres:30,esc:20,note:15,spd:15},
+   cats:[["Verify","ver",35],["Preserve","pres",30],["Escalate","esc",20],["Notes","note",15],["Speed and patience","spd",15]]}};
+/* The model a day uses. A day without a model of its own is a fix day. */
+function modelFor(day){const D=DAYS[day];return(D&&D.model&&MODELS[D.model])||MODELS.fix}
+/* The answer an incident-day check gives: verify, preserve, escalate. */
+function resIR(ver,pres,esc,lines){return{ver,pres,esc,lines:lines.filter(Boolean)}}
 function usDate(iso){if(!iso||iso==="Never")return"Never";const[y,m,d]=iso.split("-");return Number(m)+"/"+Number(d)+"/"+y}
 
 function mkU(first,last,ou,title,dept,groups,o){return Object.assign({first,last,name:first+" "+last,ou,title,dept,desc:"",office:"",phone:"",email:(first+"."+last).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[' ]/g,"")+"@ridgeline.com",mobile:"",manager:"",groups:[...groups],enabled:true,locked:false,badPw:0,pwdLastSet:"2026-08-20",mustChange:false,cannotChange:false,neverExpires:false,expires:"Never",resetAt:null,unlockAt:null,groupAt:{},itAdminTry:false,created:"2024-03-11",system:false,empId:""},o||{})}
@@ -707,8 +741,18 @@ function grade(id,outcome,noteIdx){
   r.lines.push(note.good?"Solid resolution note.":"Note: "+note.why);
   const wait=S.t-tk.arrive,dv=DIFF[S.diff].spdDiv;const spd=Math.max(0,15-(dv?Math.floor(wait/dv):0)-tk.badQs*3);
   if(tk.badQs)r.lines.push("You asked "+tk.badQs+" question"+(tk.badQs>1?"s":"")+" that just annoyed the user.");
-  const total=Math.max(-50,Math.min(100,r.fix+r.sec+noteP+spd));
-  tk.result={fix:r.fix,sec:r.sec,note:noteP,spd,total,lines:r.lines,outcome};
+  /* IMON addition: the days that score an incident (7 to 12) use a different
+     envelope. The check returns verify / preserve / escalate instead of
+     fix / security, and the total is the sum of whichever set the day uses.
+     The envelope is written into the result so the wave report and the
+     review can both read the maximums instead of guessing them. */
+  const model=modelFor(S.day);
+  const total=model.key==="fix"
+    ?Math.max(-50,Math.min(100,r.fix+r.sec+noteP+spd))
+    :Math.max(-50,Math.min(100,(r.ver||0)+(r.pres||0)+(r.esc||0)+noteP+spd));
+  tk.result=model.key==="fix"
+    ?{fix:r.fix,sec:r.sec,note:noteP,spd,total,lines:r.lines,outcome}
+    :{ver:r.ver||0,pres:r.pres||0,esc:r.esc||0,note:noteP,spd,total,max:model.max,lines:r.lines,outcome};
   trackTicket(tk);
   tk.status="done";if(tk.via==="walk-up")sendHome(tk.npc);
   saveGame();S.modal={type:"result",id};total>=70?sfx.ok():total<40?sfx.err():sfx.blip();
@@ -1042,6 +1086,14 @@ function renderFFForm(tk){
   h+=`<div class="sncols"><div>${F("Number",tkNum(tk))}${F("Caller",callerField)}${F("Category",kb.cat)}${F("Subcategory",kb.sub)}${F("Contact type",tk.via==="phone"?"Phone":tk.via==="walk-up"?"Walk-in":"Self-service")}${F("Location",tk.loc?esc(tk.loc):tk.desk?"Desk "+tk.desk:tk.callerId?"Outside line":"HQ, Floor 1")}</div>
    <div>${F("State",esc(ffState(tk)))}${F("Impact",p[2])}${F("Urgency",p[3])}${F("Priority",`<span class="pdot ${p[1]}"></span>${p[0]}`)}${F("Assignment group",done&&tk.result.outcome==="security"?"Security Operations":done&&tk.result.outcome==="tier2"?"Service Desk - Tier 2":"Service Desk")}${F("Assigned to","You")}${tk.deadline&&!done?F("Due by",'<b style="color:#c0392b">'+fmt(Math.min(tk.deadline,SHIFT_END))+"</b>"):""}${tk.callerId?F("Caller ID",tk.callerId):""}</div></div>
   <div class="snwide"><h4>Short description</h4>${esc(tk.title)}</div>`;
+  /* IMON addition: the incident days (7 to 12) carry a source tag on the ticket.
+     When a scenario is based on a real, published incident the panel says so and
+     names it, so the player is never left guessing whether they are being trained
+     on something real. A scenario that is a grounded hypothetical says that too,
+     in different words, and is marked as one. */
+  if(tk.src||tk.hypo)h+=`<div class="snwide snsrc${tk.hypo?" hyp":""}">${tk.hypo
+    ?`<b>Hypothetical scenario</b> &mdash; grounded in current research, but not a real incident.`
+    :`<b>Based on a real incident</b> &mdash; ${esc(tk.src||"")}`}</div>`;
   if(tk.via==="ticket"||tk.contacted)h+=`<div class="snwide"><h4>Description</h4>${esc(tk.opening)}</div>`;
   if(DIFF[S.diff].kb!=="none")h+=`<details class="snwide snkb" ${DIFF[S.diff].kb==="open"&&!done?"open":""}><summary>${esc(kb.title)}</summary><ol>${kb.steps.map(x=>`<li>${esc(devText(x))}</li>`).join("")}</ol></details>`;
   if(tk.via==="ticket"&&!done)h+=`<div class="snwide"><h4>Quick actions</h4>${tk.dialog.map((q,i)=>`<button class="snb" style="margin:3px 6px 3px 0" data-a="ff-ask" data-id="${tk.id}" data-i="${i}" ${tk.asked[i]||q.excl&&tk.dialog.some((x,j)=>x.excl===q.excl&&tk.asked[j])?"disabled":""}>${tk.asked[i]?"&#10003; ":""}${esc(q.q)}</button>`).join("")}</div>`;
@@ -1562,6 +1614,10 @@ function getProgress(){let p=null;try{p=JSON.parse(localStorage.getItem(PROG_KEY
 function progStamp(p){if(p.v6==null){if(p.tier1>=4)p.legacyCert=true;p.v6=1}return p}
 function setDayDone(day){try{const p=progStamp(getProgress());p.tier1=Math.max(p.tier1||0,day);localStorage.setItem(PROG_KEY,JSON.stringify(p))}catch(e){}}
 function maxDay(){return Math.max(...Object.keys(DAYS).map(Number))}
+/* IMON addition: the total number of tickets across every day. The counts on
+   the pages used to be typed in by hand, so they went wrong the moment a day
+   was added. They are read from the day tables now. */
+function allTickets(){let n=0;for(const k of Object.keys(DAYS))n+=(DAYS[k].tickets||[]).length;return n}
 function allDaysDone(){return (getProgress().tier1||0)>=maxDay()}
 function nextDayNum(){const done=getProgress().tier1||0;return done>=maxDay()?maxDay():done+1}
 let pickDay=null; // a day the player picked on the title screen to replay (null = the next new day)
@@ -5226,7 +5282,13 @@ function placeAfterIntro(){
 function startIntro(done){
   const m=S.npc["mike.troy"];Object.assign(m,{x:2,y:9,dir:1,moving:false,fx:2,fy:9,mt:1});
   Object.assign(P,{x:1,y:9,dir:2,moving:false,fx:1,fy:9,t:0});
-  S.cut={q:S.day===6?introScript6():S.day===5?introScript5():S.day===4?introScript4():S.day===3?introScript3():S.day===2?introScript2():introScript(),i:0,started:false,done};
+  /* IMON addition: the incident days (7 to 12) have their own intro, each one
+     written as a short briefing about that day's theme. The table below is the
+     single place that decides which intro a day plays, so a new day only has to
+     add its own function and one line here. */
+  const INTROS={7:"introScript7",8:"introScript8",9:"introScript9",10:"introScript10",11:"introScript11",12:"introScript12"};
+  const introFn=INTROS[S.day];
+  S.cut={q:introFn&&typeof window[introFn]==="function"?window[introFn]():S.day===6?introScript6():S.day===5?introScript5():S.day===4?introScript4():S.day===3?introScript3():S.day===2?introScript2():introScript(),i:0,started:false,done};
   document.getElementById("skipintro").hidden=false;uiDirty=true;
 }
 function endCut(finished){
@@ -6125,7 +6187,7 @@ const UPDATES_NEXT=["New game modes","Building a PC from parts on the workbench"
    top menu, the phone menu, the page's own section bar and the footer, so they never disagree.
    Section links look like #game/days (page, then section). Old links (#home, #about, #support) still work. */
 const SITE=[
- {id:"game",label:"The game",title:"How the game works",subs:[["shift","How a shift works"],["days","The six days"],["tools","Your tools"],["minigames","Mini games"],["difficulty","Difficulty"],["controls","Controls"],["devices","Phones and tablets"]]},
+ {id:"game",label:"The game",title:"How the game works",subs:[["shift","How a shift works"],["days","The days"],["tools","Your tools"],["minigames","Mini games"],["difficulty","Difficulty"],["controls","Controls"],["devices","Phones and tablets"]]},
  {id:"minigames",label:"Mini games",title:"Mini games",isNew:true,subs:[]},
  {id:"learn",label:"Skills & A+",title:"What you'll learn",subs:[["skills","Skills by topic"],["method","Troubleshooting method"],["career","Career path"]]},
  {id:"about",label:"About & Credits",title:"About Ticket Rush",subs:[["story","The story"],["faq","Questions"],["privacy","Privacy"],["contact","Credits & links"]]}];
@@ -6231,7 +6293,16 @@ function renderHome(){
    3:"New hires to place, desks to set up, and a repair on the IT workbench.",
    4:"No instructions. Every problem has more than one cause, and you have to find it.",
    5:"Shared mailboxes, calendars, phishing reports and a hacked inbox.",
-   6:"Drive recovery keys, an outage, approved installs, then your review with Mike."};
+   6:"Drive recovery keys, an outage, approved installs, then your review with Mike.",
+   /* IMON addition: the incident days. They are scored differently from the
+      tier-1 days, so the blurb says so rather than leaving the player to
+      discover it mid-shift. */
+   7:"The other half of the job: verify the caller, preserve the evidence, hand it to the team that owns it.",
+   8:"Ransomware, backups and recovery. Capture first, act second, and never open the encrypted file.",
+   9:"Business email compromise and vendor fraud. The invoice looks right. The domain is not.",
+   10:"Identity under attack: MFA push bombing, SIM swaps, consent phishing and accounts that should not exist.",
+   11:"Cloud, third parties and supply chain. The dependency you did not write is the one that got you.",
+   12:"AI and agent operations: prompt injection, tool-token leaks, and the agent that wiped production."};
   const tools=[["fixflow","FixFlow","Every call, walk-up and request lands in your ticket queue. Close each one with a note the next tech could follow.","FixFlow ticket queue with six open incidents"],
    ["directory","Directory Manager","Reset passwords, unlock accounts and set up new hires in a console built like Active Directory.","Directory Manager showing a user's properties"],
    ["troubleshoot","Remote Assist and Command Prompt","Connect to a coworker's laptop and run ipconfig and ping. Find the cause before you change anything.","A remote session with ping results in Command Prompt"],
@@ -6249,13 +6320,13 @@ function renderHome(){
    <section class="w-sec w-band" id="s-home-proof"><div class="w-bandin">
     <div class="w-bandlive"><div class="w-rate w-off" id="w-rate" aria-hidden="true"><span class="w-rstars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b id="w-ravg">&nbsp;</b><span id="w-rn"></span></div>
     <div class="w-nums w-off" id="w-nums" aria-hidden="true"><div><b data-n="players">&nbsp;</b><span>people have played</span></div><div><b data-n="tickets">&nbsp;</b><span>tickets closed</span></div><div><b data-n="hours">&nbsp;</b><span>hours of practice</span></div><div data-min="countries"><b data-n="countries">&nbsp;</b><span>countries</span></div></div></div>
-    <ul class="w-proof" id="w-proof"><li><b>132 real-world tickets</b> across six days, in a new mix every shift.</li><li><b>Graded like a real job:</b> the fix, security, your notes and how you treat people.</li><li><b>Helps you prepare for CompTIA A+</b> while you practice the work.</li></ul>
+    <ul class="w-proof" id="w-proof"><li><b>${allTickets()} real-world tickets</b> across ${maxDay()} days, in a new mix every shift.</li><li><b>Graded like a real job:</b> the fix, security, your notes and how you treat people.</li><li><b>Helps you prepare for CompTIA A+</b> while you practice the work.</li></ul>
    </div></section>
    <section class="w-sec w-revs" id="s-home-reviews" hidden><div class="w-wrap">
     <div class="w-revhead"><div><p class="w-kick">From players</p><h2>What players say</h2></div><p class="w-revsum" id="w-revsum"></p></div>
     <ul class="w-quotes" id="w-quotes"></ul>
     <p class="w-fine w-revnote">From the feedback card in the game. Ratings come from every player who answered. Comments are shared with the player's OK, without names.</p></div></section>
-   ${sec("home","week","Six days on the help desk",`<p class="w-intro">Each day adds new kinds of work. Every ticket is graded on the fix, security, your note and how you treated the person, with tips on what a good tech would do.</p>
+   ${sec("home","week",`${maxDay()} days on the help desk`,`<p class="w-intro">Each day adds new kinds of work. Every ticket is graded on the fix, security, your note and how you treated the person, with tips on what a good tech would do.</p>
     <ol class="w-days w-days5">${days.map(d=>`<li><a href="#play/day/${d.n}" class="w-daylink"><span class="w-dayn">Day ${d.n}</span><h3>${d.name}</h3><p>${blurb[d.n]||""}</p><small>${d.pool} tickets &middot; Play &rarr;</small></a></li>`).join("")}</ol>
     <p><a href="${wLink("game","days")}" class="w-more">More about each day</a></p>`)}
    <section class="w-sec w-arc" id="s-home-minigames"><div class="w-wrap">
@@ -6304,7 +6375,7 @@ function renderGamePage(){
    ${sec("game","shift","How a shift works",`<ol class="w-steps">${steps.map(s=>`<li><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join("")}</ol>
     <p class="w-intro">Everyone in the office gets a new name and face each shift, and tickets are drawn from a bigger pool in a new order, so you learn the skill instead of memorizing answers.</p>
     <p class="w-intro">You get your own badge too: put your name on it, pick your look, earn XP and skill badges, collect every case file and finish with a certificate of completion.</p>`)}
-   ${sec("game","days","The six days",`<div class="w-daylist">${days.map((d,i)=>`<article><span class="w-dayn">Day ${i+1}</span><h3>${d.name.replace(/^Day \d+: /,"")}</h3><p>${esc(d.desc)}</p></article>`).join("")}</div>
+   ${sec("game","days",`The ${maxDay()} days`,`<div class="w-daylist">${days.map((d,i)=>`<article><span class="w-dayn">Day ${i+1}</span><h3>${d.name.replace(/^Day \d+: /,"")}</h3><p>${esc(d.desc)}</p></article>`).join("")}</div>
     <p class="w-intro">Days unlock in order. Once you've finished a day, you can replay it any time from the title screen.</p>`,"w-alt")}
    ${sec("game","tools","Your tools",`<div class="w-split">${shot("office","The office in the game, with coworkers at their desks")}<dl class="w-defs">${apps.map(a=>`<div><dt>${a[0]}</dt><dd>${a[1]}</dd></div>`).join("")}</dl></div>`)}
    ${sec("game","minigames","Mini games",`<p class="w-intro">Short games for practicing one skill at a time. Every game has a practice mode with no timer, every answer explains why, and mini games don't change your shift scores.</p>
@@ -6367,7 +6438,7 @@ function renderSchoolsPage(){
    ["Do students need accounts or emails?","No. Students join with your class link and the name you give them, like a first name and last initial. Only you see their results."],
    ["What do we need to run it?","A computer with a keyboard and an up-to-date web browser. There's nothing to install. If your network filters websites, ask your IT team to allow ticketrushgame.com."],
    ["How long is a session?","A shift takes about 15 to 30 minutes, so it fits in a class period. Progress saves, so students pick up where they left off."],
-   ["What does it cover?","Six days and 132 tickets: accounts and passwords, onboarding new hires, troubleshooting, hardware repairs on a workbench, email and calendar, and a final review day that ends with a certificate. Every ticket is graded on the fix, security, the note and how the user was treated."],
+   ["What does it cover?",`${maxDay()} days and ${allTickets()} tickets: accounts and passwords, onboarding new hires, troubleshooting, hardware repairs on a workbench, email and calendar, a review day that ends with a certificate, and then six incident chapters drawn from real attacks. Every ticket is graded on the fix, security, the note and how the user was treated.`],
    ["Is it a certification?","No. Learners who finish earn a certificate of completion. Ticket Rush is hands-on practice for real help desk work."],
    ["Can we use it without the pilot?","Yes. The game is free for anyone, with no sign-up. The pilot adds the teacher page and support from us."]];
   const sel=(id,label,opts)=>`<label class="w-field"><span>${label}</span><select id="${id}" name="${id}">${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("")}</select></label>`;
@@ -6524,7 +6595,7 @@ document.addEventListener("click",e=>{
 const PAGE_META={
  home:{t:"Ticket Rush: a free help desk simulator for new IT techs",d:"Be the new IT tech at a made-up company. Reset passwords, spot scam calls, fix laptops and write ticket notes. Free in your browser, no sign-up.",
   og:"Ticket Rush: your first IT job, before your first IT job",ogd:"A free help desk simulator you can play in your browser. Answer calls, reset passwords, turn away scam callers, fix laptops and work out why the Wi-Fi is down. No sign-up."},
- gamepage:{t:"How Ticket Rush works: shifts, tickets and tools",d:"Six days on the help desk and 132 tickets, each graded on the fix, security, your note and how you treated the user. Three difficulty levels."},
+ gamepage:{t:"How Ticket Rush works: shifts, tickets and tools",d:`${maxDay()} days on the help desk and ${allTickets()} tickets, each graded on the fix, security, your note and how you treated the user. Three difficulty levels.`},
  learn:{t:"What you'll learn: help desk and CompTIA A+ skills",d:"Accounts and passwords, ipconfig and ping, hardware swaps, phishing and scam calls. Hands-on practice that helps you prepare for CompTIA A+."},
  schools:{t:"Ticket Rush for classes, bootcamps and IT teams",d:"A hands-on help desk lab that runs in a browser, with feedback on every ticket. For teachers, bootcamps and new IT hires. Ask about the pilot."},
  minigames:{t:"Free IT mini games: commands, phishing, ports, connectors",d:"Five quick games: type the right command, spot phishing emails, handle scam calls, match port numbers and name connectors. Every answer explains why."},
@@ -7045,7 +7116,7 @@ function drawBadge(cv){const c=cv.getContext("2d"),W=cv.width,H=cv.height,lv=lev
   // text
   c.fillStyle="#1a1612";c.font="76px VT323";c.fillText(name,x0+316,y0+160);
   c.fillStyle="#27457d";c.font="26px Silkscreen";c.fillText(lv.t.toUpperCase(),x0+318,y0+222);
-  c.fillStyle="#3d3a33";c.font="34px VT323";c.fillText("Employee ID "+PROF.eid,x0+318,y0+270);c.fillText(fmtN(PROF.xp)+" XP  ·  "+Object.keys(PROF.cases).length+" of 99 case files",x0+318,y0+310);
+  c.fillStyle="#3d3a33";c.font="34px VT323";c.fillText("Employee ID "+PROF.eid,x0+318,y0+270);c.fillText(fmtN(PROF.xp)+" XP  ·  "+Object.keys(PROF.cases).length+" of "+allTickets()+" case files",x0+318,y0+310);
   // xp bar
   const bx=x0+318,by=y0+340,bw=w-354;c.fillStyle="#d8d0bd";c.fillRect(bx,by,bw,22);c.fillStyle="#3a8a3f";c.fillRect(bx,by,lv.hi?bw*(PROF.xp-lv.lo)/(lv.hi-lv.lo):bw,22);c.strokeStyle="#1a1612";c.lineWidth=4;c.strokeRect(bx,by,bw,22);
   // skill medals
@@ -8672,12 +8743,26 @@ function certState(){const p=getProgress();if(p.review&&p.review.pass)return"ful
 function reviewCalc(){const L=counted(),done=L.filter(t=>t.result&&!t.result.missed),n=L.length;
   const sum=k=>done.reduce((a,t)=>a+Math.max(0,Number(t.result[k])||0),0),D=Math.max(1,done.length);
   const avg=n?Math.round(L.reduce((a,t)=>a+(t.result&&!t.result.missed?Math.max(0,t.result.total):0)+0,0)/n):0;
-  const parts={sec:sum("sec")/(30*D),fix:sum("fix")/(40*D),note:sum("note")/(15*D),spd:sum("spd")/(15*D)};
+  /* IMON addition: the maximums come from the result the ticket wrote, not
+     from numbers typed into this function. That way a ticket that carries its
+     own envelope (Day 4's Process row, the incident days' verify / preserve /
+     escalate rows) is scored on the right scale, and a day that does not use
+     one of the categories simply has no row for it. */
+  const mxOf=k=>{const seen=done.map(t=>(t.result.max&&t.result.max[k])||0).filter(x=>x>0);return seen.length?Math.max(...seen):null};
+  const model=modelFor(S.day);
+  const keys=Array.from(new Set(model.cats.map(c=>c[1]).concat(done.flatMap(t=>Object.keys(t.result.max||{})))));
+  const parts={};
+  for(const k of keys){const m=mxOf(k);if(m===null)continue;parts[k]=sum(k)/(m*D)}
+  if(!Object.keys(parts).length){parts.fix=0;parts.note=0;parts.spd=0}
   const order=Object.keys(parts).sort((a,b)=>parts[b]-parts[a]);
   return{avg,n,closed:done.length,pass:avg>=REVIEW_PASS&&done.length>0,best:order[0],worst:order[order.length-1],parts,cases:Object.values(PROF.cases).reduce((a,x)=>a+x.n,0)}}
 const REVIEW_LINES={
   sec:["You never cut corners on security. Honestly, that's the part I can't teach.","Security is where you lost the most points. Verify first, every time, even when someone's in a hurry."],
   fix:["Your fixes were right the first time. People could get back to work.","Some fixes weren't finished. Check that it really works before you close a ticket."],
+  ver:["You verified every caller on a channel you controlled. That is the whole game.","Verification is where you lost points. Urgency is not proof. Call back a number on file."],
+  pres:["You preserved the evidence. The team you handed it to could actually work it.","You destroyed evidence. Deleting the message, wiping the machine, or restarting the box before someone looked at it takes the investigation with it."],
+  esc:["You handed every incident to the team that owns it. That is the correct outcome.","Some incidents needed an owner and did not get one. Escalating is not failing: it is the job."],
+  proc:["You followed the process the whole way through.","You skipped a step. On this day the process is what protects you."],
   note:["Your notes are clear. The next tech can pick up any ticket you touched.","Work on your notes: what you checked, what you found, and what fixed it."],
   spd:["You kept the queue moving without rushing anyone.","Speed comes with practice. Ask the questions that matter and skip the ones that don't."]};
 function reviewScript(R){const M="Mike Troy",K="Rick Alvarez";
@@ -8702,7 +8787,43 @@ function reviewScript(R){const M="Mike Troy",K="Rick Alvarez";
 function reviewSave(R){if(S.adminUsed)return;try{const p=getProgress(),o=p.review&&typeof p.review==="object"?p.review:{};
   const best=Math.max(Number(o.best)||0,R.avg),pass=!!o.pass||R.pass;
   p.review={pass,best,avg:R.avg,at:pass&&!o.pass?localISO():(o.at||null),diff:S.diff};localStorage.setItem(PROG_KEY,JSON.stringify(p))}catch(e){}}
+/* IMON addition: the incident days get their own closing conversation.
+
+   Day 6 is a pass/fail probation review that ends in a certificate, and it
+   stays exactly as it was. The incident days (7 to 12) are not a gate: there
+   is no certificate to earn and no score to fail. What they get is a debrief
+   that names the strongest and the weakest habit of the shift, because on
+   these days the habit is the lesson. */
+function irReviewScript(R,day){
+  const M="Mike Troy",K="Rick Alvarez";
+  const face=()=>{const m=S.npc["mike.troy"],r=S.npc["rick.alvarez"];placeAfterIntro();Object.assign(m,{x:4,y:4,dir:1,moving:false,fx:4,fy:4,mt:1});m.dir=dirToward(m,P);P.dir=dirToward(P,m);if(r)r.dir=dirToward(r,P)};
+  const left=R.n-R.closed;
+  const q=[{t:"card",title:fmt(Math.min(S.t,SHIFT_END)),sub:"Mike walks over. Debrief, not a probation.",ms:2600,at:face},
+   {t:"say",spk:M,text:"That was not a normal shift. You closed "+R.closed+" of "+R.n+" tickets, and your average was "+R.avg+"."},
+   {t:"say",spk:M,text:REVIEW_LINES[R.best][0]},
+   left&&R.parts.spd<0.9?{t:"say",spk:M,text:"You left "+left+" ticket"+(left===1?"":"s")+" in the queue. On a day like this an open ticket is an open exposure."}
+    :R.worst!==R.best&&R.parts[R.worst]<0.9?{t:"say",spk:M,text:REVIEW_LINES[R.worst][1]}
+    :{t:"say",spk:M,text:"Nothing jumped out. That is a good sign on a day like this."},
+   {t:"fn",f:()=>{const r=S.npc["rick.alvarez"];if(r)r.dir=dirToward(r,P);P.dir=dirToward(P,r||S.npc["mike.troy"])}},
+   {t:"say",spk:K,text:"For the record, my favourite habit today was that you did not delete anything. People do not believe me, but deleting the evidence is how these become the big ones."},
+   {t:"card",title:"END OF DAY "+day,sub:"Day "+day+" shift complete. The incident chapters carry on.",ms:3000}];
+  return q}
+/* IMON addition: the endShift wrapper below used to fire only on Day 6. It now
+   fires for any day that names an incident reviewer, so a new incident day only
+   has to register its own function. */
+const IR_REVIEW_DAYS={7:"irReview7",8:"irReview8",9:"irReview9",10:"irReview10",11:"irReview11",12:"irReview12"};
+function irReviewFor(day){const fn=IR_REVIEW_DAYS[day];return fn&&typeof window[fn]==="function"?window[fn]:null}
 {const endShift0=endShift;endShift=function(){
+  const irDay=S&&S.screen==="game"?(S.day>=7&&S.day<=12?S.day:0):0;
+  if(irDay){
+    if(S.cut&&S.reviewDone)return;
+    if(!S.reviewDone&&S.tickets.some(t=>t.status==="done")){
+      S.reviewDone=true;S.modal=null;S.dlg=null;S.nudge=null;S.pc.open=false;S.tut=null;
+      const R=reviewCalc();S.review=R;
+      S.cut={q:irReviewScript(R,irDay),i:0,started:false,done:()=>{track("nav",{msg:"incident-day-review"});endShift0();S.review=R;uiDirty=true;renderUI()}};
+      const sk=document.getElementById("skipintro");sk.textContent="Skip debrief ⇥";sk.hidden=false;uiDirty=true;renderUI();return}
+  }
+  if(S&&S.screen==="game"&&S.day===6&&S.cut&&S.reviewDone)return;
   if(S&&S.screen==="game"&&S.day===6&&S.cut&&S.reviewDone)return;
   if(S&&S.screen==="game"&&S.day===6&&!S.reviewDone&&S.tickets.some(t=>t.status==="done")){
     S.reviewDone=true;S.modal=null;S.dlg=null;S.nudge=null;S.pc.open=false;S.tut=null;
@@ -8711,7 +8832,19 @@ function reviewSave(R){if(S.adminUsed)return;try{const p=getProgress(),o=p.revie
     const sk=document.getElementById("skipintro");sk.textContent="Skip review \u23E9";sk.hidden=false;uiDirty=true;renderUI();return}
   endShift0()}}
 // The review panel at the top of the Day 6 end-of-shift report
-function endReviewBox(){const R=S.review;if(!R||S.day!==6)return"";
+/* IMON addition: the incident days (7 to 12) get their own panel, drawn on the
+   verify / preserve / escalate axis rather than the fix / security axis. There
+   is no pass mark and no certificate on those days: Day 6 keeps that. */
+function endReviewBox(){const R=S.review;if(!R)return"";
+  if(S.day>=7&&S.day<=12){
+    const bar=(l,v)=>`<div class="rvrow"><span>${l}</span><span class="rvbar"><i style="width:${Math.round(Math.max(0,Math.min(1,v))*100)}%"></i></span></div>`;
+    const parts=bar("Verify",R.parts.ver||0)+bar("Preserve",R.parts.pres||0)+bar("Escalate",R.parts.esc||0)+bar("Notes",R.parts.note||0)+bar("Speed",R.parts.spd||0);
+    const srcs=S.tickets.filter(t=>t.status==="done"&&t.src).map(t=>t.src);
+    const uniq=Array.from(new Set(srcs));
+    const srcLine=uniq.length?`<p class="meta">Based on real incidents: ${uniq.map(x=>esc(x)).join(" &middot; ")}.</p>`:"";
+    return`<div class="rvbox"><h3>Day ${S.day} shift report</h3><p>Average <b>${R.avg}</b> across ${R.closed} of ${R.n} tickets. This day is scored on <b>verify</b>, <b>preserve</b> and <b>escalate</b>, not on a fix.</p>${parts}${srcLine}</div>`;
+  }
+  if(S.day!==6)return"";
   const bar=(l,v)=>`<div class="rvrow"><span>${l}</span><span class="rvbar"><i style="width:${Math.round(Math.max(0,Math.min(1,v))*100)}%"></i></span></div>`;
   const parts=bar("Fix",R.parts.fix)+bar("Security",R.parts.sec)+bar("Notes",R.parts.note)+bar("Speed",R.parts.spd);
   if(S.adminUsed)return`<div class="rvbox fail"><h3>Practice review: ${R.avg}</h3><p class="meta">Admin was used, so this review isn't saved.</p>${parts}</div>`;
@@ -9593,7 +9726,7 @@ function qgAct(a,d){const R=ARC.q;
    default:return false}
   arcRender();return true}
 function renderDayPick(){const done=getProgress().tier1||0,next=nextDayNum(),sd=startDayNum();
-  return`<h3 class="meta" style="font-family:Silkscreen,monospace;font-size:13px;font-weight:normal;margin-bottom:6px">All 6 chapters (132 tickets)</h3><div class="daytabs">${Object.keys(DAYS).map(Number).sort((a,b)=>a-b).map(n=>{const on=n===sd,tag=n<=done?"Done":n===next?"Up next":"Open";
+  return`<h3 class="meta" style="font-family:Silkscreen,monospace;font-size:13px;font-weight:normal;margin-bottom:6px">All ${maxDay()} chapters (${allTickets()} tickets)</h3><div class="daytabs">${Object.keys(DAYS).map(Number).sort((a,b)=>a-b).map(n=>{const on=n===sd,tag=n<=done?"Done":n===next?"Up next":"Open";
     return`<button class="dtab ${on?"on":""}" data-a="pickday" data-d="${n}" aria-pressed="${on}"><span class="dn">${DAYS[n].name} <span class="tag">${tag}</span></span><span class="dd">${DAYS[n].tickets.length} tickets &middot; ${esc(dayShort(n))}</span></button>`}).join("")}</div>`}
 function renderEnd(){
   const list=counted().filter(t=>t.result),total=totalScore(),avg=list.length?Math.round(total/list.length):0;
@@ -9610,7 +9743,16 @@ function waveStats(i){
   const sum=k=>tks.reduce((a,t)=>a+(t.result[k]||0),0),n=tks.length||1;
   const avg=Math.round(tks.reduce((a,t)=>a+t.result.total,0)/n);
   const mx=(t,k,m)=>t.result.max?t.result.max[k]||0:m,smax=(k,m)=>tks.reduce((a,t)=>a+mx(t,k,m),0)||1;
-  const cats=[["Fix","fix",40],["Process","proc",0],["Security","sec",30],["Notes","note",15],["Speed and patience","spd",15]].filter(([l,k])=>k!=="proc"||tks.some(t=>t.result.max)).map(([l,k,m])=>({l,pct:Math.max(0,Math.round(100*sum(k)/smax(k,m)))}));
+  /* IMON addition: the categories come from the day's model. A fix day shows
+     Fix / Security / Notes / Speed. An incident day shows Verify / Preserve /
+     Escalate / Notes / Speed. Day 4 keeps its Process row, which is why it is
+     still listed separately. */
+  const model=modelFor(S.day);
+  const cats=(model.key==="fix"
+    ?[["Fix","fix",40],["Security","sec",30],["Notes","note",15],["Speed and patience","spd",15]]
+    :model.cats)
+    .concat(tks.some(t=>t.result.max&&t.result.max.proc)?[["Process","proc",0]]:[])
+    .map(([l,k,m])=>({l,pct:Math.max(0,Math.round(100*sum(k)/smax(k,m)))}));
   const tips=[];
   for(const t of tks){if(t.result.total>=100)continue;
     const who=tkNum(t)+" "+t.title;

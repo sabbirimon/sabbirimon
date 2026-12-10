@@ -1090,6 +1090,14 @@ body.phonemode .taskbar .tl{display:none}body.phonemode .taskbar .ts{display:inl
 .snwide{background:#fff;border:1px solid #d5dce3;padding:10px 12px}
 .snwide h4{margin:0 0 6px;font-size:13px;color:#24384a}
 .sncallout{background:#e8f4f2;border:1px solid #9fd3cb;border-left:4px solid #2f8f83;padding:8px 10px}
+/* IMON addition: the source line on an incident ticket. It says whether the
+   scenario is based on a real, published incident or is a grounded
+   hypothetical, so the player is never misled about what they are being
+   trained on. The two are deliberately different colours. */
+.snsrc{background:#f4f7f9;border:1px solid #c9d6e0;border-left:4px solid #2f8f83;padding:7px 10px;font-size:12.5px;color:#3b5567}
+.snsrc b{color:#24384a}
+.snsrc.hyp{background:#fdf6e8;border-color:#e3c98a;border-left-color:#c08a1e}
+.snsrc.hyp b{color:#7a5510}
 .snkb summary{cursor:pointer;font-weight:600;color:#24384a}
 .snkb ol{margin:8px 0 0 20px;padding:0}
 .snkb li{margin-bottom:5px}
