@@ -113,6 +113,9 @@ const INCIDENT_SRC={
  gtig_salesloft:"Google GTIG on data theft via Salesloft Drift, UNC6395",
  cisa_offboard:"CISA AA24-046A, compromised account of a former employee",
  impossibletravel:"Microsoft Entra impossible-travel detection and published SOC investigations",
+ /* IMON addition: the two Day 11 sources that had no earlier equivalent. */
+ baltimore_oig:"City of Baltimore, Office of the Inspector General report 25-0028-I",
+ cloudflare_outage:"Cloudflare post-incident review of the 18 November 2025 outage",
  everyday:"An everyday service desk ticket, included so a shift is not only an attack"
 };
 
