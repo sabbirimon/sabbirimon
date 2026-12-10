@@ -92,6 +92,9 @@
      so the ported game file stays re-syncable from upstream. It has to load
      after the game, because it registers itself into the game's tables. -->
 <script src="days-incidents.js" defer></script>
+<!-- IMON addition: Day 8 (ransomware and recovery) follows the same rule: it
+     registers itself into the game's tables and must load after the game. -->
+<script src="days-ransom.js" defer></script>
 <!-- IMON addition: the security alert layer. It must load after the game so the
      TicketRush bridge exists, and it never edits the ported game file. -->
 <script src="alert.js" defer></script>

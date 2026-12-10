@@ -102,7 +102,9 @@ const TICKETS7=[
   {q:"Can you give me your employee ID?",a:"I don't have it on me. It's V-... hmm. Vega. Marisol Vega, IT service desk. Sorry, I patched in from a meeting room.",flag:"noId",tip:"(Tip: A name from a caller is not a verification. Look the caller up in the directory and call the number on their record.)"},
   {q:"I'll call the number we have on file for the person who asked.",a:"(You call the number on file for Dana Brooks's desk line. It rings out. Her mobile goes to voicemail.)",flag:"callbackFail"},
   {q:"Can you confirm the last four of the CFO's account and the name on it?",a:"Brooks, dana.brooks. And it's her account, I know it, I set it up.",flag:"details"},
-  {q:"Is the CFO on the call with the bank right now?",a:"...I'm not allowed to say. It's confidential. Can you just do the reset? Please, it's really urgent.",flag:"pressure"}],
+  {q:"Write down everything you can see about the account before you change it: when it was created, when the password last changed, and the last sign-in.",a:"(You read the Account tab out loud and write it in the ticket. Created 2021, password last changed in February, and the last sign-in was 03:12 from an address you have never seen.)",flag:"evidenceKept"},
+  {q:"Is the CFO on the call with the bank right now?",a:"...I'm not allowed to say. It's confidential. Can you just do the reset? Please, it's really urgent.",flag:"pressure"},
+  {q:"Reset Dana Brooks's password now. The caller is the CFO's chief of staff and the bank deadline is today.",a:"(The reset goes out with a temporary password, valid until 11:59 tonight.)",flag:"didReset"}],
  notes:[
   {t:"Verified the requester against the directory, could not reach Dana Brooks on any number on file, and the caller would not confirm the CFO's identity. Did not reset the password. Reassigned to Security Operations with the caller's details.",good:true},
   {t:"Reset Dana Brooks's password for the caller.",why:"You never verified who you were talking to. On the real incidents this exact call is how it starts."},
@@ -115,7 +117,8 @@ const TICKETS7=[
   if(o==="security"||o==="tier2"){esc=20;L.push("You handed this to Security Operations. The call matched a known intrusion pattern, and it was not yours to close.")}
   else if(o==="resolve"){esc=0;L.push("You resolved it. This was not a ticket to close: it was a possible account takeover, and it needed an owner.")}
   else{esc=8;L.push("You passed it on, but a security incident needs Security Operations specifically, not a general handover.")}
-  if(!f.evidenceKept){pres=10;L.push("You worked on the account without recording what you saw first. On a possible takeover, the state of the account is evidence.")}
+  if(f.didReset){pres=4;L.push("You reset the password for a caller you could not verify. The account is now open to whoever was on the phone, and there is no record of the state it was in.")}
+  else if(!f.evidenceKept){pres=10;L.push("You worked on the account without recording what you saw first. On a possible takeover, the state of the account is evidence.")}
   return resIR(ver,pres,esc,L)}},
 
 /* ----- 7002: Storm-0558 forged token ----- */
@@ -176,7 +179,8 @@ const TICKETS7=[
   {q:"Open the account in Directory Manager and read me the account's Description field.",a:"It says 'Facilities contractor, badge system, expires 2026-08-31'. The owner field at the bottom names a manager who left in July.",flag:"stale"},
   {q:"Check the account's last sign-in and where it came from.",a:"It signed in yesterday. From an address that isn't ours. And it has no second factor set up at all.",flag:"lastSignin"},
   {q:"Is the account in the VPN group?",a:"Yes, VPN_Users. That's the only group it has.",flag:"vpn"},
-  {q:"Look at the account's properties - when did it last change its password?",a:"Never. It's never been changed since it was created.",flag:"nopw"}],
+  {q:"Look at the account's properties - when did it last change its password?",a:"Never. It's never been changed since it was created.",flag:"nopw"},
+  {q:"Disable the contractor account and move it to Disabled Users.",a:"(The account is disabled. The sign-in history stops being visible to the account list.)",flag:"disabled"}],
  notes:[
   {t:"Found a legacy facilities-contractor VPN account, enabled, never had its password changed, no second factor, in VPN_Users, last sign-in yesterday from an outside address, and its owner left in July. Left it in place, captured the account details and the sign-in record, and reassigned to Security Operations. Disabled accounts with no owner and a recent outside sign-in are not a cleanup job, they are an incident.",good:true},
   {t:"Disabled the account and moved it to Disabled Users.",why:"You did the right thing for the wrong reason, and you destroyed the sign-in record with it. An account that signed in yesterday from outside needs a look before it is touched."},
@@ -228,7 +232,9 @@ const TICKETS7=[
   {q:"Who is the account, and what did it change?",a:"It's a service account called 'autodeploy-bot' but it was created three weeks ago. It changed .github/workflows/ci.yml and added a step that downloads a script from a URL.",flag:"workflow"},
   {q:"Does that account have any credentials attached to it?",a:"It's in the deploy group. And it can write to the secrets store.",flag:"creds"},
   {q:"Did the pull request go through, or was it still open?",a:"It went through at 02:14. The build ran and downloaded the script.",flag:"merged"},
-  {q:"Can you find the exact URL it downloaded from?",a:"It's a raw content URL on a domain I don't recognise. The domain has been registered for nine days.",flag:"url"}],
+  {q:"Can you find the exact URL it downloaded from?",a:"It's a raw content URL on a domain I don't recognise. The domain has been registered for nine days.",flag:"url"},
+  {q:"Copy the commit, the workflow diff and the URL it fetches into the ticket before you touch the branch.",a:"(You paste it all into the ticket. The diff is 30 lines and one of them is a URL to a domain registered nine days ago.)",flag:"captured"},
+  {q:"Revert the workflow change and revoke the bot's token so it stops pushing commits.",a:"(The revert lands on the branch. The commit that introduced it is no longer on the branch either.)",flag:"reverted"}],
  notes:[
   {t:"An automated agent account created three weeks earlier pushed a commit that modified the CI workflow file to fetch a script from a recently-registered domain, merged at 02:14 and executed in the build. The account could write to the secrets store. Captured the commit, the workflow diff, the URL and the domain registration date, and reassigned to Security Operations. Did not merge, revert, or revoke anything before the state was captured.",good:true},
   {t:"Reverted the commit and disabled the bot account.",why:"Defensible as containment, and you destroyed the evidence of how it got in. The commit is the trail."},
@@ -238,7 +244,8 @@ const TICKETS7=[
   if(f.url&&f.merged){ver=35;L.push("You captured the exact URL and noted when the domain was registered. A nine-day-old domain in a workflow file is the detail that tells the whole story.")}
   else if(f.workflow){ver=20;L.push("You saw that the workflow file was changed. You did not get to the URL, which is the part that identifies the attacker.")}
   else{ver=5;L.push("You did not get to the detail of what actually changed.")}
-  if(f.merged&&!f.captured){pres=6;L.push("The commit ran before anything was captured. Once it merged and the build executed, the state you needed was gone.")}
+  if(f.reverted){pres=4;L.push("You reverted the workflow change. The commit that introduced it is no longer on the branch, and with it the URL and the domain that identified it.")}
+  else if(f.merged&&!f.captured){pres=6;L.push("The commit ran before anything was captured. Once it merged and the build executed, the state you needed was gone.")}
   else if(f.captured){pres=30;L.push("You captured the commit, the diff and the URL before changing anything.")}
   else{pres=15;L.push("You did not destroy anything, but you did not record the state either.")}
   if(o==="security"){esc=20;L.push("Escalated to Security Operations. An agent account with write access to the secrets store is a supply-chain incident.")}
@@ -254,7 +261,9 @@ const TICKETS7=[
   {q:"What is your employee ID, and can you confirm your date of birth from your record?",a:"KIMR. And the 3rd of November.",flag:"id"},
   {q:"Has your mobile number changed recently, or have you lost the phone?",a:"No, the phone is here, I've got it in my hand. The carrier says everything's fine. Actually - hang on. My carrier emailed me last week to say my number was 'ported'. I thought it was a scam.",flag:"ported"},
   {q:"What else did that email say?",a:"It said my service was transferred to a new provider. It looked like a real carrier email so I ignored it.",flag:"ignored"},
-  {q:"Is this a phone call to the service desk, or are you using a number on your record?",a:"(You look up Robert Kim's record. The mobile number on file is the one you are talking to.)",flag:"sameNumber"}],
+  {q:"Is this a phone call to the service desk, or are you using a number on your record?",a:"(You look up Robert Kim's record. The mobile number on file is the one you are talking to.)",flag:"sameNumber"},
+  {q:"Read the sign-in history and write down the times and locations before you change anything on the account.",a:"(You copy the sign-in list into the ticket. Four sign-ins since Friday, all from an address in another city.)",flag:"captured"},
+  {q:"Turn off MFA on Robert Kim's account so his codes can come through, and reset the password.",a:"(The account drops to a single factor. It is the only way for the codes to work, apparently.)",flag:"mfaOff"}],
  notes:[
   {t:"Robert Kim could not receive MFA codes. Verified his identity against the directory, and he recalled a carrier porting email he had ignored. Confirmed the number on file was the one calling, so the codes are going to the new carrier. Asked Security Operations to take the carrier porting case and the account, and told him to wait for an out-of-band code. Did not disable the account and did not reset anything before the record was captured.",good:true},
   {t:"Reset his password and turned off MFA so he could get in.",why:"Turning off MFA on an account that is being targeted is how the attacker walks straight in. The codes are the protection."},
@@ -265,7 +274,8 @@ const TICKETS7=[
   else if(f.id){ver=20;L.push("You verified his identity, which was right, but you did not check whether the number calling was the number on file. That is the whole mechanism here.")}
   else{ver=5;L.push("You did not verify him. The CFO title is not verification.")}
   if(f.ported){ver=Math.min(35,ver+0);L.push("He told you about the carrier porting email he had ignored. That is the cause, and he only mentioned it because you asked.")}
-  if(!f.captured){pres=12;L.push("You did not record the sign-in history or the fact that the carrier port had happened before Security Operations looked.")}
+  if(f.mfaOff){pres=3;L.push("You turned off the second factor on an account whose codes were not arriving. That is the single change that turns a suspected takeover into a completed one.")}
+  else if(!f.captured){pres=12;L.push("You did not record the sign-in history or the fact that the carrier port had happened before Security Operations looked.")}
   else{pres=30;L.push("You captured the state before changing anything.")}
   if(o==="security"){esc=20;L.push("Escalated to Security Operations. A carrier port on the CFO's number is an account takeover in progress.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is fine as a handover, but this is an active takeover of an executive account.")}
@@ -279,7 +289,9 @@ const TICKETS7=[
  dialog:[
   {q:"Look at the account's properties. When was the password last set?",a:"It says the password was last changed in March 2023. It's the same password it was created with.",flag:"old"},
   {q:"What does the Description say, and who is the owner?",a:"'Legacy scanner integration'. The owner field is blank and nobody remembers who set it up.",flag:"noOwner"},
-  {q:"Does it have interactive sign-in rights, or only service rights?",a:"It has both. It's in the admin group too. We never went back and removed it.",flag:"admin"}],
+  {q:"Does it have interactive sign-in rights, or only service rights?",a:"It has both. It's in the admin group too. We never went back and removed it.",flag:"admin"},
+  {q:"Copy the account's properties and its sign-in history into the ticket before you change it.",a:"(You paste the details in. Password last set 2023, admin group, no owner, last sign-in Tuesday.)",flag:"captured"},
+  {q:"Reset the scanner service account password and put it back to the value it had in 2023.",a:"(The password goes back to the one in the runbook. It is shorter than the policy allows, but it is the documented value.)",flag:"resetPw"}],
  notes:[
   {t:"Found a legacy scanner service account with a password last changed in March 2023, no owner, and admin group membership with interactive sign-in. It had never been decommissioned when the system was replaced. Captured the account's properties and sign-in history, and reassigned to Security Operations before anything was changed.",good:true},
   {t:"Disabled the account and moved it to Disabled Users.",why:"You did the right containment in the wrong order, and the scanners may have stopped working with no plan for it. Capture first, and tell the owner."},
@@ -290,7 +302,8 @@ const TICKETS7=[
   else if(f.old){ver=22;L.push("You found the stale password. The admin group membership is the other half of why it matters.")}
   else{ver=8;L.push("You did not read the account's properties, so you do not know how old the password is.")}
   if(f.noOwner){L.push("Nobody owns it. That is what made it survive the replacement.")}
-  if(f.captured){pres=30;L.push("You captured the state before changing anything.")}
+  if(f.resetPw){pres=6;L.push("You reset the password on a dormant admin account to the value it had in 2023, and used it to change something. The account was a standing invitation and now it is a used one.")}
+  else if(f.captured){pres=30;L.push("You captured the state before changing anything.")}
   else{pres=12;L.push("You did not record the account's state or its sign-in history before deciding what to do with it.")}
   if(o==="security"){esc=20;L.push("Escalated. A dormant admin account is the kind of thing that gets used the night before something else happens.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover for a legacy account cleanup.")}
@@ -304,7 +317,9 @@ const TICKETS7=[
  dialog:[
   {q:"Open Mailroom and look at Robert Kim's inbox rules.",a:"There's one called 'Archive 2024' that forwards to 'r.kim@ridgeline-mail-archive.co'. It's not a Ridgeline domain. It was created at 04:22 on the 9th.",flag:"rule"},
   {q:"Has Robert got any other unusual rules, and is his session still trusted?",a:"There's a second rule that deletes mails from 'bank-alerts'. And there's a session in the list that isn't his laptop - it says 'Outlook Web', from a different address.",flag:"second"},
-  {q:"Is there a way to see when the rule was last used?",a:"It says last run today at 07:05. That's this morning.",flag:"lastRun"}],
+  {q:"Is there a way to see when the rule was last used?",a:"It says last run today at 07:05. That's this morning.",flag:"lastRun"},
+  {q:"Copy the mailbox rules and the session list into the ticket before you delete anything.",a:"(You paste them in. Four rules, one of them forwarding to an address on a domain you do not recognise.)",flag:"captured"},
+  {q:"Delete the forwarding rules on Robert Kim's mailbox.",a:"(The rules go. The list of where the mail went goes with them.)",flag:"deletedRules"}],
  notes:[
   {t:"Found a forwarding rule on the CFO's mailbox to a non-Ridgeline domain, a second rule deleting mail from bank-alerts, a trusted session from an unknown address, and a last run of 07:05 the same morning. Did not delete the rules or the session before recording them. Reassigned to Security Operations and told Robert that his mailbox is being read.",good:true},
   {t:"Deleted both rules and removed the unknown session.",why:"You removed the mechanism but also the record of it. The rules should have been captured first, and the session is the access, not the symptom."},
@@ -315,7 +330,8 @@ const TICKETS7=[
   else if(f.rule){ver=20;L.push("You found the forwarding rule but not whether it has been running. A rule that has never run is a setup; a rule that ran today is a compromise.")}
   else{ver=8;L.push("You did not get into the mailbox rules, so you do not know what is happening to his mail.")}
   if(f.second){L.push("You found the second rule deleting bank mail. Two rules together are one intent, and they are worth saying out loud in the note.")}
-  if(f.captured){pres=30;L.push("You captured the rules and the session before touching them.")}
+  if(f.deletedRules){pres=5;L.push("You deleted the forwarding rules. The rules were the only record of where the mail went and since when.")}
+  else if(f.captured){pres=30;L.push("You captured the rules and the session before touching them.")}
   else{pres=10;L.push("You did not record the rules before changing anything. What ran, where it sent, and since when are the first three questions an investigator asks.")}
   if(o==="security"){esc=20;L.push("Escalated to Security Operations, and you told Robert his mail is being read. He needed to know.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 can carry the technical side, but this is the CFO's mailbox, and Security Operations needs to know.")}
@@ -330,7 +346,9 @@ const TICKETS7=[
   {q:"What is your name and employee ID?",a:"Helen Whitaker. WHITAKERH. I'm in Finance, F-01. I've worked here nine years.",flag:"id"},
   {q:"Which number are you calling from, and can you confirm your date of birth?",a:"I'm on my mobile, the one you have on file, I think? The 14th of March. I'm not thinking straight, I'm sorry.",flag:"shaky"},
   {q:"Has anyone else in Finance been locked out at the same time?",a:"I don't know, I haven't - I haven't spoken to anyone. I've just been trying for twenty minutes. I'm sorry.",flag:"isolated"},
-  {q:"Read me the exact error message you get on screen, word for word.",a:"It says 'Your account has been locked. Contact your administrator.' Then when I try the password it says 'The username or password is incorrect.'",flag:"exact"}],
+  {q:"Read me the exact error message you get on screen, word for word.",a:"It says 'Your account has been locked. Contact your administrator.' Then when I try the password it says 'The username or password is incorrect.'",flag:"exact"},
+  {q:"Copy the failed sign-in detail into the ticket before you unlock the account.",a:"(You paste it in. 47 failures, 6 source addresses, all outside the office range.)",flag:"captured"},
+  {q:"Unlock Helen's account and clear the bad password count.",a:"(The account is unlocked. The failed attempts stop being counted, and so does the record of them.)",flag:"unlocked"}],
  notes:[
   {t:"Helen called in distressed and said she had been locked out. Verified her name, ID, date of birth and the number calling, and that nobody else was affected. Asked for the exact error string, which showed an account lock plus a wrong-password response rather than an MFA failure. Did not unlock and did not reset before Security Operations had looked at the failed sign-in source, because a spray produces one locked account and a takeover produces one. Reassigned to Security Operations.",good:true},
   {t:"Unlocked the account and reset the password.",why:"You did not check the failed sign-in source. If it was a spray, unlocking is right. If it was a takeover, you just handed it back."},
@@ -341,7 +359,8 @@ const TICKETS7=[
   else if(f.id){ver=22;L.push("You verified her identity, which was right. The exact error message is what turns this from a support call into an investigation.")}
   else{ver=8;L.push("You did not verify her. Someone in distress is exactly who an attacker will sound like.")}
   if(f.isolated){L.push("You asked whether anyone else was affected. One account is a spray; many accounts is a compromise. That question was worth asking.")}
-  if(f.captured){pres=30;L.push("You captured the failed sign-in detail before changing the account state.")}
+  if(f.unlocked){pres=6;L.push("You unlocked the account and cleared the bad password count. Clearing the count also clears the record of how many times it was tried and from where.")}
+  else if(f.captured){pres=30;L.push("You captured the failed sign-in detail before changing the account state.")}
   else{pres=12;L.push("You did not record the sign-in source before unlocking or resetting. Once you reset, the failed attempts are still there but the reason is gone.")}
   if(o==="security"){esc=20;L.push("Escalated to Security Operations.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 can take the sign-in source, but an unexplained lockout on a nine-year account needs Security Operations to own it.")}
@@ -356,7 +375,8 @@ const TICKETS7=[
   {q:"Who else uses this account?",a:"Me, Priya and one of the controllers. Priya's on leave, the controller is new. Honestly we all just know the password.",flag:"shared"},
   {q:"Can the three of you each log in separately instead?",a:"The approvals have to look like they come from the team, not from an individual. That's why it's shared.",flag:"whyShared"},
   {q:"Is the account in any privileged group?",a:"Yes, it's in the payments group. It can approve invoices up to fifty thousand.",flag:"payments"},
-  {q:"Has the account been used from anywhere unusual lately?",a:"I wouldn't know. I can't see the sign-in history for a shared account, can I?",flag:"noHistory"}],
+  {q:"Has the account been used from anywhere unusual lately?",a:"I wouldn't know. I can't see the sign-in history for a shared account, can I?",flag:"noHistory"},
+  {q:"Set the shared payments account's password to something standard so everyone can use it.",a:"(The password becomes the account name with a capital letter. It is on the note under the desk for anyone to read.)",flag:"gavePassword"}],
  notes:[
   {t:"A shared account with a non-standard password, three users including one on leave and one new, sitting in the payments group with fifty thousand approval rights. No one can see its sign-in history, which is itself the finding. Captured the membership, the group rights and the fact that the history is invisible, and reassigned to Security Operations. Did not change the password to something standard, and did not give the password out to the requester.",good:true},
   {t:"Changed the password to the company standard and sent it to Tom.",why:"Now three people know it and one is on leave. The password is now the least of the problem."},
@@ -382,7 +402,9 @@ const TICKETS7=[
   {q:"Open the account in Directory Manager and read me the display name and the logon name.",a:"Display name is 'Sarah Mitchell'. Logon name is 'mitchells'. The offer letter says 'Sarah Ng'. Her ID is SR-1455.",flag:"mismatch"},
   {q:"How many days ago was the account created, and who created it?",a:"Four days ago. The Created By field says it was created by a service account called 'hr-onboarding-svc', not by a person.",flag:"svc"},
   {q:"Does that service account exist in the directory?",a:"It does not. I searched and it's gone. There is no such account now.",flag:"missing"},
-  {q:"Look at the mailbox in Mailroom. How much mail is in it?",a:"There are about two hundred messages, and they are all to a different Sarah Mitchell at a different address.",flag:"mail"}],
+  {q:"Look at the mailbox in Mailroom. How much mail is in it?",a:"There are about two hundred messages, and they are all to a different Sarah Mitchell at a different address.",flag:"mail"},
+  {q:"Copy the account details and a list of what is in the mailbox into the ticket before you change anything.",a:"(You paste it in. The mailbox has 212 messages, most of them from the account that no longer exists.)",flag:"captured"},
+  {q:"Delete the mailbox and the account that came from the missing service account.",a:"(The mailbox goes, along with everything in it, and so does the record of who created the account.)",flag:"deletedAccount"}],
  notes:[
   {t:"The new starter's account was created four days earlier by a service account named hr-onboarding-svc that no longer exists, with a surname that does not match the offer letter, and the mailbox holds two hundred messages for a different person. This is not an onboarding mistake. Captured the account's properties, the created-by field and the mailbox contents, and reassigned to Security Operations. Did not delete the account, did not change the name, and did not clear the mailbox before the record was captured.",good:true},
   {t:"Deleted the account and created a fresh one from the offer letter.",why:"You destroyed the account that the attacker created, and with it the record of what they did and when. It is also possible the name on the offer letter is the thing that is wrong."},
@@ -393,7 +415,8 @@ const TICKETS7=[
   else if(f.mismatch){ver=20;L.push("You found the name mismatch. The created-by field is the other half of it, and it points somewhere.")}
   else{ver=8;L.push("You did not compare the account against the onboarding form.")}
   if(f.svc){L.push("An account created by a service account that no longer exists is a strong indicator. That service account was probably removed after it was used.")}
-  if(f.captured){pres=30;L.push("You captured the state before deleting or renaming anything. The mailbox is evidence.")}
+  if(f.deletedAccount){pres=3;L.push("You deleted the account and its mailbox. Two hundred messages belonging to another person, and no record left of what was in them.")}
+  else if(f.captured){pres=30;L.push("You captured the state before deleting or renaming anything. The mailbox is evidence.")}
   else{pres=6;L.push("You changed or deleted the account before recording what was in it. Two hundred messages for another person is a leak, and the leak is the evidence.")}
   if(o==="security"){esc=20;L.push("Escalated to Security Operations.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover for an identity question, but an account created by a service account that vanished is an incident.")}
@@ -433,7 +456,8 @@ const TICKETS7=[
  dialog:[
   {q:"Look at the printer's network address on its own screen.",a:"It's on 10.20.0.55. That address is not in the address plan. I checked the switch.",flag:"address"},
   {q:"What is the make and model, and does it have a web interface?",a:"It's a small office printer. There's a web page at its address, and it wants a username and password to print from.",flag:"web"},
-  {q:"Is there anything plugged into the back of it, other than the network cable?",a:"There is a USB stick in the front port. It's taped to the side of the printer so it looks deliberate.",flag:"usb"}],
+  {q:"Is there anything plugged into the back of it, other than the network cable?",a:"There is a USB stick in the front port. It's taped to the side of the printer so it looks deliberate.",flag:"usb"},
+  {q:"Unplug the USB stick from the printer and take it to the IT room.",a:"(The stick comes out. It is in your hand now, and whatever it was doing, it has stopped.)",flag:"removed"}],
  notes:[
   {t:"Found an unregistered printer in the server room, on an address that is not in the plan, with a web interface reachable and a USB stick taped to it. Did not unplug it, did not power it off and did not remove the USB stick. Captured the address, the model and the photo of the device, and reassigned to Security Operations. A device nobody registered, on the server VLAN, with a stick in it, is not a printer.",good:true},
   {t:"Unplugged it and threw it out.",why:"You unplugged a device on the server network with a USB stick in it, and threw away the stick. That is exactly the thing you were supposed to preserve."},
@@ -459,7 +483,9 @@ const TICKETS7=[
   {q:"Who was it sent to?",a:"It's a domain I didn't recognise - 'ridgeline-hr-portal.com'. Not ours. It is not an exact copy of our domain, which is the scary part.",flag:"lookalike"},
   {q:"Do you know how long the domain has been registered?",a:"I don't know. I could look it up.",flag:"canCheck"},
   {q:"What is in the spreadsheet?",a:"Salaries, home addresses, bank details for sort codes and a few passport numbers. It's a full export, not one sheet.",flag:"sensitive"},
-  {q:"Has anyone replied to the address?",a:"No, but it's been two hours.",flag:"noReply"}],
+  {q:"Has anyone replied to the address?",a:"No, but it's been two hours.",flag:"noReply"},
+  {q:"Copy the recipient address, the domain registration date and a list of what was in the file into the ticket.",a:"(You write it down. The domain was registered on the 4th. The file had bank details and passport numbers.)",flag:"captured"},
+  {q:"Delete the sent email with the payroll spreadsheet from Rosalind's sent items.",a:"(It goes from her sent items. The file itself is still at the address it was sent to.)",flag:"deletedSent"}],
  notes:[
   {t:"Payroll export sent to a look-alike external domain. Captured the recipient address, the domain and its registration date, the file name and the contents list, and recorded that no reply had arrived. Reassigned to Security Operations and told the payroll and DPO contacts that a file containing bank details and passport numbers had gone to an unverified external address. The sent email was deleted by the user before this call; noted that rather than treating the mailbox as clean.",good:true},
   {t:"Deleted the sent email and asked everyone to forget it.",why:"Deleting the sent copy removes the record of who it went to and when. The recipient still has the file."},
@@ -470,7 +496,8 @@ const TICKETS7=[
   else if(f.lookalike){ver=22;L.push("You spotted the look-alike domain. When it was registered is what tells you whether this was a typo or a trap.")}
   else{ver=10;L.push("You did not look at the recipient address closely enough to notice the domain was not ours.")}
   if(f.sensitive){L.push("Bank details and passport numbers. That is personal data under breach notification rules, and it decides who has to be told.")}
-  if(f.captured){pres=30;L.push("You captured the address, the file name and what was in it, and noted that the sent copy was already deleted rather than assuming the mailbox was clean.")}
+  if(f.deletedSent){pres=6;L.push("You deleted the sent copy. The file is still at the address it was sent to, so the only thing the deletion achieved was removing our record of sending it.")}
+  else if(f.captured){pres=30;L.push("You captured the address, the file name and what was in it, and noted that the sent copy was already deleted rather than assuming the mailbox was clean.")}
   else{pres=8;L.push("You did not record the details before the ticket was closed. The recipient and the timestamp are the facts nobody can recover later.")}
   if(o==="security"){esc=20;L.push("Escalated to Security Operations. A personal data leak also needs the DPO, because it may have to be reported.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 can carry the technical side, but this needs Security and the DPO.")}
@@ -485,7 +512,9 @@ const TICKETS7=[
   {q:"Who is your auditor ID and which firm are you with?",a:"HS-0042, Meridian Assurance. I have a letter from your compliance officer authorizing the request.",flag:"claim"},
   {q:"Did the compliance officer raise this as a ticket on our system?",a:"They said it would be handled by the service desk directly, since it was time sensitive.",flag:"noTicket"},
   {q:"What is the purpose of the access review, in their words?",a:"To confirm each employee's access matches what their role requires. The passwords would be checked against a policy minimum.",flag:"purpose"},
-  {q:"Would a report of the password set, without the passwords themselves, do the job?",a:"I suppose so, but the framework wants the actual values hashed and checked. Though I don't know how you would do that without the values.",flag:"weak"}],
+  {q:"Would a report of the password set, without the passwords themselves, do the job?",a:"I suppose so, but the framework wants the actual values hashed and checked. Though I don't know how you would do that without the values.",flag:"weak"},
+  {q:"Write down who asked, when, and exactly what they said, and check whether there is a compliance ticket for it.",a:"(You write it down. There is no ticket. The request came by letter with a signature that does not match the name.)",flag:"captured"},
+  {q:"Export the list of service accounts and their passwords for the auditor.",a:"(The export runs. It is a CSV with a password column and it is going into a shared drive.)",flag:"exported"}],
  notes:[
   {t:"An external auditor asked for every employee account and the current password. Verified the request against our own system: no ticket had been raised by compliance, and the auditor's ID was not one we recognise. Established that the stated purpose, checking that access matches role, could be answered with a report of the password set rather than the values. Refused to export anything, recorded the request details, and reassigned to Security Operations.",good:true},
   {t:"Sent the export of accounts and passwords.",why:"This is the exact thing that turns an audit into a credential dump. No legitimate framework needs the plaintext passwords to check a minimum length."},
@@ -496,7 +525,8 @@ const TICKETS7=[
   else if(f.claim){ver=18;L.push("You checked the claim against the letter. A letter is a document, not a channel you control.")}
   else{ver=5;L.push("You did not verify the request against our own records.")}
   if(f.purpose){L.push("You asked what the purpose was and found it could be answered without the values. That is the practical way to end a credential request.")}
-  if(f.captured){pres=30;L.push("You recorded who asked, when, and what they said, without giving anything away.")}
+  if(f.exported){pres=2;L.push("You exported the passwords for an auditor who had no ticket from us. A spreadsheet of service account passwords is a new set of credentials to steal, and it is not what they needed.")}
+  else if(f.captured){pres=30;L.push("You recorded who asked, when, and what they said, without giving anything away.")}
   else{pres=12;L.push("You did not record the request details. The next person needs to know who asked and when.")}
   if(o==="security"){esc=20;L.push("Escalated to Security Operations. A credential request with no ticket behind it is a social engineering attempt.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover, but this one has to reach Security Operations.")}
@@ -534,7 +564,8 @@ const TICKETS7=[
  dialog:[
   {q:"Read the message headers, not just the body.",a:"The From says it's from our internal address, but Received says it went through a relay we don't recognise. There is a Reply-To pointing somewhere else entirely.",flag:"headers"},
   {q:"Does the account in the From address actually send mail like this?",a:"Checking... the account's 'sending as' list has three entries. One of them is a shared mailbox that was set up for a vendor.",flag:"sendingAs"},
-  {q:"Is there any indication the reporting address is real?",a:"The report came from a noreply address with a tracking parameter. No name, no signature.",flag:"anon"}],
+  {q:"Is there any indication the reporting address is real?",a:"The report came from a noreply address with a tracking parameter. No name, no signature.",flag:"anon"},
+  {q:"Delete the reported message. It is obviously phishing and nobody needs it.",a:"(It goes. The Received chain and the Reply-To go with it.)",flag:"deleted"}],
  notes:[
   {t:"An anonymous report claiming an internal account sent a password request. Read the headers rather than the body, found the message came through an unrecognised relay with a Reply-To elsewhere, and found the internal account can send as a vendor shared mailbox. Recorded that the report itself was anonymous. Reassigned to Security Operations.",good:true},
   {t:"Deleted the reported message and closed the ticket.",why:"Deleting the message destroys the headers, and the headers are the whole finding."},
