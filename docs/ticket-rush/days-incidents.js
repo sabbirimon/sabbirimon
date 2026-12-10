@@ -116,6 +116,17 @@ const INCIDENT_SRC={
  /* IMON addition: the two Day 11 sources that had no earlier equivalent. */
  baltimore_oig:"City of Baltimore, Office of the Inspector General report 25-0028-I",
  cloudflare_outage:"Cloudflare post-incident review of the 18 November 2025 outage",
+ /* IMON addition: the Day 12 sources. The AI and agent incidents come from
+    vendor advisories, research papers and incident reports; the four
+    hypotheticals name the published work they are grounded in. */
+ anthropic:"Anthropic, 'Investigating incidents from our cybersecurity evals', 30 July 2026",
+ openai_hf:"OpenAI, Hugging Face model evaluation security incident, 21 July 2026",
+ cloudflare:"Cloudflare, cross-request KV cache exposure in Workers AI, October 2026",
+ litellm:"Snyk and Datadog on the LiteLLM PyPI backdoor, March 2026",
+ apiiro:"Apiiro, 'Coding Agents Are Leaking Your Secrets to GitHub', November 2026",
+ csa_rag:"arXiv 2605.05287, 'Securing the Agent' · multi-tenant retrieval and tool use",
+ ot_iot:"Nozomi Networks 2026 OT/IoT trends · MDPI Computers 15(11):778 on protocol-compliant intrusion",
+ euaiact:"EU AI Act, Article 4 AI literacy obligations, in application since 2 February 2025",
  everyday:"An everyday service desk ticket, included so a shift is not only an attack"
 };
 

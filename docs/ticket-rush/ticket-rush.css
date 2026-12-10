@@ -1770,7 +1770,10 @@ body.tr-playing .consent-panel,body.pcopen .consent-panel{display:none!important
    ========================================================================== */
 .tr-alert-banner{
   position:fixed;left:50%;transform:translateX(-50%);
-  top:calc(58px + env(safe-area-inset-top,0px));
+  /* The HUD is a variable height (it wraps to two rows on a narrow screen),
+     so the banner is placed by JS against the measured bottom of the HUD
+     rather than by a fixed offset. --tr-banner-top is set by alert.js. */
+  top:calc(var(--tr-banner-top,124px) + env(safe-area-inset-top,0px));
   width:min(94vw,860px);z-index:62;
   display:flex;align-items:flex-start;gap:10px;
   padding:9px 11px;
@@ -1817,7 +1820,8 @@ body.tr-playing .consent-panel,body.pcopen .consent-panel{display:none!important
 /* --- The transient stack -------------------------------------------------- */
 .tr-alert-live{
   position:fixed;left:50%;transform:translateX(-50%);
-  top:calc(120px + env(safe-area-inset-top,0px));
+  /* Sits under the persistent banner, whose height depends on the text. */
+  top:calc(var(--tr-live-top,190px) + env(safe-area-inset-top,0px));
   z-index:61;display:flex;flex-direction:column;gap:6px;
   width:min(90vw,420px);pointer-events:none;
 }

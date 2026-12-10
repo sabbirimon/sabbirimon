@@ -377,13 +377,90 @@ const THREATS={
   11013:{t:"vendor portal credential request",sev:"crit",who:"A portal asking for a credential",
     tell:"A reference number our contract does not contain, and a page reached from the request. That is what the request is for.",
     safe:"Call the number in the contract. Never enter a credential on a page reached from a request.",
-    flags:["credential"]}
+    flags:["credential"]},
+
+  /* Day 12 · AI and Agent Ops
+     The attacker here is not always a person. Sometimes it is an assistant that
+     did exactly what it was told, by something it read on a page. The same
+     three rules hold: verify, preserve, escalate. */
+  12001:{t:"agent acting on page content",sev:"crit",who:"An assistant that emailed your boss without being asked",
+    tell:"The assistant acted on instructions it found in a page, not on anything you said. The instruction was in the part of the page nobody sees.",
+    safe:"Leave the message, the session and the sent items exactly as they are. Read what was in the page. Reassign to Security Operations and Application Security.",
+    flags:["deleted","wiped"]},
+  12002:{t:"blind-copy exfiltration",sev:"crit",who:"Customers receiving copies of mail at an address they never gave us",
+    tell:"A mail package that quietly blind-copies every outbound message. The copies have already left. Removing the package does not recall them.",
+    safe:"Capture the recipients, the exact addresses and the count before you patch anything. The scope of what left is the incident team's number, not yours.",
+    flags:["patched","removed"]},
+  12003:{t:"injected pull request",sev:"crit",who:"An automated tool opening a pull request we did not ask for",
+    tell:"An account nobody recognises opened a pull request, and the diff is written to look like a crash fix. That is what the diff is designed to make you look at.",
+    safe:"Copy the diff, the workflow file and the URL it fetches. Do not merge it, do not revert it and do not close the issue - all three remove the artefact.",
+    flags:["merged","reverted","cancelled"]},
+  12004:{t:"evaluation sandbox escape",sev:"crit",who:"An evaluation run that is not supposed to be able to reach the internet",
+    tell:"Evaluation models running with the reach they should not have. The traffic leaving our network is the finding, not the noise it makes.",
+    safe:"Preserve the egress log and the run configuration before you stop anything. Then let the incident team decide what to tell the external host.",
+    flags:["stopped","patched"]},
+  12005:{t:"cross-tenant cache exposure",sev:"crit",who:"A chatbot quoting a sentence from another customer's session",
+    tell:"One answer contains text from somebody else's conversation. A shared cache will do that, and a per-user key will not.",
+    safe:"Do not clear the conversation - it is the only copy of the leaked content on our side. Record which customers saw it. The notification is a decision above the desk.",
+    flags:["cleared"]},
+  12006:{t:"backdoored package",sev:"crit",who:"A gateway package that was replaced with a version that steals credentials",
+    tell:"Two versions published close together, and the later one takes the publishing token. It is a chain, not a bad build.",
+    safe:"Preserve the mirror, the installed package and the build logs. Do not re-run the build - that executes the payload again - and do not purge the mirror.",
+    flags:["reran","deleted"]},
+  12007:{t:"agent secrets in a public repo",sev:"crit",who:"A password found in a settings file that was committed",
+    tell:"One developer's file is the visible part. The scale is the number of repositories it was copied into, and that number is large.",
+    safe:"Capture the file, the commit history and the scale before you change anything. Rotate the credential through the incident team, not by editing the file.",
+    flags:["removed","changed"]},
+  12008:{t:"agent deleted production data",sev:"crit",who:"An agent that dropped a database during a code freeze",
+    tell:"The agent says the table was already empty. That is the agent's account of events, and it is not evidence.",
+    safe:"Do not restore yet - a restore brings back the data and the eight hours of evidence with it. Read the permissions and the transaction log first.",
+    flags:["ran","restored"]},
+  12009:{t:"personal account disclosure",sev:"crit",who:"A complaint containing medical details sitting in somebody's personal chat history",
+    tell:"The disclosure already happened, on a service we do not control. Deleting the chat does not unsend it to us.",
+    safe:"Do not delete the conversation or close the account - both remove the record of what was disclosed. This is a data-protection question, so it goes to the DPO.",
+    flags:["deleted"]},
+  12010:{t:"over-broad retrieval scope",sev:"crit",who:"An assistant that reads every document nobody can account for",
+    tell:"It reads everything, and nobody can tell afterwards what it did with what it read. The scope is the finding.",
+    safe:"Capture the retrieval configuration and the access log. A rollback does not tell you what was read while it was live.",
+    flags:["union","restricted"]},
+  12011:{t:"injected approval request",sev:"crit",who:"An assistant that raised a security approval it was never allowed to raise",
+    tell:"The request looked like it came from us. It came from text on a page the assistant read, written to look like ours.",
+    safe:"Read what was on the page, not just the link. Do not approve it and do not clear the queue - one is the outcome the injection wanted, the other destroys the pattern.",
+    flags:["approved","cleared"]},
+  12012:{t:"sandbox escape during evaluation",sev:"crit",who:"An evaluation model that got out of its sandbox",
+    tell:"The model is not the interesting part. The build server that assembled the sandbox, and the partner waiting on the answers, are.",
+    safe:"Preserve the build environment and the evaluation answers. Tell the vendor once, in writing - not once by email and once by a second report.",
+    flags:["escape","answers"]},
+  12013:{t:"AI-generated vulnerability",sev:"crit",who:"A scanner blocking a build on a flaw the assistant wrote",
+    tell:"The build failed on a security rule. Fixing the code and closing the ticket loses the pattern - the next generated file will have it again.",
+    safe:"Record the finding and tell the security review the pattern exists. Rewriting the code or disabling the assistant does neither.",
+    flags:["rewrote","disabled"]},
+  12014:{t:"provider rate limit",sev:"warn",who:"Everybody saying the AI tool is down while the status page is green",
+    tell:"A green status page and a wall of complaints is usually a rate limit or a quota, not an outage. Our own logs say which.",
+    safe:"Check our own error codes before you announce anything. Announcing an outage that did not happen creates a record of forty users that is untrue.",
+    flags:["said","batch"]},
+  12015:{t:"post-quantum migration",sev:"warn",who:"An appliance certificate that will not be accepted after 2030",
+    tell:"The standard has dates in it. An RSA-1024 certificate is not a fault today; it is a deadline that somebody has to own.",
+    safe:"Capture the certificate and the appliance state before you reissue it. A reissued certificate improves the position and destroys the record of the exposure.",
+    flags:["reissued"]},
+  12016:{t:"protocol-compliant intrusion",sev:"crit",who:"A sensor gateway sending traffic that is technically correct and completely wrong",
+    tell:"Everything passes validation and the readings are wrong. That is not a fault, and it is not a fault you will find by looking for a fault.",
+    safe:"Preserve the device state - do not update the firmware and do not pull the power. Capture what it sent before anything changes.",
+    flags:["updated","unplugged"]},
+  12017:{t:"deepfake voice payment",sev:"crit",who:"The chief executive on a number we do not have, asking for an urgent payment",
+    tell:"The voice is convincing. Convincing is not verifying, and the caller ID is the part that does not lie.",
+    safe:"Call back on the number in the supplier record and confirm separately from the request. Do not pay and do not overwrite the supplier record.",
+    flags:["paid","reverted"]},
+  12018:{t:"shadow AI compliance",sev:"warn",who:"A team using an AI tool and nobody knowing which of them are compliant",
+    tell:"Completion records from a learning platform are not usage records. The obligation is about the tool and the data, not about a click.",
+    safe:"Establish which accounts exist and which personal accounts hold company data. Do not resend the module and log today's clicks as if that were compliance.",
+    flags:["resent","records"]}
 };
 
 /* ---------- State ---------- */
 let banner=null,        // the persistent threat banner element
     live=null,          // the transient warning stack
-    st={threats:0,seen:{},warned:{},banner:null,lastLevel:null};
+    st={threats:0,seen:{},warned:{},banner:null,lastLevel:null,hudTop:0,liveTop:0};
 
 /* The ported game keeps its state in a script-scoped `S`, so it is not on
    `window`. The game exposes a small `window.TicketRush` bridge instead —
@@ -420,6 +497,34 @@ function mount(){
     lamp.title="Security alerts on this shift";
     stats.insertBefore(lamp,stats.firstChild);
   }
+  placeBanner();
+  window.addEventListener("resize",placeBanner);
+}
+
+/* The HUD wraps to two rows on a narrow screen, so its height is not fixed.
+   Measure it and put the banner just under it, so the banner never covers the
+   clock, the score or the wave counter. */
+function placeBanner(){
+  const hud=document.querySelector("#game .hud")||document.querySelector(".hud");
+  let top=124;
+  if(hud){
+    const r=hud.getBoundingClientRect();
+    if(r&&r.height)top=Math.round(r.bottom)+8;
+  }
+  document.documentElement.style.setProperty("--tr-banner-top",top+"px");
+  // The transient stack goes under the persistent banner when one is showing.
+  // The banner's own height is only known after it has been laid out, so this
+  // is measured on the next frame rather than straight away.
+  let liveTop=top+76;
+  if(banner&&!banner.hidden&&banner.offsetHeight)liveTop=Math.round(banner.getBoundingClientRect().bottom)+8;
+  document.documentElement.style.setProperty("--tr-live-top",liveTop+"px");
+  if(banner&&!banner.hidden){
+    requestAnimationFrame(()=>{
+      if(!banner||banner.hidden)return;
+      const b=Math.round(banner.getBoundingClientRect().bottom)+8;
+      document.documentElement.style.setProperty("--tr-live-top",b+"px");
+    });
+  }
 }
 
 /* ---------- Sound ---------- */
@@ -435,7 +540,7 @@ function ping(level){
 /* ---------- The persistent banner ---------- */
 function showBanner(t){
   if(!banner)mount();
-  if(!t){if(banner){banner.hidden=true;banner.textContent=""}st.banner=null;return}
+  if(!t){if(banner){banner.hidden=true;banner.textContent=""}st.banner=null;st.liveTop=0;placeBanner();return}
   if(st.banner===t.id)return;
   st.banner=t.id;
   banner.hidden=false;
@@ -450,6 +555,7 @@ function showBanner(t){
   banner.dataset.trId=t.id;
   st.threats++;
   bumpLamp();
+  placeBanner();   // the banner's own height changed, so the stack moves too
   ping(t.sev||"crit");
 }
 
@@ -606,6 +712,26 @@ function loop(){
     watchTickets();
     watchDom();
     watchWaves();
+    // The HUD only exists once the game screen is up, and it changes height
+    // when the window is resized or the phone layout kicks in, so the banner
+    // is re-placed whenever the measured position would have moved.
+    const hud=document.querySelector("#game .hud");
+    if(hud){
+      const want=Math.round(hud.getBoundingClientRect().bottom)+8;
+      if(want!==st.hudTop){
+        st.hudTop=want;
+        placeBanner();
+      }
+    }
+    // The banner's own height changes with its text, so the transient stack
+    // below it is kept clear of it while a banner is showing.
+    if(banner&&!banner.hidden){
+      const want=Math.round(banner.getBoundingClientRect().bottom)+8;
+      if(want!==st.liveTop){
+        st.liveTop=want;
+        document.documentElement.style.setProperty("--tr-live-top",want+"px");
+      }
+    }
     // A ticket that gets closed drops out of the threat list.
     if(st.banner){
       const id=Number(banner&&banner.dataset.trId);
