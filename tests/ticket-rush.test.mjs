@@ -830,3 +830,54 @@ test('every IMON change to the ported game is inside a marked block', () => {
   assert.ok(m, 'DEVELOPMENT.md does not state the marker count');
   assert.equal(Number(m[1]), marked, 'DEVELOPMENT.md quotes the wrong marker count');
 });
+
+test('the game screen and the nav stay inside the window at every width', () => {
+  // Four separate bugs hid part of the page when the desktop window was
+  // resized. Each one has a rule that keeps it fixed, and each rule has to
+  // stay in place - a change that drops one of them brings the clipping
+  // back.
+  //
+  // 1. A grid track of `1fr` will not shrink below its content. The
+  //    new-hire form's right-hand track held the colour swatches, and the
+  //    window grew wider than the screen.
+  assert.match(css, /\.hrgrid\{[^}]*grid-template-columns:\s*240px\s+minmax\(0,\s*1fr\)/,
+    'the new-hire form can overflow again - its grid track can shrink below its content');
+  assert.match(css, /\.hrf\{[^}]*min-width:0/,
+    'the new-hire form can overflow again - the form column is not allowed to shrink');
+
+  // 2. A grid column of `auto` resolves to the item's own width, and the
+  //    canvas says `max-width:100%` of a column sized by the canvas - so
+  //    the picture never scaled down and the menu panel was pushed off the
+  //    right edge.
+  assert.match(css, /\.tm-wrap\{[^}]*grid-template-columns:\s*minmax\(0,\s*auto\)/,
+    'the title screen can overflow again - the picture column cannot shrink');
+
+  // 3. A `100%` flex basis only makes a new row if the container wraps.
+  //    Without it the IMON bar's nav was squeezed onto the brand's line and
+  //    the first tab ran off the edge of a phone screen.
+  assert.match(css, /@media \(max-width:900px\)\{[^@]*?\.tr-imonin\{[^}]*flex-wrap:wrap/,
+    'the IMON bar cannot wrap - the nav is squeezed onto the brand line');
+
+  // 4. The site's nav rules reach the game's nav. The IMON bar's nav
+  //    carries the site's `w-nav` class and sits inside the site's header,
+  //    so the site's own media rules hide it - at 1180px, without the Menu
+  //    button that holds those links appearing in the IMON bar at the same
+  //    time. A rule that has to outrank the site's needs the same
+  //    specificity and a later place in the file.
+  assert.match(css, /\.w-top \.tr-gamenav\{display:none\}/,
+    'the IMON bar nav does not outrank the site rule that hides it');
+  assert.match(css, /\.w-top \.tr-gamenav\{display:flex/,
+    'the IMON bar nav does not come back on a phone');
+
+  // And the nav text has to share the brand's centre line, which means the
+  // links centre their own text rather than sitting under a fixed padding.
+  assert.match(css, /\.tr-gamenav \.w-tablink\{[^}]*display:flex[^}]*align-items:center/,
+    'the nav links are not centred on the bar - they sit under a fixed padding instead');
+
+  // The scene measures the room the menu panel leaves before it sizes the
+  // office picture. Without that the picture is sized against the whole
+  // window and pushes the panel off the side of the screen.
+  assert.match(js, /function tdSceneSize\(\)\{[^]*?\.tm-menu/,
+    'the title scene does not measure the menu panel before it sizes the picture');
+});
+

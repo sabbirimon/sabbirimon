@@ -212,6 +212,39 @@ the game file goes in a marked block; a new feature that can live on its own goe
 `alert.js` or in a new `days-*.js` chapter file. Do not edit an upstream block without
 marking it.
 
+**The layout rules — the four ways a window resize hid part of the page.** Each of
+these was a real bug, found in the browser, and each has a rule that keeps it fixed.
+
+- *A grid track of `1fr` will not shrink below its content.* The new-hire form's
+  right-hand track was `1fr`; the colour swatches set a floor on its width, so the
+  window grew wider than the screen and the right-hand side was cut off. A track that
+  has to shrink is `minmax(0,1fr)`, and the item inside it gets `min-width:0`.
+- *A grid column of `auto` resolves to the item's own width.* The title screen's
+  picture sits in an `auto` column and the canvas says `max-width:100%`, but 100% of
+  what is circular — the column is sized by the canvas and the canvas by the column —
+  so the browser settles it by using the intrinsic width and the picture never scales
+  down. A column that has to shrink is `minmax(0,auto)`.
+- *A `100%` flex basis only makes a new row if the container wraps.* The IMON bar's
+  nav asks for a row of its own with `flex:1 0 100%`; without `flex-wrap:wrap` on the
+  bar, the nav is squeezed onto the brand's line and the first tab runs off the edge.
+- *The site's nav rules reach the game's nav.* The IMON bar's nav carries the site's
+  `w-nav` class and sits inside the site's header, so the site's `@media` rules hide
+  it — at 1180px, without the Menu button that holds those links appearing in the
+  IMON bar at the same time. A rule that has to outrank the site's needs the same
+  specificity and a later place in the file, which is why the IMON bar's rules use
+  `.w-top .tr-gamenav`.
+
+The nav text also has to share the brand's centre line. The brand is centred by
+flexbox, but a link that is a `display:block` with a fixed top padding puts its text
+wherever that padding lands it — and a pixel font's box is not centred inside a
+larger one, so the two rows end up a couple of pixels apart. The links fill the bar's
+height and centre their own text.
+
+`tdSceneSize()` in `ticket-rush.js` measures the menu panel before it sizes the
+office picture, so the scene takes the room the panel leaves. Without that the
+picture is sized against the whole window and pushes the panel off the side of the
+screen.
+
 **The branding split.** The site pages around the game are IMON's; the in-game screens
 stay Ticket Rush, because they are the simulation rather than the site's chrome. The
 facts of the port are stated once, in constants at the top of `ticket-rush.js`:
