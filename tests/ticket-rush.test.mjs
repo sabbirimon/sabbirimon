@@ -642,3 +642,53 @@ test('the dead code is gone', () => {
   // There was a second scoring model that no day used.
   assert.ok(!/MODELS=\{[\s\S]*?\bai:\{key:"ai"/.test(js));
 });
+
+test('every chapter names its own waves and times them', () => {
+  // The wave names sit next to the tickets they describe, so a chapter that
+  // forgets them falls back to "Wave 1", "Wave 2" and so on on screen.
+  const waveNames = {};
+  const waveStarts = {};
+  const splitList = s => s.split(',').map(x => x.trim()).filter(Boolean);
+  const collect = (text) => {
+    // Days 1-6 sit in one object literal; days 7-12 assign their own.
+    const namesBlock = text.match(/const WAVE_NAMES=\{([\s\S]*?)\};/);
+    if (namesBlock) {
+      for (const m of namesBlock[1].matchAll(/(\d+):\[([^\]]*)\]/g)) {
+        waveNames[m[1]] = splitList(m[2]);
+      }
+    }
+    for (const m of text.matchAll(/WAVE_NAMES\[(\d+)\]=\[([^\]]*)\]/g)) {
+      waveNames[m[1]] = splitList(m[2]);
+    }
+    const startsBlock = text.match(/const WAVE_STARTS=\{([\s\S]*?)\};/);
+    if (startsBlock) {
+      for (const m of startsBlock[1].matchAll(/(\d+):\[([^\]]*)\]/g)) {
+        waveStarts[m[1]] = splitList(m[2]).map(Number).filter(n => !Number.isNaN(n));
+      }
+    }
+    for (const m of text.matchAll(/WAVE_STARTS\[(\d+)\]=\[([^\]]*)\]/g)) {
+      waveStarts[m[1]] = splitList(m[2]).map(Number).filter(n => !Number.isNaN(n));
+    }
+  };
+  collect(js);
+  for (const d of [7, 8, 9, 10, 11, 12]) collect(read(DAY_FILES[d]));
+
+  for (let d = 1; d <= 12; d++) {
+    const names = waveNames[d];
+    assert.ok(names && names.length, 'chapter ' + d + ' has no wave names');
+    assert.ok(names.every(n => n && n.length > 1), 'chapter ' + d + ' has an empty wave name');
+    // The names must not repeat, or the shift reads as a mistake.
+    assert.equal(new Set(names).size, names.length, 'chapter ' + d + ' repeats a wave name');
+
+    const starts = waveStarts[d];
+    assert.ok(starts && starts.length, 'chapter ' + d + ' has no wave start times');
+    assert.equal(starts.length, names.length, 'chapter ' + d + ' has a different number of starts and names');
+    // The starts must rise, and each one must fall inside the shift.
+    for (let i = 1; i < starts.length; i++) {
+      assert.ok(starts[i] > starts[i - 1], 'chapter ' + d + ' wave starts do not rise');
+    }
+    for (const s of starts) {
+      assert.ok(s >= 0 && s <= 320, 'chapter ' + d + ' has a wave start outside the shift');
+    }
+  }
+});
