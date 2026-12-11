@@ -145,6 +145,100 @@ Ludo uses an explicit local variant: roll six to release a token, exact roll to 
 
 Dev Slots is a free collectible toy. Spins have no payment or wager, and XP/cards have no cash value. Keep those boundaries intact. Game best scores, collections, preferences, and the 2048 board use optional browser storage; storage failures must not prevent play.
 
+## Ticket Rush
+
+`docs/ticket-rush/` is a help desk simulator: twelve chapters, 233 tickets, five mini
+games. It was ported from `ticketrushgame.com` and then extended with six new chapters
+built from published incidents.
+
+**The files and what they hold.**
+
+| File | What it is |
+|---|---|
+| `docs/ticket-rush/ticket-rush.js` | the ported game. Everything upstream lives here. |
+| `docs/ticket-rush/alert.js` | the alert layer and the `THREATS` table. |
+| `docs/ticket-rush/days-incidents.js` | Day 7 — incident response. |
+| `docs/ticket-rush/days-ransom.js` | Day 8 — ransomware and recovery. |
+| `docs/ticket-rush/days-bec.js` | Day 9 — business email compromise and vendor fraud. |
+| `docs/ticket-rush/days-identity.js` | Day 10 — identity and access attacks. |
+| `docs/ticket-rush/days-supply.js` | Day 11 — cloud, third-party and supply chain. |
+| `docs/ticket-rush/days-ai.js` | Day 12 — AI and agent operations. |
+| `docs/ticket-rush/guide.html` | the gameplay guide and the table of source incidents. |
+| `docs/ticket-rush/ticket-rush.css` | the game's own stylesheet. |
+
+**The re-sync rule — this is the important one.** The ported `ticket-rush.js` is kept
+re-syncable from upstream. Every IMON addition lives either in `alert.js` (a separate
+file, so it never conflicts) or inside a clearly-marked `/* IMON addition */` block in
+`ticket-rush.js`. The file currently carries **58** such markers. A new IMON change to
+the game file goes in a marked block; a new feature that can live on its own goes in
+`alert.js` or in a new `days-*.js` chapter file. Do not edit an upstream block without
+marking it.
+
+**The two scoring models.** Days 1–6 use `MODELS.fix` — Fix 40 / Security 30 / Notes 15 /
+Speed 15. Days 7–12 use `MODELS.ir` — Verify 35 / Preserve 30 / Escalate 20 / Notes 15 /
+Speed 15. `modelFor(day)` picks the model from `DAYS[n].model`. The shift review reads the
+maximum the ticket itself wrote (`t.result.max`) rather than numbers typed into the
+review function, so a ticket that carries its own envelope — Day 4's Process row, the
+incident days' Verify / Preserve / Escalate rows — is scored on the right scale and a
+day that does not use a category simply has no row for it.
+
+**Authoring a chapter.** A chapter file registers itself against the shared tables:
+
+```js
+const TICKETS12 = [ /* {id, title, npc, from, dept, desk, priority, via, arrive, ...} */ ];
+Object.assign(CALLER, { 12001: "priya.raghunathan", /* ... */ });
+Object.assign(KB, { 12001: { /* ... */ } });
+Object.assign(HINTS, { 12001: { /* ... */ } });
+DAYS[12] = { tickets: TICKETS12, waves: [], setup: day12Setup, model: "ir", name: "Day 12: ...", desc: "..." };
+POOLS[12] = { always: [12001, 12002, 12008], count: 8, openers: [12001, 12002, 12008], req: {} };
+```
+
+**Every ticket needs three things**: a `CALLER` entry (the person who called), a `KB`
+entry (the article a Tier-1 tech would read) and a `HINTS` entry. `tests/ticket-rush.test.mjs`
+checks all three for every ticket of Days 7–12, checks that ticket ids are globally
+unique, and checks that no ticket is unreachable from its pool.
+
+Two optional fields are used only by the incident days: `src` is a short source tag
+(e.g. `"CISA AA23-320A"`) rendered as a "based on a real incident" line, and `hypo:true`
+marks a ticket as a clearly-labelled hypothetical, shown as a chip so a player is never
+misled into thinking a fictional ticket is a real incident. The URLs behind every source
+live on the guide page, not in the game.
+
+**The alert layer.** `alert.js` holds a `THREATS` table — 103 entries, each naming a
+severity, a tell and a safe move — and raises a banner when a ticket is opened or a
+dangerous action is taken. The game talks to it through the `window.TicketRush` bridge
+at the end of `ticket-rush.js`, which exposes `state`, `tickets`, `active`, `ad`,
+`contacted()`, `onReset()`, `onRecovery()`, `onUnlock()`, `threat()` and `warn()`. The
+game file must load **before** `alert.js`; `index.html` orders the scripts and the test
+checks the order.
+
+**The Expert second-problem mechanic.** On the Expert shift, eight of the Day-4
+troubleshooting tickets carry a second problem (`EXPERT2`). The ticket is not "fixed"
+until the second problem is sorted too, the second problem survives a save and reload
+(`stage2Key` / `stage2Done` / `stage2Revealed` are persisted), and the close-out note
+asks about it, so a note that names only the first cause is marked incomplete. The
+wrapper that enforces this has to run **after** every `TICKETS4.push`, because the
+tickets are added to the array in three pieces.
+
+**The notify endpoint.** The "notify me" form posts to `/api/notify`, which the Worker
+really serves. `handleNotify` in `worker/api.js` validates the address and upserts into
+`notify_signups` in D1; `GET` returns a count only and never an address. The table comes
+from `worker/migrations/0002_notify.sql`, so apply the migration before deploying the
+Worker:
+
+```sh
+wrangler d1 migrations apply imon-world --remote
+```
+
+The form must not fake success. If the fetch fails it says so plainly; the localStorage
+flag is only set on a real success.
+
+**Adding a file.** `scripts/check-precache.mjs` only validates files **already listed** in
+`docs/sw.js` — it never scans the tree. A new file must be hand-added to the `FILES`
+array in `docs/sw.js`, as a plain relative path in the same string style, because
+`scripts/version-assets.py` rewrites that array with a fixed regex and the service
+worker would otherwise fetch a stale un-versioned URL.
+
 ## Artwork
 
 Interactive pixel scenes, the globe, and game graphics use original code/vector artwork. The three illustrated landscape backgrounds use original AI-generated artwork; generation prompts and provenance are in `docs/art/PROMPTS.md`. Font license files are in `docs/fonts/`. Regenerate the profile GIF with `python3 scripts/generate-profile-gif.py` after installing Pillow and `rsvg-convert` (librsvg); its SVG remains the editable source and reduced-motion alternative.

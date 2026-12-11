@@ -1,114 +1,335 @@
-# Ticket Rush — Port Verification & Game UI Polish
+# Ticket Rush — Alerts, Real-Incident Days (7–12), Gameplay Gaps, Guide
 
 Date: 2026-12-11
-Repo: `sabbirimon-profile` (imon.com.bd), branch `main` @ `cd0b979`
+Repo: `sabbirimon-profile` (imon.com.bd), branch `main`
 
-## 1. What was actually asked
+## Context
 
-Port the whole of `https://ticketrushgame.com/` into `imon.com.bd/ticket-rush/`,
-then make the game and its UI attractive. Scope narrowed by the owner to:
-**port / add the games only — do not pull in the other (marketing) machinery.**
+The Ticket Rush port from `ticketrushgame.com` is byte-faithful and complete: the original
+six chapters, five mini games, four MP3s and WebAudio SFX were all verified by playing
+the game. The four UI defects found earlier (sticky-bar overlap, mobile bar height, HUD
+mismatch, missing IMON accent) are fixed and verified in the browser.
 
-## 2. Audit result — the port is already complete and faithful
+What followed was **new** work the owner asked for, in the order asked:
 
-Measured against the live source (single-file SPA: 1.43 MB inline JS + 167 KB inline CSS).
+1. **Alerts and warnings when under attack** — the game had no feedback layer that says
+   "this caller is an attacker" or "you just did the dangerous thing".
+2. **Extra levels / tasks** — new content for the game.
+3. **Find gaps in main gameplay and features.**
+4. **Plan everything first, then build from the plan.**
+5. **Update the `.md` files for this build.**
+6. **"add many more days and scenarios … try to match real incidents first, then you can
+   put hypothetical scenarios with new tasks or levels"** — with **AI / agent scenarios**,
+   **what issue or scenario faces major AI labs or model providers**, and **some sci-fi
+   ones too — but realistic**.
 
-| Item | Source | Port | Result |
+So the content scope grew from one new day to **six new days (Days 7–12)**, ordered
+*real incidents first, then clearly-labelled hypotheticals*, plus a whole new AI/agent
+chapter arc.
+
+### The research that shapes the content design
+
+Every researched scenario resolves to the **same three-step first response**, which maps
+cleanly onto the existing Tier-1 game loop:
+
+> **VERIFY** (identity via a channel *you* control, exact error string, exact artefact)
+> → **PRESERVE** (never delete the payload; capture raw headers / transcripts / snapshots
+> *before* remediation) → **ESCALATE** (to the right owner: Fraud, SecOps, AppSec, DPO)
+
+And in almost every scenario the **tempting game action destroys evidence or causes
+harm** — delete the malicious email, restart the box, click "Approve" on the OAuth
+consent, patch the config yourself, wipe and reinstall, "just re-run the prompt". That
+gives the new days a distinct scoring axis from Days 1–6:
+
+| Existing axis (Days 1–6) | New axis (Days 7–12) |
+|---|---|
+| Fix40 / Security30 / Note15 / Speed15 | **Verify35 / Preserve30 / Escalate20 / Note15 / Speed15** |
+| "Did you find the right cause?" | "Did you *not* destroy evidence and hand it to the right team?" |
+
+**Scoring rule for the new days:** a player who correctly escalates without touching the
+evidence scores *higher* than a player who finds a technical fix. A password reset
+without checking inbox rules / OAuth grants / sessions is **partially correct**, not
+correct. This is the escalation-boundary insight the research produced, and it is what
+makes the new chapters teach something Days 1–6 do not.
+
+### New day arc
+
+| Day | Title | Anchor incidents | Real / Hypothetical |
 |---|---|---|---|
-| `TICKETS1..6` | 6 arrays | 6 arrays | **byte-identical** |
-| `WAVES1..2` | 2 arrays | 2 arrays | **byte-identical** |
-| Ticket total | 132 | 132 | match |
-| Mini games | 5 | 5 | Prompt Panic, Phish or Trust, Trust or Verify, Port Authority, Plug It In |
-| Audio | 4 MP3 (`title` `intro` `office` `tense`) | 4 MP3 | **md5-identical** to source |
-| Images | 8 JPG + 2 PNG | 10 | **md5-identical** to source |
-| WebAudio SFX | `tone()` + `arcSfx()` + `sfx{}` | same | **identical** |
-| Rendering | — | — | screenshot-compared: pixel-for-pixel match on home, game world, arcade |
+| 7 | Incident Response | MGM/Scattered Spider (identity-led entry), Storm-0558 forged tokens, Arup deepfake CFO, Colonial Pipeline legacy VPN | Real |
+| 8 | Ransomware & Recovery | WannaCry/NHS £92M, Change Healthcare $22M, Akira/Play "Ghost Ransomware" vs Veeam, MOVEit CVE-2023-34362 | Real |
+| 9 | Business Email Compromise & Vendor Fraud | FBI IC3 2025: 24,768 BEC complaints / $3.05B, PowerSchool→Moveate vendor breach, vendor invoice / bank-detail change | Real |
+| 10 | Identity & Access Attacks | Scattered Spider help-desk social engineering, MFA push bombing, SIM swap, Citrix Bleed CVE-2023-4966, OAuth consent phishing (UNC6395 Salesloft) | Real |
+| 11 | Cloud, Third-Party & Supply Chain | tj-actions/changed-files CI secret leak, public S3 bucket bank-transfer leak, toolchain CDN / model artefact poisoning, MCP server supply chain | Real |
+| 12 | AI & Agent Ops | OpenAI Atlas prompt-injection, postmark-mcp BCC exfil, MCP OAuth token leak, malicious HF pickle checkpoint, Replit agent deleted prod DB, shadow-AI / seat audit, CUDA OOM, post-quantum migration, agentic coworker | Real + **clearly-labelled Hypothetical** |
 
-The port correctly **removed** the parts the owner excluded:
+Days 7–11 are **real incidents**. Day 12 is the AI/agent chapter: real AI-lab and
+model-provider incidents plus **explicitly-labelled hypothetical near-future** scenarios
+(post-quantum crypto migration storm, agentic coworker with production credentials,
+deepfake voice verification defeat, OT/IoT service tickets) — all grounded in published,
+dated research (NIST IR 8547, arXiv POLARIS, UK AISI incident report).
 
-- `fetch("/api/public"|"class"|"event"|"feedback"|"notify"|"contact"|"sponsor")` — all 10 calls
-  replaced with local-storage equivalents (`ticketrush-local-events`, `ticketrush-local-feedback`).
-- `SITE` nav reduced from 7 sections to 4: dropped `schools` (B2B pilot program),
-  `updates` (changelog), `sponsor` (paid placement + Stripe). Kept `game`, `minigames`,
-  `learn`, `about`.
-- `history.pushState`/`replaceState` calls: 0 — the game cannot escape `/ticket-rush/`.
-- "7 players online" badge (server-driven) removed.
+**Per-day ticket budget:** 8 playable tickets per day, drawn from a pool of 14–19
+authored tickets (so no two shifts are identical), matching `POOLS[n]`'s existing
+`{always, count, openers, req}` shape.
 
-So the remaining work is **not porting** — it is **fixing what the port broke and polishing the game UI**.
+### The final chapter and ticket counts
 
-## 3. Defects found in the port
+| Day | Authored tickets | Played per shift |
+|---|---|---|
+| 1 | 26 | 10 (6 on Beginner) |
+| 2 | 25 | 8 |
+| 3 | 25 | 8 |
+| 4 | 23 | 8 |
+| 5 | 24 | 8 |
+| 6 | 9 | 8 |
+| 7 | 18 | 8 |
+| 8 | 16 | 8 |
+| 9 | 16 | 8 |
+| 10 | 18 | 8 |
+| 11 | 14 | 8 |
+| 12 | 19 | 8 |
+| **Total** | **233** | |
 
-### D1 — IMON bar is overlapped by the sticky game header (real bug)
+### Audit findings that shaped the plan
 
-`docs/ticket-rush/index.html` puts `<div class="tr-imonbar">` inside `<div id="screen">`.
-`#screen` is the scroll container (`position:fixed; overflow-y:auto`).
+**Real bugs (P0):**
 
-- `.tr-imonbar` is `position: static` → it scrolls away.
-- `.w-top` is `position: sticky; top: 0; z-index: 30` → it sticks to the scrollport's
-  top edge and slides **under** the IMON bar.
+| # | Bug | Evidence |
+|---|---|---|
+| B1 | `CALLER[3012]` missing → FixFlow's Caller button renders `data-u="undefined"`, opening "No user record found for **undefined**" | `ticket-rush.js:1029` reads `CALLER[tk.id]`; `3012` absent from every `Object.assign(CALLER,…)`; Amara Diallo *is* a real AD user |
+| B2 | The "notify me" email form fakes success — `const r={ok:true,status:200}` with no fetch. It always says "You're on the list. We'll email you." but nothing is ever sent | the port removed the `/api/notify` endpoint |
+| B3 | `WAVE_NAMES`/`WAVE_STARTS` were keyed by **wave count**, not by day. Every shift of 8 tickets → 4 waves → Day-4 names; 10 tickets → Day-5 names. The hand-authored `WAVES1`/`WAVES2` were dead data | `DAYS[n].waves` was never read anywhere |
+| B4 | Day 3 and Day 4 descriptions were wrong on screen: "drawn from 10" (actual 25) and "5 tickets" (actual 8 drawn from 23) | |
 
-Measured on the port at 1440×900:
+**Gameplay depth gaps (P1):**
 
-```
-.tr-imonbar  rect: y=20    .. y=91.59   (height 71.59)
-.w-top       rect: y=71.59 .. y=136.59  (height 65)
-                 ^^^^^^^^ 20px of overlap
-```
+- Expert had **no per-ticket variants** — only one expert rule existed (hint suppression).
+- Two incompatible scoring models: normal = Fix40/Sec30/Note15/Spd15; Day 4 = Fix30/
+  Proc25/Sec15/Note15/Spd15. `waveStats` handled the second correctly via `t.result.max`,
+  but `reviewCalc.parts` hardcoded `/30` and `/40` and omitted `proc` entirely.
+- `dayLocked()` returned `false` unconditionally, so `unlockNote()`/`unlockLine()` were dead
+  and the "Close at least one ticket to unlock Day N" copy described a gate that did not
+  exist.
+- Beginner got a free 15/15 Speed.
+- `POOLS[3].always` pinned 5 of the 8 slots, so Day 3 had only 3 slots of real variety.
 
-Result on screen: the IMON nav row (`Courses · Device Support Lab · Pixel Arcade · Play
-Shift · 5 Mini Games · My Badge`) is sliced in half by the Ticket Rush header.
+**Mini-game gaps:**
 
-Fix: make `.tr-imonbar` its own sticky layer (`position:sticky; top:0; z-index:32`) and
-push the game's `.w-top` sticky offset down by the bar's height using a CSS custom
-property `--tr-bar-h`, so the two stack instead of fighting.
+- `ppUnlocked()` was `function ppUnlocked(){return true}` — the whole level-gating/star
+  progression design was dead code.
+- `ppAnswer` scored a **correct** answer as `pts=0` **and** counted it as a miss when the
+  player held 3 hints.
+- Plug It In had only **12 connectors** and a round deck of 12 — the thinnest content of
+  the five; no difficulty ramp.
+- No mini game kept a persistent wrong-answer list across runs.
+- `qg-quit` did not `cancelAnimationFrame(paRaf)` — the Port Authority canvas loop leaked
+  on exit.
+- `ARC.pick` was set by deep links but never read, so `#play/arcade/phish` landed on the
+  hub instead of launching the game.
 
-### D2 — On mobile the IMON bar eats ~250 px before any game content
+### Decisions the owner made
 
-At 390×844 the bar's six links wrap onto two rows. The hero headline is pushed
-entirely below the fold and the consent panel covers the second CTA button.
+- **Day 7+ gets its own review.** Day 6 keeps the certificate. New days are content not
+  present upstream.
+- **The notify form gets a real endpoint** — a Worker route backed by the existing D1
+  database, not a localStorage fake.
+- **Full freedom on content** — "you can do whatever you want, I gave you full freedom".
 
-Fix: below 700 px, collapse the bar to the wordmark + a single menu affordance.
+### Build constraints (verified)
 
-### D3 — HUD does not match the game's own pixel art
+- `scripts/check-precache.mjs` only validates files **already listed** in `docs/sw.js`;
+  it never scans the tree. New files must be hand-added to `docs/sw.js`.
+- `scripts/version-assets.py` rewrites the `FILES` array in `sw.js` with the regex
+  `[.\w/-]+\.(?:js|css|json)` — a new entry **must** be a plain relative path in the same
+  string style, or the SW will fetch a stale un-versioned URL. It raises `SystemExit` if
+  the FILES regex does not match exactly once.
+- `scripts/check-site.py` resolves every local `href`/`src` to a file on disk and fails if
+  missing. It also validates balanced tags and anchor fragments.
+- `worker/index.js` needs **no** change for a new static file — the asset binding serves
+  it and the generic `.js` cache rule applies.
+- The Worker already has `env.COURSE_DB` (D1, "imon-world"), `env.COURSE_KV`, and
+  `env.COURSE_BUCKET`, with `worker/migrations/0001_edge.sql` defining the tables.
+- `docs/site-public.js` is about privacy/consent + metrics, **not** navigation. The
+  ticket-rush nav is built in `ticket-rush.js` from the `SITE` array, `siteNav()`,
+  `PAGE_PATHS`, and the hardcoded IMON bar.
 
-`.stat` and `.hbtn` are flat grey `--panel2` rectangles. Everything else in the game
-uses a 3 px near-black border plus a 2 px hard offset shadow. The HUD reads as an
-unrelated web form dropped onto a pixel-art canvas.
+### The re-sync rule
 
-Fix: restyle the HUD to the game's own panel/edge palette with the hard-shadow
-treatment, add hover/active states, and animate the score when it changes.
+The ported `ticket-rush.js` is kept **re-syncable from upstream**: every IMON addition
+lives either in `alert.js` (a separate file) or in clearly-marked `/* IMON addition */`
+blocks, so a future upstream refresh does not produce a merge conflict. As of this build
+the file carries **58** such markers.
 
-### D4 — No IMON accent: the game does not read as part of imon.com.bd
+---
 
-Everything is Ridgeline brown/cream. The site around it is teal/gold.
+## Plan
 
-Fix: an IMON accent frame (teal `#73f8ed` + gold `#ffd166`) around the play canvas and
-the goal bar — the game's own art stays untouched.
+### Phase 1 — The alert layer
 
-## 4. Plan
+`docs/ticket-rush/alert.js` carries the alert layer and the `THREATS` table: 103 entries,
+each naming a severity, a tell and a safe move. The CSS matches the game's own pixel
+language (3px `--edge` border, 2px hard offset shadow, `Silkscreen` for labels), reuses
+the IMON accent, and honours `prefers-reduced-motion` and `phonemode`.
 
-| # | Task | File | Notes |
-|---|---|---|---|
-| 1 | Fix D1 — sticky layering of `.tr-imonbar` vs `.w-top` | `docs/ticket-rush/ticket-rush.css` | new `--tr-bar-h` var, `position:sticky`, z-index order |
-| 2 | Fix D2 — compact bar under 700 px | `docs/ticket-rush/ticket-rush.css` + `index.html` | details button + sheet |
-| 3 | Fix D3 — HUD restyle | `docs/ticket-rush/ticket-rush.css` | panel/edge palette, hard shadow, hover, score pop |
-| 4 | Fix D4 — IMON accent frame | `docs/ticket-rush/ticket-rush.css` | teal/gold, scoped to the play surface only |
-| 5 | Audio verification | — | 4 MP3 byte-verified; confirm they load/play on the IMON origin and that Music off mutes both MP3 and synth |
-| 6 | Tests | `tests/ticket-rush.test.mjs` | assert no overlap in the CSS, mobile breakpoint, all 4 audio elements present |
-| 7 | Full suite + `check-precache.mjs` | — | no regressions; precache still complete |
-| 8 | Commit + push (private first, then public) | — | per the owner's standing rule |
+The game side hooks in through the `window.TicketRush` bridge: a password reset, a
+recovery key read, a recovery key sent to a third party, an account unlock, and the first
+contact with a ticket (so the banner raises when an attack scenario opens).
 
-## 5. Explicitly out of scope
+### Phase 2 — The P0 bugs
 
-- The source's sponsor/Schools/Updates marketing pages and its Stripe flow.
-- Porting `/api/*` back in — the local-storage fallback is the right call for a
-  static-plus-Worker deployment with no back end for those endpoints.
-- Recolouring the game's own pixel art or ticket copy.
+- **B1** `CALLER[3012]` → `Object.assign(CALLER,{3012:"amara.diallo"})`.
+- **B2** notify form → a real `POST /api/notify`, backed by a new migration
+  `worker/migrations/0002_notify.sql` and a new `handleNotify(request, env)` in
+  `worker/api.js`. If the fetch fails the form says so plainly rather than claiming
+  success.
+- **B3** wave names keyed **by day**, with the hand-authored `WAVES1`/`WAVES2` used again
+  for Days 1 and 2.
+- **B4** Day 3/4 descriptions corrected to the real pool counts.
 
-## 6. Verification
+### Phase 3 — The six new days (7–12), real incidents first
 
-- `node --test tests/ticket-rush.test.mjs` → all green.
-- `node --test tests/*.test.mjs` → full suite, no regressions.
-- `node scripts/check-precache.mjs` → precache names every file on disk.
-- Browser pass at 1440×900 and 390×844: bar stacks correctly, HUD matches the art,
-  audio plays, all 5 mini games launch.
+Each chapter is **its own file** — `days-incidents.js`, `days-ransom.js`, `days-bec.js`,
+`days-identity.js`, `days-supply.js`, `days-ai.js` — so the ported game file stays
+re-syncable and a chapter can be edited without a 1.4 MB merge.
+
+- **Ticket schema** — same shape as Days 1–6, plus two optional fields used only by the
+  incident days: `src` (a short source tag, e.g. `"CISA AA23-320A"`) and `hypo:true`
+  (marks a ticket as a clearly-labelled hypothetical, shown as a chip in the panel).
+- **New scoring axis** — `DAYS[n].model` picks `MODELS.ir` (Verify35 / Preserve30 /
+  Escalate20 / Note15 / Speed15) instead of `MODELS.fix`.
+- **Outcome variation** — "escalated to the right team" is a *winning* outcome, scored as
+  a full Escalate point, not a half-result.
+- Per day: the `TICKETS<n>` pool, a `KB`/`HINTS`/`CALLER` entry for **every** ticket, a
+  `DAYS[n]` entry, a `POOLS[n]` entry, a `day<n>Setup()`, an `introScript<n>()` briefing
+  and a shift review that scores the new axis and names the incident each scenario came
+  from. **Day 6 keeps the certificate.**
+- The wave-name table is extended per new day.
+
+### Phase 4 — The gameplay gaps
+
+- **Unify the scoring model** — `reviewCalc.parts` now reads `t.result.max` the way
+  `waveStats` already did, so Day 4's `proc` row and the incident days' rows all appear.
+- **Make `dayLocked()` real** — a day unlocks the next when at least one ticket is
+  closed, matching `endShift`'s actual behaviour.
+- **Expert difficulty depth** — a second cause on the troubleshooting tickets. The
+  `EXPERT2` table holds 8 entries (4001, 4006, 4007, 4009, 4013, 4017, 4022, 4023); a
+  ticket is not "fixed" until the second problem is sorted too, the second problem
+  survives a save and reload, and the close-out note asks about it.
+- **Mini-game content** — `ppUnlocked(level)` gates levels so stars mean something;
+  `ppAnswer` no longer scores a correct answer with three hints as zero points *and* as
+  a miss; Plug It In grew from 12 connectors to 35 with a difficulty ramp; all five mini
+  games keep a persistent wrong-answer list; `qg-quit` cancels the canvas loop; `ARC.pick`
+  makes a deep link launch the game instead of landing on the hub.
+- **Day 3 variety** — the pool no longer pins most of the shift's slots.
+
+### Phase 5 — The gameplay guide
+
+`docs/ticket-rush/guide.html` is a real page (not a hash route) documenting:
+
+- the 5-step ticket loop and the orientation tour;
+- **both** scoring models, side by side;
+- the verified outcome-variation examples;
+- the rules of all five mini games;
+- the alert system (what it warns about and why);
+- **"The twelve chapters and the real incidents behind them"** — a table of every chapter
+  with its source incidents and their URLs, and a chip marking which tickets are
+  hypothetical. This is the page that makes the "real incidents first, then hypotheticals"
+  promise checkable by the reader.
+
+Registered in `scripts/build-sitemap.mjs`, precached in `docs/sw.js`, and linked from the
+IMON bar.
+
+### Phase 6 — Tests and docs
+
+`tests/ticket-rush.test.mjs` grew from 7 tests to **22**, covering:
+
+- all 12 days and all 233 tickets, and **global ticket-id uniqueness**;
+- the chapter files loading in the right order;
+- every new chapter registering its day, pool, setup and intro script;
+- the incident days using the incident model and Days 1–6 keeping the desk model;
+- `dayLocked()` being real and the review breakdown reading `t.result.max`;
+- every ticket of Days 7–12 having a KB entry, a hint and a caller;
+- `CALLER[3012]` being present;
+- every ticket of Days 7–12 being reachable from its pool;
+- the alert layer being loaded, styled, precached and covering the new chapters;
+- the mini-game fixes and the Day 3 variety;
+- the Expert second-problem mechanic being wired end to end;
+- the notify endpoint really being implemented on the Worker;
+- the guide page being published and registered.
+
+### Phase 7 — Ship
+
+Commit in logical chunks, then push **private-source first, then origin** (the owner's
+standing rule). Deploy the Worker with the new migration applied:
+`wrangler d1 migrations apply imon-world --remote` before the Worker deploy, so
+`/api/notify` has its table.
+
+---
+
+## Verification
+
+- `node --test tests/*.test.mjs` → **1179 tests, 1179 pass, 0 fail**.
+- `node scripts/check-precache.mjs` → every one of the 392 precached files is on disk.
+- `python3 scripts/check-site.py` → 427 HTML pages, 779 local asset/anchor targets.
+- Browser (Chrome DevTools MCP) at 1440×900 and 390×844:
+  - the alert banner raises on an attack scenario; the threat lamp increments;
+  - **each** of Days 7–12 runs end to end: intro plays, tickets draw, the review panel
+    appears and scores the right axis, and the wave names match the day;
+  - a Day 12 hypothetical ticket visibly shows its chip;
+  - the guide page renders and lists all twelve chapters with their source incidents;
+  - all five mini games still launch and play.
+- The Expert second-problem mechanic was verified end to end on ticket 4022 (cause
+  `port`, second problem `mic`): the ticket refuses to be "fixed" after the first cause,
+  the reveal line appears in the transcript, turning the microphone on in Settings →
+  Privacy clears it, the note form asks about the second problem, and the grade shows
+  `note` raised to 25. Both restore cases were checked: a solved stage stays solved and
+  an open stage stays broken.
+
+## Critical files
+
+| File | What it holds |
+|---|---|
+| `docs/ticket-rush/ticket-rush.js` | the ported game, plus 58 marked IMON additions |
+| `docs/ticket-rush/alert.js` | the alert layer and the 103-entry `THREATS` table |
+| `docs/ticket-rush/days-incidents.js` … `days-ai.js` | the six new chapters, one file each |
+| `docs/ticket-rush/guide.html` | the gameplay guide and the incident table |
+| `docs/ticket-rush/ticket-rush.css` | the alert styles and the arcade missed-list panel |
+| `worker/api.js` | `handleNotify` |
+| `worker/index.js` | routes `/api/notify` |
+| `worker/migrations/0002_notify.sql` | the `notify_signups` table |
+| `docs/sw.js` | precaches the new files |
+| `scripts/build-sitemap.mjs` | registers the guide page |
+| `tests/ticket-rush.test.mjs` | the 22 tests |
+| `plan.md`, `BUILD-PROGRESS.md`, `DEVELOPMENT.md` | these docs |
+
+## Research source index
+
+The full list of published sources behind every scenario is in the guide page itself, at
+`/ticket-rush/guide.html`, under "The chapters". The short index:
+
+- **Help-desk social engineering** — CISA AA23-320A Scattered Spider.
+- **BEC** — FBI IC3 2025 report (24,768 complaints / $3.05B adjusted losses); Nacha
+  three-year total; FBI IC3 PSA 2023-232.
+- **Ransomware** — WannaCry/NHS (CREST, ~£92M / 80,000 devices); Change Healthcare /
+  UnitedHealth ($22M, ~6 TB); MGM/Scattered Spider; Akira & Play "Ghost Ransomware";
+  Veeam backup-targeting research (89%); CISA/FBI 3-2-1-1-0 guidance.
+- **Data exfiltration / extortion** — MOVEit CVE-2023-34362 (CISA AA23-158A, Google
+  GTIG); Cl0p; Netskope insider-sync case.
+- **Third-party / supply chain** — SolarWinds/SUNBURST; Capital One; tj-actions
+  changed-files (23,000+ repos); CISA contractor `Private-CISA` AWS GovCloud key leak;
+  PowerSchool/Moveate.
+- **Cloud misconfiguration** — UpGuard India bank-transfer PDFs in a public S3 bucket
+  (~273,000 PDFs, 38 lenders); EmeraldWhale open-bucket credentials (15,000).
+- **Identity** — Storm-0558 (Microsoft MSRC + CSRB); Citrix Bleed CVE-2023-4966; OAuth
+  consent / device-code phishing (Microsoft Entra, ProofPoint); UNC6395 Salesloft Drift
+  OAuth theft; SIM swap (FBI / T-Mobile $33M settlement); MFA push bombing.
+- **AI / agents** — OpenAI "Hardening Atlas against prompt injection"; Simon Willison
+  "the lethal trifecta"; Unit 42 "Web-Based IPI Observed in the Wild"; Google Security
+  Blog prompt injections on the web; UK AISI unsanctioned agent behaviour; Snyk
+  postmark-mcp; GHSA-6qxp-vccf-f47h (MCP OAuth); GHSA-2r68-g678-7qr3 (MCP scope bypass);
+  malicious HF pickle checkpoints; CISA Shai-Hulud npm alert; Samsung generative-AI ban;
+  KPMG/UniMelb shadow-AI study; Veracode 2025 GenAI Code Security Report (45%); Replit
+  production deletion; NVIDIA unified-memory OOM.
+- **Grounded hypotheticals** — NIST IR 8547 (PQC transition, 2030/2035); arXiv POLARIS;
+  arXiv "Securing the Agent"; UK AISI containment failure.

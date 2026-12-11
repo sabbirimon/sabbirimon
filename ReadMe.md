@@ -174,6 +174,7 @@ Meshlit and OmniCast approach the same phone from two directions. Meshlit gives 
 | Play or explore | What you’ll find |
 | --- | --- |
 | [Gridworks](https://imon.com.bd/gridworks/) | Place power stations and network towers, then keep the city connected as its population grows. |
+| [Ticket Rush](https://imon.com.bd/ticket-rush/) | Work a help desk across twelve chapters and 233 tickets. The last six are real incidents — ransomware, a vendor invoice scam, a help-desk takeover — where the right answer is to preserve the evidence and hand it to the right team. |
 | [Retro arcade](https://imon.com.bd/#arcade) | Play Snake, Surf, 2048 and Rally with touch controls. The [cartridge cabinet](https://imon.com.bd/arcade/) holds Signal Runner, Prism Breaker and Star Patrol. |
 | [Pixel landscapes](https://imon.com.bd/#worlds) | Explore 47 scenarios across 22 worlds, or [sit by the jungle campfire](https://imon.com.bd/?scene=jungle-camp&phase=twilight&weather=clear&view=scenery#scene-stage). |
 | [Daily Dispatch](https://imon.com.bd/#news) | Read technology, AI and science headlines, or try the daily quiz. |

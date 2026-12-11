@@ -1,9 +1,10 @@
 # Learning site build progress
 
-Updated 2026-12-02. Status applies to the working tree unless a deployment is linked.
+Updated 2026-12-11. Status applies to the working tree unless a deployment is linked.
 
 | Deliverable | Status | Evidence or remaining work |
 | --- | --- | --- |
+| Ticket Rush help desk simulator | Built, awaiting deploy | Twelve chapters and 233 tickets at `/ticket-rush/`: six desk chapters ported from `ticketrushgame.com` (byte-identical tickets, waves, four MD5-identical MP3s and ten images) and six incident chapters built from published sources — MGM/Scattered Spider, WannaCry/NHS, Change Healthcare, MOVEit, FBI IC3 2025 BEC figures, Storm-0558, Citrix Bleed, tj-actions, the OpenAI Atlas prompt-injection work, the postmark-mcp BCC leak and the Replit production deletion. Days 7–12 are scored on Verify / Preserve / Escalate rather than Fix / Security, so handing an incident to the right team outscores fixing it. An alert layer warns on 103 threat scenarios, a gameplay guide at `/ticket-rush/guide.html` lists every chapter with its source incident, and the guide marks the clearly-labelled hypotheticals. The 22 Ticket Rush tests and the full suite of 1,179 tests pass; the precache and site checks pass. The Worker needs `wrangler d1 migrations apply imon-world --remote` before the next deploy, so `/api/notify` has its table. |
 | Course catalog and navigation | Verified live | 27 illustrated cards with topic search and subject filters. Each opens a dedicated syllabus and links to the corresponding workbench and exam. Course overviews include quizzes, tutorials and language practice where available. Verified all 27 course routes and tested filters and lesson navigation at 320px, 390px and 1440px. |
 | Syllabus ordering | Published | Generated syllabus uses explicit curriculum order across 27 courses, 87 modules and 317 chapters. The 30 syllabus tests passed. Individual lesson correctness still needs review. |
 | Interview practice | Published | 14 language pages, 14 shared algorithm problems with paired provider links, four SQL problems and four shell problems. Each language saves its checklist separately on the device. Exercise submissions run on the linked provider. |
