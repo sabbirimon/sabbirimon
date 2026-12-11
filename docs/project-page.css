@@ -1,0 +1,179 @@
+/* The project pages: OmniCast and OmniRecovery.
+ *
+ * They share one visual language: the IMON dark palette, the pixel wordmark
+ * font, and a coloured feature card per capability. Each project carries its
+ * own accent, set with the --project-accent variable on the body.
+ *
+ * The type scale below is deliberate. The pixel font is a display face: at
+ * body size its strokes are too small to read, so it is used for headings
+ * only, and the size steps are large enough that the letterforms still read.
+ */
+
+@font-face{font-family:Pixel;src:url('fonts/press-start-2p.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Mulish;src:url('fonts/mulish-regular.ttf') format('truetype');font-style:normal;font-weight:400 600;font-display:swap}
+@font-face{font-family:Mulish;src:url('fonts/mulish-extra-bold.ttf') format('truetype');font-style:normal;font-weight:700 900;font-display:swap}
+
+:root{
+  color-scheme:dark;
+  --bg:#030719;--surface:#0b1026;--line:#2a3049;--text:#f5f5fc;--muted:#b1bbd1;--gold:#facc15;
+  --pixel:Pixel,'Courier New',monospace;--body:Mulish,system-ui,sans-serif;
+  /* The G2 curve. It starts fast and settles slowly, so a button reacts
+   * the instant it is pressed and eases into its resting place instead of
+   * stopping dead. cubic-bezier(.22,1,.36,1) is the curve that does that. */
+  --ease-g2:cubic-bezier(.22,1,.36,1);--ease-g2-in:cubic-bezier(.55,0,.55,.2);--g2:.35s;
+  /* The type scale. Each step is a ratio, so the hierarchy holds when the
+   * browser text size is changed. */
+  --t-hero:clamp(1.6rem,4.2vw,2.6rem);
+  --t-h2:clamp(1.15rem,2.4vw,1.5rem);
+  --t-h3:clamp(1.02rem,1.7vw,1.14rem);
+  --t-lede:clamp(1.02rem,1.9vw,1.16rem);
+  --t-body:1.01rem;
+  --t-small:.9rem;
+  --t-micro:.8rem;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:var(--t-body);line-height:1.72;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+h1,h2,h3,p{margin:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* The page column. */
+.project-shell{max-width:64rem;margin:auto;padding:2.5rem clamp(1.1rem,4vw,3rem) 4rem}
+.breadcrumb{font-family:var(--pixel);font-size:.6rem;letter-spacing:.4px;color:var(--muted);margin-bottom:2.5rem}
+.breadcrumb a{color:var(--gold);transition:color var(--g2) var(--ease-g2),text-decoration-color var(--g2) var(--ease-g2),transform var(--g2) var(--ease-g2)}
+.breadcrumb a:hover{text-decoration:underline;transform:translateX(2px)}
+
+/* The header: the app mark, the name, the promise. */
+.project-hero{display:grid;grid-template-columns:auto 1fr;gap:clamp(1.4rem,3.5vw,2.8rem);align-items:center;padding-bottom:2.5rem;border-bottom:1px solid var(--line)}
+.project-mark{width:clamp(96px,16vw,140px);height:auto;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
+/* The two marks together: the app icon on the dark tile, the plant beside it. */
+.mark-pair{display:flex;align-items:center;gap:.85rem}
+.mark-app{width:clamp(58px,9vw,78px);height:auto;border-radius:1rem;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.mark-plant{width:clamp(44px,7vw,58px);height:auto;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
+.project-hero h1{font-family:var(--pixel);font-size:var(--t-hero);letter-spacing:-.02em;line-height:1.4;margin-bottom:1rem}
+.project-hero h1 .mark-word{color:var(--gold)}
+.tagline{font-size:var(--t-lede);color:var(--muted);max-width:44rem;line-height:1.68}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.3rem}
+.hero-badges span{font-family:var(--pixel);font-size:.52rem;letter-spacing:.3px;padding:.5rem .65rem;border:1px solid var(--line);border-radius:.25rem;background:var(--surface);color:var(--muted)}
+.hero-badges span.hot{border-color:rgba(250,204,21,.55);color:var(--gold)}
+
+/* The download block. */
+.download-card{margin:2.5rem 0;border:1px solid var(--line);border-radius:.6rem;background:linear-gradient(160deg,var(--surface),rgba(11,16,38,.55));padding:clamp(1.3rem,3vw,2rem)}
+.download-card h2{font-family:var(--pixel);font-size:var(--t-h2);letter-spacing:-.01em;margin-bottom:.8rem}
+.download-card .release{color:var(--muted);font-size:.95rem;margin-bottom:1.4rem}
+.download-card .release strong{color:var(--text)}
+.download-links{display:flex;flex-wrap:wrap;gap:.7rem}
+/* Every download button is the same yellow. The row reads as one set of
+ * choices rather than as one chosen button and four grey ones, and the
+ * platform mark stays legible on the gold because it is dark. */
+.download-links a{display:inline-flex;align-items:center;gap:.5rem;padding:.72rem 1.05rem;border:1px solid var(--gold);border-radius:.4rem;background:var(--gold);color:var(--bg);font-weight:700;font-size:.92rem;transition:transform var(--g2) var(--ease-g2),border-color var(--g2) var(--ease-g2),background var(--g2) var(--ease-g2),box-shadow var(--g2) var(--ease-g2)}
+.download-links a:hover{transform:translateY(-2px);background:#fbdf5b;border-color:#fbdf5b;box-shadow:0 10px 26px rgba(250,204,21,.24)}
+.download-links a .arrow{color:var(--bg);font-size:1rem;line-height:1}
+.download-links a .platform{width:1.1rem;height:1.1rem;flex:none}
+/* The marks are loaded with <img>, so each one is its own document and
+ * the page's stylesheet cannot reach inside it. The colour is baked into
+ * the file instead; these rules shape the image around it. */
+.download-links a .platform{transition:filter var(--g2) var(--ease-g2);filter:invert(1) sepia(1) saturate(6) hue-rotate(345deg) brightness(.55)}
+.download-links a:hover .platform{filter:invert(1) sepia(1) saturate(4) hue-rotate(3deg) brightness(.42)}
+.download-links a:active{transform:translateY(0) scale(.985);transition-duration:.08s}
+.download-links a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.download-links a .tag{font-family:var(--pixel);font-size:.5rem;letter-spacing:.3px;padding:.2rem .35rem;border-radius:.2rem;background:rgba(3,7,25,.16);color:var(--bg)}
+.release-links{display:flex;flex-wrap:wrap;gap:1.1rem;margin-top:1.4rem;font-size:.9rem;color:var(--muted)}
+.release-links a{color:var(--gold);text-underline-offset:.2em;transition:color var(--g2) var(--ease-g2),text-decoration-color var(--g2) var(--ease-g2),transform var(--g2) var(--ease-g2)}
+.release-links a:hover{text-decoration:underline;transform:translateY(-1px)}
+
+/* The companion buttons. They carry the same gold as the download row
+ * above, with a rounded edge so the two groups read apart. */
+.companion-links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.2rem}
+.companion-links a{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.2rem;border:1px solid var(--gold);border-radius:999px;background:var(--gold);color:var(--bg);font-weight:700;font-size:.95rem;transition:transform var(--g2) var(--ease-g2),border-color var(--g2) var(--ease-g2),background var(--g2) var(--ease-g2),box-shadow var(--g2) var(--ease-g2)}
+.companion-links a .platform{width:1.5rem;height:1.5rem;flex:none}
+.companion-links a .arrow{font-size:1.05rem;line-height:1;margin-left:.1rem;color:var(--bg)}
+.companion-links a:active{transform:scale(.985);transition-duration:.08s}
+.companion-links a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.companion-links a:hover{transform:translateY(-2px);background:#fbdf5b;border-color:#fbdf5b;box-shadow:0 10px 26px rgba(250,204,21,.24)}
+
+/* The feature cards, one colour each. */
+.feature-heading{font-family:var(--pixel);font-size:var(--t-h2);margin:3.2rem 0 1.5rem;letter-spacing:-.01em}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}
+.feature-card{position:relative;border:1px solid var(--line);border-radius:.55rem;background:var(--surface);padding:1.5rem 1.35rem 1.6rem;overflow:hidden}
+.feature-card::before{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:var(--card-accent,var(--gold))}
+.feature-card .feature-icon{font-family:var(--pixel);font-size:1.15rem;line-height:1;color:var(--card-accent,var(--gold));margin-bottom:.95rem;display:block;text-shadow:0 0 18px rgba(255,255,255,.14)}
+.feature-card h3{font-size:var(--t-h3);margin-bottom:.5rem;color:var(--text);line-height:1.35;font-weight:800;letter-spacing:-.005em}
+.feature-card p{color:var(--muted);font-size:var(--t-small);line-height:1.68}
+.feature-card .feature-meta{margin-top:.9rem;font-family:var(--pixel);font-size:.52rem;letter-spacing:.3px;color:var(--card-accent,var(--gold));line-height:1.7}
+
+/* The colour wheel. Each card takes its own accent. */
+.tint-teal{--card-accent:#5eead4}
+.tint-gold{--card-accent:#facc15}
+.tint-violet{--card-accent:#c4b5fd}
+.tint-rose{--card-accent:#fda4af}
+.tint-mint{--card-accent:#9eda68}
+.tint-sky{--card-accent:#7dd3fc}
+.tint-amber{--card-accent:#fbbf24}
+.tint-lilac{--card-accent:#d8b4fe}
+
+/* The plain sections that follow the cards. */
+.prose{margin:3rem 0}
+.prose h2{font-family:var(--pixel);font-size:var(--t-h2);margin-bottom:1rem;letter-spacing:-.01em}
+.prose h3{font-size:var(--t-h3);margin:1.6rem 0 .5rem;color:var(--text)}
+.prose p{color:var(--muted);max-width:46rem;margin-bottom:.95rem;line-height:1.74}
+.prose p.lede{color:var(--text);font-size:var(--t-lede);line-height:1.66;max-width:44rem}
+.prose ul{margin:0 0 1rem;padding-left:1.2rem;color:var(--muted);max-width:46rem}
+.prose li{margin-bottom:.55rem;line-height:1.7}
+.prose strong{color:var(--text)}
+.prose code{font-family:var(--pixel);font-size:.62rem;background:var(--surface);border:1px solid var(--line);border-radius:.25rem;padding:.2rem .35rem;overflow-wrap:anywhere}
+.prose a:not(.companion){color:var(--gold);text-underline-offset:.2em;transition:color var(--g2) var(--ease-g2)}
+.prose a:not(.companion):hover{text-decoration:underline}
+
+.verify{background:var(--surface);border:1px solid var(--line);border-radius:.5rem;padding:1.2rem 1.3rem;overflow-x:auto}
+.verify pre{margin:0;font-size:.88rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text)}
+
+/* A screenshot of the app, with a caption under it. */
+.shot{margin:1.6rem 0 0}
+.shot figure{margin:0;border:1px solid var(--line);border-radius:.7rem;overflow:hidden;background:#0c1519;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:.85rem 1rem;border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:var(--t-small);line-height:1.6}
+.shot figcaption strong{color:var(--text)}
+
+/* A feature told at length: the picture beside the words. */
+.feature-detail{display:grid;grid-template-columns:1fr;gap:1.4rem;align-items:center;margin:2.4rem 0}
+.feature-detail .shot{margin:0}
+.feature-detail .shot figcaption{padding:.75rem .9rem}
+.feature-detail .detail-body h2{font-family:var(--pixel);font-size:var(--t-h2);margin-bottom:.8rem;letter-spacing:-.01em}
+.feature-detail .detail-body p{color:var(--muted);font-size:var(--t-small);line-height:1.74;margin-bottom:.85rem;max-width:none}
+.feature-detail .detail-body p.lede{color:var(--text);font-size:var(--t-lede);line-height:1.66}
+.feature-detail .detail-body ul{margin:.3rem 0 0;padding-left:1.2rem;color:var(--muted);font-size:var(--t-small);line-height:1.7}
+.feature-detail .detail-body li{margin-bottom:.45rem}
+.feature-detail .detail-body strong{color:var(--text)}
+@media (min-width:56rem){
+  .feature-detail{grid-template-columns:1.35fr 1fr;gap:2rem}
+}
+
+/* The capability table. */
+.capability{width:100%;border-collapse:collapse;margin:1.2rem 0 0;font-size:var(--t-small)}
+.capability caption{text-align:left;color:var(--muted);font-size:var(--t-small);padding-bottom:.7rem}
+.capability th,.capability td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+.capability thead th{font-family:var(--pixel);font-size:.55rem;letter-spacing:.3px;color:var(--gold);font-weight:400;border-bottom:1px solid var(--line)}
+.capability tbody th{color:var(--text);font-weight:700;width:34%}
+.capability td{color:var(--muted)}
+.capability tbody tr:last-child th,.capability tbody tr:last-child td{border-bottom:0}
+@media (max-width:40rem){
+  .capability tbody th{width:auto}
+  .capability thead{display:none}
+  .capability tbody tr{display:block;padding:.6rem 0;border-bottom:1px solid var(--line)}
+  .capability tbody th,.capability tbody td{display:block;width:auto;border:0;padding:.15rem 0}
+}
+
+/* The page footer. */
+.site-utilities{max-width:64rem;margin:auto;padding:1.6rem clamp(1.1rem,4vw,3rem) 3rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:1.2rem;font-size:var(--t-small);color:var(--muted)}
+.site-utilities a{transition:color var(--g2) var(--ease-g2),transform var(--g2) var(--ease-g2)}
+.site-utilities a:hover{color:var(--gold);transform:translateY(-1px)}
+.site-utilities button{background:none;border:0;color:var(--muted);cursor:pointer;padding:0;font:inherit;transition:color var(--g2) var(--ease-g2),transform var(--g2) var(--ease-g2)}
+.site-utilities button:hover{color:var(--gold);transform:translateY(-1px)}
+
+@media (max-width:34rem){
+  .project-hero{grid-template-columns:1fr;justify-items:start;gap:1.4rem}
+  .download-links a{width:100%}
+  .companion-links a{width:100%;justify-content:flex-start}
+}

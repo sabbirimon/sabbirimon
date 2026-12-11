@@ -29,10 +29,25 @@ jobs:
           node-version: '22'
       - name: Configure GitHub Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: Point the download links at the newest releases
+        # A download link that names a release that has moved is a dead
+        # link for the reader. The links are rewritten from the same API
+        # the release block comes from, so a new release reaches the page
+        # without anybody editing the HTML by hand.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/project-download-links.py
       - name: Refresh public product releases
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/project-releases.py
+      - name: Audit the download links against the published releases
+        # The audit catches a link whose tag is no longer a release, or
+        # whose file is not an asset of the release it names. A broken
+        # link fails the build here instead of reaching the visitor.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/project-release-audit.py
       - name: Refresh public daily content
         run: python3 scripts/refresh-daily.py
       - name: Version the offline cache for this deployment

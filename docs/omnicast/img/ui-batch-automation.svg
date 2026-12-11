@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="ba-title ba-desc">
+  <title id="ba-title">OmniCast batch operations, recorded sequences and the task queue</title>
+  <desc id="ba-desc">The Group control page of OmniCast Studio showing the batch operations panel, the record and replay panel, and the task queue. Batch operations can send files, install APKs, restore a setup folder and export screenshots to every selected phone. A recorded sequence can be replayed on the group and scheduled to run once or every 24 hours.</desc>
+  <defs>
+    <linearGradient id="ba-bg" x2="1" y2="1"><stop stop-color="#142127"/><stop offset="1" stop-color="#0c1519"/></linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="998" height="558" rx="18" fill="url(#ba-bg)" stroke="#2b3e46" stroke-width="2"/>
+
+  <rect x="1" y="1" width="998" height="52" rx="18" fill="#142127"/>
+  <rect x="1" y="35" width="998" height="18" fill="#142127"/>
+  <circle cx="30" cy="26" r="6" fill="#ffb9b3"/><circle cx="50" cy="26" r="6" fill="#f6c985"/><circle cx="70" cy="26" r="6" fill="#94edca"/>
+  <text x="98" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="650" fill="#edf4f3">OmniCast Studio</text>
+  <text x="880" y="32" font-family="Inter, sans-serif" font-size="14" fill="#a5b6bb">v2.1.4 r4</text>
+
+  <rect x="1" y="53" width="196" height="505" fill="#111c22"/>
+  <line x1="197" y1="53" x2="197" y2="558" stroke="#243239"/>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#a5b6bb">
+    <text x="26" y="90">Devices</text>
+    <rect x="14" y="102" width="170" height="34" rx="9" fill="#17493e"/>
+    <text x="26" y="125" fill="#c8ffee" font-weight="650">Group control</text>
+    <text x="26" y="166">Storage</text>
+    <text x="26" y="207">Call capture</text>
+    <text x="26" y="248">Downloads</text>
+    <text x="26" y="289">ADB tools</text>
+    <text x="26" y="330">Logs</text>
+    <text x="26" y="371">Setup guide</text>
+    <text x="26" y="412">Settings</text>
+  </g>
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="222" y="92" font-size="26" font-weight="700" fill="#edf4f3">Group control</text>
+    <text x="222" y="118" font-size="14" fill="#a5b6bb">Select phones to watch them side by side. Turn on Sync touch to group to control them together.</text>
+  </g>
+
+  <!-- saved groups -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="222" y="138" width="756" height="52" rx="12" fill="#18272e" stroke="#2b3e46"/>
+    <text x="242" y="161" font-size="13" font-weight="650" fill="#edf4f3">Saved groups</text>
+    <rect x="242" y="166" width="0" height="0" fill="none"/>
+    <rect x="360" y="146" width="200" height="36" rx="9" fill="#0c1519" stroke="#2b3e46"/>
+    <text x="376" y="169" font-size="13" fill="#a5b6bb">Choose a saved group</text>
+    <path d="M534 160l6 6 6-6" fill="none" stroke="#a5b6bb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="580" y="146" width="150" height="36" rx="9" fill="#142127" stroke="#2b3e46"/>
+    <text x="598" y="169" font-size="13" fill="#a5b6bb">Save group</text>
+    <text x="760" y="169" font-size="13" fill="#a5b6bb">Delete group</text>
+    <g font-size="12" fill="#a5b6bb">
+      <rect x="862" y="146" width="52" height="36" rx="9" fill="#142127" stroke="#2b3e46"/><text x="876" y="169">4</text>
+      <rect x="920" y="146" width="44" height="36" rx="9" fill="#142127" stroke="#2b3e46"/><text x="934" y="169">8</text>
+    </g>
+  </g>
+
+  <!-- batch operations -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="222" y="204" width="368" height="182" rx="12" fill="#18272e" stroke="#2b3e46"/>
+    <text x="242" y="230" font-size="15" font-weight="700" fill="#edf4f3">Batch operations</text>
+    <text x="242" y="250" font-size="12" fill="#a5b6bb">Runs against every selected phone.</text>
+
+    <g font-size="12.5">
+      <rect x="242" y="262" width="86" height="30" rx="8" fill="#142127" stroke="#2b3e46"/><text x="256" y="281" fill="#edf4f3">Send files</text>
+      <rect x="336" y="262" width="94" height="30" rx="8" fill="#142127" stroke="#2b3e46"/><text x="350" y="281" fill="#edf4f3">Install APKs</text>
+      <rect x="438" y="262" width="140" height="30" rx="8" fill="#142127" stroke="#2b3e46"/><text x="452" y="281" fill="#edf4f3">Restore setup folder</text>
+    </g>
+    <g font-size="12.5">
+      <rect x="242" y="300" width="130" height="30" rx="8" fill="#142127" stroke="#2b3e46"/><text x="256" y="319" fill="#edf4f3">Export screenshots</text>
+      <rect x="380" y="300" width="88" height="30" rx="8" fill="#142127" stroke="#2b3e46"/><text x="394" y="319" fill="#edf4f3">Launch app</text>
+      <rect x="476" y="300" width="88" height="30" rx="8" fill="#142127" stroke="#2b3e46"/><text x="490" y="319" fill="#edf4f3">Stop app</text>
+    </g>
+
+    <text x="242" y="354" font-size="11" fill="#5f7d88">A setup folder can hold an APKs folder and shared</text>
+    <text x="242" y="370" font-size="11" fill="#5f7d88">folders such as Download or Documents.</text>
+    <rect x="242" y="342" width="0" height="0" fill="none"/>
+    <text x="242" y="342" font-size="11" fill="#5f7d88">Android package ID</text>
+    <rect x="242" y="348" width="336" height="0" fill="none"/>
+  </g>
+
+  <!-- record and replay -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="610" y="204" width="368" height="182" rx="12" fill="#18272e" stroke="#2b3e46"/>
+    <text x="630" y="230" font-size="15" font-weight="700" fill="#edf4f3">Record and replay actions</text>
+    <text x="630" y="250" font-size="12" fill="#a5b6bb">Record group navigation, text and touch.</text>
+
+    <rect x="630" y="262" width="80" height="30" rx="8" fill="#142127" stroke="#ffb9b3"/><text x="646" y="281" font-size="12.5" fill="#ffb9b3">Record</text>
+    <rect x="718" y="262" width="80" height="30" rx="8" fill="#142127" stroke="#94edca"/><text x="734" y="281" font-size="12.5" fill="#94edca">Replay</text>
+    <text x="810" y="281" font-size="12.5" fill="#a5b6bb">Stop replay</text>
+
+    <rect x="630" y="300" width="200" height="30" rx="8" fill="#0c1519" stroke="#2b3e46"/>
+    <text x="646" y="319" font-size="12.5" fill="#7d8f96">Sequence name</text>
+    <text x="842" y="319" font-size="12.5" fill="#a5b6bb">Save</text>
+
+    <rect x="630" y="338" width="150" height="30" rx="8" fill="#0c1519" stroke="#2b3e46"/>
+    <text x="646" y="357" font-size="12.5" fill="#7d8f96">Saved sequences</text>
+    <text x="792" y="357" font-size="12.5" fill="#a5b6bb">Delete</text>
+    <text x="842" y="357" font-size="12.5" fill="#a5b6bb">Import</text>
+    <text x="898" y="357" font-size="12.5" fill="#a5b6bb">Export</text>
+  </g>
+
+  <!-- the task queue -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="222" y="424" font-size="16" font-weight="700" fill="#edf4f3">Task queue</text>
+    <text x="222" y="444" font-size="12" fill="#a5b6bb">Each task uses the phones that were selected when it was queued.</text>
+
+    <rect x="222" y="456" width="756" height="88" rx="12" fill="#18272e" stroke="#2b3e46"/>
+    <line x1="242" y1="478" x2="958" y2="478" stroke="#243239"/>
+
+    <text x="242" y="496" font-size="11" fill="#a5b6bb">Schedule in local time</text>
+    <rect x="242" y="504" width="190" height="30" rx="8" fill="#0c1519" stroke="#2b3e46"/>
+    <text x="256" y="523" font-size="12.5" fill="#edf4f3">2026-12-12 09:30</text>
+
+    <text x="456" y="496" font-size="11" fill="#a5b6bb">Frequency</text>
+    <rect x="456" y="504" width="150" height="30" rx="8" fill="#0c1519" stroke="#2b3e46"/>
+    <text x="470" y="523" font-size="12.5" fill="#edf4f3">Every 24 hours</text>
+
+    <rect x="628" y="504" width="128" height="30" rx="8" fill="#94edca"/>
+    <text x="648" y="523" font-size="12.5" font-weight="650" fill="#0d241e">Queue sequence</text>
+
+    <text x="784" y="496" font-size="11" fill="#a5b6bb">Next run</text>
+    <text x="784" y="523" font-size="12.5" fill="#f6c985">tomorrow, 09:30</text>
+    <text x="884" y="523" font-size="12.5" fill="#94edca">4 phones</text>
+  </g>
+</svg>

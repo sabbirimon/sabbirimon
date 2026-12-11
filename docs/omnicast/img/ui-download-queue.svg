@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="dl-title dl-desc">
+  <title id="dl-title">The OmniCast download manager</title>
+  <desc id="dl-desc">The Downloads page of OmniCast Studio. A link has been pasted and a quality picker lists the available resolutions with a separate audio-only track. The download queue below shows running and paused jobs with progress bars, speed and remaining time, and pause, resume and stop buttons.</desc>
+  <defs>
+    <linearGradient id="dl-bg" x2="1" y2="1"><stop stop-color="#142127"/><stop offset="1" stop-color="#0c1519"/></linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="998" height="558" rx="18" fill="url(#dl-bg)" stroke="#2b3e46" stroke-width="2"/>
+
+  <rect x="1" y="1" width="998" height="52" rx="18" fill="#142127"/>
+  <rect x="1" y="35" width="998" height="18" fill="#142127"/>
+  <circle cx="30" cy="26" r="6" fill="#ffb9b3"/><circle cx="50" cy="26" r="6" fill="#f6c985"/><circle cx="70" cy="26" r="6" fill="#94edca"/>
+  <text x="98" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="650" fill="#edf4f3">OmniCast Studio</text>
+  <text x="880" y="32" font-family="Inter, sans-serif" font-size="14" fill="#a5b6bb">v2.1.4 r4</text>
+
+  <rect x="1" y="53" width="196" height="505" fill="#111c22"/>
+  <line x1="197" y1="53" x2="197" y2="558" stroke="#243239"/>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#a5b6bb">
+    <text x="26" y="90">Devices</text>
+    <text x="26" y="131">Group control</text>
+    <text x="26" y="172">Storage</text>
+    <text x="26" y="213">Call capture</text>
+    <rect x="14" y="225" width="170" height="34" rx="9" fill="#17493e"/>
+    <text x="26" y="248" fill="#c8ffee" font-weight="650">Downloads</text>
+    <text x="26" y="289">ADB tools</text>
+    <text x="26" y="330">Logs</text>
+    <text x="26" y="371">Setup guide</text>
+    <text x="26" y="412">Settings</text>
+  </g>
+
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="222" y="92" font-size="26" font-weight="700" fill="#edf4f3">Downloads</text>
+    <text x="222" y="118" font-size="14" fill="#a5b6bb">Paste the link of a video to download it. Several downloads run at the same time, and each one can be paused, resumed and stopped.</text>
+
+    <!-- the URL field -->
+    <rect x="222" y="138" width="756" height="44" rx="11" fill="#18272e" stroke="#2b3e46"/>
+    <text x="242" y="165" font-size="13" fill="#7d8f96">https://example.com/watch?v=…</text>
+    <rect x="838" y="146" width="64" height="28" rx="8" fill="#142127" stroke="#2b3e46"/>
+    <text x="854" y="164" font-size="12" fill="#a5b6bb">Paste</text>
+    <rect x="908" y="146" width="60" height="28" rx="8" fill="#94edca"/>
+    <text x="926" y="164" font-size="12" font-weight="650" fill="#0d241e">Add</text>
+
+    <!-- the quality picker -->
+    <rect x="222" y="196" width="470" height="188" rx="12" fill="#18272e" stroke="#94edca" stroke-width="2"/>
+    <text x="242" y="224" font-size="16" font-weight="700" fill="#edf4f3">Choose the quality</text>
+
+    <g font-size="13">
+      <rect x="242" y="238" width="430" height="30" rx="8" fill="#142127"/>
+      <text x="256" y="258" fill="#a5b6bb">2160p</text>
+      <text x="420" y="258" fill="#edf4f3" font-weight="650">VP9 · 3840×2160 · 60 fps</text>
+      <text x="634" y="258" fill="#a5b6bb">214 MB</text>
+
+      <rect x="242" y="274" width="430" height="30" rx="8" fill="#17493e" stroke="#94edca"/>
+      <text x="256" y="294" fill="#c8ffee" font-weight="650">1080p</text>
+      <text x="420" y="294" fill="#edf4f3" font-weight="650">H.264 · 1920×1080 · 60 fps</text>
+      <text x="634" y="294" fill="#c8ffee">72 MB</text>
+
+      <rect x="242" y="310" width="430" height="30" rx="8" fill="#142127"/>
+      <text x="256" y="330" fill="#a5b6bb">720p</text>
+      <text x="420" y="330" fill="#edf4f3">H.264 · 1280×720 · 30 fps</text>
+      <text x="634" y="330" fill="#a5b6bb">31 MB</text>
+
+      <rect x="242" y="348" width="430" height="26" rx="8" fill="#142127" stroke="#2b3e46"/>
+      <text x="256" y="366" fill="#f6c985">Audio only</text>
+      <text x="420" y="366" fill="#edf4f3">M4A · 192 kb/s · stereo</text>
+      <text x="634" y="366" fill="#a5b6bb">9 MB</text>
+    </g>
+
+    <rect x="242" y="382" width="0" height="0" fill="none"/>
+    <circle cx="252" cy="376" r="7" fill="#94edca"/>
+    <path d="M248.5 376l2.5 2.5 4.5-5" stroke="#0d241e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="266" y="380" font-size="12" fill="#c8ffee">Merge video and audio into one file</text>
+
+    <!-- the destination card -->
+    <rect x="712" y="196" width="266" height="188" rx="12" fill="#18272e" stroke="#2b3e46"/>
+    <text x="732" y="224" font-size="16" font-weight="700" fill="#edf4f3">Save to</text>
+    <rect x="732" y="238" width="226" height="52" rx="9" fill="#0c1519" stroke="#243239"/>
+    <text x="746" y="260" font-size="12" fill="#a5b6bb">Movies / OmniCast / Downloads</text>
+    <text x="746" y="278" font-size="11" fill="#5f7d88">~/Movies/OmniCast/Downloads</text>
+    <rect x="732" y="300" width="106" height="28" rx="8" fill="#142127" stroke="#2b3e46"/>
+    <text x="750" y="318" font-size="12" fill="#a5b6bb">Choose folder</text>
+    <text x="732" y="352" font-size="12" fill="#a5b6bb">Five downloads run at once.</text>
+    <text x="732" y="370" font-size="12" fill="#a5b6bb">Each one can be paused, resumed</text>
+    <text x="732" y="388" font-size="12" fill="#a5b6bb">and stopped. A restart resumes.</text>
+  </g>
+
+  <!-- the queue -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="222" y="412" font-size="16" font-weight="700" fill="#edf4f3">Download queue</text>
+
+    <!-- job 1 -->
+    <rect x="222" y="424" width="756" height="60" rx="11" fill="#18272e" stroke="#2b3e46"/>
+    <text x="242" y="446" font-size="13" font-weight="650" fill="#edf4f3">Keynote walkthrough · 1080p</text>
+    <text x="242" y="466" font-size="11" fill="#94edca">Downloading · 6.4 MB/s · 14 s left</text>
+    <rect x="470" y="452" width="300" height="8" rx="4" fill="#0c1519"/>
+    <rect x="470" y="452" width="196" height="8" rx="4" fill="#94edca"/>
+    <text x="782" y="460" font-size="11" fill="#a5b6bb">65%</text>
+    <g font-size="12">
+      <rect x="820" y="440" width="56" height="26" rx="8" fill="#142127" stroke="#2b3e46"/><text x="834" y="457" fill="#a5b6bb">Pause</text>
+      <rect x="884" y="440" width="56" height="26" rx="8" fill="#142127" stroke="#2b3e46"/><text x="898" y="457" fill="#a5b6bb">Stop</text>
+    </g>
+
+    <!-- job 2 -->
+    <rect x="222" y="492" width="756" height="52" rx="11" fill="#18272e" stroke="#2b3e46"/>
+    <text x="242" y="513" font-size="13" font-weight="650" fill="#edf4f3">Studio tour · 4K</text>
+    <text x="242" y="532" font-size="11" fill="#f6c985">Paused · 214 MB of 480 MB</text>
+    <rect x="470" y="516" width="300" height="8" rx="4" fill="#0c1519"/>
+    <rect x="470" y="516" width="134" height="8" rx="4" fill="#f6c985"/>
+    <text x="782" y="524" font-size="11" fill="#a5b6bb">45%</text>
+    <g font-size="12">
+      <rect x="820" y="505" width="60" height="26" rx="8" fill="#94edca"/><text x="836" y="522" font-weight="650" fill="#0d241e">Resume</text>
+      <rect x="888" y="505" width="52" height="26" rx="8" fill="#142127" stroke="#2b3e46"/><text x="902" y="522" fill="#a5b6bb">Stop</text>
+    </g>
+  </g>
+</svg>

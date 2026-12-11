@@ -67,10 +67,23 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Point the download links at the newest releases
+        # The links are rewritten from the same API the release block
+        # comes from, so a new release reaches the page without anybody
+        # editing the HTML by hand.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/project-download-links.py
       - name: Refresh public product releases
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/project-releases.py
+      - name: Audit the download links against the published releases
+        # A broken download link fails the build here instead of
+        # reaching the visitor.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/project-release-audit.py
       - name: Refresh public daily content
         run: python3 scripts/refresh-daily.py
 

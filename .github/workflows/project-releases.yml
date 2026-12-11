@@ -13,11 +13,16 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Publish to both hosts when public releases change
+        # Two things can change when a release is cut: the release block
+        # the page shows, and the download links the page points at. Both
+        # are compared against the live releases, and either one moving
+        # is enough to republish.
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          state=$(python3 scripts/project-releases.py --check-live)
-          if [ "$state" = changed ]; then
+          release_state=$(python3 scripts/project-releases.py --check-live)
+          link_state=$(python3 scripts/project-download-links.py --state)
+          if [ "$release_state" = changed ] || [ "$link_state" != "$(cat docs/project-download-state.json 2>/dev/null || echo '{}')" ]; then
             gh workflow run pages.yml --ref main
             gh workflow run cloudflare.yml --ref main
           fi

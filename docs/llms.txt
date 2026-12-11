@@ -34,6 +34,8 @@ The main site. Sections:
 - [Projects](https://imon.com.bd/#projects) — software from Sabbir Hassan Imon, including OmniCast and OmniRecovery.
 - [HyperL](https://imon.com.bd/hyperl/) — Experimental AI compute with sharding, memory-tier planning, SafeTensors tools and authenticated workers.
 - [Meshlit](https://imon.com.bd/meshlit/) — local GGUF chat and agents on Android, plus a native desktop coding workspace and device pairing.
+- [OmniCast](https://imon.com.bd/omnicast/) — mirror, control, record and stream Android phones over USB or Wi-Fi, with live RTMP/WHIP streaming and a video download manager that merges separate audio and video tracks.
+- [OmniRecovery](https://imon.com.bd/omnirecovery/) — offline-first media recovery and forensic inspection with a desktop app, a Rust CLI and an Android companion.
 - [Pixel world](https://imon.com.bd/#pixel-world) — an illustrated pixel scene with a live weather layer, World Studio controls, day/night cycle and optional synthesised ambience.
 - [Arcade](https://imon.com.bd/#arcade) — free browser games: Snake, Surf, 2048, Ludo, Puzzle, Dev Slots and a racer. No payments, no wagers.
 - [Ticket Rush](https://imon.com.bd/ticket-rush/) — full browser IT help desk simulator with 12 chapters (233 tickets) and 5 IT mini games (Prompt Panic, Phish or Trust, Trust or Verify, Port Authority, Plug It In), originally created by AmirHussein Akhwand and ported for IMON.world learners. Chapters 1 to 6 are the original help-desk training. Chapters 7 to 12 are incident-response chapters built from published real-world incidents, every ticket naming the incident it came from; the last chapter mixes real AI-lab and model-provider incidents with clearly labelled hypotheticals.

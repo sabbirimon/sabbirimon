@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="The IMON plant mark">
+<title>IMON plant mark</title>
+<rect width="128" height="128" rx="26" fill="#0b1026"/>
+<!-- The stem. It grows up from the soil line. -->
+<g fill="#9eda68">
+<rect x="58" y="70" width="12" height="42"/>
+<rect x="52" y="80" width="8" height="8"/>
+<rect x="68" y="80" width="8" height="8"/>
+</g>
+<!-- The soil. -->
+<g fill="#5b3f22">
+<rect x="34" y="108" width="60" height="8"/>
+<rect x="44" y="116" width="40" height="6"/>
+</g>
+<!-- The left leaf. -->
+<g fill="#5eead4">
+<rect x="38" y="60" width="16" height="8"/>
+<rect x="30" y="52" width="16" height="8"/>
+<rect x="22" y="44" width="16" height="8"/>
+<rect x="22" y="36" width="16" height="8"/>
+</g>
+<!-- The right leaf. -->
+<g fill="#c4b5fd">
+<rect x="74" y="48" width="16" height="8"/>
+<rect x="82" y="40" width="16" height="8"/>
+<rect x="90" y="32" width="16" height="8"/>
+<rect x="90" y="24" width="16" height="8"/>
+</g>
+<!-- The bud in the middle. -->
+<g fill="#facc15">
+<rect x="54" y="52" width="20" height="18"/>
+<rect x="46" y="60" width="8" height="8"/>
+<rect x="74" y="60" width="8" height="8"/>
+<rect x="58" y="44" width="12" height="8"/>
+</g>
+</svg>

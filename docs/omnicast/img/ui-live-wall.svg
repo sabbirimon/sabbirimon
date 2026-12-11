@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="wall-title wall-desc">
+  <title id="wall-title">The OmniCast live device wall</title>
+  <desc id="wall-desc">The Group control page of OmniCast Studio. Four connected Android phones are shown as tiles in a live wall, each showing its frame rate, bitrate and battery. A Sync touch to group switch is on, so one touch reaches every selected phone.</desc>
+  <defs>
+    <linearGradient id="wall-bg" x2="1" y2="1"><stop stop-color="#142127"/><stop offset="1" stop-color="#0c1519"/></linearGradient>
+    <linearGradient id="wall-screen" x2="0" y2="1"><stop stop-color="#243a49"/><stop offset="1" stop-color="#1b2c37"/></linearGradient>
+    <g id="wall-phone">
+      <rect width="118" height="196" rx="14" fill="#131f26" stroke="#39545f" stroke-width="2"/>
+      <rect x="7" y="7" width="104" height="176" rx="9" fill="url(#wall-screen)"/>
+      <rect x="44" y="12" width="30" height="4" rx="2" fill="#5f7d88"/>
+      <rect x="14" y="34" width="90" height="58" rx="6" fill="#2f4b5b"/>
+      <rect x="14" y="100" width="66" height="9" rx="4.5" fill="#3c5b6b"/>
+      <rect x="14" y="116" width="44" height="7" rx="3.5" fill="#334c59"/>
+      <rect x="14" y="140" width="58" height="34" rx="6" fill="#2a4351"/>
+      <path d="M48 190h22" stroke="#5f7d88" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- the app window -->
+  <rect x="1" y="1" width="998" height="558" rx="18" fill="url(#wall-bg)" stroke="#2b3e46" stroke-width="2"/>
+
+  <!-- title bar -->
+  <rect x="1" y="1" width="998" height="52" rx="18" fill="#142127"/>
+  <rect x="1" y="35" width="998" height="18" fill="#142127"/>
+  <circle cx="30" cy="26" r="6" fill="#ffb9b3"/><circle cx="50" cy="26" r="6" fill="#f6c985"/><circle cx="70" cy="26" r="6" fill="#94edca"/>
+  <text x="98" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="650" fill="#edf4f3">OmniCast Studio</text>
+  <text x="880" y="32" font-family="Inter, sans-serif" font-size="14" fill="#a5b6bb">v2.1.4 r4</text>
+
+  <!-- the tab rail -->
+  <rect x="1" y="53" width="196" height="505" fill="#111c22"/>
+  <line x1="197" y1="53" x2="197" y2="558" stroke="#243239"/>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" fill="#a5b6bb">
+    <text x="26" y="90">Devices</text>
+    <rect x="14" y="102" width="170" height="34" rx="9" fill="#17493e"/>
+    <text x="26" y="125" fill="#c8ffee" font-weight="650">Group control</text>
+    <text x="26" y="166">Storage</text>
+    <text x="26" y="207">Call capture</text>
+    <text x="26" y="248">Downloads</text>
+    <text x="26" y="289">ADB tools</text>
+    <text x="26" y="330">Logs</text>
+    <text x="26" y="371">Setup guide</text>
+    <text x="26" y="412">Settings</text>
+  </g>
+
+  <!-- page heading -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="222" y="92" font-size="26" font-weight="700" fill="#edf4f3">Group control</text>
+    <text x="222" y="118" font-size="14" fill="#a5b6bb">Select phones to watch them side by side. Turn on Sync touch to group to control them together.</text>
+
+    <!-- sync switch -->
+    <rect x="222" y="136" width="94" height="26" rx="13" fill="#94edca"/>
+    <circle cx="303" cy="149" r="9" fill="#13352f"/>
+    <text x="330" y="154" font-size="14" font-weight="650" fill="#c8ffee">Sync touch to group</text>
+
+    <!-- device picker -->
+    <rect x="222" y="180" width="756" height="52" rx="12" fill="#18272e" stroke="#2b3e46"/>
+    <text x="240" y="203" font-size="13" font-weight="650" fill="#edf4f3">Devices</text>
+    <text x="240" y="221" font-size="12" fill="#a5b6bb">Select online</text>
+    <g font-size="12" fill="#a5b6bb">
+      <rect x="330" y="190" width="120" height="30" rx="8" fill="#142127" stroke="#2b3e46"/>
+      <circle cx="348" cy="205" r="5" fill="#94edca"/><text x="360" y="209">Pixel 7 · 4</text>
+      <rect x="462" y="190" width="120" height="30" rx="8" fill="#142127" stroke="#2b3e46"/>
+      <circle cx="480" cy="205" r="5" fill="#94edca"/><text x="492" y="209">Galaxy S23 · 2</text>
+      <rect x="594" y="190" width="120" height="30" rx="8" fill="#142127" stroke="#2b3e46"/>
+      <circle cx="612" cy="205" r="5" fill="#94edca"/><text x="624" y="209">OnePlus 11</text>
+      <rect x="726" y="190" width="120" height="30" rx="8" fill="#142127" stroke="#2b3e46"/>
+      <circle cx="744" cy="205" r="5" fill="#f6c985"/><text x="756" y="209">Xiaomi 13</text>
+    </g>
+  </g>
+
+  <!-- the live wall grid -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <text x="222" y="266" font-size="17" font-weight="700" fill="#edf4f3">Live device wall</text>
+    <text x="352" y="266" font-size="13" fill="#a5b6bb">4 phones · 3 selected</text>
+    <rect x="900" y="250" width="78" height="30" rx="8" fill="#94edca"/>
+    <text x="914" y="270" font-size="13" font-weight="650" fill="#0d241e">Start</text>
+
+    <g transform="translate(222 286)">
+      <rect x="0" y="0" width="180" height="212" rx="11" fill="#0c1519" stroke="#94edca" stroke-width="2"/>
+      <use href="#wall-phone" x="31" y="8"/>
+      <text x="12" y="228" font-size="13" font-weight="650" fill="#edf4f3">Pixel 7</text>
+      <text x="12" y="246" font-size="11" fill="#94edca">60 fps · 8.2 Mb/s</text>
+      <text x="12" y="262" font-size="11" fill="#a5b6bb">Battery 82% · 1080×2400</text>
+    </g>
+
+    <g transform="translate(414 286)">
+      <rect x="0" y="0" width="180" height="212" rx="11" fill="#0c1519" stroke="#94edca" stroke-width="2"/>
+      <use href="#wall-phone" x="31" y="8"/>
+      <text x="12" y="228" font-size="13" font-weight="650" fill="#edf4f3">Galaxy S23</text>
+      <text x="12" y="246" font-size="11" fill="#94edca">60 fps · 7.4 Mb/s</text>
+      <text x="12" y="262" font-size="11" fill="#a5b6bb">Battery 64% · 1080×2340</text>
+    </g>
+
+    <g transform="translate(606 286)">
+      <rect x="0" y="0" width="180" height="212" rx="11" fill="#0c1519" stroke="#94edca" stroke-width="2"/>
+      <use href="#wall-phone" x="31" y="8"/>
+      <text x="12" y="228" font-size="13" font-weight="650" fill="#edf4f3">OnePlus 11</text>
+      <text x="12" y="246" font-size="11" fill="#94edca">60 fps · 9.0 Mb/s</text>
+      <text x="12" y="262" font-size="11" fill="#a5b6bb">Battery 91% · 1440×3216</text>
+    </g>
+
+    <g transform="translate(798 286)">
+      <rect x="0" y="0" width="180" height="212" rx="11" fill="#0c1519" stroke="#2b3e46" stroke-width="2"/>
+      <use href="#wall-phone" x="31" y="8"/>
+      <text x="12" y="228" font-size="13" font-weight="650" fill="#8a9aa0">Xiaomi 13</text>
+      <text x="12" y="246" font-size="11" fill="#5f7d88">Not selected</text>
+      <text x="12" y="262" font-size="11" fill="#5f7d88">Battery 47% · 1080×2400</text>
+    </g>
+  </g>
+
+  <!-- the group toolbar -->
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+    <rect x="222" y="524" width="756" height="34" rx="10" fill="#18272e" stroke="#2b3e46"/>
+    <text x="240" y="546" font-size="13" font-weight="650" fill="#c8ffee">Phone controls · selected phones</text>
+    <g font-size="12" fill="#a5b6bb">
+      <rect x="520" y="531" width="62" height="24" rx="7" fill="#142127" stroke="#2b3e46"/><text x="534" y="547">Back</text>
+      <rect x="590" y="531" width="66" height="24" rx="7" fill="#142127" stroke="#2b3e46"/><text x="604" y="547">Home</text>
+      <rect x="664" y="531" width="96" height="24" rx="7" fill="#142127" stroke="#2b3e46"/><text x="678" y="547">Close apps</text>
+      <rect x="768" y="531" width="112" height="24" rx="7" fill="#142127" stroke="#2b3e46"/><text x="782" y="547">Customize</text>
+      <text x="896" y="547" fill="#94edca">Applies to 3</text>
+    </g>
+  </g>
+</svg>
