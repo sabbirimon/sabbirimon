@@ -811,8 +811,33 @@ html.fall .w-nums b{color:#f6c58a}
 .nfhp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 .w-nfbox{border:1px solid var(--w-rule,#d8dcd6);border-radius:12px;padding:20px 22px;margin:26px 0 18px;background:#fff;max-width:640px}.w-nfbox h4{font-family:inherit;font-size:20px;font-weight:700;margin:0 0 6px}.w-nfbox .nfform input[type=email]{border:1px solid var(--w-ink,#15212b);border-radius:8px;font-family:inherit}.w-nfbox .btn{font-family:inherit;border-radius:8px;padding:9px 16px;background:var(--w-ink,#15212b);color:#fff;border:0;cursor:pointer}.w-nfbox .meta,.w-nfbox .nfmsg{font-size:14px;color:#56626b}
 .mebar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:2px dashed var(--edge,#555);padding:6px 10px;margin:10px 0 14px}
-.hrwin{max-width:860px;margin:0 auto}
-.hrgrid{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:start;margin:10px 0 6px}
+/* IMON addition: the new-hire window has to fit the window it is opened in.
+
+   The window is up to 860px wide and the modal adds 14px of padding on each
+   side, so on a desktop window narrower than about 890px the window was
+   wider than the screen it sat in. The panel has `overflow-y:auto` but
+   nothing set a width floor, so the right-hand side of the form - the name
+   field and the colour swatches - was cut off the edge.
+
+   The width is now capped against the space actually available, and the
+   shadow (which hangs 5px past the right edge) is accounted for. */
+.hrwin{max-width:min(860px,calc(100vw - 40px));margin:0 auto}
+/* IMON addition: the new-hire form has to fit the window it is opened in.
+
+   The form is a two-column grid: the badge card on the left, the fields on
+   the right. The right-hand track was `1fr`, and a grid track of `1fr` has an
+   implicit `min-width:auto` - it will not shrink below the width of its
+   content. The colour swatches and the name field set a floor on that width,
+   so on a window narrower than the form the second column stayed at its
+   floor, the grid became wider than the modal, and the right-hand side was
+   cut off with nothing to scroll it back into view.
+
+   `minmax(0,1fr)` lets the track shrink to nothing and share out what is
+   actually left, and `.hrf` gets `min-width:0` so it can actually use that
+   width. The form now wraps inside the modal instead of hanging off the
+   edge. */
+.hrgrid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start;margin:10px 0 6px}
+.hrf{min-width:0}
 .hrcard{background:#f4efe1;color:#1a1612;border:4px solid #1a1612;text-align:center;padding-bottom:12px}
 .hrband{background:#27457d;color:#f2d45c;font-family:Silkscreen,monospace;font-size:13px;padding:8px 6px}
 .hrcard canvas{display:block;width:144px;height:144px;margin:14px auto 8px;background:#cfd6dc;border:3px solid #1a1612;image-rendering:pixelated}
@@ -1332,7 +1357,21 @@ body.phonemode .pc .snclose .sngrph{margin-left:0}body.phonemode .pc .sncfrow{gr
 .tm-head{display:flex;align-items:baseline;justify-content:center;gap:6px 18px;flex-wrap:wrap;margin:2px 0 12px;text-align:center}
 .tm-logo{font-size:36px}
 .tm-kicker{margin:0;color:var(--tmLight);font-size:22px}
-.tm-wrap{display:grid;grid-template-columns:auto 380px;gap:16px;align-items:stretch;justify-content:center}
+/* IMON addition: the scene column can shrink.
+
+   The column was `auto`, which resolved to the canvas's own pixel width.
+   The canvas says `max-width:100%`, but 100% of what is circular - the
+   column is sized by the canvas and the canvas is sized by the column -
+   and the browser settles it by using the canvas's intrinsic width. So
+   the office picture was always exactly as wide as it was drawn, and on
+   a window narrower than the picture the menu panel was pushed off the
+   right edge of the screen with no way to scroll to it.
+
+   `minmax(0,auto)` gives the column a definite basis to shrink against,
+   so the canvas's max-width now means something and the picture scales
+   down to fit instead of overflowing. The picture stays the same size on
+   screen wherever there is room for it. */
+.tm-wrap{display:grid;grid-template-columns:minmax(0,auto) 380px;gap:16px;align-items:stretch;justify-content:center}
 .tm-scene{background:var(--edge);border:3px solid var(--edge);box-shadow:5px 5px 0 rgba(0,0,0,.45);align-self:start;max-width:100%;overflow:hidden}
 .tm-sceneh,.tm-sheeth{background:var(--bar);color:var(--barInk);font-family:'Silkscreen',monospace;font-size:13px;padding:6px 10px;display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
 .tm-scene canvas{display:block;image-rendering:pixelated;max-width:100%;height:auto}
@@ -1434,7 +1473,7 @@ button.tm-item:hover::before,button.tm-item:focus-visible::before{opacity:1}
    enough for a bigger office picture and a roomier menu, so the cap grows
    to match what the scene is actually drawn at. */
 @media (min-width:1280px) and (max-width:1599px) and (min-height:760px){.tm{max-width:1240px}.tm-wrap{gap:20px}.tm-logo{font-size:44px}.tm-kicker{font-size:24px}.tm-menu{padding:14px;gap:12px}.tm-primary{font-size:19px;min-height:66px}.tm-it{font-size:14px}.tm-is,.tm-sub{font-size:17px}}
-@media (min-width:1600px) and (min-height:900px){.tm{max-width:1440px}.tm-wrap{grid-template-columns:auto 440px;gap:28px}.tm-logo{font-size:52px}.tm-kicker{font-size:26px}.tm-menu{padding:16px;gap:14px}.tm-primary{font-size:20px;min-height:72px}.tm-it{font-size:15px}.tm-is,.tm-sub{font-size:19px}}
+@media (min-width:1600px) and (min-height:900px){.tm{max-width:1440px}.tm-wrap{grid-template-columns:minmax(0,auto) 440px;gap:28px}.tm-logo{font-size:52px}.tm-kicker{font-size:26px}.tm-menu{padding:16px;gap:14px}.tm-primary{font-size:20px;min-height:72px}.tm-it{font-size:15px}.tm-is,.tm-sub{font-size:19px}}
 body.phonemode .tm-wrap{grid-template-columns:minmax(0,1fr)}
 body.phonemode .tm-primary{min-height:56px;font-size:16px}
 body.phonemode .tm-rows{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:0;padding-top:0}
@@ -1912,6 +1951,53 @@ body{font-family:var(--tr-body-font);font-size:var(--tr-body-size)}
 .tr-gamenav .w-drop a:hover,.tr-gamenav .w-drop a:focus-visible{background:#16203c;color:#ffd166}
 .tr-gamenav .w-newtag{background:#ffd166;color:#080d1c}
 
+/* IMON addition: the nav has to line up with the brand, and it has to fit.
+
+   The alignment: the brand is centred in the bar by flexbox, but the nav
+   links were blocks with a fixed top padding, so their text sat wherever
+   that padding put it. The brand is Silkscreen at 12px and the links are
+   Silkscreen at 14.5px, and a pixel font's box is not centred in a larger
+   one, so the two landed about two pixels apart and the row looked
+   untidy. The links now fill the height of the bar and centre their own
+   text, so every item - the mark, the wordmark, the product name and
+   each tab - shares one centre line.
+
+   The fit: the site's own nav collapses into the Menu button at 1180px,
+   and the IMON bar's nav was caught by that same rule - it carries the
+   site's `w-nav` class and sits inside the site's header, so the site
+   rule hid it even though it is a different nav. That left a band of
+   window widths where the desktop row was gone with no Menu button to
+   replace it, and below 900px the row came back and was cut off at the
+   right edge with no way to scroll to it.
+
+   The IMON bar's nav is now decided by its own rules. It scrolls
+   sideways in the narrow band where the row does not fit, and it goes
+   into the Menu button at the same width the site's nav does - the
+   selector carries `.w-top` so it outranks the site's rule. */
+.tr-imonin{align-items:center}
+.tr-imonbrand{align-self:center}
+.tr-gamenav{align-items:stretch}
+.tr-gamenav .w-tablink{display:flex;align-items:center;padding:0 11px;height:100%;min-height:56px;font-size:14.5px}
+.tr-gamenav .w-tab{align-self:stretch}
+@media (max-width:1180px){
+  /* The site's nav collapses at this width, so the IMON bar's nav does
+     too. The tabs go into the menu panel, which the Menu button opens.
+     `.w-top` is in the selector so this outranks the site's own
+     `.w-top .w-nav{display:none}` rule, which is otherwise hiding this
+     nav from 1180px down without giving the Menu button a menu that
+     holds these links. */
+  .w-top .tr-gamenav{display:none}
+}
+@media (min-width:1181px) and (max-width:1340px){
+  /* Too narrow for the whole row, wide enough to keep it. It scrolls
+     sideways rather than losing the last tab off the edge. */
+  .tr-gamenav{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 20px),transparent 100%)}
+  .tr-gamenav::-webkit-scrollbar{display:none}
+  .tr-gamenav .w-tabs{flex-wrap:nowrap}
+}
+
 /* IMON's own site links are not in the header. The bar already sits under an
    IMON wordmark that links back to the IMON home page, so repeating the
    whole site nav here only crowded the game's own links. They live in the
@@ -1939,12 +2025,20 @@ body{font-family:var(--tr-body-font);font-size:var(--tr-body-size)}
    below the fold. The game nav becomes one scrollable row instead, and the
    IMON links drop into the menu panel where the Menu button can reach them. */
 @media (max-width:900px){
-  .tr-imonin{padding:0 16px;gap:14px;min-height:56px}
+  /* `flex-wrap:wrap` is what lets the nav drop onto its own row. The nav
+     asks for a full row with `flex:1 0 100%`, but a flex container that
+     does not wrap ignores that and squeezes the nav onto the same line
+     as the brand - which pushed the first tab off the right edge of a
+     phone screen. */
+  .tr-imonin{padding:0 16px;gap:14px;min-height:56px;flex-wrap:wrap}
   .tr-imonbrand{flex:none;font-size:11px}
   .tr-imonmark{width:22px;height:22px;font-size:12px}
   .tr-imonsep{height:16px}
   .tr-imonproduct{font-size:13px}
-  .tr-gamenav{order:3;flex:1 0 100%;overflow-x:auto;overflow-y:hidden;
+  /* On a phone the nav comes back as one scrollable row under the brand.
+     `display:flex` is restated here because the 1180px rule above hides
+     it, and this block sits later in the file. */
+  .w-top .tr-gamenav{display:flex;order:3;flex:1 0 100%;overflow-x:auto;overflow-y:hidden;
     -webkit-overflow-scrolling:touch;scrollbar-width:none;
     mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%)}
   .tr-gamenav::-webkit-scrollbar{display:none}

@@ -9634,10 +9634,20 @@ function tdSceneSize(){const ph=document.body.classList.contains("phonemode"),w=
      port drew it at 640x384 on every desktop, which left a wide screen with a
      small picture in a large empty page. The map is 30 tiles wide, so there is
      room to show more of the office; the tiles stay the same size on screen
-     (the scale is 2 or 3), only the number of tiles on show changes. */
-  if(w>=1600&&h>=900)return{sc:3,w:22,h:12};
-  if(w>=1280&&h>=760)return{sc:2,w:24,h:12};
-  return{sc:2,w:w<1280?15:20,h:h<700?10:12}}
+     (the scale is 2 or 3), only the number of tiles on show changes.
+
+     The scene sits beside the menu panel on a wide screen, so the width it
+     may use is the window minus the panel minus the gap - not the whole
+     window. Measuring the room the panel leaves is what stops the picture
+     from pushing the panel off the side of the screen when the window is
+     resized down. */
+  const menu=document.querySelector(".tm-menu");
+  const menuW=menu&&menu.offsetWidth?menu.offsetWidth+16:0;
+  const room=Math.max(320,w-menuW-24);
+  const maxTiles=Math.max(8,Math.floor(room/(TS*2)));
+  if(w>=1600&&h>=900)return{sc:3,w:Math.min(22,maxTiles),h:12};
+  if(w>=1280&&h>=760)return{sc:2,w:Math.min(24,maxTiles),h:12};
+  return{sc:2,w:Math.min(w<1280?15:20,maxTiles),h:h<700?10:12}}
 const TD_DOG=[[2,8],[9,8],[9,7],[17,7],[17,9],[12,9],[4,9],[2,8]];
 function initTitleScene(){cancelAnimationFrame(TD.anim);const cv=document.getElementById("tm-cv");if(!cv)return;
   if(S.screen!=="title")return;
