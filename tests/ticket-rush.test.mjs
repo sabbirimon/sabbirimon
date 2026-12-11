@@ -397,6 +397,34 @@ test('no ticket arrives without somebody to receive it', () => {
   }
 });
 
+test('a locked day cannot be started', () => {
+  // The title screen said "Finish Day 1 to unlock the next one" while every
+  // one of the twelve chapters was a live button. The gate needs to exist in
+  // three places: the picker, the click handler, and the shift launcher.
+  assert.match(js, /function dayUnlocked\(n\)\{/);
+  assert.match(js, /return n<=done\|\|n===nextDayNum\(\);/);
+  // The picker draws locked chapters as disabled tiles.
+  assert.match(js, /const locked=!dayUnlocked\(n\);/);
+  assert.match(js, /\$\{locked\?"disabled":""\} data-a="pickday"/);
+  // The click handler refuses a locked day even if the click gets through.
+  assert.match(js, /if\(!dayUnlocked\(pd\)\)\{toast\("Day "\+pd\+" is not open yet\./);
+  // And the launcher will not open a locked day even if pickDay says so.
+  assert.match(js, /pickDay&&DAYS\[pickDay\]&&dayUnlocked\(pickDay\)\?pickDay:nextDayNum\(\)/);
+  // The path itself shows the gate.
+  assert.match(js, /if\(!dayUnlocked\(n\)\)\{const why=/);
+});
+
+test('the chapter picker is a real screen, not dead code', () => {
+  // renderDayPick was written for a screen that was never built, so the
+  // twelve chapters could only be reached one at a time along the path.
+  assert.match(js, /if\(name==="chapters"\)return head\("The chapters"\)\+renderDayPick\(\)/);
+  // The title screen offers it, and it has a keyboard shortcut.
+  assert.match(js, /data-a="tsheet" data-s="chapters" data-nav="chapters"/);
+  assert.match(js, /if\(k==="c"\|\|k==="C"\)\{openSheet\("chapters"/);
+  // Picking a chapter redraws the title, so the player sees the shift change.
+  assert.match(js, /if\(TD\.sheet\)\{closeSheet\(\);renderUI\(\)\}else renderUI\(\);return/);
+});
+
 test('imon.com.bd homepage, arcade, support lab, and sitemap integrate ticket-rush', () => {
   assert.ok(read('docs/index.html').includes('ticket-rush/'));
   assert.ok(read('docs/arcade/index.html').includes('../ticket-rush/'));
