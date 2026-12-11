@@ -6736,12 +6736,28 @@ const wLink=(p,s)=>{if(p==="home"&&!s)return"#home";const base=p==="schools"?"wo
 /* The header is sticky inside #screen, and the sub-navigation below it is
    sticky too. They need to know about each other, so the header's height is
    measured and published as --tr-bar-h; the sub-navigation then sticks just
-   below it instead of sliding under it. */
+   below it instead of sliding under it.
+
+   IMON addition: the sub-navigation's height is measured too, and the two
+   are added into --tr-anchor-gap. A section that is jumped to has to land
+   below both sticky bars, and it also has to clear its own top padding,
+   which is what pushes the heading up into them. Without this, jumping to
+   "Contact" on the About page put the heading behind the bars and hid the
+   first line of the text under them. */
 function syncImonBar(){
+  const root=document.documentElement;
   const bar=document.querySelector(".tr-imonbar");
-  if(!bar){document.documentElement.style.setProperty("--tr-bar-h","0px");return}
+  if(!bar){root.style.setProperty("--tr-bar-h","0px");root.style.setProperty("--tr-sub-h","0px");root.style.setProperty("--tr-anchor-gap","0px");return}
   const h=Math.round(bar.getBoundingClientRect().height);
-  document.documentElement.style.setProperty("--tr-bar-h",h+"px");
+  root.style.setProperty("--tr-bar-h",h+"px");
+  const sub=document.querySelector(".w-sub");
+  const sh=sub?Math.round(sub.getBoundingClientRect().height):0;
+  root.style.setProperty("--tr-sub-h",sh+"px");
+  // The section's own top padding is inside the box that gets scrolled, so
+  // the gap has to cover it as well as the two bars.
+  const sec=document.querySelector(".w-sec");
+  const pad=sec?parseFloat(getComputedStyle(sec).paddingTop)||0:0;
+  root.style.setProperty("--tr-anchor-gap",(h+sh+pad+18)+"px");
 }
 function siteNav(active){
   /* IMON addition: the whole site header is now one IMON bar. Upstream had
@@ -7053,9 +7069,9 @@ function renderAbout(){
     <p>You play the new Tier 1 tech at Ridgeline Logistics, a fictional freight company. Phones ring, coworkers walk up to your desk, and HR sends requests. You verify who you're talking to, fix user accounts, swap parts on the IT workbench, troubleshoot coworkers' computers until you find the real cause, decide when to escalate, and write it all up in the ticketing system, just like on a real help desk.</p>
     <p>The tickets follow what beginners study for CompTIA A+: hardware, operating systems, networking basics, security, and safe work habits. Instead of memorizing it, you practice it the way you'd use it on the job.</p>
     <p>Every ticket is graded on the fix, security, your resolution note, and how you treated the user. Security mistakes cost the most, because in real IT, doing it right matters more than doing it fast.</p>
-    /* IMON addition: the port's own history. The story above is upstream's and
+    <!-- IMON addition: the port's own history. The story above is upstream's and
        it is still true, but a reader on imon.com.bd is reading IMON's version
-       of the game and deserves to know what was added and why. */
+       of the game and deserves to know what was added and why. -->
     <p>Ticket Rush was made by ${CREATOR} and released free. This version is ported and extended by Sabbir Hassan Imon as part of <a href="${IMON_HOME}">IMON.world</a>, a set of free learning labs and games. The original six chapters are here, unchanged, and six more were added on top of them.</p>
     <p>The new chapters are the other half of the job. The first six teach you to fix things. The next six teach you what to do when the thing in front of you is an <em>attack</em> - and they are graded differently. The days that end in a ransom note, a forged sign-in token, a bank-detail change or an AI agent that wiped production are scored on whether you verified the person, preserved the evidence and handed it to the team that owns it. A clean escalation beats a clever fix.</p>
     <p>Every scenario in those chapters comes from something that actually happened, and each one names its source. The full list of incidents, with links, is in <a href="guide.html">the guide</a>. Where a scenario is invented - the near-future ones about post-quantum migration and agentic coworkers - the ticket says so on its face, so you are never left guessing whether a chapter is history or speculation.</p>
@@ -7119,8 +7135,65 @@ function applyRoute(){
   const keep=!same&&SCREEN_OF[scr.dataset.pre]===r,top=scr.scrollTop;
   if(!same){S={screen:r};renderUI()}else siteMenu(false);
   if(keep)scr.scrollTop=top;
-  const target=hp.page==="support"?document.getElementById("support"):hp.sec?document.getElementById("s-"+(hp.page==="work"?"schools":hp.page)+"-"+hp.sec):null;
-  if(target){const smooth=same&&!matchMedia("(prefers-reduced-motion:reduce)").matches;setTimeout(()=>target.scrollIntoView({behavior:smooth?"smooth":"auto",block:"start"}),same?0:30)}
+  const targetId=hp.page==="support"?"support":hp.sec?("s-"+(hp.page==="work"?"schools":hp.page)+"-"+hp.sec):"";
+  /* IMON addition: the target is looked up again at the moment of the jump.
+     The page is rendered again after the route is set - the phone mode pass
+     and the site pass both replace the screen's contents - so a reference
+     taken before that points at an element that is no longer in the page.
+     A detached element measures zero, and a jump made against zero goes
+     nowhere. */
+  const findTarget=()=>targetId?document.getElementById(targetId):null;
+  if(findTarget()){const smooth=same&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
+    /* IMON addition: the jump offset is measured from the bars that are on
+       screen right now, so the measurement has to happen after the page has
+       been rendered and before the scroll. Without this the section lands
+       behind the sticky header and its own padding.
+
+       The scroll is done on #screen, not with scrollIntoView. #screen is the
+       scroll container on a site page - it is fixed and its content scrolls
+       inside it - and scrollIntoView walks up to the nearest scrollable
+       ancestor, which on the first load is not yet the one that scrolls.
+       The result was a jump that did nothing at all.
+
+       On the first load of a page the jump also has to wait for the layout to
+       settle. The page is still being measured when this runs - the phone
+       mode pass, the fonts and the reveal animation all change the height of
+       the content - and a jump made against a stale layout lands in the
+       wrong place. So the first jump retries itself for a moment and stops
+       as soon as it lands where it should. */
+    const jump=()=>{
+      const el=findTarget();
+      if(!el)return;
+      syncImonBar();
+      const box=document.getElementById("screen");
+      const gap=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--tr-anchor-gap"))||0;
+      // Where the section has to sit so that its heading clears the bars.
+      const want=el.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop-gap;
+      const to=Math.max(0,Math.min(want,box.scrollHeight-box.clientHeight));
+      if(smooth&&box.scrollTo)box.scrollTo({top:to,behavior:"smooth"});
+      else box.scrollTop=to;
+    };
+    if(same){jump();}
+    else{
+      /* The page has to be laid out before a jump can be measured. Right
+         after the first render the sections are all still stacked at the
+         top of an unmeasured container, so a jump made then reads a
+         position of zero and scrolls nowhere. So the jump waits until the
+         section has found its real place in the page, and until the
+         heading below it clears the sticky bars. */
+      let tries=0;
+      const settle=()=>{
+        jump();
+        const el=findTarget();
+        const h=el?(el.querySelector("h2")||el):null;
+        const sub=document.querySelector(".w-sub");
+        const floor=sub?Math.round(sub.getBoundingClientRect().bottom):0;
+        const laid=!!el&&el.getBoundingClientRect().height>0&&el.offsetTop>0;
+        const clear=!!h&&Math.round(h.getBoundingClientRect().top)>=floor-1;
+        if(++tries<40&&!(laid&&clear))setTimeout(settle,50);
+      };
+      setTimeout(settle,60);
+    }}
   else if(!same&&!keep)scr.scrollTo(0,0);
 }
 // Back, Forward and hash links. Both events can fire for one hash change, so a route already shown is skipped.

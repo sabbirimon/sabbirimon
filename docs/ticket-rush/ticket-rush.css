@@ -439,7 +439,13 @@ html.winter .w-sub{background:rgba(237,241,238,.94)}
 .w-sub a{flex:none;padding:13px 12px;font-size:15px;font-weight:600;color:var(--w-slate)!important;text-decoration:none!important;border-bottom:3px solid transparent}
 .w-sub a.on,.w-sub a:hover{color:var(--w-ink)!important;border-bottom-color:var(--w-ridge)}
 /* Sections */
-.w-sec{padding:72px 0;scroll-margin-top:118px}
+/* IMON addition: the jump offset is measured rather than guessed. The header
+   and the sub-navigation are both sticky, and a section carries its own top
+   padding, so the three together decide how far down a jumped-to heading
+   has to sit to stay clear of them. syncImonBar() publishes that total as
+   --tr-anchor-gap; the 118px below is the fallback for a page that has not
+   been measured yet. */
+.w-sec{padding:72px 0;scroll-margin-top:var(--tr-anchor-gap,118px)}
 .w-sec.w-alt{background:var(--w-paper);border-top:1px solid var(--w-rule);border-bottom:1px solid var(--w-rule)}
 .w-sec.w-band{padding:0;background:var(--w-night);color:#e9eef0}
 .w-sec .w-intro{margin-top:-4px}

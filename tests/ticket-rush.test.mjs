@@ -424,6 +424,86 @@ test('the pages are branded as IMON and credit the original author', () => {
   }
 });
 
+test('no IMON marker leaks into the text a reader sees', () => {
+  // A comment written as /* ... */ inside a template literal is not a
+  // comment - it is text, and the reader sees it. The Story page had one:
+  // the marker for the port's own history sat in the HTML and printed
+  // itself in the middle of the page.
+  //
+  // So every IMON marker inside a template literal has to be an HTML
+  // comment, and this walks the file to find any that is not.
+  const lines = js.split('\n');
+  let inTemplate = false;
+  let inLineComment = false;
+  let inBlockComment = false;
+  const offenders = [];
+  lines.forEach((line, i) => {
+    for (let c = 0; c < line.length; c++) {
+      const ch = line[c];
+      const next = line[c + 1];
+      if (inLineComment) { if (ch === '\n') inLineComment = false; continue; }
+      if (inBlockComment) { if (ch === '*' && next === '/') { inBlockComment = false; c++; } continue; }
+      if (ch === '/' && next === '/') { inLineComment = true; break; }
+      if (ch === '/' && next === '*') { inBlockComment = true; c++; continue; }
+      if (ch === '`') inTemplate = !inTemplate;
+    }
+    // Inside a template literal, a /* marker is content, not a comment.
+    if (inTemplate && /\/\* IMON addition/.test(line)) {
+      offenders.push(i + 1);
+    }
+  });
+  assert.deepEqual(offenders, [],
+    'a JS comment marker is inside an HTML template at line(s) ' + offenders.join(', '));
+});
+
+test('a jumped-to section lands clear of the sticky bars', () => {
+  // The header and the sub-navigation are both sticky, and a section
+  // carries its own top padding, so the three together decide how far
+  // down a jumped-to heading has to sit. The offset is measured at run
+  // time and published as --tr-anchor-gap.
+  assert.match(js, /--tr-anchor-gap/);
+  assert.match(css, /scroll-margin-top:var\(--tr-anchor-gap/);
+  // Both bars are measured, not assumed.
+  assert.match(js, /--tr-bar-h/);
+  assert.match(js, /--tr-sub-h/);
+  // And the measurement has to happen before the jump, or the offset is
+  // the one from the previous page.
+  const routeIdx = js.indexOf('function applyRoute(');
+  const route = js.slice(routeIdx, routeIdx + 6000);
+  const syncIdx = route.indexOf('syncImonBar()');
+  assert.ok(syncIdx > -1, 'the route does not re-measure the bars before jumping');
+  // The scroll is done on #screen, the scroll container of a site page.
+  // scrollIntoView walks up to the nearest scrollable ancestor, which on
+  // the first load is not yet the one that scrolls, so the jump did
+  // nothing at all.
+  const jumpIdx = route.indexOf('const jump=');
+  const jump = route.slice(jumpIdx, jumpIdx + 1400);
+  assert.ok(jumpIdx > -1, 'the route has no jump');
+  assert.match(jump, /getElementById\("screen"\)/,
+    'the jump does not scroll the screen container');
+  assert.match(jump, /scrollTop=to/,
+    'the jump does not set the scroll position on the container');
+  assert.ok(!/scrollIntoView/.test(jump),
+    'the jump still uses scrollIntoView, which does not scroll the site page');
+  // And the jump waits for the layout to settle. On a fresh load the page
+  // is still being laid out, and a jump that fired straight away landed in
+  // the wrong place.
+  assert.match(route, /setTimeout\(settle,60\)/,
+    'the first jump of a page load does not wait for the layout');
+  assert.match(route, /setTimeout\(settle,50\)/,
+    'the settle loop does not retry while the layout is still moving');
+  // The target has to be looked up at the moment of the jump. The page is
+  // rendered again after the route is set, so a reference taken earlier
+  // points at a detached element, and a detached element measures zero
+  // forever - which is why the jump used to do nothing at all.
+  assert.match(route, /const findTarget=/,
+    'the route does not re-resolve the target element');
+  assert.match(jump, /findTarget\(\)/,
+    'the jump does not re-resolve the target element');
+  assert.ok(!/const target=document\.getElementById/.test(route),
+    'the route still captures the target before the page is rendered');
+});
+
 test('Worker redirects /ticket-rush to /ticket-rush/ cleanly', async () => {
   const res = await worker.fetch(
     new Request('https://imon.com.bd/ticket-rush'),

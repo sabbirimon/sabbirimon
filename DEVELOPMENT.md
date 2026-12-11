@@ -207,7 +207,7 @@ built from published incidents.
 **The re-sync rule — this is the important one.** The ported `ticket-rush.js` is kept
 re-syncable from upstream. Every IMON addition lives either in `alert.js` (a separate
 file, so it never conflicts) or inside a clearly-marked `/* IMON addition */` block in
-`ticket-rush.js`. The file currently carries **98** such markers. A new IMON change to
+`ticket-rush.js`. The file currently carries **101** such markers. A new IMON change to
 the game file goes in a marked block; a new feature that can live on its own goes in
 `alert.js` or in a new `days-*.js` chapter file. Do not edit an upstream block without
 marking it.
@@ -374,6 +374,37 @@ Trust or Verify deck has no `ask` field, so building the id from `q.ask` made ev
 read `undefined` and two questions collided. Use `q.id` (the "how they proved
 themselves" line). All 24 Trust or Verify and all 24 Phish or Trust questions are
 distinct, and the test evaluates the real arrays to prove it.
+
+**A section link has to jump on the right element.** Three separate things go wrong if
+it does not, and each one cost a debugging pass:
+
+1. **`#screen` is the scroll container, not `window`.** A site page lives inside
+   `position:fixed; overflow:auto` on `#screen`, so `window.scrollY` is always `0`.
+   `scrollIntoView` walks up to the nearest scrollable ancestor, which on the first
+   load is not the one that scrolls — so the jump did nothing at all. Set
+   `box.scrollTop` on `#screen` instead.
+2. **Look the target up again at the moment of the jump.** `renderUI()` does
+   `scr.innerHTML = renderSite()`, so the page is rendered *after* the route is set. A
+   reference captured before that points at a detached element, and a detached element
+   reports `offsetTop: 0` and a zero rect forever. The symptom is a jump that measures
+   zero and scrolls nowhere. `findTarget()` re-resolves by id inside the jump.
+3. **Measure the offset, do not guess it.** The IMON bar and the sub-navigation are
+   both sticky and the section carries its own top padding, so the three together
+   decide how far down a jumped-to heading has to sit. `syncImonBar()` measures the two
+   bars and the padding and publishes the total as `--tr-anchor-gap` on
+   `document.documentElement`; the CSS uses it as `scroll-margin-top`. A hard-coded
+   number cannot be right for every page.
+
+On the first load of a page the jump also has to wait for the layout to settle — the
+sections are still stacked at the top of an unmeasured container for a moment, so a jump
+made then reads a position of zero. The settle loop re-measures until the section has
+found its real place and its heading clears the bars.
+
+**A comment inside a template literal is text, not a comment.** The Story page carried
+its port marker as `/* IMON addition: … */` inside an HTML template, and the reader saw
+it printed in the middle of the page. Inside a template it has to be an HTML comment,
+`<!-- … -->`. A test walks `ticket-rush.js` tracking backticks and comment state and
+fails on any `/* IMON addition` that sits inside a template.
 
 ## Artwork
 
