@@ -233,6 +233,38 @@ wrangler d1 migrations apply imon-world --remote
 The form must not fake success. If the fetch fails it says so plainly; the localStorage
 flag is only set on a real success.
 
+**The email channel.** A ticket can arrive as `via:"email"`. It has nobody to phone and
+nobody at the desk, so it arrives as a real message in the Ridgeline Mail inbox and is
+worked from FixFlow, the same way a self-service ticket is. Such a ticket carries a
+`mail:{name,addr,replyTo,headers,subj,body}` block; the mail pane shows the raw headers
+in a `<details>` block, because on these scenarios the message itself is the evidence —
+the look-alike domain and the mismatched reply address are the clues.
+
+Quick actions are offered on `via:"email"` tickets as well as `via:"ticket"` ones. This
+matters: when the actions were reserved for `via:"ticket"`, every email ticket had no way
+to be asked anything, so every flag its `check()` reads could never be set.
+
+**A ticket cannot close before it is asked.** `askedSomething(tk)` in `ticket-rush.js`
+guards both the FixFlow submit handler and `grade()`. Without it, the CFO impersonation
+call could be closed for 100/100 by opening FixFlow and picking "Reassign to Security
+Operations" — the scenario is about what you find out, so finding nothing out cannot be
+a full score. Day-4 troubleshooting tickets (`tk.d4`) and equipment jobs (`tk.setup` /
+`tk.bench`) are exempt: there the screen is the question.
+
+**The day path is a gate.** `dayUnlocked(n)` decides whether a chapter can be started:
+a chapter is playable if the player has already finished it, or if it is the next one
+due. A class's teacher list overrides this — they decide which days are open. The gate
+has to hold in three places, and all three are checked by the test:
+
+- `renderDayPick()` draws a locked chapter as a `disabled` tile;
+- the `pickday` click handler refuses a locked chapter even if the click gets through;
+- `startDayNum()` will not open a locked chapter even if `pickDay` says so.
+
+The title-screen path (`titlePath()`) shows the same gate as padlock nodes, and the
+**chapters** sheet (`C` on the title screen, or the *The chapters* row) lists all twelve
+with their ticket counts and what is still locked. `renderDayPick()` was written for a
+screen that was never built and sat as dead code until the sheet was wired to it.
+
 **Adding a file.** `scripts/check-precache.mjs` only validates files **already listed** in
 `docs/sw.js` — it never scans the tree. A new file must be hand-added to the `FILES`
 array in `docs/sw.js`, as a plain relative path in the same string style, because

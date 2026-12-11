@@ -333,3 +333,81 @@ The full list of published sources behind every scenario is in the guide page it
   production deletion; NVIDIA unified-memory OOM.
 - **Grounded hypotheticals** — NIST IR 8547 (PQC transition, 2030/2035); arXiv POLARIS;
   arXiv "Securing the Agent"; UK AISI containment failure.
+
+---
+
+## Build status
+
+Everything in Phases 1–6 is built and verified. What was actually done, and what it
+changed, is recorded here so the plan above stays a design document and this section
+stays the truth.
+
+### What shipped
+
+| Phase | State | Notes |
+| --- | --- | --- |
+| 1 — Alert layer | Done | `alert.js` with 103 `THREATS` entries, CSS in the game's own pixel language, wired through the `window.TicketRush` bridge. |
+| 2 — P0 bugs | Done | `CALLER[3012]`, the real `/api/notify` endpoint with its migration, per-day wave names, and the Day 3/4 descriptions. |
+| 3 — Days 7–12 | Done | Six chapters, 101 new tickets, each with a KB entry, a hint, a caller, a source tag and — where the scenario is invented — a `hypo:true` chip. |
+| 4 — Gameplay gaps | Done | One scoring model driven by each ticket's own `max`; `dayLocked()` made real; Expert variants; the mini-game fixes. |
+| 5 — Guide | Done | `/ticket-rush/guide.html`, registered in the sitemap and the service worker, linked from the nav. |
+| 6 — Tests and docs | Done | 27 Ticket Rush tests, 1,184 across the repository, all green. |
+| 7 — Ship | Pending | Commits pushed to `private-source` then `origin`. The Worker still needs `wrangler d1 migrations apply imon-world --remote` before its next deploy. |
+
+### What the build turned up that the plan did not
+
+Five things changed while building. Each was a real defect, found by playing the game
+rather than by reading the code.
+
+**The alert banner warned about attacks that had not started.** The check that decides
+to raise the banner looked at `status !== "open"`, but every ticket starts as
+`"waiting"`, so the whole 103-entry threat table fired on the first frame of the shift
+and the last ticket in the pool won. The banner also lost track of which ticket it was
+about — `THREATS` carries no id, the id is the key it is stored under — so it stamped
+`"undefined"` onto the element and the close-the-ticket check could never match it.
+The banner now names only a ticket that has arrived, and the id is threaded through to
+it. Starting a second shift in the same tab also kept the previous shift's banner on
+screen; the banner, the threat count and the "already warned" list all belong to one
+shift, so they are cleared when the ticket set changes.
+
+**The incident days needed a fourth channel.** A ticket that arrives by email has
+nobody to phone and nobody at the desk. It arrives as a real message in the Ridgeline
+Mail inbox and is worked from FixFlow. Quick actions used to be reserved for
+`via:"ticket"`, which left the email tickets with no way to be asked anything at all,
+so every flag their `check()` reads could never be set. On these tickets the message
+*is* the evidence — the look-alike domain and the mismatched reply address — so the
+mail pane shows the raw headers.
+
+**A ticket could be closed for full marks without being asked a single question.**
+Open FixFlow, pick "Reassign to Security Operations", done — 100/100 on the CFO
+impersonation call. The scenario is about what you find out, so finding nothing out
+cannot be a full score. A ticket now cannot close until something has been asked.
+Day 4 troubleshooting and equipment jobs are exempt: there the screen is the question.
+
+**A walk-up ticket with nobody to walk up threw on arrival.** Five of the incident days
+are people who are not in the cast — a caller who rang in, a note found on a share.
+They still talk at the desk; they just have no avatar.
+
+**The day path was a promise with nothing behind it.** The title screen said "Finish
+Day 1 to unlock the next one" while all twelve chapters were live buttons, so a new
+player could click straight into Day 12. The gate now holds in three places — the
+picker, the click handler and the launcher — and the path shows padlocks on the
+chapters you have not reached. The function that draws the chapter grid had been
+written for a screen that was never built and sat as dead code; it is now the
+**chapters** sheet, on `C` from the title screen.
+
+### The scoring rule, restated
+
+The new chapters do not score "did you find the right cause". They score:
+
+| Category | Points | What earns it |
+| --- | --- | --- |
+| Verify | 35 | Identity confirmed through a channel you control, against an exact error string or an exact artefact. |
+| Preserve | 30 | The payload is intact — raw headers, transcripts and snapshots captured *before* remediation. |
+| Escalate | 20 | Handed to the right team. Handing an incident off cleanly is a winning outcome, not a half-result. |
+| Note | 15 | A resolution note that names what you did. |
+| Speed | 15 | Time on the clock. Deliberately the smallest part of the score. |
+
+A password reset without checking inbox rules, OAuth grants and live sessions is
+**partially correct**, not correct. That distinction — what you verified versus what
+you assumed — is what the incident chapters teach, and what the desk chapters do not.
