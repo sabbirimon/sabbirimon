@@ -1687,6 +1687,24 @@ function maxDay(){return Math.max(...Object.keys(DAYS).map(Number))}
 function allTickets(){let n=0;for(const k of Object.keys(DAYS))n+=(DAYS[k].tickets||[]).length;return n}
 function allDaysDone(){return (getProgress().tier1||0)>=maxDay()}
 function nextDayNum(){const done=getProgress().tier1||0;return done>=maxDay()?maxDay():done+1}
+/* IMON addition: can the player actually start this day?
+
+   The day path was a promise with nothing behind it. The title screen said
+   "Finish Day 1 to unlock the next one", and every one of the twelve days
+   was drawn as a live button, so a new player could click straight into
+   Day 12 and skip the whole tier. dayLocked() governs when the next day
+   opens during a shift; this governs which days exist on the path at all.
+
+   A day is playable when the player has already finished it (a replay) or
+   when it is the next one due. In a class, the teacher's list wins - they
+   decide which days are open. */
+function dayUnlocked(n){
+  n=Number(n);if(!DAYS[n])return false;
+  const open=clsDays();
+  if(open)return open.includes(n);
+  const done=getProgress().tier1||0;
+  return n<=done||n===nextDayNum();
+}
 let pickDay=null; // a day the player picked on the title screen to replay (null = the next new day)
 const DAYS={1:{tickets:TICKETS1,waves:WAVES1,name:"Day 1: Orientation",desc:"10 tickets: password resets, lockouts, a new hire, a transfer, a termination, and your first social engineering call."},2:{tickets:TICKETS2,waves:WAVES2,name:"Day 2: Account Admin",desc:"8 tickets: password settings, distribution lists, return from leave, a name change, a suspicious lockout, Group Policy, a rehire, and contractor end dates."}};
 function luisHome(){const n=S.npc["luis.ortega"];n.gossip=false;sendHome("luis.ortega")}
@@ -3402,7 +3420,11 @@ function adminOn(){ADMIN=true;setTimeout(()=>{const b=document.getElementById("h
   if(!/\.ticket-rush\.pages\.dev$/.test(location.hostname))return;
   try{const r=await fetch("/cdn-cgi/access/get-identity",{credentials:"same-origin"});if(!r.ok)return;const j=await r.json();
     if(j&&typeof j.email==="string"&&j.email.includes("@"))adminOn()}catch(e){}})();
-function startDayNum(){if(ADMIN&&adminDay)return adminDay;return pickDay&&DAYS[pickDay]?pickDay:nextDayNum()}
+/* IMON addition: the last line of defence. Even if a locked day somehow got
+   into pickDay, the shift would still open on the next day that is actually
+   due - the path cannot be skipped. Admin mode is exempt: it is a tool for
+   running a chapter on purpose, and it says so on the title screen. */
+function startDayNum(){if(ADMIN&&adminDay)return adminDay;return pickDay&&DAYS[pickDay]&&dayUnlocked(pickDay)?pickDay:nextDayNum()}
 function adminTitleBox(){if(!ADMIN)return"";const cur=startDayNum();
   return`<div class="adminbox"><b>Admin mode</b> <span class="meta">(only you can see this)</span><div class="admrow">Start on: ${Object.keys(DAYS).map(n=>`<button class="btn ${Number(n)===cur?"primary":""}" data-a="adm-day" data-d="${n}">Day ${n}</button>`).join("")}</div><span class="meta">Then press Start. Press the &#96; key (or the Admin button) during a shift to jump to any wave.</span></div>`}
 function adminNewTk(id){const tk=TICKETS.find(x=>x.id===id);return Object.assign({},tk,{baseArrive:S.t,arrive:Infinity,status:"waiting",flags:{},transcript:[],contacted:false,atDesk:false,badQs:0,asked:{},result:null,hintsUsed:0,notes:shuffle(tk.notes)})}
@@ -9268,7 +9290,11 @@ function titlePrimary(){const sd=startDayNum(),done=getProgress().tier1||0,df=td
 function titlePath(){const done=getProgress().tier1||0,next=nextDayNum(),sd=startDayNum(),open=clsDays();
   const days=Object.keys(DAYS).map(Number).sort((a,b)=>a-b);
   const nodes=days.map(n=>{const nm=esc(dayShort(n)),cur=n===sd?' aria-current="step"':"";
-    if(open&&!open.includes(n)){const why="Your teacher hasn't opened this day.";return`<li><span class="tm-node lock" aria-disabled="true" aria-label="Day ${n}: ${nm}. Locked. ${why}" title="${why}"><span class="tm-ni" aria-hidden="true">&#128274;</span><span class="tm-nl">Day ${n}</span></span></li>`}
+    /* IMON addition: the path itself has to show the gate. Every day beyond
+       the one that is due is drawn as a padlock, so the note underneath
+       ("Finish Day 1 to unlock the next one") is describing something the
+       player can actually see. */
+    if(!dayUnlocked(n)){const why=open?"Your teacher hasn't opened this day.":"Finish Day "+next+" to unlock it.";return`<li><span class="tm-node lock" aria-disabled="true" aria-label="Day ${n}: ${nm}. Locked. ${why}" title="${why}"><span class="tm-ni" aria-hidden="true">&#128274;</span><span class="tm-nl">Day ${n}</span></span></li>`}
     const dn=n<=done;return`<li><button class="tm-node${dn?" done":""}${n===sd?" cur":""}" data-a="pickday" data-d="${n}" data-nav="path" data-pn="${n}"${cur} aria-label="Day ${n}: ${nm}. ${dn?"Done. Play it again.":"Ready to play."}" title="Day ${n}: ${nm}"><span class="tm-ni" aria-hidden="true">${dn?"&#10003;":n}</span><span class="tm-nl">Day ${n}</span></button></li>`}).join("");
   const more=`<li><button class="tm-node more" data-a="tsheet" data-s="careers" data-nav="path" data-pn="more" aria-label="More careers. Coming soon."><span class="tm-ni" aria-hidden="true">?</span><span class="tm-nl">More</span></button></li>`;
   return`<div class="tm-pathbox"><div class="tm-pathh"><span>Tier 1 path</span><span>${Math.min(done,days.length)} of ${days.length} days</span></div><ol class="tm-path" aria-label="Tier 1 path">${nodes}${more}</ol>
@@ -9288,6 +9314,7 @@ function titleMenu(){const df=tdDiff();
     <button class="tm-item tm-diffrow" data-a="tsheet" data-s="diff" data-nav="diff" aria-label="Difficulty: ${DIFF[df].label}. Left and right arrows change it."><span class="tm-it">Difficulty <span class="tm-dv"><span aria-hidden="true">&lsaquo;</span> ${DIFF[df].label} <span aria-hidden="true">&rsaquo;</span></span></span><span class="tm-is">${clsDiff()?"Set by your teacher":hasSave()?"For new shifts":TD_SUB[df]}</span></button>
     ${titleProfileRow()}
     ${titleClassRow()}
+    <button class="tm-item" data-a="tsheet" data-s="chapters" data-nav="chapters"><span class="tm-it">The chapters</span><span class="tm-is">${maxDay()} chapters, ${allTickets()} tickets - see what is open</span></button>
     <button class="tm-item" data-a="tsheet" data-s="howto" data-nav="howto"><span class="tm-it">How to play</span><span class="tm-is">Controls, house rules, how you're graded</span></button>
     <button class="tm-item" data-a="tsheet" data-s="modes" data-nav="modes"><span class="tm-it">New game modes <span class="tm-tag">SOON</span></span><span class="tm-is">${nfDone()?"You're on the list":"Get an email when the first one opens"}</span></button>
     <button class="tm-item" data-a="tsheet" data-s="backup" data-nav="backup"><span class="tm-it">Back up my progress</span><span class="tm-is">Save a file you can restore in any browser</span></button>
@@ -9301,13 +9328,19 @@ function titleSheet(name){const sd=startDayNum(),df=tdDiff();
     <h3>How you're graded</h3><p>Each ticket is scored on the fix, security, your note, and how you treated the person. Security mistakes cost the most.</p>
     <h3>Stuck?</h3><p>The What to do bar and the Help button always know the next step. Want the full tour of the office and every tool? In a shift, open Help and press Replay the full tour.</p>
     <h3>Your next shift</h3><p>${esc(DAYS[sd].name)}. ${DAYS[sd].desc}</p>
-    ${touchMode()?"":'<p class="meta">Shortcuts on this screen: H how to play, M mini games, P profile.</p>'}</div><div class="tm-sheetf"><button class="btn primary" data-a="tsheet-close">Got it</button></div>`;
+    ${touchMode()?"":'<p class="meta">Shortcuts on this screen: H how to play, C the chapters, M mini games, P profile.</p>'}</div><div class="tm-sheetf"><button class="btn primary" data-a="tsheet-close">Got it</button></div>`;
   if(name==="class")return head(CLS?"Your class":"Join a class")+classSheet();
   if(name==="modes")return head("New game modes")+`<p>The Tier 1 help desk is free and always will be. New game modes are on the way, with new jobs to do and new ways to play.</p>${notifyBox("title","Get first access","Leave your email and we'll tell you when the first new mode opens.")}`;
   if(name==="backup")return head("Back up your progress")+`<p>Your progress is saved in this browser only. Clearing your browsing history, a private window, or a new phone or computer starts you over.</p><p>Download a backup now and then. You can restore it here, in any browser.</p>
     <div class="tm-sheetf bkrow"><button class="btn primary" data-a="bk-save">Download backup</button>${CLS?"":`<button class="btn" data-a="bk-pick">Restore a backup</button><input id="bk-file" class="sr" type="file" tabindex="-1" aria-hidden="true" accept=".json,application/json">`}</div>
     <p class="meta" id="bk-msg" role="status">${CLS?"You're signed in to a class, so your teacher's copy of your game syncs by itself. Restoring is turned off.":"The file holds your days, scores, profile, mini game scores and notes. Nothing leaves your device."}</p>`;
   if(name==="careers")return head("Where this job can take you")+`<p>Most IT careers start on the help desk. Here's where it can lead in real life.</p><ul class="tm-careers">${ROLES.map(r=>`<li class="${r.open?"on":""}"><b>${esc(r.name)}</b> ${r.open?'<span class="tag">You are here</span>':""}<span>${esc(r.desc)}</span></li>`).join("")}</ul>`;
+  /* IMON addition: the chapter picker. The function that draws this grid was
+     written for a screen that was never built, so the twelve chapters were
+     only ever reachable one at a time, along the path at the top of the
+     title screen. This puts the whole tier on one page - what each chapter
+     is, how many tickets it holds, and what is still locked. */
+  if(name==="chapters")return head("The chapters")+renderDayPick()+`<p class="meta">Pick a chapter you have already finished to play it again. The rest open as you work through them.</p>`;
   return""}
 function renderSheet(){const box=document.getElementById("tsheet"),menu=document.getElementById("tm-menu");if(!box||!menu)return;
   if(!TD.sheet){box.innerHTML="";box.className="";menu.classList.remove("has-sheet");return}
@@ -9391,6 +9424,9 @@ function titleKeys(e){if(!S||(S.screen!=="title"&&S.screen!=="arcade"))return fa
     return false}
   if(k==="Escape")return false;
   if(k==="h"||k==="H"){openSheet("howto",'[data-nav="howto"]');return true}
+  /* IMON addition: C opens the chapter list, so the whole tier is one
+     keystroke away and the locked chapters are visible without hunting. */
+  if(k==="c"||k==="C"){openSheet("chapters",'[data-nav="chapters"]');return true}
   if(k==="m"||k==="M"){location.hash="#play/arcade";return true}
   if(k==="p"||k==="P"){const p=document.querySelector('#tm-menu [data-nav="chip"],#tm-menu [data-nav="prof"]');if(p){p.click();return true}return false}
   if(k==="Enter"&&!/^(BUTTON|A)$/.test(tag)){titleGo();return true}
@@ -10283,8 +10319,15 @@ function qgAct(a,d){const R=ARC.q;
    default:return false}
   arcRender();return true}
 function renderDayPick(){const done=getProgress().tier1||0,next=nextDayNum(),sd=startDayNum();
-  return`<h3 class="meta" style="font-family:Silkscreen,monospace;font-size:13px;font-weight:normal;margin-bottom:6px">All ${maxDay()} chapters (${allTickets()} tickets)</h3><div class="daytabs">${Object.keys(DAYS).map(Number).sort((a,b)=>a-b).map(n=>{const on=n===sd,tag=n<=done?"Done":n===next?"Up next":"Open";
-    return`<button class="dtab ${on?"on":""}" data-a="pickday" data-d="${n}" aria-pressed="${on}"><span class="dn">${DAYS[n].name} <span class="tag">${tag}</span></span><span class="dd">${DAYS[n].tickets.length} tickets &middot; ${esc(dayShort(n))}</span></button>`}).join("")}</div>`}
+  return`<h3 class="meta" style="font-family:Silkscreen,monospace;font-size:13px;font-weight:normal;margin-bottom:6px">All ${maxDay()} chapters (${allTickets()} tickets)</h3><div class="daytabs">${Object.keys(DAYS).map(Number).sort((a,b)=>a-b).map(n=>{const on=n===sd;
+    /* IMON addition: a day that is not open yet is drawn as a locked tile
+       and cannot be clicked. Before this, all twelve days were live buttons
+       and the "Finish Day 1 to unlock the next one" note under them was
+       describing a gate that did not exist. */
+    const locked=!dayUnlocked(n);
+    const tag=n<=done?"Done":n===next?"Up next":locked?"Locked":"Open";
+    const why=locked?`Finish Day ${next} first.`:"";
+    return`<button class="dtab ${on?"on":""} ${locked?"lock":""}" ${locked?"disabled":""} data-a="pickday" data-d="${n}" aria-pressed="${on}" ${locked?`aria-disabled="true" title="${esc(why)}"`:""}><span class="dn">${DAYS[n].name} <span class="tag">${tag}</span></span><span class="dd">${DAYS[n].tickets.length} tickets &middot; ${esc(dayShort(n))}</span>${locked?`<span class="dlock">${esc(why)}</span>`:""}</button>`}).join("")}</div>`}
 function renderEnd(){
   const list=counted().filter(t=>t.result),total=totalScore(),avg=list.length?Math.round(total/list.length):0;
   const rank=avg>=85?"Top of the queue":avg>=65?"Solid Tier 1":avg>=40?"Still learning":"Back to training";
@@ -10415,7 +10458,15 @@ document.addEventListener("click",e=>{
   switch(a){
    case"start":{if(hasSave()&&!confirm("Start a new shift? This replaces your saved game."))return;TD.sec=S.screen==="title"&&TD.t0?Math.round((performance.now()-TD.t0)/1000):null;const ret=isReturning(),df=d.diff,dy=startDayNum();sfx.blip();clearSave();if(!PROF.asked&&!ret){openHR(()=>newGame(df,{day:dy}));return}newGame(df,{day:dy});return}
    case"replayday":{const df=S.diff||"beginner",dy=S.day||1;clearSave();sfx.blip();newGame(df,{day:dy});return}
-   case"pickday":pickDay=Number(d.d);adminDay=null;sfx.blip();renderUI();return;
+   case"pickday":{/* IMON addition: the day path is a gate, not decoration. A
+      locked day cannot be picked, even if the click reaches the handler from
+      somewhere the disabled attribute does not cover. */
+    const pd=Number(d.d);if(!dayUnlocked(pd)){toast("Day "+pd+" is not open yet. Finish Day "+nextDayNum()+" first.");return}
+    pickDay=pd;adminDay=null;sfx.blip();
+    /* Picking a chapter out of the chapter sheet closes it and redraws the
+       title, so the player sees the shift update to the day they chose.
+       closeSheet alone only redraws the sheet - the menu keeps the old day. */
+    if(TD.sheet){closeSheet();renderUI()}else renderUI();return}
    case"pickday-reset":pickDay=null;sfx.blip();renderUI();return;
    case"cls-redo":pickDay=Number(d.d)||null;adminDay=null;sfx.blip();closeSheet();renderUI();setTimeout(()=>{const p=document.getElementById("tm-primary");if(p)p.focus()},60);return;
    case"tm-skip":{e.preventDefault();const p=document.getElementById("tm-primary");if(p)p.focus();return}
@@ -10424,7 +10475,10 @@ document.addEventListener("click",e=>{
    case"tdiff":if(clsDiff())return;TD.diff=d.diff;sfx.blip();TD.sheet=null;renderUI();{const r=document.querySelector('#screen [data-nav="diff"]');if(r)r.focus({preventScroll:true})}return;
    case"arcade-open":sfx.blip();tdNav("arcade");location.hash="#play/arcade";return;
    case"arcade-back":sfx.blip();location.hash="#play";return;
-   case"nextday":{if(!clsDays()&&dayLocked())return;const nx=endNextDay();if(!nx)return;const df=S.diff||"beginner";clearSave();sfx.blip();newGame(df,{day:nx});return}
+   case"nextday":{if(!clsDays()&&dayLocked())return;const nx=endNextDay();if(!nx)return;
+     /* IMON addition: the next day only opens once it is actually due. */
+     if(!dayUnlocked(nx)){toast("Day "+nx+" is not open yet.");return}
+     const df=S.diff||"beginner";clearSave();sfx.blip();newGame(df,{day:nx});return}
    case"continue":sfx.blip();loadGame();return;
    case"cls-open":classGrab();CLSF.msg="";sfx.blip();openSheet("class",'[data-nav="cls"]');return;
    case"cls-cancel":CLSF.msg="";if(TD.sheet==="class")closeSheet();else renderUI();return;

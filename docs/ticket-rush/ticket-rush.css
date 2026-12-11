@@ -262,6 +262,8 @@ body.phonemode .dbox.ovf:not(.atend)::after{content:"\25BE  More";white-space:pr
 .dtab .dn{font-family:"Silkscreen",monospace;font-size:13px}
 .dtab .dd{font-size:17px;opacity:.85}
 .dtab.lock{opacity:.55;border-style:dashed;box-shadow:none;cursor:default}
+/* IMON addition: the reason a day is locked, on the locked tile itself. */
+.dtab .dlock{font-size:13px;opacity:.8;font-style:italic}
 @media (max-width:560px){.daytabs{grid-template-columns:1fr}}
 .diffs{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .phonelist{margin:0 0 10px;padding-left:20px;font-size:19px;line-height:1.35}.phonelist li{margin:4px 0}
