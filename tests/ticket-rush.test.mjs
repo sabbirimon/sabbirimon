@@ -329,6 +329,74 @@ test('the gameplay guide is published and registered', () => {
   assert.ok(read('docs/sitemap.html').includes('href="ticket-rush/guide.html"'));
 });
 
+test('the email channel is a real channel, not a dead end', () => {
+  // There is at least one email ticket, and it names the message it came from.
+  const chapters = Object.entries(DAY_FILES).map(([d, f]) => [Number(d), read(f)]);
+  const emailTickets = [];
+  for (const [day, text] of chapters) {
+    for (const m of text.matchAll(/\{id:(\d{4,5}),[\s\S]*?via:"email"/g)) {
+      emailTickets.push({ day, id: Number(m[1]), block: m[0] });
+    }
+  }
+  assert.ok(emailTickets.length >= 4, `only ${emailTickets.length} email tickets`);
+
+  // Every email ticket carries a mail block with a sender, a subject and a body,
+  // because on these the message itself is the evidence.
+  for (const t of emailTickets) {
+    const src = read(DAY_FILES[t.day]);
+    const start = src.indexOf(`{id:${t.id},`);
+    const end = src.indexOf('\n  {id:', start + 1);
+    const block = src.slice(start, end === -1 ? src.length : end);
+    assert.match(block, /mail:\{/, `ticket ${t.id} has no mail block`);
+    assert.match(block, /subj:"/, `ticket ${t.id} has no mail subject`);
+    assert.match(block, /body:"/, `ticket ${t.id} has no mail body`);
+    assert.match(block, /addr:"/, `ticket ${t.id} has no mail sender address`);
+  }
+
+  // The message actually lands in the inbox, with its own headers.
+  assert.match(js, /if\(tk\.via==="email"&&tk\.mail\)\{deliverMail\(/);
+  assert.match(js, /if\(tk\.via==="email"&&tk\.mail\)h\+=/);
+  // The Quick actions render for email tickets, or their questions could never
+  // be asked and their flags could never be set.
+  assert.match(js, /if\(\(tk\.via==="ticket"\|\|tk\.via==="email"\)&&!done\)h\+=/);
+  // And the ticket is still worked in FixFlow.
+  assert.match(js, /via==="email"\?"Email":/);
+});
+
+test('a ticket cannot be closed before anything was asked', () => {
+  // The guard exists and is used on both paths into the close.
+  assert.match(js, /function askedSomething\(tk\)/);
+  assert.match(js, /if\(tk&&!askedSomething\(tk\)\)/);
+  assert.match(js, /if\(!askedSomething\(ctk\)\)/);
+  // The exemptions are the ones that make sense: a troubleshooting ticket finds
+  // its cause on the screen, and equipment work is the work.
+  assert.match(js, /if\(tk\.d4\)return true;/);
+  assert.match(js, /if\(tk\.setup\|\|tk\.bench\)return true;/);
+  // A ticket that has questions needs one of them asked.
+  assert.match(js, /return Object\.keys\(tk\.asked\|\|\{\}\)\.some\(k=>tk\.asked\[k\]\);/);
+});
+
+test('no ticket arrives without somebody to receive it', () => {
+  // A walk-up ticket with no cast member used to throw on arrival, because the
+  // arrival handler moved an avatar that did not exist.
+  assert.match(js, /const npc=tk\.npc&&S\.npc\[tk\.npc\];/);
+  assert.match(js, /if\(npc\)\{const used=/);
+  // And under the asked-question guard such a ticket could never be closed,
+  // because nobody was there to ask. Every walk-up ticket now has a character.
+  for (const [day, file] of Object.entries(DAY_FILES)) {
+    const src = read(file);
+    const ids = ticketIdsOf(Number(day));
+    for (const id of ids) {
+      const start = src.indexOf(`{id:${id},`);
+      if (start === -1) continue;
+      const end = src.indexOf('\n  {id:', start + 1);
+      const block = src.slice(start, end === -1 ? src.length : end);
+      if (!/via:"walk-up"/.test(block)) continue;
+      assert.match(block, /npc:"[^"]+"/, `ticket ${id} walks up with nobody to walk up`);
+    }
+  }
+});
+
 test('imon.com.bd homepage, arcade, support lab, and sitemap integrate ticket-rush', () => {
   assert.ok(read('docs/index.html').includes('ticket-rush/'));
   assert.ok(read('docs/arcade/index.html').includes('../ticket-rush/'));
