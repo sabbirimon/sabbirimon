@@ -32,7 +32,8 @@
         "local\\s+all\\s+all\\s+peer": "the command that does the task",
         "local\\s+all\\s+all\\s+md5": "the command that does the task"
       },
-      "title": "Install setup PostgreSQL creating tables"
+      "title": "Install setup PostgreSQL creating tables",
+      "solution": "sudo vim /etc/postgresql/12/main/pg_hba.conf\nlocal   all             all                                     peer\nlocal   all             all                                     md5\nsudo systemctl restart postgresql\nsudo -u postgres psql\nid SERIAL PRIMARY KEY,\nname TEXT NOT NULL,\nemail TEXT UNIQUE NOT NULL,\ncreated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\nid SERIAL PRIMARY KEY,\nname TEXT NOT NULL,\nprice DECIMAL(10,2) CHECK (price > 0),\nin_stock BOOLEAN DEFAULT TRUE,\ncreated_at DATE DEFAULT CURRENT_DATE,\nmetadata JSONB\norder_id SERIAL PRIMARY KEY,\nuser_id INTEGER REFERENCES users(id),\norder_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
     },
     {
       "id": "postgres-002-intermediate-sql-in-postgresql",
@@ -65,7 +66,8 @@
         "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y": "the command that does the task",
         "sudo\\s+systemctl\\s+start\\s+postgresql": "the command that does the task"
       },
-      "title": "Intermediate SQL in PostgreSQL"
+      "title": "Intermediate SQL in PostgreSQL",
+      "solution": "sudo apt update\nsudo apt install postgresql postgresql-contrib -y\nsudo systemctl start postgresql"
     },
     {
       "id": "postgres-003-aggregations-grouping-in-sql",
@@ -98,7 +100,8 @@
         "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y": "the command that does the task",
         "sudo\\s+systemctl\\s+start\\s+postgresql": "the command that does the task"
       },
-      "title": "Aggregations grouping in SQL"
+      "title": "Aggregations grouping in SQL",
+      "solution": "sudo apt update\nsudo apt install postgresql postgresql-contrib -y\nsudo systemctl start postgresql"
     },
     {
       "id": "postgres-004-indexes-in-postgresql-b-tree-indexes",
@@ -164,7 +167,8 @@
         "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y": "the command that does the task",
         "sudo\\s+systemctl\\s+start\\s+postgresql": "the command that does the task"
       },
-      "title": "Using gin indexes in PostgreSQL"
+      "title": "Using gin indexes in PostgreSQL",
+      "solution": "sudo apt update\nsudo apt install postgresql postgresql-contrib -y\nsudo systemctl start postgresql"
     },
     {
       "id": "postgres-006-understanding-mvcc-and-row-level-locking",
@@ -296,7 +300,8 @@
         "mkdir\\s+db-infra": "the command that does the task",
         "cd\\s+db-infra": "the command that does the task"
       },
-      "title": "Pgbouncer enhancing PostgreSQL performance"
+      "title": "Pgbouncer enhancing PostgreSQL performance",
+      "solution": "aws configure\nmkdir db-infra\ncd db-infra\nsudo apt-get update\nsudo apt-get install -y <package>\nsudo\nnpm install"
     },
     {
       "id": "postgres-010-postgres-brin-index-optimizing-large-dat",
@@ -329,7 +334,8 @@
         "sudo\\s+apt\\s+install\\s+-y\\s+postgresql\\s+postgresql-contrib": "the command that does the task",
         "sudo\\s+systemctl\\s+start\\s+postgresql": "the command that does the task"
       },
-      "title": "Postgres brin index optimizing large datasets"
+      "title": "Postgres brin index optimizing large datasets",
+      "solution": "sudo apt update\nsudo apt install -y postgresql postgresql-contrib\nsudo systemctl start postgresql"
     },
     {
       "id": "postgres-011-postgresql-shared-memory-and-buffers",
@@ -362,7 +368,8 @@
         "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y": "the command that does the task",
         "sudo\\s+systemctl\\s+start\\s+postgresql": "the command that does the task"
       },
-      "title": "PostgreSQL shared memory and buffers"
+      "title": "PostgreSQL shared memory and buffers",
+      "solution": "sudo apt update\nsudo apt install postgresql postgresql-contrib -y\nsudo systemctl start postgresql"
     },
     {
       "id": "postgres-012-data-partitioning",
@@ -395,7 +402,8 @@
         "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y": "the command that does the task",
         "sudo\\s+systemctl\\s+start\\s+postgresql": "the command that does the task"
       },
-      "title": "Data partitioning"
+      "title": "Data partitioning",
+      "solution": "sudo apt update\nsudo apt install postgresql postgresql-contrib -y\nsudo systemctl start postgresql"
     },
     {
       "id": "postgres-013-ecommerce-database-design-and-sql-querie",
@@ -428,7 +436,8 @@
         "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y": "the command that does the task",
         "sudo\\s+systemctl\\s+start\\s+postgresql": "the command that does the task"
       },
-      "title": "Ecommerce database design and SQL querie"
+      "title": "Ecommerce database design and SQL querie",
+      "solution": "sudo apt update\nsudo apt install postgresql postgresql-contrib -y\nsudo systemctl start postgresql"
     },
     {
       "id": "postgres-014-backup-restore-and-recovery-techniques-i",
@@ -461,7 +470,8 @@
         "sudo\\s+apt\\s+install\\s+postgresql\\s+postgresql-contrib\\s+-y": "the command that does the task",
         "sudo\\s+systemctl\\s+start\\s+postgresql": "the command that does the task"
       },
-      "title": "Backup restore and recovery techniques i"
+      "title": "Backup restore and recovery techniques i",
+      "solution": "sudo apt update\nsudo apt install postgresql postgresql-contrib -y\nsudo systemctl start postgresql"
     },
     {
       "id": "mysql-001-connect-flask-app-with-mysql",
@@ -592,7 +602,8 @@
         "docker-compose\\s+up\\s+--build": "the command that does the task",
         "curl\\s+http://localhost:5000": "the command that does the task"
       },
-      "title": "Using init SQL to automate database creation"
+      "title": "Using init SQL to automate database creation",
+      "solution": "docker-compose up --build\ndocker-compose up --build\ncurl http://localhost:5000"
     },
     {
       "id": "mysql-005-mount-docker-volume-to-store-mysql-data",
@@ -757,7 +768,8 @@
         "mkdir\\s+db-infra": "the command that does the task",
         "cd\\s+db-infra": "the command that does the task"
       },
-      "title": "Setting up MySQL replication with ProxySQL"
+      "title": "Setting up MySQL replication with ProxySQL",
+      "solution": "aws configure\nmkdir db-infra\ncd db-infra\nsudo apt-get update\nsudo apt-get install -y <package>\nsudo\nnpm install"
     },
     {
       "id": "sql-001-clause-order-and-filters",

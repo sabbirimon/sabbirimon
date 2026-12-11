@@ -66,7 +66,8 @@
         "sudo\\s+useradd\\s+nabil": "the command that does the task",
         "sudo\\s+useradd\\s+minhaz": "the command that does the task"
       },
-      "title": "Linux user and group management"
+      "title": "Linux user and group management",
+      "solution": "sudo useradd <username>\nsudo useradd nabil\nsudo useradd minhaz\nsudo useradd yasin\nsudo useradd fazlul\nid nabil\nsudo groupadd imon-minions\ngetent group imon-minions\nsudo usermod -g imon-minions nabil\nid nabil\ngroups nabil\nsudo usermod -aG imon-minions <username>\nsudo usermod -aG imon-minions minhaz\nsudo usermod -aG imon-minions yasin\nsudo usermod -aG imon-minions fazlul\nid minhaz\ngroups minhaz\ngetent group imon-minions\nsudo usermod -L fazlul\npasswd -S fazlul\nsudo usermod -U fazlul\nsudo passwd fazlul\nsudo usermod -U fazlul\npasswd -S fazlul\ncat /etc/passwd"
     },
     {
       "id": "linux-003-user-account-management-in-linux",
@@ -99,7 +100,8 @@
         "sudo\\s+grep\\s+-w\\s+'joker'\\s+/etc/passwd": "the command that does the task",
         "sudo\\s+useradd\\s+-m\\s+bob": "the command that does the task"
       },
-      "title": "User account management in Linux"
+      "title": "User account management in Linux",
+      "solution": "sudo useradd joker\nsudo grep -w 'joker' /etc/passwd\nsudo useradd -m bob\nsudo ls -ld /home/bob\nsudo passwd joker\nsudo usermod -d /home/shiyanlou joker\nsudo grep -w 'joker' /etc/passwd\nsudo usermod -s /bin/bash joker\nsudo grep -w 'joker' /etc/passwd\nsudo usermod -aG sudo joker\ngroups joker\nsu - joker\nsudo mkdir -p /home/shiyanlou\nsudo chown joker:joker /home/shiyanlou\nchmod 700 /home/shiyanlou\nsudo mkdir -p /home/shiyanlou/.ssh\nsudo chown joker:joker /home/shiyanlou/.ssh\nchmod 700 /home/shiyanlou/.ssh\nsu - joker\nsudo cat /etc/shadow\nsudo passwd -l joker\nlogin joker\nsudo passwd -u joker\nlogin joker\nsudo userdel -r bob\nsudo grep -w 'bob' /etc/passwd\nsudo ls -ld /home/bob"
     },
     {
       "id": "linux-004-managing-sudo-access-for-system-administ",
@@ -132,7 +134,8 @@
         "sudo\\s+useradd\\s+-m\\s+serviceop": "the command that does the task",
         "sudo\\s+useradd\\s+-G\\s+superadmin\\s+-m\\s+rootuser": "the command that does the task"
       },
-      "title": "Managing sudo Access for System Administration"
+      "title": "Managing sudo Access for System Administration",
+      "solution": "sudo groupadd superadmin\nsudo useradd -m serviceop\nsudo useradd -G superadmin -m rootuser"
     },
     {
       "id": "linux-005-understanding-etc-skel-in-linux",
@@ -264,7 +267,8 @@
         "dmesg\\s+\\|\\s+tail": "the command that does the task",
         "vmstat\\s+1": "the command that does the task"
       },
-      "title": "Linux performance analysis"
+      "title": "Linux performance analysis",
+      "solution": "uptime\ndmesg | tail\nvmstat 1\nmpstat -P ALL 1\npidstat 1\niostat -xz 1\nfree -m\nsar -n DEV 1\nsar -n TCP,ETCP 1\nsudo apt update\nsudo apt install -y stress-ng sysstat iperf3 fio htop\nsudo systemctl enable sysstat\nsudo systemctl start sysstat\nwatch -n 1 'uptime; echo \"---\"; vmstat 1 1; echo \"---\"; mpstat 1 1'\npidstat 1\nmpstat -P ALL 1\nstress-ng --cpu $(nproc) --timeout 300s --metrics-brief\nwatch -n 1 'free -m; echo \"---\"; vmstat 1 1'\nstress-ng --vm 1 --vm-bytes 80% --vm-keep --timeout 300s\nstress-ng --vm 2 --vm-bytes 95% --timeout 120s\nsudo dmesg | tail -f\niostat -xz 1\nvmstat 1\nstress-ng --io 4 --timeout 300s --metrics-brief\nsudo apt install iotop\nsar -n DEV 1\nsar -n TCP,ETCP 1\nss -tuln\nsudo apt install iftop\niperf3 -s -p 5001\niperf3 -c localhost -p 5001 -t 300 -P 4\nstress-ng --sock 10 --timeout 300s"
     },
     {
       "id": "linux-009-system-logging-and-monitoring",
@@ -297,7 +301,8 @@
         "sudo\\s+find\\s+/var/log\\s+-type\\s+f\\s+-name\\s+\"\\*\\.log\"\\s+2>/dev/null": "the command that does the task",
         "sudo\\s+mkdir\\s+-p\\s+/var/log/apptrack": "the command that does the task"
       },
-      "title": "System logging and monitoring"
+      "title": "System logging and monitoring",
+      "solution": "ls -lh /var/log/\nsudo find /var/log -type f -name \"*.log\" 2>/dev/null\nsudo mkdir -p /var/log/apptrack"
     },
     {
       "id": "linux-010-linux-pipes-and-i-o-redirection",
@@ -330,7 +335,8 @@
         "mkdir\\s+-p\\s+pipeline/reports": "the command that does the task",
         "cat\\s+>\\s+pipeline/data/access\\.log\\s+<<\\s+'EOF'": "the command that does the task"
       },
-      "title": "Linux pipes and i o redirection"
+      "title": "Linux pipes and i o redirection",
+      "solution": "mkdir -p pipeline/data\nmkdir -p pipeline/reports\ncat > pipeline/data/access.log << 'EOF'\n192.168.1.10 GET /api/users 200 14ms\n192.168.1.11 GET /api/orders 200 22ms\n192.168.1.12 POST /api/upload 500 891ms\n192.168.1.10 GET /api/users 200 12ms\n192.168.1.13 DELETE /api/session 403 8ms\n192.168.1.14 GET /api/reports 200 31ms\n192.168.1.12 POST /api/upload 500 903ms\n192.168.1.15 GET /api/users 200 10ms\nEOF\ncat > pipeline/data/mixed.log << 'EOF'\nINFO  service started successfully\nERROR failed to connect to database\nINFO  health check passed\nERROR disk usage above 90%\nINFO  request processed\nERROR failed to connect to database\nINFO  cache warmed up\nEOF\ncat pipeline/data/access.log\ncat pipeline/data/mixed.log\ngrep \"500\" pipeline/data/access.log > pipeline/reports/errors.txt\ncat pipeline/reports/errors.txt\ngrep \"500\" pipeline/data/access.log > pipeline/reports/errors.txt\nwc -l pipeline/reports/errors.txt\necho \"Report generated: $(date)\" >> pipeline/reports/errors.txt\ncat pipeline/reports/errors.txt\nwc -l < pipeline/data/access.log\nwc -l pipeline/data/access.log\nls pipeline/data /nonexistent-directory\nls pipeline/data /nonexistent-directory 2> pipeline/reports/ls-errors.log\ncat pipeline/reports/ls-errors.log\nls pipeline/data /nonexistent-directory > pipeline/reports/combined.log 2>&1\ncat pipeline/reports/combined.log\nls pipeline/data /nonexistent-directory > /dev/null 2>&1\nls -l /dev/null\ncat /dev/null\ngrep \"200\" pipeline/data/access.log | wc -l\nawk '{print $3}' pipeline/data/access.log | sort | uniq -c | sort -rn\ngrep \"ERROR\" pipeline/data/mixed.log | sort | uniq\ngrep \"ERROR\" pipeline/data/mixed.log | sort | uniq | wc -l\ngrep \"ERROR\" pipeline/data/mixed.log | sort | uniq | tee pipeline/reports/error-summary.txt\ncat pipeline/reports/error-summary.txt\ngrep \"ERROR\" pipeline/data/mixed.log | tee pipeline/reports/raw-errors.txt | sort | uniq | wc -l\ncat pipeline/reports/raw-errors.txt"
     },
     {
       "id": "linux-011-text-processing-with-grep-sed-and-awk",
@@ -627,7 +633,8 @@
         "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+-y\\s+netcat-openbsd\\s+iptables-persistent\\s+iptables": "the command that does the task",
         "python3\\s+-m\\s+http\\.server\\s+8080": "the command that does the task"
       },
-      "title": "Advanced firewall rules with iptables"
+      "title": "Advanced firewall rules with iptables",
+      "solution": "sudo iptables -L -v -n --line-numbers\nsudo apt update && sudo apt install -y netcat-openbsd iptables-persistent iptables\npython3 -m http.server 8080"
     },
     {
       "id": "bash-001-aws-vpc-infrastructure-creation-using-ba",
@@ -1023,7 +1030,8 @@
         "const\\s+hostname\\s+=\\s+'127\\.0\\.0\\.1';\\s+//\\s+Listen\\s+on\\s+all\\s+ports": "the command that does the task",
         "const\\s+port\\s+=\\s+3311;": "the command that does the task"
       },
-      "title": "Running a Node JavaScript application with systemd"
+      "title": "Running a Node JavaScript application with systemd",
+      "solution": "const http = require('http');\nconst hostname = '127.0.0.1'; // Listen on all ports\nconst port = 3311;"
     },
     {
       "id": "systemd-002-health-monitoring-of-a-node-js-applicati",
@@ -1056,7 +1064,8 @@
         "cd\\s+/root/code/node": "the command that does the task",
         "const\\s+http\\s+=\\s+require\\('http'\\);": "the command that does the task"
       },
-      "title": "Health monitoring of a Node JavaScript application"
+      "title": "Health monitoring of a Node JavaScript application",
+      "solution": "mkdir -p /root/code/node\ncd /root/code/node\nconst http = require('http');\nconst hostname = '127.0.0.1';\nconst port = 3311;\nnode server.js\ncurl http://127.0.0.1:3311\nsudo systemctl daemon-reload\nsudo systemctl enable node.service\nsudo systemctl start node.service\nsudo systemctl status node.service\nlocal timestamp=$(date '+%Y-%m-%d %H:%M:%S')\necho \"[$timestamp] $1\" >> \"$LOG_FILE\"\nlocal timestamp=$(date '+%Y-%m-%d %H:%M:%S')\necho \"[$timestamp] WARNING: $1\" >> \"$WARNING_FILE\"\nsystemctl is-active --quiet node.service\nreturn $?\nlog_message \"Attempting to restart node.service...\"\nsudo systemctl restart node.service\nsleep 5  # Wait for service to restart\nif check_systemd_service; then\nlog_message \"Service successfully restarted\"\nreturn 0\nlog_warning \"Failed to restart Node.js service - System remains down\"\nreturn 1\ntouch \"$LOG_FILE\"\ntouch \"$WARNING_FILE\"\nif ! check_systemd_service; then\nlog_warning \"Node.js service is not running - System crashed\"\nrestart_service\nexit 1\nif [ \"$response\" = \"200\" ]; then\nlog_message \"Health check passed - Service is responding normally\"\nlog_warning \"Service is not responding properly (HTTP $response) - System may be crashed\"\nrestart_service\nsudo chmod +x /usr/local/bin/node_health_check.sh\nsudo touch /var/log/nodejs-health.log /var/log/nodejs-warnings.log\nsudo chmod 644 /var/log/nodejs-health.log /var/log/nodejs-warnings.log\nsudo apt update\nsudo apt install cron -y\nsudo crontab -e\nsudo systemctl start cron\nsudo systemctl enable cron\nsudo systemctl status cron\nsudo systemctl status node.service\ntail -f /var/log/nodejs-health.log\ntail -f /var/log/nodejs-warnings.log\nsudo /usr/local/bin/node_health_check.sh"
     },
     {
       "id": "systemd-003-running-mysql-node-js-using-systemd-serv",
@@ -1089,7 +1098,8 @@
         "mkdir\\s+service-infra": "the command that does the task",
         "cd\\s+service-infra": "the command that does the task"
       },
-      "title": "Running MySQL Node JavaScript using systemd servers"
+      "title": "Running MySQL Node JavaScript using systemd servers",
+      "solution": "aws configure\nmkdir service-infra\ncd service-infra\nsudo apt update\nsudo apt install python3.8-venv -y\npulumi new aws-python\nimport pulumi\nimport pulumi_aws as aws\nimport os\nvpc = aws.ec2.Vpc(\npublic_subnet = aws.ec2.Subnet(\nprivate_subnet = aws.ec2.Subnet(\ninternet_gateway = aws.ec2.InternetGateway(\nelastic_ip = aws.ec2.Eip('nat-eip')\nnat_gateway = aws.ec2.NatGateway(\npublic_route_table = aws.ec2.RouteTable(\nprivate_route_table = aws.ec2.RouteTable(\npublic_route_table_association = aws.ec2.RouteTableAssociation(\nprivate_route_table_association = aws.ec2.RouteTableAssociation(\nnodejs_security_group = aws.ec2.SecurityGroup(\ndb_security_group = aws.ec2.SecurityGroup(\ndb = aws.ec2.Instance(\nwith open('/root/code/script/check-mysql.sh', 'r') as file:\nmysql_check_script = file.read()\ndef generate_nodejs_user_data(db_private_ip):\nreturn f'''#!/bin/bash\nexec > >(tee /var/log/user-data.log) 2>&1\napt-get update\napt-get upgrade -y\napt-get install -y netcat-openbsd\ncurl -fsSL https://deb.nodesource.com/setup_18.x | bash -\napt-get install -y nodejs\nmkdir -p /usr/local/bin\necho \"DB_PRIVATE_IP={db_private_ip}\" >> /etc/environment\ncat > /usr/local/bin/check-mysql.sh << 'EOL'\nchmod +x /usr/local/bin/check-mysql.sh\nnodejs = aws.ec2.Instance(\nlambda args: generate_nodejs_user_data(args[0])\ndef create_config_file(all_ips):\nconfig_content = f\"\"\"Host nodejs-server\nconfig_path = os.path.expanduser(\"~/.ssh/config\")\nwith open(config_path, \"w\") as config_file:\nall_ips = [nodejs.public_ip, db.private_ip]\nnc -z \"$DB_HOST\" \"$DB_PORT\"\nreturn $?\nwhile [ $retry_count -lt $MAX_RETRIES ]; do\nif check_mysql; then\necho \"Successfully connected to MySQL at $DB_HOST:$DB_PORT\"\nexit 0\necho \"Attempt $((retry_count + 1))/$MAX_RETRIES: Cannot connect to MySQL at $DB_HOST:$DB_PORT. Retrying in $RETRY_INTERVAL seconds...\"\nsleep $RETRY_INTERVAL\necho \"Failed to connect to MySQL after $MAX_RETRIES attempts\"\nexit 1\ncd ~/.ssh/\naws ec2 create-key-pair --key-name db-cluster --output text --query 'KeyMaterial' > db-cluster.id_rsa\nchmod 400 db-cluster.id_rsa\npulumi up --yes\ncat ~/.ssh/config\nssh db-server\nsudo hostnamectl set-hostname db-server\nsudo apt-get update\nsudo apt-get install mysql-server\nsudo vim /etc/mysql/mysql.conf.d/mysqld.cnf\nbind-address = 0.0.0.0\nsudo mysql\nsudo systemctl restart mysql\nsudo systemctl status mysql\nssh nodejs-server\nsudo hostnamectl set-hostname nodejs-server\necho $DB_PRIVATE_IP\nsudo vim /etc/systemd/system/mysql-check.service\nsudo systemctl daemon-reload\nsudo systemctl start mysql-check\nsudo journalctl -u mysql-check -f\nsudo mkdir -p /opt/app\nsudo useradd -r -s /bin/false nodejs\nsudo chown nodejs:nodejs /opt/app\ncd /opt/app\nsudo vim server.js\nconst express = require('express');\nconst mysql = require('mysql2');\nconst app = express();\nconst pool = mysql.createPool({\nif (err) {\ncd /opt/app\nsudo npm init -y\nsudo npm install express mysql2\nsudo chown -R nodejs:nodejs /opt/app\nsudo vim /etc/systemd/system/nodejs-app.service\nsudo systemctl start nodejs-app\nsudo systemctl enable nodejs-app\nsudo systemctl status nodejs-app\ncurl http://<PUBLIC IP>:3000"
     },
     {
       "id": "systemd-004-automate-running-mysql-node-js-using-sys",
@@ -1155,7 +1165,8 @@
         "sudo\\s+usermod\\s+-aG\\s+sudo\\s+testuser": "the command that does the task",
         "ssh-keygen\\s+-t\\s+rsa\\s+-b\\s+4096": "the command that does the task"
       },
-      "title": "Introduction to secure Shell SSH"
+      "title": "Introduction to secure Shell SSH",
+      "solution": "sudo adduser testuser\nsudo usermod -aG sudo testuser\nssh-keygen -t rsa -b 4096"
     },
     {
       "id": "ssh-002-ssh-authentication-methods",
@@ -1188,7 +1199,8 @@
         "sudo\\s+usermod\\s+-aG\\s+sudo\\s+testuser": "the command that does the task",
         "ls\\s+-la\\s+/home/testuser": "the command that does the task"
       },
-      "title": "SSH authentication methods"
+      "title": "SSH authentication methods",
+      "solution": "sudo adduser testuser\nsudo usermod -aG sudo testuser\nls -la /home/testuser\nifconfig\nssh testuser@server-ip\nsudo journalctl -f -u ssh\nssh-keygen -t rsa -b 4096\nls -la ~/.ssh/\nssh-copy-id testuser@server-ip\nssh testuser@server-ip\nsudo journalctl -f -u ssh\ncat ~/.ssh/authorized_keys"
     },
     {
       "id": "ssh-003-linux-user-creation-ssh-authentication-o",
@@ -1221,7 +1233,8 @@
         "ssh\\s+-V": "the command that does the task",
         "sudo\\s+systemctl\\s+status\\s+ssh": "the command that does the task"
       },
-      "title": "Linux user creation SSH authentication o"
+      "title": "Linux user creation SSH authentication o",
+      "solution": "aws configure\nssh -V\nsudo systemctl status ssh\nssh-keygen -t ed25519 -C \"lab_key_$(date +%Y-%m-%d)\"\nls -la ~/.ssh/\nsudo mkdir -p /home/nabil/.ssh\nsudo chmod 700 /home/nabil/.ssh\nsudo touch /home/nabil/.ssh/authorized_keys\nsudo chmod 600 /home/nabil/.ssh/authorized_keys\ncat ~/.ssh/id_ed25519.pub\nsudo nano /home/nabil/.ssh/authorized_keys\nsudo chown -R nabil:nabil /home/nabil/.ssh\nssh nabil@public_ip_address"
     },
     {
       "id": "ssh-004-secure-server-communication-and-file-man",
@@ -1287,7 +1300,8 @@
         "mkdir\\s+aws-pulumi-infra": "the command that does the task",
         "cd\\s+aws-pulumi-infra": "the command that does the task"
       },
-      "title": "Local port forwarding using SSH tunneling i"
+      "title": "Local port forwarding using SSH tunneling i",
+      "solution": "aws configure\nmkdir aws-pulumi-infra\ncd aws-pulumi-infra\nsudo apt update\nsudo apt install python3.8-venv -y\npulumi new aws-python\naws ec2 create-key-pair --key-name key-pair-imon-poc --query 'KeyMaterial' --output text > key-pair-imon-poc.pem\nchmod 400 key-pair-imon-poc.pem\nimport pulumi\nimport pulumi_aws as aws\nvpc = aws.ec2.Vpc(\"my-vpc\",\ninternet_gateway = aws.ec2.InternetGateway(\"my-igw\",\nsubnet = aws.ec2.Subnet(\"my-subnet\",\nroute_table = aws.ec2.RouteTable(\"my-route-table\",\nroute_table_association = aws.ec2.RouteTableAssociation(\"my-route-table-association\",\nsecurity_group = aws.ec2.SecurityGroup(\"my-sec-group\",\nremote_server = aws.ec2.Instance('remote-server',\npulumi preview\npulumi up\ntelnet <public-ip-of-ec2> 3306"
     },
     {
       "id": "sshtunnel-002-local-port-forwarding-with-bastion-host",
@@ -1320,7 +1334,8 @@
         "mkdir\\s+aws-pulumi-infra": "the command that does the task",
         "cd\\s+aws-pulumi-infra": "the command that does the task"
       },
-      "title": "Local port forwarding with bastion host"
+      "title": "Local port forwarding with bastion host",
+      "solution": "aws configure\nmkdir aws-pulumi-infra\ncd aws-pulumi-infra\nsudo apt update\nsudo apt install python3.8-venv -y\npulumi new aws-python\naws ec2 create-key-pair --key-name key-pair-imon-poc --query 'KeyMaterial' --output text > key-pair-imon-poc.pem\nchmod 400 key-pair-imon-poc.pem\nimport pulumi\nimport pulumi_aws as aws\nvpc = aws.ec2.Vpc(\"my-vpc\",\ninternet_gateway = aws.ec2.InternetGateway(\"my-igw\",\npublic_subnet = aws.ec2.Subnet(\"public-subnet\",\nprivate_subnet = aws.ec2.Subnet(\"private-subnet\",\npublic_route_table = aws.ec2.RouteTable(\"public-route-table\",\npublic_route_table_association = aws.ec2.RouteTableAssociation(\"public-route-table-association\",\nprivate_route_table = aws.ec2.RouteTable(\"private-route-table\",\neip = aws.ec2.Eip(\"nat-eip\", vpc=True)\nnat_gateway = aws.ec2.NatGateway(\"nat-gateway\",\nprivate_route = aws.ec2.Route(\"nat-route\",\nprivate_route_table_association = aws.ec2.RouteTableAssociation(\"private-route-table-association\",\nbastion_sg = aws.ec2.SecurityGroup(\"bastion-sg\",\nmysql_sg = aws.ec2.SecurityGroup(\"mysql-sg\",\nbastion_host = aws.ec2.Instance(\"bastion-host\",\nmysql_server = aws.ec2.Instance(\"mysql-server\",\npulumi preview\npulumi up\npulumi destroy"
     },
     {
       "id": "sshtunnel-003-remote-port-forwarding-using-ssh-tunnel-",
@@ -1353,7 +1368,8 @@
         "aws\\s+configure": "the command that does the task",
         "mkdir\\s+aws-pulumi-infra": "the command that does the task"
       },
-      "title": "Remote port forwarding using SSH tunnel"
+      "title": "Remote port forwarding using SSH tunnel",
+      "solution": "ssh -N -R 3306:localhost:3306 user@bastion-host\naws configure\nmkdir aws-pulumi-infra"
     },
     {
       "id": "sshtunnel-004-ssh-dynamic-port-forwarding-socks-proxy-",
@@ -1386,7 +1402,8 @@
         "mkdir\\s+aws-pulumi-infra": "the command that does the task",
         "cd\\s+aws-pulumi-infra": "the command that does the task"
       },
-      "title": "SSH dynamic port forwarding socks proxy"
+      "title": "SSH dynamic port forwarding socks proxy",
+      "solution": "aws configure\nmkdir aws-pulumi-infra\ncd aws-pulumi-infra\nsudo apt update\nsudo apt install python3.8-venv -y\npulumi new aws-python\naws ec2 create-key-pair --key-name key-pair-imon-poc --query 'KeyMaterial' --output text > key-pair-imon-poc.pem\nchmod 400 key-pair-imon-poc.pem\nimport pulumi\nimport pulumi_aws as aws\nvpc = aws.ec2.Vpc(\"my-vpc\",\ninternet_gateway = aws.ec2.InternetGateway(\"my-igw\",\nsubnet = aws.ec2.Subnet(\"my-subnet\",\nroute_table = aws.ec2.RouteTable(\"my-route-table\",\nroute_table_association = aws.ec2.RouteTableAssociation(\"my-route-table-association\",\nsecurity_group = aws.ec2.SecurityGroup(\"my-sec-group\",\nremote_server = aws.ec2.Instance('remote-server',\npulumi preview\npulumi up\ncurl -s ifconfig.me\nssh -D 1080 -N -C -i your-key.pem ubuntu@<EC2_PUBLIC_IP>\ncurl --socks5 localhost:1080 ifconfig.me\nsudo lsof -i :1080\nps aux | grep \"ssh -D\"\nnetstat -tlnp | grep 1080\nsudo apt-get install iftop\nsudo iftop -i any -f \"port ssh\"\ncurl --socks5 localhost:1080 http://www.google.com\nsudo apt install nethogs\nsudo nethogs\ncurl --socks5 localhost:1080 http://www.google.com\ntime curl https://www.google.com > /dev/null\ntime curl --socks5 localhost:1080 https://www.google.com > /dev/null\ntime curl https://www.google.com > /dev/null\ntime curl --socks5 localhost:1080 https://www.google.com > /dev/null"
     },
     {
       "id": "linux-01-find-the-kernel",

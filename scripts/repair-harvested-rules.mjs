@@ -58,15 +58,21 @@ function repairWord(word, calls) {
     // what is left.
     const head = argumentHead(call.argument);
     if (!head) continue;
-    // An argument of one letter is a letter in a word, not an
-    // argument: `count(B)` is the counting of a letter. A number is
-    // different: `flatten([1, ...])` starts with the number one.
-    if (head.length < 2 && !/^[0-9]/.test(head)) continue;
     // The word is not the plural of the name. `services` is the
     // plural of `service`, and a plural is not a name with an
     // argument stuck on it.
     if (rest === 's' || rest === 'es') continue;
     if (!rest.startsWith(head)) continue;
+    // The word is the name and the argument, and nothing else. A
+    // short argument is a letter in a word when something else is
+    // stuck on too: `count(B)` is the counting of a letter, but
+    // `json.loadf` is `json.load` with the argument `f` stuck on it.
+    // The punctuation of the command can be left over, so it is
+    // taken off before the two are compared.
+    if (head.length < 2 && !/^[0-9]/.test(head)) {
+      const bare = rest.replace(/[;,.]+$/, '');
+      if (bare !== head) continue;
+    }
     return call.name;
   }
   return '';
@@ -230,6 +236,10 @@ for (const name of fs.readdirSync(dataDir).filter(n => n.startsWith('lab-track-'
   for (const entry of payload.exercises || []) {
     const words = entry.mustContain;
     if (!Array.isArray(words) || !words.length) continue;
+    // Only a harvested exercise has words that came out of the
+    // tokenizer. A word that was written by hand is a requirement, and
+    // a requirement is never repaired.
+    const harvested = String(entry.source || '').startsWith('imon-labs#');
 
     // The commands the rules describe. A word of the answer is a word
     // of one of them.
@@ -243,8 +253,19 @@ for (const name of fs.readdirSync(dataDir).filter(n => n.startsWith('lab-track-'
     for (const word of words) {
       // The word is fine when a command holds it on its own.
       if (standsAlone(rules, word)) { fixed.push(word); continue; }
-      const repaired = repairWord(word, ruleCalls) || repairWord(word, callNames);
-      if (repaired && !fixed.includes(repaired) && !words.includes(repaired)) {
+      const repaired = harvested
+        ? (repairWord(word, ruleCalls) || repairWord(word, callNames))
+        : '';
+      if (repaired) {
+        if (fixed.includes(repaired) || words.includes(repaired)) {
+          // The name is already asked for, so the glued word is noise
+          // on top of it. No answer can hold the glued word, so it is
+          // dropped rather than replaced.
+          changedWords += 1;
+          entryChanged = true;
+          if (examples.length < 80) examples.push(entry.id + ': ' + word + ' -> dropped (' + repaired + ' already asked for)');
+          continue;
+        }
         fixed.push(repaired);
         changedWords += 1;
         entryChanged = true;

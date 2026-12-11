@@ -65,7 +65,8 @@
         "int32\\s+id\\s+=\\s+1;\\s+//\\s+Most\\s+important\\s+field,\\s+uses\\s+1\\s+byte": "the command that does the task",
         "string\\s+name\\s+=\\s+2;\\s+//\\s+Second\\s+most\\s+important": "the command that does the task"
       },
-      "title": "Protocol buffers deep dive with complex"
+      "title": "Protocol buffers deep dive with complex",
+      "solution": "message User {\nint32 id = 1;        // Most important field, uses 1 byte\nstring name = 2;     // Second most important"
     },
     {
       "id": "grpcpy-003-grpc-streaming-patterns",

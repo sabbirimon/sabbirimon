@@ -14,8 +14,12 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const SOURCE = process.argv[2]
+// The folder the collection is read from. The first argument that is
+// not a flag names the folder, so the script can be run with flags of
+// its own.
+const SOURCE = process.argv.slice(2).find(arg => !arg.startsWith('--'))
   || path.join(process.env.HOME || '', 'Downloads', 'poridhi-labs-main', 'Poridhi Labs');
 
 const docs = new URL('../docs/', import.meta.url);
@@ -603,6 +607,17 @@ function harvest(category, settings) {
       },
       mustContain,
       mustMatch,
+      // The commands of the lab, in the order they were found. They are
+      // the answer to the exercise: every rule was made out of them,
+      // and every word the exercise asks for is a word in them. The
+      // name says where they come from, because `commands` is the
+      // field the site reads as "this exercise already has an answer".
+      labCommands: commands,
+      // Every code block of the lab, including the ones that are not
+      // commands. A word the exercise asks for is often in a comment
+      // or in a line the command filter threw away, and the answer
+      // has to hold it.
+      labBlocks: lab.commands,
       origin: 'Adapted from the IMON Labs collection, ' + category,
       source: 'imon-labs#' + slug(category),
       says: Object.fromEntries(mustMatch.map(pattern => [pattern, 'the command that does the task']))
@@ -628,24 +643,56 @@ for (const [category, settings] of Object.entries(CATEGORIES)) {
   console.log(category + ': ' + exercises.length + ' labs');
 }
 
-// A harvested exercise carries this source tag, so a re-run can clear
-// the old harvest out before the new one is written. The exercises
-// that were written by hand are never touched.
-const HARVESTED = 'imon-labs#';
+/**
+ * The commands of every lab in the collection, in harvest order.
+ *
+ * The answer of a harvested exercise is the commands of the lab it came
+ * from. The rules of the exercise were made out of those commands, so
+ * the commands themselves satisfy every rule - and they hold the words
+ * the exercise asks for, which a rule rebuilt out of a regular
+ * expression does not always do.
+ *
+ * The key is the exercise id, and the value is the list of commands.
+ */
+export function labCommands() {
+  const commands = new Map();
+  for (const [category, settings] of Object.entries(CATEGORIES)) {
+    for (const entry of harvest(category, settings)) {
+      commands.set(entry.id, entry);
+    }
+  }
+  return commands;
+}
 
-for (const [track, exercises] of byTrack.entries()) {
-  const file = new URL('lab-track-' + track + '.json', dataDir);
-  const existing = fs.existsSync(file)
-    ? JSON.parse(fs.readFileSync(file, 'utf8'))
-    : { track, exercises: [] };
+export { harvest, CATEGORIES };
 
-  // The old harvest is dropped so a re-run does not leave a stale
-  // copy of every lab behind.
-  const kept = existing.exercises.filter(e => !String(e.source || '').startsWith(HARVESTED));
-  const ids = new Set(kept.map(e => e.id));
-  const added = exercises.filter(e => !ids.has(e.id));
-  existing.exercises = [...kept, ...added];
-  fs.writeFileSync(file, JSON.stringify(existing, null, 2) + '\n');
-  console.log('wrote ' + added.length + ' exercises to ' + file.pathname.split('/').pop()
-    + ' (' + existing.exercises.length + ' in total)');
+// The file is written only when this script is run on its own. When it
+// is imported, the caller decides what to do with the harvest.
+const runOnItsOwn = process.argv[1]
+  && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));
+
+if (runOnItsOwn) {
+  // A harvested exercise carries this source tag, so a re-run can clear
+  // the old harvest out before the new one is written. The exercises
+  // that were written by hand are never touched.
+  const HARVESTED = 'imon-labs#';
+
+  for (const [track, exercises] of byTrack.entries()) {
+    const file = new URL('lab-track-' + track + '.json', dataDir);
+    const existing = fs.existsSync(file)
+      ? JSON.parse(fs.readFileSync(file, 'utf8'))
+      : { track, exercises: [] };
+
+    // The old harvest is dropped so a re-run does not leave a stale
+    // copy of every lab behind.
+    const kept = existing.exercises.filter(e => !String(e.source || '').startsWith(HARVESTED));
+    const ids = new Set(kept.map(e => e.id));
+    // The commands of the lab are only needed while the answer is
+    // being written, so they are not kept in the file the site reads.
+    const added = exercises.filter(e => !ids.has(e.id)).map(({ labCommands, labBlocks, ...rest }) => rest);
+    existing.exercises = [...kept, ...added];
+    fs.writeFileSync(file, JSON.stringify(existing, null, 2) + '\n');
+    console.log('wrote ' + added.length + ' exercises to ' + file.pathname.split('/').pop()
+      + ' (' + existing.exercises.length + ' in total)');
+  }
 }

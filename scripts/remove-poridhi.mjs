@@ -60,6 +60,12 @@ const PATTERNS = [
   // A package name that carries the name with no separator.
   [/\bporidhiframe\b/g, 'imonframe'],
   [/\bPoridhiFrame\b/g, 'ImonFrame'],
+  // The name with letters stuck to it. There is no word boundary
+  // after the name here, so the catch-all below cannot see it.
+  [/\bporidhian\b/g, 'imon'],
+  [/\bPoridhian\b/g, 'IMON'],
+  [/\bporidhiEng\b/g, 'imonEng'],
+  [/\bPoridhiEng\b/g, 'IMONEng'],
 
   // The name on its own, in any casing.
   [/\bPoridhi\.io\b/g, 'IMON'],
@@ -101,11 +107,27 @@ function walk(dir, out = []) {
   return out;
 }
 
+/**
+ * The files that are allowed to carry the name.
+ *
+ * The script that removes the name carries the name in its own
+ * patterns, and so does the test that looks for it. The harvester and
+ * the repairer read the collection from a folder on the working
+ * machine, so they have to name the folder to find it. The path never
+ * reaches the site.
+ */
+const ALLOWED = [
+  'remove-poridhi.mjs',
+  'scrub-aws-credentials.mjs',
+  'harvest-lab-collection.mjs',
+  'repair-harvested-rules.mjs',
+  path.join('tests', 'site-hygiene.test.mjs'),
+];
+
 const files = walk(rootPath).filter(file => {
   if (file.includes(path.sep + '.git' + path.sep)) return false;
-  // This script carries the name in its own patterns, so it is left
-  // alone. The name is what it is looking for.
-  if (file.endsWith('remove-poridhi.mjs')) return false;
+  // These files carry the name on purpose, so they are left alone.
+  if (ALLOWED.some(suffix => file.endsWith(suffix))) return false;
   // Only the text files can carry the name. The images and the fonts
   // cannot, and reading them as text would be noise.
   return /\.(js|mjs|json|html|css|md|py|sql|txt|yml|yaml|webmanifest)$/i.test(file);

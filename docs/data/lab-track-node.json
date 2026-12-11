@@ -32,7 +32,8 @@
         "sudo\\s+apt\\s+install\\s+npm": "the command that does the task",
         "mkdir\\s+Node-app": "the command that does the task"
       },
-      "title": "Nginx layer load balancing on Node JavaScript"
+      "title": "Nginx layer load balancing on Node JavaScript",
+      "solution": "sudo apt update\nsudo apt install npm\nmkdir Node-app\nterraform init"
     },
     {
       "id": "node-002-nginx-layer-4-load-balancing-on-node-js-",
@@ -65,7 +66,8 @@
         "sudo\\s+apt\\s+install\\s+npm": "the command that does the task",
         "mkdir\\s+Node-app": "the command that does the task"
       },
-      "title": "Nginx layer load balancing on Node JavaScript (Part 2)"
+      "title": "Nginx layer load balancing on Node JavaScript (Part 2)",
+      "solution": "sudo apt update\nsudo apt install npm\nmkdir Node-app\nterraform init"
     },
     {
       "id": "node-003-accepts",
@@ -97,7 +99,8 @@
         "npm\\s+install\\s+accepts": "the command that does the task",
         "var\\s+accepts\\s+=\\s+require\\('accepts'\\)": "the command that does the task"
       },
-      "title": "The accepts package: content negotiation"
+      "title": "The accepts package: content negotiation",
+      "solution": "npm install accepts\nvar accepts = require('accepts')\nvar accepts = require('accepts')\nvar http = require('http')\nfunction app (req, res) {\nvar accept = accepts(req)\nswitch (accept.type(['json', 'html'])) {\ncase 'json':\ncase 'html':\ncurl -I -H'Accept: text/html' http://localhost:3000/"
     },
     {
       "id": "node-004-array-flatten",
@@ -115,8 +118,7 @@
         "array-flatten",
         "--save",
         "flatten",
-        "require",
-        "flatten1"
+        "require"
       ],
       "mustMatch": [
         "npm\\s+install\\s+array-flatten\\s+--save",
@@ -163,7 +165,8 @@
         "var\\s+bodyParser\\s+=\\s+require\\('body-parser'\\)": "the command that does the task",
         "var\\s+express\\s+=\\s+require\\('express'\\)": "the command that does the task"
       },
-      "title": "The body-parser package"
+      "title": "The body-parser package",
+      "solution": "$ npm install body-parser\nvar bodyParser = require('body-parser')\nvar express = require('express')\nvar bodyParser = require('body-parser')\n\nvar app = express()\n\n// parse application/x-www-form-urlencoded\napp.use(bodyParser.urlencoded({ extended: false }))\n\n// parse application/json\napp.use(bodyParser.json())\n\napp.use(function (req, res) {\n  res.setHeader('Content-Type', 'text/plain')\n  res.write('you posted:\\n')\n  res.end(JSON.stringify(req.body, null, 2))\n})\nvar express = require('express')\nvar bodyParser = require('body-parser')\n\nvar app = express()\n\n// create application/json parser\nvar jsonParser = bodyParser.json()\n\n// create application/x-www-form-urlencoded parser\nvar urlencodedParser = bodyParser.urlencoded({ extended: false })\n\n// POST /login gets urlencoded bodies\napp.post('/login', urlencodedParser, function (req, res) {\n  res.send('welcome, ' + req.body.username)\n})\n\n// POST /api/users gets JSON bodies\napp.post('/api/users', jsonParser, function (req, res) {\n  // create user in req.body\n})\nvar express = require('express')\nvar bodyParser = require('body-parser')\n\nvar app = express()\n\n// parse various different custom JSON types as JSON\napp.use(bodyParser.json({ type: 'application/*+json' }))\n\n// parse some custom thing into a Buffer\napp.use(bodyParser.raw({ type: 'application/vnd.custom-type' }))\n\n// parse an HTML body into a string\napp.use(bodyParser.text({ type: 'text/html' }))"
     },
     {
       "id": "node-006-bytes-utility",
@@ -180,7 +183,6 @@
         "install",
         "bytes",
         "require",
-        "bytes1024;",
         "output",
         "1024"
       ],
@@ -229,7 +231,8 @@
         "const\\s+assert\\s+=\\s+require\\('assert'\\);": "the command that does the task",
         "const\\s+callBind\\s+=\\s+require\\('call-bind'\\);": "the command that does the task"
       },
-      "title": "Call bind sup version badge npm version"
+      "title": "Call bind sup version badge npm version",
+      "solution": "npm install --save call-bind\nconst assert = require('assert');\nconst callBind = require('call-bind');"
     },
     {
       "id": "node-008-content-disposition",
@@ -323,7 +326,8 @@
         "var\\s+cookie\\s+=\\s+require\\('cookie'\\);": "the command that does the task",
         "var\\s+cookies\\s+=\\s+cookie\\.parse\\('foo=bar;\\s+equation=E%3Dmc%5E2'\\);": "the command that does the task"
       },
-      "title": "The cookie package"
+      "title": "The cookie package",
+      "solution": "npm install cookie\nvar cookie = require('cookie');\nvar cookies = cookie.parse('foo=bar; equation=E%3Dmc%5E2');"
     },
     {
       "id": "node-011-cookie-signature",
@@ -407,7 +411,6 @@
         "require",
         "define-data-property",
         "assert",
-        "defineDataPropertyobj",
         "value"
       ],
       "mustMatch": [
@@ -422,7 +425,8 @@
         "var\\s+assert\\s+=\\s+require\\('assert'\\);": "the command that does the task",
         "var\\s+obj\\s+=\\s+\\{\\};": "the command that does the task"
       },
-      "title": "Define data property sup version badge n"
+      "title": "Define data property sup version badge n",
+      "solution": "var defineDataProperty = require('define-data-property');\nvar assert = require('assert');\n\nvar obj = {};\ndefineDataProperty(obj, 'key', 'value');\ndefineDataProperty(\n\tobj,\n\t'key2',\n\t'value',\n\ttrue, // nonEnumerable, optional\n\tfalse, // nonWritable, optional\n\ttrue, // nonConfigurable, optional\n\tfalse // loose, optional\n);\n\nassert.deepEqual(\n\tObject.getOwnPropertyDescriptors(obj),\n\t{\n\t\tkey: {\n\t\t\tconfigurable: true,\n\t\t\tenumerable: true,\n\t\t\tvalue: 'value',\n\t\t\twritable: true,\n\t\t},\n\t\tkey2: {\n\t\t\tconfigurable: false,\n\t\t\tenumerable: false,\n\t\t\tvalue: 'value',\n\t\t\twritable: true,\n\t\t},\n\t}\n);"
     },
     {
       "id": "node-014-depd",
@@ -487,7 +491,8 @@
         "var\\s+destroy\\s+=\\s+require\\('destroy'\\)": "the command that does the task",
         "var\\s+fs\\s+=\\s+require\\('fs'\\)": "the command that does the task"
       },
-      "title": "The destroy package"
+      "title": "The destroy package",
+      "solution": "var destroy = require('destroy')\nvar destroy = require('destroy')\n\nvar fs = require('fs')\nvar stream = fs.createReadStream('package.json')\n\n// ... and later\ndestroy(stream)"
     },
     {
       "id": "node-016-ee-first",
@@ -520,7 +525,8 @@
         "var\\s+first\\s+=\\s+require\\('ee-first'\\)": "the command that does the task",
         "var\\s+ee1\\s+=\\s+new\\s+EventEmitter\\(\\)": "the command that does the task"
       },
-      "title": "The ee-first package"
+      "title": "The ee-first package",
+      "solution": "$ npm install ee-first\nvar first = require('ee-first')\nvar ee1 = new EventEmitter()\nvar ee2 = new EventEmitter()\n\nfirst([\n  [ee1, 'close', 'end', 'error'],\n  [ee2, 'error']\n], function (err, ee, event, args) {\n  // listener invoked\n})\nvar thunk = first([\n  [ee1, 'close', 'end', 'error'],\n  [ee2, 'error']\n], function (err, ee, event, args) {\n  // listener invoked\n})\n\n// cancel and clean up\nthunk.cancel()"
     },
     {
       "id": "node-017-encodeurl",
@@ -552,7 +558,8 @@
         "npm\\s+install\\s+encodeurl": "the command that does the task",
         "var\\s+encodeUrl\\s+=\\s+require\\('encodeurl'\\)": "the command that does the task"
       },
-      "title": "The encodeurl package"
+      "title": "The encodeurl package",
+      "solution": "npm install encodeurl\nvar encodeUrl = require('encodeurl')\nvar encodeUrl = require('encodeurl')\nvar escapeHtml = require('escape-html')\nvar url = encodeUrl(req.url)\nvar body = '<p>Location ' + escapeHtml(url) + ' not found</p>'\nres.statusCode = 404\nvar encodeUrl = require('encodeurl')\nvar escapeHtml = require('escape-html')\nvar url = require('url')\nvar href = url.parse(req)\nhref.host = 'localhost'\nhref.protocol = 'https:'\nhref.slashes = true\nvar location = encodeUrl(url.format(href))\nvar body = '<p>Redirecting to new site: ' + escapeHtml(location) + '</p>'\nres.statusCode = 301\nnpm test\nnpm run lint"
     },
     {
       "id": "node-018-es-define-property-sup-version-badge-npm",
@@ -585,7 +592,8 @@
         "const\\s+\\$defineProperty\\s+=\\s+require\\('es-define-property'\\);": "the command that does the task",
         "if\\s+\\(\\$defineProperty\\)\\s+\\{": "the command that does the task"
       },
-      "title": "Es define property sup version badge npm"
+      "title": "Es define property sup version badge npm",
+      "solution": "const assert = require('assert');\n\nconst $defineProperty = require('es-define-property');\n\nif ($defineProperty) {\n    assert.equal($defineProperty, Object.defineProperty);\n} else if (Object.defineProperty) {\n    assert.equal($defineProperty, false, 'this is IE 8');\n} else {\n    assert.equal($defineProperty, false, 'this is an ES3 engine');\n}"
     },
     {
       "id": "node-019-es-errors-sup-version-badge-npm-version-",
@@ -618,7 +626,8 @@
         "const\\s+Base\\s+=\\s+require\\('es-errors'\\);": "the command that does the task",
         "const\\s+Eval\\s+=\\s+require\\('es-errors/eval'\\);": "the command that does the task"
       },
-      "title": "Es errors sup version badge npm version"
+      "title": "Es errors sup version badge npm version",
+      "solution": "const assert = require('assert');\nconst Base = require('es-errors');\nconst Eval = require('es-errors/eval');"
     },
     {
       "id": "node-020-escape-html",
@@ -749,7 +758,8 @@
         "npm\\s+install\\s+finalhandler": "the command that does the task",
         "var\\s+finalhandler\\s+=\\s+require\\('finalhandler'\\)": "the command that does the task"
       },
-      "title": "The finalhandler package"
+      "title": "The finalhandler package",
+      "solution": "npm install finalhandler\nvar finalhandler = require('finalhandler')\nvar finalhandler = require('finalhandler')\nvar http = require('http')\nvar server = http.createServer(function (req, res) {\nvar done = finalhandler(req, res)\nvar finalhandler = require('finalhandler')\nvar fs = require('fs')\nvar http = require('http')\nvar server = http.createServer(function (req, res) {\nvar done = finalhandler(req, res)\nif (err) return done(err)\nvar finalhandler = require('finalhandler')\nvar http = require('http')\nvar serveStatic = require('serve-static')\nvar serve = serveStatic('public')\nvar server = http.createServer(function (req, res) {\nvar done = finalhandler(req, res)\nvar finalhandler = require('finalhandler')\nvar fs = require('fs')\nvar http = require('http')\nvar server = http.createServer(function (req, res) {\nvar done = finalhandler(req, res, { onerror: logerror })\nif (err) return done(err)\nfunction logerror (err) {"
     },
     {
       "id": "node-024-forwarded",
@@ -767,7 +777,6 @@
         "forwarded",
         "require",
         "addresses",
-        "forwardedreq",
         "test"
       ],
       "mustMatch": [
@@ -782,7 +791,8 @@
         "var\\s+forwarded\\s+=\\s+require\\('forwarded'\\)": "the command that does the task",
         "var\\s+addresses\\s+=\\s+forwarded\\(req\\)": "the command that does the task"
       },
-      "title": "The forwarded package"
+      "title": "The forwarded package",
+      "solution": "npm install forwarded\nvar forwarded = require('forwarded')\nvar addresses = forwarded(req)\nnpm test"
     },
     {
       "id": "node-025-fresh",
@@ -815,7 +825,8 @@
         "var\\s+fresh\\s+=\\s+require\\('fresh'\\)": "the command that does the task",
         "var\\s+reqHeaders\\s+=\\s+\\{\\s+'if-none-match':\\s+'\"foo\"'\\s+\\}": "the command that does the task"
       },
-      "title": "The fresh package"
+      "title": "The fresh package",
+      "solution": "npm install fresh\nvar fresh = require('fresh')\nvar reqHeaders = { 'if-none-match': '\"foo\"' }\nvar resHeaders = { 'etag': '\"bar\"' }\nvar reqHeaders = { 'if-none-match': '\"foo\"' }\nvar resHeaders = { 'etag': '\"foo\"' }\nvar fresh = require('fresh')\nvar http = require('http')\nvar server = http.createServer(function (req, res) {\nif (isFresh(req, res)) {\nres.statusCode = 304\nreturn\nres.statusCode = 200\nfunction isFresh (req, res) {\nreturn fresh(req.headers, {"
     },
     {
       "id": "node-026-function-bind-sup-version-badge-npm-vers",
@@ -907,7 +918,8 @@
         "var\\s+assert\\s+=\\s+require\\('assert'\\);": "the command that does the task",
         "if\\s+\\(gOPD\\)\\s+\\{": "the command that does the task"
       },
-      "title": "Gopd sup version badge npm version svg p"
+      "title": "Gopd sup version badge npm version svg p",
+      "solution": "var gOPD = require('gopd');\nvar assert = require('assert');\n\nif (gOPD) {\n\tassert.equal(typeof gOPD, 'function', 'descriptors supported');\n\t// use gOPD like Object.getOwnPropertyDescriptor here\n} else {\n\tassert.ok(!gOPD, 'descriptors not supported');\n}"
     },
     {
       "id": "node-029-has-property-descriptors-sup-version-bad",
@@ -1072,7 +1084,8 @@
         "var\\s+createError\\s+=\\s+require\\('http-errors'\\)": "the command that does the task",
         "var\\s+express\\s+=\\s+require\\('express'\\)": "the command that does the task"
       },
-      "title": "The http-errors package"
+      "title": "The http-errors package",
+      "solution": "$ npm install http-errors\nvar createError = require('http-errors')\nvar express = require('express')\nvar app = express()\n\napp.use(function (req, res, next) {\n  if (!req.user) return next(createError(401, 'Please login to view this page.'))\n  next()\n})\nvar err = createError(404, 'This video does not exist!')\nfs.readFile('foo.txt', function (err, buf) {\n  if (err) {\n    if (err.code === 'ENOENT') {\n      var httpError = createError(404, err, { expose: false })\n    } else {\n      var httpError = createError(500, err)\n    }\n  }\n})\nvar err = new createError.NotFound()"
     },
     {
       "id": "node-034-usage",
@@ -1167,7 +1180,8 @@
         "var\\s+addr\\s+=\\s+ipaddr\\.parse\\(\"2001:db8:1234::1\"\\);": "the command that does the task",
         "var\\s+range\\s+=\\s+ipaddr\\.parse\\(\"2001:db8::\"\\);": "the command that does the task"
       },
-      "title": "Node.js Installation (Part 2)"
+      "title": "Node.js Installation (Part 2)",
+      "solution": "var ipaddr = require('ipaddr.js');\nvar addr = ipaddr.parse(\"2001:db8:1234::1\");\nvar range = ipaddr.parse(\"2001:db8::\");"
     },
     {
       "id": "node-037-media-typer",
@@ -1228,7 +1242,8 @@
         "get\\s+name\\(\\)\\s+\\{": "the command that does the task",
         "return\\s+'jon'": "the command that does the task"
       },
-      "title": "The merge-descriptors package"
+      "title": "The merge-descriptors package",
+      "solution": "var thing = {\n  get name() {\n    return 'jon'\n  }\n}\n\nvar animal = {\n\n}\n\nmerge(animal, thing)\n\nanimal.name === 'jon'"
     },
     {
       "id": "node-039-methods",
@@ -1256,7 +1271,8 @@
         "npm\\s+install\\s+methods": "the command that does the task",
         "var\\s+methods\\s+=\\s+require\\('methods'\\)": "the command that does the task"
       },
-      "title": "Node.js Methods"
+      "title": "Node.js Methods",
+      "solution": "npm install methods\nvar methods = require('methods')"
     },
     {
       "id": "node-040-mime",
@@ -1421,7 +1437,8 @@
         "var\\s+Negotiator\\s+=\\s+require\\('negotiator'\\)": "the command that does the task",
         "availableMediaTypes\\s+=\\s+\\['text/html',\\s+'text/plain',\\s+'application/json'\\]": "the command that does the task"
       },
-      "title": "The negotiator package"
+      "title": "The negotiator package",
+      "solution": "npm install negotiator\nvar Negotiator = require('negotiator')\navailableMediaTypes = ['text/html', 'text/plain', 'application/json']"
     },
     {
       "id": "node-045-on-finished",
@@ -1439,7 +1456,6 @@
         "on-finished",
         "onFinished",
         "require",
-        "onFinishedres",
         "function"
       ],
       "mustMatch": [
@@ -1487,7 +1503,8 @@
         "var\\s+parseurl\\s+=\\s+require\\('parseurl'\\)": "the command that does the task",
         "npm\\s+run-script\\s+bench": "the command that does the task"
       },
-      "title": "The parseurl package"
+      "title": "The parseurl package",
+      "solution": "npm install parseurl\nvar parseurl = require('parseurl')\nnpm run-script bench\nfasturl            x 2,207,842 ops/sec ±3.76% (184 runs sampled)\nnativeurl - legacy x   507,180 ops/sec ±0.82% (191 runs sampled)\nnativeurl - whatwg x   290,044 ops/sec ±1.96% (189 runs sampled)\nparseurl           x   488,907 ops/sec ±2.13% (192 runs sampled)\nfasturl            x 3,812,564 ops/sec ±3.15% (188 runs sampled)\nnativeurl - legacy x 2,651,631 ops/sec ±1.68% (189 runs sampled)\nnativeurl - whatwg x   161,837 ops/sec ±2.26% (189 runs sampled)\nparseurl           x 4,166,338 ops/sec ±2.23% (184 runs sampled)\nfasturl            x  3,821,651 ops/sec ±2.42% (185 runs sampled)\nnativeurl - legacy x  2,651,162 ops/sec ±1.90% (187 runs sampled)\nnativeurl - whatwg x    175,166 ops/sec ±1.44% (188 runs sampled)\nparseurl           x 14,912,606 ops/sec ±3.59% (183 runs sampled)\nfasturl            x 12,421,765 ops/sec ±2.04% (191 runs sampled)\nnativeurl - legacy x  7,546,036 ops/sec ±1.41% (188 runs sampled)\nnativeurl - whatwg x    198,843 ops/sec ±1.83% (189 runs sampled)\nparseurl           x 24,244,006 ops/sec ±0.51% (194 runs sampled)\nfasturl            x 17,159,456 ops/sec ±3.25% (188 runs sampled)\nnativeurl - legacy x 11,635,097 ops/sec ±3.79% (184 runs sampled)\nnativeurl - whatwg x    240,693 ops/sec ±0.83% (189 runs sampled)\nparseurl           x 42,279,067 ops/sec ±0.55% (190 runs sampled)"
     },
     {
       "id": "node-047-path-to-regexp",
@@ -1538,7 +1555,6 @@
         "proxy-addr",
         "proxyaddr",
         "require",
-        "proxyaddrreq",
         "function"
       ],
       "mustMatch": [
@@ -1586,7 +1602,8 @@
         "var\\s+assert\\s+=\\s+require\\('assert'\\);": "the command that does the task",
         "var\\s+obj\\s+=\\s+qs\\.parse\\('a=c'\\);": "the command that does the task"
       },
-      "title": "Qs sup version badge npm version svg pac"
+      "title": "Qs sup version badge npm version svg pac",
+      "solution": "var qs = require('qs');\nvar assert = require('assert');\n\nvar obj = qs.parse('a=c');\nassert.deepEqual(obj, { a: 'c' });\n\nvar str = qs.stringify(obj);\nassert.equal(str, 'a=c');\nqs.parse(string, [options]);\nassert.deepEqual(qs.parse('foo[bar]=baz'), {\n    foo: {\n        bar: 'baz'\n    }\n});\nvar nullObject = qs.parse('a[hasOwnProperty]=b', { plainObjects: true });\nassert.deepEqual(nullObject, { a: { hasOwnProperty: 'b' } });\nvar protoObject = qs.parse('a[hasOwnProperty]=b', { allowPrototypes: true });\nassert.deepEqual(protoObject, { a: { hasOwnProperty: 'b' } });\nassert.deepEqual(qs.parse('a%5Bb%5D=c'), {\n    a: { b: 'c' }\n});\nassert.deepEqual(qs.parse('foo[bar][baz]=foobarbaz'), {\n    foo: {\n        bar: {\n            baz: 'foobarbaz'\n        }\n    }\n});\nvar expected = {\n    a: {\n        b: {\n            c: {\n                d: {\n                    e: {\n                        f: {\n                            '[g][h][i]': 'j'\n                        }\n                    }\n                }\n            }\n        }\n    }\n};\nvar string = 'a[b][c][d][e][f][g][h][i]=j';\nassert.deepEqual(qs.parse(string), expected);\nvar deep = qs.parse('a[b][c][d][e][f][g][h][i]=j', { depth: 1 });\nassert.deepEqual(deep, { a: { b: { '[c][d][e][f][g][h][i]': 'j' } } });\nvar limited = qs.parse('a=b&c=d', { parameterLimit: 1 });\nassert.deepEqual(limited, { a: 'b' });\nvar prefixed = qs.parse('?a=b&c=d', { ignoreQueryPrefix: true });\nassert.deepEqual(prefixed, { a: 'b', c: 'd' });\nvar delimited = qs.parse('a=b;c=d', { delimiter: ';' });\nassert.deepEqual(delimited, { a: 'b', c: 'd' });\nvar regexed = qs.parse('a=b;c=d,e=f', { delimiter: /[;,]/ });\nassert.deepEqual(regexed, { a: 'b', c: 'd', e: 'f' });\nvar withDots = qs.parse('a.b=c', { allowDots: true });\nassert.deepEqual(withDots, { a: { b: 'c' } });\nvar oldCharset = qs.parse('a=%A7', { charset: 'iso-8859-1' });\nassert.deepEqual(oldCharset, { a: '§' });\nvar detectedAsUtf8 = qs.parse('utf8=%E2%9C%93&a=%C3%B8', {\n    charset: 'iso-8859-1',\n    charsetSentinel: true\n});\nassert.deepEqual(detectedAsUtf8, { a: 'ø' });\n\n// Browsers encode the checkmark as &#10003; when submitting as iso-8859-1:\nvar detectedAsIso8859_1 = qs.parse('utf8=%26%2310003%3B&a=%F8', {\n    charset: 'utf-8',\n    charsetSentinel: true\n});\nassert.deepEqual(detectedAsIso8859_1, { a: 'ø' });\nvar detectedAsIso8859_1 = qs.parse('a=%26%239786%3B', {\n    charset: 'iso-8859-1',\n    interpretNumericEntities: true\n});\nassert.deepEqual(detectedAsIso8859_1, { a: '☺' });\nvar withArray = qs.parse('a[]=b&a[]=c');\nassert.deepEqual(withArray, { a: ['b', 'c'] });\nvar withIndexes = qs.parse('a[1]=c&a[0]=b');\nassert.deepEqual(withIndexes, { a: ['b', 'c'] });\nvar noSparse = qs.parse('a[1]=b&a[15]=c');\nassert.deepEqual(noSparse, { a: ['b', 'c'] });\nvar sparseArray = qs.parse('a[1]=2&a[3]=5', { allowSparse: true });\nassert.deepEqual(sparseArray, { a: [, '2', , '5'] });\nvar withEmptyString = qs.parse('a[]=&a[]=b');\nassert.deepEqual(withEmptyString, { a: ['', 'b'] });\n\nvar withIndexedEmptyString = qs.parse('a[0]=b&a[1]=&a[2]=c');\nassert.deepEqual(withIndexedEmptyString, { a: ['b', '', 'c'] });\nvar withMaxIndex = qs.parse('a[100]=b');\nassert.deepEqual(withMaxIndex, { a: { '100': 'b' } });\nvar withArrayLimit = qs.parse('a[1]=b', { arrayLimit: 0 });\nassert.deepEqual(withArrayLimit, { a: { '1': 'b' } });\nvar noParsingArrays = qs.parse('a[]=b', { parseArrays: false });\nassert.deepEqual(noParsingArrays, { a: { '0': 'b' } });\nvar mixedNotation = qs.parse('a[0]=b&a[b]=c');\nassert.deepEqual(mixedNotation, { a: { '0': 'b', b: 'c' } });\nvar arraysOfObjects = qs.parse('a[][b]=c');\nassert.deepEqual(arraysOfObjects, { a: [{ b: 'c' }] });\nvar arraysOfObjects = qs.parse('a=b,c', { comma: true })\nassert.deepEqual(arraysOfObjects, { a: ['b', 'c'] })\nvar primitiveValues = qs.parse('a=15&b=true&c=null');\nassert.deepEqual(primitiveValues, { a: '15', b: 'true', c: 'null' });\nqs.stringify(object, [options]);\nassert.equal(qs.stringify({ a: 'b' }), 'a=b');\nassert.equal(qs.stringify({ a: { b: 'c' } }), 'a%5Bb%5D=c');\nvar unencoded = qs.stringify({ a: { b: 'c' } }, { encode: false });\nassert.equal(unencoded, 'a[b]=c');\nvar encodedValues = qs.stringify(\n    { a: 'b', c: ['d', 'e=f'], f: [['g'], ['h']] },\n    { encodeValuesOnly: true }\n);\nassert.equal(encodedValues,'a=b&c[0]=d&c[1]=e%3Df&f[0][0]=g&f[1][0]=h');\nvar encoded = qs.stringify({ a: { b: 'c' } }, { encoder: function (str) {\n    // Passed in values `a`, `b`, `c`\n    return // Return encoded string\n}})\nvar decoded = qs.parse('x=z', { decoder: function (str) {\n    // Passed in values `x`, `z`\n    return // Return decoded string\n}})\nvar encoded = qs.stringify({ a: { b: 'c' } }, { encoder: function (str, defaultEncoder, charset, type) {\n    if (type === 'key') {\n        return // Encoded key\n    } else if (type === 'value') {\n        return // Encoded value\n    }\n}})\nvar decoded = qs.parse('x=z', { decoder: function (str, defaultDecoder, charset, type) {\n    if (type === 'key') {\n        return // Decoded key\n    } else if (type === 'value') {\n        return // Decoded value\n    }\n}})\nqs.stringify({ a: ['b', 'c', 'd'] });\n// 'a[0]=b&a[1]=c&a[2]=d'\nqs.stringify({ a: ['b', 'c', 'd'] }, { indices: false });\n// 'a=b&a=c&a=d'\nqs.stringify({ a: ['b', 'c'] }, { arrayFormat: 'indices' })\n// 'a[0]=b&a[1]=c'\nqs.stringify({ a: ['b', 'c'] }, { arrayFormat: 'brackets' })\n// 'a[]=b&a[]=c'\nqs.stringify({ a: ['b', 'c'] }, { arrayFormat: 'repeat' })\n// 'a=b&a=c'\nqs.stringify({ a: ['b', 'c'] }, { arrayFormat: 'comma' })\n// 'a=b,c'\nqs.stringify({ a: { b: { c: 'd', e: 'f' } } });\n// 'a[b][c]=d&a[b][e]=f'\nqs.stringify({ a: { b: { c: 'd', e: 'f' } } }, { allowDots: true });\n// 'a.b.c=d&a.b.e=f'\nassert.equal(qs.stringify({ a: '' }), 'a=');\nassert.equal(qs.stringify({ a: [] }), '');\nassert.equal(qs.stringify({ a: {} }), '');\nassert.equal(qs.stringify({ a: [{}] }), '');\nassert.equal(qs.stringify({ a: { b: []} }), '');\nassert.equal(qs.stringify({ a: { b: {}} }), '');\nassert.equal(qs.stringify({ a: null, b: undefined }), 'a=');\nassert.equal(qs.stringify({ a: 'b', c: 'd' }, { addQueryPrefix: true }), '?a=b&c=d');\nassert.equal(qs.stringify({ a: 'b', c: 'd' }, { delimiter: ';' }), 'a=b;c=d');\nvar date = new Date(7);\nassert.equal(qs.stringify({ a: date }), 'a=1970-01-01T00:00:00.007Z'.replace(/:/g, '%3A'));\nassert.equal(\n    qs.stringify({ a: date }, { serializeDate: function (d) { return d.getTime(); } }),\n    'a=7'\n);\nfunction alphabeticalSort(a, b) {\n    return a.localeCompare(b);\n}\nassert.equal(qs.stringify({ a: 'c', z: 'y', b : 'f' }, { sort: alphabeticalSort }), 'a=c&b=f&z=y');\nfunction filterFunc(prefix, value) {\n    if (prefix == 'b') {\n        // Return an `undefined` value to omit a property.\n        return;\n    }\n    if (prefix == 'e[f]') {\n        return value.getTime();\n    }\n    if (prefix == 'e[g][0]') {\n        return value * 2;\n    }\n    return value;\n}\nqs.stringify({ a: 'b', c: 'd', e: { f: new Date(123), g: [2] } }, { filter: filterFunc });\n// 'a=b&c=d&e[f]=123&e[g][0]=4'\nqs.stringify({ a: 'b', c: 'd', e: 'f' }, { filter: ['a', 'e'] });\n// 'a=b&e=f'\nqs.stringify({ a: ['b', 'c', 'd'], e: 'f' }, { filter: ['a', 0, 2] });\n// 'a[0]=b&a[2]=d'\nvar withNull = qs.stringify({ a: null, b: '' });\nassert.equal(withNull, 'a=&b=');\nvar equalsInsensitive = qs.parse('a&b=');\nassert.deepEqual(equalsInsensitive, { a: '', b: '' });\nvar strictNull = qs.stringify({ a: null, b: '' }, { strictNullHandling: true });\nassert.equal(strictNull, 'a&b=');\nvar parsedStrictNull = qs.parse('a&b=', { strictNullHandling: true });\nassert.deepEqual(parsedStrictNull, { a: null, b: '' });\nvar nullsSkipped = qs.stringify({ a: 'b', c: null}, { skipNulls: true });\nassert.equal(nullsSkipped, 'a=b');\nvar iso = qs.stringify({ æ: 'æ' }, { charset: 'iso-8859-1' });\nassert.equal(iso, '%E6=%E6');\nvar numeric = qs.stringify({ a: '☺' }, { charset: 'iso-8859-1' });\nassert.equal(numeric, 'a=%26%239786%3B');\nvar sentinel = qs.stringify({ a: '☺' }, { charsetSentinel: true });\nassert.equal(sentinel, 'utf8=%E2%9C%93&a=%E2%98%BA');\n\nvar isoSentinel = qs.stringify({ a: 'æ' }, { charsetSentinel: true, charset: 'iso-8859-1' });\nassert.equal(isoSentinel, 'utf8=%26%2310003%3B&a=%E6');\nvar encoder = require('qs-iconv/encoder')('shift_jis');\nvar shiftJISEncoded = qs.stringify({ a: 'こんにちは！' }, { encoder: encoder });\nassert.equal(shiftJISEncoded, 'a=%82%B1%82%F1%82%C9%82%BF%82%CD%81I');\nvar decoder = require('qs-iconv/decoder')('shift_jis');\nvar obj = qs.parse('a=%82%B1%82%F1%82%C9%82%BF%82%CD%81I', { decoder: decoder });\nassert.deepEqual(obj, { a: 'こんにちは！' });\nassert.equal(qs.stringify({ a: 'b c' }), 'a=b%20c');\nassert.equal(qs.stringify({ a: 'b c' }, { format : 'RFC3986' }), 'a=b%20c');\nassert.equal(qs.stringify({ a: 'b c' }, { format : 'RFC1738' }), 'a=b+c');"
     },
     {
       "id": "node-050-range-parser",
@@ -1652,7 +1669,8 @@
         "npm\\s+install\\s+@types/node": "the command that does the task",
         "var\\s+getRawBody\\s+=\\s+require\\('raw-body'\\)": "the command that does the task"
       },
-      "title": "The raw-body package"
+      "title": "The raw-body package",
+      "solution": "npm install raw-body\nnpm install @types/node\nvar getRawBody = require('raw-body')\nvar contentType = require('content-type')\nvar express = require('express')\nvar getRawBody = require('raw-body')\nvar app = express()\nif (err) return next(err)\nreq.text = string\nvar contentType = require('content-type')\nvar getRawBody = require('raw-body')\nvar koa = require('koa')\nvar app = koa()\nthis.text = yield getRawBody(this.req, {\nyield next\nvar getRawBody = require('raw-body')\nvar http = require('http')\nvar server = http.createServer(function (req, res) {\nres.statusCode = 200\nres.statusCode = 500\nimport * as getRawBody from 'raw-body';\nimport * as http from 'http';\nconst server = http.createServer((req, res) => {\nres.statusCode = 200;\nres.statusCode = err.statusCode;"
     },
     {
       "id": "node-052-safer-node-js-buffer-api",
@@ -1850,7 +1868,8 @@
         "var\\s+serveStatic\\s+=\\s+require\\('serve-static'\\)": "the command that does the task",
         "var\\s+finalhandler\\s+=\\s+require\\('finalhandler'\\)": "the command that does the task"
       },
-      "title": "The serve-static package"
+      "title": "The serve-static package",
+      "solution": "npm install serve-static\nvar serveStatic = require('serve-static')\nvar finalhandler = require('finalhandler')\nvar http = require('http')\nvar serveStatic = require('serve-static')\nvar serve = serveStatic('public/ftp', { index: ['index.html', 'index.htm'] })\nvar server = http.createServer(function onRequest (req, res) {\nvar contentDisposition = require('content-disposition')\nvar finalhandler = require('finalhandler')\nvar http = require('http')\nvar serveStatic = require('serve-static')\nvar serve = serveStatic('public/ftp', {\nfunction setHeaders (res, path) {\nvar server = http.createServer(function onRequest (req, res) {\nvar express = require('express')\nvar serveStatic = require('serve-static')\nvar app = express()\nvar express = require('express')\nvar path = require('path')\nvar serveStatic = require('serve-static')\nvar app = express()\nvar express = require('express')\nvar path = require('path')\nvar serveStatic = require('serve-static')\nvar app = express()\nfunction setCustomCacheControl (res, path) {\nif (serveStatic.mime.lookup(path) === 'text/html') {"
     },
     {
       "id": "node-058-set-function-length-sup-version-badge-np",
@@ -1883,7 +1902,8 @@
         "var\\s+assert\\s+=\\s+require\\('assert'\\);": "the command that does the task",
         "function\\s+zero\\(\\)\\s+\\{\\}": "the command that does the task"
       },
-      "title": "Set function length sup version badge np"
+      "title": "Set function length sup version badge np",
+      "solution": "var setFunctionLength = require('set-function-length');\nvar assert = require('assert');\nfunction zero() {}"
     },
     {
       "id": "node-059-polyfill-for-object-setprototypeof",
@@ -1901,8 +1921,7 @@
         "--save",
         "setprototypeof",
         "setPrototypeOf",
-        "require",
-        "setPrototypeOfobj"
+        "require"
       ],
       "mustMatch": [
         "npm\\s+install\\s+--save\\s+setprototypeof",
@@ -1916,7 +1935,8 @@
         "var\\s+setPrototypeOf\\s+=\\s+require\\('setprototypeof'\\)": "the command that does the task",
         "var\\s+obj\\s+=\\s+\\{\\}": "the command that does the task"
       },
-      "title": "A polyfill for Object.setPrototypeOf"
+      "title": "A polyfill for Object.setPrototypeOf",
+      "solution": "npm install --save setprototypeof\nvar setPrototypeOf = require('setprototypeof')\nvar obj = {}"
     },
     {
       "id": "node-060-statuses",
@@ -1934,7 +1954,6 @@
         "statuses",
         "status",
         "require",
-        "status403",
         "Forbidden"
       ],
       "mustMatch": [
@@ -2015,7 +2034,8 @@
         "var\\s+http\\s+=\\s+require\\('http'\\)": "the command that does the task",
         "var\\s+typeis\\s+=\\s+require\\('type-is'\\)": "the command that does the task"
       },
-      "title": "The type-is package"
+      "title": "The type-is package",
+      "solution": "$ npm install type-is\nvar http = require('http')\nvar typeis = require('type-is')\n\nhttp.createServer(function (req, res) {\n  var istext = typeis(req, ['text/*'])\n  res.end('you ' + (istext ? 'sent' : 'did not send') + ' me text')\n})\n// req.headers.content-type = 'application/json'\n\ntypeis(req, ['json']) // => 'json'\ntypeis(req, ['html', 'json']) // => 'json'\ntypeis(req, ['application/*']) // => 'application/json'\ntypeis(req, ['application/json']) // => 'application/json'\n\ntypeis(req, ['html']) // => false\nif (typeis.hasBody(req)) {\n  // read the body, since there is one\n\n  req.on('data', function (chunk) {\n    // ...\n  })\n}\nvar mediaType = 'application/json'\n\ntypeis.is(mediaType, ['json']) // => 'json'\ntypeis.is(mediaType, ['html', 'json']) // => 'json'\ntypeis.is(mediaType, ['application/*']) // => 'application/json'\ntypeis.is(mediaType, ['application/json']) // => 'application/json'\n\ntypeis.is(mediaType, ['html']) // => false\nvar express = require('express')\nvar typeis = require('type-is')\n\nvar app = express()\n\napp.use(function bodyParser (req, res, next) {\n  if (!typeis.hasBody(req)) {\n    return next()\n  }\n\n  switch (typeis(req, ['urlencoded', 'json', 'multipart'])) {\n    case 'urlencoded':\n      // parse urlencoded body\n      throw new Error('implement urlencoded body parsing')\n    case 'json':\n      // parse json body\n      throw new Error('implement json body parsing')\n    case 'multipart':\n      // parse multipart body\n      throw new Error('implement multipart body parsing')\n    default:\n      // 415 error code\n      res.statusCode = 415\n      res.end()\n      break\n  }\n})"
     },
     {
       "id": "node-063-unpipe",
@@ -2043,7 +2063,8 @@
         "npm\\s+install\\s+unpipe": "the command that does the task",
         "var\\s+unpipe\\s+=\\s+require\\('unpipe'\\)": "the command that does the task"
       },
-      "title": "The unpipe package"
+      "title": "The unpipe package",
+      "solution": "npm install unpipe\nvar unpipe = require('unpipe')"
     },
     {
       "id": "node-064-utils-merge",
@@ -2059,7 +2080,7 @@
       "mustContain": [
         "install",
         "utils-merge",
-        "mergea"
+        "merge"
       ],
       "mustMatch": [
         "npm\\s+install\\s+utils-merge",
@@ -2139,7 +2160,8 @@
         "sudo\\s+apt\\s+update": "the command that does the task",
         "sudo\\s+apt\\s+install\\s+npm": "the command that does the task"
       },
-      "title": "Nginx layer load balancing on Node.js m"
+      "title": "Nginx layer load balancing on Node.js m",
+      "solution": "docker run --name my_mysql -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=my_db -e MYSQL_USER=my_user -e MYSQL_PASSWORD=my_password -p 3306:3306 -v mysql_data:/var/lib/mysql -d mysql:latest\nsudo apt update\nsudo apt install npm"
     },
     {
       "id": "node-067-accepts",
@@ -2171,7 +2193,8 @@
         "npm\\s+install\\s+accepts": "the command that does the task",
         "var\\s+accepts\\s+=\\s+require\\('accepts'\\)": "the command that does the task"
       },
-      "title": "Node.js Accepts"
+      "title": "Node.js Accepts",
+      "solution": "npm install accepts\nvar accepts = require('accepts')\nvar accepts = require('accepts')\nvar http = require('http')\nfunction app (req, res) {\nvar accept = accepts(req)\nswitch (accept.type(['json', 'html'])) {\ncase 'json':\ncase 'html':\ncurl -I -H'Accept: text/html' http://localhost:3000/"
     },
     {
       "id": "node-068-array-flatten",
@@ -2189,8 +2212,7 @@
         "array-flatten",
         "--save",
         "flatten",
-        "require",
-        "flatten1"
+        "require"
       ],
       "mustMatch": [
         "npm\\s+install\\s+array-flatten\\s+--save",
@@ -2237,7 +2259,8 @@
         "var\\s+bodyParser\\s+=\\s+require\\('body-parser'\\)": "the command that does the task",
         "var\\s+express\\s+=\\s+require\\('express'\\)": "the command that does the task"
       },
-      "title": "Body parser"
+      "title": "Body parser",
+      "solution": "$ npm install body-parser\nvar bodyParser = require('body-parser')\nvar express = require('express')\nvar bodyParser = require('body-parser')\n\nvar app = express()\n\n// parse application/x-www-form-urlencoded\napp.use(bodyParser.urlencoded({ extended: false }))\n\n// parse application/json\napp.use(bodyParser.json())\n\napp.use(function (req, res) {\n  res.setHeader('Content-Type', 'text/plain')\n  res.write('you posted:\\n')\n  res.end(JSON.stringify(req.body, null, 2))\n})\nvar express = require('express')\nvar bodyParser = require('body-parser')\n\nvar app = express()\n\n// create application/json parser\nvar jsonParser = bodyParser.json()\n\n// create application/x-www-form-urlencoded parser\nvar urlencodedParser = bodyParser.urlencoded({ extended: false })\n\n// POST /login gets urlencoded bodies\napp.post('/login', urlencodedParser, function (req, res) {\n  res.send('welcome, ' + req.body.username)\n})\n\n// POST /api/users gets JSON bodies\napp.post('/api/users', jsonParser, function (req, res) {\n  // create user in req.body\n})\nvar express = require('express')\nvar bodyParser = require('body-parser')\n\nvar app = express()\n\n// parse various different custom JSON types as JSON\napp.use(bodyParser.json({ type: 'application/*+json' }))\n\n// parse some custom thing into a Buffer\napp.use(bodyParser.raw({ type: 'application/vnd.custom-type' }))\n\n// parse an HTML body into a string\napp.use(bodyParser.text({ type: 'text/html' }))"
     },
     {
       "id": "node-070-bytes-utility",
@@ -2254,7 +2277,6 @@
         "install",
         "bytes",
         "require",
-        "bytes1024;",
         "output",
         "1024"
       ],
@@ -2303,7 +2325,8 @@
         "const\\s+assert\\s+=\\s+require\\('assert'\\);": "the command that does the task",
         "const\\s+callBind\\s+=\\s+require\\('call-bind'\\);": "the command that does the task"
       },
-      "title": "Call bind sup version badge npm version (Part 2)"
+      "title": "Call bind sup version badge npm version (Part 2)",
+      "solution": "npm install --save call-bind\nconst assert = require('assert');\nconst callBind = require('call-bind');"
     },
     {
       "id": "node-072-content-disposition",
@@ -2397,7 +2420,8 @@
         "var\\s+cookie\\s+=\\s+require\\('cookie'\\);": "the command that does the task",
         "var\\s+cookies\\s+=\\s+cookie\\.parse\\('foo=bar;\\s+equation=E%3Dmc%5E2'\\);": "the command that does the task"
       },
-      "title": "Node.js Cookie"
+      "title": "Node.js Cookie",
+      "solution": "npm install cookie\nvar cookie = require('cookie');\nvar cookies = cookie.parse('foo=bar; equation=E%3Dmc%5E2');"
     },
     {
       "id": "node-075-cookie-signature",
@@ -2481,7 +2505,6 @@
         "require",
         "define-data-property",
         "assert",
-        "defineDataPropertyobj",
         "value"
       ],
       "mustMatch": [
@@ -2496,7 +2519,8 @@
         "var\\s+assert\\s+=\\s+require\\('assert'\\);": "the command that does the task",
         "var\\s+obj\\s+=\\s+\\{\\};": "the command that does the task"
       },
-      "title": "Define data property sup version badge n (Part 2)"
+      "title": "Define data property sup version badge n (Part 2)",
+      "solution": "var defineDataProperty = require('define-data-property');\nvar assert = require('assert');\n\nvar obj = {};\ndefineDataProperty(obj, 'key', 'value');\ndefineDataProperty(\n\tobj,\n\t'key2',\n\t'value',\n\ttrue, // nonEnumerable, optional\n\tfalse, // nonWritable, optional\n\ttrue, // nonConfigurable, optional\n\tfalse // loose, optional\n);\n\nassert.deepEqual(\n\tObject.getOwnPropertyDescriptors(obj),\n\t{\n\t\tkey: {\n\t\t\tconfigurable: true,\n\t\t\tenumerable: true,\n\t\t\tvalue: 'value',\n\t\t\twritable: true,\n\t\t},\n\t\tkey2: {\n\t\t\tconfigurable: false,\n\t\t\tenumerable: false,\n\t\t\tvalue: 'value',\n\t\t\twritable: true,\n\t\t},\n\t}\n);"
     },
     {
       "id": "node-078-quick-start",
@@ -2514,8 +2538,7 @@
         "denque",
         "const",
         "Denque",
-        "require",
-        "Denque1"
+        "require"
       ],
       "mustMatch": [
         "npm\\s+install\\s+denque",
@@ -2529,7 +2552,8 @@
         "const\\s+Denque\\s+=\\s+require\\(\"denque\"\\);": "the command that does the task",
         "const\\s+denque\\s+=\\s+new\\s+Denque\\(\\[1,2,3,4\\]\\);": "the command that does the task"
       },
-      "title": "Quick start"
+      "title": "Quick start",
+      "solution": "npm install denque\nconst Denque = require(\"denque\");\nconst denque = new Denque([1,2,3,4]);"
     },
     {
       "id": "node-079-depd",
@@ -2594,7 +2618,8 @@
         "var\\s+destroy\\s+=\\s+require\\('destroy'\\)": "the command that does the task",
         "var\\s+fs\\s+=\\s+require\\('fs'\\)": "the command that does the task"
       },
-      "title": "Node.js Destroy"
+      "title": "Node.js Destroy",
+      "solution": "var destroy = require('destroy')\nvar destroy = require('destroy')\n\nvar fs = require('fs')\nvar stream = fs.createReadStream('package.json')\n\n// ... and later\ndestroy(stream)"
     },
     {
       "id": "node-081-ee-first",
@@ -2627,7 +2652,8 @@
         "var\\s+first\\s+=\\s+require\\('ee-first'\\)": "the command that does the task",
         "var\\s+ee1\\s+=\\s+new\\s+EventEmitter\\(\\)": "the command that does the task"
       },
-      "title": "Ee first"
+      "title": "Ee first",
+      "solution": "$ npm install ee-first\nvar first = require('ee-first')\nvar ee1 = new EventEmitter()\nvar ee2 = new EventEmitter()\n\nfirst([\n  [ee1, 'close', 'end', 'error'],\n  [ee2, 'error']\n], function (err, ee, event, args) {\n  // listener invoked\n})\nvar thunk = first([\n  [ee1, 'close', 'end', 'error'],\n  [ee2, 'error']\n], function (err, ee, event, args) {\n  // listener invoked\n})\n\n// cancel and clean up\nthunk.cancel()"
     },
     {
       "id": "node-082-encodeurl",
@@ -2659,7 +2685,8 @@
         "npm\\s+install\\s+encodeurl": "the command that does the task",
         "var\\s+encodeUrl\\s+=\\s+require\\('encodeurl'\\)": "the command that does the task"
       },
-      "title": "Node.js Encodeurl"
+      "title": "Node.js Encodeurl",
+      "solution": "npm install encodeurl\nvar encodeUrl = require('encodeurl')\nvar encodeUrl = require('encodeurl')\nvar escapeHtml = require('escape-html')\nvar url = encodeUrl(req.url)\nvar body = '<p>Location ' + escapeHtml(url) + ' not found</p>'\nres.statusCode = 404\nvar encodeUrl = require('encodeurl')\nvar escapeHtml = require('escape-html')\nvar url = require('url')\nvar href = url.parse(req)\nhref.host = 'localhost'\nhref.protocol = 'https:'\nhref.slashes = true\nvar location = encodeUrl(url.format(href))\nvar body = '<p>Redirecting to new site: ' + escapeHtml(location) + '</p>'\nres.statusCode = 301\nnpm test\nnpm run lint"
     },
     {
       "id": "node-083-es-define-property-sup-version-badge-npm",
@@ -2692,7 +2719,8 @@
         "const\\s+\\$defineProperty\\s+=\\s+require\\('es-define-property'\\);": "the command that does the task",
         "if\\s+\\(\\$defineProperty\\)\\s+\\{": "the command that does the task"
       },
-      "title": "Es define property sup version badge npm (Part 2)"
+      "title": "Es define property sup version badge npm (Part 2)",
+      "solution": "const assert = require('assert');\n\nconst $defineProperty = require('es-define-property');\n\nif ($defineProperty) {\n    assert.equal($defineProperty, Object.defineProperty);\n} else if (Object.defineProperty) {\n    assert.equal($defineProperty, false, 'this is IE 8');\n} else {\n    assert.equal($defineProperty, false, 'this is an ES3 engine');\n}"
     },
     {
       "id": "node-084-es-errors-sup-version-badge-npm-version-",
@@ -2725,7 +2753,8 @@
         "const\\s+Base\\s+=\\s+require\\('es-errors'\\);": "the command that does the task",
         "const\\s+Eval\\s+=\\s+require\\('es-errors/eval'\\);": "the command that does the task"
       },
-      "title": "Es errors sup version badge npm version (Part 2)"
+      "title": "Es errors sup version badge npm version (Part 2)",
+      "solution": "const assert = require('assert');\nconst Base = require('es-errors');\nconst Eval = require('es-errors/eval');"
     },
     {
       "id": "node-085-escape-html",
@@ -2856,7 +2885,8 @@
         "npm\\s+install\\s+finalhandler": "the command that does the task",
         "var\\s+finalhandler\\s+=\\s+require\\('finalhandler'\\)": "the command that does the task"
       },
-      "title": "Node.js Finalhandler"
+      "title": "Node.js Finalhandler",
+      "solution": "npm install finalhandler\nvar finalhandler = require('finalhandler')\nvar finalhandler = require('finalhandler')\nvar http = require('http')\nvar server = http.createServer(function (req, res) {\nvar done = finalhandler(req, res)\nvar finalhandler = require('finalhandler')\nvar fs = require('fs')\nvar http = require('http')\nvar server = http.createServer(function (req, res) {\nvar done = finalhandler(req, res)\nif (err) return done(err)\nvar finalhandler = require('finalhandler')\nvar http = require('http')\nvar serveStatic = require('serve-static')\nvar serve = serveStatic('public')\nvar server = http.createServer(function (req, res) {\nvar done = finalhandler(req, res)\nvar finalhandler = require('finalhandler')\nvar fs = require('fs')\nvar http = require('http')\nvar server = http.createServer(function (req, res) {\nvar done = finalhandler(req, res, { onerror: logerror })\nif (err) return done(err)\nfunction logerror (err) {"
     },
     {
       "id": "node-089-forwarded",
@@ -2874,7 +2904,6 @@
         "forwarded",
         "require",
         "addresses",
-        "forwardedreq",
         "test"
       ],
       "mustMatch": [
@@ -2889,7 +2918,8 @@
         "var\\s+forwarded\\s+=\\s+require\\('forwarded'\\)": "the command that does the task",
         "var\\s+addresses\\s+=\\s+forwarded\\(req\\)": "the command that does the task"
       },
-      "title": "Node.js Forwarded"
+      "title": "Node.js Forwarded",
+      "solution": "npm install forwarded\nvar forwarded = require('forwarded')\nvar addresses = forwarded(req)\nnpm test"
     },
     {
       "id": "node-090-fresh",
@@ -2922,7 +2952,8 @@
         "var\\s+fresh\\s+=\\s+require\\('fresh'\\)": "the command that does the task",
         "var\\s+reqHeaders\\s+=\\s+\\{\\s+'if-none-match':\\s+'\"foo\"'\\s+\\}": "the command that does the task"
       },
-      "title": "Node.js Fresh"
+      "title": "Node.js Fresh",
+      "solution": "npm install fresh\nvar fresh = require('fresh')\nvar reqHeaders = { 'if-none-match': '\"foo\"' }\nvar resHeaders = { 'etag': '\"bar\"' }\nvar reqHeaders = { 'if-none-match': '\"foo\"' }\nvar resHeaders = { 'etag': '\"foo\"' }\nvar fresh = require('fresh')\nvar http = require('http')\nvar server = http.createServer(function (req, res) {\nif (isFresh(req, res)) {\nres.statusCode = 304\nreturn\nres.statusCode = 200\nfunction isFresh (req, res) {\nreturn fresh(req.headers, {"
     },
     {
       "id": "node-091-function-bind-sup-version-badge-npm-vers",
@@ -2981,7 +3012,8 @@
         "const\\s+genfun\\s+=\\s+require\\('generate-function'\\)": "the command that does the task",
         "const\\s+\\{\\s+d\\s+\\}\\s+=\\s+genfun\\.formats": "the command that does the task"
       },
-      "title": "Generate function"
+      "title": "Generate function",
+      "solution": "npm install generate-function\nconst genfun = require('generate-function')\nconst { d } = genfun.formats"
     },
     {
       "id": "node-093-get-intrinsic-sup-version-badge-npm-vers",
@@ -3047,7 +3079,8 @@
         "var\\s+assert\\s+=\\s+require\\('assert'\\);": "the command that does the task",
         "if\\s+\\(gOPD\\)\\s+\\{": "the command that does the task"
       },
-      "title": "Gopd sup version badge npm version svg p (Part 2)"
+      "title": "Gopd sup version badge npm version svg p (Part 2)",
+      "solution": "var gOPD = require('gopd');\nvar assert = require('assert');\n\nif (gOPD) {\n\tassert.equal(typeof gOPD, 'function', 'descriptors supported');\n\t// use gOPD like Object.getOwnPropertyDescriptor here\n} else {\n\tassert.ok(!gOPD, 'descriptors not supported');\n}"
     },
     {
       "id": "node-095-has-property-descriptors-sup-version-bad",
@@ -3212,7 +3245,8 @@
         "var\\s+createError\\s+=\\s+require\\('http-errors'\\)": "the command that does the task",
         "var\\s+express\\s+=\\s+require\\('express'\\)": "the command that does the task"
       },
-      "title": "HTTP errors"
+      "title": "HTTP errors",
+      "solution": "$ npm install http-errors\nvar createError = require('http-errors')\nvar express = require('express')\nvar app = express()\n\napp.use(function (req, res, next) {\n  if (!req.user) return next(createError(401, 'Please login to view this page.'))\n  next()\n})\nvar err = createError(404, 'This video does not exist!')\nfs.readFile('foo.txt', function (err, buf) {\n  if (err) {\n    if (err.code === 'ENOENT') {\n      var httpError = createError(404, err, { expose: false })\n    } else {\n      var httpError = createError(500, err)\n    }\n  }\n})\nvar err = new createError.NotFound()"
     },
     {
       "id": "node-100-usage",
@@ -3307,7 +3341,8 @@
         "var\\s+addr\\s+=\\s+ipaddr\\.parse\\(\"2001:db8:1234::1\"\\);": "the command that does the task",
         "var\\s+range\\s+=\\s+ipaddr\\.parse\\(\"2001:db8::\"\\);": "the command that does the task"
       },
-      "title": "Node.js Installation (Part 4)"
+      "title": "Node.js Installation (Part 4)",
+      "solution": "var ipaddr = require('ipaddr.js');\nvar addr = ipaddr.parse(\"2001:db8:1234::1\");\nvar range = ipaddr.parse(\"2001:db8::\");"
     },
     {
       "id": "node-103-require-is-property-str",
@@ -3358,8 +3393,7 @@
         "long",
         "import",
         "Long",
-        "value",
-        "Long0xFFFFFFFF"
+        "value"
       ],
       "mustMatch": [
         ">\\s+npm\\s+install\\s+long",
@@ -3467,7 +3501,8 @@
         "get\\s+name\\(\\)\\s+\\{": "the command that does the task",
         "return\\s+'jon'": "the command that does the task"
       },
-      "title": "Merge descriptors"
+      "title": "Merge descriptors",
+      "solution": "var thing = {\n  get name() {\n    return 'jon'\n  }\n}\n\nvar animal = {\n\n}\n\nmerge(animal, thing)\n\nanimal.name === 'jon'"
     },
     {
       "id": "node-108-methods",
@@ -3495,7 +3530,8 @@
         "npm\\s+install\\s+methods": "the command that does the task",
         "var\\s+methods\\s+=\\s+require\\('methods'\\)": "the command that does the task"
       },
-      "title": "Node.js Methods (Part 2)"
+      "title": "Node.js Methods (Part 2)",
+      "solution": "npm install methods\nvar methods = require('methods')"
     },
     {
       "id": "node-109-mime",
@@ -3657,7 +3693,8 @@
         "npm\\s+install\\s+--save\\s+mysql2": "the command that does the task",
         "npm\\s+install\\s+--save-dev\\s+@types/node": "the command that does the task"
       },
-      "title": "Node.js Mysql2"
+      "title": "Node.js Mysql2",
+      "solution": "npm install --save mysql2\nnpm install --save-dev @types/node"
     },
     {
       "id": "node-114-auth-plugins",
@@ -3756,7 +3793,8 @@
         "var\\s+mysql\\s+=\\s+require\\('mysql'\\);": "the command that does the task",
         "var\\s+toUnnamed\\s+=\\s+require\\('named-placeholders'\\)\\(\\);": "the command that does the task"
       },
-      "title": "Named placeholders"
+      "title": "Named placeholders",
+      "solution": "npm install named-placeholders\nvar mysql = require('mysql');\nvar toUnnamed = require('named-placeholders')();\nvar q = toUnnamed('select 1+:test', { test: 123});"
     },
     {
       "id": "node-117-lru-cache",
@@ -3822,7 +3860,8 @@
         "var\\s+Negotiator\\s+=\\s+require\\('negotiator'\\)": "the command that does the task",
         "availableMediaTypes\\s+=\\s+\\['text/html',\\s+'text/plain',\\s+'application/json'\\]": "the command that does the task"
       },
-      "title": "Node.js Negotiator"
+      "title": "Node.js Negotiator",
+      "solution": "npm install negotiator\nvar Negotiator = require('negotiator')\navailableMediaTypes = ['text/html', 'text/plain', 'application/json']"
     },
     {
       "id": "node-119-on-finished",
@@ -3840,7 +3879,6 @@
         "on-finished",
         "onFinished",
         "require",
-        "onFinishedres",
         "function"
       ],
       "mustMatch": [
@@ -3888,7 +3926,8 @@
         "var\\s+parseurl\\s+=\\s+require\\('parseurl'\\)": "the command that does the task",
         "npm\\s+run-script\\s+bench": "the command that does the task"
       },
-      "title": "Node.js Parseurl"
+      "title": "Node.js Parseurl",
+      "solution": "npm install parseurl\nvar parseurl = require('parseurl')\nnpm run-script bench\nfasturl            x 2,207,842 ops/sec ±3.76% (184 runs sampled)\nnativeurl - legacy x   507,180 ops/sec ±0.82% (191 runs sampled)\nnativeurl - whatwg x   290,044 ops/sec ±1.96% (189 runs sampled)\nparseurl           x   488,907 ops/sec ±2.13% (192 runs sampled)\nfasturl            x 3,812,564 ops/sec ±3.15% (188 runs sampled)\nnativeurl - legacy x 2,651,631 ops/sec ±1.68% (189 runs sampled)\nnativeurl - whatwg x   161,837 ops/sec ±2.26% (189 runs sampled)\nparseurl           x 4,166,338 ops/sec ±2.23% (184 runs sampled)\nfasturl            x  3,821,651 ops/sec ±2.42% (185 runs sampled)\nnativeurl - legacy x  2,651,162 ops/sec ±1.90% (187 runs sampled)\nnativeurl - whatwg x    175,166 ops/sec ±1.44% (188 runs sampled)\nparseurl           x 14,912,606 ops/sec ±3.59% (183 runs sampled)\nfasturl            x 12,421,765 ops/sec ±2.04% (191 runs sampled)\nnativeurl - legacy x  7,546,036 ops/sec ±1.41% (188 runs sampled)\nnativeurl - whatwg x    198,843 ops/sec ±1.83% (189 runs sampled)\nparseurl           x 24,244,006 ops/sec ±0.51% (194 runs sampled)\nfasturl            x 17,159,456 ops/sec ±3.25% (188 runs sampled)\nnativeurl - legacy x 11,635,097 ops/sec ±3.79% (184 runs sampled)\nnativeurl - whatwg x    240,693 ops/sec ±0.83% (189 runs sampled)\nparseurl           x 42,279,067 ops/sec ±0.55% (190 runs sampled)"
     },
     {
       "id": "node-121-path-to-regexp",
@@ -3939,7 +3978,6 @@
         "proxy-addr",
         "proxyaddr",
         "require",
-        "proxyaddrreq",
         "function"
       ],
       "mustMatch": [
@@ -3987,7 +4025,8 @@
         "var\\s+assert\\s+=\\s+require\\('assert'\\);": "the command that does the task",
         "var\\s+obj\\s+=\\s+qs\\.parse\\('a=c'\\);": "the command that does the task"
       },
-      "title": "Qs sup version badge npm version svg pac (Part 2)"
+      "title": "Qs sup version badge npm version svg pac (Part 2)",
+      "solution": "var qs = require('qs');\nvar assert = require('assert');\n\nvar obj = qs.parse('a=c');\nassert.deepEqual(obj, { a: 'c' });\n\nvar str = qs.stringify(obj);\nassert.equal(str, 'a=c');\nqs.parse(string, [options]);\nassert.deepEqual(qs.parse('foo[bar]=baz'), {\n    foo: {\n        bar: 'baz'\n    }\n});\nvar nullObject = qs.parse('a[hasOwnProperty]=b', { plainObjects: true });\nassert.deepEqual(nullObject, { a: { hasOwnProperty: 'b' } });\nvar protoObject = qs.parse('a[hasOwnProperty]=b', { allowPrototypes: true });\nassert.deepEqual(protoObject, { a: { hasOwnProperty: 'b' } });\nassert.deepEqual(qs.parse('a%5Bb%5D=c'), {\n    a: { b: 'c' }\n});\nassert.deepEqual(qs.parse('foo[bar][baz]=foobarbaz'), {\n    foo: {\n        bar: {\n            baz: 'foobarbaz'\n        }\n    }\n});\nvar expected = {\n    a: {\n        b: {\n            c: {\n                d: {\n                    e: {\n                        f: {\n                            '[g][h][i]': 'j'\n                        }\n                    }\n                }\n            }\n        }\n    }\n};\nvar string = 'a[b][c][d][e][f][g][h][i]=j';\nassert.deepEqual(qs.parse(string), expected);\nvar deep = qs.parse('a[b][c][d][e][f][g][h][i]=j', { depth: 1 });\nassert.deepEqual(deep, { a: { b: { '[c][d][e][f][g][h][i]': 'j' } } });\nvar limited = qs.parse('a=b&c=d', { parameterLimit: 1 });\nassert.deepEqual(limited, { a: 'b' });\nvar prefixed = qs.parse('?a=b&c=d', { ignoreQueryPrefix: true });\nassert.deepEqual(prefixed, { a: 'b', c: 'd' });\nvar delimited = qs.parse('a=b;c=d', { delimiter: ';' });\nassert.deepEqual(delimited, { a: 'b', c: 'd' });\nvar regexed = qs.parse('a=b;c=d,e=f', { delimiter: /[;,]/ });\nassert.deepEqual(regexed, { a: 'b', c: 'd', e: 'f' });\nvar withDots = qs.parse('a.b=c', { allowDots: true });\nassert.deepEqual(withDots, { a: { b: 'c' } });\nvar oldCharset = qs.parse('a=%A7', { charset: 'iso-8859-1' });\nassert.deepEqual(oldCharset, { a: '§' });\nvar detectedAsUtf8 = qs.parse('utf8=%E2%9C%93&a=%C3%B8', {\n    charset: 'iso-8859-1',\n    charsetSentinel: true\n});\nassert.deepEqual(detectedAsUtf8, { a: 'ø' });\n\n// Browsers encode the checkmark as &#10003; when submitting as iso-8859-1:\nvar detectedAsIso8859_1 = qs.parse('utf8=%26%2310003%3B&a=%F8', {\n    charset: 'utf-8',\n    charsetSentinel: true\n});\nassert.deepEqual(detectedAsIso8859_1, { a: 'ø' });\nvar detectedAsIso8859_1 = qs.parse('a=%26%239786%3B', {\n    charset: 'iso-8859-1',\n    interpretNumericEntities: true\n});\nassert.deepEqual(detectedAsIso8859_1, { a: '☺' });\nvar withArray = qs.parse('a[]=b&a[]=c');\nassert.deepEqual(withArray, { a: ['b', 'c'] });\nvar withIndexes = qs.parse('a[1]=c&a[0]=b');\nassert.deepEqual(withIndexes, { a: ['b', 'c'] });\nvar noSparse = qs.parse('a[1]=b&a[15]=c');\nassert.deepEqual(noSparse, { a: ['b', 'c'] });\nvar sparseArray = qs.parse('a[1]=2&a[3]=5', { allowSparse: true });\nassert.deepEqual(sparseArray, { a: [, '2', , '5'] });\nvar withEmptyString = qs.parse('a[]=&a[]=b');\nassert.deepEqual(withEmptyString, { a: ['', 'b'] });\n\nvar withIndexedEmptyString = qs.parse('a[0]=b&a[1]=&a[2]=c');\nassert.deepEqual(withIndexedEmptyString, { a: ['b', '', 'c'] });\nvar withMaxIndex = qs.parse('a[100]=b');\nassert.deepEqual(withMaxIndex, { a: { '100': 'b' } });\nvar withArrayLimit = qs.parse('a[1]=b', { arrayLimit: 0 });\nassert.deepEqual(withArrayLimit, { a: { '1': 'b' } });\nvar noParsingArrays = qs.parse('a[]=b', { parseArrays: false });\nassert.deepEqual(noParsingArrays, { a: { '0': 'b' } });\nvar mixedNotation = qs.parse('a[0]=b&a[b]=c');\nassert.deepEqual(mixedNotation, { a: { '0': 'b', b: 'c' } });\nvar arraysOfObjects = qs.parse('a[][b]=c');\nassert.deepEqual(arraysOfObjects, { a: [{ b: 'c' }] });\nvar arraysOfObjects = qs.parse('a=b,c', { comma: true })\nassert.deepEqual(arraysOfObjects, { a: ['b', 'c'] })\nvar primitiveValues = qs.parse('a=15&b=true&c=null');\nassert.deepEqual(primitiveValues, { a: '15', b: 'true', c: 'null' });\nqs.stringify(object, [options]);\nassert.equal(qs.stringify({ a: 'b' }), 'a=b');\nassert.equal(qs.stringify({ a: { b: 'c' } }), 'a%5Bb%5D=c');\nvar unencoded = qs.stringify({ a: { b: 'c' } }, { encode: false });\nassert.equal(unencoded, 'a[b]=c');\nvar encodedValues = qs.stringify(\n    { a: 'b', c: ['d', 'e=f'], f: [['g'], ['h']] },\n    { encodeValuesOnly: true }\n);\nassert.equal(encodedValues,'a=b&c[0]=d&c[1]=e%3Df&f[0][0]=g&f[1][0]=h');\nvar encoded = qs.stringify({ a: { b: 'c' } }, { encoder: function (str) {\n    // Passed in values `a`, `b`, `c`\n    return // Return encoded string\n}})\nvar decoded = qs.parse('x=z', { decoder: function (str) {\n    // Passed in values `x`, `z`\n    return // Return decoded string\n}})\nvar encoded = qs.stringify({ a: { b: 'c' } }, { encoder: function (str, defaultEncoder, charset, type) {\n    if (type === 'key') {\n        return // Encoded key\n    } else if (type === 'value') {\n        return // Encoded value\n    }\n}})\nvar decoded = qs.parse('x=z', { decoder: function (str, defaultDecoder, charset, type) {\n    if (type === 'key') {\n        return // Decoded key\n    } else if (type === 'value') {\n        return // Decoded value\n    }\n}})\nqs.stringify({ a: ['b', 'c', 'd'] });\n// 'a[0]=b&a[1]=c&a[2]=d'\nqs.stringify({ a: ['b', 'c', 'd'] }, { indices: false });\n// 'a=b&a=c&a=d'\nqs.stringify({ a: ['b', 'c'] }, { arrayFormat: 'indices' })\n// 'a[0]=b&a[1]=c'\nqs.stringify({ a: ['b', 'c'] }, { arrayFormat: 'brackets' })\n// 'a[]=b&a[]=c'\nqs.stringify({ a: ['b', 'c'] }, { arrayFormat: 'repeat' })\n// 'a=b&a=c'\nqs.stringify({ a: ['b', 'c'] }, { arrayFormat: 'comma' })\n// 'a=b,c'\nqs.stringify({ a: { b: { c: 'd', e: 'f' } } });\n// 'a[b][c]=d&a[b][e]=f'\nqs.stringify({ a: { b: { c: 'd', e: 'f' } } }, { allowDots: true });\n// 'a.b.c=d&a.b.e=f'\nassert.equal(qs.stringify({ a: '' }), 'a=');\nassert.equal(qs.stringify({ a: [] }), '');\nassert.equal(qs.stringify({ a: {} }), '');\nassert.equal(qs.stringify({ a: [{}] }), '');\nassert.equal(qs.stringify({ a: { b: []} }), '');\nassert.equal(qs.stringify({ a: { b: {}} }), '');\nassert.equal(qs.stringify({ a: null, b: undefined }), 'a=');\nassert.equal(qs.stringify({ a: 'b', c: 'd' }, { addQueryPrefix: true }), '?a=b&c=d');\nassert.equal(qs.stringify({ a: 'b', c: 'd' }, { delimiter: ';' }), 'a=b;c=d');\nvar date = new Date(7);\nassert.equal(qs.stringify({ a: date }), 'a=1970-01-01T00:00:00.007Z'.replace(/:/g, '%3A'));\nassert.equal(\n    qs.stringify({ a: date }, { serializeDate: function (d) { return d.getTime(); } }),\n    'a=7'\n);\nfunction alphabeticalSort(a, b) {\n    return a.localeCompare(b);\n}\nassert.equal(qs.stringify({ a: 'c', z: 'y', b : 'f' }, { sort: alphabeticalSort }), 'a=c&b=f&z=y');\nfunction filterFunc(prefix, value) {\n    if (prefix == 'b') {\n        // Return an `undefined` value to omit a property.\n        return;\n    }\n    if (prefix == 'e[f]') {\n        return value.getTime();\n    }\n    if (prefix == 'e[g][0]') {\n        return value * 2;\n    }\n    return value;\n}\nqs.stringify({ a: 'b', c: 'd', e: { f: new Date(123), g: [2] } }, { filter: filterFunc });\n// 'a=b&c=d&e[f]=123&e[g][0]=4'\nqs.stringify({ a: 'b', c: 'd', e: 'f' }, { filter: ['a', 'e'] });\n// 'a=b&e=f'\nqs.stringify({ a: ['b', 'c', 'd'], e: 'f' }, { filter: ['a', 0, 2] });\n// 'a[0]=b&a[2]=d'\nvar withNull = qs.stringify({ a: null, b: '' });\nassert.equal(withNull, 'a=&b=');\nvar equalsInsensitive = qs.parse('a&b=');\nassert.deepEqual(equalsInsensitive, { a: '', b: '' });\nvar strictNull = qs.stringify({ a: null, b: '' }, { strictNullHandling: true });\nassert.equal(strictNull, 'a&b=');\nvar parsedStrictNull = qs.parse('a&b=', { strictNullHandling: true });\nassert.deepEqual(parsedStrictNull, { a: null, b: '' });\nvar nullsSkipped = qs.stringify({ a: 'b', c: null}, { skipNulls: true });\nassert.equal(nullsSkipped, 'a=b');\nvar iso = qs.stringify({ æ: 'æ' }, { charset: 'iso-8859-1' });\nassert.equal(iso, '%E6=%E6');\nvar numeric = qs.stringify({ a: '☺' }, { charset: 'iso-8859-1' });\nassert.equal(numeric, 'a=%26%239786%3B');\nvar sentinel = qs.stringify({ a: '☺' }, { charsetSentinel: true });\nassert.equal(sentinel, 'utf8=%E2%9C%93&a=%E2%98%BA');\n\nvar isoSentinel = qs.stringify({ a: 'æ' }, { charsetSentinel: true, charset: 'iso-8859-1' });\nassert.equal(isoSentinel, 'utf8=%26%2310003%3B&a=%E6');\nvar encoder = require('qs-iconv/encoder')('shift_jis');\nvar shiftJISEncoded = qs.stringify({ a: 'こんにちは！' }, { encoder: encoder });\nassert.equal(shiftJISEncoded, 'a=%82%B1%82%F1%82%C9%82%BF%82%CD%81I');\nvar decoder = require('qs-iconv/decoder')('shift_jis');\nvar obj = qs.parse('a=%82%B1%82%F1%82%C9%82%BF%82%CD%81I', { decoder: decoder });\nassert.deepEqual(obj, { a: 'こんにちは！' });\nassert.equal(qs.stringify({ a: 'b c' }), 'a=b%20c');\nassert.equal(qs.stringify({ a: 'b c' }, { format : 'RFC3986' }), 'a=b%20c');\nassert.equal(qs.stringify({ a: 'b c' }, { format : 'RFC1738' }), 'a=b+c');"
     },
     {
       "id": "node-124-range-parser",
@@ -4053,7 +4092,8 @@
         "npm\\s+install\\s+@types/node": "the command that does the task",
         "var\\s+getRawBody\\s+=\\s+require\\('raw-body'\\)": "the command that does the task"
       },
-      "title": "Raw body"
+      "title": "Raw body",
+      "solution": "npm install raw-body\nnpm install @types/node\nvar getRawBody = require('raw-body')\nvar contentType = require('content-type')\nvar express = require('express')\nvar getRawBody = require('raw-body')\nvar app = express()\nif (err) return next(err)\nreq.text = string\nvar contentType = require('content-type')\nvar getRawBody = require('raw-body')\nvar koa = require('koa')\nvar app = koa()\nthis.text = yield getRawBody(this.req, {\nyield next\nvar getRawBody = require('raw-body')\nvar http = require('http')\nvar server = http.createServer(function (req, res) {\nres.statusCode = 200\nres.statusCode = 500\nimport * as getRawBody from 'raw-body';\nimport * as http from 'http';\nconst server = http.createServer((req, res) => {\nres.statusCode = 200;\nres.statusCode = err.statusCode;"
     },
     {
       "id": "node-126-safer-node-js-buffer-api",
@@ -4251,7 +4291,8 @@
         "var\\s+seqqueue\\s+=\\s+require\\('seq-queue'\\);": "the command that does the task",
         "var\\s+queue\\s+=\\s+seqqueue\\.createQueue\\(1000\\);": "the command that does the task"
       },
-      "title": "Seq queue"
+      "title": "Seq queue",
+      "solution": "npm install seq-queue\nvar seqqueue = require('seq-queue');\nvar queue = seqqueue.createQueue(1000);"
     },
     {
       "id": "node-132-serve-static",
@@ -4284,7 +4325,8 @@
         "var\\s+serveStatic\\s+=\\s+require\\('serve-static'\\)": "the command that does the task",
         "var\\s+finalhandler\\s+=\\s+require\\('finalhandler'\\)": "the command that does the task"
       },
-      "title": "Serve static"
+      "title": "Serve static",
+      "solution": "npm install serve-static\nvar serveStatic = require('serve-static')\nvar finalhandler = require('finalhandler')\nvar http = require('http')\nvar serveStatic = require('serve-static')\nvar serve = serveStatic('public/ftp', { index: ['index.html', 'index.htm'] })\nvar server = http.createServer(function onRequest (req, res) {\nvar contentDisposition = require('content-disposition')\nvar finalhandler = require('finalhandler')\nvar http = require('http')\nvar serveStatic = require('serve-static')\nvar serve = serveStatic('public/ftp', {\nfunction setHeaders (res, path) {\nvar server = http.createServer(function onRequest (req, res) {\nvar express = require('express')\nvar serveStatic = require('serve-static')\nvar app = express()\nvar express = require('express')\nvar path = require('path')\nvar serveStatic = require('serve-static')\nvar app = express()\nvar express = require('express')\nvar path = require('path')\nvar serveStatic = require('serve-static')\nvar app = express()\nfunction setCustomCacheControl (res, path) {\nif (serveStatic.mime.lookup(path) === 'text/html') {"
     },
     {
       "id": "node-133-set-function-length-sup-version-badge-np",
@@ -4317,7 +4359,8 @@
         "var\\s+assert\\s+=\\s+require\\('assert'\\);": "the command that does the task",
         "function\\s+zero\\(\\)\\s+\\{\\}": "the command that does the task"
       },
-      "title": "Set function length sup version badge np (Part 2)"
+      "title": "Set function length sup version badge np (Part 2)",
+      "solution": "var setFunctionLength = require('set-function-length');\nvar assert = require('assert');\nfunction zero() {}"
     },
     {
       "id": "node-134-polyfill-for-object-setprototypeof",
@@ -4335,8 +4378,7 @@
         "--save",
         "setprototypeof",
         "setPrototypeOf",
-        "require",
-        "setPrototypeOfobj"
+        "require"
       ],
       "mustMatch": [
         "npm\\s+install\\s+--save\\s+setprototypeof",
@@ -4350,7 +4392,8 @@
         "var\\s+setPrototypeOf\\s+=\\s+require\\('setprototypeof'\\)": "the command that does the task",
         "var\\s+obj\\s+=\\s+\\{\\}": "the command that does the task"
       },
-      "title": "Polyfill for object setprototypeof"
+      "title": "Polyfill for object setprototypeof",
+      "solution": "npm install --save setprototypeof\nvar setPrototypeOf = require('setprototypeof')\nvar obj = {}"
     },
     {
       "id": "node-135-sqlstring",
@@ -4383,7 +4426,8 @@
         "var\\s+SqlString\\s+=\\s+require\\('sqlstring'\\);": "the command that does the task",
         "var\\s+userId\\s+=\\s+'some\\s+user\\s+provided\\s+value';": "the command that does the task"
       },
-      "title": "Node.js Sqlstring"
+      "title": "Node.js Sqlstring",
+      "solution": "npm install sqlstring\nvar SqlString = require('sqlstring');\nvar userId = 'some user provided value';"
     },
     {
       "id": "node-136-statuses",
@@ -4401,7 +4445,6 @@
         "statuses",
         "status",
         "require",
-        "status403",
         "Forbidden"
       ],
       "mustMatch": [
@@ -4482,7 +4525,8 @@
         "var\\s+http\\s+=\\s+require\\('http'\\)": "the command that does the task",
         "var\\s+typeis\\s+=\\s+require\\('type-is'\\)": "the command that does the task"
       },
-      "title": "Type is"
+      "title": "Type is",
+      "solution": "$ npm install type-is\nvar http = require('http')\nvar typeis = require('type-is')\n\nhttp.createServer(function (req, res) {\n  var istext = typeis(req, ['text/*'])\n  res.end('you ' + (istext ? 'sent' : 'did not send') + ' me text')\n})\n// req.headers.content-type = 'application/json'\n\ntypeis(req, ['json']) // => 'json'\ntypeis(req, ['html', 'json']) // => 'json'\ntypeis(req, ['application/*']) // => 'application/json'\ntypeis(req, ['application/json']) // => 'application/json'\n\ntypeis(req, ['html']) // => false\nif (typeis.hasBody(req)) {\n  // read the body, since there is one\n\n  req.on('data', function (chunk) {\n    // ...\n  })\n}\nvar mediaType = 'application/json'\n\ntypeis.is(mediaType, ['json']) // => 'json'\ntypeis.is(mediaType, ['html', 'json']) // => 'json'\ntypeis.is(mediaType, ['application/*']) // => 'application/json'\ntypeis.is(mediaType, ['application/json']) // => 'application/json'\n\ntypeis.is(mediaType, ['html']) // => false\nvar express = require('express')\nvar typeis = require('type-is')\n\nvar app = express()\n\napp.use(function bodyParser (req, res, next) {\n  if (!typeis.hasBody(req)) {\n    return next()\n  }\n\n  switch (typeis(req, ['urlencoded', 'json', 'multipart'])) {\n    case 'urlencoded':\n      // parse urlencoded body\n      throw new Error('implement urlencoded body parsing')\n    case 'json':\n      // parse json body\n      throw new Error('implement json body parsing')\n    case 'multipart':\n      // parse multipart body\n      throw new Error('implement multipart body parsing')\n    default:\n      // 415 error code\n      res.statusCode = 415\n      res.end()\n      break\n  }\n})"
     },
     {
       "id": "node-139-unpipe",
@@ -4510,7 +4554,8 @@
         "npm\\s+install\\s+unpipe": "the command that does the task",
         "var\\s+unpipe\\s+=\\s+require\\('unpipe'\\)": "the command that does the task"
       },
-      "title": "Node.js Unpipe"
+      "title": "Node.js Unpipe",
+      "solution": "npm install unpipe\nvar unpipe = require('unpipe')"
     },
     {
       "id": "node-140-utils-merge",
@@ -4526,7 +4571,7 @@
       "mustContain": [
         "install",
         "utils-merge",
-        "mergea"
+        "merge"
       ],
       "mustMatch": [
         "npm\\s+install\\s+utils-merge",
@@ -4639,7 +4684,8 @@
         "cd\\s+\\.ssh": "the command that does the task",
         "ssh-keygen\\s+-f\\s+id_rsa\\s+-m\\s+PEM\\s+-e\\s+>\\s+my-key-pair\\.pem": "the command that does the task"
       },
-      "title": "Tracing a Node.js Redis MySQL app with OpenTelemetry"
+      "title": "Tracing a Node.js Redis MySQL app with OpenTelemetry",
+      "solution": "ssh-keygen -t rsa -b 2048\ncd .ssh\nssh-keygen -f id_rsa -m PEM -e > my-key-pair.pem\nmkdir pulumi-aws-setup\ncd pulumi-aws-setup\npulumi new aws-javascript\naws configure\nnpm install @pulumi/aws\nconst pulumi = require(\"@pulumi/pulumi\");\nconst aws = require(\"@pulumi/aws\");\nconst vpc = new aws.ec2.Vpc(\"my-vpc\", {\nconst internetGateway = new aws.ec2.InternetGateway(\"my-igw\", {\nconst publicSubnet = new aws.ec2.Subnet(\"public-subnet\", {\nconst routeTable = new aws.ec2.RouteTable(\"public-rt\", {\nconst routeTableAssociation = new aws.ec2.RouteTableAssociation(\"public-rta\", {\nconst securityGroup = new aws.ec2.SecurityGroup(\"web-sg\", {\nconst keyPair = new aws.ec2.KeyPair(\"my-key-pair\", {\nconst createEC2Instance = (name, az) => {\nreturn new aws.ec2.Instance(name, {\nconst instance1 = createEC2Instance(\"instance-1\", \"us-east-1a\");\nconst instance2 = createEC2Instance(\"instance-2\", \"us-east-1a\");\nexports.vpcId = vpc.id;\nexports.instance1PublicIp = instance1.publicIp;\nexports.instance2PublicIp = instance2.publicIp;\ngit add .\ngit commit -m \"Initial Pulumi setup\"\ngit push origin main\nsudo apt update\nsudo apt install vim -y\necho \"Updating package database...\"\nsudo apt update\necho \"Upgrading existing packages...\"\nsudo apt upgrade -y\necho \"Installing required packages...\"\nsudo apt install -y apt-transport-https ca-certificates curl software-properties-common\necho \"Adding Docker’s GPG key...\"\ncurl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg\necho \"Adding Docker APT repository...\"\necho \"deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable\" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null\necho \"Updating package database with Docker packages...\"\nsudo apt update\necho \"Installing Docker...\"\nsudo apt install -y docker-ce\necho \"Starting Docker manually in the background...\"\nsudo dockerd > /dev/null 2>&1 &\necho \"Adding current user to Docker group...\"\nsudo usermod -aG docker ${USER}\necho \"Applying group changes...\"\nnewgrp docker\necho \"Setting Docker socket permissions...\"\nsudo chmod 666 /var/run/docker.sock\necho \"Verifying Docker installation...\"\ndocker --version\necho \"Running hello-world container in the background...\"\ndocker run -d hello-world\necho \"Docker installation completed successfully.\"\necho \"If you still encounter issues, please try logging out and logging back in.\"\nchmod +x install.sh\ndocker compose up -d\nnpm init -y\nsudo apt install nodejs\nsudo apt install npm\nnpm install @opentelemetry/api@^1.9.0 @opentelemetry/auto-instrumentations-node@^0.47.1 @opentelemetry/exporter-metrics-otlp-http@^0.52.1 @opentelemetry/exporter-otlp-grpc@^0.26.0 @opentelemetry/exporter-trace-otlp-grpc@^0.52.1 @opentelemetry/exporter-trace-otlp-http@^0.52.1 @opentelemetry/sdk-metrics@^1.25.1 @opentelemetry/sdk-node@^0.52.1 @opentelemetry/sdk-trace-node@^1.25.1 express@^4.19.2 mysql2@^3.10.1 redis@^4.6.14 sequelize@^6.37.3\nconst { Sequelize } = require('sequelize');\nconst sequelize = new Sequelize('my_db', 'my_user', 'my_password', {\nmodule.exports = sequelize;\nconst redis = require('redis');\nconst client = redis.createClient({\nmodule.exports = client;\nconst { DataTypes } = require('sequelize');\nconst sequelize = require('../config/database');\nconst User = sequelize.define('User', {\nmodule.exports = User;\nconst { NodeSDK } = require('@opentelemetry/sdk-node');\nconst { OTLPTraceExporter } = require('@opentelemetry/exporter-otlp-grpc');\nconst { getNodeAutoInstrumentations } = require('@opentelemetry/auto-instrumentations-node');\nconst { Resource } = require('@opentelemetry/resources');\nconst { SemanticResourceAttributes } = require('@opentelemetry/semantic-conventions');\nconst resource = Resource.default().merge(\nnew Resource({\nconst traceExporter = new OTLPTraceExporter({\nconst sdk = new NodeSDK({\nconst express = require('express');\nconst sequelize = require('./config/database');\nconst redisClient = require('./config/redis');\nconst User = require('./models/User');\nconst { trace } = require('@opentelemetry/api');\nconst app = express();\nconst cache = async (req, res, next) => {\nconst { username } = req.params;\nconst data = await redisClient.get(username);\nif (data) {\nreturn res.json(JSON.parse(data));\nconst invalidateCache = async (req, res, next) => {\nconst { username } = req.params;\nif (username) {\nawait redisClient.del(username);\nconst span = trace.getTracer('user-service').startSpan('get_all_users');\nconst users = await User.findAll();\nconst span = trace.getTracer('user-service').startSpan('get_user_by_username');\nconst { username } = req.params;\nconst user = await User.findOne({ where: { username } });\nif (user) {\nawait redisClient.setEx(username, 3600, JSON.stringify(user));\nconst span = trace.getTracer('user-service').startSpan('create_user');\nconst { username, email } = req.body;\nconst newUser = await User.create({ username, email });\nconst span = trace.getTracer('user-service').startSpan('update_user');\nconst { username } = req.params;\nconst { email } = req.body;\nconst user = await User.findOne({ where: { username } });\nif (user) {\nuser.email = email;\nawait user.save();\nawait redisClient.setEx(username, 3600, JSON.stringify(user));\nconst span = trace.getTracer('user-service').startSpan('delete_user');\nconst { username } = req.params;\nconst user = await User.findOne({ where: { username } });\nif (user) {\nawait user.destroy();\nawait redisClient.del(username);\nconst startServer = async () => {\nawait sequelize.sync({ force: true });\nnode index.js\ndocker compose up -d"
     },
     {
       "id": "node-144-connect-nodejs-app-with-mysql",
@@ -4705,7 +4751,8 @@
         "cd\\s+my-rest-api": "the command that does the task",
         "npm\\s+init\\s+-y": "the command that does the task"
       },
-      "title": "Node.js restapi app with MySQL"
+      "title": "Node.js restapi app with MySQL",
+      "solution": "mkdir my-rest-api\ncd my-rest-api\nnpm init -y\nnpm install express sequelize mysql2 body-parser nodemon\nmy-rest-api\nconst fs = require('fs');\nconst path = require('path');\nconst Sequelize = require('sequelize');\nconst basename = path.basename(__filename);\nconst env = process.env.NODE_ENV || 'development';\nconst config = require(__dirname + '/../config/config.json')[env];\nconst db = {};\nlet sequelize;\nif (config.use_env_variable) {\nsequelize = new Sequelize(process.env[config.use_env_variable], config);\nsequelize = new Sequelize(config.database, config.username, config.password, config);\nreturn (file.indexOf('.') !== 0) && (file !== basename) && (file.slice(-3) === '.js');\nconst model = require(path.join(__dirname, file))(sequelize, Sequelize.DataTypes);\nif (db[modelName].associate) {\ndb.sequelize = sequelize;\ndb.Sequelize = Sequelize;\nmodule.exports = db;\nmodule.exports = (sequelize, DataTypes) => {\nconst User = sequelize.define('User', {\nreturn User;\nconst express = require('express');\nconst bodyParser = require('body-parser');\nconst db = require('./models');\nconst userRoutes = require('./routes/user');\nconst app = express();\nconst PORT = process.env.PORT || 5000;"
     },
     {
       "id": "node-146-dockerizing-nodejs-mysql-restapi-applica",
@@ -4738,7 +4785,8 @@
         "cd\\s+my-rest-api": "the command that does the task",
         "npm\\s+init\\s+-y": "the command that does the task"
       },
-      "title": "Dockerizing Node.js MySQL restapi application"
+      "title": "Dockerizing Node.js MySQL restapi application",
+      "solution": "mkdir my-rest-api\ncd my-rest-api\nnpm init -y\nnpm install express sequelize mysql2 body-parser nodemon\nmy-rest-api\nconst fs = require('fs');\nconst path = require('path');\nconst Sequelize = require('sequelize');\nconst basename = path.basename(__filename);\nconst env = process.env.NODE_ENV || 'development';\nconst config = require(__dirname + '/../config/config.json')[env];\nconst db = {};\nlet sequelize;\nif (config.use_env_variable) {\nsequelize = new Sequelize(process.env[config.use_env_variable], config);\nsequelize = new Sequelize(config.database, config.username, config.password, config);\nreturn (file.indexOf('.') !== 0) && (file !== basename) && (file.slice(-3) === '.js');\nconst model = require(path.join(__dirname, file))(sequelize, Sequelize.DataTypes);\nif (db[modelName].associate) {\ndb.sequelize = sequelize;\ndb.Sequelize = Sequelize;\nmodule.exports = db;\nmodule.exports = (sequelize, DataTypes) => {\nconst User = sequelize.define('User', {\nreturn User;\nconst express = require('express');\nconst bodyParser = require('body-parser');\nconst db = require('./models');\nconst userRoutes = require('./routes/user');\nconst app = express();\nconst PORT = process.env.PORT || 5000;"
     },
     {
       "id": "node-147-deploy-nodejs-mysql-app-in-kubernetes",
@@ -4837,7 +4885,8 @@
         "docker\\s+ps": "the command that does the task",
         "docker\\s+run\\s+-it\\s+--rm\\s+--network\\s+host\\s+postgres\\s+psql\\s+-h\\s+localhost\\s+-U\\s+postgres": "the command that does the task"
       },
-      "title": "Understanding PostgreSQL triggers"
+      "title": "Understanding PostgreSQL triggers",
+      "solution": "docker run --name my-postgres -e POSTGRES_PASSWORD=mypassword -d -p 5432:5432 postgres\ndocker ps\ndocker run -it --rm --network host postgres psql -h localhost -U postgres"
     },
     {
       "id": "node-150-tracing-with-opentelemetry-and-grafana-t",
@@ -4870,7 +4919,8 @@
         "cd\\s+nodejs_app": "the command that does the task",
         "npm\\s+init\\s+-y": "the command that does the task"
       },
-      "title": "Tracing with opentelemetry and Grafana t"
+      "title": "Tracing with opentelemetry and Grafana t",
+      "solution": "mkdir tracing_nodejs_app\ncd nodejs_app\nnpm init -y\ntracing_nodejs_app/\n├── config/\n│   ├── database.js\n│   └── redis.js\n├── models/\n│   └── User.js\n├── tracing.js\n├── index.js\n├── docker-compose.yml\n├── otel-collector-config.yml\n├── tempo.yaml\n└── package.json\n{\n  \"name\": \"tracing_nodejs_app\",\n  \"version\": \"1.0.0\",\n  \"description\": \"\",\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"start\": \"node index.js\",\n    \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\n  },\n  \"keywords\": [],\n  \"author\": \"\",\n  \"license\": \"ISC\",\n  \"dependencies\": {\n    \"@opentelemetry/sdk-node\": \"^0.52.1\",\n    \"@opentelemetry/exporter-otlp-grpc\": \"^0.26.0\",\n    \"@opentelemetry/auto-instrumentations-node\": \"^0.47.1\",\n    \"express\": \"^4.19.2\",\n    \"mysql2\": \"^3.10.1\",\n    \"redis\": \"^4.6.14\",\n    \"sequelize\": \"^6.37.3\"\n  }\n}\nnpm install\nversion: '3.8'\n\nservices:\n  mysql:\n    image: mysql:latest\n    container_name: mysql\n    environment:\n      MYSQL_ROOT_PASSWORD: root\n      MYSQL_DATABASE: my_db\n      MYSQL_USER: my_user\n      MYSQL_PASSWORD: my_password\n    ports:\n      - \"3306:3306\"\n    volumes:\n      - mysql_data:/var/lib/mysql\n\n  redis:\n    image: redis/redis-stack:latest\n    container_name: redis\n    ports:\n      - \"6379:6379\"\n      - \"8001:8001\"\n    volumes:\n      - redis_data:/data\n\n  otel-collector:\n    image: otel/opentelemetry-collector-contrib\n    container_name: otel-collector\n    ports:\n      - \"4317:4317\"\n      - \"55681:55681\"\n    volumes:\n      - ./otel-collector-config.yml:/etc/otel-collector-config.yml\n    command:\n      --config etc/otel-collector-config.yml\n\n  tempo:\n    image: grafana/tempo:latest\n    container_name: tempo\n    ports:\n      - \"3100:3100\"\n    volumes:\n      - ./tempo.yaml:/etc/tempo.yaml\n    command:\n      -config.file=/etc/tempo.yaml\n\n  grafana:\n    image: grafana/grafana:latest\n    container_name: grafana\n    ports:\n      - \"3000:3000\"\n    environment:\n      - GF_SECURITY_ADMIN_PASSWORD=admin\n    depends_on:\n      - tempo\n\nvolumes:\n  mysql_data:\n  redis_data:\nconst { Sequelize } = require('sequelize');\n\nconst sequelize = new Sequelize('my_db', 'my_user', 'my_password', {\n  host: 'localhost',\n  dialect: 'mysql',\n});\n\nmodule.exports = sequelize;\nconst redis = require('redis');\nconst client = redis.createClient({\n  url: 'redis://localhost:6379'\n});\n\nclient.connect().catch(console.error);\n\nclient.on('error', (err) => {\n  console.error('Redis error:', err);\n});\n\nmodule.exports = client;\nconst { DataTypes } = require('sequelize');\nconst sequelize = require('../config/database');\n\nconst User = sequelize.define('User', {\n  username: {\n    type: DataTypes.STRING,\n    allowNull: false,\n  },\n  email: {\n    type: DataTypes.STRING,\n    allowNull: false,\n  },\n});\n\nmodule.exports = User;\n// tracing.js\nconst { NodeSDK } = require('@opentelemetry/sdk-node');\nconst { OTLPTraceExporter } = require('@opentelemetry/exporter-otlp-grpc');\nconst { getNodeAutoInstrumentations } = require('@opentelemetry/auto-instrumentations-node');\nconst { Resource } = require('@opentelemetry/resources');\nconst { SemanticResourceAttributes } = require('@opentelemetry/semantic-conventions');\n\nconst resource = Resource.default().merge(\n  new Resource({\n    [SemanticResourceAttributes.SERVICE_NAME]: 'user-service',\n  })\n);\n\nconst traceExporter = new OTLPTraceExporter({\n  url: 'http://localhost:4317',\n});\n\nconst sdk = new NodeSDK({\n  resource: resource,\n  traceExporter,\n  instrumentations: [getNodeAutoInstrumentations()],\n});\n\nsdk.start();\nserver:\n  http_listen_port: 3100\n\ndistributor:\n  receivers:\n    otlp:\n      protocols:\n        grpc:\n          endpoint: 0.0.0.0:4317\n\ningester:\n  trace_idle_period: 30s\n  max_block_bytes: 1048576  # 1MiB in bytes\n\nquerier:\n  frontend_worker:\n    frontend_address: 127.0.0.1:9095\n\nstorage:\n  trace:\n    backend: local\n    local:\n      path: /tmp/tempo/traces\n\ncompactor:\n  compaction:\n    block_retention: 48h\nreceivers:\n  otlp:\n    protocols:\n      grpc:\n        endpoint: 0.0.0.0:4317\n      http:\n        endpoint: 0.0.0.0:4318\n\nexporters:\n  logging:\n  otlp:\n    endpoint: tempo:4317\n    tls:\n      insecure: true\n  debug:\n    verbosity: detailed\n\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: []\n      exporters: [logging, otlp]\n\n    metrics:\n      receivers: [otlp]\n      exporters: [debug]\n    logs:\n      receivers: [otlp]\n      exporters: [debug]\nrequire('./tracing');\nconst express = require('express');\nconst sequelize = require('./config/database');\nconst redisClient = require('./config/redis');\nconst User = require('./models/User');\nconst { trace } = require('@opentelemetry/api');\n\nconst app = express();\napp.use(express.json());\n\n// Middleware to cache responses\nconst cache = async (req, res, next) => {\n  const { username } = req.params;\n  try {\n    const data = await redisClient.get(username);\n    if (data) {\n      return res.json(JSON.parse(data));\n    } else {\n      next();\n    }\n  } catch (err) {\n    console.error('Redis error:', err);\n    next();\n  }\n};\n\n// Invalidate cache middleware\nconst invalidateCache = async (req, res, next) => {\n  const { username } = req.params;\n  if (username) {\n    try {\n      await redisClient.del(username);\n    } catch (err) {\n      console.error('Redis error:', err);\n    }\n  }\n  next();\n};\n\napp.get('/', (req, res) => {\n  res.send('Hello World!');\n});\n\napp.get('/user', async (req, res) => {\n  const span = trace.getTracer('user-service').startSpan('get_all_users');\n  try {\n    const users = await User.findAll();\n    res.json(users);\n  } catch (error) {\n    span.recordException(error);\n    res.status(500).json({ error: error.message });\n  } finally {\n    span.end();\n  }\n});\n\napp.get('/user/:username', cache, async (req, res) => {\n  const span = trace.getTracer('user-service').startSpan('get_user_by_username');\n  span.setAttribute('username', req.params.username);\n  try {\n    const { username } = req.params;\n    const user = await User.findOne({ where: { username } });\n\n    if (user) {\n      await redisClient.setEx(username, 3600, JSON.stringify(user));\n      res.json(user);\n    } else {\n      res.status(404).send('User not found');\n    }\n  } catch (error) {\n    span.recordException(error);\n    res.status(500).send(error.message);\n  } finally {\n    span.end();\n  }\n});\n\napp.post('/user', async (req, res) => {\n  const span = trace.getTracer('user-service').startSpan('create_user');\n  try {\n    const { username, email } = req.body;\n    span.setAttributes({ username, email });\n    const newUser = await User.create({ username, email });\n    res.status(201).json(newUser);\n  } catch (error) {\n    span.recordException(error);\n    res.status(500).send(error.message);\n  } finally {\n    span.end();\n  }\n});\n\napp.put('/user/:username', invalidateCache, async (req, res) => {\n  const span = trace.getTracer('user-service').startSpan('update_user');\n  span.setAttribute('username', req.params.username);\n  try {\n    const { username } = req.params;\n    const { email } = req.body;\n    span.setAttribute('new_email', email);\n    const user = await User.findOne({ where: { username } });\n\n    if (user) {\n      user.email = email;\n      await user.save();\n      await redisClient.setEx(username, 3600, JSON.stringify(user));\n      res.json(user);\n    } else {\n      res.status(404).send('User not found');\n    }\n  } catch (error) {\n    span.recordException(error);\n    res.status(500).send(error.message);\n  } finally {\n    span.end();\n  }\n});\n\napp.delete('/user/:username', invalidateCache, async (req, res) => {\n  const span = trace.getTracer('user-service').startSpan('delete_user');\n  span.setAttribute('username', req.params.username);\n  try {\n    const { username } = req.params;\n    const user = await User.findOne({ where: { username } });\n\n    if (user) {\n      await user.destroy();\n      await redisClient.del(username);\n      res.status(204).send();\n    } else {\n      res.status(404).send('User not found');\n    }\n  } catch (error) {\n    span.recordException(error);\n    res.status(500).send(error.message);\n  } finally {\n    span.end();\n  }\n});\n\nconst startServer = async () => {\n  try {\n    await sequelize.sync({ force: true });\n    app.listen(5000, () => {\n      console.log('Server is running on http://localhost:5000');\n    });\n  } catch (error) {\n    console.error('Unable to connect to the database:', error);\n  }\n};\n\nstartServer();\n\ndocker-compose up -d\nnode index"
     },
     {
       "id": "node-151-layer-4-load-balancing-node-js-servers-w",
@@ -4903,7 +4953,8 @@
         "cd\\s+Node-app-1": "the command that does the task",
         "npm\\s+init\\s+-y": "the command that does the task"
       },
-      "title": "Layer load balancing Node JavaScript servers w"
+      "title": "Layer load balancing Node JavaScript servers w",
+      "solution": "mkdir Node-app-1\ncd Node-app-1\nnpm init -y\nnpm install express mysql2 body-parser\nconst express = require('express');\nconst mysql = require('mysql2');\nconst bodyParser = require('body-parser');\nconst app = express();\nconst port = 3001;\nconst dbConfig = {\nfunction createConnection() {\nconst connection = mysql.createConnection(dbConfig);\nif (error) {\nreturn null;\nreturn connection;\nfunction createTable() {\nconst connection = createConnection();\nif (connection) {\nconst createTableQuery = `\nid INT AUTO_INCREMENT PRIMARY KEY,\nname VARCHAR(255) NOT NULL,\nemail VARCHAR(255) NOT NULL UNIQUE\nif (error) {\nconst connection = createConnection();\nif (connection) {\nconst connection = createConnection();\nif (connection) {\nif (error) {\nreturn res.status(500).json({ message: 'Error fetching users', error });\nconst connection = createConnection();\nconst { name, email } = req.body;\nif (!name || !email) {\nreturn res.status(400).json({ message: 'Name and email are required' });\nif (connection) {\nconst query = 'INSERT INTO users (name, email) VALUES (?, ?)';\nif (error) {\nreturn res.status(500).json({ message: 'Error adding user', error });\nmkdir Node-app-2\ncd Node-app-2\nnpm init -y\nnpm install express mysql2 body-parser\nconst express = require('express');\nconst mysql = require('mysql2');\nconst bodyParser = require('body-parser');\nconst app = express();\nconst port = 3002;\nconst dbConfig = {\nfunction createConnection() {\nconst connection = mysql.createConnection(dbConfig);\nif (error) {\nreturn null;\nreturn connection;\nfunction createTable() {\nconst connection = createConnection();\nif (connection) {\nconst createTableQuery = `\nid INT AUTO_INCREMENT PRIMARY KEY,\nname VARCHAR(255) NOT NULL,\nemail VARCHAR(255) NOT NULL UNIQUE\nif (error) {\nconst connection = createConnection();\nif (connection) {\nconst connection = createConnection();\nif (connection) {\nif (error) {\nreturn res.status(500).json({ message: 'Error fetching users', error });\nconst connection = createConnection();\nconst { name, email } = req.body;\nif (!name || !email) {\nreturn res.status(400).json({ message: 'Name and email are required' });\nif (connection) {\nconst query = 'INSERT INTO users (name, email) VALUES (?, ?)';\nif (error) {\nreturn res.status(500).json({ message: 'Error adding user', error });\nmkdir Nginx\ncd Nginx\nevents {}\nstream {\nupstream nodejs_backend {\nserver host.docker.internal:3001; # Node-app-1\nserver host.docker.internal:3002; # Node-app-2\nserver {\nlisten 80;\nproxy_pass nodejs_backend;\nproxy_connect_timeout 1s;\nproxy_timeout 3s;\ndocker build -t custom-nginx .\ndocker run --name my_mysql -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=my_db -e MYSQL_USER=my_user -e MYSQL_PASSWORD=my_password -p 3306:3306 -v mysql_data:/var/lib/mysql -d mysql:latest\nnode index.js\ndocker run -d -p 80:80 --name my_nginx custom-nginx"
     },
     {
       "id": "go-001-containers-are-just-processes",
@@ -5825,7 +5876,8 @@
         "go\\s+get\\s+golang\\.org/x/sys/unix": "the command that does the task",
         "go\\s+get\\s+github\\.com/coreos/go-iptables/iptables": "the command that does the task"
       },
-      "title": "Cni plugin development lab list"
+      "title": "Cni plugin development lab list",
+      "solution": "Core\ngo get github.com/vishvananda/netlink\ngo get golang.org/x/sys/unix\ngo get github.com/coreos/go-iptables/iptables\n\nCLI (Lab 11)\ngo get github.com/spf13/cobra\n\nDistributed IPAM (Lab 14)\ngo get github.com/redis/go-redis/v9\n\nProduction (Lab 16)\ngo get go.uber.org/zap\ngo get github.com/prometheus/client_golang/prometheus"
     },
     {
       "id": "go-029-cni-plugin-development-complete-labs-pla",
@@ -6273,7 +6325,7 @@
         "import",
         "time",
         "func",
-        "sayHellon"
+        "sayHello"
       ],
       "mustMatch": [
         "package\\s+main",
@@ -6386,7 +6438,8 @@
         "import\\s+\"fmt\"": "the command that does the task",
         "func\\s+main\\(\\)\\s+\\{": "the command that does the task"
       },
-      "title": "Buffered channels channel directions"
+      "title": "Buffered channels channel directions",
+      "solution": "package main\nimport \"fmt\"\nfunc main() {\nunbuffered := make(chan int)\nbuffered3 := make(chan int, 3)    // can hold 3 values\nbuffered10 := make(chan string, 10) // can hold 10 values\ngo run main.go\npackage main\nimport \"fmt\"\nfunc main() {\nch := make(chan int, 3)\nch <- 10\nch <- 20\nch <- 30\ngo run main.go\npackage main\nimport \"fmt\"\nfunc main() {\nch := make(chan int, 5)\nch <- 1\nch <- 2\nch <- 3\nch <- 4\nch <- 5\nch <- 6\ngo run main.go\npackage main\nimport (\nfunc main() {\nch := make(chan int, 2) // small buffer\ngo func() {\nfor i := 1; i <= 5; i++ {\nch <- i\nfor i := 1; i <= 5; i++ {\ngo run main.go\npackage main\nimport (\nfunc main() {\nunbuffered := make(chan string)\ngo func() {\nunbuffered <- \"hello\"\nmsg := <-unbuffered\nbuffered := make(chan string, 1)\ngo func() {\nbuffered <- \"hello\"\nmsg = <-buffered\ngo run main.go\npackage main\nimport \"fmt\"\nfunc sender(ch chan<- string, message string) {\nch <- message\nfunc receiver(ch <-chan string) string {\nreturn <-ch\nfunc main() {\nch := make(chan string, 1) // bidirectional channel\nmsg := receiver(ch)               // automatically converts to <-chan\ngo run main.go\npackage main\nimport (\nfunc producer(numbers chan<- int, count int) {\nfor i := 1; i <= count; i++ {\nnumbers <- i\nfunc consumer(numbers <-chan int, count int, done chan<- bool) {\nsum := 0\nfor i := 0; i < count; i++ {\nnum := <-numbers\nsum += num\ndone <- true\nfunc main() {\nnumbers := make(chan int, 3) // buffered channel\ndone := make(chan bool)\ngo producer(numbers, 5)\ngo consumer(numbers, 5, done)\ngo run main.go\ngo run main.go"
     },
     {
       "id": "go-046-closing-channels-range-over-channels",
@@ -6617,7 +6670,8 @@
         "package\\s+main": "the command that does the task",
         "import\\s+\\(": "the command that does the task"
       },
-      "title": "Context timeout deadline values"
+      "title": "Context timeout deadline values",
+      "solution": "func WithTimeout(parent Context, timeout time.Duration) (ctx Context, cancel CancelFunc)\npackage main\nimport ("
     },
     {
       "id": "go-053-afterfunc-withoutcancel-real-world-usage",
@@ -6683,7 +6737,8 @@
         "import\\s+\"fmt\"": "the command that does the task",
         "func\\s+main\\(\\)\\s+\\{": "the command that does the task"
       },
-      "title": "Concurrency pattern pipeline"
+      "title": "Concurrency pattern pipeline",
+      "solution": "package main\nimport \"fmt\"\nfunc main() {\nnums := make(chan int)\ngo func() {\nfor _, n := range []int{2, 3, 4, 5} {\nnums <- n\nsquares := make(chan int)\ngo func() {\nfor n := range nums {\nsquares <- n * n\nfor result := range squares {\nfunc stage(in <-chan int) <-chan int {\nout := make(chan int)\ngo func() {\nfor val := range in {\nout <- process(val)\nreturn out\npackage main\nimport \"fmt\"\nfunc generator(nums ...int) <-chan int {\nout := make(chan int)\ngo func() {\nfor _, n := range nums {\nout <- n\nreturn out\nfunc square(in <-chan int) <-chan int {\nout := make(chan int)\ngo func() {\nfor n := range in {\nout <- n * n\nreturn out\nfunc print(in <-chan int) {\nfor val := range in {\nfunc main() {\nnums := generator(2, 3, 4, 5)\nsquared := square(nums)\ngo run main.go\npackage main\nimport \"fmt\"\nfunc generator(nums ...int) <-chan int {\nout := make(chan int)\ngo func() {\nfor _, n := range nums {\nout <- n\nreturn out\nfunc square(in <-chan int) <-chan int {\nout := make(chan int)\ngo func() {\nfor n := range in { // Blocks forever! 'in' is never closed\nout <- n * n\nreturn out\nfunc main() {\nnums := generator(2, 3, 4)\nsquared := square(nums)\nfor val := range squared {\ngo run main.go\nfatal error: all goroutines are asleep - deadlock!\ngo func() {\nfor _, n := range nums {\nout <- n\npackage main\nimport (\nfunc generator(nums ...int) <-chan int {\nout := make(chan int)\ngo func() {\nfor _, n := range nums {\nout <- n\nreturn out\nfunc square(in <-chan int) <-chan int {\nout := make(chan int)\ngo func() {\nfor n := range in {\nout <- n * n\nreturn out\nfunc main() {\nnums := generator(1, 2, 3, 4, 5, 6, 7, 8, 9, 10)\nsquared := square(nums)\nfor i := 0; i < 3; i++ {\ngo run main.go\npackage main\nimport (\nfunc generator(done <-chan struct{}, nums ...int) <-chan int {\nout := make(chan int)\ngo func() {\ndefer close(out)\nfor _, n := range nums {\nselect {\ncase out <- n:\ncase <-done:\nreturn\nreturn out\nfunc square(done <-chan struct{}, in <-chan int) <-chan int {\nout := make(chan int)\ngo func() {\ndefer close(out)\nfor n := range in {\nselect {\ncase out <- n * n:\ncase <-done:\nreturn\nreturn out\nfunc main() {\ndone := make(chan struct{})\nnums := generator(done, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)\nsquared := square(done, nums)\nfor i := 0; i < 3; i++ {\ngo run main.go\npackage main\nimport (\nfunc generator(ctx context.Context, nums ...int) <-chan int {\nout := make(chan int)\ngo func() {\ndefer close(out)\nfor _, n := range nums {\nselect {\ncase out <- n:\ncase <-ctx.Done():\nreturn\nreturn out\nfunc square(ctx context.Context, in <-chan int) <-chan int {\nout := make(chan int)\ngo func() {\ndefer close(out)\nfor n := range in {\nselect {\ncase out <- n * n:\ncase <-ctx.Done():\nreturn\nreturn out\nfunc main() {\nnums := generator(ctx, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10)\nsquared := square(ctx, nums)\nfor i := 0; i < 3; i++ {\ngo run main.go\npackage main\nimport (\ntype Result struct {\nfunc generator(ctx context.Context, nums ...int) <-chan int {\nout := make(chan int)\ngo func() {\ndefer close(out)\nfor _, n := range nums {\nselect {\ncase out <- n:\ncase <-ctx.Done():\nreturn\nreturn out\nfunc squareRoot(ctx context.Context, in <-chan int) <-chan Result {\nout := make(chan Result)\ngo func() {\ndefer close(out)\nfor n := range in {\nvar r Result\nif n < 0 {\nr = Result{Err: fmt.Errorf(\"cannot compute square root of %d\", n)}\nr = Result{Value: int(math.Sqrt(float64(n)))}\nselect {\ncase out <- r:\ncase <-ctx.Done():\nreturn\nreturn out\nfunc main() {\ndefer cancel()\nnums := generator(ctx, 16, 25, -4, 49, -9, 100)\nresults := squareRoot(ctx, nums)\nfor r := range results {\nif r.Err != nil {\ncontinue\ngo run main.go\npackage main\nimport (\ntype Result struct {\nfunc generator(ctx context.Context, nums ...int) <-chan int {\nout := make(chan int)\ngo func() {\ndefer close(out)\nfor _, n := range nums {\nselect {\ncase out <- n:\ncase <-ctx.Done():\nreturn\nreturn out\nfunc squareRoot(ctx context.Context, in <-chan int) <-chan Result {\nout := make(chan Result)\ngo func() {\ndefer close(out)\nfor n := range in {\nvar r Result\nif n < 0 {\nr = Result{Err: fmt.Errorf(\"cannot compute square root of %d\", n)}\nr = Result{Value: int(math.Sqrt(float64(n)))}\nselect {\ncase out <- r:\ncase <-ctx.Done():\nreturn\nreturn out\nfunc main() {\ndefer cancel()\nnums := generator(ctx, 16, 25, -4, 49, -9, 100)\nresults := squareRoot(ctx, nums)\nfor r := range results {\nif r.Err != nil {\ngo run main.go\ngo run main.go"
     },
     {
       "id": "go-055-concurrency-pattern-fan-out-fan-in",
@@ -6914,7 +6969,8 @@
         "cd\\s+greeting": "the command that does the task",
         "go\\s+mod\\s+init\\s+github\\.com/yourusername/greeting": "the command that does the task"
       },
-      "title": "Lab test driven development in Go hell"
+      "title": "Lab test driven development in Go hell",
+      "solution": "mkdir greeting\ncd greeting\ngo mod init github.com/yourusername/greeting\npackage greeting\nimport \"testing\"\nfunc TestGreet(t *testing.T) {\ngot := Greet()\nwant := \"Hello, World!\"\nif got != want {\ngo test\npackage greeting\nfunc Greet() string {\nreturn \"Hello, World!\"\ngo test\nok      github.com/imon-labs/greeting    0.001s\nfunc TestGreetWithName(t *testing.T) {\ngot := Greet(\"Karim\")\nwant := \"Hello, Karim!\"\nif got != want {\ngo test\npackage greeting\nfunc Greet(name string) string {\nreturn \"Hello, \" + name + \"!\"\ngo test\nfunc TestGreet(t *testing.T) {\ngot := Greet(\"World\")  // Added \"World\" as the name\nwant := \"Hello, World!\"\nif got != want {\ngo test\nok      github.com/imon-labs/greeting    0.002s\nfunc TestGreetWithEmptyName(t *testing.T) {\ngot := Greet(\"\")\nwant := \"Hello, IMON!\"\nif got != want {\ngo test\npackage greeting\nfunc Greet(name string) string {\nif name == \"\" {\nname = \"IMON\"\nreturn \"Hello, \" + name + \"!\"\ngo test\nok      github.com/imon-labs/greeting    0.001s\nfunc TestGreetCasual(t *testing.T) {\ngot := Greet(\"Karim\", \"casual\")\nwant := \"Hey, Karim!\"\nif got != want {\nfunc TestGreetFormal(t *testing.T) {\ngot := Greet(\"Rahim uncle\", \"formal\")\nwant := \"Good day, Rahim uncle!\"\nif got != want {\ngo test\nhave (string, string)\nwant (string)\nhave (string, string)\nwant (string)\npackage greeting\nfunc Greet(name string, style string) string {\nif name == \"\" {\nname = \"IMON\"\nif style == \"casual\" {\nreturn \"Hey, \" + name + \"!\"\nif style == \"formal\" {\nreturn \"Good day, \" + name + \"!\"\nreturn \"Hello, \" + name + \"!\"\nfunc TestGreet(t *testing.T) {\ngot := Greet(\"World\", \"normal\")\nwant := \"Hello, World!\"\nif got != want {\npackage greeting\nfunc Greet(name string, style string) string {\nif name == \"\" {\nname = \"IMON\"\nprefix := getPrefix(style)\nreturn prefix + name + \"!\"\nfunc getPrefix(style string) string {\nswitch style {\ncase \"casual\":\nreturn \"Hey, \"\ncase \"formal\":\nreturn \"Good day, \"\nreturn \"Hello, \"\ngo test\nok      github.com/imon-labs/greeting    0.002s"
     },
     {
       "id": "go-062-lab-2-for-loops-arrays-and-slices",
@@ -6947,7 +7003,8 @@
         "cd\\s+tournament": "the command that does the task",
         "go\\s+mod\\s+init\\s+github\\.com/yourusername/tournament": "the command that does the task"
       },
-      "title": "Lab for loops arrays and slices"
+      "title": "Lab for loops arrays and slices",
+      "solution": "mkdir tournament\ncd tournament\ngo mod init github.com/yourusername/tournament\npackage tournament\nimport \"testing\"\nfunc TestRepeat(t *testing.T) {\ngot := Repeat(\"Go! \", 3)\nwant := \"Go! Go! Go! \"\nif got != want {\ngo test\npackage tournament\nfunc Repeat(text string, count int) string {\nreturn \"\"\ngo test\npackage tournament\nfunc Repeat(text string, count int) string {\nvar result string\nfor i := 0; i < count; i++ {\nresult = result + text\nreturn result\ngo test\nok      tournament    0.001s\npackage tournament\nimport \"testing\"\nfunc TestCalculateTotal(t *testing.T) {\nscores := [5]int{10, 15, 20, 12, 18}\ngot := CalculateTotal(scores)\nwant := 75\nif got != want {\ngo test\npackage tournament\nfunc CalculateTotal(scores [5]int) int {\nfor i := 0; i < 5; i++ {\nreturn total\ngo test\nok      tournament    0.001s\npackage tournament\nfunc CalculateTotal(scores [5]int) int {\nfor _, score := range scores {\nreturn total\ngo test\nok      tournament    0.001s\nfunc TestCalculateTotalSlice(t *testing.T) {\nscores := []int{10, 15, 20, 12, 18}\ngot := CalculateTotal(scores)\nwant := 75\nif got != want {\nscores := []int{25, 30, 35}\ngot := CalculateTotal(scores)\nwant := 90\nif got != want {\ngo test\npackage tournament\nfunc CalculateTotal(scores []int) int {\nfor _, score := range scores {\nreturn total\ngo test\nok      tournament    0.001s\nscores := []int{}\ngot := CalculateTotal(scores)\nwant := 0\nif got != want {\nscores := []int{42}\ngot := CalculateTotal(scores)\nwant := 42\nif got != want {\ngo test\nok      tournament    0.002s\nscores := []int{10, 20, 30}\nscores = append(scores, 40)\nfunc TestCalculateTotals(t *testing.T) {\nplayer1 := []int{10, 15, 20}\nplayer2 := []int{25, 30}\nplayer3 := []int{5, 10, 15, 20}\ngot := CalculateTotals(player1, player2, player3)\nwant := []int{45, 55, 50}\nif !equal(got, want) {\nfunc equal(a, b []int) bool {\nif len(a) != len(b) {\nreturn false\nfor i := range a {\nif a[i] != b[i] {\nreturn false\nreturn true\ngo test\nfunc CalculateTotals(playerScores ...[]int) []int {\ntotals := make([]int, len(playerScores))\nfor i, scores := range playerScores {\nreturn totals\ngo test\nok      tournament    0.002s\nplayer1 := []int{100, 200, 300}\ngot := CalculateTotals(player1)\nwant := []int{600}\nif !equal(got, want) {\ngot := CalculateTotals()\nwant := []int{}\nif len(got) != len(want) {\ngo test\nok      tournament    0.002s\nfunc CalculateTotals(playerScores [][]int)  // This is a slice of slices\nfunc CalculateTotals(playerScores ...[]int) // This is variadic (correct!)\nfunc TestBestRounds(t *testing.T) {\nplayer1 := []int{5, 10, 15, 20}   // Warm-up: 5, best: 20\nplayer2 := []int{30, 25, 35}      // Warm-up: 30, best: 35\ngot := BestRounds(player1, player2)\nwant := []int{20, 35}\nif !equal(got, want) {\ngo test\nfunc BestRounds(playerScores ...[]int) []int {\nbestScores := make([]int, len(playerScores))\nfor i, scores := range playerScores {\nreturn bestScores\nfunc findMaxFromActualRounds(scores []int) int {\nif len(scores) == 0 || len(scores) == 1 {\nreturn 0\nactualRounds := scores[1:]\nmax := actualRounds[0]\nfor _, score := range actualRounds {\nif score > max {\nmax = score\nreturn max\nscores := []int{5, 10, 15, 20}\ngo test\nok      tournament    0.002s\nplayer1 := []int{10}  // Only warm-up, no actual rounds\ngot := BestRounds(player1)\nwant := []int{0}\nif !equal(got, want) {\nplayer1 := []int{}\ngot := BestRounds(player1)\nwant := []int{0}\nif !equal(got, want) {\ngo test\nok      tournament    0.002s\nfunc BenchmarkRepeat(b *testing.B) {\nfor i := 0; i < b.N; i++ {\ngo test -bench=.\nok      tournament      1.522s\ngo test -bench=. -benchmem\nok      tournament      2.430s\nimport \"strings\"\nfunc RepeatBuilder(text string, count int) string {\nvar builder strings.Builder\nfor i := 0; i < count; i++ {\nreturn builder.String()\nfunc TestRepeatBuilder(t *testing.T) {\ngot := RepeatBuilder(\"Go! \", 3)\nwant := \"Go! Go! Go! \"\nif got != want {\ngo test\nok      tournament    0.001s\nfunc BenchmarkRepeatBuilder(b *testing.B) {\nfor i := 0; i < b.N; i++ {\nok      tournament    3.15s\nok      tournament    3.70s\nok      tournament    3.34s"
     },
     {
       "id": "go-063-structs-methods-interfaces",
@@ -6980,7 +7037,8 @@
         "cd\\s+shapes": "the command that does the task",
         "go\\s+mod\\s+init\\s+github\\.com/yourusername/shapes": "the command that does the task"
       },
-      "title": "Structs methods interfaces"
+      "title": "Structs methods interfaces",
+      "solution": "mkdir shapes\ncd shapes\ngo mod init github.com/yourusername/shapes\ntype Rectangle struct {\nrect1 := Rectangle{10.0, 5.0}\nrect2 := Rectangle{Width: 10.0, Height: 5.0}\nvar rect3 Rectangle\nrect3.Width = 10.0\nrect3.Height = 5.0\nrect4 := new(Rectangle)\nrect4.Width = 10.0\nrect4.Height = 5.0\nrect := Rectangle{Width: 12.0, Height: 6.0}\nrect.Width   // -> 12\nrect.Height  // -> 6\nrect.Width = 20.0\narea := rect.Width * rect.Height\nfunc CalculateArea(r Rectangle) float64 {\nreturn r.Width * r.Height\nfunc CalculatePerimeter(r Rectangle) float64 {\nreturn 2 * (r.Width + r.Height)\nrect := Rectangle{Width: 10.0, Height: 5.0}\narea := CalculateArea(rect)           // -> 50.0\nperimeter := CalculatePerimeter(rect) // -> 30.0\noriginal := Rectangle{Width: 10.0, Height: 5.0}\ncopy := original\ncopy.Width = 100.0\noriginal.Width // -> 10 (unchanged)\ncopy.Width     // -> 100\nfunc CalculateArea(r Rectangle) float64 {\nreturn r.Width * r.Height\narea := CalculateArea(rect)  // Called as function\nfunc (r Rectangle) Area() float64 {\nreturn r.Width * r.Height\narea := rect.Area()  // Called on the instance\ntype Rectangle struct {\nfunc (r Rectangle) Area() float64 {\nreturn r.Width * r.Height\nfunc (r Rectangle) Perimeter() float64 {\nreturn 2 * (r.Width + r.Height)\nrect := Rectangle{Width: 12.0, Height: 6.0}\ntype Rectangle struct {\ntype Circle struct {\nfunc (r Rectangle) Area() float64 {\nreturn r.Width * r.Height\nfunc (c Circle) Area() float64 {\nreturn math.Pi * c.Radius * c.Radius\nrect := Rectangle{Width: 12.0, Height: 6.0}\ncircle := Circle{Radius: 10.0}\ntype Shape interface {\ntype Rectangle struct { Width, Height float64 }\nfunc (r Rectangle) Area() float64 { return r.Width * r.Height }\ntype Circle struct { Radius float64 }\nfunc (c Circle) Area() float64 { return math.Pi * c.Radius * c.Radius }\ntype Shape interface {\ntype Rectangle struct { Width, Height float64 }\nfunc (r Rectangle) Area() float64 { return r.Width * r.Height }\ntype Circle struct { Radius float64 }\nfunc (c Circle) Area() float64 { return math.Pi * c.Radius * c.Radius }\nfunc PrintArea(s Shape) {\ntype Speaker interface {\ntype Dog struct { Name string }\ntype Cat struct { Name string }\nfunc (d Dog) Speak() string {\nreturn d.Name + \" says: Bark!\"\nfunc (c Cat) Speak() string {\nreturn c.Name + \" says: Meow!\"\nfunc MakeSpeak(s Speaker) {\ntype Shape interface {\ntype Rectangle struct {\nfunc (r Rectangle) Area() float64 {\nreturn r.Width * r.Height\nfunc (r Rectangle) Perimeter() float64 {\nreturn 2 * (r.Width + r.Height)\nfunc PrintAnything(v interface{}) {\npackage main\nimport (\nfunc main() {\ntype Shape interface {\ntype Rectangle struct {\nfunc (r Rectangle) Area() float64 {\nreturn r.Width * r.Height\nfunc main() {\nrect := Rectangle{Width: 12.0, Height: 6.0}\ntype Circle struct {\nfunc (c Circle) Area() float64 {\nreturn math.Pi * c.Radius * c.Radius\nfunc main() {\ncircle := Circle{Radius: 10.0}\ntype Triangle struct {\nfunc (t Triangle) Area() float64 {\nreturn (t.Base * t.Height) / 2\nfunc main() {\ntriangle := Triangle{Base: 12.0, Height: 6.0}\nfunc PrintShapeInfo(s Shape) {\nfunc main() {\nshapes := []Shape{\nfor _, shape := range shapes {\npackage main\nimport (\ntype Shape interface {\ntype Rectangle struct {\nfunc (r Rectangle) Area() float64 {\nreturn r.Width * r.Height\ntype Circle struct {\nfunc (c Circle) Area() float64 {\nreturn math.Pi * c.Radius * c.Radius\ntype Triangle struct {\nfunc (t Triangle) Area() float64 {\nreturn (t.Base * t.Height) / 2\nfunc PrintShapeInfo(name string, s Shape) {\nfunc main() {\nrect := Rectangle{Width: 12.0, Height: 6.0}\ncircle := Circle{Radius: 10.0}\ntriangle := Triangle{Base: 12.0, Height: 6.0}\nshapes := []Shape{rect, circle, triangle}\ntotalArea := 0.0\nfor _, shape := range shapes {\ntotalArea += shape.Area()"
     },
     {
       "id": "go-064-introduction",
@@ -7013,7 +7071,8 @@
         "go\\s+mod\\s+init\\s+github\\.com/yourusername/shapes": "the command that does the task",
         "package\\s+shapes": "the command that does the task"
       },
-      "title": "Node.js Introduction"
+      "title": "Node.js Introduction",
+      "solution": "mkdir shapes\ngo mod init github.com/yourusername/shapes\npackage shapes\nimport \"testing\"\nfunc TestPerimeter(t *testing.T) {\ngot := Perimeter(10.0, 10.0)\nwant := 40.0\nif got != want {\ngo test\npackage shapes\nfunc Perimeter(width float64, height float64) float64 {\nreturn 0\ngo test\nfunc Perimeter(width float64, height float64) float64 {\nreturn 2 * (width + height)\ngo test\nfunc TestArea(t *testing.T) {\ngot := Area(12.0, 6.0)\nwant := 72.0\nif got != want {\nfunc Area(width float64, height float64) float64 {\nreturn width * height\ngo test\ntype Rectangle struct {\nfunc TestPerimeter(t *testing.T) {\nrectangle := Rectangle{10.0, 10.0}\ngot := Perimeter(rectangle)\nwant := 40.0\nif got != want {\nfunc TestArea(t *testing.T) {\nrectangle := Rectangle{12.0, 6.0}\ngot := Area(rectangle)\nwant := 72.0\nif got != want {\ngo test\nnot enough arguments in call to Perimeter\nhave (Rectangle)\nwant (float64, float64)\nfunc Perimeter(rectangle Rectangle) float64 {\nreturn 2 * (rectangle.Width + rectangle.Height)\nfunc Area(rectangle Rectangle) float64 {\nreturn rectangle.Width * rectangle.Height\ngo test\nfunc TestArea(t *testing.T) {\nrectangle := Rectangle{12.0, 6.0}\ngot := Area(rectangle)\nwant := 72.0\nif got != want {\ncircle := Circle{10}\ngot := Area(circle)\nwant := 314.1592653589793\nif got != want {\ntype Circle struct {\ngo test\ncannot use circle (type Circle) as type Rectangle in argument to Area\nfunc TestArea(t *testing.T) {\nrectangle := Rectangle{12.0, 6.0}\ngot := rectangle.Area()\nwant := 72.0\nif got != want {\ncircle := Circle{10}\ngot := circle.Area()\nwant := 314.1592653589793\nif got != want {\ngo test\nrectangle.Area undefined (type Rectangle has no field or method Area)\ncircle.Area undefined (type Circle has no field or method Area)\npackage shapes\nimport \"math\"\nfunc (r Rectangle) Area() float64 {\nreturn r.Width * r.Height\nfunc (c Circle) Area() float64 {\nreturn math.Pi * c.Radius * c.Radius\ngo test\nfunc TestArea(t *testing.T) {\ncheckArea := func(t testing.TB, shape Shape, want float64) {\ngot := shape.Area()\nif got != want {\nrectangle := Rectangle{12.0, 6.0}\ncircle := Circle{10}\ngo test\ntype Shape interface {\ngo test\nfunc TestArea(t *testing.T) {\nareaTests := []struct {\nshape Shape\nwant  float64\nfor _, tt := range areaTests {\ngot := tt.shape.Area()\nif got != tt.want {\ngo test\nareaTests := []struct {\nshape Shape\nwant  float64\ngo test\ntype Triangle struct {\ngo test\nfunc (t Triangle) Area() float64 {\nreturn (t.Base * t.Height) * 0.5\ngo test\nfunc TestArea(t *testing.T) {\nareaTests := []struct {\nname  string\nshape Shape\nwant  float64\nfor _, tt := range areaTests {\ngot := tt.shape.Area()\nif got != tt.want {\nfunc TestPerimeter(t *testing.T) {\nrectangle := Rectangle{Width: 10.0, Height: 10.0}\ngot := rectangle.Perimeter()\nwant := 40.0\nif got != want {\nfunc (r Rectangle) Perimeter() float64 {\nreturn 2 * (r.Width + r.Height)\ngo test"
     },
     {
       "id": "go-065-go-maps",
@@ -7141,7 +7200,8 @@
         "cd\\s+inventory": "the command that does the task",
         "go\\s+mod\\s+init\\s+github\\.com/yourusername/inventory": "the command that does the task"
       },
-      "title": "Node.js Pointers"
+      "title": "Node.js Pointers",
+      "solution": "mkdir -p inventory\ncd inventory\ngo mod init github.com/yourusername/inventory\npackage inventory\nimport \"testing\"\nfunc TestUpdateStockByValue(t *testing.T) {\nproduct := Product{\ngot := product.Stock\nwant := 15\nif got != want {\ngo test\npackage inventory\ntype Product struct {\nfunc UpdateStockByValue(product Product, quantity int) {\nproduct.Stock += quantity\ngo test\npackage inventory\nimport \"fmt\"\ntype Product struct {\nfunc UpdateStockByValue(product Product, quantity int) {\nproduct.Stock += quantity\nfunc TestUpdateStockByValue(t *testing.T) {\nproduct := Product{\ngot := product.Stock\nwant := 15\nif got != want {\nfunc TestUpdateStockByPointer(t *testing.T) {\nproduct := Product{\ngot := product.Stock\nwant := 15\nif got != want {\ngo test -v -run TestUpdateStockByPointer\nfunc UpdateStockByPointer(product *Product, quantity int) {\nproduct.Stock += quantity\ngo test -v -run TestUpdateStockByPointer\nfunc TestProductUpdateStock(t *testing.T) {\nproduct := Product{\nif product.Stock != 15 {\nif product.Stock != 12 {\nfunc (p *Product) UpdateStock(quantity int) {\np.Stock += quantity\ngo test -v -run TestProductUpdateStock\nfunc TestProductApplyDiscount(t *testing.T) {\nproduct := Product{\nwant := 900.00\nif product.Price != want {\nfunc (p *Product) ApplyDiscount(percentage float64) {\np.Price = p.Price * (1 - percentage/100)\ngo test -v -run TestProductApplyDiscount\nfunc (p *Product) UpdateStock(quantity int) {\nfunc (p *Product) UpdateStock(quantity int) {\np.Stock += quantity  // Automatic dereference\nfunc TestProductGetInfo(t *testing.T) {\nproduct := Product{\ngot := product.GetInfo()\nwant := \"Laptop - $999.99 (Stock: 10)\"\nif got != want {\nfunc (p *Product) GetInfo() string {\nreturn fmt.Sprintf(\"%s - $%.2f (Stock: %d)\", p.Name, p.Price, p.Stock)\ngo test -v -run TestProductGetInfo\nfunc (p *Product) GetInfo() string {\nname1 := p.Name        // Automatic dereference\nname2 := (*p).Name     // Explicit dereference\nif name1 != name2 {\nreturn fmt.Sprintf(\"%s - $%.2f (Stock: %d)\", p.Name, p.Price, p.Stock)\nfunc (p *Product) GetInfo() string {\nreturn fmt.Sprintf(\"%s - $%.2f (Stock: %d)\", p.Name, p.Price, p.Stock)\nfunc TestNewProduct(t *testing.T) {\nproduct := NewProduct(\"Laptop\")\nif product == nil {\nif product.Name != \"Laptop\" {\nif product.Price != 0.00 {\nif product.Stock != 0 {\ngo test -v -run TestNewProduct\nfunc NewProduct(name string) *Product {\nreturn &Product{\ngo test -v -run TestNewProduct\nfunc TestNewProductWithMethods(t *testing.T) {\nproduct := NewProduct(\"Laptop\")\nif product.Stock != 10 {\nif product.Price != 0.00 {\ngo test -v -run TestNewProductWithMethods"
     },
     {
       "id": "go-069-go-arrays-memory-internals",
@@ -7273,7 +7333,8 @@
         "option\\s+go_package\\s+=\\s+\"go-grpc-lab/proto\";": "the command that does the task",
         "package\\s+calculator;": "the command that does the task"
       },
-      "title": "Flowing data mastering grpc streams"
+      "title": "Flowing data mastering grpc streams",
+      "solution": "syntax = \"proto3\";\noption go_package = \"go-grpc-lab/proto\";\npackage calculator;"
     },
     {
       "id": "go-073-resilience-context-deadlines-error-handl",
@@ -7306,7 +7367,8 @@
         "option\\s+go_package\\s+=\\s+\"go-grpc-lab/proto\";": "the command that does the task",
         "package\\s+calculator;": "the command that does the task"
       },
-      "title": "Resilience context deadlines error handl"
+      "title": "Resilience context deadlines error handl",
+      "solution": "syntax = \"proto3\";\noption go_package = \"go-grpc-lab/proto\";\npackage calculator;"
     },
     {
       "id": "go-074-middleware-unary-stream-interceptors",
@@ -7405,7 +7467,8 @@
         "go\\s+install\\s+github\\.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv2@latest": "the command that does the task",
         "go\\s+get\\s+github\\.com/grpc-ecosystem/grpc-gateway/v2/runtime": "the command that does the task"
       },
-      "title": "The gRPC bridge: gRPC-Gateway, REST over gRPC"
+      "title": "The gRPC bridge: gRPC-Gateway, REST over gRPC",
+      "solution": "go install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-grpc-gateway@latest\ngo install github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv2@latest\ngo get github.com/grpc-ecosystem/grpc-gateway/v2/runtime\nsyntax = \"proto3\";\npackage calculator;\nimport \"google/api/annotations.proto\";\noption go_package = \"go-grpc-lab/proto\";\nmessage SquareRootRequest {\ndouble number = 1;\nmessage SquareRootResponse {\ndouble root = 1;\nservice CalculatorService {\nrpc SquareRoot (SquareRootRequest) returns (SquareRootResponse) {\noption (google.api.http) = {\nprotoc -I . \\\nmkdir -p $GOPATH/src/github.com/googleapis\ncd $GOPATH/src/github.com/googleapis\ngit clone https://github.com/googleapis/googleapis.git\ncd ~/code/go-grpc-lab # Return to your project root\npackage main\nimport (\nfunc grpcHandlerFunc(grpcServer *grpc.Server, otherHandler http.Handler) http.Handler {\nreturn http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\nif r.ProtoMajor == 2 && strings.Contains(r.Header.Get(\"Content-Type\"), \"application/grpc\") {\npackage main\nimport (\npb \"go-grpc-lab/proto\"\ntype server struct {\npb.UnimplementedCalculatorServiceServer\nfunc (s *server) SquareRoot(ctx context.Context, req *pb.SquareRootRequest) (*pb.SquareRootResponse, error) {\nnumber := req.GetNumber()\nif number < 0 {\nreturn nil, status.Errorf(codes.InvalidArgument, \"Received a negative number: %f\", number)\nreturn &pb.SquareRootResponse{Root: math.Sqrt(number)}, nil\nfunc main() {\nendpoint := \"localhost:50051\"\nif err != nil {\ngrpcServer := grpc.NewServer(\ngwmux := runtime.NewServeMux()\nif err != nil {\nopts := []grpc.DialOption{grpc.WithTransportCredentials(clientCreds)}\nctx := context.Background()\nerr = pb.RegisterCalculatorServiceHandlerFromEndpoint(ctx, gwmux, endpoint, opts)\nif err != nil {\nif err != nil {\nhttpServer := &http.Server{\nif err != nil {\nif err := httpServer.ServeTLS(lis, \"\", \"\"); err != nil {\ngwmux := runtime.NewServeMux()\nopts := []grpc.DialOption{grpc.WithTransportCredentials(clientCreds)}\nerr = pb.RegisterCalculatorServiceHandlerFromEndpoint(ctx, gwmux, \"localhost:50051\", opts)\nhttpServer := &http.Server{\nif err := httpServer.ServeTLS(lis, \"\", \"\"); err != nil {\ngo run server/*.go\nmkdir -p certs\nopenssl req -x509 -newkey rsa:4096 -days 365 -nodes \\\ngo run client/main.go\ncurl -k -X POST https://localhost:50051/v1/calculator/squareroot \\"
     },
     {
       "id": "go-077-rest-api-using-go-postgresql-with-docker",
@@ -7438,7 +7501,8 @@
         "sudo\\s+apt\\s+install\\s+golang-go": "the command that does the task",
         "go\\s+version": "the command that does the task"
       },
-      "title": "REST API using Go PostgreSQL with Docker"
+      "title": "REST API using Go PostgreSQL with Docker",
+      "solution": "sudo apt update\nsudo apt install golang-go\ngo version\nbook-api/\n├── main.go\n├── handlers/\n│   └── book_handler.go\n├── models/\n│   └── book.go\n├── database/\n│   ├── db.go\n│   └── migrations.go\n├── middleware/\n│   └── logger.go\n├── Dockerfile\n├── docker compose.yml\n├── .env\n├── .dockerignore\n└── go.mod\nmkdir book-api\ncd book-api\ngo mod init book-api\ngo get github.com/lib/pq\n# Create directory structure\nmkdir models\nmkdir database\nmkdir handlers\nmkdir middleware\n\n# Create all Go files\ntouch models/book.go\ntouch database/db.go\ntouch database/migrations.go\ntouch handlers/book_handler.go\ntouch middleware/logger.go\ntouch main.go\n\n# Create Docker and configuration files\ntouch Dockerfile\ntouch docker-compose.yml\ntouch .env\ntouch .dockerignore\nbook-api/\n├── models/\n│   └── book.go\n├── database/\n│   ├── db.go\n│   └── migrations.go\n├── handlers/\n│   └── book_handler.go\n├── middleware/\n│   └── logger.go\n├── main.go\n├── Dockerfile\n├── docker compose.yml\n├── .env\n├── .dockerignore\n├── go.mod\n└── go.sum\npackage models\n\nimport \"time\"\n\n// Book represents a book in our system\ntype Book struct {\n\tID        int       `json:\"id\"`\n\tTitle     string    `json:\"title\"`\n\tAuthor    string    `json:\"author\"`\n\tISBN      string    `json:\"isbn\"`\n\tPrice     float64   `json:\"price\"`\n\tCreatedAt time.Time `json:\"created_at\"`\n\tUpdatedAt time.Time `json:\"updated_at\"`\n}\npackage database\n\nimport (\n\t\"database/sql\"\n\t\"fmt\"\n\t\"log\"\n\t\"os\"\n\t\"time\"\n\n\t_ \"github.com/lib/pq\"\n)\n\nvar DB *sql.DB\n\n// InitDB initializes the database connection\nfunc InitDB() error {\n\t// Read environment variables\n\thost := os.Getenv(\"DB_HOST\")\n\tport := os.Getenv(\"DB_PORT\")\n\tuser := os.Getenv(\"DB_USER\")\n\tpassword := os.Getenv(\"DB_PASSWORD\")\n\tdbname := os.Getenv(\"DB_NAME\")\n\n\t// Build connection string\n\tpsqlInfo := fmt.Sprintf(\"host=%s port=%s user=%s password=%s dbname=%s sslmode=disable\",\n\t\thost, port, user, password, dbname)\n\n\tvar err error\n\tDB, err = sql.Open(\"postgres\", psqlInfo)\n\tif err != nil {\n\t\treturn fmt.Errorf(\"error opening database: %w\", err)\n\t}\n\n\t// Set connection pool settings\n\tDB.SetMaxOpenConns(25)\n\tDB.SetMaxIdleConns(5)\n\tDB.SetConnMaxLifetime(5 * time.Minute)\n\n\t// Verify connection\n\terr = DB.Ping()\n\tif err != nil {\n\t\treturn fmt.Errorf(\"error connecting to database: %w\", err)\n\t}\n\n\tlog.Println(\"Successfully connected to database\")\n\treturn nil\n}\n\n// CloseDB closes the database connection\nfunc CloseDB() {\n\tif DB != nil {\n\t\tDB.Close()\n\t\tlog.Println(\"Database connection closed\")\n\t}\n}\n\n// GetDB returns the database instance\nfunc GetDB() *sql.DB {\n\treturn DB\n}\npackage database\n\nimport \"log\"\n\n// RunMigrations creates the necessary database tables\nfunc RunMigrations() error {\n\tcreateTableQuery := `\n\tCREATE TABLE IF NOT EXISTS books (\n\t\tid SERIAL PRIMARY KEY,\n\t\ttitle VARCHAR(255) NOT NULL,\n\t\tauthor VARCHAR(255) NOT NULL,\n\t\tisbn VARCHAR(20),\n\t\tprice DECIMAL(10, 2),\n\t\tcreated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n\t\tupdated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP\n\t);\n\n\tCREATE INDEX IF NOT EXISTS idx_books_title ON books(title);\n\tCREATE INDEX IF NOT EXISTS idx_books_author ON books(author);\n\t`\n\n\t_, err := DB.Exec(createTableQuery)\n\tif err != nil {\n\t\treturn err\n\t}\n\n\tlog.Println(\"Database migrations completed successfully\")\n\treturn nil\n}\npackage middleware\n\nimport (\n\t\"log\"\n\t\"net/http\"\n\t\"time\"\n)\n\n// Logger middleware logs HTTP requests\nfunc Logger(next http.HandlerFunc) http.HandlerFunc {\n\treturn func(w http.ResponseWriter, r *http.Request) {\n\t\tstart := time.Now()\n\t\t\n\t\t// Call the next handler\n\t\tnext.ServeHTTP(w, r)\n\t\t\n\t\t// Log after the request is handled\n\t\tlog.Printf(\n\t\t\t\"%s %s %s\",\n\t\t\tr.Method,\n\t\t\tr.RequestURI,\n\t\t\ttime.Since(start),\n\t\t)\n\t}\n}\n\n// EnableCORS adds CORS headers to responses\nfunc EnableCORS(next http.HandlerFunc) http.HandlerFunc {\n\treturn func(w http.ResponseWriter, r *http.Request) {\n\t\tw.Header().Set(\"Access-Control-Allow-Origin\", \"*\")\n\t\tw.Header().Set(\"Access-Control-Allow-Methods\", \"GET, POST, PUT, DELETE, OPTIONS\")\n\t\tw.Header().Set(\"Access-Control-Allow-Headers\", \"Content-Type\")\n\t\t\n\t\t// Handle preflight requests\n\t\tif r.Method == \"OPTIONS\" {\n\t\t\tw.WriteHeader(http.StatusOK)\n\t\t\treturn\n\t\t}\n\t\t\n\t\tnext.ServeHTTP(w, r)\n\t}\n}\npackage handlers\n\nimport (\n\t\"book-api/database\"\n\t\"book-api/models\"\n\t\"encoding/json\"\n\t\"log\"\n\t\"net/http\"\n\t\"strconv\"\n\t\"strings\"\n)\n// HealthCheck handles the health check endpoint\nfunc HealthCheck(w http.ResponseWriter, r *http.Request) {\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\n\t// Check database connection\n\tdb := database.GetDB()\n\terr := db.Ping()\n\t\n\tif err != nil {\n\t\tw.WriteHeader(http.StatusServiceUnavailable)\n\t\tjson.NewEncoder(w).Encode(map[string]string{\n\t\t\t\"status\": \"unhealthy\",\n\t\t\t\"service\": \"book-api\",\n\t\t\t\"database\": \"disconnected\",\n\t\t\t\"error\": err.Error(),\n\t\t})\n\t\treturn\n\t}\n\t\n\tw.WriteHeader(http.StatusOK)\n\tjson.NewEncoder(w).Encode(map[string]string{\n\t\t\"status\": \"healthy\",\n\t\t\"service\": \"book-api\",\n\t\t\"database\": \"connected\",\n\t})\n}\n// GetBooks returns all books\nfunc GetBooks(w http.ResponseWriter, r *http.Request) {\n\tdb := database.GetDB()\n\t\n\trows, err := db.Query(`\n\t\tSELECT id, title, author, isbn, price, created_at, updated_at \n\t\tFROM books \n\t\tORDER BY id DESC\n\t`)\n\tif err != nil {\n\t\tlog.Printf(\"Error querying books: %v\", err)\n\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\tw.WriteHeader(http.StatusInternalServerError)\n\t\tjson.NewEncoder(w).Encode(map[string]string{\n\t\t\t\"error\": \"Error fetching books\",\n\t\t})\n\t\treturn\n\t}\n\tdefer rows.Close()\n\t\n\tbooks := []models.Book{}\n\t\n\tfor rows.Next() {\n\t\tvar book models.Book\n\t\terr := rows.Scan(\n\t\t\t&book.ID,\n\t\t\t&book.Title,\n\t\t\t&book.Author,\n\t\t\t&book.ISBN,\n\t\t\t&book.Price,\n\t\t\t&book.CreatedAt,\n\t\t\t&book.UpdatedAt,\n\t\t)\n\t\tif err != nil {\n\t\t\tlog.Printf(\"Error scanning book: %v\", err)\n\t\t\tcontinue\n\t\t}\n\t\tbooks = append(books, book)\n\t}\n\t\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.WriteHeader(http.StatusOK)\n\tjson.NewEncoder(w).Encode(books)\n}\n// GetBook returns a single book by ID\nfunc GetBook(w http.ResponseWriter, r *http.Request) {\n\t// Extract ID from URL path\n\tidStr := strings.TrimPrefix(r.URL.Path, \"/books/\")\n\tid, err := strconv.Atoi(idStr)\n\tif err != nil {\n\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\tw.WriteHeader(http.StatusBadRequest)\n\t\tjson.NewEncoder(w).Encode(map[string]string{\n\t\t\t\"error\": \"Invalid book ID\",\n\t\t})\n\t\treturn\n\t}\n\t\n\tdb := database.GetDB()\n\t\n\tvar book models.Book\n\terr = db.QueryRow(`\n\t\tSELECT id, title, author, isbn, price, created_at, updated_at \n\t\tFROM books \n\t\tWHERE id = $1\n\t`, id).Scan(\n\t\t&book.ID,\n\t\t&book.Title,\n\t\t&book.Author,\n\t\t&book.ISBN,\n\t\t&book.Price,\n\t\t&book.CreatedAt,\n\t\t&book.UpdatedAt,\n\t)\n\t\n\tif err != nil {\n\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\tw.WriteHeader(http.StatusNotFound)\n\t\tjson.NewEncoder(w).Encode(map[string]string{\n\t\t\t\"error\": \"Book not found\",\n\t\t})\n\t\treturn\n\t}\n\t\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.WriteHeader(http.StatusOK)\n\tjson.NewEncoder(w).Encode(book)\n}\n// CreateBook creates a new book\nfunc CreateBook(w http.ResponseWriter, r *http.Request) {\n\tvar book models.Book\n\t\n\t// Decode JSON request body\n\terr := json.NewDecoder(r.Body).Decode(&book)\n\tif err != nil {\n\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\tw.WriteHeader(http.StatusBadRequest)\n\t\tjson.NewEncoder(w).Encode(map[string]string{\n\t\t\t\"error\": \"Invalid request body\",\n\t\t})\n\t\treturn\n\t}\n\t\n\t// Validate required fields\n\tif book.Title == \"\" || book.Author == \"\" {\n\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\tw.WriteHeader(http.StatusBadRequest)\n\t\tjson.NewEncoder(w).Encode(map[string]string{\n\t\t\t\"error\": \"Title and Author are required\",\n\t\t})\n\t\treturn\n\t}\n\t\n\tdb := database.GetDB()\n\t\n\t// Insert book and return generated ID\n\terr = db.QueryRow(`\n\t\tINSERT INTO books (title, author, isbn, price, created_at, updated_at)\n\t\tVALUES ($1, $2, $3, $4, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)\n\t\tRETURNING id, created_at, updated_at\n\t`, book.Title, book.Author, book.ISBN, book.Price).Scan(\n\t\t&book.ID,\n\t\t&book.CreatedAt,\n\t\t&book.UpdatedAt,\n\t)\n\t\n\tif err != nil {\n\t\tlog.Printf(\"Error creating book: %v\", err)\n\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\tw.WriteHeader(http.StatusInternalServerError)\n\t\tjson.NewEncoder(w).Encode(map[string]string{\n\t\t\t\"error\": \"Error creating book\",\n\t\t})\n\t\treturn\n\t}\n\t\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.WriteHeader(http.StatusCreated)\n\tjson.NewEncoder(w).Encode(book)\n}\n// UpdateBook updates an existing book\nfunc UpdateBook(w http.ResponseWriter, r *http.Request) {\n\t// Extract ID from URL path\n\tidStr := strings.TrimPrefix(r.URL.Path, \"/books/\")\n\tid, err := strconv.Atoi(idStr)\n\tif err != nil {\n\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\tw.WriteHeader(http.StatusBadRequest)\n\t\tjson.NewEncoder(w).Encode(map[string]string{\n\t\t\t\"error\": \"Invalid book ID\",\n\t\t})\n\t\treturn\n\t}\n\t\n\tvar book models.Book\n\t\n\t// Decode JSON request body\n\terr = json.NewDecoder(r.Body).Decode(&book)\n\tif err != nil {\n\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\tw.WriteHeader(http.StatusBadRequest)\n\t\tjson.NewEncoder(w).Encode(map[string]string{\n\t\t\t\"error\": \"Invalid request body\",\n\t\t})\n\t\treturn\n\t}\n\t\n\tdb := database.GetDB()\n\t\n\t// Update book\n\terr = db.QueryRow(`\n\t\tUPDATE books \n\t\tSET title = $1, author = $2, isbn = $3, price = $4, updated_at = CURRENT_TIMESTAMP\n\t\tWHERE id = $5\n\t\tRETURNING id, title, author, isbn, price, created_at, updated_at\n\t`, book.Title, book.Author, book.ISBN, book.Price, id).Scan(\n\t\t&book.ID,\n\t\t&book.Title,\n\t\t&book.Author,\n\t\t&book.ISBN,\n\t\t&book.Price,\n\t\t&book.CreatedAt,\n\t\t&book.UpdatedAt,\n\t)\n\t\n\tif err != nil {\n\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\tw.WriteHeader(http.StatusNotFound)\n\t\tjson.NewEncoder(w).Encode(map[string]string{\n\t\t\t\"error\": \"Book not found\",\n\t\t})\n\t\treturn\n\t}\n\t\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.WriteHeader(http.StatusOK)\n\tjson.NewEncoder(w).Encode(book)\n}\n// DeleteBook deletes a book\nfunc DeleteBook(w http.ResponseWriter, r *http.Request) {\n\t// Extract ID from URL path\n\tidStr := strings.TrimPrefix(r.URL.Path, \"/books/\")\n\tid, err := strconv.Atoi(idStr)\n\tif err != nil {\n\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\tw.WriteHeader(http.StatusBadRequest)\n\t\tjson.NewEncoder(w).Encode(map[string]string{\n\t\t\t\"error\": \"Invalid book ID\",\n\t\t})\n\t\treturn\n\t}\n\t\n\tdb := database.GetDB()\n\t\n\t// Delete book\n\tresult, err := db.Exec(\"DELETE FROM books WHERE id = $1\", id)\n\tif err != nil {\n\t\tlog.Printf(\"Error deleting book: %v\", err)\n\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\tw.WriteHeader(http.StatusInternalServerError)\n\t\tjson.NewEncoder(w).Encode(map[string]string{\n\t\t\t\"error\": \"Error deleting book\",\n\t\t})\n\t\treturn\n\t}\n\t\n\trowsAffected, _ := result.RowsAffected()\n\tif rowsAffected == 0 {\n\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\tw.WriteHeader(http.StatusNotFound)\n\t\tjson.NewEncoder(w).Encode(map[string]string{\n\t\t\t\"error\": \"Book not found\",\n\t\t})\n\t\treturn\n\t}\n\t\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.WriteHeader(http.StatusOK)\n\tjson.NewEncoder(w).Encode(map[string]string{\n\t\t\"message\": \"Book deleted successfully\",\n\t})\n}\npackage main\n\nimport (\n\t\"book-api/database\"\n\t\"book-api/handlers\"\n\t\"book-api/middleware\"\n\t\"log\"\n\t\"net/http\"\n\t\"os\"\n\t\"os/signal\"\n\t\"strings\"\n\t\"syscall\"\n\t\"time\"\n)\n\nfunc main() {\n\t// Initialize database\n\terr := database.InitDB()\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to initialize database: %v\", err)\n\t}\n\tdefer database.CloseDB()\n\n\t// Run migrations\n\terr = database.RunMigrations()\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to run migrations: %v\", err)\n\t}\n\n\t// Define routes\n\thttp.HandleFunc(\"/health\", \n\t\tmiddleware.Logger(middleware.EnableCORS(handlers.HealthCheck)))\n\t\n\thttp.HandleFunc(\"/books\", \n\t\tmiddleware.Logger(middleware.EnableCORS(bookRouter)))\n\t\n\thttp.HandleFunc(\"/books/\", \n\t\tmiddleware.Logger(middleware.EnableCORS(bookRouter)))\n\n\t// Start server in a goroutine\n\tport := os.Getenv(\"PORT\")\n\tif port == \"\" {\n\t\tport = \"8080\"\n\t}\n\n\tserver := &http.Server{\n\t\tAddr:         \":\" + port,\n\t\tReadTimeout:  15 * time.Second,\n\t\tWriteTimeout: 15 * time.Second,\n\t\tIdleTimeout:  60 * time.Second,\n\t}\n\n\tgo func() {\n\t\tlog.Printf(\"Server starting on port %s...\", port)\n\t\tif err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {\n\t\t\tlog.Fatalf(\"Server failed to start: %v\", err)\n\t\t}\n\t}()\n\n\t// Graceful shutdown\n\tquit := make(chan os.Signal, 1)\n\tsignal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)\n\t<-quit\n\n\tlog.Println(\"Server is shutting down...\")\n}\n\n// bookRouter routes requests to appropriate handlers based on HTTP method\nfunc bookRouter(w http.ResponseWriter, r *http.Request) {\n\t// Check if path has an ID\n\tpath := strings.TrimPrefix(r.URL.Path, \"/books\")\n\thasID := path != \"\" && path != \"/\"\n\t\n\tswitch r.Method {\n\tcase http.MethodGet:\n\t\tif hasID {\n\t\t\thandlers.GetBook(w, r)\n\t\t} else {\n\t\t\thandlers.GetBooks(w, r)\n\t\t}\n\tcase http.MethodPost:\n\t\tif !hasID {\n\t\t\thandlers.CreateBook(w, r)\n\t\t} else {\n\t\t\thttp.Error(w, \"Method not allowed\", http.StatusMethodNotAllowed)\n\t\t}\n\tcase http.MethodPut:\n\t\tif hasID {\n\t\t\thandlers.UpdateBook(w, r)\n\t\t} else {\n\t\t\thttp.Error(w, \"Method not allowed\", http.StatusMethodNotAllowed)\n\t\t}\n\tcase http.MethodDelete:\n\t\tif hasID {\n\t\t\thandlers.DeleteBook(w, r)\n\t\t} else {\n\t\t\thttp.Error(w, \"Method not allowed\", http.StatusMethodNotAllowed)\n\t\t}\n\tdefault:\n\t\thttp.Error(w, \"Method not allowed\", http.StatusMethodNotAllowed)\n\t}\n}\n# Build stage\nFROM golang:1.22-alpine AS builder\n\n# Install build dependencies\nRUN apk add --no-cache git\n\n# Set working directory\nWORKDIR /app\n\n# Copy go mod files\nCOPY go.mod go.sum ./\n\n# Download dependencies\nRUN go mod download\n\n# Copy source code\nCOPY . .\n\n# Build the application\nRUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o main .\n\n# Runtime stage\nFROM alpine:latest\n\n# Install ca-certificates for HTTPS\nRUN apk --no-cache add ca-certificates\n\nWORKDIR /root/\n\n# Copy binary from builder\nCOPY --from=builder /app/main .\n\n# Expose port\nEXPOSE 8080\n\n# Run the application\nCMD [\"./main\"]\n# Binaries\n*.exe\n*.exe~\n*.dll\n*.so\n*.dylib\nmain\n\n# Test files\n*.test\n*.out\n\n# IDE\n.vscode/\n.idea/\n\n# Git\n.git/\n.gitignore\n\n# Docker\nDockerfile\ndocker compose.yml\n.dockerignore\n\n# Environment\n.env\n.env.local\nservices:\n  postgres:\n    image: postgres:15-alpine\n    container_name: book-api-postgres\n    environment:\n      POSTGRES_USER: ${DB_USER}\n      POSTGRES_PASSWORD: ${DB_PASSWORD}\n      POSTGRES_DB: ${DB_NAME}\n    ports:\n      - \"5432:5432\"\n    volumes:\n      - postgres_data:/var/lib/postgresql/data\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U ${DB_USER} -d ${DB_NAME}\"]\n      interval: 10s\n      timeout: 5s\n      retries: 5\n    networks:\n      - book-api-network\n\n  app:\n    build:\n      context: .\n      dockerfile: Dockerfile\n    container_name: book-api-app\n    environment:\n      DB_HOST: postgres\n      DB_PORT: ${DB_PORT}\n      DB_USER: ${DB_USER}\n      DB_PASSWORD: ${DB_PASSWORD}\n      DB_NAME: ${DB_NAME}\n      PORT: ${APP_PORT}\n    ports:\n      - \"${APP_PORT}:${APP_PORT}\"\n    depends_on:\n      postgres:\n        condition: service_healthy\n    networks:\n      - book-api-network\n    restart: unless-stopped\n\nvolumes:\n  postgres_data:\n\nnetworks:\n  book-api-network:\n    driver: bridge\n# Database Configuration\nDB_HOST=postgres\nDB_PORT=5432\nDB_USER=bookadmin\nDB_PASSWORD=bookpass123\nDB_NAME=bookdb\n\n# Application Configuration\nAPP_PORT=8080\ngo mod tidy\ndocker compose up --build\nbook-api-postgres | database system is ready to accept connections\nbook-api-app      | Successfully connected to database\nbook-api-app      | Database migrations completed successfully\nbook-api-app      | Server starting on port 8080...\ndocker compose ps\nNAME                IMAGE               STATUS              PORTS\nbook-api-app        book-api-app        Up                  0.0.0.0:8080->8080/tcp\nbook-api-postgres   postgres:15-alpine  Up (healthy)        0.0.0.0:5432->5432/tcp\ndocker compose logs -f app\ndocker compose logs -f postgres\n{\n\t\"info\": {\n\t\t\"name\": \"Book API - PostgreSQL\",\n\t\t\"description\": \"REST API for Book Management with PostgreSQL\",\n\t\t\"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\"\n\t},\n\t\"variable\": [\n\t\t{\n\t\t\t\"key\": \"baseUrl\",\n\t\t\t\"value\": \"http://localhost:8080\",\n\t\t\t\"type\": \"string\"\n\t\t}\n\t],\n\t\"item\": [\n\t\t{\n\t\t\t\"name\": \"Health Check\",\n\t\t\t\"request\": {\n\t\t\t\t\"method\": \"GET\",\n\t\t\t\t\"header\": [],\n\t\t\t\t\"url\": {\n\t\t\t\t\t\"raw\": \"{{baseUrl}}/health\",\n\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],\n\t\t\t\t\t\"path\": [\"health\"]\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"name\": \"Get All Books\",\n\t\t\t\"request\": {\n\t\t\t\t\"method\": \"GET\",\n\t\t\t\t\"header\": [],\n\t\t\t\t\"url\": {\n\t\t\t\t\t\"raw\": \"{{baseUrl}}/books\",\n\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],\n\t\t\t\t\t\"path\": [\"books\"]\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"name\": \"Get Book by ID\",\n\t\t\t\"request\": {\n\t\t\t\t\"method\": \"GET\",\n\t\t\t\t\"header\": [],\n\t\t\t\t\"url\": {\n\t\t\t\t\t\"raw\": \"{{baseUrl}}/books/1\",\n\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],\n\t\t\t\t\t\"path\": [\"books\", \"1\"]\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"name\": \"Create Book - Go Programming\",\n\t\t\t\"request\": {\n\t\t\t\t\"method\": \"POST\",\n\t\t\t\t\"header\": [\n\t\t\t\t\t{\n\t\t\t\t\t\t\"key\": \"Content-Type\",\n\t\t\t\t\t\t\"value\": \"application/json\"\n\t\t\t\t\t}\n\t\t\t\t],\n\t\t\t\t\"body\": {\n\t\t\t\t\t\"mode\": \"raw\",\n\t\t\t\t\t\"raw\": \"{\\n    \\\"title\\\": \\\"The Go Programming Language\\\",\\n    \\\"author\\\": \\\"Alan A. A. Donovan\\\",\\n    \\\"isbn\\\": \\\"978-0134190440\\\",\\n    \\\"price\\\": 44.99\\n}\"\n\t\t\t\t},\n\t\t\t\t\"url\": {\n\t\t\t\t\t\"raw\": \"{{baseUrl}}/books\",\n\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],\n\t\t\t\t\t\"path\": [\"books\"]\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"name\": \"Create Book - Clean Code\",\n\t\t\t\"request\": {\n\t\t\t\t\"method\": \"POST\",\n\t\t\t\t\"header\": [\n\t\t\t\t\t{\n\t\t\t\t\t\t\"key\": \"Content-Type\",\n\t\t\t\t\t\t\"value\": \"application/json\"\n\t\t\t\t\t}\n\t\t\t\t],\n\t\t\t\t\"body\": {\n\t\t\t\t\t\"mode\": \"raw\",\n\t\t\t\t\t\"raw\": \"{\\n    \\\"title\\\": \\\"Clean Code\\\",\\n    \\\"author\\\": \\\"Robert C. Martin\\\",\\n    \\\"isbn\\\": \\\"978-0132350884\\\",\\n    \\\"price\\\": 32.99\\n}\"\n\t\t\t\t},\n\t\t\t\t\"url\": {\n\t\t\t\t\t\"raw\": \"{{baseUrl}}/books\",\n\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],\n\t\t\t\t\t\"path\": [\"books\"]\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"name\": \"Create Book - Design Patterns\",\n\t\t\t\"request\": {\n\t\t\t\t\"method\": \"POST\",\n\t\t\t\t\"header\": [\n\t\t\t\t\t{\n\t\t\t\t\t\t\"key\": \"Content-Type\",\n\t\t\t\t\t\t\"value\": \"application/json\"\n\t\t\t\t\t}\n\t\t\t\t],\n\t\t\t\t\"body\": {\n\t\t\t\t\t\"mode\": \"raw\",\n\t\t\t\t\t\"raw\": \"{\\n    \\\"title\\\": \\\"Design Patterns\\\",\\n    \\\"author\\\": \\\"Gang of Four\\\",\\n    \\\"isbn\\\": \\\"978-0201633610\\\",\\n    \\\"price\\\": 54.99\\n}\"\n\t\t\t\t},\n\t\t\t\t\"url\": {\n\t\t\t\t\t\"raw\": \"{{baseUrl}}/books\",\n\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],\n\t\t\t\t\t\"path\": [\"books\"]\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"name\": \"Update Book\",\n\t\t\t\"request\": {\n\t\t\t\t\"method\": \"PUT\",\n\t\t\t\t\"header\": [\n\t\t\t\t\t{\n\t\t\t\t\t\t\"key\": \"Content-Type\",\n\t\t\t\t\t\t\"value\": \"application/json\"\n\t\t\t\t\t}\n\t\t\t\t],\n\t\t\t\t\"body\": {\n\t\t\t\t\t\"mode\": \"raw\",\n\t\t\t\t\t\"raw\": \"{\\n    \\\"title\\\": \\\"The Go Programming Language - Second Edition\\\",\\n    \\\"author\\\": \\\"Alan A. A. Donovan & Brian W. Kernighan\\\",\\n    \\\"isbn\\\": \\\"978-0134190440\\\",\\n    \\\"price\\\": 39.99\\n}\"\n\t\t\t\t},\n\t\t\t\t\"url\": {\n\t\t\t\t\t\"raw\": \"{{baseUrl}}/books/1\",\n\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],\n\t\t\t\t\t\"path\": [\"books\", \"1\"]\n\t\t\t\t}\n\t\t\t}\n\t\t},\n\t\t{\n\t\t\t\"name\": \"Delete Book\",\n\t\t\t\"request\": {\n\t\t\t\t\"method\": \"DELETE\",\n\t\t\t\t\"header\": [],\n\t\t\t\t\"url\": {\n\t\t\t\t\t\"raw\": \"{{baseUrl}}/books/1\",\n\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],\n\t\t\t\t\t\"path\": [\"books\", \"1\"]\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t]\n}\nGET http://localhost:8080/health\n{\n    \"database\": \"connected\",\n    \"service\": \"book-api\",\n    \"status\": \"healthy\"\n}\nGET http://localhost:8080/books\n[]\nPOST http://localhost:8080/books\nContent-Type: application/json\n\n{\n    \"title\": \"The Go Programming Language\",\n    \"author\": \"Alan A. A. Donovan\",\n    \"isbn\": \"978-0134190440\",\n    \"price\": 44.99\n}\n{\n    \"id\": 1,\n    \"title\": \"The Go Programming Language\",\n    \"author\": \"Alan A. A. Donovan\",\n    \"isbn\": \"978-0134190440\",\n    \"price\": 44.99,\n    \"created_at\": \"2024-01-15T10:30:00Z\",\n    \"updated_at\": \"2024-01-15T10:30:00Z\"\n}\nPOST http://localhost:8080/books\nContent-Type: application/json\n\n{\n    \"title\": \"Clean Code\",\n    \"author\": \"Robert C. Martin\",\n    \"isbn\": \"978-0132350884\",\n    \"price\": 32.99\n}\n{\n    \"id\": 2,\n    \"title\": \"Clean Code\",\n    \"author\": \"Robert C. Martin\",\n    \"isbn\": \"978-0132350884\",\n    \"price\": 32.99,\n    \"created_at\": \"2024-01-15T10:31:00Z\",\n    \"updated_at\": \"2024-01-15T10:31:00Z\"\n}\nPOST http://localhost:8080/books\nContent-Type: application/json\n\n{\n    \"title\": \"Design Patterns\",\n    \"author\": \"Gang of Four\",\n    \"isbn\": \"978-0201633610\",\n    \"price\": 54.99\n}\n{\n    \"id\": 3,\n    \"title\": \"Design Patterns\",\n    \"author\": \"Gang of Four\",\n    \"isbn\": \"978-0201633610\",\n    \"price\": 54.99,\n    \"created_at\": \"2024-01-15T10:32:00Z\",\n    \"updated_at\": \"2024-01-15T10:32:00Z\"\n}\nGET http://localhost:8080/books\n[\n    {\n        \"id\": 3,\n        \"title\": \"Design Patterns\",\n        \"author\": \"Gang of Four\",\n        \"isbn\": \"978-0201633610\",\n        \"price\": 54.99,\n        \"created_at\": \"2024-01-15T10:32:00Z\",\n        \"updated_at\": \"2024-01-15T10:32:00Z\"\n    },\n    {\n        \"id\": 2,\n        \"title\": \"Clean Code\",\n        \"author\": \"Robert C. Martin\",\n        \"isbn\": \"978-0132350884\",\n        \"price\": 32.99,\n        \"created_at\": \"2024-01-15T10:31:00Z\",\n        \"updated_at\": \"2024-01-15T10:31:00Z\"\n    },\n    {\n        \"id\": 1,\n        \"title\": \"The Go Programming Language\",\n        \"author\": \"Alan A. A. Donovan\",\n        \"isbn\": \"978-0134190440\",\n        \"price\": 44.99,\n        \"created_at\": \"2024-01-15T10:30:00Z\",\n        \"updated_at\": \"2024-01-15T10:30:00Z\"\n    }\n]\nGET http://localhost:8080/books/1\n{\n    \"id\": 1,\n    \"title\": \"The Go Programming Language\",\n    \"author\": \"Alan A. A. Donovan\",\n    \"isbn\": \"978-0134190440\",\n    \"price\": 44.99,\n    \"created_at\": \"2024-01-15T10:30:00Z\",\n    \"updated_at\": \"2024-01-15T10:30:00Z\"\n}\nPUT http://localhost:8080/books/1\nContent-Type: application/json\n\n{\n    \"title\": \"The Go Programming Language - Second Edition\",\n    \"author\": \"Alan A. A. Donovan & Brian W. Kernighan\",\n    \"isbn\": \"978-0134190440\",\n    \"price\": 39.99\n}\n{\n    \"id\": 1,\n    \"title\": \"The Go Programming Language - Second Edition\",\n    \"author\": \"Alan A. A. Donovan & Brian W. Kernighan\",\n    \"isbn\": \"978-0134190440\",\n    \"price\": 39.99,\n    \"created_at\": \"2024-01-15T10:30:00Z\",\n    \"updated_at\": \"2024-01-15T10:35:00Z\"\n}\nGET http://localhost:8080/books/1\n{\n    \"id\": 1,\n    \"title\": \"The Go Programming Language - Second Edition\",\n    \"author\": \"Alan A. A. Donovan & Brian W. Kernighan\",\n    \"isbn\": \"978-0134190440\",\n    \"price\": 39.99,\n    \"created_at\": \"2024-01-15T10:30:00Z\",\n    \"updated_at\": \"2024-01-15T10:35:00Z\"\n}\nDELETE http://localhost:8080/books/2\n{\n    \"message\": \"Book deleted successfully\"\n}\nGET http://localhost:8080/books/2\n{\n    \"error\": \"Book not found\"\n}\nGET http://localhost:8080/books\n[\n    {\n        \"id\": 3,\n        \"title\": \"Design Patterns\",\n        \"author\": \"Gang of Four\",\n        \"isbn\": \"978-0201633610\",\n        \"price\": 54.99,\n        \"created_at\": \"2024-01-15T10:32:00Z\",\n        \"updated_at\": \"2024-01-15T10:32:00Z\"\n    },\n    {\n        \"id\": 1,\n        \"title\": \"The Go Programming Language - Second Edition\",\n        \"author\": \"Alan A. A. Donovan & Brian W. Kernighan\",\n        \"isbn\": \"978-0134190440\",\n        \"price\": 39.99,\n        \"created_at\": \"2024-01-15T10:30:00Z\",\n        \"updated_at\": \"2024-01-15T10:35:00Z\"\n    }\n]\ndocker compose exec postgres psql -U bookadmin -d bookdb\nSELECT * FROM books;\nSELECT COUNT(*) FROM books;\n\\d books\nTRUNCATE TABLE books RESTART IDENTITY;\n\\q\ndocker compose down -v\ndocker compose up --build"
     },
     {
       "id": "go-078-instrumenting-go-applications-with-prome",
@@ -7949,7 +8013,6 @@
       "mustContain": [
         "WSGI",
         "application",
-        "applicationenviron",
         "start_response",
         "environ",
         "contains"
@@ -8362,7 +8425,8 @@
         "if\\s+dataBlocks\\s+is\\s+empty:": "the command that does the task",
         "return\\s+null": "the command that does the task"
       },
-      "title": "Introduction to merkle tree"
+      "title": "Introduction to merkle tree",
+      "solution": "function buildMerkleTree(dataBlocks):\nif dataBlocks is empty:\nreturn null"
     },
     {
       "id": "merkle-004-merkle-proof-and-cli-tool-for-directorie",
@@ -8494,7 +8558,8 @@
         "cd\\s+react-app": "the command that does the task",
         "import\\s+React,\\s+\\{\\s+useEffect,\\s+useState\\s+\\}\\s+from\\s+\"react\";": "the command that does the task"
       },
-      "title": "Deploy React Node.js app in ecr and run a"
+      "title": "Deploy React Node.js app in ecr and run a",
+      "solution": "npx create-react-app react-app\ncd react-app\nimport React, { useEffect, useState } from \"react\";"
     },
     {
       "id": "fullstack-004-dockerize-react-node-js-app-with-makefil",
@@ -8593,7 +8658,8 @@
         "npm\\s+-v": "the command that does the task",
         "npx\\s+create-strapi-app\\s+strapi-project\\s+--quickstart": "the command that does the task"
       },
-      "title": "Setting up and creating a collection typ"
+      "title": "Setting up and creating a collection typ",
+      "solution": "node -v\nnpm -v\nnpx create-strapi-app strapi-project --quickstart\nhttp://localhost:1337/api/imon-labs"
     },
     {
       "id": "nodejs-152-express-service-listens-on-a-port",

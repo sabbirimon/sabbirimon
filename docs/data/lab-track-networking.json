@@ -2765,7 +2765,8 @@
         "mkdir\\s+aws-infra": "mkdir aws-infra",
         "cd\\s+aws-infra": "cd aws-infra"
       },
-      "title": "Deploying a K3s cluster on AWS"
+      "title": "Deploying a K3s cluster on AWS",
+      "solution": "aws configure\nmkdir aws-infra\ncd aws-infra\naws ec2 create-key-pair --key-name my-key"
     },
     {
       "id": "security-003-deploying-a-vulnerable-application-in-k8",
@@ -2798,7 +2799,8 @@
         "mkdir\\s+aws-infra": "mkdir aws-infra",
         "cd\\s+aws-infra": "cd aws-infra"
       },
-      "title": "Deploying a vulnerable application in Kubernetes"
+      "title": "Deploying a vulnerable application in Kubernetes",
+      "solution": "aws configure\nmkdir aws-infra\ncd aws-infra\naws ec2 create-key-pair --key-name my-key"
     },
     {
       "id": "security-004-k8s-cluster-credentials-exploitation",
@@ -2831,7 +2833,8 @@
         "mkdir\\s+aws-infra": "mkdir aws-infra",
         "cd\\s+aws-infra": "cd aws-infra"
       },
-      "title": "Exploiting Kubernetes cluster credentials"
+      "title": "Exploiting Kubernetes cluster credentials",
+      "solution": "aws configure\nmkdir aws-infra\ncd aws-infra\naws ec2 create-key-pair --key-name my-key"
     },
     {
       "id": "security-005-deploying-and-exposing-an-nginx-service",
@@ -2864,7 +2867,8 @@
         "mkdir\\s+aws-infra": "mkdir aws-infra",
         "cd\\s+aws-infra": "cd aws-infra"
       },
-      "title": "Deploying and exposing an Nginx service"
+      "title": "Deploying and exposing an Nginx service",
+      "solution": "aws configure\nmkdir aws-infra\ncd aws-infra\naws ec2 create-key-pair --key-name my-key"
     },
     {
       "id": "security-006-deploying-a-mysql-in-k8s-cluster",
@@ -2897,7 +2901,8 @@
         "mkdir\\s+aws-infra": "mkdir aws-infra",
         "cd\\s+aws-infra": "cd aws-infra"
       },
-      "title": "Deploying MySQL in a Kubernetes cluster"
+      "title": "Deploying MySQL in a Kubernetes cluster",
+      "solution": "aws configure\nmkdir aws-infra\ncd aws-infra\naws ec2 create-key-pair --key-name my-key"
     },
     {
       "id": "security-007-listing-and-decoding-secrets-across-name",
@@ -2930,7 +2935,8 @@
         "mkdir\\s+aws-infra": "mkdir aws-infra",
         "cd\\s+aws-infra": "cd aws-infra"
       },
-      "title": "Listing and decoding secrets across namespaces"
+      "title": "Listing and decoding secrets across namespaces",
+      "solution": "aws configure\nmkdir aws-infra\ncd aws-infra\naws ec2 create-key-pair --key-name my-key"
     },
     {
       "id": "security-008-ethical-login-testing-with-python-and-cs",
@@ -2996,7 +3002,8 @@
         "mkdir\\s+aws-infra": "mkdir aws-infra",
         "cd\\s+aws-infra": "cd aws-infra"
       },
-      "title": "Exploring Kubernetes cluster exploitation"
+      "title": "Exploring Kubernetes cluster exploitation",
+      "solution": "aws configure\nmkdir aws-infra\ncd aws-infra\naws ec2 create-key-pair --key-name my-key"
     },
     {
       "id": "security-010-payment-status-application",
@@ -3062,7 +3069,8 @@
         "gobuster\\s+-u\\s+http://example\\.com\\s+-w\\s+wordlist\\.txt\\s+-x\\s+php,html,txt\\s+dir": "gobuster -u http://example\\.com -w wordlist\\.txt -x php,html,txt dir",
         "gobuster\\s+-u\\s+http://example\\.com\\s+-w\\s+wordlist\\.txt\\s+-s\\s+200,301,302,307\\s+dir": "gobuster -u http://example\\.com -w wordlist\\.txt -s 200,301,302,307 dir"
       },
-      "title": "Gobuster, a tool for offensive security"
+      "title": "Gobuster, a tool for offensive security",
+      "solution": "gobuster -u http://example.com -w wordlist.txt dir\ngobuster -u http://example.com -w wordlist.txt -x php,html,txt dir\ngobuster -u http://example.com -w wordlist.txt -s 200,301,302,307 dir"
     },
     {
       "id": "security-012-exploring-offensive-security",
@@ -3095,7 +3103,8 @@
         "docker\\s+pull\\s+fazlulkarim105925/fakepaymentapplication:latest": "docker pull fazlulkarim105925/fakepaymentapplication:latest",
         "docker\\s+run\\s+-d\\s+-p\\s+8000:8000\\s+fazlulkarim105925/fakepaymentapplication:latest": "docker run -d -p 8000:8000 fazlulkarim105925/fakepaymentapplication:latest"
       },
-      "title": "Exploring offensive security"
+      "title": "Exploring offensive security",
+      "solution": "gobuster  -u http://example.com -w wordlist.txt -x php,html -t 50 -o results.txt dir\ndocker pull fazlulkarim105925/fakepaymentapplication:latest\ndocker run -d -p 8000:8000 fazlulkarim105925/fakepaymentapplication:latest"
     },
     {
       "id": "security-013-pre-security-lab-from-tryhackme",
@@ -3218,7 +3227,8 @@
         "mkdir\\s+aws-infra": "mkdir aws-infra",
         "cd\\s+aws-infra": "cd aws-infra"
       },
-      "title": "Reflected XSS in AWS"
+      "title": "Reflected XSS in AWS",
+      "solution": "aws configure\nmkdir aws-infra\ncd aws-infra\naws ec2 create-key-pair --key-name my-key"
     },
     {
       "id": "security-017-reflected-xss-attack-simulation-in-kuber",
@@ -3482,7 +3492,8 @@
         "docker\\s+run\\s+-d\\s+-p\\s+8000:8000\\s+fazlulkarim105925/stored_xss_app:latest": "docker run -d -p 8000:8000 fazlulkarim105925/stored_xss_app:latest",
         "ifconfig": "ifconfig"
       },
-      "title": "Stored XSS attacks"
+      "title": "Stored XSS attacks",
+      "solution": "docker pull fazlulkarim105925/stored_xss_app:latest\ndocker run -d -p 8000:8000 fazlulkarim105925/stored_xss_app:latest\nifconfig"
     },
     {
       "id": "security-025-stored-xss-attack-in-aws",
@@ -3515,7 +3526,8 @@
         "mkdir\\s+aws-infra": "mkdir aws-infra",
         "cd\\s+aws-infra": "cd aws-infra"
       },
-      "title": "Stored XSS attack in AWS"
+      "title": "Stored XSS attack in AWS",
+      "solution": "aws configure\nmkdir aws-infra\ncd aws-infra\naws ec2 create-key-pair --key-name my-key"
     },
     {
       "id": "security-026-stored-xss-attack-simulation-in-kubernet",
@@ -3614,7 +3626,8 @@
         "sudo\\s+ip\\s+netns\\s+add\\s+server2": "sudo ip netns add server2",
         "sudo\\s+ip\\s+netns\\s+add\\s+server3": "sudo ip netns add server3"
       },
-      "title": "A network topology using Linux network n"
+      "title": "A network topology using Linux network n",
+      "solution": "sudo ip netns add server1\nsudo ip netns add server2\nsudo ip netns add server3\nsudo ip netns add server4\nsudo ip netns\nsudo sysctl -w net.ipv4.conf.br-tor1.proxy_arp=1\nsudo sysctl -w net.ipv4.conf.br-tor2.proxy_arp=1\nsudo modprobe br_netfilter\nsudo bash -c 'echo 0 > /proc/sys/net/bridge/bridge-nf-call-iptables'\nsudo ip link set br-tor1 promisc on\nsudo ip link set br-tor2 promisc on\nsudo sysctl -w net.ipv4.ip_forward=1\nsudo ip route add 192.168.1.0/24 via 192.168.1.1 dev br-tor1\nsudo ip route add 192.168.2.0/24 via 192.168.2.1 dev br-tor2\nsudo ip netns exec server1 ip route add default via 192.168.1.1\nsudo ip netns exec server2 ip route add default via 192.168.1.1\nsudo ip netns exec server3 ip route add default via 192.168.2.1\nsudo ip netns exec server4 ip route add default via 192.168.2.1\nsudo ip netns exec server1 ip route show\nsudo ip netns exec server2 ip route show\nsudo ip netns exec server3 ip route show\nsudo ip netns exec server4 ip route show\nsudo iptables -A FORWARD -i br-tor1 -o br-tor2 -j ACCEPT\nsudo iptables -A FORWARD -i br-tor2 -o br-tor1 -j ACCEPT\nsudo iptables -t nat -A POSTROUTING -o br-tor2 -j MASQUERADE\nsudo iptables -t nat -A POSTROUTING -o br-tor1 -j MASQUERADE\nsudo ip netns exec server1 ping 192.168.1.3\nsudo ip netns exec server1 ping 192.168.2.2"
     },
     {
       "id": "cnetwork-003-understanding-ethernet-broadcast-domains",
@@ -3746,7 +3759,8 @@
         "create_new_node\\s+host10\\s+eth10\\s+10\\s+bridge1\\s+br1": "create_new_node host10 eth10 10 bridge1 br1",
         "create_new_node\\s+host11\\s+eth11\\s+10\\s+bridge1\\s+br1": "create_new_node host11 eth11 10 bridge1 br1"
       },
-      "title": "Setting up a VLAN using Linux virtualiza"
+      "title": "Setting up a VLAN using Linux virtualiza",
+      "solution": "create_new_bridge bridge1 br1\ncreate_new_node host10 eth10 10 bridge1 br1\ncreate_new_node host11 eth11 10 bridge1 br1"
     },
     {
       "id": "cnetwork-007-observing-address-resolution-protocol-ar",
@@ -3812,7 +3826,8 @@
         "mkdir\\s+aws-infra": "mkdir aws-infra",
         "cd\\s+aws-infra": "cd aws-infra"
       },
-      "title": "Multi tenant vxlan"
+      "title": "Multi tenant vxlan",
+      "solution": "aws configure\nmkdir aws-infra\ncd aws-infra\nsudo apt-get update\nsudo apt-get install -y <package>\nsudo\nnpm install"
     },
     {
       "id": "bgpipsec-001-configuring-ipsec-tunnels-for-site-to-si",
@@ -3845,7 +3860,8 @@
         "mkdir\\s+-p\\s+dynamic-bgp-vpn-ipsec": "mkdir -p dynamic-bgp-vpn-ipsec",
         "cd\\s+dynamic-bgp-vpn-ipsec": "cd dynamic-bgp-vpn-ipsec"
       },
-      "title": "Configuring ipsec tunnels for site to comprehensive"
+      "title": "Configuring ipsec tunnels for site to comprehensive",
+      "solution": "aws configure\nmkdir -p dynamic-bgp-vpn-ipsec\ncd dynamic-bgp-vpn-ipsec\ntouch main.tf\nvim main.tf"
     },
     {
       "id": "bgpipsec-002-setting-up-dynamic-bgp-vpn-with-ipsec",
@@ -3878,7 +3894,8 @@
         "mkdir\\s+-p\\s+dynamic-bgp-vpn-ipsec": "mkdir -p dynamic-bgp-vpn-ipsec",
         "cd\\s+dynamic-bgp-vpn-ipsec": "cd dynamic-bgp-vpn-ipsec"
       },
-      "title": "Setting up dynamic BGP vpn with ipsec"
+      "title": "Setting up dynamic BGP vpn with ipsec",
+      "solution": "aws configure\nmkdir -p dynamic-bgp-vpn-ipsec\ncd dynamic-bgp-vpn-ipsec\ntouch main.tf\nvim main.tf"
     },
     {
       "id": "ccna-containerlab-01-what-it-is",
