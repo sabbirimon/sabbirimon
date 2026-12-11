@@ -538,11 +538,18 @@ function ping(level){
 }
 
 /* ---------- The persistent banner ---------- */
-function showBanner(t){
+function showBanner(t,tid){
   if(!banner)mount();
   if(!t){if(banner){banner.hidden=true;banner.textContent=""}st.banner=null;st.liveTop=0;placeBanner();return}
-  if(st.banner===t.id)return;
-  st.banner=t.id;
+  /* IMON addition: the banner has to know which ticket it is warning about,
+     because that is how it knows when to stand down. The THREATS table does
+     not carry the id - the id is the key it is stored under - so it is passed
+     in. Without it the banner was tagged "undefined", the close-the-ticket
+     check could never match it, and the warning stayed on screen after the
+     incident was handled. */
+  const id=(tid!=null)?tid:(t.id!=null?t.id:null);
+  if(id!=null&&st.banner===id)return;
+  st.banner=id;
   banner.hidden=false;
   banner.className="tr-alert-banner "+SEV[t.sev||"crit"].cls;
   banner.innerHTML=
@@ -552,7 +559,7 @@ function showBanner(t){
     (t.safe?'<span class="tsafe">'+esc(t.safe)+'</span>':'')+
     '</span>'+
     '<button class="tx" data-tr-x aria-label="Dismiss alert">&times;</button>';
-  banner.dataset.trId=t.id;
+  if(id!=null)banner.dataset.trId=String(id);else delete banner.dataset.trId;
   st.threats++;
   bumpLamp();
   placeBanner();   // the banner's own height changed, so the stack moves too
@@ -603,7 +610,7 @@ window.TRAlert={
     const t=THREATS[tid];if(!t)return;
     if(st.seen[tid])return;
     st.seen[tid]=1;
-    showBanner(t);
+    showBanner(t,tid);
   },
   clear:function(){showBanner(null)},
   /* A risky action the player just took. */
@@ -652,10 +659,15 @@ function watchTickets(){
   for(const tk of g.tickets){
     if(!tk||tk.id==null)continue;
     const th=THREATS[tk.id];if(!th)continue;
-    if(!tk._trSeen){
-      tk._trSeen=1;
-      if(tk.contacted||tk.status!=="open")window.TRAlert.threat(tk.id);
-    }
+    /* IMON addition: the banner names a ticket, so it may only name one that
+       has actually arrived. This used to raise on any ticket whose status was
+       not "open" - but every ticket starts as "waiting", so the whole threat
+       table fired on the first frame of the shift and the last ticket in the
+       pool won. The player was warned about an attack that had not started.
+
+       The latch is only set once the threat really raises, so a ticket that
+       has not arrived yet still gets its banner when it does. */
+    if(!tk._trSeen&&arrived(tk))window.TRAlert.threat(tk.id);
     // Escalate if the player takes one of the dangerous options.
     for(const fl of th.flags||[]){
       if(tk.flags&&tk.flags[fl]&&!tk["_tr"+fl]){
@@ -664,6 +676,17 @@ function watchTickets(){
       }
     }
   }
+}
+
+/* Has this ticket reached the player? A ticket that is still queued in the
+   wave has not. One that has been opened, or that the player has already met
+   (a walk-in at the desk, a mail in the inbox) has. */
+function arrived(tk){
+  if(!tk)return false;
+  if(tk.status==="open")return true;
+  if(tk.status==="done")return true;
+  if(tk.contacted)return true;
+  return false;
 }
 
 /* 2. Risky AD actions. The game exposes its action handler through the
@@ -698,17 +721,40 @@ function watchWaves(){
   const th=g.tickets.filter(t=>THREATS[t.id]&&t.status==="open");
   if(th.length&&!st.banner){
     // Pick the most severe threat among the open ones.
-    let best=null;
-    for(const t of th){const x=THREATS[t.id];if(!best||SEV[x.sev].rank>SEV[best.sev].rank)best=x}
-    if(best)window.TRAlert.threat(Object.keys(THREATS).find(k=>THREATS[k]===best));
+    let best=null,bestId=null;
+    for(const t of th){const x=THREATS[t.id];if(!best||SEV[x.sev].rank>SEV[best.sev].rank){best=x;bestId=t.id}}
+    if(best&&bestId!=null)window.TRAlert.threat(bestId);
   }
 }
 
 /* ---------- The loop ---------- */
 let lastSeen=0;
+
+/* A new shift means a new set of tickets. The banner, the threat count and
+   the "already warned about this" list all belong to one shift, so they are
+   cleared when the shift changes. Without this, starting a second shift in
+   the same tab kept the previous shift's banner on screen, warning about an
+   attack from a shift that had already ended. */
+let shiftKey=null;
+function watchShift(g){
+  const key=g.day+"|"+g.tickets.map(t=>t.id).join(",");
+  if(shiftKey==null){shiftKey=key;return}
+  if(key===shiftKey)return;
+  shiftKey=key;
+  st.seen={};st.warned={};st.threats=0;st.banner=null;
+  if(banner){banner.hidden=true;banner.textContent=""}
+  const lamp=document.getElementById("tr-threat");
+  if(lamp)lamp.hidden=true;
+  const n=document.getElementById("tr-threat-n");
+  if(n)n.textContent="0";
+  st.liveTop=0;
+  placeBanner();
+}
+
 function loop(){
   const g=game();
   if(g){
+    watchShift(g);
     watchTickets();
     watchDom();
     watchWaves();
