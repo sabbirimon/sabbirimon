@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { toExercise } from '../docs/lab-curriculum.js';
 import { scaffold } from './exercise-scaffolds.mjs';
 import { structuralAnswers, literalLine } from './exercise-shapes.mjs';
+import { handWrittenAnswer } from './exercise-answers.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.join(here, '..', 'docs', 'data');
@@ -183,6 +184,11 @@ function candidates(entry) {
   const out = [];
   const patterns = Array.isArray(entry.mustMatch) ? entry.mustMatch : [];
   if (!patterns.length) return out;
+
+  // An answer somebody wrote by hand comes first. It is the real answer,
+  // so nothing derived has a reason to be preferred over it.
+  const hand = handWrittenAnswer(entry);
+  if (hand.trim()) out.push(hand.trim());
 
   const lines = [];
   for (const pattern of patterns) {

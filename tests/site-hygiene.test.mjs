@@ -51,6 +51,9 @@ const ALLOWED = [
   // working machine, so it has to name the folder to find it. The
   // path never reaches the site.
   path.join('scripts', 'harvest-lab-collection.mjs'),
+  // The repairer reads the same folder, for the same reason: it
+  // looks up the command a glued word came from.
+  path.join('scripts', 'repair-harvested-rules.mjs'),
   path.join('tests', 'site-hygiene.test.mjs'),
 ];
 

@@ -35,3 +35,8 @@ docs/data/imported-chapters.json
 
 # Local Wrangler state and development bundles.
 .wrangler/
+
+# The saved solutions of the harvested exercises are a working copy: they
+# are taken out before a re-harvest and put back after it, and they are
+# the same content the track files already carry.
+scripts/.harvested-solutions.json

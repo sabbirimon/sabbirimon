@@ -3270,7 +3270,7 @@
         "USER_INPUT",
         "John",
         "onfocus",
-        "alert1"
+        "alert"
       ],
       "mustMatch": [
         "<input\\s+value=\"USER_INPUT\">",

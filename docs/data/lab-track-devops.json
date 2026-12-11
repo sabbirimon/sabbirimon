@@ -10314,7 +10314,7 @@
         "sumnode_memory_MemAvailable_bytes",
         "avgnode_filesystem_avail_bytes",
         "mountpoint",
-        "countnode_memory_MemAvailable_bytes",
+        "count",
         "maxnode_memory_MemAvailable_bytes",
         "minnode_memory_MemAvailable_bytes"
       ],
@@ -11105,7 +11105,7 @@
       "mustContain": [
         "import",
         "boto3",
-        "lambda_handlerevent",
+        "lambda_handler",
         "context",
         "Specify",
         "bucket"
@@ -11174,7 +11174,7 @@
         "VERIFIED_EMAIL",
         "YOUR_SES_VERIFIED_EMAIL",
         "boto3.client",
-        "lambda_handlerevent"
+        "lambda_handler"
       ],
       "mustMatch": [
         "import\\s+boto3",
@@ -11337,7 +11337,7 @@
         "import",
         "json",
         "boto3",
-        "lambda_handlerevent",
+        "lambda_handler",
         "context",
         "boto3.client"
       ],
@@ -11403,7 +11403,7 @@
         "import",
         "json",
         "boto3",
-        "lambda_handlerevent",
+        "lambda_handler",
         "context",
         "boto3.client"
       ],
@@ -11568,7 +11568,7 @@
         "import",
         "json",
         "boto3",
-        "lambda_handlerevent",
+        "lambda_handler",
         "context",
         "boto3.client"
       ],
@@ -12753,7 +12753,7 @@
       },
       "mustContain": [
         "await",
-        "redis.watchfromAccountKey",
+        "redis.watch",
         "toAccountKey;",
         "mkdir",
         "redis-lab06-banking",
@@ -13087,7 +13087,7 @@
         "threading",
         "class",
         "TCPServer",
-        "__init__self"
+        "__init__"
       ],
       "mustMatch": [
         "import\\s+socket",
@@ -15112,7 +15112,7 @@
       "mustContain": [
         "async",
         "function",
-        "getUseruserId",
+        "getUser",
         "Check",
         "cache",
         "const"

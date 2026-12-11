@@ -344,9 +344,10 @@ function keywords(commands) {
     // after it are its arguments, and they are checked by the pattern
     // rules rather than one word at a time.
     const parts = command.split(/\s+/);
-    const commandWord = (parts[0] || '').replace(/[(){}\[\]<>]/g, '');
+    const commandWord = tokenWord(parts[0] || '');
     for (const token of [commandWord, ...parts.slice(1)]) {
-      const word = token.replace(/[(){}\[\]<>]/g, '');
+      const word = tokenWord(token);
+      if (!word) continue;
       if (word.length < 4) continue;
       if (STOP_WORDS.has(word.toLowerCase())) continue;
       if (/^https?:/.test(word)) continue;
@@ -361,6 +362,25 @@ function keywords(commands) {
     }
   }
   return [...found].slice(0, 12);
+}
+
+/**
+ * One word out of a token of a command.
+ *
+ * A token is the piece between two spaces, so it can hold the name of a
+ * call and what the call is given: `bytes(1024);` is one token. Taking
+ * the brackets off that token glues the name to its argument and gives
+ * `bytes1024;`, which is a word no answer can ever contain. The name is
+ * taken on its own here, and the punctuation that follows it is dropped.
+ */
+function tokenWord(token) {
+  let text = String(token || '');
+  // The name of a call: the run of word characters before the first
+  // bracket or parenthesis.
+  const name = /^[\w.$@]+/.exec(text);
+  if (name) text = name[0];
+  else text = text.replace(/[^\w.$@-]/g, '');
+  return text;
 }
 
 /** A name that is safe to use in an id and in a link. */

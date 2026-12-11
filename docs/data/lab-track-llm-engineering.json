@@ -149,7 +149,7 @@
         "langchain_community.document_loaders",
         "loader.load",
         "loader.lazy_load",
-        "CSVLoaderfile_path=\"path-to-your-csv\"",
+        "CSVLoader",
         "encoding=\"utf-8\""
       ],
       "mustMatch": [
@@ -178,9 +178,9 @@
         "js": "# Text Splitting\n# Write the commands that complete this lab.\n\n"
       },
       "mustContain": [
-        "splitter.split_texttext",
-        "default_splitter.split_texttext",
-        "custom_splitter.split_texttext",
+        "splitter.split_text",
+        "default_splitter.split_text",
+        "custom_splitter.split_text",
         "langchain_community.document_loaders",
         "encoding=\"utf-8\"",
         "loader.load"
@@ -211,9 +211,9 @@
         "js": "# Lab 3: Vector Stores\n# Write the commands that complete this lab.\n\n"
       },
       "mustContain": [
-        "OllamaEmbeddingsmodel=\"nomic-embed-text\"",
-        "embeddings.embed_documentstexts",
-        "embeddings.embed_queryquery",
+        "OllamaEmbeddings",
+        "embeddings.embed_documents",
+        "embeddings.embed_query",
         "np.linalg.norma",
         "np.linalg.normb",
         "key=lambda"
@@ -314,7 +314,7 @@
         "requirements.txt",
         "../data/xxxxx.pdf",
         "semantica-chunk/__init__.py",
-        "fitz.openpath",
+        "fitz.open",
         "page.get_text"
       ],
       "mustMatch": [
@@ -347,7 +347,7 @@
         "requirements.txt",
         "data/sample.txt",
         "proposition_chunk/__init__.py",
-        "argparse.ArgumentParserdescription=\"Chapter",
+        "argparse.ArgumentParser",
         "parser.parse_args"
       ],
       "mustMatch": [
@@ -379,7 +379,7 @@
         "venv/bin/activate",
         "data/sample.txt",
         "contextual_chunk_headers/__init__.py",
-        "argparse.ArgumentParserdescription=\"Chapter",
+        "argparse.ArgumentParser",
         "parser.parse_args",
         "time.time"
       ],
@@ -447,7 +447,7 @@
         "langchain_community.document_loaders",
         "langchain_core.documents",
         "loader.load",
-        "splitter.create_documentstext"
+        "splitter.create_documents"
       ],
       "mustMatch": [
         "source\\s+\\.venv/bin/activate",
@@ -1254,9 +1254,9 @@
       },
       "mustContain": [
         "sample.py",
-        "db.queryUser.filterUser.email",
+        "db.query",
         "email.first",
-        "Useremail=email,",
+        "User",
         "password=hash_passwordpassword",
         "CLAUDE.md"
       ],
@@ -1287,8 +1287,8 @@
       },
       "mustContain": [
         "src/auth.py",
-        "secrets.token_hex16",
-        "hashlib.sha256salt",
+        "secrets.token_hex",
+        "hashlib.sha256",
         "password.encode.hexdigest",
         "secrets.token_hex32",
         "CLAUDE.md"
@@ -1422,7 +1422,7 @@
         "app/routers/users.py",
         "sqlalchemy.orm",
         "app.dependencies.database",
-        "db.queryUser.offsetskip.limitlimit.all"
+        "db.query"
       ],
       "mustMatch": [
         "mkdir\\s+vortex-commands\\s+&&\\s+cd\\s+vortex-commands",
@@ -1745,8 +1745,8 @@
       },
       "mustContain": [
         "src/auth.py",
-        "secrets.token_hex32",
-        "SESSION_STORE.gettoken",
+        "secrets.token_hex",
+        "SESSION_STORE.get",
         "time.time",
         "src/middleware.py",
         "tests/test_auth.py"
@@ -1778,8 +1778,8 @@
       },
       "mustContain": [
         "src/auth.py",
-        "secrets.token_hex32",
-        "SESSION_STORE.gettoken",
+        "secrets.token_hex",
+        "SESSION_STORE.get",
         "time.time",
         "src/middleware.py",
         "tests/test_auth.py"
@@ -1943,7 +1943,7 @@
       },
       "mustContain": [
         "processor.py",
-        "math.sqrtvalue",
+        "math.sqrt",
         "math.logi",
         "json.loadf",
         "argparse.ArgumentParser",
@@ -1976,8 +1976,8 @@
       },
       "mustContain": [
         "src/main.py",
-        "hashlib.md5stritem_id.encode.hexdigest",
-        "HTTPExceptionstatus_code=404,",
+        "hashlib.md5",
+        "HTTPException",
         "detail=\"Item",
         "tests/test_main.py",
         "fastapi.testclient"
@@ -2266,7 +2266,7 @@
         "anthropic==0.39.0",
         "ANTHROPIC_API_KEY=\"sk-ant-api03-...\"",
         "ANTHROPIC_API_KEY=\"sk-ant-api03-...\"'",
-        "anthropic.___api_key=API_KEY"
+        "anthropic.___"
       ],
       "mustMatch": [
         "flowchart\\s+LR",

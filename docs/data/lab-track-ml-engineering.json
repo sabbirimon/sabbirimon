@@ -15,7 +15,7 @@
       "mustContain": [
         "capture_output=True,",
         "text=True",
-        "AutoTokenizer.from_pretrainedmodel_name",
+        "AutoTokenizer.from_pretrained",
         "padding=\"max_length\",",
         "truncation=True,",
         "max_length=512"
@@ -279,7 +279,7 @@
         "--host",
         "--port",
         "item.id",
-        "HTTPExceptionstatus_code=404,"
+        "HTTPException"
       ],
       "mustMatch": [
         "python3\\s+--version",
@@ -345,7 +345,7 @@
         "uciml/pima-indians-diabetes-database",
         "pima-indians-diabetes-database.zip",
         "sklearn.ensemble",
-        "RandomForestClassifiern_estimators=100,"
+        "RandomForestClassifier"
       ],
       "mustMatch": [
         "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+upgrade\\s+-y",
@@ -378,7 +378,7 @@
         "sklearn.datasets",
         "sklearn.linear_model",
         "model.py",
-        "model.predictfeatures0"
+        "model.predict"
       ],
       "mustMatch": [
         "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+upgrade\\s+-y",
@@ -411,7 +411,7 @@
         "sklearn.ensemble",
         "sklearn.model_selection",
         "sklearn.metrics",
-        "RandomForestClassifiern_estimators=100,"
+        "RandomForestClassifier"
       ],
       "mustMatch": [
         "mkdir\\s+fastapi-ml-project",
@@ -440,10 +440,10 @@
       },
       "mustContain": [
         "venv/bin/activate",
-        "logging.getLogger__name__",
-        "FastAPIlifespan=lifespan",
+        "logging.getLogger",
+        "FastAPI",
         "time.time",
-        "HTTPExceptionstatus_code=400,",
+        "HTTPException",
         "detail=\"Title"
       ],
       "mustMatch": [
@@ -477,7 +477,7 @@
         "docker-compose.yml",
         "CONTENT_TYPE_LATEST",
         "fastapi.responses",
-        "logging.getLogger__name__"
+        "logging.getLogger"
       ],
       "mustMatch": [
         "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+upgrade\\s+-y",
@@ -542,7 +542,7 @@
         "--build",
         "app.api",
         "app.db",
-        "FastAPIlifespan=lifespan",
+        "FastAPI",
         "sqlalchemy.ext.asyncio"
       ],
       "mustMatch": [
@@ -674,7 +674,7 @@
         "requirements.txt",
         "langchain_community.document_loaders",
         "os.path.dirnameos.path.abspath__file__",
-        "os.path.dirnamecurrent_dir",
+        "os.path.dirname",
         "encoding='utf-8'"
       ],
       "mustMatch": [
@@ -771,7 +771,7 @@
       "mustContain": [
         "venv/bin/activate",
         "HTTP",
-        "HTTPExceptionstatus_code=___,",
+        "HTTPException",
         "detail=\"Model",
         "HTTPExceptionstatus_code=404,",
         "--host"
@@ -804,7 +804,7 @@
       "mustContain": [
         "venv/bin/activate",
         "HTTP",
-        "HTTPExceptionstatus_code=___,",
+        "HTTPException",
         "detail=\"Model",
         "HTTPExceptionstatus_code=404,",
         "--host"
@@ -838,7 +838,7 @@
         "venv/bin/activate",
         "np.array",
         "comment.report_count",
-        "model.predictfeatures",
+        "model.predict",
         "main.py",
         "POST"
       ],
@@ -871,7 +871,7 @@
         "venv/bin/activate",
         "np.array",
         "comment.report_count",
-        "model.predictfeatures",
+        "model.predict",
         "main.py",
         "POST"
       ],
@@ -903,7 +903,7 @@
       "mustContain": [
         "venv/bin/activate",
         "fastapi.security",
-        "HTTPExceptionstatus_code=403,",
+        "HTTPException",
         "detail=\"Invalid",
         "sklearn.model_selection",
         "sklearn.linear_model"
@@ -935,9 +935,9 @@
       },
       "mustContain": [
         "venv/bin/activate",
-        "FastAPItitle=\"Versioned",
+        "FastAPI",
         "lenrequest.text",
-        "PredictionResponseV1prediction=prediction",
+        "PredictionResponseV1",
         "main.py",
         "POST"
       ],
@@ -1301,7 +1301,7 @@
         "awscliv2.zip",
         "./aws/install",
         "--region",
-        "random.choicePRODUCTS"
+        "random.choice"
       ],
       "mustMatch": [
         "sudo\\s+apt\\s+update",
@@ -1428,7 +1428,7 @@
       "mustContain": [
         "sklearn.datasets",
         "sklearn.ensemble",
-        "RandomForestClassifiern_estimators=100,",
+        "RandomForestClassifier",
         "random_state=42",
         "venv/bin/activate",
         "train_model.py"
@@ -1495,7 +1495,7 @@
         "--name",
         "/dev/null",
         "/tmp/train.py",
-        "save_checkpointreason='scheduled':",
+        "save_checkpoint",
         "--tail",
         "/tmp/checkpoint.json"
       ],
@@ -1530,7 +1530,7 @@
         "/bin/bash",
         "/app/server.py",
         "sklearn.ensemble",
-        "RandomForestClassifiern_estimators=10,"
+        "RandomForestClassifier"
       ],
       "mustMatch": [
         "docker\\s+run\\s+--name\\s+ml-inference-api\\s+-it\\s+--restart\\s+always\\s+python:3\\.11-slim\\s+/bin/bash",
@@ -1629,7 +1629,7 @@
         "--rm",
         "inference.py",
         "json.loadf",
-        "os.path.getsizecache_file"
+        "os.path.getsize"
       ],
       "mustMatch": [
         "docker\\s+run\\s+--mount\\s+type=tmpfs,dst=/tmp\\s+\\.\\.\\.",
@@ -1693,7 +1693,7 @@
         "Dockerfile.trainer",
         "--name",
         "monitor.py",
-        "read_latest_metricsn=5:",
+        "read_latest_metrics",
         "f.readlines"
       ],
       "mustMatch": [
@@ -1857,9 +1857,9 @@
         "fastapi-kafka-lab/microservice-a/app",
         "fastapi-kafka-lab/microservice-b/app",
         "aiokafka.errors",
-        "AIOKafkaProducerbootstrap_servers=KAFKA_BOOTSTRAP_SERVERS",
+        "AIOKafkaProducer",
         "producer.start",
-        "asyncio.sleep5"
+        "asyncio.sleep"
       ],
       "mustMatch": [
         "mkdir\\s+-p\\s+fastapi-kafka-lab/microservice-a/app",
@@ -1921,7 +1921,7 @@
       },
       "mustContain": [
         "model_registry.get_modelmodel_id",
-        "model.predictdata.features",
+        "model.predict",
         "model_registry.get_model",
         "model.predictrequest.features",
         "self.storage",
@@ -1953,12 +1953,12 @@
         "js": "# Building Two Simple Microservices - Implementation Lab\n# Write the commands that complete this lab.\n\n"
       },
       "mustContain": [
-        "FastAPItitle=\"Service",
+        "FastAPI",
         "requests.post",
         "requests.RequestException",
         "self.classes",
-        "random.choiceself.classes",
-        "model.predictrequest.input"
+        "random.choice",
+        "model.predict"
       ],
       "mustMatch": [
         "mkdir\\s+ml_microservices_lab",
@@ -2020,11 +2020,11 @@
       },
       "mustContain": [
         "CONTENT_TYPE_LATEST",
-        "logging.getLogger__name__",
+        "logging.getLogger",
         "np.random.random",
         "time.time",
         "request.get_json",
-        "model.predictfeatures"
+        "model.predict"
       ],
       "mustMatch": [
         "aws\\s+configure",
@@ -2156,7 +2156,7 @@
         "--output",
         "key-pair-imon-poc.pem",
         "file.read",
-        "head_node.private_ip.applylambda"
+        "head_node.private_ip.apply"
       ],
       "mustMatch": [
         "aws\\s+configure",
@@ -2189,7 +2189,7 @@
         "--output",
         "key-pair-imon-poc.pem",
         "file.read",
-        "head_node.private_ip.applylambda"
+        "head_node.private_ip.apply"
       ],
       "mustMatch": [
         "aws\\s+configure",
@@ -2450,10 +2450,10 @@
       "mustContain": [
         "apscheduler.schedulers.background",
         "werkzeug.middleware.dispatcher",
-        "joblib.loadMODEL_PATH",
+        "joblib.load",
         "request.json",
         "index=0",
-        "model_pipeline.predictdf"
+        "model_pipeline.predict"
       ],
       "mustMatch": [
         "import\\s+os",
@@ -2484,7 +2484,7 @@
         "venv/bin/activate",
         "my_project/feature_repo",
         "pd.DataFrame.from_dict",
-        "FeatureStorerepo_path=\".\"",
+        "FeatureStore",
         "store.get_historical_features",
         "store.get_online_features"
       ],
@@ -2778,7 +2778,7 @@
         "js": "# Data Exploration with Python\n# Write the commands that complete this lab.\n\n"
       },
       "mustContain": [
-        "np.arraydata",
+        "np.array",
         "student_data0.mean",
         "student_data1.mean",
         "pd.DataFrame",
@@ -2813,10 +2813,10 @@
       "mustContain": [
         "daily-bike-share.csv",
         "matplotlib.pyplot",
-        "plt.figurefigsize=9,",
+        "plt.figure",
         "fig.gca",
         "bike_datacol.value_counts.sort_index",
-        "feature.corrlabel"
+        "feature.corr"
       ],
       "mustMatch": [
         "sudo\\s+apt-get\\s+update",
@@ -2849,7 +2849,7 @@
         "sklearn.model_selection",
         "X_test.shape0",
         "sklearn.linear_model",
-        "LogisticRegressionC=1/reg,"
+        "LogisticRegression"
       ],
       "mustMatch": [
         "curl\\s+-o\\s+diabetes\\.csv\\s+\"https://raw\\.githubusercontent\\.com/Konami33/MlOps-Dataset/main/Data/diabetes\\.csv\"",
@@ -2881,7 +2881,7 @@
         "sklearn.preprocessing",
         "sklearn.decomposition",
         "PCAn_components=2.fitscaled_features",
-        "pca.transformscaled_features",
+        "pca.transform",
         "matplotlib.pyplot"
       ],
       "mustMatch": [
@@ -2912,7 +2912,7 @@
       "mustContain": [
         "penguins.csv",
         "ignore_index=True",
-        "penguins.sample10",
+        "penguins.sample",
         "sklearn.model_selection",
         "tensorflow.keras",
         "tensorflow.keras.models"
@@ -2944,9 +2944,9 @@
       },
       "mustContain": [
         "penguins.csv",
-        "pd.concatpenguins",
+        "pd.concat",
         "ignore_index=True",
-        "penguins.sample10",
+        "penguins.sample",
         "sklearn.model_selection",
         "torch.nn"
       ],
@@ -3118,7 +3118,7 @@
         "sklearn.preprocessing",
         "sklearn.ensemble",
         "sklearn.metrics",
-        "pd.Seriesiris.target"
+        "pd.Series"
       ],
       "mustMatch": [
         "mkdir\\s+-p\\s+model-switching/\\{model,app,docker\\}",
@@ -3315,8 +3315,8 @@
         "sklearn.model_selection",
         "sklearn.linear_model",
         "sklearn.metrics",
-        "mlflow.start_runrun_name=\"SGD_Regression_Trial\":",
-        "model.predictX_test"
+        "mlflow.start_run",
+        "model.predict"
       ],
       "mustMatch": [
         "import\\s+mlflow",
@@ -3415,7 +3415,7 @@
         "--allowed-hosts",
         "--cors-allowed-origins",
         "wine_quality_autologging.py",
-        "mlflow.start_runrun_name=\"RandomForest_Manual\":"
+        "mlflow.start_run"
       ],
       "mustMatch": [
         "sudo\\s+apt\\s+update",
@@ -3444,10 +3444,10 @@
       },
       "mustContain": [
         "mlflow.sklearn",
-        "mlflow.sklearn.load_modelmodel_uri",
-        "listmodel.feature_names_in_",
+        "mlflow.sklearn.load_model",
+        "list",
         "pd.DataFrame",
-        "model.predicttest_data",
+        "model.predict",
         "np.array"
       ],
       "mustMatch": [
@@ -3547,7 +3547,7 @@
         "max_length=______",
         "max_length=800",
         "f.read.strip",
-        "mlflow.start_runrun_name=\"___\":"
+        "mlflow.start_run"
       ],
       "mustMatch": [
         "sudo\\s+apt\\s+update",

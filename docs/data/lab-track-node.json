@@ -571,7 +571,7 @@
         "require",
         "$defineProperty",
         "es-define-property",
-        "assert.equal$defineProperty"
+        "assert.equal"
       ],
       "mustMatch": [
         "const\\s+assert\\s+=\\s+require\\('assert'\\);",
@@ -736,7 +736,7 @@
         "require",
         "http",
         "server",
-        "http.createServerfunction"
+        "http.createServer"
       ],
       "mustMatch": [
         "npm\\s+install\\s+finalhandler",
@@ -892,7 +892,7 @@
         "require",
         "gopd",
         "assert",
-        "assert.equaltypeof",
+        "assert.equal",
         "function"
       ],
       "mustMatch": [
@@ -925,7 +925,7 @@
         "require",
         "has-property-descriptors",
         "assert",
-        "assert.equalhasPropertyDescriptors",
+        "assert.equal",
         "true;"
       ],
       "mustMatch": [
@@ -958,7 +958,7 @@
         "require",
         "has-proto",
         "assert",
-        "assert.equaltypeof",
+        "assert.equal",
         "boolean"
       ],
       "mustMatch": [
@@ -1025,7 +1025,7 @@
         "require",
         "hasOwn",
         "hasown",
-        "assert.equalhasOwn"
+        "assert.equal"
       ],
       "mustMatch": [
         "const\\s+assert\\s+=\\s+require\\('assert'\\);",
@@ -1058,7 +1058,7 @@
         "createError",
         "require",
         "express",
-        "app.usefunction"
+        "app.use"
       ],
       "mustMatch": [
         "npm\\s+install\\s+http-errors",
@@ -1213,7 +1213,7 @@
         "name",
         "return",
         "animal",
-        "mergeanimal",
+        "merge",
         "animal.name"
       ],
       "mustMatch": [
@@ -1570,9 +1570,9 @@
         "require",
         "assert",
         "qs.parse",
-        "assert.deepEqualobj",
-        "qs.stringifyobj;",
-        "assert.equalstr"
+        "assert.deepEqual",
+        "qs.stringify",
+        "assert.equal"
       ],
       "mustMatch": [
         "var\\s+qs\\s+=\\s+require\\('qs'\\);",
@@ -1733,7 +1733,7 @@
       },
       "mustContain": [
         "example.unsafe.js",
-        "console.logBuffer20",
+        "console.log",
         "./node-v6.13.0-linux-x64/bin/node",
         "Buffer",
         "standard",
@@ -1967,7 +1967,7 @@
         "toidentifier",
         "toIdentifier",
         "require",
-        "console.logtoIdentifier",
+        "console.log",
         "Request"
       ],
       "mustMatch": [
@@ -2001,7 +2001,7 @@
         "http",
         "require",
         "typeis",
-        "http.createServerfunction"
+        "http.createServer"
       ],
       "mustMatch": [
         "npm\\s+install\\s+type-is",
@@ -2678,7 +2678,7 @@
         "require",
         "$defineProperty",
         "es-define-property",
-        "assert.equal$defineProperty"
+        "assert.equal"
       ],
       "mustMatch": [
         "const\\s+assert\\s+=\\s+require\\('assert'\\);",
@@ -2843,7 +2843,7 @@
         "require",
         "http",
         "server",
-        "http.createServerfunction"
+        "http.createServer"
       ],
       "mustMatch": [
         "npm\\s+install\\s+finalhandler",
@@ -3032,7 +3032,7 @@
         "require",
         "gopd",
         "assert",
-        "assert.equaltypeof",
+        "assert.equal",
         "function"
       ],
       "mustMatch": [
@@ -3065,7 +3065,7 @@
         "require",
         "has-property-descriptors",
         "assert",
-        "assert.equalhasPropertyDescriptors",
+        "assert.equal",
         "true;"
       ],
       "mustMatch": [
@@ -3098,7 +3098,7 @@
         "require",
         "has-proto",
         "assert",
-        "assert.equaltypeof",
+        "assert.equal",
         "boolean"
       ],
       "mustMatch": [
@@ -3165,7 +3165,7 @@
         "require",
         "hasOwn",
         "hasown",
-        "assert.equalhasOwn"
+        "assert.equal"
       ],
       "mustMatch": [
         "const\\s+assert\\s+=\\s+require\\('assert'\\);",
@@ -3198,7 +3198,7 @@
         "createError",
         "require",
         "express",
-        "app.usefunction"
+        "app.use"
       ],
       "mustMatch": [
         "npm\\s+install\\s+http-errors",
@@ -3452,7 +3452,7 @@
         "name",
         "return",
         "animal",
-        "mergeanimal",
+        "merge",
         "animal.name"
       ],
       "mustMatch": [
@@ -3971,9 +3971,9 @@
         "require",
         "assert",
         "qs.parse",
-        "assert.deepEqualobj",
-        "qs.stringifyobj;",
-        "assert.equalstr"
+        "assert.deepEqual",
+        "qs.stringify",
+        "assert.equal"
       ],
       "mustMatch": [
         "var\\s+qs\\s+=\\s+require\\('qs'\\);",
@@ -4134,7 +4134,7 @@
       },
       "mustContain": [
         "example.unsafe.js",
-        "console.logBuffer20",
+        "console.log",
         "./node-v6.13.0-linux-x64/bin/node",
         "Buffer",
         "standard",
@@ -4237,7 +4237,7 @@
         "seqqueue",
         "require",
         "queue",
-        "seqqueue.createQueue1000;"
+        "seqqueue.createQueue"
       ],
       "mustMatch": [
         "npm\\s+install\\s+seq-queue",
@@ -4434,7 +4434,7 @@
         "toidentifier",
         "toIdentifier",
         "require",
-        "console.logtoIdentifier",
+        "console.log",
         "Request"
       ],
       "mustMatch": [
@@ -4468,7 +4468,7 @@
         "http",
         "require",
         "typeis",
-        "http.createServerfunction"
+        "http.createServer"
       ],
       "mustMatch": [
         "npm\\s+install\\s+type-is",
@@ -4920,8 +4920,8 @@
         "data",
         "os.ReadFile",
         "/proc/self/status",
-        "log.Fatalerr",
-        "fmt.Printlnstringdata",
+        "log.Fatal",
+        "fmt.Println",
         "exec.Command"
       ],
       "mustMatch": [
@@ -4983,11 +4983,11 @@
         "js": "# Filesystem Isolation with chroot and pivot_root\n# Write the commands that complete this lab.\n\n"
       },
       "mustContain": [
-        "syscall.PivotRootnewRoot",
+        "syscall.PivotRoot",
         "oldRoot",
         "https",
         "//dl-cdn.alpinelinux.org/alpine/v3.20/releases/x86_64/alpine-minirootfs-3.20.3-x86_64.tar.gz",
-        "syscall.Mountrootfs",
+        "syscall.Mount",
         "rootfs"
       ],
       "mustMatch": [
@@ -6534,7 +6534,7 @@
       "mustContain": [
         "once",
         "sync.Once",
-        "once.Dofunc",
+        "once.Do",
         "fmt.Println",
         "never",
         "package"
@@ -6599,7 +6599,7 @@
       },
       "mustContain": [
         "func",
-        "WithTimeoutparent",
+        "WithTimeout",
         "Context",
         "timeout",
         "time.Duration",
@@ -6669,7 +6669,7 @@
         "import",
         "func",
         "nums",
-        "makechan"
+        "make"
       ],
       "mustMatch": [
         "package\\s+main",
@@ -7785,9 +7785,9 @@
         "define",
         "tables",
         "class",
-        "AuthorTable",
+        "Author",
         "name",
-        "Columnstr"
+        "Column"
       ],
       "mustMatch": [
         "You\\s+can\\s+define\\s+tables",
@@ -7919,7 +7919,7 @@
         "8000",
         "PATH_INFO",
         "REQUEST_METHOD",
-        "applicationenviron"
+        "application"
       ],
       "mustMatch": [
         "HTTP_HOST:\\s+localhost:8000",
@@ -7985,7 +7985,7 @@
         "capabilities",
         "@app.route",
         "/hello/name",
-        "greetingrequest"
+        "greeting"
       ],
       "mustMatch": [
         "From\\s+Lab\\s+02\\s+-\\s+Basic\\s+routing\\s+capabilities",
@@ -8051,7 +8051,7 @@
         "Flask-style",
         "@app.route",
         "/books/id",
-        "book_detailrequest"
+        "book_detail"
       ],
       "mustMatch": [
         "Decorator-based\\s+routing\\s+\\(Flask-style\\)",
@@ -8344,7 +8344,7 @@
       },
       "mustContain": [
         "function",
-        "buildMerkleTreedataBlocks",
+        "buildMerkleTree",
         "dataBlocks",
         "empty",
         "return",
