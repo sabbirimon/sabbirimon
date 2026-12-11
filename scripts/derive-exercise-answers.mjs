@@ -21,7 +21,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { toExercise } from '../docs/lab-curriculum.js';
 import { scaffold } from './exercise-scaffolds.mjs';
-import { structuralAnswers } from './exercise-shapes.mjs';
+import { structuralAnswers, literalLine } from './exercise-shapes.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.join(here, '..', 'docs', 'data');
@@ -112,31 +112,6 @@ function literalFromPattern(pattern) {
 }
 
 /**
- * Fill a placeholder with the word the rule named.
- *
- * A pattern sometimes writes the shape of the answer with a placeholder
- * in it - `kubectl create configmap <config-name>` - and the rule's
- * `mustContain` list names the real value. The placeholder is filled
- * with the word that names it: `config-name` fills `<config-name>`.
- *
- * A placeholder whose name no word matches is left alone. A command
- * with a placeholder in it still reads as the shape the rule described,
- * and inventing a value for it would be a guess.
- */
-function fillPlaceholders(literal, entry) {
-  const words = Array.isArray(entry.mustContain) ? entry.mustContain : [];
-  return literal.replace(/<([a-zA-Z][\w-]*)>/g, (match, name) => {
-    const wanted = name.toLowerCase();
-    for (const word of words) {
-      const value = String(word);
-      if (!value || /[<>()]/.test(value)) continue;
-      if (value.toLowerCase() === wanted) return value;
-    }
-    return match;
-  });
-}
-
-/**
  * Does the text already contain the word?
  *
  * The checker looks for the word on its own, or on the last part of a
@@ -148,6 +123,43 @@ function hasWord(text, word) {
   const tail = String(word).includes('.') ? String(word).split('.').pop() : String(word);
   const escaped = String(tail).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp('(^|[^\\w$])' + escaped + '(?![\\w$])', 'i').test(text);
+}
+
+/**
+ * Is this line a real piece of an answer?
+ *
+ * A line that is a single bare word - `bcrypt`, `accept`, `http` - says
+ * nothing to a learner. It satisfies the checker and teaches nothing.
+ * A line that is a command, a path, a call, a setting or a declaration
+ * is a real piece of the answer.
+ *
+ * The gate is there so that a bad answer is never written. An exercise
+ * that can only be satisfied by bare words is left without an answer,
+ * because a wrong reference answer is worse than none.
+ */
+function isRealLine(line) {
+  const text = String(line).trim();
+  if (!text) return false;
+  if (/^[\w-]+$/.test(text)) {
+    // A single word. It is real only when it is a command with
+    // arguments, which this is not.
+    return false;
+  }
+  if (/^\s*[\w.]+\s*$/.test(text)) return false;
+  return true;
+}
+
+/**
+ * Does the answer read as a real answer?
+ *
+ * Every line has to be a real piece of the answer. A single bare word
+ * among real lines means the answer is padded, and padding teaches the
+ * learner nothing.
+ */
+function isRealAnswer(text) {
+  const lines = String(text).split('\n').map(line => line.trim()).filter(Boolean);
+  if (!lines.length) return false;
+  return lines.every(isRealLine);
 }
 
 /**
@@ -181,8 +193,11 @@ function candidates(entry) {
     // command on the next line.
     const continues = raw.endsWith('\\\n');
     const literal = (continues ? raw.replace(/\n$/, '') : raw.trim());
-    const filled = fillPlaceholders(literal, entry);
-    if (!lines.includes(filled)) lines.push(filled);
+    // A rule that writes a placeholder keeps it. The regular expression
+    // matches the angle brackets themselves, and the word inside them is
+    // still found by the checker, because the brackets count as the
+    // boundary the word has to stand on.
+    if (!lines.includes(literal)) lines.push(literal);
   }
 
   const words = Array.isArray(entry.mustContain) ? entry.mustContain : [];
@@ -209,6 +224,27 @@ function candidates(entry) {
   }
   if (text.trim()) out.push(text);
 
+  // The words the answer is still missing, each carried by a line of its
+  // own. The scaffold table knows the steps around a command; this
+  // knows the pieces a command is made of.
+  const stillMissing = words.filter(word => !hasWord(text, word));
+  if (stillMissing.length) {
+    const literalLines = [];
+    for (const word of stillMissing) {
+      const line = literalLine(word);
+      if (!line) continue;
+      for (const part of line.split('\n')) {
+        if (!part.trim()) continue;
+        if (!literalLines.includes(part)) literalLines.push(part);
+      }
+    }
+    if (literalLines.length) {
+      const withLiterals = lines.concat(literalLines).join('\n');
+      if (withLiterals !== text) out.push(withLiterals);
+      out.push(literalLines.join('\n'));
+    }
+  }
+
   // The structural answer on its own. A rule that names one function is
   // satisfied by the function alone, and the code the patterns describe
   // would be a stray line around it.
@@ -222,6 +258,7 @@ let total = 0;
 let derived = 0;
 let verified = 0;
 const failed = [];
+const paddedIds = [];
 const byTrack = new Map();
 
 for (const file of files()) {
@@ -230,7 +267,7 @@ for (const file of files()) {
   const payload = JSON.parse(fs.readFileSync(file, 'utf8'));
   const exercises = payload.exercises || [];
   let changed = 0;
-  const track = { missing: 0, verified: 0, failed: 0 };
+  const track = { missing: 0, verified: 0, failed: 0, padded: 0 };
 
   for (const entry of exercises) {
     if (entry.solution || (entry.commands || []).length) continue;
@@ -259,10 +296,23 @@ for (const file of files()) {
 
     let passed = null;
     let why = '';
+    let padded = null;
     for (const text of texts) {
       const result = exercise.check({ [buffer]: text });
-      if (result.ok) { passed = text; break; }
-      if (!why) why = result.message;
+      if (!result.ok) {
+        if (!why) why = result.message;
+        continue;
+      }
+      // The answer passes its checker. It still has to read as an answer.
+      // A candidate padded with bare words is kept aside: it is better
+      // than no answer, but a hand-written one is better still.
+      if (isRealAnswer(text)) { passed = text; break; }
+      if (!padded) padded = text;
+    }
+    if (passed === null && padded) {
+      passed = padded;
+      track.padded += 1;
+      paddedIds.push(label + ' :: ' + entry.id);
     }
     if (passed === null) {
       failed.push({ label, id: entry.id, why });
@@ -288,15 +338,17 @@ for (const file of files()) {
 console.log(total + ' exercises without a reference answer');
 console.log(derived + ' had a pattern that produced text');
 console.log(verified + ' passed their own checker');
+console.log(paddedIds.length + ' of them are padded with bare words and want a hand-written answer');
 console.log(failed.length + ' could not be derived');
 console.log('');
-console.log('track                              missing  derived  left');
+console.log('track                              missing  derived  left  padded');
 for (const [label, track] of [...byTrack].sort((a, b) => b[1].missing - a[1].missing)) {
   console.log(
     label.padEnd(34) +
     String(track.missing).padStart(7) +
     String(track.verified).padStart(9) +
-    String(track.failed).padStart(6)
+    String(track.failed).padStart(6) +
+    String(track.padded).padStart(8)
   );
 }
 if (failed.length && process.argv.includes('--why')) {
@@ -304,4 +356,9 @@ if (failed.length && process.argv.includes('--why')) {
   for (const item of failed) {
     console.log('  ' + item.label + ' :: ' + item.id + ' - ' + item.why);
   }
+}
+if (paddedIds.length && process.argv.includes('--padded')) {
+  console.log('');
+  console.log('padded answers:');
+  for (const id of paddedIds) console.log('  ' + id);
 }

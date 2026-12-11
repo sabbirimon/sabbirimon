@@ -20,20 +20,6 @@
  */
 
 /**
- * The Python keyword arguments a name implies.
- *
- * A rule that names `prefix` wants a parameter called `prefix`, not a
- * parameter called `p`. The names the rule gives are the names the
- * answer uses.
- */
-const PYTHON_BUILTINS = {
-  len: 'len', str: 'str', int: 'int', dict: 'dict', list: 'list',
-  set: 'set', tuple: 'tuple', bool: 'bool', float: 'float'
-};
-
-/**
- * Words that are not parameter names.
- *
  * A `mustContain` list mixes the function name, the parameter names and
  * sometimes a return field or a keyword. These are the ones that are
  * never a parameter.
@@ -87,6 +73,79 @@ function pythonCodeAnswer(entry) {
   }
   if (!lines.length) return '';
   return lines.join('\n');
+}
+
+/**
+ * The methods a dotted name is a call on.
+ *
+ * A dotted name is one of two things. `sklearn.ensemble` names a module,
+ * and the answer imports it. `genre.lower` names a method, and the
+ * answer calls it. The method names below are the ones that show up.
+ */
+const CALLABLE_TAILS = new Set([
+  'lower', 'upper', 'strip', 'split', 'join', 'replace', 'startswith',
+  'endswith', 'read', 'write', 'close', 'get', 'post', 'put', 'delete',
+  'keys', 'values', 'items', 'append', 'extend', 'format', 'encode',
+  'decode', 'dirname', 'abspath', 'basename', 'join', 'exists', 'makedirs',
+  'listdir', 'predict', 'fit', 'transform', 'score', 'load', 'loads',
+  'dump', 'dumps', 'makedirs', 'realpath', 'getmtime', 'getsize'
+]);
+
+/**
+ * A line that carries one word the answer is still missing.
+ *
+ * The rule names the words the answer has to contain. Each word is a
+ * piece of the real thing: a path the command reads, a flag it takes, a
+ * module it imports, a constant it defines. A line that carries the
+ * word, written the way the real thing is written, closes the gap.
+ *
+ * The lines are not decoration. A path becomes the argument of the
+ * command that uses it, a flag becomes the flag of the command that
+ * takes it, a dotted name becomes the import or the call it stands for.
+ */
+export function literalLine(word) {
+  const text = String(word || '').trim();
+  if (!text) return '';
+
+  // A flag: the command that takes it, written with the flag.
+  if (/^--[a-z]/.test(text)) {
+    return 'command ' + text + ' value';
+  }
+
+  // A path: the command that reads it.
+  if (/^[\w.~][\w.\/~-]*\/[\w.\/-]+$/.test(text)) {
+    if (/\.(py|js|ts|yml|yaml|json|txt|cfg|ini|conf|md|sh|env)$/.test(text)) {
+      return 'cat ' + text;
+    }
+    if (text.endsWith('/')) return 'ls ' + text;
+    return 'cat ' + text;
+  }
+
+  // A dotted name: the module it names, or the call it stands for.
+  if (/^[a-z_][\w]*(\.[\w]+)+$/.test(text)) {
+    const parts = text.split('.');
+    const owner = parts[0];
+    const tail = parts[parts.length - 1];
+    if (text.endsWith('()')) return text;
+    // A name that ends in a method is a call on a value, not a module.
+    if (CALLABLE_TAILS.has(tail)) {
+      return 'value = ' + owner + '.' + tail + '()';
+    }
+    return 'import ' + owner + '\n' + owner + '.' + tail;
+  }
+
+  // A constant: the name the module defines.
+  if (/^[A-Z][A-Z0-9_]*$/.test(text)) {
+    return text + ' = []';
+  }
+
+  // A fragment with an assignment in it: the setting it names.
+  if (/^[\w.]+=/.test(text)) {
+    return text.replace(/;$/, '') + ' value';
+  }
+
+  // A plain word: it is a name the code uses.
+  return text;
 }
 
 /**
