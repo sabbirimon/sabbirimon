@@ -1774,6 +1774,77 @@ body.phonemode .pp-body kbd{display:none}
 @font-face{font-family:'Mulish';src:url('../fonts/mulish-regular.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:'Mulish';src:url('../fonts/mulish-extra-bold.ttf') format('truetype');font-weight:800;font-display:swap}
 
+/* ---- IMON addition: the visual settings --------------------------------
+   The player can change the reading font, the size of the text, the size of
+   the pixel canvas and whether the motion stays on. Everything here reads
+   from custom properties, so a change is one style write and the whole page
+   follows - no reload, no re-render of the canvas.
+
+   The defaults are exactly what the game looked like before, so a player who
+   never touches the settings sees no difference. */
+:root{
+  --tr-body-font:'VT323',ui-monospace,Menlo,monospace;
+  --tr-ui-font:'Silkscreen','Courier New',monospace;
+  --tr-body-size:20px;
+  --tr-scale:1;
+  --tr-canvas-scale:1;
+  --tr-motion:1;
+}
+/* A readable sans for players who find the terminal face hard going. The
+   pixel face is still used for the labels and the headings, so the game keeps
+   its character either way. */
+:root[data-font="readable"]{
+  --tr-body-font:'Mulish','Schibsted Grotesk',system-ui,sans-serif;
+  --tr-body-size:16px;
+  --tr-ui-font:'Mulish','Schibsted Grotesk',system-ui,sans-serif;
+}
+:root[data-font="mono"]{
+  --tr-body-font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --tr-body-size:16px;
+  --tr-ui-font:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+/* The sizes: a text scale that the player sets, applied to the body text and
+   to the panels that use it. */
+:root[data-size="large"]{--tr-body-size:24px}
+:root[data-size="xlarge"]{--tr-body-size:28px}
+:root[data-size="small"]{--tr-body-size:17px}
+/* The canvas: a bigger picture for a big screen, a smaller one for a small
+   one. The pixel art is drawn at its own resolution and scaled by the
+   browser, so it stays sharp. The scale itself is a game setting, not a
+   style, so it is applied by the game rather than by CSS. */
+:root[data-motion="off"]{--tr-motion:0}
+:root[data-motion="off"] *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){:root{--tr-motion:0}}
+/* The font and the size are applied to the game body and to the panels. */
+body{font-family:var(--tr-body-font);font-size:var(--tr-body-size)}
+.win>h2,.logo,.hint .goaltag,.legend kbd,.dpad button,.ab button,.big,.mlbtn,.mlnav button,.mlrow,.mlhdr pre,.mlf input,.mlf select,.mlcompose textarea,.eqsel select,.wrh,.wrbtns .btn,.role .rn,.dtab .dn,.phonebig,.diff .dn,.tag,.coachcard,.coachcard .ch1,.coachcard .ch1 button,.coachcard b,.cbtn,.w-btn,.w-tablink,.w-menuh,.w-menuhome{font-family:var(--tr-ui-font)}
+/* The text scale reaches the panels too, which use their own sizes. */
+.win .wb{font-size:calc(var(--tr-body-size) * .85)}
+.hint{font-size:calc(var(--tr-body-size) * .9)}
+
+/* ---- IMON addition: the settings rows ----------------------------------
+   The look controls are a group of small buttons, one row per setting. The
+   chosen button is filled and carries a tick, so the current choice is clear
+   without relying on colour alone. */
+.visbox{margin-top:22px;padding:16px 16px 18px;border:3px solid var(--edge);background:var(--panel2);box-shadow:4px 4px 0 var(--edge)}
+.vish{margin:0 0 12px;font-family:var(--tr-ui-font);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.visrow{display:grid;grid-template-columns:minmax(110px,150px) 1fr;gap:4px 14px;align-items:start;padding:11px 0;border-top:2px dashed rgba(35,31,26,.22)}
+.visrow:first-of-type{border-top:0;padding-top:2px}
+.vislabel{font-family:var(--tr-ui-font);font-size:12px;line-height:1.5;color:var(--ink);padding-top:6px}
+.visopts{display:flex;flex-wrap:wrap;gap:8px}
+.visnote{grid-column:2;font-size:calc(var(--tr-body-size) * .8);line-height:1.35;color:var(--muted)}
+/* The option buttons follow the game's own small-button language. */
+.visopts .snb{font-family:var(--tr-ui-font);font-size:11px;letter-spacing:.03em;padding:7px 11px;border:2px solid var(--edge);background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--edge)}
+.visopts .snb:hover{background:#fff}
+.visopts .snb.on{background:var(--bar);color:var(--barInk);box-shadow:3px 3px 0 var(--edge)}
+.visopts .snb:focus-visible{outline:3px solid var(--imon-teal,#2fbfa8);outline-offset:2px}
+.visbox>.btn{margin-top:16px;font-family:var(--tr-ui-font);font-size:12px}
+@media (max-width:640px){
+  .visrow{grid-template-columns:1fr}
+  .visnote{grid-column:1}
+  .vislabel{padding-top:0}
+}
+
 /* ---- IMON addition: one unified header ----------------------------------
    Upstream drew two stacked strips: a dark IMON bar and, right under it, a
    light game bar. Two thin bands with two borders read as clutter, and the

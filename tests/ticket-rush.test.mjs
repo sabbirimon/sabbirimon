@@ -515,3 +515,61 @@ test('imon.com.bd homepage, arcade, support lab, and sitemap integrate ticket-ru
   assert.ok(read('docs/sitemap.html').includes('href="ticket-rush/"'));
   assert.ok(read('docs/sw.js').includes("'ticket-rush/ticket-rush.js'"));
 });
+
+test('the player can change the font, the text size, the picture size and the movement', () => {
+  // The settings panel is a real screen with four rows of choices. Each
+  // choice writes one setting and the page follows immediately - no reload.
+  assert.match(js, /const VIS_KEY="ticketrush-visual";/);
+  assert.match(js, /const VIS_FONTS=\[\["pixel","Pixel \(the original\)"\],\["readable","Readable \(a plain sans\)"\],\["mono","System mono"\]\];/);
+  assert.match(js, /const VIS_SIZES=\[\["small","Small"\],\["normal","Normal"\],\["large","Large"\],\["xlarge","Largest"\]\];/);
+  assert.match(js, /const VIS_CANVAS=\[\["tiny","Tiny"\],\["small","Small"\],\["normal","Normal"\],\["large","Large"\],\["huge","Huge"\],\["giant","Giant"\]\];/);
+  assert.match(js, /const VIS_DEFAULTS=\{font:"pixel",size:"normal",canvas:"normal",motion:"on"\};/);
+  // The panel itself is drawn into the settings modal.
+  assert.match(js, /function renderSettings\(\)\{return`.*\$\{visRows\(\)\}/s);
+  assert.match(js, /function visRows\(\)\{/);
+  // Every choice is a button that says what it does.
+  assert.match(js, /data-a="vis-set" data-k="\$\{key\}" data-v="\$\{v\}"/);
+  // A damaged save cannot put the page into a state the controls cannot show.
+  assert.match(js, /if\(!VIS_FONTS\.some\(f=>f\[0\]===v\.font\)\)v\.font=VIS_DEFAULTS\.font;/);
+  assert.match(js, /if\(v\.motion!=="off"&&v\.motion!=="on"\)v\.motion=VIS_DEFAULTS\.motion;/);
+  // There is a way back to the original look.
+  assert.match(js, /data-a="vis-reset">Put the look back to normal/);
+  // The settings are applied before the first frame, so the page never shows
+  // the default look and then snaps to the saved one.
+  assert.match(js, /visApply\(\);\s*\napplyPhoneMode\(\);/);
+});
+
+test('the visual settings are real CSS, not just data attributes', () => {
+  // The font and the size come from custom properties, so one style write
+  // changes the whole page.
+  assert.match(css, /--tr-body-font:'VT323',ui-monospace,Menlo,monospace;/);
+  assert.match(css, /:root\[data-font="readable"\]\{/);
+  assert.match(css, /:root\[data-font="mono"\]\{/);
+  assert.match(css, /:root\[data-size="xlarge"\]\{--tr-body-size:28px\}/);
+  assert.match(css, /:root\[data-motion="off"\]\{--tr-motion:0\}/);
+  assert.match(css, /body\{font-family:var\(--tr-body-font\);font-size:var\(--tr-body-size\)\}/);
+  // The settings rows are styled - an unstyled panel would look broken.
+  for (const cls of ['.visbox', '.visrow', '.vislabel', '.visopts', '.visnote', '.vish']) {
+    assert.ok(css.includes(cls + '{'), `the settings panel has no rule for ${cls}`);
+  }
+  // The chosen option is marked with a tick as well as a colour, so the
+  // current choice does not depend on seeing the colour.
+  assert.match(js, /VIS\[key\]===v\?"&#10003; ":""/);
+  assert.match(js, /aria-pressed="\$\{VIS\[key\]===v\}"/);
+});
+
+test('the keyboard zoom and the picture-size setting are the same control', () => {
+  // The HUD advertises the - and + keys all shift, so they must work even
+  // while a dialogue is open. They used to sit below the dialogue block,
+  // where they were unreachable for most of the game.
+  const zoomAt = js.indexOf('if(!typing&&(e.key==="-"||e.key==="_"))');
+  const dlgAt = js.indexOf('if(S.dlg){');
+  assert.ok(zoomAt > -1, 'the zoom keys are not handled');
+  assert.ok(dlgAt > -1, 'the dialogue block is gone');
+  assert.ok(zoomAt < dlgAt, 'the zoom keys are still below the dialogue block');
+  // The picture-size setting offers the same steps the keys do.
+  assert.match(js, /const VIS_ZOOM=\{tiny:-2,small:-1,normal:0,large:1,huge:2,giant:3\};/);
+  // And the key moves the setting, so the panel never disagrees with the screen.
+  assert.match(js, /function visSyncZoom\(\)\{/);
+  assert.match(js, /if\(hit&&hit\[0\]!==VIS\.canvas\)\{VIS\.canvas=hit\[0\];visSave\(\);visApply\(\);/);
+});

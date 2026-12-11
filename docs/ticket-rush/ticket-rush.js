@@ -1903,9 +1903,81 @@ function renderHelp(){const tab=helpTabs().includes(S.modal.tab)?S.modal.tab:"ba
  <div class="htabs">${helpTabs().map(k=>[k,HELP[k]]).map(([k,v])=>`<button class="btn ${tab===k?"primary":""}" data-a="htab" data-t="${k}">${v[0]}</button>`).join("")}</div>
  <div class="hbody">${HELP[tab][1]}</div>
  <button class="btn" data-a="tut-start">Replay the full tour</button><button class="btn primary" data-a="mclose">Close</button></div></div></div>`}
+/* ---------- Visual settings (IMON addition) ----------
+   The player can change how the game looks: the reading font, the size of
+   the text, the size of the picture, and whether the screen moves at all.
+
+   The choices are written to the document as data attributes, and the CSS
+   reads them. That means a change takes effect on the whole page at once,
+   with no reload and no redraw of the canvas, and the settings survive a
+   return to the site because they are also saved in this browser.
+
+   The defaults are the way the game looked before, so a player who never
+   touches this sees no difference at all. */
+const VIS_KEY="ticketrush-visual";
+/* The choices the player is offered. The value is what goes in the data
+   attribute; the label is what the player reads. */
+const VIS_FONTS=[["pixel","Pixel (the original)"],["readable","Readable (a plain sans)"],["mono","System mono"]];
+const VIS_SIZES=[["small","Small"],["normal","Normal"],["large","Large"],["xlarge","Largest"]];
+const VIS_CANVAS=[["tiny","Tiny"],["small","Small"],["normal","Normal"],["large","Large"],["huge","Huge"],["giant","Giant"]];
+const VIS_DEFAULTS={font:"pixel",size:"normal",canvas:"normal",motion:"on"};
+function visLoad(){
+  let raw=null;try{raw=JSON.parse(localStorage.getItem(VIS_KEY)||"null")}catch(e){}
+  const v=Object.assign({},VIS_DEFAULTS,raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{});
+  // Only keep values we actually offer, so a damaged save cannot put the
+  // page into a state the controls cannot show.
+  if(!VIS_FONTS.some(f=>f[0]===v.font))v.font=VIS_DEFAULTS.font;
+  if(!VIS_SIZES.some(f=>f[0]===v.size))v.size=VIS_DEFAULTS.size;
+  if(!VIS_CANVAS.some(f=>f[0]===v.canvas))v.canvas=VIS_DEFAULTS.canvas;
+  if(v.motion!=="off"&&v.motion!=="on")v.motion=VIS_DEFAULTS.motion;
+  return v;
+}
+let VIS=visLoad();
+function visSave(){try{localStorage.setItem(VIS_KEY,JSON.stringify(VIS))}catch(e){}}
+/* The zoom the player chose, in the same steps the - and + keys use. The
+   keyboard can go from -2 to +3, so the setting offers the same five steps and
+   the two controls agree with each other. */
+const VIS_ZOOM={tiny:-2,small:-1,normal:0,large:1,huge:2,giant:3};
+function visZoom(){return VIS_ZOOM[VIS.canvas]!=null?VIS_ZOOM[VIS.canvas]:0}
+/* When the player zooms with the keyboard, the picture-size setting follows,
+   so the settings panel always tells the truth about what is on screen. */
+function visSyncZoom(){
+  const z=window.ZOOM||0;
+  const hit=VIS_CANVAS.find(c=>VIS_ZOOM[c[0]]===z);
+  if(hit&&hit[0]!==VIS.canvas){VIS.canvas=hit[0];visSave();visApply();uiDirty=true;
+    if(S&&S.modal&&S.modal.type==="settings")S.modal={type:"settings"}}
+}
+function visApply(){
+  const r=document.documentElement;
+  r.setAttribute("data-font",VIS.font);
+  r.setAttribute("data-size",VIS.size);
+  r.setAttribute("data-canvas",VIS.canvas);
+  r.setAttribute("data-motion",VIS.motion);
+  /* The canvas zoom is a separate scale the game already knows how to
+     change, so the picture size setting drives the same value the - and +
+     keys change. */
+  window.ZOOM=visZoom();
+  if(typeof resize==="function")resize();
+}
+function visSet(key,val){
+  if(!(key in VIS_DEFAULTS))return;
+  VIS[key]=val;visSave();visApply();uiDirty=true;
+  if(S&&S.modal&&S.modal.type==="settings")S.modal={type:"settings"};
+}
+/* The settings panel's own rows. */
+function visRows(){
+  const row=(label,key,opts,note)=>`<div class="visrow"><span class="vislabel">${label}</span><span class="visopts" role="group" aria-label="${label}">${opts.map(([v,l])=>`<button class="snb ${VIS[key]===v?"on":""}" data-a="vis-set" data-k="${key}" data-v="${v}" aria-pressed="${VIS[key]===v}">${VIS[key]===v?"&#10003; ":""}${l}</button>`).join("")}</span>${note?`<span class="visnote">${note}</span>`:""}</div>`;
+  return`<div class="visbox"><h3 class="vish">How it looks</h3>
+  ${row("Reading font","font",VIS_FONTS,"The pixel face is the original. The readable face is easier on the eyes for long reading.")}
+  ${row("Text size","size",VIS_SIZES)}
+  ${row("Picture size","canvas",VIS_CANVAS,"The office is drawn as pixels, so a bigger picture is still sharp.")}
+  ${row("Movement","motion",[["on","On"],["off","Off"]],"Turning movement off stops the animations and the flashing.")}
+  <button class="btn" data-a="vis-reset">Put the look back to normal</button></div>`;
+}
 function renderSettings(){return`<div class="modal"><div class="win" role="dialog" aria-modal="true" aria-label="Settings"><h2><span>Settings</span><span>Game is paused</span></h2><div class="wb">
  <p style="margin-top:0">${clsDiff()?`Difficulty: <b>${DIFF[clsDiff()].label}</b>, set by your teacher for ${esc(CLS.cname)}.`:"Difficulty (you can change this any time):"}</p>
  <div class="diffs">${Object.entries(DIFF).map(([k,d])=>`<button class="diff ${S.diff===k?"rec":""}" data-a="setdiff" data-diff="${k}"><span class="dn">${d.label}${S.diff===k?' <span class="tag">Current</span>':""}</span><span class="dd">${d.desc}</span></button>`).join("")}</div>
+ ${visRows()}
  <div class="audrow"><label for="musvol">Music volume</label><input type="range" id="musvol" min="0" max="100" step="5" value="${Math.round(AUD.music*100)}"><span id="musval">${Math.round(AUD.music*100)}%</span></div>
  <button class="btn" data-a="mute">${muted?"Sound effects: off":"Sound effects: on"}</button><button class="btn" data-a="help">Help guide</button><button class="btn" data-a="tut-start">Replay the full tour</button>${PROF.on?`<button class="btn" data-a="me-open">My badge &amp; case files</button>`:`<button class="btn" data-a="hr-edit">Make it yours: name and look</button>`}<button class="btn" data-a="feedback">Send feedback</button><button class="btn" data-a="bk-save">Back up my progress</button><button class="btn" data-a="stats-toggle" title="Anonymous counts of shifts and ticket scores. No names, emails or anything you type.">${statsOn(true)?"Anonymous play stats: on":"Anonymous play stats: off"}</button>
  <div><button class="btn primary" data-a="mclose">Back to the game</button><button class="btn" data-a="savequit">Save &amp; quit to title</button></div></div></div></div>`}
@@ -10619,6 +10691,10 @@ document.addEventListener("click",e=>{
    case"cchip":{const el=document.getElementById(d.k);if(el){el.value=d.c;el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(_){}}return}
    case"crun":{const el=document.getElementById(d.k);if(el&&el.value.trim())el.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true}));else if(el)el.focus();return}
    case"settings":S.modal={type:"settings"};break;
+   /* IMON addition: the visual settings. Each button sets one key and the
+      page follows immediately. */
+   case"vis-set":visSet(d.k,d.v);break;
+   case"vis-reset":VIS=Object.assign({},VIS_DEFAULTS);visSave();visApply();uiDirty=true;if(S&&S.modal)S.modal={type:"settings"};break;
    case"help":S.modal={type:"help",tab:"basics"};break;
    // Phone HELP pill: while a ticket is being worked, open that ticket's help first (the full guide is one tap away)
    case"help-pill":{const st=S.screen==="game"&&!S.cut&&stuckTicket();S.modal=st?{type:"tkhelp",id:st.id,n:0,full:true}:{type:"help",tab:"basics"};break}
@@ -10798,6 +10874,14 @@ document.addEventListener("keydown",e=>{
   if(S.cut&&!S.dlg&&(e.key==="Escape")){endCut();return}
   if(S.cut&&e.key==="Escape"&&S.dlg){endCut();return}
   const typing=/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||"");
+  /* IMON addition: the zoom keys work at any time. They used to sit at the
+     bottom of this handler, below the dialogue block, so they did nothing
+     while anyone was talking - and the HUD advertises them all shift. The
+     keyboard zoom and the picture-size setting are the same control, so the
+     key also updates the setting and the panel never disagrees with the
+     screen. */
+  if(!typing&&(e.key==="-"||e.key==="_")){window.ZOOM=Math.max(-2,(window.ZOOM||0)-1);visSyncZoom();resize();e.preventDefault();return}
+  if(!typing&&(e.key==="="||e.key==="+")){window.ZOOM=Math.min(3,(window.ZOOM||0)+1);visSyncZoom();resize();e.preventDefault();return}
   if(S.modal&&S.modal.type==="wave"&&e.key==="Enter"){e.preventDefault();const b=document.querySelector('[data-a="wave-next"]');if(b)b.click();return}
   if(S.modal&&S.modal.type!=="note"&&e.key==="Escape"){waveClosed("wave-breather");S.modal=null;uiDirty=true;renderUI();return}
   if(S.pc.open){
@@ -10819,8 +10903,6 @@ document.addEventListener("keydown",e=>{
   if(e.key===" "||e.key==="Enter"||e.key==="e"||e.key==="E"){interact();e.preventDefault()}
   if(e.key==="p"||e.key==="P"){S.paused=!S.paused;uiDirty=true}
   if(e.key==="m"||e.key==="M"){if(AUD.music>0){AUD.lastVol=AUD.music;setMusicVol(0);toast("Music off (press M to turn it back on)")}else{setMusicVol(AUD.lastVol||0.4);toast("Music on")}}
-  if(e.key==="-"||e.key==="_"){window.ZOOM=Math.max(-2,(window.ZOOM||0)-1);resize()}
-  if(e.key==="="||e.key==="+"){window.ZOOM=Math.min(3,(window.ZOOM||0)+1);resize()}
 });
 document.addEventListener("keyup",e=>{if(e.key in KEYDIR)releaseDir(KEYDIR[e.key])});
 window.addEventListener("blur",()=>{held.length=0});
@@ -10834,6 +10916,9 @@ document.querySelector('[data-btn="b"]').addEventListener("pointerdown",e=>{e.pr
 window.addEventListener("resize",()=>{applyPhoneMode();syncImonBar();if(S.screen==="game")resize()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(TILES)buildMapCanvas();if(S&&S.screen==="game")resize()});
 if(window.ResizeObserver){const ro=new ResizeObserver(()=>{if(S&&S.screen==="game")resize()});[".hud",".hint",".legend"].forEach(q=>{const el=document.querySelector(q);if(el)ro.observe(el)})}
+/* IMON addition: the visual settings are applied before the first frame, so
+   the page never flashes the default look and then the saved one. */
+visApply();
 applyPhoneMode();npInit();applyRoute();requestAnimationFrame(loop);
 setTimeout(()=>track("visit",{msg:routeFromHash(),ref:refHost()}),1500);
 /* ---- Bridge for alert.js (IMON addition, not part of the upstream port) ----
