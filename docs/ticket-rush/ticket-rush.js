@@ -6374,9 +6374,16 @@ function saveFresh(){if(!S||S.screen!=="game"||!S.saveStale||document.hidden)ret
    WEBSITE: home, about, support, routing
    ========================================================= */
 const CREATOR="AmirHussein Akhwand",CONTACT="contact@ticketrushgame.com",KOFI="https://ko-fi.com/ticketrushgame";
-// Tip button (top bar, home page hero, support band, footer). A small pixel coffee cup keeps a hint of the game.
+/* IMON addition: the tip button is gone. The upstream build asks for money in
+   five places - the top bar, the mobile menu, the home page hero, the support
+   band and the footer - and none of them belong on a page that lives inside
+   somebody else's site. The game is free here and stays free.
+
+   The function is kept, returning nothing, so the five places that call it
+   keep working and a future refresh from upstream does not have to merge
+   five separate call sites. */
 const CUP_SVG=`<svg class="cup" viewBox="0 0 12 11" width="18" height="17" aria-hidden="true" shape-rendering="crispEdges"><g fill="currentColor"><rect x="3" y="0" width="1" height="2" opacity=".55"/><rect x="6" y="0" width="1" height="2" opacity=".55"/><rect x="1" y="3" width="8" height="5"/><rect x="9" y="4" width="2" height="1"/><rect x="10" y="4" width="1" height="3"/><rect x="9" y="6" width="2" height="1"/><rect x="2" y="8" width="6" height="1"/><rect x="0" y="9" width="11" height="1"/></g></svg>`;
-function kofiBtn(cls){return`<a href="${KOFI}" target="_blank" rel="noopener" class="w-btn w-kofi ${cls||""}">${CUP_SVG}Buy me a coffee</a>`}
+function kofiBtn(cls){return""}
 /* ---------- Updates page (#updates): what's new in each version. Add new versions at the top. ---------- */
 const UPDATES=[
  {v:"2.8.1",date:"December 7, 2026",title:"A last check before you close",short:"A last check before you close a ticket, so it always goes where you meant.",items:[
@@ -6864,7 +6871,8 @@ function renderUpdates(){
 
 function renderAbout(){
   const faq=[["Is it free?","Yes. Ticket Rush is free to play in your browser. No account or download needed."],
-   ["How can I support it?","Play it and share it with someone trying to break into IT. If you'd like to chip in, you can leave a tip on <a href=\""+KOFI+"\" target=\"_blank\" rel=\"noopener\" style=\"white-space:nowrap\">Ko-fi</a>. It's optional, and the game stays free either way."],
+   /* IMON addition: the tip answer is gone with the tip button. */
+   ["How can I support it?","Play it and share it with someone trying to break into IT. It is free, and it stays free here."],
    ["Who is it for?","Anyone trying to break into IT: students, career changers, bootcamp grads, and people studying for certifications like CompTIA A+. No experience needed. The Beginner difficulty and guided tour teach you as you go."],
    ["Are the tools real?","They're simulations of the kinds of tools real help desks use: a directory console for user accounts, a ticketing system, Command Prompt, Remote Desktop, Task Manager, Device Manager and system settings. The names in the game are made up, but the skills carry over to the real thing. Nothing connects to a real system, so you can't break anything."],
    ["Will it help me with CompTIA A+?","It's built around the skills A+ covers, like hardware, operating systems, networking basics, security, and troubleshooting, so it's a hands-on way to practice what you're studying. It isn't official CompTIA material."],
@@ -6890,7 +6898,7 @@ function renderAbout(){
     <p>Now and then, after a shift, the game may ask how it's going: a star rating, a few taps and an optional comment. It only sends what you pick or write, never your name, and you can say "Not now" or "Don't ask me again". A comment only ever appears on this website if you tick "You can quote my comment", and then without a name. It doesn't ask if you turned off anonymous play stats.</p></div>`)}
    ${sec("about","contact","Contact",`<div class="w-contact"><div><h3>Email</h3><p>Questions, feedback, bug reports or partnership ideas: <a href="mailto:${CONTACT}">${CONTACT}</a></p></div>
     <div><h3>Find us on</h3><p>Updates, clips and behind the scenes at @ticketrushgame.</p>${socialRow()}</div>
-    <div><h3>Support</h3><p>Tips keep the game free: ${kofiBtn("w-btn-quiet")}</p></div></div>`,"w-alt")}
+    <div><h3>Support</h3><p>Play it and share it with someone trying to break into IT.</p></div></div>`,"w-alt")}
   </main>${siteFooter()}`;
 }
 function drawPreview(){
@@ -7038,21 +7046,17 @@ function startReveal(scr){
   els.forEach(el=>{if(el.getBoundingClientRect().top<vh*.92)return;el.classList.add("w-rv");startReveal.io.observe(el)})}
 /* Tips open Ko-fi's own tip box in a pop-up over the page, so people don't leave the site.
    The payment happens inside Ko-fi's frame (card or PayPal); the page never sees payment details.
-   Ctrl/Cmd-click still opens Ko-fi in a new tab, and the pop-up has a link to do the same. */
+   Ctrl/Cmd-click still opens Ko-fi in a new tab, and the pop-up has a link to do the same.
+
+   IMON addition: the tip box is switched off. The button that opened it is gone,
+   so nothing should be able to reach this code any more - but the click handler
+   below still matches any stray Ko-fi link, so the box is left in place and
+   simply never opened. The keyboard handler stays too, for the same reason. */
 const KOFI_EMBED=KOFI+"/?hidefeed=true&widget=true&embed=true&preview=true";
-function kofiOpen(){let m=document.getElementById("kofimodal");
-  if(!m){m=document.createElement("div");m.id="kofimodal";m.className="kofimodal";m.hidden=true;
-    m.innerHTML=`<div class="kf-box" role="dialog" aria-modal="true" aria-labelledby="kf-title"><div class="kf-head"><h2 id="kf-title">${CUP_SVG}Buy me a coffee</h2><button type="button" class="kf-x" data-kfclose aria-label="Close">&times;</button></div>
-      <p class="kf-note">Tips keep Ticket Rush free, with no ads. Payments are handled securely by Ko-fi.</p>
-      <div class="kf-frame"><p class="kf-wait">Loading Ko-fi&hellip;</p></div>
-      <p class="kf-alt">Not loading? <a href="${KOFI}" target="_blank" rel="noopener" data-kofi-out>Open Ko-fi in a new tab</a></p></div>`;
-    document.body.appendChild(m);
-    m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-kfclose]"))kofiClose()});}
-  const fr=m.querySelector(".kf-frame");if(!fr.querySelector("iframe")){const f=document.createElement("iframe");f.src=KOFI_EMBED;f.title="Tip Ticket Rush on Ko-fi";f.setAttribute("allow","payment");f.addEventListener("load",()=>fr.classList.add("ready"));fr.appendChild(f)}
-  kofiOpen.back=document.activeElement;m.hidden=false;document.documentElement.classList.add("kf-lock");m.querySelector(".kf-x").focus();track("kofi")}
+function kofiOpen(){return}
 function kofiClose(){const m=document.getElementById("kofimodal");if(!m||m.hidden)return;m.hidden=true;document.documentElement.classList.remove("kf-lock");if(kofiOpen.back&&kofiOpen.back.focus)kofiOpen.back.focus()}
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="'+KOFI+'"]');if(!a||a.hasAttribute("data-kofi-out"))return;
-  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();siteMenu&&siteMenu(false);kofiOpen()});
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();siteMenu&&siteMenu(false);});
 document.addEventListener("keydown",e=>{const m=document.getElementById("kofimodal");if(!m||m.hidden)return;
   if(e.key==="Escape"){e.preventDefault();kofiClose();return}
   if(e.key==="Tab"){const f=[...m.querySelectorAll("button,a,iframe")];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}},true);
@@ -9287,6 +9291,39 @@ function titlePrimary(){const sd=startDayNum(),done=getProgress().tier1||0,df=td
   if(allDaysDone()&&sd>=maxDay()&&!pickDay)return`<div class="tm-block">${btn(`Replay Day ${sd}`,`data-a="start" data-diff="${df}"`)}<p class="tm-sub">You finished every Tier 1 day. Pick any day to play again.</p>${certState()?'<button class="tm-link" data-a="me-cert" data-nav="cert">See your certificate</button>':'<span class="tm-sub">Pass Mike\'s review on Day '+maxDay()+' to earn your certificate.</span>'}</div>`;
   if(sd<=done)return`<div class="tm-block">${btn(`Replay Day ${sd}`,`data-a="start" data-diff="${df}"`)}<p class="tm-sub">${esc(dayShort(sd))} · New coworkers, new tickets. Your progress stays.</p>${sd!==nextDayNum()?`<button class="tm-link" data-a="pickday-reset" data-nav="reset">Back to Day ${nextDayNum()}</button>`:""}</div>`;
   return`<div class="tm-block">${btn(sd>1?`Start Day ${sd}`:"Start Day 1",`data-a="start" data-diff="${df}"`)}<p class="tm-sub">${esc(dayShort(sd))} · ${cnt} tickets · ${DL}</p></div>`}
+/* IMON addition: the path strip has to hold every chapter, not just the four
+   the port arrived with. Twelve days plus the More node do not fit on one
+   line inside the side panel, and the strip used to run straight out of the
+   panel and off the side of the screen.
+
+   The nodes wrap, but a wrapped row has to know that it is a row: the
+   dashed line that joins the days is drawn on the nodes themselves, and a
+   line that crossed from the end of one row to the start of the next would
+   run backwards through the panel.
+
+   How many nodes fit on a line depends on the width of the panel, which
+   depends on the window, so the row starts are worked out after the nodes
+   have been laid out rather than guessed at. This runs on every redraw and
+   on every resize. */
+function pathRows(){
+  const list=document.querySelector("#tm-menu .tm-path");
+  if(!list)return;
+  const items=[...list.children];
+  for(const item of items)item.classList.remove("rowstart","rowend");
+  let rowTop=null;
+  for(const item of items){
+    const top=item.offsetTop;
+    if(top!==rowTop){rowTop=top;item.classList.add("rowstart")}
+  }
+  /* The last node of each row stops the line at the edge of that row. */
+  rowTop=null;
+  for(const item of items){
+    const top=item.offsetTop;
+    if(top!==rowTop)rowTop=top;
+    const next=item.nextElementSibling;
+    if(!next||next.offsetTop!==top)item.classList.add("rowend");
+  }
+}
 function titlePath(){const done=getProgress().tier1||0,next=nextDayNum(),sd=startDayNum(),open=clsDays();
   const days=Object.keys(DAYS).map(Number).sort((a,b)=>a-b);
   const nodes=days.map(n=>{const nm=esc(dayShort(n)),cur=n===sd?' aria-current="step"':"";
@@ -9365,7 +9402,13 @@ function tdSceneSize(){const ph=document.body.classList.contains("phonemode"),w=
   if(ph&&!side){const tw=Math.max(8,Math.min(MW,Math.floor((Math.min(w,620)-40)/32)));return{sc:2,w:tw,h:h<600?4:h<760?6:7}}
   if(side)return{sc:2,w:Math.max(8,Math.min(14,Math.floor((w*.42)/32))),h:Math.max(5,Math.min(10,Math.floor((h-110)/32)))};
   if(w<1000)return{sc:2,w:Math.max(8,Math.min(20,Math.floor((w-48)/32))),h:h<760?7:9};
-  if(w>=1600&&h>=900)return{sc:3,w:20,h:12};
+  /* IMON addition: the office scene grows to use the room it is given. The
+     port drew it at 640x384 on every desktop, which left a wide screen with a
+     small picture in a large empty page. The map is 30 tiles wide, so there is
+     room to show more of the office; the tiles stay the same size on screen
+     (the scale is 2 or 3), only the number of tiles on show changes. */
+  if(w>=1600&&h>=900)return{sc:3,w:22,h:12};
+  if(w>=1280&&h>=760)return{sc:2,w:24,h:12};
   return{sc:2,w:w<1280?15:20,h:h<700?10:12}}
 const TD_DOG=[[2,8],[9,8],[9,7],[17,7],[17,9],[12,9],[4,9],[2,8]];
 function initTitleScene(){cancelAnimationFrame(TD.anim);const cv=document.getElementById("tm-cv");if(!cv)return;
@@ -9400,6 +9443,7 @@ function showTitle(){syncImonBar();if(CLS&&!CLSF.pull)classPull();const scr=docu
     const face=document.getElementById("tm-face");if(face){const fc=face.getContext("2d");fc.imageSmoothingEnabled=false;drawChar(fc,0,1,0,0,playerPal())}
     if(TD.sheet)renderSheet()}
   else{TD.sheet=null;scr.innerHTML=renderTitle();TD.lock=key;initTitleScene();TD.t0=performance.now()}
+  pathRows();
   titleFocus(TD.fromArc?'[data-nav="arcade"]':sel);TD.fromArc=false}
 function tdItems(){const all=[...document.querySelectorAll("#tm-menu [data-nav]")].filter(el=>!el.closest("#tsheet")&&!el.disabled&&el.offsetParent!==null);
   const ae=document.activeElement,stop=all.includes(ae)&&ae.dataset.nav==="path"?ae:(all.find(el=>el.dataset.nav==="path"&&el.classList.contains("cur"))||all.find(el=>el.dataset.nav==="path"));
@@ -9433,7 +9477,7 @@ function titleKeys(e){if(!S||(S.screen!=="title"&&S.screen!=="arcade"))return fa
   return false}
 function titleGo(){const b=document.getElementById("tm-primary");if(b)b.click()}
 document.addEventListener("keydown",e=>{if(titleKeys(e)){e.preventDefault();e.stopImmediatePropagation()}},true);
-let tdRz=0;window.addEventListener("resize",()=>{clearTimeout(tdRz);tdRz=setTimeout(()=>{if(S&&S.screen==="title"&&document.getElementById("tm-cv"))initTitleScene()},150)});
+let tdRz=0;window.addEventListener("resize",()=>{clearTimeout(tdRz);tdRz=setTimeout(()=>{if(S&&S.screen==="title"&&document.getElementById("tm-cv"))initTitleScene();pathRows()},150)});
 /* =========================================================
    MINI GAMES (S.screen "arcade", #play/arcade)
    Prompt Panic: coworkers describe a problem, you type the command.

@@ -1258,7 +1258,12 @@ body.phonemode .pc .snclose .sngrph{margin-left:0}body.phonemode .pc .sncfrow{gr
 .kbwrap{display:flex;gap:12px;padding:0 14px 14px;min-height:0;flex-wrap:wrap}.kblist{display:flex;flex-direction:column;gap:2px;width:260px;flex:none}.kblist button{text-align:left;border:1px solid #d5dce3;background:#fff;padding:5px 8px;border-radius:3px}.kblist button.on{background:#24384a;color:#fff}
 .kbart{flex:1;min-width:260px;background:#fff;border:1px solid #d5dce3;padding:10px 14px}.kbart h4{margin:0 0 8px;color:#24384a}.kbart li{margin-bottom:5px}
 /* ---------- Title screen ("Front Desk") ---------- */
-.tm{max-width:1060px;margin:0 auto;--tmLight:#efe6cf}
+/* IMON addition: the title screen was capped at 1060px, so on a 1440px or a
+   1920px screen the office scene and the menu sat in a narrow column with a
+   wide empty margin either side. The cap now follows the window: the layout
+   grows to fill a large screen, and the scene canvas (which is drawn to fit)
+   takes the extra room. */
+.tm{max-width:min(1060px,100%);margin:0 auto;--tmLight:#efe6cf}
 .tm-skip{position:absolute;left:12px;top:-80px;z-index:70;background:var(--note);color:var(--noteInk);border:3px solid var(--edge);font-family:Silkscreen,monospace;font-size:13px;padding:6px 10px}
 .tm-skip:focus{top:calc(10px + env(safe-area-inset-top,0px))}
 .tm-head{display:flex;align-items:baseline;justify-content:center;gap:6px 18px;flex-wrap:wrap;margin:2px 0 12px;text-align:center}
@@ -1287,9 +1292,24 @@ body.phonemode .pc .snclose .sngrph{margin-left:0}body.phonemode .pc .sncfrow{gr
 .tm-safety{margin:10px 2px 0;font-size:18px;line-height:1.1;border-left:4px solid var(--bad);padding-left:8px}
 .tm-pathbox{border-top:2px dashed var(--muted);padding-top:8px}
 .tm-pathh{display:flex;justify-content:space-between;font-family:'Silkscreen',monospace;font-size:11px;color:var(--muted);margin-bottom:6px}
-.tm-path{list-style:none;display:flex;justify-content:space-between;margin:0;padding:0;position:relative}
-.tm-path::before{content:"";position:absolute;left:22px;right:22px;top:20px;border-top:3px dashed var(--muted)}
-.tm-path li{position:relative;z-index:1}
+/* IMON addition: the path has to hold every chapter, not just the four the
+   port arrived with. Twelve days plus the More node do not fit on one line
+   in the side panel, and the strip used to run straight out of the panel
+   and off the side of the screen. The nodes now wrap, and the dashed line
+   that joins them is drawn on each node instead of on the strip, so the
+   line follows the row it is on and stops at the edge of it. The row
+   starts are marked by `pathRows()` once the nodes have been laid out,
+   because how many fit on a line depends on the width of the panel.
+
+   The line is a solid rule rather than a dashed one: a dashed rule drawn on
+   each node starts its dashes at a different point on every node, so the
+   dashes did not line up and the strip looked broken between two days.
+   A solid rule across the row reads as one continuous path. */
+.tm-path{list-style:none;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:2px 0;margin:0;padding:0;position:relative}
+.tm-path li{position:relative;z-index:1;flex:0 0 auto}
+.tm-path li::before{content:"";position:absolute;left:-22px;right:-22px;top:20px;border-top:3px solid var(--muted)}
+.tm-path li.rowstart::before{left:0}
+.tm-path li.rowend::before{right:0}
 .tm-node{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;margin:0;min-width:44px;color:var(--ink)}
 .tm-ni{width:42px;height:42px;display:grid;place-items:center;background:var(--panel2);border:3px solid var(--edge);font-family:'Silkscreen',monospace;font-size:15px}
 .tm-node.done .tm-ni{background:var(--good);color:#fff}
@@ -1347,6 +1367,10 @@ button.tm-item:hover::before,button.tm-item:focus-visible::before{opacity:1}
 @media (hover:none),(pointer:coarse){.tm-keys{display:none}}
 @media (max-width:999px){.tm-wrap{grid-template-columns:minmax(0,640px);}.tm-scene{justify-self:center}.tm-head{margin-bottom:10px}.tm-logo{font-size:30px}.tm-kicker{font-size:20px}}
 @media (max-width:600px){.tm-long{display:none}.tm-short{display:inline}.tm-logo{font-size:28px}.tm-kicker{display:none}.tm-foot{justify-content:center;text-align:center}}
+/* IMON addition: a desktop window between 1280 and 1600 pixels is wide
+   enough for a bigger office picture and a roomier menu, so the cap grows
+   to match what the scene is actually drawn at. */
+@media (min-width:1280px) and (max-width:1599px) and (min-height:760px){.tm{max-width:1240px}.tm-wrap{gap:20px}.tm-logo{font-size:44px}.tm-kicker{font-size:24px}.tm-menu{padding:14px;gap:12px}.tm-primary{font-size:19px;min-height:66px}.tm-it{font-size:14px}.tm-is,.tm-sub{font-size:17px}}
 @media (min-width:1600px) and (min-height:900px){.tm{max-width:1440px}.tm-wrap{grid-template-columns:auto 440px;gap:28px}.tm-logo{font-size:52px}.tm-kicker{font-size:26px}.tm-menu{padding:16px;gap:14px}.tm-primary{font-size:20px;min-height:72px}.tm-it{font-size:15px}.tm-is,.tm-sub{font-size:19px}}
 body.phonemode .tm-wrap{grid-template-columns:minmax(0,1fr)}
 body.phonemode .tm-primary{min-height:56px;font-size:16px}
