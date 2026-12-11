@@ -356,16 +356,22 @@ test('all referenced audio and image assets exist on disk', () => {
   }
 });
 
-test('routing is scoped to /ticket-rush/ and only the real notify endpoint is called', () => {
+test('routing is scoped to /ticket-rush/ and only the real endpoints are called', () => {
   assert.equal((js.match(/history\.(replaceState|pushState)/g) || []).length, 0);
-  // The only API the game may call is /api/notify, which the Worker really
-  // serves. Every other /api/ path in the old port pointed at nothing.
+  // The only API the game may call is one the Worker really serves. Every
+  // other /api/ path in the old port pointed at nothing.
   const apiCalls = js.match(/["'`]\/api\/[a-z]+["'`]/g) || [];
-  assert.deepEqual([...new Set(apiCalls)], ['"/api/notify"'],
-    'the game may only call the notify endpoint the Worker actually serves');
+  assert.deepEqual([...new Set(apiCalls)].sort(), ['"/api/contact"', '"/api/notify"'],
+    'the game may only call the endpoints the Worker actually serves');
   // The signup form must not fake success any more.
   assert.ok(!js.includes('const r={ok:true,status:200}'),
     'the notify form still fakes a success instead of posting');
+  // And the contact form must not fake it either. It used to resolve a
+  // made-up {ok:true} and thank the visitor for a message never sent.
+  assert.ok(!js.includes('Promise.resolve({ok:true,s:200})'),
+    'the contact form still fakes a success instead of posting');
+  assert.ok(js.includes('fetch("/api/contact"'),
+    'the contact form does not post to /api/contact');
   assert.ok(css.includes('.tr-imonbar'));
 });
 
@@ -377,6 +383,45 @@ test('the notify endpoint is really implemented on the Worker', () => {
   assert.match(index, /return handleNotify\(request, env\)/);
   const migration = read('worker/migrations/0002_notify.sql');
   assert.match(migration, /create table if not exists notify_signups/);
+});
+
+test('the contact endpoint is really implemented on the Worker', () => {
+  const api = read('worker/api.js');
+  const index = read('worker/index.js');
+  assert.match(api, /export async function handleContact\(/);
+  assert.match(index, /handleContact,/);
+  assert.match(index, /return handleContact\(request, env\)/);
+  const migration = read('worker/migrations/0003_contact.sql');
+  assert.match(migration, /create table if not exists contact_messages/);
+  // The table holds names and addresses, so the endpoint must never hand
+  // either one back out.
+  assert.match(api, /select count\(\*\) as n from contact_messages/);
+  assert.ok(!/select .*email.*from contact_messages/.test(api),
+    'the contact endpoint reads addresses back out');
+  // The honeypot field has to be dropped rather than stored.
+  assert.match(api, /if \(body\?\.website\) return json\(\{ ok: true \}\)/);
+});
+
+test('the pages are branded as IMON and credit the original author', () => {
+  // The pages live inside IMON.world, so they must not present upstream's
+  // social accounts or upstream's inbox as the way to reach them.
+  assert.ok(!js.includes('handle:"@ticketrushgame"'),
+    'the social row still points at the upstream accounts');
+  assert.ok(!/href="mailto:\$\{CONTACT\}"/.test(js),
+    'a page still tells the reader to email the upstream address');
+  // The credit line has to stay - the original work is not IMON's to claim.
+  assert.match(js, /Originally created by \$\{CREATOR\}/);
+  assert.match(js, /const UPSTREAM_URL="https:\/\/ticketrushgame\.com\/"/);
+  // And IMON's own routes have to be there.
+  assert.match(js, /const IMON_ISSUES="https:\/\/github\.com\/sabbirimon\/imon-world-source\/issues"/);
+  assert.match(js, /IMON_SECTIONS=\[\["Courses","\.\.\/courses\.html"\]/);
+  // The footer's wordmark is the IMON mark now.
+  assert.match(js, /w-markimon/);
+  assert.match(css, /\.w-markimon/);
+  // And the new social buttons have their own colours.
+  for (const k of ['gh', 'yt', 'fb']) {
+    assert.ok(css.includes('.w-soc-' + k + ' '), 'no colour for the ' + k + ' button');
+  }
 });
 
 test('Worker redirects /ticket-rush to /ticket-rush/ cleanly', async () => {
