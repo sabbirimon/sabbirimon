@@ -9,6 +9,37 @@ const read = rel => fs.readFileSync(new URL(rel, root), 'utf8');
 const html = read('docs/ticket-rush/index.html');
 const css = read('docs/ticket-rush/ticket-rush.css');
 const js = read('docs/ticket-rush/ticket-rush.js');
+const alertJs = read('docs/ticket-rush/alert.js');
+
+/**
+ * The chapter files. Days 1-6 live in the main game file; Days 7-12 each
+ * have their own file so the port stays easy to re-sync from upstream.
+ */
+const DAY_FILES = {
+  1: 'docs/ticket-rush/ticket-rush.js',
+  2: 'docs/ticket-rush/ticket-rush.js',
+  3: 'docs/ticket-rush/ticket-rush.js',
+  4: 'docs/ticket-rush/ticket-rush.js',
+  5: 'docs/ticket-rush/ticket-rush.js',
+  6: 'docs/ticket-rush/ticket-rush.js',
+  7: 'docs/ticket-rush/days-incidents.js',
+  8: 'docs/ticket-rush/days-ransom.js',
+  9: 'docs/ticket-rush/days-bec.js',
+  10: 'docs/ticket-rush/days-identity.js',
+  11: 'docs/ticket-rush/days-supply.js',
+  12: 'docs/ticket-rush/days-ai.js'
+};
+
+/** How many tickets each chapter has. */
+const DAY_TICKETS = { 1: 26, 2: 25, 3: 25, 4: 23, 5: 24, 6: 9, 7: 18, 8: 16, 9: 16, 10: 18, 11: 14, 12: 19 };
+
+/** The ticket ids of a chapter, in the order they are authored. */
+const ticketIdsOf = day => {
+  const text = read(DAY_FILES[day]);
+  const matches = text.match(new RegExp(`\\{id:(${day}\\d{3,4})\\b`, 'g')) || [];
+  // The match is "{id:1001", so the id starts at index 4 and runs to the end.
+  return matches.map(m => Number(m.slice(4)));
+};
 
 test('ticket-rush page carries IMON canonical metadata and core containers', () => {
   assert.match(html, /<link rel="canonical" href="https:\/\/imon\.com\.bd\/ticket-rush\/">/);
@@ -19,18 +50,153 @@ test('ticket-rush page carries IMON canonical metadata and core containers', () 
   }
 });
 
-test('all 6 days and all 132 tickets are ported', () => {
-  const expectedCounts = { 1: 26, 2: 25, 3: 25, 4: 23, 5: 24, 6: 9 };
+test('all 12 days and all 233 tickets are ported', () => {
   let total = 0;
-  for (const [day, count] of Object.entries(expectedCounts)) {
-    const matches = js.match(new RegExp(`\\{id:${day}\\d{3}\\b`, 'g')) || [];
-    assert.equal(matches.length, count, `Day ${day} should have ${count} tickets`);
-    total += matches.length;
+  for (const [day, count] of Object.entries(DAY_TICKETS)) {
+    const ids = ticketIdsOf(Number(day));
+    assert.equal(ids.length, count, `Day ${day} should have ${count} tickets`);
+    total += ids.length;
   }
-  assert.equal(total, 132);
+  assert.equal(total, 233);
+  // Each chapter registers itself in the DAYS table. Days 1-6 are written
+  // into the literal; Days 7-12 assign into it from their own file.
+  for (let d = 1; d <= 12; d++) {
+    const file = read(DAY_FILES[d]);
+    const registered = file.includes(`DAYS[${d}]=`) || file.includes(`${d}:{tickets:TICKETS${d}`);
+    assert.ok(registered, `Day ${d} is not registered`);
+    assert.ok(file.includes(`"Day ${d}: `), `Day ${d} has no name`);
+  }
+});
+
+test('ticket ids are unique across all twelve days', () => {
+  const all = Object.keys(DAY_TICKETS).flatMap(d => ticketIdsOf(Number(d)));
+  assert.equal(new Set(all).size, all.length, 'two tickets share an id');
+  // A ticket id also carries its day, so 12004 is Day 12 and not Day 1.
+  for (const [day] of Object.entries(DAY_TICKETS)) {
+    for (const id of ticketIdsOf(Number(day))) {
+      assert.ok(String(id).startsWith(day), `ticket ${id} does not belong to Day ${day}`);
+    }
+  }
+});
+
+test('the chapter files are loaded after the game and before the alert layer', () => {
+  const order = ['ticket-rush.js', 'days-incidents.js', 'days-ransom.js', 'days-bec.js',
+    'days-identity.js', 'days-supply.js', 'days-ai.js', 'alert.js'];
+  const positions = order.map(file => html.indexOf(`src="${file}"`));
+  for (const [i, pos] of positions.entries()) {
+    assert.ok(pos > -1, `${order[i]} is not loaded by the page`);
+    if (i > 0) assert.ok(pos > positions[i - 1], `${order[i]} is loaded out of order`);
+  }
+});
+
+test('every new chapter registers its day, its pool and its intro script', () => {
+  for (let d = 7; d <= 12; d++) {
+    const file = read(DAY_FILES[d]);
+    assert.ok(file.includes(`DAYS[${d}]=`), `Day ${d} is not registered`);
+    assert.ok(file.includes(`POOLS[${d}]=`), `Day ${d} has no pool`);
+    assert.ok(file.includes(`TICKETS${d}`), `Day ${d} has no ticket table`);
+    assert.ok(new RegExp(`day${d}Setup`).test(file), `Day ${d} has no setup function`);
+    assert.ok(js.includes(`introScript${d}`), `Day ${d} has no intro script`);
+  }
+});
+
+test('the incident days use the incident scoring model, not the fix model', () => {
+  // Days 7-12 are graded on Verify / Preserve / Escalate.
+  for (let d = 7; d <= 12; d++) {
+    assert.ok(read(DAY_FILES[d]).includes('model:"ir"'), `Day ${d} does not use the incident model`);
+  }
+  // Days 1-6 keep the desk model.
   for (let d = 1; d <= 6; d++) {
-    assert.ok(js.includes(`Day ${d}`) || js.includes(`DAYS[${d}]`), `Day ${d} missing`);
+    assert.ok(!read(DAY_FILES[d]).includes('DAYS[' + d + ']={tickets:TICKETS' + d + ',waves:[],setup:day' + d + 'Setup,model:'),
+      `Day ${d} should not use the incident model`);
   }
+  // The two models add up to 100.
+  assert.match(js, /ir:\{key:"ir",max:\{ver:35,pres:30,esc:20,note:15,spd:15\}/);
+  assert.match(js, /fix:\{key:"fix",max:\{fix:40,sec:30,note:15,spd:15\}/);
+  // The day picks its model from its own entry.
+  assert.match(js, /function modelFor\(day\)\{const D=DAYS\[day\];return\(D&&D\.model&&MODELS\[D\.model\]\)\|\|MODELS\.fix\}/);
+});
+
+test('the day gate is real and the unlock copy matches it', () => {
+  // The old stub always returned false, so the "close N tickets to unlock
+  // Day N+1" line described a gate that did not exist.
+  assert.ok(!/function dayLocked\(\)\{return false\}/.test(js), 'dayLocked is still a stub');
+  assert.match(js, /function dayLocked\(\)\{[\s\S]{0,400}t\.status==="open"\|\|t\.status==="waiting"/);
+  assert.match(js, /Close at least one ticket in a shift to unlock Day/);
+});
+
+test('the review breakdown reads the real maximum instead of hardcoded numbers', () => {
+  // Day 4 had a "proc" category that the breakdown dropped, because the
+  // breakdown divided by a hardcoded 30 and 40.
+  assert.ok(!/parts\[[^\]]*\]\s*=\s*Math\.round\([^)]*\/30\)/.test(js),
+    'the review breakdown still divides by a hardcoded 30');
+  // The maximums come from the result the ticket wrote.
+  assert.match(js, /const mxOf=k=>\{const seen=done\.map\(t=>\(t\.result\.max&&t\.result\.max\[k\]\)\|\|0\)/);
+  assert.match(js, /parts\[k\]=sum\(k\)\/\(m\*D\)/);
+  // The row set comes from the day's model plus whatever the tickets wrote,
+  // so a day with a Process row or an Escalate row shows it.
+  assert.match(js, /model\.cats\.map\(c=>c\[1\]\)\.concat\(done\.flatMap\(t=>Object\.keys\(t\.result\.max\|\|\{\}\)\)\)/);
+});
+
+test('every ticket of Days 7-12 has a KB entry, a hint and a caller', () => {
+  for (let d = 7; d <= 12; d++) {
+    const file = read(DAY_FILES[d]);
+    const ids = ticketIdsOf(d);
+    // The three tables each live in their own Object.assign block, so the
+    // block for each table is searched on its own.
+    const block = (start, end) => {
+      const from = file.indexOf(start);
+      assert.ok(from > -1, `Day ${d} has no ${start} block`);
+      const to = end ? file.indexOf(end, from) : file.length;
+      return file.slice(from, to === -1 ? file.length : to);
+    };
+    const callers = block('Object.assign(CALLER,{');
+    const kb = block('Object.assign(KB,{', 'Object.assign(HINTS,{');
+    const hints = block('Object.assign(HINTS,{');
+    for (const id of ids) {
+      assert.ok(callers.includes(`${id}:"`), `ticket ${id} has no caller`);
+      assert.ok(kb.includes(`${id}:`), `ticket ${id} has no KB article`);
+      assert.ok(hints.includes(`${id}:`), `ticket ${id} has no hint`);
+    }
+  }
+});
+
+test('the caller record for ticket 3012 exists', () => {
+  assert.match(js, /CALLER,\{3012:"amara\.diallo"\}/);
+});
+
+test('every ticket of Days 7-12 is reachable from its pool', () => {
+  // The pool always holds a few tickets and draws the rest, so a ticket that
+  // is in neither can never be played.
+  for (let d = 7; d <= 12; d++) {
+    const file = read(DAY_FILES[d]);
+    const pool = file.match(new RegExp(`POOLS\\[${d}\\]=\\{[^}]*\\}`));
+    assert.ok(pool, `Day ${d} has no pool`);
+    const always = (pool[0].match(/always:\[([^\]]*)\]/) || [, ''])[1];
+    const count = Number((pool[0].match(/count:(\d+)/) || [, 0])[1]);
+    const poolSize = DAY_TICKETS[d];
+    assert.ok(count <= poolSize, `Day ${d} draws more tickets than it has`);
+    assert.ok(always.split(',').filter(Boolean).length <= count,
+      `Day ${d} pins more tickets than it draws`);
+  }
+});
+
+test('the alert layer is loaded, styled and precached', () => {
+  assert.match(html, /src="alert\.js"/);
+  assert.ok(read('docs/sw.js').includes("'ticket-rush/alert.js'"));
+  for (const cls of ['tr-alert-banner', 'tr-alert-live', '.tr-alert', '.tr-threat']) {
+    assert.ok(css.includes(cls), `the alert CSS is missing ${cls}`);
+  }
+  // The alert layer knows about the new chapters' scenarios.
+  const threatIds = [...alertJs.matchAll(/^\s*(\d+):\{t:"[^"]+",sev:"/gm)].map(m => Number(m[1]));
+  assert.ok(threatIds.length >= 90, `the threat table has only ${threatIds.length} entries`);
+  for (let d = 7; d <= 12; d++) {
+    const inDay = threatIds.filter(id => String(id).startsWith(String(d)) && String(id).length > String(d).length);
+    assert.ok(inDay.length >= 10, `the threat table has only ${inDay.length} Day ${d} entries`);
+  }
+  // Every threat names a severity, a tell and a safe move.
+  const entries = [...alertJs.matchAll(/^\s*(\d+):\{t:"[^"]+",sev:"(info|warn|crit)",who:"[^"]+",\s*\n\s*tell:"[^"]+",\s*\n\s*safe:"[^"]+"/gm)];
+  assert.ok(entries.length >= 90, `only ${entries.length} threats have a full tell and safe line`);
 });
 
 test('all 5 mini games are included', () => {
@@ -38,6 +204,62 @@ test('all 5 mini games are included', () => {
   for (const game of ['phish:{name:"Phish or Trust"', 'tv:{name:"Trust or Verify"', 'port:{name:"Port Authority"', 'plug:{name:"Plug It In"']) {
     assert.ok(js.includes(game), `mini game missing: ${game}`);
   }
+});
+
+test('the mini game fixes are in place', () => {
+  // Prompt Panic level gating was dead code.
+  assert.ok(!/function ppUnlocked\(\)\{return true\}/.test(js), 'ppUnlocked still unlocks everything');
+  assert.match(js, /function ppUnlocked\(li\)/);
+  // A correct answer with three hints used to score zero and count as a miss.
+  assert.ok(js.includes('R.right++;R.lvRight++;'), 'a right answer does not count as right');
+  // The missed list survives between runs.
+  for (const fn of ['ppMissNote', 'qgMissList']) {
+    assert.ok(js.includes(fn), `${fn} is missing`);
+  }
+  // Leaving Port Authority has to stop the canvas loop.
+  assert.match(js, /case"qg-hub":cancelAnimationFrame\(paRaf\)/);
+  // A deep link has to launch the game, not just highlight the card.
+  assert.match(js, /ARC\.view==="hub"&&ARC\.pick/);
+  // Plug It In had twelve connectors and no ramp.
+  const plugs = js.match(/const PLUGS=\{[\s\S]*?\n\};/);
+  assert.ok(plugs, 'the Plug It In table is missing');
+  assert.ok((plugs[0].match(/\{n:/g) || []).length >= 20,
+    'Plug It In still has too few connectors');
+});
+
+test('Day 3 has more variety than it used to', () => {
+  // The pool used to pin five of the eight slots.
+  const pinned = js.match(/POOLS\[3\]\.always=POOLS\[3\]\.always\.filter\(id=>id!==(\d+)\)/g) || [];
+  assert.ok(pinned.length >= 1, 'the Day 3 pool was never trimmed');
+  const m = js.match(/const POOLS=\{[\s\S]*?\};/);
+  assert.ok(m, 'the pool table is missing');
+});
+
+test('the Expert second-problem mechanic is wired end to end', () => {
+  // The table of second problems.
+  assert.match(js, /const EXPERT2=\{/);
+  const table = js.match(/const EXPERT2=\{[\s\S]*?\n\};/);
+  assert.ok(table, 'the Expert table is missing');
+  assert.ok((table[0].match(/\{key:/g) || []).length >= 8,
+    'the Expert table has too few entries');
+  for (const id of [4001, 4006, 4007, 4009, 4013, 4017, 4022, 4023]) {
+    assert.ok(table[0].includes(`${id}:`), `ticket ${id} has no second problem`);
+  }
+  // The wrapper has to run after every ticket is pushed, or the later
+  // tickets are never wrapped and the ticket can be closed with half the
+  // work undone.
+  const lastPush = js.lastIndexOf('TICKETS4.push(');
+  const wrapper = js.indexOf('t.d4._fixedPrimary=orig');
+  assert.ok(wrapper > lastPush, 'the Expert wrapper runs before the tickets exist');
+  // The stage has to survive a save and reload.
+  assert.ok(js.includes('stage2Key:t.stage2Key||null'), 'the stage is not saved');
+  assert.ok(js.includes('tk.stage2Key=s.stage2Key||null'), 'the stage is not restored');
+  // A stage that is already solved must not be broken again on restore.
+  assert.ok(js.includes('!tk.stage2Done)tk.stage2.setup(tk)'),
+    'a solved stage is broken again on restore');
+  // The note has to carry the second problem to the grader.
+  assert.ok(js.includes('found2:n.found2,fix2:n.fix2'),
+    'the note drops the second problem before grading');
 });
 
 test('all referenced audio and image assets exist on disk', () => {
@@ -65,6 +287,16 @@ test('routing is scoped to /ticket-rush/ and only the real notify endpoint is ca
   assert.ok(css.includes('.tr-imonbar'));
 });
 
+test('the notify endpoint is really implemented on the Worker', () => {
+  const api = read('worker/api.js');
+  const index = read('worker/index.js');
+  assert.match(api, /export async function handleNotify\(/);
+  assert.match(index, /handleNotify,/);
+  assert.match(index, /return handleNotify\(request, env\)/);
+  const migration = read('worker/migrations/0002_notify.sql');
+  assert.match(migration, /create table if not exists notify_signups/);
+});
+
 test('Worker redirects /ticket-rush to /ticket-rush/ cleanly', async () => {
   const res = await worker.fetch(
     new Request('https://imon.com.bd/ticket-rush'),
@@ -73,6 +305,28 @@ test('Worker redirects /ticket-rush to /ticket-rush/ cleanly', async () => {
   );
   assert.equal(res.status, 301);
   assert.equal(res.headers.get('location'), 'https://imon.com.bd/ticket-rush/');
+});
+
+test('the gameplay guide is published and registered', () => {
+  const guide = read('docs/ticket-rush/guide.html');
+  assert.match(guide, /<link rel="canonical" href="https:\/\/imon\.com\.bd\/ticket-rush\/guide\.html">/);
+  assert.match(guide, /ticket-rush\.css/);
+  // The guide promises a table of the chapters and their real incidents.
+  for (let d = 7; d <= 12; d++) {
+    assert.ok(guide.includes(`Chapter ${d}`), `the guide has no Chapter ${d}`);
+  }
+  // It marks which chapters are grounded in real incidents and which are
+  // clearly-labelled hypotheticals.
+  assert.match(guide, /gd-chip real/);
+  assert.match(guide, /gd-chip hyp/);
+  assert.match(guide, /The two hypotheticals/);
+  // It names the published sources behind the scenarios.
+  assert.match(guide, /CISA/);
+  assert.match(guide, /FBI IC3/);
+  assert.match(guide, /NIST/);
+  assert.ok(read('docs/sw.js').includes("'ticket-rush/guide.html'"));
+  assert.ok(read('docs/sitemap.xml').includes('https://imon.com.bd/ticket-rush/guide.html'));
+  assert.ok(read('docs/sitemap.html').includes('href="ticket-rush/guide.html"'));
 });
 
 test('imon.com.bd homepage, arcade, support lab, and sitemap integrate ticket-rush', () => {

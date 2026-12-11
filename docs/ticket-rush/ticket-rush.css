@@ -1561,6 +1561,17 @@ html.winter .tm-kicker::before{content:"\2744\FE0F  "}
 .hs-you{display:grid;place-items:center;color:var(--ax-cyan);font-size:14px}
 .ax-bfoot{margin:auto 0 0!important;padding-top:8px;font-size:16px;color:#8fa2b0;text-align:center}.ax-bfoot b{color:var(--ax-cyan)}
 .ax-how{margin:14px 2px 0!important;font-size:16px;color:#8fa2b0}.ax-how b{color:#d9e2e8}
+/* IMON addition: the saved missed list on the arcade hub. It lists the
+   questions the player got wrong and they stay there until they get them
+   right, so the list is a to-do list rather than a post-mortem. */
+.ax-misses{margin:16px 2px 0!important;background:#0d1218;border:2px solid #3b2a6b;border-radius:10px;padding:12px 14px}
+.ax-misses h3{margin:0 0 4px!important;font-family:"Silkscreen",monospace;font-size:15px;color:var(--ax-cyan)}
+.ax-misses p{margin:0 0 8px!important;font-size:15px;color:#8fa2b0}
+.ax-misses ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px 14px}
+.ax-misses li{margin:0}
+.ax-misses a{color:var(--ax-cyan);text-decoration:none;border-bottom:1px dashed currentColor}
+.ax-misses a:hover,.ax-misses a:focus-visible{border-bottom-style:solid}
+.ax-misses b{color:#ffd25c}
 /* end of a round: the board under the score */
 .ax-endboard{max-width:420px;margin:6px auto 12px;background:#07090c;border:2px solid #3b2a6b;border-radius:10px;padding:10px}
 .ax-endboard .ax-rank{color:#d9e2e8;margin:0 0 8px}.ax-endboard .ax-rank b{color:var(--ax-cyan)}

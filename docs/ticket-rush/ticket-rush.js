@@ -618,9 +618,22 @@ function afterIntro(waves){
 }
 // A first-timer has never finished a day: they get the short intro and the guided first call
 function firstTimer(){return(S.day||1)===1&&(getProgress().tier1||0)<1}
-// A clear goal for players who haven't finished this day yet: how many tickets until the next day unlocks
-function dayLocked(){return false}
-function unlockNote(){if(!dayLocked())return"";return" Close "+S.tickets.filter(t=>t.status!=="skipped").length+" tickets today to unlock Day "+((S.day||1)+1)+"."}
+/* IMON addition: the day gate used to be a stub that always said "not locked",
+   so the "Close N tickets today to unlock Day N+1" copy described a gate that
+   did not exist. The rule the copy promises is the one endShift() actually
+   applies: a shift that closed at least one ticket marks the day done, and the
+   next day opens. So the day is locked exactly while this shift still has
+   tickets to close. */
+function dayLocked(){
+  if(!S||!S.tickets||!S.tickets.length)return false;
+  const day=S.day||1;
+  // The day is already banked: the gate is open.
+  if((getProgress().tier1||0)>=day)return false;
+  // The day is locked while any ticket of this shift is still open or waiting.
+  return S.tickets.some(t=>t.status==="open"||t.status==="waiting");
+}
+function unlockNote(){if(!dayLocked())return"";const left=S.tickets.filter(t=>t.status==="open"||t.status==="waiting").length;
+  return" Close "+left+" more "+(left===1?"ticket":"tickets")+" to finish Day "+((S.day||1)+1)+"."}
 // Progress through today's shift: tickets closed out of the shift's draw (skipped follow-ups don't count), plus the line the checkpoint and goal bar show
 function dayCount(){const all=S.tickets.filter(t=>t.status!=="skipped"),d=all.filter(t=>t.status==="done").length,left=all.length-d,day=S.day||1;
   return{d,n:all.length,t:"Day "+day+": "+d+" of "+all.length+" done.",l:"Day "+day+": "+d+" of "+all.length+" tickets done."+(left&&dayLocked()?" "+left+" more and Day "+(day+1)+" unlocks.":"")}}
@@ -3287,8 +3300,12 @@ function benchGrade(tk,o){const b=S.bench,f=tk.flags,L=[];let fix=0,sec=30;
   sec=Math.max(0,sec);if(sec===30&&b.slotB)L.push("Safety: shut down, unplugged, wrist strap on, battery disconnected. Exactly right.");
   if(o!=="resolve"){fix=Math.min(fix,15);L.push("A memory upgrade is Tier 1 bench work. Resolve it when it's done.")}
   return res(Math.max(0,fix),sec,L)}
-POOLS[3].always.push(3011);
-DAYS[3].desc="8 tickets drawn from 11: new hires to place in the right OU, a contractor conversion, transfers, desk setups, a laptop memory upgrade on the workbench, and a few traps.";
+/* IMON addition: 3011 is no longer pinned into the Day 3 shift. It is the
+   workbench job, and drawShift() already picks exactly one bench ticket and
+   splices it into the shift on its own, so pinning it here as well spent one
+   of the eight slots on a ticket that was guaranteed anyway. */
+POOLS[3].always=POOLS[3].always.filter(id=>id!==3011);
+DAYS[3].desc="8 tickets drawn from 25: new hires to place in the right OU, a contractor conversion, transfers, desk setups, a laptop memory upgrade on the workbench, and a few traps.";
 HINTS[3011]={about:"Lakshmi's laptop is slow, and her Task Manager shows memory almost full. More memory (RAM) is the fix. Her laptop is waiting on the workbench at the top of the IT room, next to the server racks.",
  hints:["Open the Task Manager screenshot and the asset record on the ticket (Quick actions). The asset record says exactly which memory fits.","Walk to the workbench at the top of the IT room, face it, and press Space or Enter (the A button on a phone). Follow the checklist: power off, unplug, wrist strap, panel, battery, then the memory.","The right stick is the 8 GB DDR4 SO-DIMM, in the empty slot B. Then put everything back, power on, and check System > About.","Email Lakshmi from Mail that it's ready, then resolve with a note that says what you installed and that you checked it."],guide:"bench"};
 KB[3011]={cat:"Hardware",sub:"Memory upgrade",title:"KB0080: Upgrading laptop memory (RAM)",steps:["Confirm the problem: Task Manager > Performance > Memory. Above about 90% in use means more RAM will help.","Check the asset record: memory type (DDR4 or DDR5), form factor (SO-DIMM for laptops), free slots, and the maximum it supports.","Shut the laptop down fully (not sleep) and unplug the charger.","Put on an anti-static wrist strap clipped to a grounded mat.","Remove the bottom panel and disconnect the internal battery.","Line up the notch, insert the SO-DIMM at an angle, and press down until both clips click.","Reconnect the battery, put the panel back, plug in, and power on.","Verify: Settings > System > About should show the new total.","Tell the user it's ready and document what you installed."]};
@@ -3545,9 +3562,13 @@ function dnsGrade(tk,o){const w=winState().ws,f=tk.flags,L=[];let fix=0,sec=30;
   if(o!=="resolve"){fix=Math.min(fix,15);L.push("A DNS setting on one PC is Tier 1 work. Fix it and resolve.")}
   return res(fix,sec,L)}
 {const qv=qVisible;qVisible=function(tk,o){if(o.q.after&&!tk.flags[o.q.after]&&!(o.q.after==="fixed"&&tk.id===3012&&S.win&&wsDnsInternal()))return false;return qv(tk,o)}}
-POOLS[3].always.push(3012);
+/* IMON addition: 3012 (the DNS ticket) is no longer pinned either. It is a
+   standalone ticket with no follow-up, so it can be drawn from the pool like
+   any other. That leaves Day 3 with three fixed tickets instead of five, and
+   five of the eight slots now vary from shift to shift. */
+POOLS[3].always=POOLS[3].always.filter(id=>id!==3012);
 {const ru=renderUI;renderUI=function(){ru();document.querySelectorAll(".term").forEach(t=>t.scrollTop=t.scrollHeight)}}
-DAYS[3].desc="8 tickets drawn from 12: new hires to place in the right OU, a contractor conversion, transfers, desk setups, a laptop memory upgrade, a remote desktop fix, and a few traps.";
+DAYS[3].desc="8 tickets drawn from 25: new hires to place in the right OU, a contractor conversion, transfers, desk setups, a laptop memory upgrade, a remote desktop fix, and a few traps.";
 {const d3=day3Setup;day3Setup=function(ad){d3(ad);ad.computers[RDP_HOST]={ou:OU.ws,user:"amara.diallo",os:"Workstation OS 11 Enterprise",trust:true,reset:false,desc:"Amara Diallo - Shipping"}}}
 HINTS[3012]={about:"Amara can reach regular websites but not company things like the S: drive or the intranet. That pattern points at DNS: the 'phone book' that turns names like fs01 into addresses. She changed her DNS to a public DNS server (8.8.8.8), and public DNS doesn't know Ridgeline's internal names.",
  hints:["Call Amara back. Ask what changed, what her computer name is, and if it's OK to remote in (it signs her out).","On your PC, open Remote Desktop, type WS-OP-07, click Connect, then OK.","In her session, open Command Prompt and run ipconfig /all. Look at DNS Servers. Then open Settings and set DNS server assignment back to Automatic (DHCP).","Back in Command Prompt: ipconfig /flushdns, then nslookup fs01 to test. Ask Amara to try S:, then resolve with a note."],guide:"windows"};
@@ -4197,6 +4218,21 @@ function grade4(tk,o){const D=tk.d4,L=tk.log||[],F=d4F(tk),well=[],better=[];let
   let sec=D.extra?D.extra(tk,o,well,better):15;
   if(did4(tk,"kill:security")&&sec>5){sec=5;better.push("You tried to end Endpoint Protection, the security software. Never end security tools, even when you're guessing.")}
   if(tk.flags.pw){sec=0;better.push("Never ask for a user's password, not even to help. You have your own tools and access. "+F+" should change it now.")}
+  /* IMON addition: the Expert shift's second problem.
+     The ticket is only really fixed when both problems are. A player who
+     stops at the first fix gets the fix points, but not the verification
+     points and not the full process points, and the note says why. */
+  const s2=stage2Of(tk);
+  if(s2){
+    if(stage2Done(tk)){
+      well.push("You found the second problem as well: "+lc1(s2.found)+".");
+      if(tk.flags.verified)well.push("You checked the second problem worked before closing the ticket.");
+      else better.push("You fixed the second problem but never confirmed it works. Ask "+F+" to try it, or test it yourself, before you close the ticket.");
+    }else{
+      better.push("There was a second problem on this ticket and you stopped at the first one. "+s2.hidden);
+      fix=Math.min(fix,20);
+    }
+  }
   return{fix,proc,sec,well,better,real:D.explain[tk.cause],ideal:D.ideal[tk.cause]}}
 const lab4=(list,k)=>(list.find(x=>x[0]===k)||["","(nothing picked)"])[1],lc1=t=>t.charAt(0).toLowerCase()+t.slice(1);
 function gradeNote4(tk,sel,o,well,better){const D=tk.d4;sel=sel||{};let pts=0;const ch=sel.checks||[];
@@ -4206,28 +4242,217 @@ function gradeNote4(tk,sel,o,well,better){const D=tk.d4;sel=sel||{};let pts=0;co
   if(sel.found===tk.cause)pts+=5;else better.push("Wrong cause in the note. You wrote \""+lab4(D.found,sel.found)+"\". The real cause: "+lc1(lab4(D.found,tk.cause))+".");
   const fk=D.fixKey(tk),fixedOk=D.fixed(tk)||(tk.cause==="dorm"&&o==="tier2")||!!(D.escOk&&D.escOk(tk,o));
   if(sel.fix===fk&&fixedOk)pts+=5;else better.push(fixedOk?"The note's fix doesn't match what actually fixed it: "+lc1(lab4(D.fixes,fk))+".":"The note says it was fixed, but it wasn't.");
-  if(pts===15)well.push("Your note says what you checked, what you found, and what fixed it.");
+  /* IMON addition: on the Expert shift the note has to cover the second
+     problem too, if there was one. A note that names only the first
+     cause leaves the next tech with a half-solved ticket. */
+  const s2=stage2Of(tk);
+  if(s2){
+    if(sel.found2===s2.key)pts+=5;else better.push("Your note does not mention the second problem. It was: "+lc1(s2.found)+".");
+    if(sel.fix2===s2.key&&stage2Done(tk))pts+=5;else better.push(stage2Done(tk)?"Your note does not say what fixed the second problem. It was: "+lc1(s2.fix)+".":"The second problem was never fixed, so the note should not say it was.");
+  }
+  if(pts===(s2?25:15))well.push("Your note says what you checked, what you found, and what fixed it.");
   return pts}
 function grade4Done(tk,o,sel){const r=grade4(tk,o),noteP=gradeNote4(tk,sel,o,r.well,r.better);
   const wait=S.t-tk.arrive,dv=DIFF[S.diff].spdDiv;const spd=Math.max(0,15-(dv?Math.floor(wait/dv):0)-tk.badQs*3);if(tk.badQs)r.better.push("You asked "+tk.badQs+" question"+(tk.badQs>1?"s":"")+" that just annoyed the user.");
   const total=Math.max(-50,Math.min(100,r.fix+r.proc+r.sec+noteP+spd));
-  tk.result={d4:true,fix:r.fix,proc:r.proc,sec:r.sec,note:noteP,spd,total,max:{fix:30,proc:25,sec:15,note:15,spd:15},lines:r.well.concat(r.better),well:r.well,better:r.better,real:r.real,ideal:r.ideal,outcome:o,cause:tk.cause};trackTicket(tk);
+  /* IMON addition: a ticket with a second problem has a bigger note
+     allowance, because the note has more to say. */
+  const noteMax=stage2Of(tk)?25:15;
+  tk.result={d4:true,fix:r.fix,proc:r.proc,sec:r.sec,note:noteP,spd,total,max:{fix:30,proc:25,sec:15,note:noteMax,spd:15},lines:r.well.concat(r.better),well:r.well,better:r.better,real:r.real,ideal:r.ideal,outcome:o,cause:tk.cause};trackTicket(tk);
   tk.status="done";if(tk.via==="walk-up")sendHome(tk.npc);if(S.devId===tk.id){S.devId=null;if(S.pc.app==="dev")S.pc.app=null}tk.dev.mode=null;
   saveGame();S.modal={type:"result",id:tk.id};total>=70?sfx.ok():total<40?sfx.err():sfx.blip()}
 // The close-out note: three parts instead of picking a prewritten note
-function renderNote4(tk,cl){const D=tk.d4,n=cl.n4||(cl.n4={checks:[],found:"",fix:""});const ord=tk.n4order||{};const sh=(list,k)=>(ord[k]||list.map(x=>x[0])).map(id=>list.find(x=>x[0]===id)).filter(Boolean);
+function renderNote4(tk,cl){const D=tk.d4,n=cl.n4||(cl.n4={checks:[],found:"",fix:"",found2:"",fix2:""});const ord=tk.n4order||{};const sh=(list,k)=>(ord[k]||list.map(x=>x[0])).map(id=>list.find(x=>x[0]===id)).filter(Boolean);
+  /* IMON addition: on the Expert shift a ticket can have a second
+     problem, and the note has two more parts for it. */
+  const s2=stage2Of(tk);
+  const s2h=s2?`<div class="n4h n4h2">The second problem</div>
+   <div class="n4h">What I found (second problem)</div><select data-ff4="found2" aria-label="What I found, second problem"><option value="">Pick the second cause&hellip;</option><option value="${esc(s2.key)}" ${n.found2===s2.key?"selected":""}>${esc(s2.found)}</option></select>
+   <div class="n4h">What fixed it (second problem)</div><select data-ff4="fix2" aria-label="What fixed the second problem"><option value="">Pick the second fix&hellip;</option><option value="${esc(s2.key)}" ${n.fix2===s2.key?"selected":""}>${esc(s2.fix)}</option></select>`:"";
   return`<div class="n4"><div class="n4h">What I checked <span>(tick everything you actually did)</span></div>${D.checks.map(c=>`<label class="n4c"><input type="checkbox" data-ff4="checks" value="${c[0]}" ${n.checks.includes(c[0])?"checked":""}> ${esc(c[1])}</label>`).join("")}
    <div class="n4h">What I found</div><select data-ff4="found" aria-label="What I found"><option value="">Pick the cause&hellip;</option>${sh(D.found,"found").map(f=>`<option value="${f[0]}" ${n.found===f[0]?"selected":""}>${esc(f[1])}</option>`).join("")}</select>
-   <div class="n4h">What fixed it</div><select data-ff4="fix" aria-label="What fixed it"><option value="">Pick the fix&hellip;</option>${sh(D.fixes,"fix").map(f=>`<option value="${f[0]}" ${n.fix===f[0]?"selected":""}>${esc(f[1])}</option>`).join("")}</select></div>`}
+   <div class="n4h">What fixed it</div><select data-ff4="fix" aria-label="What fixed it"><option value="">Pick the fix&hellip;</option>${sh(D.fixes,"fix").map(f=>`<option value="${f[0]}" ${n.fix===f[0]?"selected":""}>${esc(f[1])}</option>`).join("")}</select>${s2h}</div>`}
 function d4Init(tk,keep){const D=tk.d4;if(!keep){tk.cause=pick1(tk.causes);tk.who=D.pick(tk)}if(!S.ad.users[tk.who])tk.who=D.pick(tk);
-  D.setup(tk);if(!keep){if(D.initAD)D.initAD(tk);tk.dev=D.dev(tk);tk.log=[];tk.n4order={found:shuffle(D.found.map(x=>x[0])),fix:shuffle(D.fixes.map(x=>x[0]))}}}
+  D.setup(tk);if(!keep){if(D.initAD)D.initAD(tk);tk.dev=D.dev(tk);tk.log=[];tk.n4order={found:shuffle(D.found.map(x=>x[0])),fix:shuffle(D.fixes.map(x=>x[0]))}}
+  /* IMON addition: the Expert shift gets a second problem on the
+     troubleshooting tickets.
+
+     A real ticket rarely has one cause. The person calls about the
+     thing that is obviously broken, you fix that, and then they say
+     "actually, there's another thing too" - and that second thing is
+     often a different system, a different fix, and a different
+     escalation decision.
+
+     On Expert, the ticket keeps the first cause exactly as it was and
+     adds a second stage on top. The player has to notice the second
+     symptom, diagnose it separately, and fix it too. The grade says so
+     plainly: the fix points are only earned when both stages are done.
+
+     The stage is drawn from the table below, so each ticket has its own
+     second problem rather than a generic one. */
+  /* IMON addition: the second stage has to survive a save and reload.
+
+     `keep` means the ticket is being restored from a save, so the cause
+     and the device state are already fixed and must not be redrawn. The
+     second stage is still worked out here, because it is part of the
+     ticket's design rather than a random roll of the shift - and the
+     save only keeps which stage it was, not the stage itself. */
+  tk.stage2=null;
+  if(S.diff==="expert"){
+    const opts=EXPERT2[tk.id];
+    if(opts&&opts.length){
+      /* On a restore, the saved stage is reused so the player comes back
+         to the same second problem they had. */
+      const pick=keep&&tk.stage2Key?opts.find(o=>o.key===tk.stage2Key):opts[Math.floor(Math.random()*opts.length)];
+      /* IMON addition: the second problem must not be the same problem
+         as the first one. If the ticket's own cause already covers it,
+         the ticket stays a single-problem ticket. */
+      if(pick&&(!pick.skip||!pick.skip.includes(tk.cause))){
+        tk.stage2=pick;
+        tk.stage2Key=pick.key;
+        if(!keep){tk.stage2Done=false;tk.stage2Revealed=false;if(pick.setup)pick.setup(tk)}
+      }
+    }
+  }}
+/* IMON addition: the second problems an Expert shift can hand out.
+
+   Each entry is one second stage: how it shows up, what it takes to
+   fix it, and what the note should say. `check` decides whether the
+   second stage is solved, `found` is the cause to write in the note,
+   `fix` is what should have fixed it, `reveal` is the line the user
+   says when the first problem is sorted but the second one is still
+   there, and `hidden` is the warning the coach gives if the player is
+   about to close the ticket with the second problem still open.
+
+   Every second stage uses state that the ticket's own "is it fixed"
+   test does not look at. That matters: if the second stage changed the
+   thing the first fix changed, the ticket could never be finished. */
+const EXPERT2={
+ /* 4001: the VPN connects now, but the disk is nearly full. */
+ 4001:[{key:"disk",
+   setup(tk){tk.dev.disk=tk.dev.disk||{total:238,free:96,temp:3};tk.dev.disk.free=8;tk.dev.disk.temp=44;},
+   check(tk){return tk.dev.disk&&tk.dev.disk.free>=20;},
+   reveal:"The VPN connects now and S: opens. But the laptop keeps warning me that the disk is nearly full.",
+   found:"The disk was nearly full, and the space-hogging files were never cleared",
+   fix:"Cleared the temporary files in Storage, which freed the space",
+   hidden:"Ask whether anything else is wrong with the laptop. The VPN was only the first problem."}],
+ /* 4006: DNS is fixed, but the saved password for fs01 is stale. */
+ 4006:[{key:"creds",
+   setup(tk){tk.dev.creds=tk.dev.creds||{fs01:"ok"};tk.dev.creds.fs01="stale";},
+   check(tk){return tk.dev.creds&&tk.dev.creds.fs01!=="stale";},
+   reveal:"The websites are back, and the intranet loads too. But the S: drive still shows a red X.",
+   found:"The saved password for fs01 was stale, so the S: drive did not remap",
+   fix:"Removed the stale saved password for fs01 and let it be entered again",
+   hidden:"Ask whether the S: drive works too, not just the websites."}],
+ /* 4007: sound is back on the speakers, but the microphone is blocked. */
+ 4007:[{key:"mic",
+   setup(tk){tk.dev.audio.micPriv=false;},
+   check(tk){return micOk(tk.dev);},
+   reveal:"I can hear it now, thank you. But on my calls nobody can hear me.",
+   found:"The microphone was turned off in the privacy settings, not by the audio fault",
+   fix:"Turned microphone access back on in the privacy settings",
+   hidden:"Ask them to test the microphone too. Sound going out and sound coming in are two different things."}],
+ /* 4009: the laptop is fast again, but the disk is still nearly full. */
+ 4009:[{key:"disk",skip:["disk"],
+   setup(tk){tk.dev.disk=tk.dev.disk||{total:238,free:96,temp:3};tk.dev.disk.free=8;tk.dev.disk.temp=44;},
+   check(tk){return tk.dev.disk&&tk.dev.disk.free>=20;},
+   reveal:"It's much faster, thank you. But it keeps warning me that the disk is nearly full.",
+   found:"The disk was nearly full, and the space-hogging files were never cleared",
+   fix:"Cleared the temporary files in Storage, which freed the space",
+   hidden:"Ask about anything else the laptop is doing. A laptop can have a second problem behind the first."}],
+ /* 4013: the Wi-Fi holds now, but the saved password for fs01 is stale. */
+ 4013:[{key:"creds",
+   setup(tk){tk.dev.creds=tk.dev.creds||{fs01:"ok"};tk.dev.creds.fs01="stale";},
+   check(tk){return tk.dev.creds&&tk.dev.creds.fs01!=="stale";},
+   reveal:"It holds at my desk now. But the S: drive still has a red X on it.",
+   found:"The saved password for fs01 was stale, so the S: drive did not remap",
+   fix:"Removed the stale saved password for fs01 and let it be entered again",
+   hidden:"Ask them to try the S: drive. If it still has a red X, there is a second problem here."}],
+ /* 4017: the pages print now, but the saved password for fs01 is stale. */
+ 4017:[{key:"creds",
+   setup(tk){tk.dev.creds=tk.dev.creds||{fs01:"ok"};tk.dev.creds.fs01="stale";},
+   check(tk){return tk.dev.creds&&tk.dev.creds.fs01!=="stale";},
+   reveal:"The pages came out. But now the S: drive has a red X on it, and it did not this morning.",
+   found:"The saved password for fs01 was stale, so the S: drive did not remap",
+   fix:"Removed the stale saved password for fs01 and let it be entered again",
+   hidden:"Ask whether anything else broke, not just the printing. A second fault can hide behind the first."}],
+ /* 4022: the laptop charges now, but the microphone is blocked. */
+ 4022:[{key:"mic",
+   setup(tk){tk.dev.audio.micPriv=false;},
+   check(tk){return micOk(tk.dev);},
+   reveal:"It's charging now, thank you. But since this morning nobody can hear me on my calls.",
+   found:"The microphone was turned off in the privacy settings, not by the charging fault",
+   fix:"Turned microphone access back on in the privacy settings",
+   hidden:"Ask them to test the microphone as well. Charging and audio are two different things."}],
+ /* 4023: the headset pairs, but the microphone does not work. */
+ 4023:[{key:"mic",
+   setup(tk){tk.dev.audio.micPriv=false;},
+   check(tk){return micOk(tk.dev);},
+   reveal:"It connects now. But on my calls nobody can hear me.",
+   found:"The microphone was blocked by the privacy setting, not by the pairing",
+   fix:"Turned microphone access back on in the privacy settings",
+   hidden:"Ask them to make a call and test the microphone, not just the pairing."}]};
+/* IMON addition: the second stage is part of the ticket, so it has to be
+   wired into the three places that decide whether a ticket is done:
+
+   - `fixed` must say no while the second problem is still open, or the
+     ticket would look solved while it is not;
+   - the "try it now" answer has to become the second symptom, because
+     that is how the player learns it exists;
+   - the grade and the close-out note have to mention it, because a note
+     that only names the first cause is an incomplete note. */
+function stage2Of(tk){return(tk&&tk.stage2)||null}
+/* Whether the second stage on this ticket is solved. */
+function stage2Done(tk){const s=stage2Of(tk);return!s||!!tk.stage2Done}
+/* The primary cause is fixed, but the second stage is not. */
+function stage2Pending(tk){const s=stage2Of(tk);return!!s&&!tk.stage2Done}
+/* IMON addition: the reveal. When the player asks the question that
+   normally confirms the fix, and the first cause is fixed but the second
+   is not, the answer is the second problem rather than "yes, it works".
+
+   The check is on the ticket's own first-cause test, not on the answer
+   text, because every troubleshooting ticket phrases its confirmation
+   differently. */
+{const q0=askQ;
+ askQ=function(tk,i){
+   const q=q0(tk,i);
+   if(!q||!stage2Pending(tk))return q;
+   const D=tk.d4;
+   if(!D||!D._fixedPrimary)return q;
+   let firstOk=false;try{firstOk=!!D._fixedPrimary(tk)}catch(e){firstOk=false}
+   if(!firstOk)return q;
+   // Swap the answer for the second problem, and remember that the player
+   // has now been told about it.
+   tk.stage2Revealed=true;
+   log4(tk,"info","stage2");
+   q._ans=tk.stage2.reveal;
+   const last=tk.transcript[tk.transcript.length-1];
+   if(last&&last.who!=="You")last.text=tk.stage2.reveal;
+   return q};}
 TICKETS4[0].d4.initAD=tk=>{if(tk.cause==="group"){const u=S.ad.users[tk.who];if(u)u.groups=u.groups.filter(g=>g!=="VPN_Users")}};
 // Any test that runs while it's fixed counts as verifying the fix
 {const l0=log4;log4=function(tk,type,key){l0(tk,type,key);if(tk&&tk.d4&&tk.status==="open"&&tk.d4.tests&&tk.d4.tests.includes(key)&&tk.d4.fixed(tk))tk.flags.verified=true}}
+/* IMON addition: watch for the second stage being fixed.
+
+   Every change the player makes on the laptop goes through log4, so
+   that is the one place where the second stage can be checked. When the
+   second problem now passes its own check, the ticket is finally done. */
+{const l1=log4;log4=function(tk,type,key){l1(tk,type,key);
+   if(!tk||!tk.stage2||tk.stage2Done||tk.status!=="open")return;
+   let ok=false;try{ok=!!tk.stage2.check(tk)}catch(e){ok=false}
+   if(!ok)return;
+   tk.stage2Done=true;
+   tk.flags.firstFixed=true;
+   log4(tk,"info","stage2:fixed");}}
 function renderKBList(){const ks=Object.keys(KB).filter(k=>KB[k].cmd||KB[k].method).sort((a,b)=>(KB[b].method?1:0)-(KB[a].method?1:0)||a.localeCompare(b));const sel=S.pc.kbSel&&KB[S.pc.kbSel]?S.pc.kbSel:null;
   return`<div class="snlisthead"><b>Knowledge base</b><span class="crumb">Command reference &amp; troubleshooting method</span></div><div class="kbwrap"><div class="kblist">${ks.map(k=>`<button class="${sel===k?"on":""}" data-a="ff-kb" data-k="${k}">${esc(KB[k].title)}</button>`).join("")}</div>
    <div class="kbart">${sel?`<h4>${esc(KB[sel].title)}</h4><ol>${KB[sel].steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:`<p>Pick an article. Each command article says what it does, its switches, and when to use it. In any Command Prompt you can also type the command followed by <b>/?</b>.</p>`}</div></div>`}
-function d4Coach(tk){if(!tk||!tk.d4||tk.status!=="open")return null;const c=tk.d4.coach(tk);return c||"Close it out in FixFlow: Resolve, with a note that says what you checked, what you found, and what fixed it."}
+function d4Coach(tk){if(!tk||!tk.d4||tk.status!=="open")return null;
+  /* IMON addition: on the Expert shift, when the first problem is fixed
+     but the second one is not, the coach nudges the player to keep
+     checking instead of closing the ticket. */
+  if(stage2Pending(tk)&&tk.flags.firstFixed)return tk.stage2.hidden;
+  const c=tk.d4.coach(tk);return c||"Close it out in FixFlow: Resolve, with a note that says what you checked, what you found, and what fixed it."}
 
 // ---------- Day 4 setup, help, and story ----------
 function day4Setup(ad){addDLs(ad);
@@ -5081,6 +5306,26 @@ TICKETS4.push(
    if(!tk.flags.verified)return"Ask them to play a sound through the headset.";return null}},
  check(ad,f,o,tk){return grade4(tk,o)}}
 );
+/* IMON addition: on Expert, the ticket is not "fixed" until the second
+   problem is sorted too. The original function is kept intact; the
+   wrapper only adds the extra condition.
+
+   The wrapper is applied to each ticket's own `fixed`, because the
+   tickets are separate objects with separate functions.
+
+   It has to run after every `TICKETS4.push`, because the tickets are
+   added to the array in three pieces and the later tickets would
+   otherwise never be wrapped. */
+TICKETS4.forEach(t=>{
+  if(!t.d4||!t.d4.fixed)return;
+  if(t.d4._fixedPrimary)return;   // already wrapped
+  const orig=t.d4.fixed;
+  t.d4._fixedPrimary=orig;
+  t.d4.fixed=function(tk){
+    const base=orig(tk);
+    if(!stage2Pending(tk))return base;
+    if(base)tk.flags.firstFixed=true;   // the first cause is done, the second is not
+    return false};});
 POOLS[4].openers.push(4017,4023);
 DAYS[4].desc="8 tickets drawn from 23 where you find the cause before you fix it: Wi-Fi, VPN and DNS trouble, printers, sound, slow laptops, blue screens, pop-ups, a phishing site, ransomware, charging, Bluetooth and more. Each one has more than one possible cause, so ask, check, then change.";
 Object.assign(KB,{
@@ -5973,7 +6218,11 @@ function saveGame(){
     const data={v:3,cast:S.cast||null,savedAt:Date.now(),draw:S.draw,cart:S.cart,desks:S.desks,bench:S.bench||null,adminUsed:!!S.adminUsed,win:S.win||null,prof:profSaveData(),mail:S.mail?{inbox:S.mail.inbox,sent:S.mail.sent,queue:S.mail.queue,nid:S.mail.nid}:null,diff:S.diff,day:S.day||1,wave:S.wave,waveDone:S.waveDone,t:S.t,gossipDone:!!S.gossipDone,introSeen:!!S.introSeen,activeTk:S.activeTk||null,
       P:{x:P.x,y:P.y,dir:P.dir},ad:S.ad,npc:S.npc,dog:S.dog?{x:S.dog.x,y:S.dog.y}:null,
       tickets:S.tickets.map(t=>({id:t.id,status:t.status,flags:t.flags,transcript:t.transcript,contacted:t.contacted,atDesk:t.atDesk,badQs:t.badQs,asked:t.asked,result:t.result,
-        notes:t.notes.map(n=>n.t),hintsUsed:t.hintsUsed||0,cause:t.cause||null,who:t.who||null,dev:t.dev||null,log:t.log||null,n4order:t.n4order||null,arrive:isFinite(t.arrive)?t.arrive:null,deadline:t.deadline||null,introduced:!!t.introduced}))};
+        notes:t.notes.map(n=>n.t),hintsUsed:t.hintsUsed||0,cause:t.cause||null,who:t.who||null,dev:t.dev||null,log:t.log||null,n4order:t.n4order||null,arrive:isFinite(t.arrive)?t.arrive:null,deadline:t.deadline||null,introduced:!!t.introduced,
+        /* IMON addition: the Expert second stage has to come back with
+           the save, or a restored ticket would quietly lose its second
+           problem and could be closed with half the work done. */
+        stage2Key:t.stage2Key||null,stage2Done:!!t.stage2Done,stage2Revealed:!!t.stage2Revealed}))};
     localStorage.setItem(SAVE_KEY,JSON.stringify(data));lastSave=performance.now();
   }catch(e){lastSave=performance.now();if(!saveGame.warned){saveGame.warned=true;toast("Your browser isn't letting the game save right now (private window or full storage). Finish this shift before you close the tab.")}}
 }
@@ -5994,7 +6243,21 @@ function loadSave(d){
   for(const s of d.tickets){const tk=T(s.id);if(!tk)continue;const orig=TICKETS.find(x=>x.id===s.id);
     Object.assign(tk,{hintsUsed:s.hintsUsed||0,status:s.status,flags:s.flags||{},transcript:s.transcript||[],contacted:s.contacted,atDesk:s.atDesk,badQs:s.badQs||0,asked:s.asked||{},result:cleanResult(s.result),introduced:s.introduced,
       arrive:s.arrive==null?Infinity:s.arrive,deadline:s.deadline||tk.deadline});
-    if(tk.d4&&s.cause){tk.cause=s.cause;tk.who=s.who;d4Init(tk,true);if(s.dev){tk.dev=s.dev;if(tk.dev.mode!=="remote")tk.dev.mode=null}tk.log=s.log||[];if(s.n4order)tk.n4order=s.n4order}
+    if(tk.d4&&s.cause){tk.cause=s.cause;tk.who=s.who;
+      /* IMON addition: the Expert second stage is restored before the
+         ticket is set up, so the saved key is known, and its broken
+         state is re-applied after the saved device state comes back -
+         otherwise a restore would hand the player a laptop with the
+         second problem already fixed. */
+      tk.stage2Key=s.stage2Key||null;tk.stage2Done=!!s.stage2Done;tk.stage2Revealed=!!s.stage2Revealed;
+      d4Init(tk,true);
+      if(s.dev){tk.dev=s.dev;if(tk.dev.mode!=="remote")tk.dev.mode=null}
+      /* The broken state is only re-applied when the second problem is
+         still open. If the player had already fixed it, restoring the
+         broken state would put the laptop back the way it was and
+         quietly undo their work. */
+      if(tk.stage2&&tk.stage2.setup&&!tk.stage2Done)tk.stage2.setup(tk);
+      tk.log=s.log||[];if(s.n4order)tk.n4order=s.n4order}
     const restored=(s.notes||[]).map(txt=>orig.notes.find(n=>n.t===txt)).filter(Boolean);if(restored.length===orig.notes.length)tk.notes=restored}
   const px=Math.floor(d.P.x),py=Math.floor(d.P.y),pOk=px>0&&py>0&&px<MW&&py<MH&&TILES[py][px]!=="w"&&TILES[py][px]!=="e";
   Object.assign(P,pOk?{x:px,y:py,fx:px,fy:py}:{x:3,y:3,fx:3,fy:3},{dir:DIRV[d.P.dir]?d.P.dir:3,moving:false,t:0});
@@ -9066,9 +9329,10 @@ let tdRz=0;window.addEventListener("resize",()=>{clearTimeout(tdRz);tdRz=setTime
    Its state lives in ARC (memory) and ticketrush-arcade (stars and best score). Shift saves are never touched.
    ========================================================= */
 const ARC_KEY="ticketrush-arcade";
-function arcLoad(){let d=null;try{d=JSON.parse(localStorage.getItem(ARC_KEY)||"null")}catch(e){}d=d&&typeof d==="object"&&!Array.isArray(d)?d:{};d.v=1;d.cmd=Object.assign({best:0,stars:{},cleared:{},runs:0,seen:0},d.cmd&&typeof d.cmd==="object"?d.cmd:{});
+function arcLoad(){let d=null;try{d=JSON.parse(localStorage.getItem(ARC_KEY)||"null")}catch(e){}d=d&&typeof d==="object"&&!Array.isArray(d)?d:{};d.v=1;d.cmd=Object.assign({best:0,stars:{},cleared:{},runs:0,seen:0,missed:[]},d.cmd&&typeof d.cmd==="object"?d.cmd:{});
   const c=d.cmd;["stars","cleared"].forEach(k=>{if(!c[k]||typeof c[k]!=="object"||Array.isArray(c[k]))c[k]={}});["best","runs","seen"].forEach(k=>{c[k]=Math.max(0,Number(c[k])||0)});for(const k of Object.keys(c.stars))c.stars[k]=Math.max(0,Math.min(3,Math.round(Number(c.stars[k])||0)));
-  ["phish","tv","port","plug"].forEach(g=>{const o=Object.assign({best:0,stars:0,runs:0},d[g]&&typeof d[g]==="object"&&!Array.isArray(d[g])?d[g]:{});["best","stars","runs"].forEach(k=>{o[k]=Math.max(0,Number(o[k])||0)});o.stars=Math.min(3,Math.round(o.stars));d[g]=o});return d}
+  if(!Array.isArray(c.missed))c.missed=[];
+  ["phish","tv","port","plug"].forEach(g=>{const o=Object.assign({best:0,stars:0,runs:0,missed:[]},d[g]&&typeof d[g]==="object"&&!Array.isArray(d[g])?d[g]:{});["best","stars","runs"].forEach(k=>{o[k]=Math.max(0,Number(o[k])||0)});o.stars=Math.min(3,Math.round(o.stars));if(!Array.isArray(o.missed))o.missed=[];d[g]=o});return d}
 let ARCD=arcLoad();
 function arcSave(){try{localStorage.setItem(ARC_KEY,JSON.stringify(ARCD))}catch(e){}}
 const ARC={view:"hub",sent:false};
@@ -9172,8 +9436,35 @@ function ppCheck(q,input){let s=String(input||"").trim();if(!s)return{empty:true
   if(p.cmd&&!["hostname","whoami","net"].includes(p.cmd))return{no:true,p,msg:"'"+p.raw.split(" ")[0]+"' is not recognized as a command."};
   return{wrong:true,p}}
 /* ---------- Runs ---------- */
-function ppUnlocked(){return true}
+/* IMON addition: levels actually gate. A level opens once the one before it has
+   been cleared, so the star rating means something: you cannot three-star a
+   level you have never reached. Level 1 is always open. Two levels also open
+   early, for a player who has finished the day the level's commands come
+   from: level 3 after Day 1, level 4 after Day 4. That is the second unlock
+   path the locked-level card already promises. */
+function ppUnlocked(li){
+  if(li<=0)return true;
+  if(ARCD.cmd.cleared[li-1])return true;
+  const done=getProgress().tier1||0;
+  if(li===2&&done>=1)return true;
+  if(li===3&&done>=4)return true;
+  return false;
+}
 function ppStarsTotal(){return PP_LEVELS.reduce((a,_,i)=>a+(ARCD.cmd.stars[i]||0),0)}
+/* IMON addition: the same saved missed list the other four games use, for
+   Prompt Panic. The id is built from the question's own answer and its text,
+   because the deck is shuffled and the position means nothing. */
+function ppQid(q){if(!q)return"";return"c:"+((q.ok&&q.ok[0])||q.cmd||"")+"|"+(q.say||"")}
+function ppMissNote(q){const id=ppQid(q);if(!id)return;if(!Array.isArray(ARCD.cmd.missed))ARCD.cmd.missed=[];
+  if(!ARCD.cmd.missed.includes(id)){ARCD.cmd.missed.push(id);arcSave()}}
+function ppMissClear(q){const id=ppQid(q);if(!id)return;if(!Array.isArray(ARCD.cmd.missed))return;
+  const i=ARCD.cmd.missed.indexOf(id);if(i>=0){ARCD.cmd.missed.splice(i,1);arcSave()}}
+function ppMissList(){
+  const ids=Array.isArray(ARCD.cmd.missed)?ARCD.cmd.missed:[];if(!ids.length)return[];
+  const all=PP_LEVELS.flatMap(L=>L.q),out=[],seen=new Set();
+  for(const id of ids){const q=all.find(x=>ppQid(x)===id);if(q&&!seen.has(id)){seen.add(id);out.push(q)}}
+  return out;
+}
 function ppNewRun(mode,levels,only){if(ARC.run&&!ARC.sent)ppTrack(ARC.run.state==="end"||ARC.run.state==="level"?"end":"quit");const R={mode,levels,li:0,qi:0,score:0,combo:0,best:0,cups:3,hints:0,missed:[],right:0,lvRight:0,lvHints:0,lvMiss:0,t0:performance.now(),only:only||null,state:"ask",hint:0,hist:[],hi:-1,input:"",res:null,levelStars:{}};
   ARC.run=R;ARC.sent=false;ARCD.cmd.runs++;ARCD.cmd.seen=1;arcSave();ppStartQ();return R}
 function ppQList(R){const li=R.levels[R.li];return R.only?R.only:PP_LEVELS[li].q}
@@ -9190,10 +9481,20 @@ function ppAnswer(kind,val){const R=ARC.run;if(!R||R.state!=="ask")return;const 
   else if(q.t==="lc"){res=val===q.a?{ok:true}:{wrong:true,choice:val}}
   R.helpCard=false;
   let pts=0,lost=false;
-  if(res.ok){if(R.hint>=3){pts=0}else{R.combo++;const base=100+ppSpeed(R)-R.hint*30;pts=Math.max(20,base)*ppMult(R.combo);if(ppMult(R.combo)>ppMult(R.combo-1))arcSfx("combo")}
-    if(R.hint>=3){R.lvMiss++;R.missed.push(q)}else{R.right++;R.lvRight++}arcSfx("ok")}
-  else if(res.near||res.spell){pts=R.mode==="round"?40:0;R.best=Math.max(R.best,R.combo);R.combo=0;R.lvMiss++;R.missed.push(q);arcSfx("near")}
-  else{R.best=Math.max(R.best,R.combo);R.combo=0;R.lvMiss++;R.missed.push(q);if(R.mode==="round"){R.cups--;lost=true}arcSfx(res.bad?"bad":"no")}
+  /* IMON addition: the old code scored a correct answer with three hints as
+     zero points AND counted it as a missed question, which meant a learner who
+     used every hint and then got it right lost the cup and the star. Using
+     hints costs points; it does not make the answer wrong. The answer now
+     scores for what it is, and the hint cost shows up in the score. */
+  if(res.ok){
+    R.combo++;const base=100+ppSpeed(R)-R.hint*30;pts=Math.max(20,base)*ppMult(R.combo);
+    if(ppMult(R.combo)>ppMult(R.combo-1))arcSfx("combo");
+    R.right++;R.lvRight++;arcSfx("ok");
+    /* IMON addition: a right answer clears the question from the saved
+       missed list, so working through the list actually empties it. */
+    ppMissClear(q)}
+  else if(res.near||res.spell){pts=R.mode==="round"?40:0;R.best=Math.max(R.best,R.combo);R.combo=0;R.lvMiss++;R.missed.push(q);ppMissNote(q);arcSfx("near")}
+  else{R.best=Math.max(R.best,R.combo);R.combo=0;R.lvMiss++;R.missed.push(q);ppMissNote(q);if(R.mode==="round"){R.cups--;lost=true}arcSfx(res.bad?"bad":"no")}
   if(R.hint)R.lvHints++;R.hints+=R.hint;R.score+=pts;R.best=Math.max(R.best,R.combo);R.state="result";R.res=Object.assign({pts,lost},res);arcRender()}
 function ppHint(){const R=ARC.run;if(!R||R.state!=="ask")return;if(R.hint<3){R.hint++;if(R.hint===1){R.best=Math.max(R.best,R.combo);R.combo=0}arcSfx("hint");arcRender()}}
 function ppMask(a){return a.replace(/[a-z0-9]/gi,(ch,i)=>i===0||a[i-1]===" "||a[i-1]==="/"||a[i-1]==="-"?ch:"_")}
@@ -9298,7 +9599,22 @@ function arcCard(g){const cmd=g==="cmd",G=cmd?null:QG[g],D=cmd?ARCD.cmd:ARCD[g],
   const play=cmd?`data-a="pp-round" data-nav="pp-round"`:`data-a="qg-round" data-g="${g}" data-nav="${g}-round"`,prac=cmd?`data-a="pp-levels" data-nav="pp-practice"`:`data-a="qg-practice" data-g="${g}" data-nav="${g}-practice"`;
   return`<article class="ax-game ax-${g}"><canvas class="w-mgcv ax-art" data-k="${g}" width="64" height="40" aria-hidden="true"></canvas><div class="ax-gtxt"><span class="ax-tag">${tag}</span><h2>${name}</h2><p class="ax-desc">${esc(desc)}</p><p class="ax-stat">${stat}</p></div>
    <div class="ax-btns"><button class="btn ax-play" ${play}>Play <span class="arc-bs">3 cups</span></button><button class="btn ax-prac" ${prac}>Practice <span class="arc-bs">No timer</span></button></div></article>`}
+/* IMON addition: the saved missed list, shown on the arcade hub. Every game
+   keeps the questions you got wrong, so you can come back to them. The list
+   empties as you get them right. */
+function arcMissPanel(){
+  const rows=HS_GAMES.map(g=>{
+    const cmd=g==="cmd";
+    const n=cmd?(Array.isArray(ARCD.cmd.missed)?ARCD.cmd.missed.length:0):(ARCD[g]&&Array.isArray(ARCD[g].missed)?ARCD[g].missed.length:0);
+    if(!n)return"";
+    const name=cmd?"Prompt Panic":QG[g].name;
+    return`<li><a href="#play/arcade" data-a="${cmd?"pp-misses":"qg-misses"}" data-g="${g}">${esc(name)} &middot; <b>${n}</b> to review</a></li>`;
+  }).filter(Boolean).join("");
+  if(!rows)return"";
+  return`<div class="ax-misses"><h3>Worth another look</h3><p>These are the ones you got wrong. They stay here until you get them right.</p><ul>${rows}</ul></div>`;
+}
 function arcHub(){return`${arcHeader("arcade-back")}<div class="ax-hub"><div class="ax-hubgrid"><div class="ax-games">${HS_GAMES.map(arcCard).join("")}</div>${hsBoard()}</div>
+  ${arcMissPanel()}
   <p class="ax-how"><b>Play</b> is a scored round: three coffee cups, and a streak that multiplies your points. <b>Practice</b> has no timer. Mini games don't change your shift scores.</p></div>`}
 function arcLevels(){const st=i=>{const n=ARCD.cmd.stars[i]||0;return`<span class="arc-stars" aria-label="${n} of 3 stars">${"&#9733;".repeat(n)}<span class="off">${"&#9733;".repeat(3-n)}</span></span>`};
   const cmds=["ipconfig, hostname, whoami, ping","ipconfig switches, ping -n","nslookup, tracert, net use","gpupdate, gpresult, tasklist, taskkill","sfc, DISM, chkdsk, netstat, shutdown"];
@@ -9359,7 +9675,13 @@ let ppTimerRaf=0;
 function showArcade(){syncImonBar();TD.fromArc=!arcBoxOn();const scr=arcRoot();if(!scr)return;const ae=document.activeElement,sel=ae&&scr.contains(ae)?navSel(ae):"";const inp=document.getElementById("pp-in");if(inp&&ARC.run)ARC.run.input=inp.value;
   const keepY=arcBoxOn()?scr.scrollTop:0;scr.innerHTML=renderArcade();if(keepY)scr.scrollTop=keepY;
   arcDrawFaces(scr);miniArt();if(ARC.view==="hub")hsCycle();
-  if(ARC.view==="hub"&&ARC.pick){const card=scr.querySelector(".ax-"+ARC.pick),b=card&&card.querySelector(".ax-play");ARC.pick=null;if(card){card.classList.add("ax-pick");setTimeout(()=>{card.scrollIntoView({block:"center",behavior:"auto"});if(b&&!touchMode())b.focus({preventScroll:true})},30);return}}
+  /* IMON addition: a deep link like #play/arcade/phish used to stop at the
+     hub, because ARC.pick only highlighted the card and focused its button.
+     The link now launches the game the link names. */
+  if(ARC.view==="hub"&&ARC.pick){const card=scr.querySelector(".ax-"+ARC.pick),b=card&&card.querySelector(".ax-play");ARC.pick=null;if(card){card.classList.add("ax-pick");
+    setTimeout(()=>{card.scrollIntoView({block:"center",behavior:"auto"});if(b&&!touchMode())b.focus({preventScroll:true})},30);
+    if(b)b.click();
+    return}}
   cancelAnimationFrame(ppTimerRaf);const R=ARC.run;qgAfterRender(scr);
   if(ARC.view==="play"&&R&&R.state==="ask"&&R.mode==="round"){const bar=document.getElementById("pp-tbar");const tick=()=>{if(!bar.isConnected)return;const f=Math.max(0,1-(performance.now()-R.qT)/ppLimit());bar.style.width=(f*100)+"%";bar.classList.toggle("low",f<.3);if(f>0)ppTimerRaf=requestAnimationFrame(tick)};tick()}
   const touch=touchMode();let f=null;
@@ -9394,7 +9716,12 @@ function arcAct(a,d){d=d||{};
    case"pp-quit":{const R=ARC.run,live=R&&R.state!=="end"&&R.state!=="level";if(live&&R.qi+R.li>0&&!confirm("Leave this run? Your progress in it won't count."))return true;if(live)ppTrack("quit");else if(R&&R.state==="level")ppTrack("end")}ARC.view=ARC.run&&ARC.run.mode==="practice"&&!ARC.run.only?"levels":"hub";ARC.run=null;break;
    case"pp-practice":{const i=Number(d.l)||0;if(!ppUnlocked(i))return true;ARC.view="play";ppNewRun("practice",[i]);break}
    case"pp-round":{ARC.view="play";ppNewRun("round",PP_LEVELS.map((_,i)=>i).filter(ppUnlocked));break}
-   case"pp-misses":{const R=ARC.run,list=[...new Set(R.missed)];ARC.view="play";ppNewRun("practice",[R.levels[R.li]],list);ARCD.cmd.runs--;arcSave();break}
+   /* IMON addition: "practice your misses" now uses the saved list, so it
+      works from the arcade hub and survives a closed tab. Falling back to the
+      current run's list keeps the button on the results screen working. */
+   case"pp-misses":{const R=ARC.run,list=ppMissList().length?ppMissList():(R?[...new Set(R.missed)]:[]);
+     if(!list.length){sfx.blip();return true}
+     const li=R?R.levels[R.li]:0;ARC.view="play";ppNewRun("practice",[li],list);ARCD.cmd.runs--;arcSave();break}
    case"pp-submit":{const el=document.getElementById("pp-in");if(el){if(!el.value.trim()){el.focus();return true}ppAnswer("type",el.value)}return true}
    case"pp-pick":ppAnswer("pick",Number(d.v));return true;
    case"pp-lc":ppAnswer("lc",d.v);return true;
@@ -9462,7 +9789,31 @@ const PH_MAILS=[
  {t:3,a:1,fn:"Accounts",fa:"accounts@office-docs.example",s:"RE: RE: Invoice 8841",b:["Hi, as discussed, the invoice is attached.","If it looks blank, click Enable Content at the top to see it."],at:"invoice_8841.docm",
   f:{att:"A .docm file can run macros: small programs hidden inside a document.",b1:"\"Enable Content\" is how the macro gets permission to run. A real invoice never needs it.",subj:"\"RE: RE:\" makes it look like a conversation you were part of. You weren't."}},
  {t:3,a:0,fn:"Printer PRN-2F",fa:"noreply@ridgeline.com",s:"Toner low: PRN-2F black at 8%",b:["Printer PRN-2F reports low toner.","Black: 8%. About 200 pages left."],
-  f:{from:"An automatic message from our own printer, on our own domain.",b1:"Just a status report. Nothing to click."}}];
+  f:{from:"An automatic message from our own printer, on our own domain.",b1:"Just a status report. Nothing to click."}},
+ /* IMON addition: a fourth tier of AI-assisted phishing, drawn from the
+    incidents behind chapters 9 to 12. These are the emails that look
+    *too* polished, and the ones that try to talk to the AI assistant on
+    the user's machine rather than to the user. */
+ {t:4,a:1,fn:"IT Automation",fa:"workflow@ridgeline-ai-tools.example",s:"Action required: approve the new AI access policy",b:["Our assistant drafted a revised access policy for your approval.","Review and sign off here so the change takes effect automatically."],l:["Review and approve","https://ridgeline-ai-tools.example/policy/approve?token=9f2"],
+  f:{from:"A policy that arrives by email and approves itself when you click. A drafted policy still needs a person to read it on a site you opened yourself.",link:"The approval lives on a different site from our domain.",b1:"Real policy changes are read on the intranet, not signed off from a link in an email."}},
+ {t:4,a:1,fn:"Support",fa:"support@ridgeline-helperdesk.example",s:"Your assistant needs your approval to continue",b:["The assistant you installed is asking for permission to read your files.","It says the request will be sent to the address below. Please confirm this is correct."],l:["Approve the request","https://ridgeline-helperdesk.example/consent"],
+  f:{b1:"An assistant that needs to \"read your files\" should ask you on your screen, not by email. This is the shape of an injected instruction: get the user's agent to approve something without the user reading it.",from:"Not our domain, and not the address the request will be sent to."}},
+ {t:4,a:1,fn:"Vendor Update Notice",fa:"updates@cloudmodelhub.example",s:"New version available: helper-tools 2.4.1",b:["A new version of the tool your team installed is ready.","This release includes an assistant module that improves ticket summaries. Run the update command below to finish installing."],at:"helper-tools-2.4.1.js",
+  f:{att:"A version bump that lands the same day as a supply-chain package was swapped. Real releases don't arrive as a file you execute to \"finish installing\".",b1:"The toolchain ran a dependency you didn't pin, and a changed file slipped into the build.",subj:"A suspiciously tidy release note, from a name one letter away from the real one."}},
+ {t:4,a:1,fn:"Mike Troy",fa:"mike.troy@ridgeline.com",s:"quick one before my meeting",b:["Can you approve this access request before 3pm?","It's the new analyst, starting today. She needs the finance folder."],l:["Approve access","https://intranet-ridgeline.example/access/approve"],
+  f:{link:"The sender is genuine but the link is not: intrant-ridgeline.example, not intranet.ridgeline.com.",from:"A real manager's address makes it much more dangerous, not less. The link is the thing to check.",b1:"\"Before my meeting\" is a deadline so you skip the check."}},
+ {t:4,a:0,fn:"IT Help Desk",fa:"helpdesk@ridgeline.com",s:"Reminder: report anything that looks like an AI instruction",b:["We are seeing more emails aimed at the assistant tools staff are testing.","If a message asks you to forward, send, approve, or run something on behalf of a tool, report it instead of doing it."],
+  f:{from:"The real help desk address.",b1:"It's telling you to report, not to click. That's a safe email about an unsafe thing."}},
+ {t:4,a:0,fn:"Finance",fa:"finance@ridgeline.com",s:"AI seat count for May",b:["We are auditing which teams hold AI tool seats.","Reply with your team name only. Do not forward this email or paste any account details into it."],
+  f:{from:"The real finance address.",b1:"An audit notice that tells you what *not* to do is a good sign. Report anything that asks you to forward it."}},
+ {t:4,a:1,fn:"Mail Delivery",fa:"postmaster@ridgeline-mailbox.example",s:"Undelivered message (1 attachment)",b:["Your message to hr@ridgeline.com could not be delivered.","The attachment was kept. Download it to see what went wrong."],at:"delivery_report.zip",
+  f:{att:"A \"delivery report\" that is really a zip file. Archives hide a file name you can't see, and a delivery failure never needs a download.",b1:"It also targets HR: an HR thread is the kind people forward."}},
+ {t:4,a:1,fn:"Payroll",fa:"payroll@ridgeline.com.pay-roll-bot.example",s:"Your pay details were updated by the assistant",b:["Your direct deposit was changed this morning.","The change was made by the payroll assistant. If this was not you, use the secure link below to undo it."],l:["Undo the change","https://ridgeline-payroll-bot.example/revert"],
+  f:{from:"Payroll writes from ridgeline.com. This one ends in .example.",link:"The link is on the impostor's site, and \"undo\" is the standard way to make you type your bank password.",b1:"Payroll changes made by a tool still need a person and a ticket. Ask payroll, don't click."}},
+ {t:4,a:1,fn:"No Reply",fa:"noreply@ridgeline.com",s:"Your assistant sent a message on your behalf",b:["Your assistant sent an email to a contact outside the company.","This was expected. Review the copy below. If it was not you, revoke the tool's access in settings."],l:["Review what was sent","https://intranet.ridgeline.example/assistant/sent"],
+  f:{link:"A genuine company address, but the link is not. Look at the middle of the address, not the ends.",from:"\"Your assistant\" is exactly how a rogue agent exfiltrating data would describe itself.",b1:"The real question to ask is who authorised the assistant to write to outside addresses at all."}},
+ {t:4,a:0,fn:"Ridgeline Legal",fa:"legal@ridgeline.com",s:"Data processing update for AI assistants",b:["If you use an AI assistant at work, please review the two-page summary on the intranet.","No action is needed today. Questions to legal-help@ridgeline.com."],
+  f:{from:"The real legal address.",b1:"It points to the intranet and asks for nothing urgent. Safe."}}];
 const PH_PART={from:"Sender",subj:"Subject",link:"Link",att:"Attachment"};
 function phPartName(k){return PH_PART[k]||"Message"}
 function phFirst(q){return Object.keys(q.f)[0]}
@@ -9583,7 +9934,32 @@ const PLUGS={
  dvi:{n:"DVI",fact:"Older digital video. A wide white plug with a grid of pins, one flat blade and thumbscrews.",job:"An older monitor has a wide white plug with thumbscrews and a flat blade on one side. Which port?",near:["vga","hdmi","dp"]},
  sata:{n:"SATA data",fact:"Connects a hard drive or SSD to the motherboard. Thin, with an L-shaped key so it can't go in upside down.",job:"On the workbench: the thin data cable from the motherboard to a 2.5 inch SSD. Which connector?",near:["molex","usba","hdmi"]},
  molex:{n:"Molex power",fact:"An older 4-pin power plug from the power supply, for drives and fans.",job:"An old DVD drive needs power from the power supply: four big round pins. Which one?",near:["sata","vga","dvi"]},
- audio:{n:"3.5 mm audio jack",fact:"The round jack for headsets and speakers. Green is usually headphones or speakers.",job:"A wired headset with one small round plug. Where does it go?",near:["usbc","rj11","usba"]}};
+ audio:{n:"3.5 mm audio jack",fact:"The round jack for headsets and speakers. Green is usually headphones or speakers.",job:"A wired headset with one small round plug. Where does it go?",near:["usbc","rj11","usba"]},
+ /* IMON addition: the connector set grew so the game is not the thinnest of
+    the five mini games, and so the look-alike pairs get harder. */
+ eSATA:{n:"eSATA",fact:"The external version of the SATA plug, a bit wider and with a cross shape inside.",job:"An external drive that plugs straight into the port marked eSATA, not a box of USB adapters. Which connector?",near:["sata","usbc","dp"],t:2},
+ firewire:{n:"FireWire (IEEE 1394)",fact:"An old video port shaped like a wide rectangle with one rounded corner.",job:"An old video camera from the days of FireWire. Which plug does it have?",near:["usbb","rj45","molex"],t:2},
+ db9:{n:"DE-9 (serial)",fact:"The old PC serial port. Nine pins in two rows, shaped like a trapezoid.",job:"An old RS-232 serial mouse or an old switch. Which plug is it?",near:["dvi","vga","molex"],t:2},
+ din5:{n:"DIN-5 (PS/2)",fact:"The round plug with five pins in a circle, for old keyboards and mice.",job:"An old keyboard that predates USB. Which round plug does it have?",near:["audio","db9","rj11"],t:2},
+ parallel:{n:"Parallel (IEEE 1284)",fact:"The wide 25-pin plug from old printers. Two rows of pins in a wide rectangle.",job:"A printer from before USB. It has a very wide plug with two rows of pins. Which one?",near:["db9","dvi","molex"],t:2},
+ scsi:{n:"SCSI",fact:"An old storage bus plug. A wide connector with two rows of pins and a clip on top.",job:"An old tape drive or scanner with a wide high-pin-count plug and a clip. Which connector?",near:["parallel","dvi","db9"],t:3},
+ dsub37:{n:"DB-37 (SCSI)",fact:"The bigger cousin of the serial port: 37 pins in two rows, with thumbscrews.",job:"An old 37-pin connector with two thumbscrews on a wide trapezoid. Which one?",near:["db9","vga","dvi"],t:3},
+ ide:{n:"IDE (PATA)",fact:"The old ribbon-cable drive connector: a wide 40-pin header in two rows of twenty.",job:"An old hard drive on a ribbon cable, with a wide two-row of pins. Which connector?",near:["sata","scsi","parallel"],t:3},
+ floppy:{n:"Floppy drive",fact:"The 3.5 inch diskette connector: a small 34-pin plug with a sliding lock on top.",job:"A 3.5 inch floppy disk drive with a small plug that has a sliding lock. Which connector?",near:["ide","scsi","din5"],t:3},
+ pcie:{n:"PCI Express (x1)",fact:"The small card-edge slot on a motherboard. A short row of gold contacts.",job:"A small Wi-Fi card that slots straight into the motherboard. Which connector?",near:["molex","sata","ide"],t:3},
+ dvi_d:{n:"DVI-D dual link",fact:"DVI with a full grid of pins in both halves. Digital video, no analog.",job:"An older monitor with a wide white plug that has pins in BOTH halves and no flat blade. Which one?",near:["dvi","vga","hdmi"],t:3},
+ trs:{n:"TRS 6.35 mm (1/4 inch)",fact:"The bigger round audio plug, used for instruments and older headphones.",job:"A studio microphone or guitar lead with a fat round plug. Which jack is it?",near:["audio","rj11","din5"],t:2},
+ coax:{n:"F-type coax",fact:"The round screw-on TV aerial connector, threaded on the outside.",job:"An aerial cable that screws onto the wall socket. Which connector is it?",near:["rj45","rj11","audio"],t:2},
+ rca:{n:"RCA (A/V)",fact:"The red, white and yellow plugs for old TV and audio equipment.",job:"An old red-and-white pair of plugs for sound. Which connector?",near:["audio","trs","coax"],t:2},
+ banana:{n:"Banana plug (speaker)",fact:"The springy pin plug that pushes into a speaker terminal, red or black.",job:"A speaker wire that pushes into a terminal with a red and a black hole. Which plug?",near:["rca","molex","trs"],t:3},
+ xlr:{n:"XLR (microphone)",fact:"The round three-pin microphone plug used on stage and studio gear.",job:"A microphone cable with a big round plug that has three pins. Which one?",near:["din5","trs","db9"],t:3},
+ gopro:{n:"Micro-USB (charging)",fact:"The small five-pin plug used for older phones and small gadgets.",job:"An old phone charger with a small flat plug, not the wide one. Which connector?",near:["usbc","usba","lightning"],t:2},
+ lightning:{n:"Lightning",fact:"Apple's 8-pin plug with a metal collar. No small round plug inside.",job:"An iPhone charger with a thin plug that has a small metal ring on it. Which one?",near:["usbc","gopro","usba"],t:2},
+ displayportm:{n:"Mini DisplayPort",fact:"DisplayPort's small version, used on older laptops and some docks.",job:"An old thin laptop that charges and drives a monitor over one port. Which connector?",near:["usbc","hdmi","dp"],t:3},
+ psu24:{n:"ATX 24-pin power",fact:"The big rectangular power plug that plugs into the motherboard.",job:"The power supply's big plug that goes straight into the motherboard. Which one?",near:["ide","molex","pcie"],t:3},
+ dvi_m:{n:"Micro-DVI",fact:"DVI's tiny version, used on some older laptops.",job:"An old laptop with a tiny wide plug for a monitor. Which connector?",near:["dvi","dp","displayportm"],t:3},
+ powercon:{n:"IEC C14 (kettle lead)",fact:"The figure-eight shaped mains plug that computers, TVs and kettles all share.",job:"The mains lead that plugs into the back of a desktop PC or a TV. Which plug?",near:["rj45","usbc","coax"],t:2},
+ displayport_usbc:{n:"USB-C with DisplayPort",fact:"USB-C that also carries video. One oval plug, alt mode inside.",job:"A single cable that charges a laptop and drives two monitors. Which port is it?",near:["usbc","dp","hdmi"],t:3}};
 function plQ(k,job){const P=PLUGS[k],keys=Object.keys(PLUGS).filter(x=>x!==k),pick=shuffle(keys.filter(x=>P.near.includes(x))).slice(0,job?3:2);
   shuffle(keys.filter(x=>!pick.includes(x))).slice(0,3-pick.length).forEach(x=>pick.push(x));
   const all=shuffle([k,...pick]);return job?{k,job,pics:all,a:all.indexOf(k),key:k+"j"}:{k,job,opts:all.map(x=>PLUGS[x].n),a:all.indexOf(k),key:k}}
@@ -9609,20 +9985,70 @@ function drawPlug(c,k){const P="#2b2f3a",M="#b8bcc4",D="#15151b",G="#d9a92a",W="
    case"sata":R2(c,"#101014",9,11,30,10);R2(c,"#3b3f4a",9,11,30,1);R2(c,"#8a8f99",12,14,24,2);R2(c,"#8a8f99",12,14,2,5);dots(G,[16,19,22,25,28,31,34],14,2,1);break;
    case"molex":R2(c,W,5,8,38,16);R2(c,P,5,8,2,1);R2(c,P,5,9,1,1);R2(c,P,41,8,2,1);R2(c,P,42,9,1,1);
     [8,17,26,35].forEach(x=>{R2(c,D,x+1,12,5,8);R2(c,D,x,13,7,6);R2(c,G,x+2,15,3,2)});break;
-   case"audio":c.fillStyle=M;c.beginPath();c.arc(24,16,10,0,7);c.fill();c.fillStyle="#3a8a3f";c.beginPath();c.arc(24,16,8,0,7);c.fill();c.fillStyle=D;c.beginPath();c.arc(24,16,4,0,7);c.fill();R2(c,"#8a8f99",23,15,2,2);break}}
+   case"audio":c.fillStyle=M;c.beginPath();c.arc(24,16,10,0,7);c.fill();c.fillStyle="#3a8a3f";c.beginPath();c.arc(24,16,8,0,7);c.fill();c.fillStyle=D;c.beginPath();c.arc(24,16,4,0,7);c.fill();R2(c,"#8a8f99",23,15,2,2);break;
+   /* IMON addition: the drawing for the connectors added to the set. */
+   case"eSATA":R2(c,M,7,10,34,12);R2(c,D,9,12,30,8);R2(c,"#8a8f99",11,13,26,4);R2(c,"#8a8f99",11,13,3,6);R2(c,"#8a8f99",36,13,3,6);dots(G,[16,20,24,28,32],13,2,1);break;
+   case"firewire":R2(c,M,6,9,36,13);R2(c,D,8,11,32,9);R2(c,"#8a8f99",10,12,28,2);dots(G,[12,16,20,24,28,32],12,2,1);R2(c,P,6,9,3,1);R2(c,P,6,10,2,1);R2(c,P,6,11,1,1);break;
+   case"db9":R2(c,M,10,8,28,16);R2(c,D,12,10,24,12);R2(c,"#b9c8e6",14,12,20,8);
+    [13,17].forEach(y=>dots(D,[14,18,22,26,30],y,1,2));R2(c,M,4,10,6,6);R2(c,M,38,10,6,6);R2(c,D,6,12,2,2);R2(c,D,40,12,2,2);break;
+   case"din5":c.fillStyle=M;c.beginPath();c.arc(24,16,10,0,7);c.fill();c.fillStyle=D;c.beginPath();c.arc(24,16,7,0,7);c.fill();
+    [[24,10],[28,13],[27,18],[21,18],[20,13]].forEach(p=>dots(G,[p[0]],p[1],2,2));break;
+   case"parallel":R2(c,M,3,10,42,12);R2(c,D,5,12,38,8);[12,20,28,36].forEach(x=>dots(G,[x],13,2,2));[12,20,28,36].forEach(x=>dots(G,[x],17,2,2));break;
+   case"scsi":R2(c,M,4,8,40,17);R2(c,D,6,10,36,13);[12,20,28,36].forEach(x=>dots(G,[x],11,1,3));[12,20,28,36].forEach(x=>dots(G,[x],18,1,3));
+    R2(c,"#8a8f99",4,6,40,3);R2(c,"#8a8f99",10,3,28,4);break;
+   case"dsub37":R2(c,M,2,9,44,15);R2(c,D,4,11,40,11);R2(c,"#2f5fa8",5,11,38,11);
+    [11,16,21].forEach(y=>dots("#b9c8e6",[6,10,14,18,22,26,30,34,38],y,2,2));R2(c,M,0,11,4,6);R2(c,M,44,11,4,6);R2(c,D,1,13,2,2);R2(c,D,45,13,2,2);break;
+   case"ide":R2(c,M,4,8,40,16);R2(c,D,6,10,36,12);[10,17,24,31,38].forEach(x=>dots(G,[x],11,1,4));[10,17,24,31,38].forEach(x=>dots(G,[x],17,1,4));R2(c,"#8a8f99",6,10,1,12);break;
+   case"floppy":R2(c,M,10,9,28,14);R2(c,D,12,11,24,10);[16,22,28].forEach(x=>dots(G,[x],12,1,4));[16,22,28].forEach(x=>dots(G,[x],18,1,4));
+    R2(c,"#8a8f99",12,7,24,3);R2(c,P,14,4,20,4);break;
+   case"pcie":R2(c,"#15151b",4,11,40,11);R2(c,G,7,13,34,7);[7,12,17,22,27,32,37].forEach(x=>dots("#f3d06a",[x],13,2,1));[7,12,17,22,27,32,37].forEach(x=>dots("#f3d06a",[x],17,2,1));
+    R2(c,"#8a8f99",4,11,3,11);R2(c,"#8a8f99",41,11,3,11);break;
+   case"dvi_d":R2(c,M,1,11,5,8);R2(c,D,3,14,1,2);R2(c,M,42,11,5,8);R2(c,D,44,14,1,2);R2(c,M,7,7,34,16);R2(c,W,8,8,32,14);
+    [10,14,18].forEach(y=>dots(D,[10,13,16,19,22,25,28],y,2,2));[10,14,18].forEach(y=>dots(D,[31,34,37],y,2,2));break;
+   case"trs":c.fillStyle=M;c.beginPath();c.arc(24,16,11,0,7);c.fill();c.fillStyle="#1b1b22";c.beginPath();c.arc(24,16,9,0,7);c.fill();
+    c.fillStyle=D;c.beginPath();c.arc(24,16,6,0,7);c.fill();c.fillStyle="#d9a92a";c.beginPath();c.arc(24,16,3,0,7);c.fill();R2(c,"#8a8f99",23,15,2,2);break;
+   case"coax":c.fillStyle="#c9ccd4";c.beginPath();c.arc(24,16,11,0,7);c.fill();c.fillStyle="#8a8f99";c.beginPath();c.arc(24,16,8,0,7);c.fill();
+    c.fillStyle=D;c.beginPath();c.arc(24,16,3,0,7);c.fill();c.strokeStyle="#6b6f78";c.lineWidth=1;c.beginPath();c.arc(24,16,10,0,7);c.stroke();break;
+   case"rca":R2(c,M,9,10,12,14);R2(c,"#d9a92a",11,12,8,10);R2(c,D,15,15,2,4);R2(c,M,27,10,12,14);R2(c,"#d9d9e0",29,12,8,10);R2(c,D,33,15,2,4);break;
+   case"banana":R2(c,M,8,10,32,12);R2(c,"#c9ccd4",10,12,28,8);R2(c,"#d9a92a",12,13,8,6);R2(c,"#3a3a44",28,13,8,6);dots(G,[14,16],13,1,1);dots(G,[14,16],17,1,1);break;
+   case"xlr":c.fillStyle=M;c.beginPath();c.arc(24,16,11,0,7);c.fill();c.fillStyle=D;c.beginPath();c.arc(24,16,8,0,7);c.fill();
+    [[18,14],[30,14],[24,21]].forEach(p=>dots("#c9ccd4",[p[0]],p[1],3,3));break;
+   case"gopro":R2(c,M,12,11,24,10);R2(c,D,14,13,20,6);R2(c,"#8a8f99",16,14,16,2);dots(G,[18,22,26,30],14,1,1);R2(c,M,12,11,2,1);R2(c,M,34,11,2,1);break;
+   case"lightning":R2(c,M,15,8,18,16);R2(c,D,17,10,14,12);R2(c,"#8a8f99",18,11,12,10);dots(G,[21,24,27],14,1,1);dots(G,[21,24,27],18,1,1);R2(c,"#b8bcc4",15,7,18,2);break;
+   case"displayportm":R2(c,M,10,11,28,10);R2(c,D,12,13,24,6);R2(c,G,14,14,20,2);dots(D,[17,20,23,26,29,32],14,1,2);
+    R2(c,P,10,11,2,1);R2(c,P,10,12,1,1);R2(c,P,36,11,2,1);R2(c,P,37,12,1,1);break;
+   case"psu24":R2(c,M,8,7,32,18);R2(c,D,10,9,28,14);[13,18,23,28,33].forEach(x=>dots(G,[x],10,1,5));[13,18,23,28,33].forEach(x=>dots(G,[x],18,1,5));
+    R2(c,"#8a8f99",8,7,32,2);break;
+   case"dvi_m":R2(c,M,10,10,28,12);R2(c,D,12,12,24,8);dots(D,[14,18,22,26,30,34],13,2,2);dots(D,[14,18,22,26,30,34],17,2,2);break;
+   case"powercon":c.fillStyle=M;c.beginPath();c.arc(24,16,12,0,7);c.fill();c.fillStyle="#1b1b22";c.beginPath();c.arc(24,16,8,0,7);c.fill();
+    c.fillStyle=D;c.beginPath();c.arc(24,16,3.5,0,7);c.fill();R2(c,"#8a8f99",10,7,28,4);break;
+   case"displayport_usbc":R2(c,M,12,12,24,8);R2(c,P,12,12,2,1);R2(c,P,12,13,1,1);R2(c,P,12,19,2,1);R2(c,P,12,18,1,1);R2(c,P,34,12,2,1);R2(c,P,35,13,1,1);R2(c,P,34,19,2,1);R2(c,P,35,18,1,1);
+    R2(c,D,14,14,20,4);R2(c,"#8a8f99",16,15,16,2);dots(G,[17,20,23,26,29],15,1,1);R2(c,"#2f5fa8",16,16,16,1);break;}}
 /* ---------- The four games ---------- */
 function qgTier(list,n){// n questions, easy ones first, then harder
   const by=t=>shuffle(list.filter(x=>x.t===t));const all=[...by(1),...by(2),...by(3)];if(!n)return all;
   const third=Math.ceil(n/3);return[...by(1).slice(0,third),...by(2).slice(0,third),...by(3).slice(0,n-2*third)]}
 // keep phishing and safe emails mixed, so the answer is never a pattern
 function phDeck(n){const pick=(t,k)=>{const L=shuffle(PH_MAILS.filter(x=>x.t===t)),bad=L.filter(x=>x.a),ok=L.filter(x=>!x.a),half=Math.ceil(k/2);return shuffle([...bad.slice(0,half),...ok.slice(0,k-half)])};
-  return n?[...pick(1,4),...pick(2,3),...pick(3,3)]:[1,2,3].flatMap(t=>shuffle(PH_MAILS.filter(x=>x.t===t)))}
+  if(!n)return[1,2,3,4].flatMap(t=>shuffle(PH_MAILS.filter(x=>x.t===t)));
+  return[...pick(1,4),...pick(2,3),...pick(3,3),...pick(4,4)]}
 function tvDeck(n){if(!n)return qgTier(TV_CALLS,0);const out=[];[[1,4],[2,3],[3,3]].forEach(([t,k])=>{const L=shuffle(TV_CALLS.filter(x=>x.t===t)),got=[];[0,1,2].forEach(a=>{const f=L.find(x=>x.a===a&&!got.includes(x));if(f&&got.length<k)got.push(f)});L.forEach(x=>{if(got.length<k&&!got.includes(x))got.push(x)});out.push(...shuffle(got))});return out}
 function paDeck(round){const mk=list=>shuffle(list).map(P=>paQ(P,Math.random()<.4));const easy=PA_PORTS.filter(x=>x.t===1);
   if(!round)return[...shuffle(PA_PORTS.filter(x=>x.t===1)).map(P=>paQ(P,false)),...shuffle(PA_PORTS.filter(x=>x.t===2)).map(P=>paQ(P,false)),...shuffle(PA_PORTS).map(P=>paQ(P,true))];
   let out=mk(easy).map(q=>paQ(q.P,false));for(let i=0;i<14;i++)out=out.concat(mk(PA_PORTS));return out}
-function plDeck(round){const ks=Object.keys(PLUGS);if(!round)return[...shuffle(ks).map(k=>plQ(k,false)),...shuffle(ks).map(k=>plQ(k,true))];
-  const a=shuffle(ks),b=shuffle(ks);return shuffle([...a.slice(0,6).map(k=>plQ(k,false)),...b.filter(k=>!a.slice(0,6).includes(k)).map(k=>plQ(k,true))])}
+/* IMON addition: the deck now ramps. The first questions are the familiar
+   everyday connectors, the later ones are the awkward ones nobody remembers,
+   and the distractors are chosen from the connectors that actually look
+   alike, so guessing by shape gets harder the further you get. */
+function plDeck(round){
+  const ks=Object.keys(PLUGS);
+  const easy=ks.filter(k=>!PLUGS[k].t),mid=ks.filter(k=>PLUGS[k].t===2),hard=ks.filter(k=>PLUGS[k].t===3);
+  if(!round)return[...shuffle(easy).map(k=>plQ(k,false)),...shuffle(mid).map(k=>plQ(k,false)),...shuffle(hard).map(k=>plQ(k,false)),
+    ...shuffle(ks).map(k=>plQ(k,true))];
+  const order=[...shuffle(easy),...shuffle(mid),...shuffle(hard)];
+  const out=[];
+  order.forEach((k,i)=>{out.push(plQ(k,false));if(i%3===2)out.push(plQ(k,true))});
+  return shuffle(out)}
 const QG={
  phish:{name:"Phish or Trust",ico:"@",tag:"Spot the fake email",skill:"Security",desc:"Emails land in your inbox. Report the fakes, trust the real ones, and see the red flags.",
   how:"Read the sender, the message and where the link goes. Then choose.",len:"10 emails",limit:45000,
@@ -9645,13 +10071,43 @@ const QG={
   title:(q,res)=>res.ok?"Docked!":res.timeout?"It sailed past":"Wrong dock",
   after:q=>`<p><b>${escR(q.P.n)}</b> uses port <b>${q.P.p}</b>: ${escR(q.P.d.charAt(0).toLowerCase()+q.P.d.slice(1))}.</p><p class="pp-teach">${escR(PA_TIP[q.P.p])}</p>`,
   ans:q=>q.P.n+" = port "+q.P.p,note:q=>q.P.d,stars:R=>R.right>=35?3:R.right>=20?2:R.right>=10?1:0,starHelp:"Dock 10 ships for one star, 20 for two, 35 for three."},
- plug:{name:"Plug It In",ico:"&#9889;",tag:"Cables and connectors",skill:"Hardware",desc:"Name the port, or pick the one that fits the job. Twelve connectors to know on sight.",
-  how:"Look at the shape first: corners, pins and screws tell them apart.",len:"12 ports",limit:20000,auto:1100,
+ plug:{name:"Plug It In",ico:"&#9889;",tag:"Cables and connectors",skill:"Hardware",desc:"Name the port, or pick the one that fits the job. Thirty-five connectors to know on sight.",
+  how:"Look at the shape first: corners, pins and screws tell them apart.",len:"35 ports",limit:20000,auto:1100,
   deck:m=>plDeck(m==="round"),opts:q=>q.opts||q.pics.map(k=>plCv(k)),pics:q=>!!q.pics,right:q=>q.a,prompt:plView,fifty:true,
   title:(q,res)=>res.ok?"That fits":"Not that one",
   after:q=>`<div class="pl-ans">${plCv(q.k)}<p><b>${escR(PLUGS[q.k].n)}</b>: ${escR(PLUGS[q.k].fact)}</p></div>`,
   ans:q=>PLUGS[q.k].n,note:q=>PLUGS[q.k].fact,stars:R=>R.cups<=0?0:R.missN===0?3:R.missN===1?2:1}};
 const QG_KEYS=Object.keys(QG);
+/* IMON addition: a stable id for a question, so a question the player got
+   wrong can be remembered across runs. The missed list used to die with the
+   run: the game remembered what you missed, showed it on the results screen
+   and then forgot it. Now the ids are kept in the saved arcade data, and the
+   player can work through them again later.
+
+   The id is built from the question's own content, not its position in the
+   deck, because the deck is shuffled every time. */
+function qgQid(g,q){
+  if(!q)return "";
+  if(g==="phish")return"p:"+(q.s||"")+"|"+(q.fa||"");
+  if(g==="tv")return"t:"+(q.nm||"")+"|"+(q.via||"")+"|"+(q.ask||"");
+  if(g==="port")return"o:"+(q.P?q.P.p:"");
+  if(g==="plug")return"u:"+(q.k||"")+(q.job?"j":"");
+  return"";
+}
+/* Record a miss against the game's saved list, and forget it again once the
+   player gets it right. */
+function qgMissNote(g,q){const id=qgQid(g,q);if(!id)return;const D=ARCD[g];if(!D||!Array.isArray(D.missed))return;
+  if(!D.missed.includes(id)){D.missed.push(id);arcSave()}}
+function qgMissClear(g,q){const id=qgQid(g,q);if(!id)return;const D=ARCD[g];if(!D||!Array.isArray(D.missed))return;
+  const i=D.missed.indexOf(id);if(i>=0){D.missed.splice(i,1);arcSave()}}
+/* The saved ids, turned back into questions the player can practise. */
+function qgMissList(g){
+  const D=ARCD[g];if(!D||!Array.isArray(D.missed)||!D.missed.length)return[];
+  const G=QG[g],all=G.deck("all");
+  const found=[],seen=new Set();
+  for(const id of D.missed){const q=all.find(x=>qgQid(g,x)===id);if(q&&!seen.has(id)){seen.add(id);found.push(q)}}
+  return found;
+}
 /* ---------- Engine ---------- */
 function qgLimit(R){const L=QG[R.g].limit;return typeof L==="function"?L(R):L}
 function qgQ(R){R=R||ARC.q;return R.deck[R.i]}
@@ -9662,8 +10118,14 @@ function qgStart(){const R=ARC.q;R.state="ask";R.res=null;R.hint=0;R.cut=null;R.
 function qgSpeed(R){if(R.mode!=="round")return 0;return Math.max(0,Math.round(50*(1-(performance.now()-R.qT)/qgLimit(R))))}
 function qgAnswer(i,timeout){const R=ARC.q;if(!R||R.state!=="ask")return;const G=QG[R.g],q=qgQ(R),a=G.right(q);if(!timeout&&R.cut&&R.cut.includes(i))return;
   const ok=!timeout&&i===a;let pts=0,lost=false;R.tEnd=performance.now();
-  if(ok){R.right++;if(!R.hint)R.combo++;pts=Math.round((100+qgSpeed(R))*(R.hint?.5:1))*ppMult(R.combo);if(R.combo>=3&&ppMult(R.combo)>ppMult(R.combo-1))arcSfx("combo");arcSfx("ok")}
-  else{R.best=Math.max(R.best,R.combo);R.combo=0;R.missN++;if(!R.missed.includes(q))R.missed.push(q);if(R.mode==="round"){R.cups--;lost=true}arcSfx(timeout?"bad":"no")}
+  if(ok){R.right++;if(!R.hint)R.combo++;pts=Math.round((100+qgSpeed(R))*(R.hint?.5:1))*ppMult(R.combo);if(R.combo>=3&&ppMult(R.combo)>ppMult(R.combo-1))arcSfx("combo");arcSfx("ok");
+    /* IMON addition: getting it right clears it from the saved missed list. */
+    qgMissClear(R.g,q)}
+  else{R.best=Math.max(R.best,R.combo);R.combo=0;R.missN++;if(!R.missed.includes(q))R.missed.push(q);
+    /* IMON addition: and getting it wrong puts it on the saved list, so the
+       player can work through the same questions again later. */
+    qgMissNote(R.g,q);
+    if(R.mode==="round"){R.cups--;lost=true}arcSfx(timeout?"bad":"no")}
   R.score+=pts;R.best=Math.max(R.best,R.combo);R.state="result";R.res={ok,pts,lost,choice:i,timeout:!!timeout};
   arcRender();
   if(ok&&G.auto&&R.mode==="round"){R.autoT=setTimeout(()=>{if(ARC.q===R&&R.state==="result")qgNext()},G.auto)}}
@@ -9730,12 +10192,19 @@ function qgAct(a,d){const R=ARC.q;
   switch(a){
    case"qg-practice":sfx.blip();qgNew(d.g,"practice");break;
    case"qg-round":sfx.blip();qgNew(d.g,"round");break;
-   case"qg-misses":if(!R||!R.missed.length)return true;sfx.blip();qgNew(R.g,"practice",R.missed.map(q=>q));break;
+   /* IMON addition: the same saved missed list as Prompt Panic. The saved
+      list is preferred, with the current run's list as the fallback. */
+   case"qg-misses":{const saved=R?qgMissList(R.g):[];const list=saved.length?saved:(R?R.missed:[]);
+     if(!list.length)return true;sfx.blip();qgNew(R.g,"practice",list);break}
    case"qg-pick":qgAnswer(Number(d.v));return true;
    case"qg-hint":qgHint();return true;
    case"qg-next":qgNext();return true;
+   /* IMON addition: leaving a Port Authority round stops its canvas loop.
+      The pending frame used to survive the exit and only die on the next
+      render, which left a stray requestAnimationFrame id behind and kept
+      the draw running against a canvas that was no longer on the page. */
    case"qg-quit":if(R&&R.state!=="end"&&R.i>0&&!confirm("Leave this "+(R.mode==="round"?"round":"practice")+"? Your score in it won't count."))return true;
-   case"qg-hub":if(R){clearTimeout(R.autoT);qgTrack(R.state==="end"?"end":"quit")}ARC.q=null;ARC.view="hub";sfx.blip();break;
+   case"qg-hub":cancelAnimationFrame(paRaf);paRaf=0;if(R){clearTimeout(R.autoT);qgTrack(R.state==="end"?"end":"quit")}ARC.q=null;ARC.view="hub";sfx.blip();break;
    default:return false}
   arcRender();return true}
 function renderDayPick(){const done=getProgress().tier1||0,next=nextDayNum(),sd=startDayNum();
@@ -9982,11 +10451,20 @@ document.addEventListener("click",e=>{
    case"ff-group":{const cl=S.pc.ffClose;if(cl&&cl.mode==="reassign"&&FF_GROUPS.some(x=>x[0]===d.g)){cl.group=d.g;cl.step=null}break}
    case"ff-unconfirm":{const cl=S.pc.ffClose;if(cl)cl.step=null;break}
    case"ff-confirm":{const cl=S.pc.ffClose;if(!cl||cl.step!=="confirm")break;if(performance.now()-(cl.at||0)<450)return;const ctk=T(cl.id),out=ffOutcome(cl);if(!ctk||ctk.status!=="open"||!out){S.pc.ffClose=null;break}
-     S.pc.ffClose=null;if(ctk.d4){const n=cl.n4||{};grade(cl.id,out,{checks:[...(n.checks||[])],found:n.found,fix:n.fix})}else grade(cl.id,out,Number(cl.note));break}
+     S.pc.ffClose=null;if(ctk.d4){const n=cl.n4||{};
+       /* IMON addition: the Expert second stage has its own note fields,
+          and they have to reach the grader. Without them a note that
+          named the second problem would still be marked as incomplete. */
+       grade(cl.id,out,{checks:[...(n.checks||[])],found:n.found,fix:n.fix,found2:n.found2,fix2:n.fix2})}else grade(cl.id,out,Number(cl.note));break}
    case"ff-cancel":S.pc.ffClose=null;break;
    case"ff-submit":{const cl=S.pc.ffClose;if(!cl)break;const ctk=T(cl.id);if(!ctk||ctk.status!=="open"){S.pc.ffClose=null;break}
      if(cl.mode==="reassign"&&!cl.group){toast("Pick the team to reassign it to: Tier 2 or Security Operations.");return}
-     if(ctk.d4){const n=cl.n4||{};if(!n.found||!n.fix){toast("Fill in what you found and what fixed it before submitting.");return}}
+     if(ctk.d4){const n=cl.n4||{};if(!n.found||!n.fix){toast("Fill in what you found and what fixed it before submitting.");return}
+       /* IMON addition: on the Expert shift the note form also asks
+          about the second problem. If the ticket has one, those two
+          answers are part of the note, not an extra, so they are
+          required before the ticket can be closed. */
+       if(stage2Of(ctk)&&(!n.found2||!n.fix2)){toast("Fill in the second problem too: what it was and what fixed it.");return}}
      else if(cl.note==null){toast("Pick a note before submitting.");return}
      cl.step="confirm";cl.at=performance.now();S.pc.ffFocus="ff-back-edit";break}
    case"ff-review":S.modal={type:"result",id};break;
@@ -10051,7 +10529,7 @@ function onBind(e){
   if(el.dataset&&el.dataset.mail&&S.mail&&S.mail.compose){S.mail.compose[el.dataset.mail]=el.value;return}
   if(el.dataset&&el.dataset.desk&&S.modal&&S.modal.type==="desk"){S.modal.conn[el.dataset.desk]=el.value;return}
   if(el.dataset&&el.dataset.a2==="mail-tpl"&&e.type==="change"&&S.mail&&S.mail.compose){const t=mailTemplates().find(x=>x.k===el.value);if(t){const c=S.mail.compose;if(t.to&&!c.to.trim())c.to=tx(t.to);c.subj=tx(t.subj);c.body=tx(t.body);uiDirty=true;renderUI()}return}
-  if(el.dataset&&el.dataset.ff4&&S.pc&&S.pc.ffClose){const n=S.pc.ffClose.n4||(S.pc.ffClose.n4={checks:[],found:"",fix:""});if(el.dataset.ff4==="checks"){n.checks=n.checks.filter(x=>x!==el.value);if(el.checked)n.checks.push(el.value)}else n[el.dataset.ff4]=el.value;return}
+  if(el.dataset&&el.dataset.ff4&&S.pc&&S.pc.ffClose){const n=S.pc.ffClose.n4||(S.pc.ffClose.n4={checks:[],found:"",fix:"",found2:"",fix2:""});if(el.dataset.ff4==="checks"){n.checks=n.checks.filter(x=>x!==el.value);if(el.checked)n.checks.push(el.value)}else n[el.dataset.ff4]=el.value;return}
   if(el.dataset&&el.dataset.ff&&S.pc&&S.pc.ffClose){if(el.type==="radio"&&!el.checked)return;S.pc.ffClose[el.dataset.ff]=el.value;return}if(!el.dataset||!el.dataset.bind||el.dataset.bind==="x"||!S.pc||!S.pc.open)return;
   const dl=topDlg();if(!dl||!dl.draft)return;
   const key=el.dataset.bind;let v=el.type==="checkbox"?el.checked:el.value;
