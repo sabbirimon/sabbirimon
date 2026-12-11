@@ -652,7 +652,7 @@ function startWave(i){
   S.wave=i;S.waveDone=false;const w=WAVES[i];S.t=Math.max(S.t,w.start);
   const gap=S.diff==="beginner"?25:15;w.ids.forEach((id,j)=>{const tk=T(id);if(tk.status!=="waiting")return;tk.arrive=S.t+(j===0?0:2+j*gap);if(id===1007)tk.deadline=tk.arrive+150});
   const ft=i===0&&DIFF[S.diff].waves&&firstTimer(),dl=i===0&&S.diff==="beginner"&&dayLocked();
-  showBanner("WAVE "+(i+1),w.name+(ft?". Tickets come in waves: clear one, then start the next when you're ready.":"")+(dl?(ft?" ":". ")+unlockNote().trim():""),w.ids.map(id=>{const t=T(id);return tkNum(t)+" \u00b7 "+(t.via==="phone"?"Phone":t.via==="walk-up"?"Walk-up":"Portal")}),i===WAVES.length-1?"final":"");uiDirty=true;
+  showBanner("WAVE "+(i+1),w.name+(ft?". Tickets come in waves: clear one, then start the next when you're ready.":"")+(dl?(ft?" ":". ")+unlockNote().trim():""),w.ids.map(id=>{const t=T(id);return tkNum(t)+" \u00b7 "+(t.via==="phone"?"Phone":t.via==="walk-up"?"Walk-up":t.via==="email"?"Email":"Portal")}),i===WAVES.length-1?"final":"");uiDirty=true;
 }
 function toast(msg){const box=document.getElementById("toasts");toastSpot(box);while(box.children.length>=3)box.firstChild.remove();const d=document.createElement("div");d.className="toast";d.textContent=tx(msg);box.appendChild(d);setTimeout(()=>d.remove(),3200)}
 
@@ -704,9 +704,22 @@ function arrive(){
     if(tk.id===1006){const p=S.ad.users["priya.shah"];if(p&&p.groups.includes("GG_Finance_Share")){tk.status="skipped";toast("Priya's access was set up right, so no follow-up ticket!");continue}}
     tk.status="open";uiDirty=true;mailOnArrive(tk);
     if(tk.via==="walk-up"){tk.contacted=true;tk.atDesk=true;tk.transcript.push({who:tk.from,text:introFor(tk)+tk.opening});
-      const used=Object.values(S.npc).filter(n=>n.walkup).map(n=>n.x+","+n.y);const spot=WALKUP_SPOTS.find(s=>!used.includes(s[0]+","+s[1])&&!(P.x===s[0]&&P.y===s[1]))||WALKUP_SPOTS[0];
-      Object.assign(S.npc[tk.npc],{x:spot[0],y:spot[1],dir:1,walkup:true});toast(tk.from+" walked up to your desk.");sfx.chime()}
+      /* IMON addition: a walk-up ticket does not always have a character to
+         put at the desk - five of the incident days are people who are not in
+         the cast (a caller who rang in, a note found on a share). Spawning an
+         avatar for them used to throw on arrival, because there is no NPC to
+         move. They still talk at the desk; they just have nobody to walk in. */
+      const npc=tk.npc&&S.npc[tk.npc];
+      if(npc){const used=Object.values(S.npc).filter(n=>n.walkup).map(n=>n.x+","+n.y);const spot=WALKUP_SPOTS.find(s=>!used.includes(s[0]+","+s[1])&&!(P.x===s[0]&&P.y===s[1]))||WALKUP_SPOTS[0];
+        Object.assign(npc,{x:spot[0],y:spot[1],dir:1,walkup:true})}
+      toast(tk.from+" walked up to your desk.");sfx.chime()}
     else if(tk.via==="phone"){toast("Your desk phone is ringing.");sfx.ring()}
+    /* IMON addition: the incident days added a fourth channel - "email". A
+       ticket that arrives by email has nobody to phone and nobody at the desk,
+       so it has to arrive as a real message in the Ridgeline Mail inbox and be
+       worked from FixFlow, the same way a self-service ticket is. Without this
+       the email tickets had no way to be asked anything at all. */
+    else if(tk.via==="email"){tk.contacted=true;tk.transcript.push({who:tk.from,text:tk.opening,sys:true});toast("New ticket in FixFlow: "+tkNum(tk));sfx.chime()}
     else{tk.transcript.push({who:tk.from,text:tk.opening,sys:true});toast("New ticket in FixFlow: "+tkNum(tk));sfx.chime()}
     if(S.pc.ffSel==null)S.pc.ffSel=tk.id;
   }
@@ -736,7 +749,12 @@ function askQ(tk,i){
   if(q.desk&&!tk.atDesk){toast("You need to be at "+(tk.desk||"their desk")+" in person for that.");return null}
   if(q.req&&!tk.flags[q.req]){toast("Ask a few more questions first.");return null}
   if(!q.repeat)tk.asked[i]=true;
-  tk.transcript.push({who:"You",text:q.q,me:true});
+  /* IMON addition: on an email ticket the exchange is written to the thread,
+     so the question is a mail message and the reply comes back on the same
+     thread. The wording changes, the flags do not - the chapter's check() is
+     still what grades the ticket. */
+  const mailThread=tk.via==="email";
+  tk.transcript.push({who:"You",text:mailThread?("Email to "+tk.from+": "+q.q):q.q,me:true});
   const ans=q.act?q.act(tk):q.a;q._ans=ans;const sys=/^\(/.test(ans);
   tk.transcript.push({who:sys?"System":tk.from.replace(/"/g,""),text:ans,sys});
   if(q.diag)log4(tk,"ask",q.diag);if(q.step)log4(tk,"step",q.step);
@@ -746,9 +764,30 @@ function askQ(tk,i){
   spend(q.cost||1);
   return q;
 }
+/* IMON addition: a ticket cannot be closed without the player having asked
+   something. Before this, ticket 1008 - the CFO impersonation call - could be
+   closed for 100/100 by opening FixFlow and picking "Reassign to Security
+   Operations", without the game ever asking a question. The scenario is about
+   what you find out, so finding nothing out cannot be a full score.
+
+   The Day 4 troubleshooting tickets are exempt: they have no dialog at all,
+   because the cause is found on the screen over Remote Assist, not in a
+   question. Desk setups and bench jobs are exempt too - the work is the work.
+   A ticket with questions is not exempt, whatever channel it arrived on. */
+function askedSomething(tk){
+  if(!tk)return true;
+  if(tk.d4)return true;                     // troubleshooting: the screen is the question
+  if(tk.setup||tk.bench)return true;        // equipment work: the job is the job
+  if(!tk.dialog||!tk.dialog.length)return true;
+  return Object.keys(tk.asked||{}).some(k=>tk.asked[k]);
+}
 function grade(id,outcome,noteIdx){
   // Closing a ticket takes 2 minutes. On Expert that can pass 5 PM: the shift ends after the result, not in the middle of grading
-  const tk=T(id);S.grading=true;try{spend(2)}finally{S.grading=false}if(tk.d4){grade4Done(tk,outcome,noteIdx);return}
+  const tk=T(id);
+  /* IMON addition: the same guard as in the FixFlow submit handler, so no
+     other path into grade() can close a ticket that was never investigated. */
+  if(tk&&!askedSomething(tk)){toast("Ask "+tk.from+" something first - you have not found out what the problem is yet.");return}
+  S.grading=true;try{spend(2)}finally{S.grading=false}if(tk.d4){grade4Done(tk,outcome,noteIdx);return}
   const r=tk.check(S.ad,tk.flags,outcome,tk);
   const note=tk.notes[noteIdx];const noteP=note.good?15:0;
   r.lines.push(note.good?"Solid resolution note.":"Note: "+note.why);
@@ -1058,6 +1097,10 @@ function guideFor(tk){
   if(tk.via==="phone"&&!tk.contacted)return"The caller is waiting on the line. Log off and answer your desk phone (right next to your monitor).";
   if(tk.via==="phone")return tk.desk?"Call back from your desk phone, or walk to desk "+tk.desk+" to work with "+tk.from+" in person. When it's handled, use Resolve, On Hold, or Reassign at the top.":"Call back from your desk phone if you need more info. When you've decided, use Resolve, On Hold, or Reassign at the top.";
   if(tk.via==="walk-up")return tk.from+" is standing at your desk. Log off and talk to them, then come back and close this out.";
+  /* IMON addition: an email ticket is worked on the thread. Point the player at
+     the message first - on these scenarios the message itself is the evidence -
+     and then at the quick actions, which are how the questions get asked. */
+  if(tk.via==="email")return "This came in by email. Read the message in Mail (it is in your inbox) - on these the message itself is the evidence. Then use the quick actions below to ask what you need, and close it out at the top.";
   return S.day===5?"This request came in through the portal. Use the quick actions below to gather info, make the change in Mailroom (on your desktop), then close it out at the top.":"This request came in through the portal. Use the quick actions below to gather info, make the change in AD, then close it out at the top.";
 }
 function renderFF(){
@@ -1096,7 +1139,7 @@ function renderFFForm(tk){
   const callerField=callerSam
     ?`<button class="snlink" data-a="ff-caller" data-u="${esc(callerSam)}" title="Open user record">${esc(callerName)}</button><span class="sni">(click for user record)</span>`
     :`${esc(callerName)}<span class="sni"> (no directory account)</span>`;
-  h+=`<div class="sncols"><div>${F("Number",tkNum(tk))}${F("Caller",callerField)}${F("Category",kb.cat)}${F("Subcategory",kb.sub)}${F("Contact type",tk.via==="phone"?"Phone":tk.via==="walk-up"?"Walk-in":"Self-service")}${F("Location",tk.loc?esc(tk.loc):tk.desk?"Desk "+tk.desk:tk.callerId?"Outside line":"HQ, Floor 1")}</div>
+  h+=`<div class="sncols"><div>${F("Number",tkNum(tk))}${F("Caller",callerField)}${F("Category",kb.cat)}${F("Subcategory",kb.sub)}${F("Contact type",tk.via==="phone"?"Phone":tk.via==="walk-up"?"Walk-in":tk.via==="email"?"Email":"Self-service")}${F("Location",tk.loc?esc(tk.loc):tk.desk?"Desk "+tk.desk:tk.callerId?"Outside line":"HQ, Floor 1")}</div>
    <div>${F("State",esc(ffState(tk)))}${F("Impact",p[2])}${F("Urgency",p[3])}${F("Priority",`<span class="pdot ${p[1]}"></span>${p[0]}`)}${F("Assignment group",done&&tk.result.outcome==="security"?"Security Operations":done&&tk.result.outcome==="tier2"?"Service Desk - Tier 2":"Service Desk")}${F("Assigned to","You")}${tk.deadline&&!done?F("Due by",'<b style="color:#c0392b">'+fmt(Math.min(tk.deadline,SHIFT_END))+"</b>"):""}${tk.callerId?F("Caller ID",tk.callerId):""}</div></div>
   <div class="snwide"><h4>Short description</h4>${esc(tk.title)}</div>`;
   /* IMON addition: the incident days (7 to 12) carry a source tag on the ticket.
@@ -1108,8 +1151,19 @@ function renderFFForm(tk){
     ?`<b>Hypothetical scenario</b> &mdash; grounded in current research, but not a real incident.`
     :`<b>Based on a real incident</b> &mdash; ${esc(tk.src||"")}`}</div>`;
   if(tk.via==="ticket"||tk.contacted)h+=`<div class="snwide"><h4>Description</h4>${esc(tk.opening)}</div>`;
+  /* IMON addition: an email ticket names the message it came from. The panel
+     shows the sender, the subject and the reply-to, because on these tickets
+     the address the message claims to come from and the address it replies to
+     are the evidence. */
+  if(tk.via==="email"&&tk.mail)h+=`<div class="snwide"><h4>Message</h4>
+   <div class="sncols"><div>${F("From",esc(tk.mail.name||tk.from)+" <"+esc(tk.mail.addr||"")+">")}${F("Reply-To",tk.mail.replyTo?esc(tk.mail.replyTo):"<i>(none set)</i>")}</div>
+   <div>${F("Subject",esc(tk.mail.subj||tk.title))}${F("In your inbox",'Open Mail on your computer to read the full message and its headers.')}</div></div></div>`;
   if(DIFF[S.diff].kb!=="none")h+=`<details class="snwide snkb" ${DIFF[S.diff].kb==="open"&&!done?"open":""}><summary>${esc(kb.title)}</summary><ol>${kb.steps.map(x=>`<li>${esc(devText(x))}</li>`).join("")}</ol></details>`;
-  if(tk.via==="ticket"&&!done)h+=`<div class="snwide"><h4>Quick actions</h4>${tk.dialog.map((q,i)=>`<button class="snb" style="margin:3px 6px 3px 0" data-a="ff-ask" data-id="${tk.id}" data-i="${i}" ${tk.asked[i]||q.excl&&tk.dialog.some((x,j)=>x.excl===q.excl&&tk.asked[j])?"disabled":""}>${tk.asked[i]?"&#10003; ":""}${esc(q.q)}</button>`).join("")}</div>`;
+  /* IMON addition: the email tickets are worked from FixFlow, the same way a
+     self-service ticket is. The Quick actions used to be reserved for
+     via==="ticket", which left the four email tickets with no way to be asked
+     anything - every flag their check() reads could never be set. */
+  if((tk.via==="ticket"||tk.via==="email")&&!done)h+=`<div class="snwide"><h4>Quick actions</h4>${tk.via==="email"&&tk.mail?`<p class="snmeta">These go to ${esc(tk.from)} on the email thread for ${esc(tkNum(tk))}.</p>`:""}${tk.dialog.map((q,i)=>`<button class="snb" style="margin:3px 6px 3px 0" data-a="ff-ask" data-id="${tk.id}" data-i="${i}" ${tk.asked[i]||q.excl&&tk.dialog.some((x,j)=>x.excl===q.excl&&tk.asked[j])?"disabled":""}>${tk.asked[i]?"&#10003; ":""}${esc(q.q)}</button>`).join("")}</div>`;
   h+=`<div class="snwide snact"><h4>Activity ${tk.contacted&&tk.via!=="ticket"&&!done&&(S.callHidden||S.activeTk!==tk.id||pcCallPill())?`<button class="snb" style="float:right;padding:2px 8px;font-weight:normal" data-a="call-show" data-id="${tk.id}">Pop out conversation</button>`:""}</h4>${tk.transcript.map(m=>`<p class="${m.me?"me":m.sys?"sys":""}"><b>${esc(m.who)}</b> ${esc(m.text)}</p>`).join("")||'<p class="sys">No activity yet.</p>'}</div>`;
   if(done)h+=`<div class="snwide"><h4>Resolution information</h4>${F("State",esc(OUTCOME_TXT[tk.result.outcome]||""))}${F("Score",tk.result.total+" / 100")}</div>`;
   return h+`</div>`;
@@ -2256,12 +2310,25 @@ function senderOf(key){if(SYS_SENDERS[key])return{name:SYS_SENDERS[key][0],addr:
 function mailInit(day){
   S.mail={inbox:[],sent:[],queue:[],sel:null,folder:"inbox",compose:null,nid:1};
   for(const m of mailSeeds(day)){const it={from:m.from,subj:m.subj,body:m.body,t:m.at,at:m.at,day:m.day};if(m.day<day){it.t=-1;it.old=true;it.read=true;deliverMail(it,true)}else if(m.at<=0)deliverMail(it,true);else S.mail.queue.push(it)}}
-function deliverMail(m,quiet){const s=senderOf(m.from);S.mail.inbox.unshift(Object.assign({id:S.mail.nid++,name:s.name,addr:s.addr,read:false},m,{t:m.t==null?S.t:m.t}));
-  if(!quiet){toast("New email from "+s.name+": "+m.subj);sfx.chime()}uiDirty=true}
+/* IMON addition: an email ticket can name its own sender, so a message can come
+   from an outside address (a look-alike vendor domain, a broker, a personal
+   phone) rather than from a directory user. The name and address the ticket
+   supplies win over the directory lookup. The reply-to and the raw headers ride
+   along so the mail pane can show them - on an email ticket the headers are
+   evidence, and ticket 8004 is graded on whether the player read them. */
+function deliverMail(m,quiet){const s=senderOf(m.from);const who=m.name?{name:m.name,addr:m.addr||m.name}:s;
+  S.mail.inbox.unshift(Object.assign({id:S.mail.nid++,name:who.name,addr:who.addr,read:false},m,{t:m.t==null?S.t:m.t}));
+  if(!quiet){toast("New email from "+who.name+": "+m.subj);sfx.chime()}uiDirty=true}
 function mailTick(){if(!S.mail)return;const due=S.mail.queue.filter(m=>m.at<=S.t);if(!due.length)return;S.mail.queue=S.mail.queue.filter(m=>m.at>S.t);due.forEach(m=>deliverMail(Object.assign({},m,{t:m.at}),m.quiet))}
 function mailUnread(){return S.mail?S.mail.inbox.filter(m=>!m.read).length:0}
 function mailOnArrive(tk){if(!S.mail)return;
   if(tk.via==="ticket")deliverMail({from:"fixflow",subj:tkNum(tk)+" assigned to you: "+tk.title,body:"A new "+(tk.kind==="req"?"request":"incident")+" has been assigned to you.\n\nNumber: "+tkNum(tk)+"\nRequested by: "+tk.from+"\nShort description: "+tk.title+"\n\nOpen FixFlow to work it.\n\nThis is an automated message from FixFlow."},true);
+  /* IMON addition: an email ticket arrives as a real message in the inbox, from
+     the sender the ticket names. The mail body is written by the chapter, so
+     the player can read the message itself - headers, reply address, the lot -
+     before deciding what it is. That is the whole point of the channel: the
+     message IS the evidence. */
+  if(tk.via==="email"&&tk.mail){deliverMail({from:tk.mail.from||"external",name:tk.mail.name||tk.from,addr:tk.mail.addr||"",subj:tk.mail.subj||tk.title,body:tk.mail.body||tk.opening,replyTo:tk.mail.replyTo||"",headers:tk.mail.headers||""},true)}
   if(tk.mailOnOpen)S.mail.queue.push(Object.assign({at:S.t+4},tk.mailOnOpen))}
 function userByAddr(txt){const t=String(txt||"").trim().toLowerCase();if(!t)return null;const m=t.match(/<([^>]+)>/);const q=m?m[1]:t;
   for(const[k,u]of Object.entries(S.ad.users)){if(u.system)continue;if((u.email||"").toLowerCase()===q||u.name.toLowerCase()===q||(u.logon||"")===q)return k}return null}
@@ -2294,7 +2361,12 @@ function renderMail(){const M=S.mail;if(!M)return"";
      <textarea id="ml-body" data-mail="body" placeholder="Write your message">${escR(c.body)}</textarea>
      <div class="mlbtns"><button class="mlbtn pri" data-a="mail-send">Send</button><button class="mlbtn" data-a="mail-discard">Discard</button><span class="mlhint">Never put passwords in email.</span></div></div>`}
   else if(sel){
-    pane=`<div class="mlread"><h3>${esc(sel.subj)}</h3><div class="mlmeta"><b>${esc(M.folder==="sent"?"To: "+sel.toName:sel.name)}</b> &lt;${esc(sel.addr)}&gt;<span>${ago(sel.t)}</span></div><div class="mltext">${esc(sel.body)}</div>${M.folder==="inbox"&&sel.from!=="fixflow"&&!SYS_SENDERS[sel.from]?`<div class="mlbtns"><button class="mlbtn" data-a="mail-reply">Reply</button></div>`:""}</div>`}
+   /* IMON addition: a message that carries its own reply-to or raw headers
+      shows them. On the email tickets the header block is the evidence - the
+      look-alike domain, the mismatched reply address - so the pane has to be
+      able to show it rather than hiding it behind a menu. */
+   const hdr=(sel.replyTo||sel.headers)?`<details class="mlhdr"><summary>Message headers</summary><pre>${esc([("From: "+(sel.addr||"")+(sel.name?" <"+sel.name+">":"")),sel.replyTo?("Reply-To: "+sel.replyTo):"",sel.headers||""].filter(Boolean).join("\n"))}</pre></details>`:"";
+    pane=`<div class="mlread"><h3>${esc(sel.subj)}</h3><div class="mlmeta"><b>${esc(M.folder==="sent"?"To: "+sel.toName:sel.name)}</b> &lt;${esc(sel.addr)}&gt;<span>${ago(sel.t)}</span></div>${hdr}<div class="mltext">${esc(sel.body)}</div>${M.folder==="inbox"&&sel.from!=="fixflow"&&!SYS_SENDERS[sel.from]?`<div class="mlbtns"><button class="mlbtn" data-a="mail-reply">Reply</button></div>`:""}</div>`}
   else pane=`<div class="mlread mlnone"><p>Select an email to read it.</p></div>`;
   return`<div class="appwin mailwin" data-win="mail"><div class="wtitle"><span class="mlico">&#9993;</span><span>Ridgeline Mail</span><div class="wctl"><button aria-label="Minimize" data-a="pc-min">&#8211;</button><button aria-label="Maximize">&#9744;</button><button class="x" aria-label="Close" data-a="pc-closeapp">&#10005;</button></div></div>
    <div class="mlhead"><button class="mlbtn pri" data-a="mail-new">&#9998; New email</button><span class="mlme">${ME_ADDR}</span></div>
@@ -7789,6 +7861,9 @@ function goalHint(){
   const open=S.tickets.filter(t=>t.status==="open");
   if(open.some(t=>t.via==="phone"&&!t.contacted))return"Your desk phone is ringing!";
   const w=open.find(t=>t.via==="walk-up"&&!t.transcript.some(m=>m.me));if(w)return w.from+" is waiting at your desk.";
+  /* IMON addition: an email ticket has nobody waiting. Point the player at the
+     message instead, so it does not sit in FixFlow looking like a dead ticket. */
+  const em=open.find(t=>t.via==="email"&&!t.transcript.some(m=>m.me));if(em)return tkNum(em)+": read the email in Mail, then work it in FixFlow.";
   const v=open.find(t=>t.via==="phone"&&t.contacted&&!t.atDesk&&!t.d4&&t.dialog.some(q=>q.desk));if(v)return"Visit "+v.from+" at desk "+v.desk+".";
   const dk=open.find(t=>t.setup&&t.flags.form);if(dk){const st=deskState(dk.setup.desk),m=S.ad.users[dk.setup.notify];
     if(!eqCount(st.items)&&!eqCount(S.cart))return"Desk "+dk.setup.desk+": load the cart at IT storage (left wall of the IT room).";
@@ -10459,6 +10534,11 @@ document.addEventListener("click",e=>{
    case"ff-cancel":S.pc.ffClose=null;break;
    case"ff-submit":{const cl=S.pc.ffClose;if(!cl)break;const ctk=T(cl.id);if(!ctk||ctk.status!=="open"){S.pc.ffClose=null;break}
      if(cl.mode==="reassign"&&!cl.group){toast("Pick the team to reassign it to: Tier 2 or Security Operations.");return}
+     /* IMON addition: do not let a ticket be closed before anything was asked.
+        The note and the handover are the last step, not the first one - you
+        have to find out what the problem actually is before you can write it
+        down or hand it over. */
+     if(!askedSomething(ctk)){toast("Ask "+ctk.from+" something first - you have not found out what the problem is yet.");return}
      if(ctk.d4){const n=cl.n4||{};if(!n.found||!n.fix){toast("Fill in what you found and what fixed it before submitting.");return}
        /* IMON addition: on the Expert shift the note form also asks
           about the second problem. If the ticket has one, those two

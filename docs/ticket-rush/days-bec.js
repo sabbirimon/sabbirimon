@@ -265,7 +265,7 @@ const TICKETS9=[
   return resIR(ver,pres,esc,L)}},
 
 /* ----- 9007: the elder vendor, and the call that must not last ----- */
-{id:9007,title:"An elderly supplier is on the phone and very frightened",npc:null,from:"Janet Moore",dept:"Human Resources",desk:"H-01",priority:"Medium",via:"walk-up",arrive:270,
+{id:9007,title:"An elderly supplier is on the phone and very frightened",npc:"janet.moore",from:"Janet Moore",dept:"Human Resources",desk:"H-01",priority:"Medium",via:"walk-up",arrive:270,
  src:INCIDENT_SRC.ftcelder,
  opening:"There's a woman on the line with one of our suppliers. She's seventy-eight and she is absolutely certain she is being attacked. She's asking us to stop a payment. She is crying. I don't know what to do with her.",
  dialog:[
@@ -513,6 +513,7 @@ const TICKETS9=[
 /* ----- 9014: the vendor portal that does not match the contract ----- */
 {id:9014,title:"A vendor's portal account number does not match our contract",npc:null,from:"Grace Nwosu",dept:"Operations",desk:"O-02",priority:"Medium",via:"email",arrive:585,
  src:INCIDENT_SRC.ic3invoice,
+ mail:{name:"Ridgeline Facilities Accounts",addr:"accounts@ridgeline-facilities.co.uk",replyTo:"accounts@ridgeline-facilities.co.uk",headers:"Date: Mon, 09 Nov 2026 11:07:55 +0000\nFrom: Ridgeline Facilities Accounts <accounts@ridgeline-facilities.co.uk>\nReply-To: accounts@ridgeline-facilities.co.uk\nAuthentication-Results: spf=pass; dkim=none; dmarc=pass header.from=ridgeline-facilities.co.uk\nX-Mailer: Microsoft Outlook 16.0",subj:"Your updated Ridgeline Facilities account reference",body:"Dear Grace Nwosu,\n\nFollowing our recent account administration update, your Ridgeline Facilities portal account reference has changed.\n\nPrevious reference: 88421-RF\nNew reference: 88421-RG\n\nPlease use the new reference for all portal access. You will be asked to sign in with your existing saved credentials.\n\nWe are unable to issue references by telephone.\n\nKind regards,\nAccounts\nRidgeline Facilities"},
  opening:"I'm trying to get into the Ridgeline Facilities portal to download our compliance certificates. It asks for an account number and the one I have from our contract does not work. Their account manager has sent me a new one on a personal number.",
  dialog:[
   {q:"Read the account number on our contract and the one the new message gives you.",a:"Contract says 88421-RF. The message says 88421-RG. One letter different.",flag:"numbers"},
@@ -575,7 +576,7 @@ const TICKETS9=[
   return resIR(ver,pres,esc,L)}},
 
 /* ----- 9016: the ordinary ticket, and the one that was not ----- */
-{id:9016,title:"A colleague says her manager has asked for a favour with a payment",npc:null,from:"Angela Ruiz",dept:"Human Resources",desk:"H-03",priority:"Low",via:"walk-up",arrive:660,
+{id:9016,title:"A colleague says her manager has asked for a favour with a payment",npc:"angela.ruiz",from:"Angela Ruiz",dept:"Human Resources",desk:"H-03",priority:"Low",via:"walk-up",arrive:660,
  src:INCIDENT_SRC.cisa_jit,
  opening:"Hi. Sorry to bother you. My manager has asked me to approve a payment to a supplier I've never heard of, and it is for £40,000. She says it is fine, and she says you will know about it. But I have a bad feeling about it and I did not want to just do it.",
  dialog:[

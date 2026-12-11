@@ -244,7 +244,7 @@ const TICKETS7=[
   return resIR(ver,pres,esc,L)}},
 
 /* ----- 7005: a ransom note on a file share ----- */
-{id:7005,title:"Found a file called README_FOR_DECRYPT.txt on the finance share",npc:null,from:"Lakshmi Narayanan",dept:"Operations",desk:"O-05",priority:"High",via:"walk-up",arrive:160,
+{id:7005,title:"Found a file called README_FOR_DECRYPT.txt on the finance share",npc:null,from:"Lakshmi Narayanan",dept:"Operations",desk:"O-05",priority:"High",via:"phone",arrive:160,
  src:INCIDENT_SRC.ransom,
  opening:"I opened the finance share and there's a file called README_FOR_DECRYPT.txt with instructions to pay. It says my name is on it. I didn't delete it. I just... I don't know what to do now.",
  dialog:[

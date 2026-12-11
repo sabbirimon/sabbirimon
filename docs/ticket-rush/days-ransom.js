@@ -60,7 +60,7 @@ const TICKETS8=[
   return resIR(ver,pres,esc,L)}},
 
 /* ----- 8002: the backups are gone too ----- */
-{id:8002,title:"The backup job says 'maintenance' and has been failing since Monday",npc:null,from:"Marcus Hill",dept:"Operations",desk:"O-11",priority:"Urgent",via:"walk-up",arrive:35,
+{id:8002,title:"The backup job says 'maintenance' and has been failing since Monday",npc:"marcus.hill",from:"Marcus Hill",dept:"Operations",desk:"O-11",priority:"Urgent",via:"walk-up",arrive:35,
  src:INCIDENT_SRC.akira,
  opening:"I need to restore the ops share. The backup job's been in 'maintenance' mode since Monday and the last good restore point is four days old. Four days. We just encrypted the ops drive.",
  dialog:[
@@ -126,6 +126,7 @@ const TICKETS8=[
 /* ----- 8004: the vendor's ransomware notification ----- */
 {id:8004,title:"Vendor says our server was encrypted, but we got no ransom note",npc:null,from:"Carla Diaz",dept:"Operations",desk:"O-03",priority:"High",via:"email",arrive:110,
  src:INCIDENT_SRC.akira,
+ mail:{name:"BackupVendor Notifications",addr:"notifications@backupvendor-secure.com",replyTo:"recovery.desk@gmail.com",headers:"Date: Mon, 09 Nov 2026 06:41:22 +0000\nFrom: BackupVendor Notifications <notifications@backupvendor-secure.com>\nReply-To: recovery.desk@gmail.com\nX-Mailer: Bulk Mailer 4.2\nReceived-SPF: pass (backupvendor-secure.com: designates 45.83.12.190 as permitted sender)\nAuthentication-Results: spf=pass; dkim=none; dmarc=none",subj:"ACTION REQUIRED: Ransomware detected on repository RGL-4471",body:"Dear Ridgeline Logistics customer,\n\nOur monitoring has detected ransomware activity affecting repository RGL-4471 on your account.\n\nTo prevent permanent loss of your data, the repository has been placed in maintenance mode. A recovery service is available to restore your data within 24 hours. Access your repository and complete the recovery request immediately.\n\nFailure to act within 24 hours may result in permanent data loss.\n\nRegards,\nBackupVendor Security Team\nbackupvendor-secure.com"},
  opening:"The backup vendor emailed to say they detected ransomware activity on our repository. But we haven't had a ransom note and nothing looks encrypted. Is this a phishing email or is it real?",
  dialog:[
   {q:"Read the email's actual headers - who sent it, and what is the Reply-To?",a:"The From is notifications@backupvendor-secure.com. But the Reply-To is a Gmail address. And our real vendor domain is backupvendor.com, not backupvendor-secure.com.",flag:"lookalike"},
@@ -151,7 +152,7 @@ const TICKETS8=[
   return resIR(ver,pres,esc,L)}},
 
 /* ----- 8005: the exfiltration moved on before the encryption ----- */
-{id:8005,title:"We got a ransom note but the files are not encrypted yet",npc:null,from:"Janet Moore",dept:"Human Resources",desk:"H-01",priority:"Urgent",via:"walk-up",arrive:150,
+{id:8005,title:"We got a ransom note but the files are not encrypted yet",npc:"janet.moore",from:"Janet Moore",dept:"Human Resources",desk:"H-01",priority:"Urgent",via:"walk-up",arrive:150,
  src:INCIDENT_SRC.changehealth,
  opening:"I found a ransom note on the HR share. It says they took our data and they will publish it unless we pay, and they want a reply within 48 hours. But I opened three files and they are completely fine.",
  dialog:[
@@ -185,6 +186,7 @@ const TICKETS8=[
 /* ----- 8006: MOVEit, exfiltration with no encryption ----- */
 {id:8006,title:"Vendor's file-transfer portal says it was accessed from a new country",npc:null,from:"Grace Nwosu",dept:"Operations",desk:"O-02",priority:"Urgent",via:"email",arrive:190,
  src:INCIDENT_SRC.moveit,
+ mail:{name:"MoveIt Transfer Support",addr:"security@moveit-transfer-support.com",replyTo:"support@moveit-transfer-support.com",headers:"Date: Mon, 09 Nov 2026 09:12:03 +0000\nFrom: MoveIt Transfer Support <security@moveit-transfer-support.com>\nReply-To: support@moveit-transfer-support.com\nX-Mailer: Zendesk Mailer\nAuthentication-Results: spf=pass; dkim=pass; dmarc=pass header.d=moveit-transfer-support.com",subj:"Critical: unauthorized transfer from your account - rotate credentials immediately",body:"Dear MoveIt Transfer customer,\n\nWe are investigating exploitation of a critical vulnerability in MoveIt Transfer (CVE-2023-34362). The attacker used stolen credentials to move data out of our platform without authorization.\n\nYour account RGL-TRANSFER-02 was used to transfer 4.2 GB of files to an external destination on 09 November 2026 at 02:14 UTC.\n\nWe strongly advise that you rotate your service account credentials immediately. A patch is scheduled for release on Friday 13 November 2026.\n\nDo not reply to this message. This notice was sent automatically.\n\nMoveIt Transfer Security Response"},
  opening:"Our file transfer vendor emailed to say our account was used to transfer 4.2 GB of files to an external address, and that the service has a critical vulnerability they are patching. Nobody here used it today. What do we do?",
  dialog:[
   {q:"Read me the vendor's email exactly - what did they say they found, and what are they asking you to do?",a:"They say a critical vulnerability was exploited to steal data. They ask us to rotate our service account credentials immediately. They also say a patch is coming on Friday.",flag:"vendorSays"},
@@ -383,6 +385,7 @@ const TICKETS8=[
 /* ----- 8013: a note with a deadline and a support number ----- */
 {id:8013,title:"Ransom note says to call a support line within 12 hours",npc:null,from:"Janet Moore",dept:"Human Resources",desk:"H-01",priority:"High",via:"email",arrive:470,
  src:INCIDENT_SRC.changehealth,
+ mail:{name:"Incident Desk",addr:"cases@ridgeline-incident-desk.net",replyTo:"cases@ridgeline-incident-desk.net",headers:"Date: Mon, 09 Nov 2026 15:58:44 +0000\nFrom: Incident Desk <cases@ridgeline-incident-desk.net>\nReply-To: cases@ridgeline-incident-desk.net\nAuthentication-Results: spf=softfail; dkim=none; dmarc=fail header.from=ridgeline-incident-desk.net\nX-Mailer: PHPMailer 6.9.1",subj:"Case RGL-2026-1183 - decryption service available - action required within 12 hours",body:"Your case reference: RGL-2026-1183\n\nYour files have been encrypted and a copy of the data is held. Decryption services are available through our broker. The current price is negotiated per case.\n\nTo proceed, call our support line on +44 7700 900812 and quote your case reference. A sample of your data is available at https://sample.ridgeline-incident-desk.net/rgl-2026-1183\n\nThe price doubles in 12 hours. Payment must be made in cryptocurrency to the wallet address provided by the broker.\n\nIncident Desk"},
  opening:"The note has a phone number and a case reference on it. It says the decryption service is available through a broker and we have twelve hours before the price doubles. Should we call them?",
  dialog:[
   {q:"What is the number on the note, and does it have any connection to anything we use?",a:"It's a UK mobile number. It has a case reference like our ticket format, which is odd. Nothing in our vendor file.",flag:"broker"},
