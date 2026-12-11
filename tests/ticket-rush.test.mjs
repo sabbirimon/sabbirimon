@@ -110,11 +110,93 @@ test('the incident days use the incident scoring model, not the fix model', () =
     assert.ok(!read(DAY_FILES[d]).includes('DAYS[' + d + ']={tickets:TICKETS' + d + ',waves:[],setup:day' + d + 'Setup,model:'),
       `Day ${d} should not use the incident model`);
   }
-  // The two models add up to 100.
-  assert.match(js, /ir:\{key:"ir",max:\{ver:35,pres:30,esc:20,note:15,spd:15\}/);
+  // The two models add up to 100. The incident weights used to add up to
+  // 115 while the total was capped at 100, so fifteen points were
+  // unreachable and the Escalate row could never read full.
+  assert.match(js, /ir:\{key:"ir",max:\{ver:30,pres:25,esc:20,note:15,spd:10\}/);
   assert.match(js, /fix:\{key:"fix",max:\{fix:40,sec:30,note:15,spd:15\}/);
   // The day picks its model from its own entry.
   assert.match(js, /function modelFor\(day\)\{const D=DAYS\[day\];return\(D&&D\.model&&MODELS\[D\.model\]\)\|\|MODELS\.fix\}/);
+});
+
+test('every scoring model adds up to exactly 100', () => {
+  // The guide prints these tables, so the guide and the game must agree.
+  const guide = read('docs/ticket-rush/guide.html');
+  const models = [...js.matchAll(/max:\{([^}]*)\}/g)].map(m => m[1]);
+  assert.ok(models.length >= 2, 'no scoring models found');
+  // Day 4's envelope is built from two variables: the note allowance grows
+  // for a ticket with a second problem and the speed allowance takes the
+  // difference, so the two together always add up to 40.
+  const VARS = { noteMax: 15, spdMax: 15 };
+  for (const spec of models) {
+    const parts = spec.split(',').map(kv => kv.split(':')[1]);
+    const total = parts.reduce((a, v) => {
+      if (/^\d+$/.test(v)) return a + Number(v);
+      return a + VARS[v];
+    }, 0);
+    assert.equal(total, 100, `a scoring model adds up to ${total}, not 100: ${spec}`);
+  }
+  // And the second-problem variant has to add up too: the note grows by 10
+  // and the speed shrinks by 10, so the ticket is still worth 100.
+  assert.equal(15 + 25, 40);
+  assert.equal(15 + 5, 20);
+  // Day 4: the note and the speed together are always 40.
+  assert.match(js, /const noteMax=stage2Of\(tk\)\?25:15;/);
+  assert.match(js, /const spdMax=noteMax===25\?5:15;/);
+  // The guide's incident table must match the code.
+  assert.match(guide, /<b>Verify<\/b><\/td><td>30<\/td>/);
+  assert.match(guide, /<b>Preserve<\/b><\/td><td>25<\/td>/);
+  assert.match(guide, /<b>Escalate<\/b><\/td><td>20<\/td>/);
+});
+
+test('every incident check stays inside the envelope', () => {
+  // A check that can hand out more than the category allows would push the
+  // total over 100, where it is clipped, and the row could never read full.
+  const MAX = { ver: 30, pres: 25, esc: 20 };
+  for (let d = 7; d <= 12; d++) {
+    const text = read(DAY_FILES[d]);
+    const bodies = text.match(/check\(ad,f,o,tk\)\{[^}]*\}/g) || [];
+    assert.ok(bodies.length > 0, `Day ${d} has no incident checks`);
+    for (const body of bodies) {
+      for (const cat of Object.keys(MAX)) {
+        const vals = [...body.matchAll(new RegExp(`\\b${cat}=(\\d+)`, 'g'))].map(m => Number(m[1]));
+        const top = vals.length ? Math.max(...vals) : 0;
+        assert.ok(top <= MAX[cat], `Day ${d}: ${cat} can reach ${top}, over the ${MAX[cat]} it is scored on`);
+      }
+      // The arithmetic caps too.
+      for (const m of body.matchAll(/\b(ver|pres|esc)=Math\.min\((\d+)/g)) {
+        assert.ok(Number(m[2]) <= MAX[m[1]], `Day ${d}: Math.min(${m[2]}) on ${m[1]}`);
+      }
+    }
+  }
+});
+
+test('an incident can be put On Hold, and the game says what that means', () => {
+  // The close form offers On Hold on every ticket. Before, no incident
+  // check had a branch for it, so it fell through to the else and the player
+  // was told they had closed the incident themselves - the opposite of what
+  // On Hold means.
+  for (let d = 7; d <= 12; d++) {
+    const text = read(DAY_FILES[d]);
+    assert.match(text, /o==="pending"/, `Day ${d} has no On Hold branch`);
+  }
+  assert.match(read(DAY_FILES[7]), /else if\(o==="pending"\)\{esc=8;/);
+});
+
+test('the teams that own a ticket can be chosen', () => {
+  // The incident checks already said "reassigned to Fraud Operations" and
+  // "reassigned to the DPO", but the close form offered only Tier 2 and
+  // Security, so the player could not act on the advice the game gave them.
+  assert.match(js, /const FF_GROUPS_EXTRA=\{fraud:"Fraud Operations",dpo:"Data Protection Officer"\}/);
+  assert.match(js, /function ffGroups\(tk\)/);
+  // At least one ticket in the incident chapters names its own teams.
+  let named = 0;
+  for (let d = 7; d <= 12; d++) named += (read(DAY_FILES[d]).match(/groups:\[/g) || []).length;
+  assert.ok(named >= 10, `only ${named} incident tickets name the team that owns them`);
+  // Every group a ticket names has to be a group the outcome text knows.
+  for (const g of ['fraud', 'dpo']) {
+    assert.ok(js.includes(`${g}:"Reassigned - `), `no outcome text for the ${g} group`);
+  }
 });
 
 test('the day gate is real and the unlock copy matches it', () => {

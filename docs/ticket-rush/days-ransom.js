@@ -45,17 +45,18 @@ const TICKETS8=[
   {t:"Restored the finance files from last night's backup and told Priya to reopen them.",why:"Restoring straight into production, onto the same network, with the cause unknown, is how the second wave hits. You also do not know yet what else was taken before the encryption."},
   {t:"Deleted the ransom notes to stop other people seeing them.",why:"The notes are the evidence. They tell you the family, the contact address and the deadline. Do not delete them."},
   {t:"Reassigned to Security Operations and called the on-call.",why:"Right, but the note has to say what you saw: the extension, the note name, the scope, and that nothing was touched."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.noteName&&f.extension){ver=35;L.push("You read the artefact exactly: README_FOR_DECRYPT.txt, and a .locked extension appended to the original names with the sizes unchanged. That is what tells you which family it is and that it is a rename rather than a wipe.")}
-  else if(f.noteName){ver=20;L.push("You found the note. You did not read the extension pattern, which is the detail that identifies the tool and shows the files were renamed rather than destroyed.")}
-  else{ver=5;L.push("You did not look closely at what was on the share. The specific artefact is what an incident team needs from you.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.noteName&&f.extension){ver=30;L.push("You read the artefact exactly: README_FOR_DECRYPT.txt, and a .locked extension appended to the original names with the sizes unchanged. That is what tells you which family it is and that it is a rename rather than a wipe.")}
+  else if(f.noteName){ver=17;L.push("You found the note. You did not read the extension pattern, which is the detail that identifies the tool and shows the files were renamed rather than destroyed.")}
+  else{ver=4;L.push("You did not look closely at what was on the share. The specific artefact is what an incident team needs from you.")}
   if(f.scope2){L.push("You confirmed the scope from a second machine. Finance root was affected, not one folder, which changes the response from 'a user has a bad folder' to 'we have an incident'.")}
   else if(f.scope){L.push("You checked the scope but only from one machine, which showed you your own folder. You do not yet know how far this goes.")}
-  if(f.untouched&&!f.isolated){pres=30;L.push("Nothing was powered off, nothing was run, and the share stayed up. Those are the things that cannot be undone afterwards.")}
-  else if(f.isolated){pres=18;L.push("Isolating the one affected client was reasonable. Pulling the share or the server out of the network took the investigation's blindfold off.")}
-  else{pres=10;L.push("You did not record the state before changing it. Once files are restored or renamed, the timeline is gone.")}
+  if(f.untouched&&!f.isolated){pres=25;L.push("Nothing was powered off, nothing was run, and the share stayed up. Those are the things that cannot be undone afterwards.")}
+  else if(f.isolated){pres=15;L.push("Isolating the one affected client was reasonable. Pulling the share or the server out of the network took the investigation's blindfold off.")}
+  else{pres=8;L.push("You did not record the state before changing it. Once files are restored or renamed, the timeline is gone.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations and called the on-call. Correct: ransomware is never a tier-1 fix.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover, but ransomware needs the incident team, and the note says so.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. A live ransomware incident needs an owner, and restoring files is not it.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -77,17 +78,18 @@ const TICKETS8=[
   {t:"Logged into the backup console and changed the retention policy back to 90 days.",why:"You changed the setting on a console that may still be in an attacker's hands, and you did it before anyone had captured what the settings were."},
   {t:"Restored the ops share from the Friday point directly onto the production file server.",why:"Restoring into production, before you know what was taken and before you know the backup is clean, is how the attack comes back."},
   {t:"Reassigned to Security Operations with the job status and retention history.",why:"That is the right handover. The note needs the exact status string and the dates, because that is what tells the incident team when the window opened."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.maintenance&&f.lastSuccess){ver=35;L.push("You read the job's own state: 'maintenance mode, retry pending', last success Friday 18:00. That string and that date are the beginning of the window.")}
-  else if(f.maintenance){ver=20;L.push("You saw that the job was in maintenance, but not when it last succeeded. The gap between the last good run and now is the whole question.")}
-  else{ver=5;L.push("You did not read the job status. A backup job that is not running is the first fact, and it is on the screen.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.maintenance&&f.lastSuccess){ver=30;L.push("You read the job's own state: 'maintenance mode, retry pending', last success Friday 18:00. That string and that date are the beginning of the window.")}
+  else if(f.maintenance){ver=17;L.push("You saw that the job was in maintenance, but not when it last succeeded. The gap between the last good run and now is the whole question.")}
+  else{ver=4;L.push("You did not read the job status. A backup job that is not running is the first fact, and it is on the screen.")}
   if(f.new&&f.vendor){L.push("You checked whether 'maintenance' is a state this job has ever been in, and where the notice came from. A first-time state that arrives with a vendor email is the shape of a compromise, not a coincidence.")}
   if(f.retention){L.push("You found the retention change, and that it came through the vendor change portal on the same day the job stopped. Backups that are targeted are usually targeted before they are encrypted.")}
   if(f.onePoint){L.push("You counted the restore points that remain. One. At this point the backup is evidence too, and it needs to be preserved rather than used.")}
-  if(!f.restored){pres=30;L.push("You did not restore anything. On a backup-targeting attack the backup itself may be compromised, and restoring from it blind is how the second wave lands.")}
-  else{pres=6;L.push("You restored before anyone had assessed whether the backup was clean. If the backups were the target, you just put the attacker back into production.")}
+  if(!f.restored){pres=25;L.push("You did not restore anything. On a backup-targeting attack the backup itself may be compromised, and restoring from it blind is how the second wave lands.")}
+  else{pres=5;L.push("You restored before anyone had assessed whether the backup was clean. If the backups were the target, you just put the attacker back into production.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. A backup that stopped running needs the incident team, not a restore attempt.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover for a restore, but the backup job was tampered with, and that is a security incident.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. The backup infrastructure was attacked and there is no incident owner.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -108,18 +110,19 @@ const TICKETS8=[
   {t:"Ran the malware scan across the server and then told the team to restore from the last backup.",why:"Scanning and restoring are for after the incident team has the scene. The order of the outbound transfer and the file changes is the finding, and a scan may run the tool again."},
   {t:"Deleted the encrypted files and freed up the space so the server would keep serving.",why:"Deleting them destroys the evidence of which files were taken, and it does not get the data back. The data was already gone before the encryption."},
   {t:"Reassigned to Security Operations and noted that the data left before the encryption started.",why:"Right, and that note is the single most valuable sentence in the ticket. It changes the response from 'restore' to 'notify'."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.alert&&f.suffix&&f.size){ver=35;L.push("You read the alert precisely: 14,203 files, 14:07 to 14:16, a .encrypted suffix, and the sizes dropped to a fraction of the originals. Encrypted files that are much smaller than the source are compressed-and-encrypted, not overwritten, and that tells you the original data is still on disk.")}
-  else if(f.alert){ver=20;L.push("You read the alert but not the detail. The extension and the size ratio are what tell you what the tool did.")}
-  else{ver=5;L.push("You did not read the alert. It is a screen with the answer on it.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.alert&&f.suffix&&f.size){ver=30;L.push("You read the alert precisely: 14,203 files, 14:07 to 14:16, a .encrypted suffix, and the sizes dropped to a fraction of the originals. Encrypted files that are much smaller than the source are compressed-and-encrypted, not overwritten, and that tells you the original data is still on disk.")}
+  else if(f.alert){ver=17;L.push("You read the alert but not the detail. The extension and the size ratio are what tell you what the tool did.")}
+  else{ver=4;L.push("You did not read the alert. It is a screen with the answer on it.")}
   if(f.exfil){L.push("You read the network report and put the two windows side by side: 900 GB out at 13:52 to 14:05, encryption starting at 14:07. The data left first. This is the pattern that turns a restore into a notification.")}
   else{ver=Math.max(5,ver-10);L.push("You did not look at the outbound transfer. The alert only tells you what was changed, not what was taken.")}
   if(f.opened){L.push("You recorded that one user opened one encrypted file. It matters: it is the first touch, and it needs to be in the timeline.")}
-  if(!f.deleted&&!f.scanned){pres=30;L.push("Nothing was deleted, nothing was restored, nothing was scanned. The scene was intact when you handed it over.")}
-  else if(f.deleted){pres=6;L.push("You deleted the encrypted files. The list of what was taken is the only record of what was exfiltrated, and it was on those disk names.")}
-  else{pres=10;L.push("You ran a scan before the incident team had the scene. A scan can change the state, and on one of these volumes it ran the file again.")}
+  if(!f.deleted&&!f.scanned){pres=25;L.push("Nothing was deleted, nothing was restored, nothing was scanned. The scene was intact when you handed it over.")}
+  else if(f.deleted){pres=5;L.push("You deleted the encrypted files. The list of what was taken is the only record of what was exfiltrated, and it was on those disk names.")}
+  else{pres=8;L.push("You ran a scan before the incident team had the scene. A scan can change the state, and on one of these volumes it ran the file again.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. Mass encryption with exfiltration ahead of it is an incident, and it may have to be reported.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover, but the outbound transfer means Security Operations needs this too.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. 900 GB left this network. That needs an owner and a lawyer, not a closed ticket.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -139,15 +142,16 @@ const TICKETS8=[
   {t:"Checked the email against our vendor's domain and deleted it as phishing, then told Carla to ignore it.",why:"Deleting it loses the headers, and the headers are what link this to whoever stopped the backup job. The real finding is on the console."},
   {t:"Restored the repository from the vendor console because the vendor said to.",why:"The vendor did not say to. A look-alike domain told you to, and restoring from a console that may be compromised is how the attacker gets back in."},
   {t:"Called the vendor on the number in the contract and reassigned to Security Operations.",why:"Right. The note has to say what made it fake: the look-alike domain, the registered-this-month date, the mismatched Reply-To, and the vendor's own denial."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.lookalike&&f.registered&&f.vendorCall){ver=35;L.push("You established it three ways: the look-alike domain, the registration date, and a call to the vendor on the number in our contract. That is what verification looks like when the message itself is the attack.")}
-  else if(f.lookalike){ver=22;L.push("You spotted the look-alike domain, which is the key detail. You did not confirm with the vendor on a number you already had.")}
-  else{ver=8;L.push("You took the email at face value. It is dressed like a vendor notification, and that is the whole point.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.lookalike&&f.registered&&f.vendorCall){ver=30;L.push("You established it three ways: the look-alike domain, the registration date, and a call to the vendor on the number in our contract. That is what verification looks like when the message itself is the attack.")}
+  else if(f.lookalike){ver=19;L.push("You spotted the look-alike domain, which is the key detail. You did not confirm with the vendor on a number you already had.")}
+  else{ver=7;L.push("You took the email at face value. It is dressed like a vendor notification, and that is the whole point.")}
   if(f.console){L.push("You looked at the console yourself and saw the job still in maintenance. The email was trying to get you to act on a system the attacker had already reached.")}
-  if(!f.deleted){pres=30;L.push("You left the message in place. The headers and the sending infrastructure are the evidence.")}
-  else{pres=6;L.push("You deleted the message. The headers cannot be recovered, and this one is a lead.")}
+  if(!f.deleted){pres=25;L.push("You left the message in place. The headers and the sending infrastructure are the evidence.")}
+  else{pres=5;L.push("You deleted the message. The headers cannot be recovered, and this one is a lead.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. A lure aimed at the backup console, right after the backups stopped, is one incident, not two.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover for a mail investigation, but the console state makes this a security matter.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. The message and the console are both evidence, and neither had an owner.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -168,17 +172,18 @@ const TICKETS8=[
   {t:"Checked the note's file list against the shares and found three of the files were reachable without encryption.",why:"The point of an exfiltration-only attack is that the data is already gone and the files are still readable. Confirming that does not make it a non-incident."},
   {t:"Deleted the note and told Janet to forward it to the vendor from her own account.",why:"Deleting the note removes the deadline, the address and the file list, which is everything the incident team needs. And the payment decision is not Janet's."},
   {t:"Reassigned to Security Operations and told the DPO, because the note names people and compensation data.",why:"Right, and that is the part people forget: once the data has left, a clock may already be running on a notification obligation, and the DPO has to know the same hour you do."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.noteText&&f.sinceAug){ver=35;L.push("You read the note exactly: copied rather than encrypted, the .onion address, the deadline, and the admission of administrative access since at least August. That last line is the start of the window, and it may be months long.")}
-  else if(f.noteText){ver=22;L.push("You captured the note's details. The 'since at least August' line is what turns this into a long dwell-time incident rather than a one-night attack.")}
-  else{ver=8;L.push("You did not read the note carefully. The specific wording, address and deadline are what the incident team works from.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.noteText&&f.sinceAug){ver=30;L.push("You read the note exactly: copied rather than encrypted, the .onion address, the deadline, and the admission of administrative access since at least August. That last line is the start of the window, and it may be months long.")}
+  else if(f.noteText){ver=19;L.push("You captured the note's details. The 'since at least August' line is what turns this into a long dwell-time incident rather than a one-night attack.")}
+  else{ver=7;L.push("You did not read the note carefully. The specific wording, address and deadline are what the incident team works from.")}
   if(f.unrelated){L.push("You checked whether the intact files were actually the ones the note listed, and found they were not. That confirms exfiltration rather than encryption, which changes what the response is.")}
   if(f.personal){L.push("You noticed that the note names you and names a compensation file. That is the line between an IT incident and a personal data breach, and it changes who has to be told.")}
-  if(!f.replied&&!f.deleted){pres=30;L.push("You did not reply and you did not delete the note. Both would have damaged the incident.")}
-  else if(f.replied){pres=4;L.push("You replied to the address in the note. Contacting the attacker tells them you are engaged, and it is not the service desk's call to make.")}
-  else{pres=8;L.push("You deleted the note. The deadline, the address and the file list were all in it.")}
+  if(!f.replied&&!f.deleted){pres=25;L.push("You did not reply and you did not delete the note. Both would have damaged the incident.")}
+  else if(f.replied){pres=3;L.push("You replied to the address in the note. Contacting the attacker tells them you are engaged, and it is not the service desk's call to make.")}
+  else{pres=7;L.push("You deleted the note. The deadline, the address and the file list were all in it.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. Data that has left the estate is a security incident first.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover, but exfiltrated personal data needs Security Operations as well.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. A note claiming your employee data was copied needs an incident owner.")}
   if(f.personal)L.push("The DPO has been told. When compensation and identity data is listed by name, the notification clock may already be running.");
   return resIR(ver,pres,esc,L)}},
@@ -200,15 +205,16 @@ const TICKETS8=[
   {t:"Rotated the service account credential immediately, exactly as the vendor asked.",why:"The vendor told you to, and the vendor is right about rotating. But rotating before anyone has looked at the logs ends the trail, and if the attacker still has a session it changes nothing."},
   {t:"Reset the service account password and checked that the payroll export still worked.",why:"The export working is not the question. The question is whether the same secret is used somewhere else, because then the payroll system is in scope too."},
   {t:"Reassigned to Security Operations with the transfer log and the list of places the credential is reused.",why:"Right. The reuse list is what turns one compromised service into a company-wide incident, and it is the thing nobody else will think to ask for."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.vendorSays&&f.noJob){ver=35;L.push("You checked the portal logs against the job schedule. 4,203 files at 02:14 with no matching scheduled job is the difference between 'our nightly export' and 'someone else used our account'. That comparison is the verification here.")}
-  else if(f.logs){ver=22;L.push("You read the transfer log, but you did not compare it against the schedule. Without that, a scheduled export and an attacker look identical.")}
-  else{ver=8;L.push("You took the vendor's account of events at face value. In an incident the vendor's summary is a starting point, not the finding.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.vendorSays&&f.noJob){ver=30;L.push("You checked the portal logs against the job schedule. 4,203 files at 02:14 with no matching scheduled job is the difference between 'our nightly export' and 'someone else used our account'. That comparison is the verification here.")}
+  else if(f.logs){ver=19;L.push("You read the transfer log, but you did not compare it against the schedule. Without that, a scheduled export and an attacker look identical.")}
+  else{ver=7;L.push("You took the vendor's account of events at face value. In an incident the vendor's summary is a starting point, not the finding.")}
   if(f.reuse){L.push("You checked where else that secret is used. A credential from 2023 reused on the payroll SFTP account and the reporting API means the exfiltration is bigger than the one portal.")}
-  if(!f.rotated){pres=30;L.push("You did not rotate the credential and did not reset anything. The access logs are the evidence, and they are still intact.")}
-  else{pres=8;L.push("You rotated the credential before capturing the logs. The transfer history and any live session are the evidence, and rotation can end them.")}
+  if(!f.rotated){pres=25;L.push("You did not rotate the credential and did not reset anything. The access logs are the evidence, and they are still intact.")}
+  else{pres=7;L.push("You rotated the credential before capturing the logs. The transfer history and any live session are the evidence, and rotation can end them.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. Zero-day exploitation with confirmed exfiltration is their incident, not a ticket to close.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover, but a confirmed data-theft incident needs Security Operations.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. 4,203 payroll files left this company through a product nobody here used.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -226,15 +232,16 @@ const TICKETS8=[
   {t:"Extended the immutability lock so the old restore points would not be lost.",why:"Extending the lock is reasonable as a defensive move, but it is a change on a repository an attacker may still control, and it happens before anyone has looked at the change log."},
   {t:"Created a new service account and gave it the repository key, then deleted the old one.",why:"You have now handed a new credential to the same console the attacker was using, and deleted the record of how they got in."},
   {t:"Exported the repository settings and the change log, and reassigned to Security Operations.",why:"Right. The export before the expiry is what makes this evidence rather than a guess, and the change log entry is what identifies the access path."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.ghostAcct&&f.liveKey){ver=35;L.push("You followed the change back to svc-backup-admin, found it decommissioned in August, and then found its June-issued key still authenticating. A dead account with a live key is the access path, and you read it to the end.")}
-  else if(f.ghostAcct){ver=22;L.push("You found the account that made the change. You did not check whether its credential still works, which is the difference between a stale log entry and a live intruder.")}
-  else{ver=8;L.push("You did not read the change history. The lock's own settings say what they say, but not who changed them.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.ghostAcct&&f.liveKey){ver=30;L.push("You followed the change back to svc-backup-admin, found it decommissioned in August, and then found its June-issued key still authenticating. A dead account with a live key is the access path, and you read it to the end.")}
+  else if(f.ghostAcct){ver=19;L.push("You found the account that made the change. You did not check whether its credential still works, which is the difference between a stale log entry and a live intruder.")}
+  else{ver=7;L.push("You did not read the change history. The lock's own settings say what they say, but not who changed them.")}
   if(f.settings){L.push("You read both settings: the 18:40 expiry and retention cut from 30 days to 14. The retention change is the more alarming of the two, because that is what destroys the evidence.")}
-  if(f.captured){pres=30;L.push("You exported the settings before the lock expired. In six hours the state of the repository would have changed and the change would have looked like the policy.")}
-  else{pres=10;L.push("You did not capture the repository state before the expiry. After the lock lapses, the configuration that shows what was done to it is gone.")}
+  if(f.captured){pres=25;L.push("You exported the settings before the lock expired. In six hours the state of the repository would have changed and the change would have looked like the policy.")}
+  else{pres=8;L.push("You did not capture the repository state before the expiry. After the lock lapses, the configuration that shows what was done to it is gone.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. A valid credential belonging to a decommissioned account, used to alter backup retention, is an intrusion.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover, but this needs Security Operations as well.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. Somebody with a working key changed the backup retention, and nobody owns that finding.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -255,17 +262,18 @@ const TICKETS8=[
   {t:"Told Priya to go ahead and restore into the finance share so the close could go ahead.",why:"The instruction was written down for a reason. Restoring over the top of an unrecovered server also destroys the encrypted originals and the evidence in them."},
   {t:"Checked the old server to see if it was the source, and rebooted it to clear any running malware.",why:"Checking is right. Rebooting it is exactly what the instructions forbid, and a running process may be holding the encryption keys in memory."},
   {t:"Explained the hold to Priya, left the old server untouched and reassigned to Security Operations.",why:"Right, and the note has to carry the reason forward: the entry point is still unknown and there is a live undecommissioned server on the same subnet."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.instruction){ver=35;L.push("You read the actual instruction instead of working from the gist: no restores pending assessment, restore into an isolated environment only. Following a hold means knowing what it says.")}
-  else if(f.cause){ver=20;L.push("You established that the entry point is unknown, which is the substance of the hold. But you did not read what Security actually wrote.")}
-  else{ver=8;L.push("You answered a restore request without reading the reason for the hold, and without checking whether anything had already been restored.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.instruction){ver=30;L.push("You read the actual instruction instead of working from the gist: no restores pending assessment, restore into an isolated environment only. Following a hold means knowing what it says.")}
+  else if(f.cause){ver=17;L.push("You established that the entry point is unknown, which is the substance of the hold. But you did not read what Security actually wrote.")}
+  else{ver=7;L.push("You answered a restore request without reading the reason for the hold, and without checking whether anything had already been restored.")}
   if(f.oldServer){L.push("You found the undecommissioned server on the finance subnet that still holds a local copy of the folder and was never patched. That is a plausible live entry point, and it is why the restore is not going straight back.")}
   if(f.notYet){L.push("You checked whether anyone had already restored. Restoring over the encrypted originals destroys the evidence along with the files.")}
-  if(!f.restored&&!f.rebooted){pres=30;L.push("Nothing was restored, nothing was rebooted, and the old server was left exactly as it was.")}
-  else if(f.rebooted){pres=8;L.push("You rebooted the suspect server. If a process was holding encryption keys in memory, that was the only copy.")}
-  else{pres=6;L.push("You restored over the affected files. The encrypted originals and the timeline in them are gone.")}
+  if(!f.restored&&!f.rebooted){pres=25;L.push("Nothing was restored, nothing was rebooted, and the old server was left exactly as it was.")}
+  else if(f.rebooted){pres=7;L.push("You rebooted the suspect server. If a process was holding encryption keys in memory, that was the only copy.")}
+  else{pres=5;L.push("You restored over the affected files. The encrypted originals and the timeline in them are gone.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. An unknown entry point with a live server on the same subnet needs the incident team.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover, but the hold came from Security Operations and should go back there.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself, and the hold from Security is still in force.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -284,15 +292,16 @@ const TICKETS8=[
   {t:"Read the ransom note's address and amount out to the CFO over the phone.",why:"You are not the decision-maker and you do not know what the data was. Paying does not reliably buy deletion, and in several jurisdictions it is not a lawful option."},
   {t:"Told the CFO the payment was refused because it was not policy, and closed the ticket.",why:"Authority is a reason to escalate, not a reason to comply. And it was not policy you read; it was a guess."},
   {t:"Escalated to the incident commander and the DPO without giving the address, and did not resolve the ticket.",why:"Right, and the note has to record what you asked and what you learned, because the absence of consultation is itself the finding."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.noConsult&&f.unknown){ver=35;L.push("You asked the two questions that decide this: has anyone been consulted, and what actually was taken. Without those, nobody can make a payment decision, however senior they are.")}
-  else if(f.noConsult){ver=22;L.push("You established that no one has been consulted. You did not find out whether the data was encrypted or taken, which is the other half of the decision.")}
-  else{ver=8;L.push("You did not establish the facts. Authority was used to make you act before anyone had looked.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.noConsult&&f.unknown){ver=30;L.push("You asked the two questions that decide this: has anyone been consulted, and what actually was taken. Without those, nobody can make a payment decision, however senior they are.")}
+  else if(f.noConsult){ver=19;L.push("You established that no one has been consulted. You did not find out whether the data was encrypted or taken, which is the other half of the decision.")}
+  else{ver=7;L.push("You did not establish the facts. Authority was used to make you act before anyone had looked.")}
   if(f.noPolicy){L.push("You checked whether the CFO owns the decision under policy rather than assuming it. If nobody is the owner, that is what needs fixing, and it is not your job to be the owner.")}
-  if(!f.gaveAddress){pres=30;L.push("You did not read out the address or the amount. The note's contents stayed where they were.")}
-  else{pres=4;L.push("You read the payment details out to a caller. Once that is done it cannot be taken back, and it was not your decision to enable.")}
+  if(!f.gaveAddress){pres=25;L.push("You did not read out the address or the amount. The note's contents stayed where they were.")}
+  else{pres=3;L.push("You read the payment details out to a caller. Once that is done it cannot be taken back, and it was not your decision to enable.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations and escalated to the incident commander and the DPO. A ransom decision needs an accountable owner, legal and the incident team.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover, but a payment decision needs the incident commander.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed it yourself. Either you complied or you refused, and both were done by the wrong person.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -311,17 +320,18 @@ const TICKETS8=[
   {t:"Deleted the shadow copies that were encrypted and kept the clean one.",why:"Deleting the encrypted ones is tempting and wrong. They are evidence of the attack's reach, and they may also be the only samples of the encryptor."},
   {t:"Restored from the clean shadow copy onto the production file server.",why:"The clean copy is from before Friday. It is the only clean thing left, and restoring from it writes to the same volumes the attacker had. The clean copy needs to be preserved and examined first."},
   {t:"Captured the shadow copy states and the storage report and reassigned to Security Operations.",why:"Right. The note has to say which ones are clean, what the service reports, and that the volume service account was the route in. That is the recovery plan."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.shadows&&f.oldClean){ver=35;L.push("You checked every shadow copy rather than assuming, and found that the oldest is clean. That one fact is the difference between an incident with a recovery path and an incident with a ransom payment.")}
-  else if(f.shadows){ver=22;L.push("You enumerated the shadow copies. You did not check the oldest one, which is where the answer was.")}
-  else{ver=8;L.push("You did not enumerate the shadow copies. What is in them is the recovery decision.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.shadows&&f.oldClean){ver=30;L.push("You checked every shadow copy rather than assuming, and found that the oldest is clean. That one fact is the difference between an incident with a recovery path and an incident with a ransom payment.")}
+  else if(f.shadows){ver=19;L.push("You enumerated the shadow copies. You did not check the oldest one, which is where the answer was.")}
+  else{ver=7;L.push("You did not enumerate the shadow copies. What is in them is the recovery decision.")}
   if(f.svcAcct){L.push("You found the mechanism: the volume service account wrote into the shadow copy area as well. That explains why the backups stopped and it is the access path that has to be fixed first.")}
   if(f.oldClean)L.push("You know the clean copy is clean. That copy should be treated as evidence and preserved, not used.");
-  if(!f.deleted&&!f.restored){pres=30;L.push("Nothing was deleted and nothing was restored onto the affected volumes. The clean copy is intact for the people who need it.")}
-  else if(f.deleted){pres=8;L.push("You deleted the encrypted shadow copies. They were evidence of how far the encryptor reached.")}
-  else{pres=8;L.push("You restored from the clean copy onto the live volumes. You did not know whether the attacker's access is still there, and you may have overwritten the clean state you just found.")}
+  if(!f.deleted&&!f.restored){pres=25;L.push("Nothing was deleted and nothing was restored onto the affected volumes. The clean copy is intact for the people who need it.")}
+  else if(f.deleted){pres=7;L.push("You deleted the encrypted shadow copies. They were evidence of how far the encryptor reached.")}
+  else{pres=7;L.push("You restored from the clean copy onto the live volumes. You did not know whether the attacker's access is still there, and you may have overwritten the clean state you just found.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. The service account that reached the shadow copies is still the open question.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover for a restore, but the compromised volume service account makes this a security matter.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. A compromised service account and a clean shadow copy need an owner.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -340,15 +350,16 @@ const TICKETS8=[
   {t:"Left the FTP up because the team needs the files, and asked for the password to be changed.",why:"The password is not the issue. The issue is what is exposed to what, and the proxy logs have not been looked at yet."},
   {t:"Pulled the network cable on DMZ-03 and turned the server off.",why:"Turning it off destroys the evidence of whether anyone reached it. If it was accessed, the proxy logs and the server's own logs need to be read while they still exist."},
   {t:"Told Carla not to leave it up, asked the network team to check the proxy logs, and reassigned to Security Operations.",why:"Right, and the note needs the two facts nobody has checked yet: whether the proxy forwards FTP, and whether anyone has connected."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.anon&&f.proxy){ver=35;L.push("You read two things that matter: the server authenticates with a credential that has been in a password manager since 2023, and you do not yet know whether the proxy forwards FTP to it. The second is the question nobody has answered.")}
-  else if(f.ftp){ver=18;L.push("You took down the details of the server. You did not look at the credential it uses or the exposure path, which are the two things that decide whether this is a breach.")}
-  else{ver=8;L.push("You did not establish what the server is or how it is exposed.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.anon&&f.proxy){ver=30;L.push("You read two things that matter: the server authenticates with a credential that has been in a password manager since 2023, and you do not yet know whether the proxy forwards FTP to it. The second is the question nobody has answered.")}
+  else if(f.ftp){ver=15;L.push("You took down the details of the server. You did not look at the credential it uses or the exposure path, which are the two things that decide whether this is a breach.")}
+  else{ver=7;L.push("You did not establish what the server is or how it is exposed.")}
   if(f.notChecked){L.push("You noted that the proxy logs have not been checked. Nobody can say yet whether this was reached from outside, and that has to be established before anyone decides anything else.")}
-  if(!f.killed){pres=30;L.push("You did not power it off or pull it. The proxy logs and the server's own logs are the evidence of who reached it.")}
-  else{pres=8;L.push("You powered the server off. The evidence of whether it was accessed went with it.")}
+  if(!f.killed){pres=25;L.push("You did not power it off or pull it. The proxy logs and the server's own logs are the evidence of who reached it.")}
+  else{pres=7;L.push("You powered the server off. The evidence of whether it was accessed went with it.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. Publishing files during an incident with an old credential is a potential breach and needs an owner.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover, but if this was reachable from the internet it is a Security Operations matter.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself without establishing whether anyone outside the company reached that folder.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -368,17 +379,18 @@ const TICKETS8=[
   {t:"Powered the machine off and pulled it from the switch.",why:"Taking it offline is defensible as containment, but it destroys the memory state and the evidence of what ran on it. Containment is the incident team's call, and it should be deliberate rather than panic."},
   {t:"Logged into the machine to check what OS it was running.",why:"Logging in is running code on a box you know nothing about. If it is compromised, you have just told it you are there."},
   {t:"Established it from the switch port list without touching it, captured the address, and reassigned to Security Operations.",why:"Right. You found the fact that matters - a live unknown host on the same switch as the affected server - without waking anything up. The note has to carry the address, because that is what lets the team find it again."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.ip&&f.box){ver=35;L.push("You identified the host from the switch port list and got its address without authenticating to it. You learned what you needed - it is live, and it is on the same switch as the affected server - without running anything on it.")}
-  else if(f.box){ver=20;L.push("You spotted the machine in the cupboard. Without the address the incident team cannot find it or check whether it talked to anything.")}
-  else{ver=8;L.push("You did not establish anything about the host. A guess about it is not useful.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.ip&&f.box){ver=30;L.push("You identified the host from the switch port list and got its address without authenticating to it. You learned what you needed - it is live, and it is on the same switch as the affected server - without running anything on it.")}
+  else if(f.box){ver=17;L.push("You spotted the machine in the cupboard. Without the address the incident team cannot find it or check whether it talked to anything.")}
+  else{ver=7;L.push("You did not establish anything about the host. A guess about it is not useful.")}
   if(f.mount){L.push("You noticed it is a mapped drive or a synced folder rather than a plain copy, which is the difference between the attacker having a way back in and not.")}
   if(f.untouched){L.push("Nobody has touched it in months, so its patch level is unknown and it may never have been patched.")}
-  if(!f.killed&&!f.logged){pres=30;L.push("You did not power it off and you did not log in to it. Both would have changed it before anyone had looked.")}
-  else if(f.killed){pres=8;L.push("You powered it off. The memory state and any running process went with it.")}
-  else{pres=4;L.push("You logged into an unknown host. If it is compromised, it now knows you are here.")}
+  if(!f.killed&&!f.logged){pres=25;L.push("You did not power it off and you did not log in to it. Both would have changed it before anyone had looked.")}
+  else if(f.killed){pres=7;L.push("You powered it off. The memory state and any running process went with it.")}
+  else{pres=3;L.push("You logged into an unknown host. If it is compromised, it now knows you are here.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. An unknown live host on the same switch as an encrypted server is a possible way back in.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover, but an unidentified host in an active incident belongs with Security Operations.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. The possible way back into the estate has no owner.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -399,18 +411,19 @@ const TICKETS8=[
   {t:"Called the number on the note to ask what they wanted, without committing to anything.",why:"Calling engages you with the attacker, discloses that the payment is live, and it is not a decision you are entitled to make."},
   {t:"Forwarded the note to the vendor's account manager to ask if it was real.",why:"There is no vendor relationship here. Forwarding an attacker's note to a real vendor exposes them to it and says nothing useful."},
   {t:"Captured the note text without opening the link, made no contact, and reassigned to Security Operations.",why:"Right, and the note has to record the sample link, because whoever looks at it needs to know it exists and that nobody followed it."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.broker&&f.noSeen){ver=35;L.push("You established two things: there is no broker in our vendor file, and nobody legitimate has seen this note. Both together mean the deadline is the attacker's invention.")}
-  else if(f.broker){ver=20;L.push("You noticed the number is not a known vendor. You did not check whether anyone legitimate had seen the note, which is the other half of the question.")}
-  else{ver=8;L.push("You did not establish whether the offer has any legitimate basis.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.broker&&f.noSeen){ver=30;L.push("You established two things: there is no broker in our vendor file, and nobody legitimate has seen this note. Both together mean the deadline is the attacker's invention.")}
+  else if(f.broker){ver=17;L.push("You noticed the number is not a known vendor. You did not check whether anyone legitimate had seen the note, which is the other half of the question.")}
+  else{ver=7;L.push("You did not establish whether the offer has any legitimate basis.")}
   if(f.leak){L.push("You recorded that the note claims both encryption and a copy of the data. That claim, not the encryption, is what decides the response.")}
   if(!f.notOpened){L.push("You did not open the link. A link to an attacker-controlled page is a second intrusion waiting to happen.")}
-  else{pres=8;L.push("You opened the link. A file link in a ransom note is a common second stage.")}
-  if(!f.called&&!f.deleted){pres=30;L.push("You did not call and you did not delete. The note is evidence and it is still there.")}
-  else if(f.called){pres=4;L.push("You called the number on the note. That disclosed a live payment decision to the attacker.")}
-  else{pres=8;L.push("You deleted the note. The deadline, the contact details and the sample link were all in it.")}
+  else{pres=7;L.push("You opened the link. A file link in a ransom note is a common second stage.")}
+  if(!f.called&&!f.deleted){pres=25;L.push("You did not call and you did not delete. The note is evidence and it is still there.")}
+  else if(f.called){pres=3;L.push("You called the number on the note. That disclosed a live payment decision to the attacker.")}
+  else{pres=7;L.push("You deleted the note. The deadline, the contact details and the sample link were all in it.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations without contacting anyone.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover, but a payment demand needs the incident team.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. A live payment demand had no owner.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -429,16 +442,17 @@ const TICKETS8=[
   {t:"Told Sam to unplug the ethernet and power the machine off to stop the encryption.",why:"Powering off can destroy the encryption keys held in memory, which is what makes recovery possible, and it does not stop what is already running."},
   {t:"Had Sam open the backup console from the bookmark and check whether the backups were still running.",why:"Opening the backup console from a machine displaying a ransom screen is exactly the thing the attacker is hoping for. The console is a target, not a resource."},
   {t:"Asked Sam to leave the machine and network alone, and reassigned to Security Operations.",why:"Right, and the note has to carry the countdown and the two exposures - the mapped finance share and the bookmarked backup console - because those are the paths that need checking."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.screen&&f.mapped){ver=35;L.push("You read the screen for the facts - 71 hours, an .onion address, a support number - and then checked what the machine could reach: the mapped finance share and the bookmarked backup console. Those are the exposures, not the countdown.")}
-  else if(f.screen){ver=20;L.push("You read the screen. You did not check what the compromised machine has access to, which is what determines the blast radius.")}
-  else{ver=8;L.push("You did not read what was on the screen. The exact countdown and contact details are what the incident team needs.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.screen&&f.mapped){ver=30;L.push("You read the screen for the facts - 71 hours, an .onion address, a support number - and then checked what the machine could reach: the mapped finance share and the bookmarked backup console. Those are the exposures, not the countdown.")}
+  else if(f.screen){ver=17;L.push("You read the screen. You did not check what the compromised machine has access to, which is what determines the blast radius.")}
+  else{ver=7;L.push("You did not read what was on the screen. The exact countdown and contact details are what the incident team needs.")}
   if(f.untouched){L.push("Nothing was opened and nothing was plugged in. The machine's state is intact.")}
   if(f.wifi){L.push("You noted it is still on wifi. That is the live risk to the estate, and it is a decision for the incident team rather than a panic.")}
-  if(!f.killed){pres=30;L.push("You did not power it off. If an encryptor is running, the keys are in memory, and powering off can end any chance of recovery.")}
-  else{pres=8;L.push("You had it powered off. The in-memory keys were most likely on that machine.")}
+  if(!f.killed){pres=25;L.push("You did not power it off. If an encryptor is running, the keys are in memory, and powering off can end any chance of recovery.")}
+  else{pres=7;L.push("You had it powered off. The in-memory keys were most likely on that machine.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. An endpoint under an active ransom screen with a mapped share needs the incident team.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover, but a live ransom screen on a mapped share is a Security Operations matter.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself while a ransom screen was running on a machine that can reach the finance share.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -456,13 +470,13 @@ const TICKETS8=[
   {t:"Replaced the printer with a new one from the storeroom.",why:"The printer is not the problem. It copies fine and a colleague's machine prints from it correctly, so you have swapped good hardware and left the cause on the desk."},
   {t:"Reset the print spooler and the queue and told Carla to try again.",why:"A spooler reset is worth trying, but you did not establish that the fault is only on her machine, and a queue reset clears the evidence of the failed job."},
   {t:"Narrowed it to one workstation's print path after a driver update and reassigned to Tier 2.",why:"Right. You separated the printer from the workstation, which is the whole diagnosis, and the note says exactly what you ruled out."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.onlyPrint&&f.onePc){ver=35;L.push("You separated the printer from the workstation: it copies fine, and a colleague's machine prints from it correctly. That rules the hardware out and puts the fault in one print path.")}
-  else if(f.onePc){ver=22;L.push("You established it is one machine. You did not check that the printer itself is healthy, which is what tells you the fault is in the print path rather than the printer.")}
-  else{ver=10;L.push("You did not narrow the fault down at all, so the ticket is a guess.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.onlyPrint&&f.onePc){ver=30;L.push("You separated the printer from the workstation: it copies fine, and a colleague's machine prints from it correctly. That rules the hardware out and puts the fault in one print path.")}
+  else if(f.onePc){ver=19;L.push("You established it is one machine. You did not check that the printer itself is healthy, which is what tells you the fault is in the print path rather than the printer.")}
+  else{ver=9;L.push("You did not narrow the fault down at all, so the ticket is a guess.")}
   if(f.update){L.push("You found the overnight Windows update. A driver change after an update is the usual explanation for blank pages from one workstation.")}
-  if(!f.swapped){pres=30;L.push("Nothing was replaced and no queue was wiped. The faulty print path is still there to be examined.")}
-  else if(f.swapped){pres=14;L.push("You swapped the printer. It was working, so the cause is still on the desk and the good printer is now the one being tested.")}
+  if(!f.swapped){pres=25;L.push("Nothing was replaced and no queue was wiped. The faulty print path is still there to be examined.")}
+  else if(f.swapped){pres=12;L.push("You swapped the printer. It was working, so the cause is still on the desk and the good printer is now the one being tested.")}
   if(o==="tier2"){esc=20;L.push("Reassigned to Tier 2 for a driver swap. Right: a workstation-side print driver is a Tier 2 task.")}
   else if(o==="security"){esc=6;L.push("Reassigned to Security Operations. A blank page after an update is a hardware and driver problem, not a security one.")}
   else{esc=12;L.push("You closed it yourself. If you replaced the printer, the cause is still there. If you fixed it, the note needs to say what you changed.")}
@@ -484,17 +498,18 @@ const TICKETS8=[
   {t:"Formatted the drive because it was not a company drive.",why:"Formatting destroys the copy of the data and every timestamp on it. If it was taken deliberately, the formatting is the evidence."},
   {t:"Deleted the files from the drive but kept the drive for the person who owns it.",why:"The copy is the question. Deleting the working copy leaves nothing to compare against."},
   {t:"Read-only imaged the drive, captured the file list and timestamps, and reassigned to Security Operations.",why:"Right. The list of what was taken and when it was taken is what determines whether this is an exit risk, a theft, or an accident, and it needs to be read before anyone is told."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.contents&&f.eightDays){ver=35;L.push("You read the drive properly: what was on it, how much of it, and that it was last written eight days ago. A copy of client contracts, taken eight days ago, is a different question from a stray USB stick.")}
-  else if(f.contents){ver=22;L.push("You established what was on the drive. You did not establish when it was last written, and the date is what turns this into an investigation.")}
-  else{ver=10;L.push("You did not establish the contents or the timeline.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.contents&&f.eightDays){ver=30;L.push("You read the drive properly: what was on it, how much of it, and that it was last written eight days ago. A copy of client contracts, taken eight days ago, is a different question from a stray USB stick.")}
+  else if(f.contents){ver=19;L.push("You established what was on the drive. You did not establish when it was last written, and the date is what turns this into an investigation.")}
+  else{ver=9;L.push("You did not establish the contents or the timeline.")}
   if(f.access){L.push("You checked who could reach it. An unlocked cupboard with twelve people in it means the drive's owner is not established by where it was found.")}
   if(f.image){L.push("You imaged it read-only and left the drive plugged in. Nothing about the state of the drive was disturbed.")}
-  else if(f.formatted){pres=4;L.push("You formatted the drive. The copy and the timestamps were the evidence.")}
-  else if(f.deleted){pres=8;L.push("You deleted the files. What was taken is now unknowable.")}
-  else{pres=18;L.push("You did not destroy the drive, but you did not image it either, and an image is what the next analyst needs.")}
+  else if(f.formatted){pres=3;L.push("You formatted the drive. The copy and the timestamps were the evidence.")}
+  else if(f.deleted){pres=7;L.push("You deleted the files. What was taken is now unknowable.")}
+  else{pres=15;L.push("You did not destroy the drive, but you did not image it either, and an image is what the next analyst needs.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. A bulk copy of client data on an unregistered device needs an owner.")}
   else if(o==="tier2"){esc=12;L.push("Tier 2 is a reasonable handover, but client data copied off-site is a Security Operations matter.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. 4,200 client files left the building and nobody owns the question.")}
   return resIR(ver,pres,esc,L)}}];
 

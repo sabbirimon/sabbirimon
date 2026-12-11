@@ -60,6 +60,7 @@
 const TICKETS9=[
 /* ----- 9001: the bank-detail change on a real vendor ----- */
 {id:9001,title:"Vendor wants bank details changed on file before their next invoice",npc:null,from:"Mei Lin",dept:"Finance",dept2:"",desk:"F-05",priority:"Urgent",via:"phone",arrive:0,callerId:"(703) 555-0185",
+ groups:["fraud","security","tier2"],
  src:INCIDENT_SRC.mobile,
  opening:"Hi, I'm calling from Ridgeline Facilities. Our bank details have changed, I need the finance team to update our record before we issue the next invoice. Can you send me the form or put me through to whoever handles it?",
  dialog:[
@@ -77,23 +78,25 @@ const TICKETS9=[
   {t:"Updated the bank details and told the vendor it was done.",why:"You changed the destination of the company's money on the say-so of an unverified caller. The City of Mobile lost $14.7 million this way, and they published a timeline of four separate changes that nobody called back about."},
   {t:"Deleted the email because it looked like junk.",why:"The request is the evidence. The domain age, the headers and the wording are what Fraud Operations will work from. Deleting it made it look like nothing happened."},
   {t:"Reassigned to Fraud Operations with the domain, the headers and our supplier procedure.",why:"That is the right handover, and the note needs to say the record was NOT changed. Fraud Operations need to know whether the payment can still be stopped."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.policy&&f.artifact){ver=35;L.push("You read our own supplier procedure, which requires a signed form plus a call-back to the number on file, and you captured the request so the headers and the domain could be examined.")}
-  else if(f.policy){ver=22;L.push("You found the procedure. You did not capture the request itself, so the sending domain and the header chain are gone by the time Fraud Operations look at it.")}
-  else{ver=8;L.push("You did not check how bank details are supposed to be changed here. Without that, every later step was guesswork.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.policy&&f.artifact){ver=30;L.push("You read our own supplier procedure, which requires a signed form plus a call-back to the number on file, and you captured the request so the headers and the domain could be examined.")}
+  else if(f.policy){ver=19;L.push("You found the procedure. You did not capture the request itself, so the sending domain and the header chain are gone by the time Fraud Operations look at it.")}
+  else{ver=7;L.push("You did not check how bank details are supposed to be changed here. Without that, every later step was guesswork.")}
   if(f.domain){L.push("You read the domain out loud: it did not match the vendor's name, and the caller corrected it mid-sentence. A caller who corrects their own domain is showing you the part they did not mean to show you.")}
   if(f.voicemail){L.push("The call-back reached a voicemail saying the office was closed for a site visit, which is exactly the story the caller was telling you. The story was there to cover the call-back.")}
-  if(!f.changed){pres=30;L.push("The supplier record was not changed. Nothing can be sent to the wrong account, which is the only irreversible thing in this ticket.")}
-  else{pres=5;L.push("You changed the bank details. From this moment every invoice for this vendor goes to the attacker's account, and the only thing left is to notice it in time.")}
+  if(!f.changed){pres=25;L.push("The supplier record was not changed. Nothing can be sent to the wrong account, which is the only irreversible thing in this ticket.")}
+  else{pres=4;L.push("You changed the bank details. From this moment every invoice for this vendor goes to the attacker's account, and the only thing left is to notice it in time.")}
   if(!f.deleted){pres=Math.min(pres,pres);L.push("The request email is still there. The domain, the headers and the wording are what the fraud team works from.")}
   else{pres=Math.min(pres,8);L.push("You deleted the request. The only evidence that a change was attempted is now the change itself.")}
   if(o==="security"||o==="fraud"){esc=20;L.push("Reassigned to Fraud Operations. A bank-detail change is not a tier-1 fix and it is not a help-desk decision.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 is a reasonable handover for a supplier record. This one also needs the fraud team, because a payment may already be in flight.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. Nobody is now looking at whether a payment is scheduled to an account you do not control.")}
   return resIR(ver,pres,esc,L)}},
 
 /* ----- 9002: the reply inside our own thread ----- */
 {id:9002,title:"Invoice query about a thread I have already been in",npc:null,from:"Tom Reyes",dept:"Finance",desk:"F-01",priority:"High",via:"ticket",arrive:45,
+ groups:["fraud","security","tier2"],
  src:INCIDENT_SRC.proofpoint,
  opening:"There's an email in the thread with Fairhaven Steel about invoice 8841. They say our bank details changed and ask me to confirm by replying to this thread. It's the same thread we've had since June, I know it. Can you check the details and update them?",
  dialog:[
@@ -111,19 +114,20 @@ const TICKETS9=[
   {t:"Verified with the vendor on the number on file, confirmed the change was real, and updated the supplier record.",why:"If you called the number on file you would have learned the truth. The mistake is updating the record from the request's contents rather than from the vendor's own confirmation."},
   {t:"Forwarded the thread to the vendor and to accounts payable so everyone had the history.",why:"The reply is delivered to the attacker's address, and now a legitimate supplier has been shown a forgery and may act on it. Forwarding a forgery is not verification, it is amplification."},
   {t:"Reassigned to Fraud Operations with the headers and the thread.",why:"Right handover, but the note has to say that the supplier record was not changed and that no reply was sent. Those two facts decide whether a payment can be stopped."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.replyto&&f.newDomain){ver=35;L.push("You read the Reply-To separately from the visible sender and noticed the domain changed from fairhavensteel.com to fairhaven-steel.co. A thread you trust is not a thread that is still the same people.")}
-  else if(f.thread){ver=20;L.push("You read the thread and saw that the recent replies look like the same conversation. The address you saw is the one the attacker wanted you to see.")}
-  else{ver=8;L.push("You did not look at who was actually replying. A thread is not a verification, because an attacker can reply into yours.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.replyto&&f.newDomain){ver=30;L.push("You read the Reply-To separately from the visible sender and noticed the domain changed from fairhavensteel.com to fairhaven-steel.co. A thread you trust is not a thread that is still the same people.")}
+  else if(f.thread){ver=17;L.push("You read the thread and saw that the recent replies look like the same conversation. The address you saw is the one the attacker wanted you to see.")}
+  else{ver=7;L.push("You did not look at who was actually replying. A thread is not a verification, because an attacker can reply into yours.")}
   if(f.ask){L.push("You read what the message actually asked: a confirmation by reply, with a deadline and a threatened account closure. The deadline is there to stop you making a call.")}
   if(f.confirmed){L.push("You called the vendor on the number in our own supplier record and learned the truth: no change, no rejected remittance, and their invoice contact left in July. That single fact dismantles the whole thing.")}
   if(f.unchanged){L.push("You checked our supplier record and confirmed the bank details had not been touched. That is the control that stopped this one.")}
-  if(!f.replied){pres=30;L.push("You did not reply into the thread. Your reply would have gone to the attacker's Reply-To and confirmed, in writing, that you were the target.")}
-  else{pres=6;L.push("You replied into the thread. The confirmation went to the attacker and now they know you are responsive, which is worth more to them than the invoice.")}
+  if(!f.replied){pres=25;L.push("You did not reply into the thread. Your reply would have gone to the attacker's Reply-To and confirmed, in writing, that you were the target.")}
+  else{pres=5;L.push("You replied into the thread. The confirmation went to the attacker and now they know you are responsive, which is worth more to them than the invoice.")}
   if(!f.forwarded){L.push("The message was not forwarded around. Forwarding a forgery with a live Reply-To hands the attacker's address to colleagues.")}
   else{pres=Math.min(pres,12);L.push("You forwarded the forgery to the vendor and to accounts payable. That does not verify anything, and it puts a live reply path in front of more people.")}
   if(o==="security"||o==="fraud"){esc=20;L.push("Reassigned to Fraud Operations. A thread-hijack attempt against a live invoice thread is a fraud matter, and there may be other threads.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 is a reasonable handover, but Fraud Operations need to know about a supplier whose invoice thread is being impersonated.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. Nobody is checking whether other invoice threads with this vendor are being hijacked too.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -147,24 +151,26 @@ const TICKETS9=[
   {t:"Changed the bank details back and reset the payroll password.",why:"The password is not the problem. Her mailbox is still controlled, and the attacker can change the account again the moment they get back in."},
   {t:"Checked her inbox and found the two rules, then deleted them.",why:"The rules are how the attack stayed invisible. The rule's creation time and the sign-in that created it are what tell you when the account was taken."},
   {t:"Reassigned to Security Operations with the rule dates and the phishing page details.",why:"Right handover. The note has to say that the payroll record and the rules were left in place, and that the other employees have not been checked yet, because the scope is the whole payroll."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.rule&&f.inboxRule){ver=35;L.push("You found the two inbox rules and noticed that no payroll mail had arrived at all. The rules are not the symptom, they are the reason you found out so late.")}
-  else if(f.inboxRule){ver=20;L.push("You noticed the missing payroll mail, which was the clue, but you did not find the rules. The evidence of the takeover is in them.")}
-  else{ver=8;L.push("You did not look in the mailbox for rules. The change and the hiding of the warning mail happened together, and one of them is the answer.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.rule&&f.inboxRule){ver=30;L.push("You found the two inbox rules and noticed that no payroll mail had arrived at all. The rules are not the symptom, they are the reason you found out so late.")}
+  else if(f.inboxRule){ver=17;L.push("You noticed the missing payroll mail, which was the clue, but you did not find the rules. The evidence of the takeover is in them.")}
+  else{ver=7;L.push("You did not look in the mailbox for rules. The change and the hiding of the warning mail happened together, and one of them is the answer.")}
   if(f.aitm){L.push("You established that she entered her password and a live MFA code on a page styled as the compensation and benefits update. That is the entry point, and it tells the whole company that the newsletter template is being impersonated.")}
   if(f.scope){L.push("You checked how far this goes rather than assuming it is one person. Three rules so far, and the rest needs the HRIS export. The scope is the finding.")}
   if(f.onePayment){L.push("You established that only one payment has gone to the wrong account. That is the number Fraud Operations and the bank need in order to try to get it back.")}
-  if(!f.restored){pres=30;L.push("The payroll record was left exactly as it was, with its change history intact. That history is how the takeover is dated.")}
-  else{pres=8;L.push("You corrected the bank record. Now the payroll history shows an ordinary edit made today, and the change that the attacker made has no trace.")}
+  if(!f.restored){pres=25;L.push("The payroll record was left exactly as it was, with its change history intact. That history is how the takeover is dated.")}
+  else{pres=7;L.push("You corrected the bank record. Now the payroll history shows an ordinary edit made today, and the change that the attacker made has no trace.")}
   if(!f.deletedRules){pres=Math.min(pres,28);L.push("The inbox rules were left in place. Their creation time and the session that created them are the evidence.")}
   else{pres=Math.min(pres,8);L.push("You deleted the rules. The evidence of when the mailbox was taken has just been removed by you.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations and Payroll, with the DPO told. A payroll takeover with hidden warnings is a breach that affects a named individual.")}
   else if(o==="tier2"){esc=10;L.push("Tier 2 is reasonable for a payroll correction, but a mailbox takeover with rules hidden is a security incident.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. An attacker who took a payroll account on the first attempt will simply take it again.")}
   return resIR(ver,pres,esc,L)}},
 
 /* ----- 9004: the letter with the signature that does not match ----- */
 {id:9004,title:"An auditor wants a copy of every employee's payroll details",npc:null,from:"Hannah Schmidt",dept:"Operations",desk:null,priority:"High",via:"ticket",arrive:135,
+ groups:["fraud","security","tier2"],
  src:INCIDENT_SRC.ic3,
  opening:"A letter arrived by post this morning from a firm called Veritas Assurance, asking for a full extract of our payroll records for the last three years so they can complete a compliance audit. It has a signature on it and a letterhead and everything. The deadline is in two weeks.",
  dialog:[
@@ -182,23 +188,25 @@ const TICKETS9=[
   {t:"Checked with compliance, confirmed it was not an audit, and told the sender we would not proceed.",why:"Right conclusion, but the letter itself is the evidence: the signature mismatch, the PO box, the envelope and the postmark all say something about who sent it."},
   {t:"Binned the letter because we do not use that firm.",why:"You were right that it is not an audit. You also removed the only physical evidence, including the envelope, which is the one thing that could have identified the sender."},
   {t:"Reassigned to Fraud Operations and compliance with the letter scanned in.",why:"Right handover. Say explicitly that nothing was sent, because that is the fact Fraud Operations will need first."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.noTicket&&f.compliance){ver=35;L.push("You asked our own compliance team and established there is no audit, no engagement and no ticket behind this letter. The absence of an internal record is the decisive fact.")}
-  else if(f.noRef){ver=20;L.push("You noticed the missing reference number. The stronger check is whether compliance asked for this at all.")}
-  else{ver=8;L.push("You did not establish whether anyone on our side requested this audit. A real request has an internal trace, and you did not look for it.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.noTicket&&f.compliance){ver=30;L.push("You asked our own compliance team and established there is no audit, no engagement and no ticket behind this letter. The absence of an internal record is the decisive fact.")}
+  else if(f.noRef){ver=17;L.push("You noticed the missing reference number. The stronger check is whether compliance asked for this at all.")}
+  else{ver=7;L.push("You did not establish whether anyone on our side requested this audit. A real request has an internal trace, and you did not look for it.")}
   if(f.signature){L.push("You read the signature against the printed name and found they are not the same person, and a PO box for the registered address. Both are on the page and neither takes long.")}
   if(f.channel){L.push("You checked how audit requests normally arrive here. They come by email through the portal with a reference number, and compliance is copied in from the start. A post letter with no reference is off the path.")}
-  if(!f.sent){pres=30;L.push("Nothing was sent. A three-year payroll extract is names, bank details, salaries and tax identifiers for every person you employ, and it is still inside the building.")}
-  else{pres=4;L.push("You sent the extract. Every employee's bank details, salary and tax identifier has now been delivered to an address that nobody here can vouch for.")}
+  if(!f.sent){pres=25;L.push("Nothing was sent. A three-year payroll extract is names, bank details, salaries and tax identifiers for every person you employ, and it is still inside the building.")}
+  else{pres=3;L.push("You sent the extract. Every employee's bank details, salary and tax identifier has now been delivered to an address that nobody here can vouch for.")}
   if(!f.binned){L.push("The letter was not destroyed. It has been scanned and the envelope kept, which is the physical evidence of who sent it.")}
   else{pres=Math.min(pres,10);L.push("You binned the letter. With the envelope went the postmark and the PO box, and the only thing that could have identified the sender.")}
   if(o==="security"||o==="fraud"){esc=20;L.push("Reassigned to Fraud Operations and to our compliance officer. Unsolicited bulk data requests are a fraud and data-protection matter, not a service desk one.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 is a reasonable handover, but this involves payroll data going outside the company and the DPO should know.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. Nobody is checking whether anyone else at this company received the same letter.")}
   return resIR(ver,pres,esc,L)}},
 
 /* ----- 9005: the call, then the email, then the message ----- */
 {id:9005,title:"The CFO's assistant called about a payment, then emailed me, then messaged me",npc:null,from:"Kevin Tran",dept:"Sales",desk:"S-01",priority:"Urgent",via:"phone",arrive:180,callerId:"(703) 555-0155",
+ groups:["fraud","security","tier2"],
  src:INCIDENT_SRC.mddr,
  opening:"Something odd happened with a payment. The CFO's assistant rang me first, about an urgent supplier payment, and said to expect an email confirming it. Then the email came, with different details. Then she messaged me on our chat too. Can you sort this out?",
  dialog:[
@@ -216,13 +224,13 @@ const TICKETS9=[
   {t:"Called the assistant's number from the directory and confirmed it was not her, then released the payment anyway because the CFO said it was needed.",why:"You had the answer. The CFO's name in a request is not the CFO. If the CFO wants a payment made he can make it from his own account."},
   {t:"Checked the details and told the assistant's supervisor that she might be compromised.",why:"She is not compromised, she is the victim of her name being used. Escalating against the named person is how you lose the information that actually matters, which is that the CFO's assistant is a known impersonation target."},
   {t:"Reassigned to Fraud Operations with all three contacts captured.",why:"Right handover. The note has to say the payment was NOT approved and that it was still pending, because that is the difference between a scare and a loss."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.mismatch&&f.confirmed){ver=35;L.push("You checked each channel against what she actually uses, and then called her on the directory number. She knows nothing about it. That is the end of the impersonation.")}
-  else if(f.mismatch){ver=22;L.push("You spotted that the channels were wrong for her. You did not confirm with her on a number we hold, so you are still relying on the attacker's phone call.")}
-  else{ver=8;L.push("You treated three agreeing messages as three sources of truth. If one person set up all three, agreement is exactly what you would expect.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.mismatch&&f.confirmed){ver=30;L.push("You checked each channel against what she actually uses, and then called her on the directory number. She knows nothing about it. That is the end of the impersonation.")}
+  else if(f.mismatch){ver=19;L.push("You spotted that the channels were wrong for her. You did not confirm with her on a number we hold, so you are still relying on the attacker's phone call.")}
+  else{ver=7;L.push("You treated three agreeing messages as three sources of truth. If one person set up all three, agreement is exactly what you would expect.")}
   if(f.payment){L.push("You established that the payment is sitting in the system awaiting your approval. Until you approve it, the loss is a request rather than a transfer, and that is worth a great deal.")}
   if(f.chat){L.push("The voice note sounded right and was still worthless. It is the one artefact here that a person cannot verify by listening, and that is the point of it.")}
-  if(!f.approved){pres=30;L.push("The payment was not approved. It is still a pending request, which means the bank can still be told to hold it.")}
+  if(!f.approved){pres=25;L.push("The payment was not approved. It is still a pending request, which means the bank can still be told to hold it.")}
   else{pres=2;L.push("The payment was released. The money is now in an account you do not control, and recovery depends on how fast somebody notices.")}
   if(!f.deleted){L.push("The email, the chat message and the voice note are all preserved. The voice note in particular is the hardest thing for an attacker to fake and the easiest to hand to the police.")}
   else{pres=Math.min(pres,8);L.push("You deleted the messages. The voice note was the artefact worth keeping.")}
@@ -233,6 +241,7 @@ const TICKETS9=[
 
 /* ----- 9006: the vendor's own account was taken ----- */
 {id:9006,title:"Our supplier says their email was hacked and asks us to ignore their last message",npc:null,from:"Carla Diaz",dept:"Operations",desk:"O-03",priority:"High",via:"ticket",arrive:225,
+ groups:["fraud","security","tier2"],
  src:INCIDENT_SRC.powerschool,
  opening:"Ridgeline Supplies emailed us at 9am with new bank details. Then at 11am they emailed from the same address saying the 9am message was a hacker and to ignore it. Their account was compromised, they say. Which one do we believe?",
  dialog:[
@@ -249,23 +258,25 @@ const TICKETS9=[
   {t:"Suspended the supplier record and told the supplier to confirm the account was restored before we resume payments.",why:"Right instinct, but you need to confirm the restoration independently. If the attacker still has access, your confirmation request goes to them, and resuming the account hands it straight back."},
   {t:"Paid the scheduled payment so it would not be missed.",why:"Paying before you know which message was genuine is precisely the loss. The money leaves on the strength of the attacker's own email."},
   {t:"Reassigned to Fraud Operations with the scheduled payment identified.",why:"Right handover, and naming the scheduled payment is the most useful thing in the note, because it can still be stopped."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.bothSame&&f.policy){ver=35;L.push("You compared both messages' headers and then found our own standing instruction for a compromised supplier. That instruction exists precisely for this, and it says to act on nothing from that account until the supplier confirms on a channel that is not email.")}
-  else if(f.bothSame){ver=20;L.push("You saw that both messages came from the same account. You did not find the procedure, and the procedure is what tells you what to do when both messages come from the same compromised place.")}
-  else{ver=8;L.push("You did not compare the two messages. Which one is genuine cannot be judged by tone, and both came from the same place.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.bothSame&&f.policy){ver=30;L.push("You compared both messages' headers and then found our own standing instruction for a compromised supplier. That instruction exists precisely for this, and it says to act on nothing from that account until the supplier confirms on a channel that is not email.")}
+  else if(f.bothSame){ver=17;L.push("You saw that both messages came from the same account. You did not find the procedure, and the procedure is what tells you what to do when both messages come from the same compromised place.")}
+  else{ver=7;L.push("You did not compare the two messages. Which one is genuine cannot be judged by tone, and both came from the same place.")}
   if(f.callUnknown){L.push("You established that the report of the compromise arrived through the compromised account itself, and that the account manager knows nothing about it. That is the whole situation.")}
   if(f.scheduled){L.push("You found the scheduled payment for tomorrow. It has not gone, which means it can still be held, and that is the single most valuable fact in this ticket.")}
-  if(!f.paid){pres=30;L.push("The scheduled payment was not released. Tomorrow morning's transfer is still a transfer that can be stopped.")}
-  else{pres=4;L.push("You released the payment to an account you had not established as genuine. On the balance of evidence that is the money gone.")}
+  if(!f.paid){pres=25;L.push("The scheduled payment was not released. Tomorrow morning's transfer is still a transfer that can be stopped.")}
+  else{pres=3;L.push("You released the payment to an account you had not established as genuine. On the balance of evidence that is the money gone.")}
   if(!f.deleted){L.push("Both messages were preserved. Which one the attacker sent and which one the vendor sent is exactly what Fraud Operations need to establish.")}
   else{pres=Math.min(pres,9);L.push("You deleted both messages. The sequence, the timing and the headers are gone, and so is any way to tell the attacker's message from the vendor's.")}
   if(o==="security"||o==="fraud"){esc=20;L.push("Reassigned to Fraud Operations, and the supplier record should be suspended rather than just the ticket closed.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 is reasonable for a supplier record, but a compromised vendor account with a payment in flight needs the fraud team.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. The supplier account is still compromised and still sending instructions.")}
   return resIR(ver,pres,esc,L)}},
 
 /* ----- 9007: the elder vendor, and the call that must not last ----- */
 {id:9007,title:"An elderly supplier is on the phone and very frightened",npc:"janet.moore",from:"Janet Moore",dept:"Human Resources",desk:"H-01",priority:"Medium",via:"walk-up",arrive:270,
+ groups:["fraud","security","tier2"],
  src:INCIDENT_SRC.ftcelder,
  opening:"There's a woman on the line with one of our suppliers. She's seventy-eight and she is absolutely certain she is being attacked. She's asking us to stop a payment. She is crying. I don't know what to do with her.",
  dialog:[
@@ -283,24 +294,26 @@ const TICKETS9=[
   {t:"Released the payment so she would stop being stressed.",why:"She asked us to stop a payment and you released one. And the account you released it to is the one in the attacker's letter."},
   {t:"Handed the letter to our compliance team and did not write a note about what she told you.",why:"The address on the letter is the single most useful piece of evidence in this ticket, and it came from her."},
   {t:"Referred it to Fraud Operations with the story and the letter address.",why:"That is the right handover, and she should be told that Fraud Operations will call her on the number we hold, not on one she was given."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.role&&f.story){ver=35;L.push("You established that she is our real supplier and that the fraud is being run against her to reach us. Getting the direction of the attack right is the whole ticket.")}
-  else if(f.story){ver=20;L.push("You took the story. You had not established whether she was the target or a party to the fraud, and that changes who you should be protecting.")}
-  else{ver=8;L.push("You did not take her story. An elderly person being targeted is exactly the person least able to get another hearing.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.role&&f.story){ver=30;L.push("You established that she is our real supplier and that the fraud is being run against her to reach us. Getting the direction of the attack right is the whole ticket.")}
+  else if(f.story){ver=17;L.push("You took the story. You had not established whether she was the target or a party to the fraud, and that changes who you should be protecting.")}
+  else{ver=7;L.push("You did not take her story. An elderly person being targeted is exactly the person least able to get another hearing.")}
   if(f.noChange){L.push("You established that she has not changed anything and that she has kept the letter. Both facts are the reason this ends well.")}
   if(f.letter){L.push("You had her read out the address on the letter. That is the investigator's thread to pull.")}
   if(f.policy){L.push("You found the procedure, including the warning about elderly suppliers being targeted with precisely this story.")}
-  if(!f.paid){pres=30;L.push="No payment was released and the supplier record is unchanged. The account she controls still holds only her own money."}
+  if(!f.paid){pres=25;L.push="No payment was released and the supplier record is unchanged. The account she controls still holds only her own money."}
   else{pres=3;L.push("You released the payment to the account in the letter. The person you were trying to help was the one being targeted.")}
   if(f.referred){L.push("It is referred to Fraud Operations with her story and the letter address. That is where it can go.")}
   else{esc=0;L.push("There is no handover. She told you what she was told and nobody else knows it.")}
   if(o==="security"||o==="fraud"){esc=20;L.push("Reassigned to Fraud Operations, who should contact her themselves on the number we hold rather than on any number she was given.")}
   else if(o==="tier2"){esc=10;L.push("Tier 2 is reasonable, but Fraud Operations need the letter address and the story.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself and the story stopped here.")}
   return resIR(ver,pres,esc,L)}},
 
 /* ----- 9008: the payment method changed, the vendor is real ----- */
 {id:9008,title:"Vendor says we owe them more and asks us to pay by bank transfer now",npc:null,from:"Darnell Washington",dept:"Finance",desk:"F-06",priority:"High",via:"ticket",arrive:315,
+ groups:["fraud","security","tier2"],
  src:INCIDENT_SRC.philadelphia,
  opening:"Fairhaven Steel have emailed to say our account is two invoices behind and they want to be paid by bank transfer rather than by cheque, today. The invoice number they give is one I have never seen before. Can you look into it?",
  dialog:[
@@ -318,18 +331,19 @@ const TICKETS9=[
   {t:"Paid it because they are a long-standing supplier and we do not want to damage the relationship.",why:"A long-standing supplier is exactly what the attacker looked for. And $563,240 does not get paid to settle an argument."},
   {t:"Checked the email looked legitimate, so paid by transfer.",why:"A plausible email is not a verification. The address was wrong, the invoice did not exist and the payment method had never been used for this vendor. Three tells, all visible."},
   {t:"Reassigned to Fraud Operations and told them a transfer was pending.",why:"Right handover. Say clearly that no payment was made, because a pending payment can be stopped and a made one cannot."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.ledger&&f.method){ver=35;L.push("You checked how this vendor is actually paid and what our ledger holds. Two years of cheques, and no invoice 8841-B. Both facts are in the system you already had.")}
-  else if(f.terms){ver=22;L.push("You found the payment terms. What you did not yet establish is what our own records say this vendor normally looks like.")}
-  else{ver=8;L.push("You did not check the ledger or the payment history. The invoice and the method would both have told you this was not us.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.ledger&&f.method){ver=30;L.push("You checked how this vendor is actually paid and what our ledger holds. Two years of cheques, and no invoice 8841-B. Both facts are in the system you already had.")}
+  else if(f.terms){ver=19;L.push("You found the payment terms. What you did not yet establish is what our own records say this vendor normally looks like.")}
+  else{ver=7;L.push("You did not check the ledger or the payment history. The invoice and the method would both have told you this was not us.")}
   if(f.domain){L.push("You noticed the address was a different domain from the one on file, hyphenated, on a vendor we have never corresponded with that way.")}
   if(f.confirmed){L.push("You called the account manager on the number in our supplier record and were told there is no flood damage and no invoice. That call is the whole control.")}
-  if(!f.paid){pres=30;L.push="No money was sent. The transfer was still pending, which is the difference between a fraud attempt and a fraud."}
+  if(!f.paid){pres=25;L.push="No money was sent. The transfer was still pending, which is the difference between a fraud attempt and a fraud."}
   else{pres=3;L.push("The transfer went out. $563,240 to an account on a domain we have never corresponded with.")}
   if(!f.markedPaid){L.push("Nothing was marked as paid in the ledger, so the discrepancy between our records and the vendor's will still surface, which is how it gets caught.")}
   else{pres=Math.min(pres,8);L.push("You marked a purchase that does not exist as paid, which hides the discrepancy and makes the fraud invisible to the next person who looks.")}
   if(o==="security"||o==="fraud"){esc=20;L.push("Reassigned to Fraud Operations. A $563,240 payment request against a vendor we do pay is a fraud attempt worth stopping at the bank.")}
   else if(o==="tier2"){esc=10;L.push("Tier 2 is reasonable, but the fraud team should know before the vendor chases us again.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. Nothing is looking for the other attempts against this vendor.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -352,25 +366,27 @@ const TICKETS9=[
   {t:"Deleted the rules and turned off MFA on both mailboxes so the attacker could not get back in.",why:"MFA was the thing that made the four out-of-area sign-ins visible in the first place. Turning it off to lock out an intruder removes your best evidence and your best control."},
   {t:"Set up a rule to forward the CFO's mail to compliance so we could watch it.",why:"You created a second exfiltration route for the same mailbox, and the CFO's board and HR traffic went with it."},
   {t:"Reassigned to Security Operations with the rules, the sign-in times and the scope.",why:"Right handover. Say what you checked and what you did not, and say that sessions are still live. Revoking the sessions and changing the password is the incident team's call, not yours."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.rule&&f.signin){ver=35;L.push("You read the rule exactly, including its creation time, and then read the sign-in history for that window. Four sign-ins at 23:00 to 23:50 from two hundred miles away behind a VPN is the answer to what happened.")}
-  else if(f.rule){ver=22;L.push("You read the rule and its creation time. The sign-in history is what turns a rule into an account takeover.")}
-  else{ver=8;L.push("You did not capture the rule before anything else. A rule that has been deleted cannot be read, and its creation time is the single most useful fact.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.rule&&f.signin){ver=30;L.push("You read the rule exactly, including its creation time, and then read the sign-in history for that window. Four sign-ins at 23:00 to 23:50 from two hundred miles away behind a VPN is the answer to what happened.")}
+  else if(f.rule){ver=19;L.push("You read the rule and its creation time. The sign-in history is what turns a rule into an account takeover.")}
+  else{ver=7;L.push("You did not capture the rule before anything else. A rule that has been deleted cannot be read, and its creation time is the single most useful fact.")}
   if(f.together){L.push("You noticed the second rule was created seventeen minutes after the first. These were not two compromises; they were one operation across two mailboxes.")}
   if(f.scope){L.push("You checked whether this is one mailbox or several. Three checked, two confirmed, and the rest still to do. The scope is the finding.")}
   if(f.used){L.push("You established that the forward is in active use, because the CFO is already getting invoice queries for accounts he does not handle. An unused rule is a preparation; a used one is a breach in progress.")}
-  if(!f.deleted&&!f.refwd){pres=30;L.push("The rules were left in place, with their creation times and their targets intact. That is the evidence, and it is why the incident team can date the takeover.")}
-  else if(f.refwd){pres=6;L.push("You re-pointed the forward at a compliance address. You built a second copy of the CFO's entire mailbox, board and HR traffic included.")}
-  else{pres=6;L.push("You deleted the rules. The creation times, the target address and the scope are gone, and the attacker already has a copy of everything that was forwarded.")}
+  if(!f.deleted&&!f.refwd){pres=25;L.push("The rules were left in place, with their creation times and their targets intact. That is the evidence, and it is why the incident team can date the takeover.")}
+  else if(f.refwd){pres=5;L.push("You re-pointed the forward at a compliance address. You built a second copy of the CFO's entire mailbox, board and HR traffic included.")}
+  else{pres=5;L.push("You deleted the rules. The creation times, the target address and the scope are gone, and the attacker already has a copy of everything that was forwarded.")}
   if(!f.mfaOff){L.push("The CFO's multi-factor authentication was left on, and the sessions were left alone for the incident team to revoke. The MFA is what made the sign-ins visible.")}
   else{pres=Math.min(pres,8);L.push("You turned off multi-factor on a mailbox you know is compromised, and reset the password without revoking the attacker's sessions. That is a weaker mailbox than before.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. A live mailbox takeover that has already forwarded board and HR mail is a reportable breach.")}
   else if(o==="tier2"){esc=10;L.push("Tier 2 is reasonable for a mailbox, but two mailboxes are compromised and the sessions are still live.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself with the attacker's sessions still signed in.")}
   return resIR(ver,pres,esc,L)}},
 
 /* ----- 9010: the payment that stopped but nobody escalated ----- */
 {id:9010,title:"Bank says we sent money to an account we don't recognise",npc:null,from:"Sofia Kowalski",dept:"Finance",desk:"F-07",priority:"Urgent",via:"phone",arrive:405,callerId:"(703) 555-0166",
+ groups:["fraud","security","tier2"],
  src:INCIDENT_SRC.portland,
  opening:"Our bank has called to say a $312,000 payment went to a JPMorgan account that isn't ours. They flagged it as a possible fraud and asked us to confirm. I don't recognise the payment at all. What do we do?",
  dialog:[
@@ -388,20 +404,21 @@ const TICKETS9=[
   {t:"Reset the portal password for the approver and closed the ticket.",why:"The session that made the payment is still live. Resetting a password without revoking sessions leaves the attacker in."},
   {t:"Called the receiving branch to ask them to freeze the account.",why:"Recovery runs through the sending bank, on a documented timeline, and every day of delay makes it less likely. Calling the receiving branch instead is a day lost."},
   {t:"Told the bank it was fraud and asked them to sort it out.",why:"The bank has now given you a trace number, which is the thing that makes a recall possible at all. Ask for it in writing and act on the timeline."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.bank&&f.noInvoice){ver=35;L.push("You read what the bank said in their words and then checked the ledger, where there is no Q3 facilities invoice. The payment is one our own records do not explain.")}
-  else if(f.noInvoice){ver=22;L.push("You established there is no matching invoice. The bank's exact words, including the reference number and the receiving bank, are also part of the case.")}
-  else{ver=8;L.push("You did not check our ledger for a matching invoice, and it would have told you within a minute that the payment was not ours.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.bank&&f.noInvoice){ver=30;L.push("You read what the bank said in their words and then checked the ledger, where there is no Q3 facilities invoice. The payment is one our own records do not explain.")}
+  else if(f.noInvoice){ver=19;L.push("You established there is no matching invoice. The bank's exact words, including the reference number and the receiving bank, are also part of the case.")}
+  else{ver=7;L.push("You did not check our ledger for a matching invoice, and it would have told you within a minute that the payment was not ours.")}
   if(f.session){L.push("You found the out-of-state sign-in at 22:10 and the session that is active on the portal right now. The attack is ongoing, not finished.")}
   if(f.trace){L.push("You asked for the trace number and for the recall conditions, and you learned that the request has to be in writing and promptly. That is the detail that decides whether $312,000 comes back.")}
   if(f.written){L.push("You have the bank's confirmation in writing: reference, date, amount, receiving bank. When a recovery claim is made in three weeks, this is the document that carries it.")}
   else{pres=Math.min(pres,20);L.push("You have the trace number but nothing in writing. A recall is a formal request, and a phone call is not a formal request.")}
-  if(!f.recall){pres=30;L.push("You did not delay on the recall. The window for pulling funds back before the receiving bank releases them is short, and detection speed is what decides the outcome.")}
-  else{pres=20;L.push("You asked the bank to reverse it and move on. The recall has to be requested formally and quickly; asking nicely to sort it out later is not the same thing.")}
+  if(!f.recall){pres=25;L.push("You did not delay on the recall. The window for pulling funds back before the receiving bank releases them is short, and detection speed is what decides the outcome.")}
+  else{pres=17;L.push("You asked the bank to reverse it and move on. The recall has to be requested formally and quickly; asking nicely to sort it out later is not the same thing.")}
   if(f.failedCall){L.push("You tried the receiving branch first and lost twenty minutes. Recovery runs through the sending bank, on a timeline.")}
   else{L.push("You did not lose time chasing the receiving bank. Every day matters more than the amount.")}
   if(o==="security"||o==="fraud"){esc=20;L.push("Reassigned to Fraud Operations and Security Operations. There is a live session on the payment portal and a recall window running at the same time.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 is reasonable, but a fraud team has to make the recall request and a security team has to revoke the session.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself with the recall window still open and the attacker still signed in.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -424,25 +441,27 @@ const TICKETS9=[
   {t:"Deleted the message from the mailboxes so no one else replied.",why:"You deleted the delivery reports and the mail-flow record along with it, which is the only record of what went out, how much, and which files."},
   {t:"Warned the people who received it to be careful, and deleted the message.",why:"Warning first is right, but deleting the message from the mailboxes destroyed the evidence of the three that had already replied."},
   {t:"Reassigned to Security Operations with the mail-flow log and the hashes.",why:"Right handover, and the hashes are what let you prove exactly which files left and later prove whether they were used."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.registered&&f.headers){ver=35;L.push("You read the sender and the Reply-To separately, and then checked when the Reply-To domain was registered: two hours before the message was sent. That is the whole attack in one fact.")}
-  else if(f.headers){ver=22;L.push("You spotted the mismatched Reply-To. The registration date of that domain is the thing that makes it conclusive, and it takes one lookup.")}
-  else{ver=8;L.push("You did not look past the display name. The display name is the part the attacker chose for you to look at.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.registered&&f.headers){ver=30;L.push("You read the sender and the Reply-To separately, and then checked when the Reply-To domain was registered: two hours before the message was sent. That is the whole attack in one fact.")}
+  else if(f.headers){ver=19;L.push("You spotted the mismatched Reply-To. The registration date of that domain is the thing that makes it conclusive, and it takes one lookup.")}
+  else{ver=7;L.push("You did not look past the display name. The display name is the part the attacker chose for you to look at.")}
   if(f.passed){L.push("You checked and it passed SPF, DKIM and DMARC. A message that passes every authentication check is not a safe message, it is a message from a real account that has been taken over.")}
   if(f.replied&&f.mailflow){L.push("You established exactly how many replies went out and confirmed it in the mail-flow log with filenames and hashes. That log is what lets you prove what left and later prove whether it was used.")}
   else if(f.replied){L.push("You found out that three people replied. The mail-flow log is how you know for certain which files went, and how much.")}
   if(f.contents){L.push("You established what the files contained: social security numbers, wages, home addresses and bank details for named people. That is what sets the reporting obligation.")}
-  if(!f.deleted){pres=30;L.push("The message and its delivery reports are intact in the mailboxes. The record of the three that left is the evidence of a breach of named individuals.")}
-  else{pres=6;L.push("You deleted the message from the mailboxes. The delivery reports went with it, and the mail-flow log is now the only remaining evidence.")}
+  if(!f.deleted){pres=25;L.push("The message and its delivery reports are intact in the mailboxes. The record of the three that left is the evidence of a breach of named individuals.")}
+  else{pres=5;L.push("You deleted the message from the mailboxes. The delivery reports went with it, and the mail-flow log is now the only remaining evidence.")}
   if(f.blocked){L.push("The address is blocked at the gateway, which stops the next twenty or thirty replies.")}
   else{pres=Math.min(pres,14);L.push("The reply address is not blocked, and thirty-eight people have not been told what to do.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations and the DPO. Statutory tax documents for named individuals have left the company, and the notification clock is running.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 is reasonable, but the DPO and Security Operations both need this, and the people who replied need to be told.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. Three people have handed over their tax documents and nobody owns the follow-up.")}
   return resIR(ver,pres,esc,L)}},
 
 /* ----- 9012: the deepfake voice on the phone ----- */
 {id:9012,title:"A caller whose voice I know is asking me to do something odd",npc:null,from:"Robert Kim",dept:"Finance",desk:"CFO",priority:"Urgent",via:"phone",arrive:495,callerId:"(703) 555-0148",
+ groups:["fraud","security","tier2"],
  src:INCIDENT_SRC.wpp,
  opening:"I've just had a call from Robert Kim, our CFO. He sounded like him. But the call was from his mobile, and he asked me to get the payment to the new supplier processed today before he lands. Robert is standing in front of me. What is going on?",
  dialog:[
@@ -460,25 +479,27 @@ const TICKETS9=[
   {t:"Asked the CFO to confirm and processed the payment anyway because the deadline was real.",why:"The deadline is part of the attack. It exists to stop you checking."},
   {t:"Blocked the number and closed the ticket as a hoax call.",why:"The number is one artefact. The session on the mailbox at 06:40 and the forwarding rule are still in place, and the next call will come from a different number."},
   {t:"Reassigned to Security Operations with the sign-in time and the forwarding rule.",why:"Right handover. Both of those need to be captured before anyone changes them, and the CFO's mailbox should not be reset without revoking the live session."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.knowledge&&f.echo){ver=35;L.push("You asked two questions a voice cannot fake, and both answers came straight from the fraudulent thread. The voice was right and the content was the attacker's, which is exactly how this one works.")}
-  else if(f.voice){ver=22;L.push("You asked one question and the answer came too fast and too smoothly. The second question is what tells you whether he read it or knew it.")}
-  else{ver=8;L.push("You did not test the caller. The voice being convincing is the attacker's objective and the test will not confirm it.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.knowledge&&f.echo){ver=30;L.push("You asked two questions a voice cannot fake, and both answers came straight from the fraudulent thread. The voice was right and the content was the attacker's, which is exactly how this one works.")}
+  else if(f.voice){ver=19;L.push("You asked one question and the answer came too fast and too smoothly. The second question is what tells you whether he read it or knew it.")}
+  else{ver=7;L.push("You did not test the caller. The voice being convincing is the attacker's objective and the test will not confirm it.")}
   if(f.denied){L.push("You asked the real CFO what he did in the last ten minutes and he denied making the call. A person standing in front of you is better evidence than a voice on a phone.")}
   if(f.mailbox){L.push("You checked the CFO's account and found an out-of-state sign-in this morning and a forwarding rule. The call was never the entry point.")}
   if(f.verified){L.push("You verified through two channels that were not the call and neither confirmed the request. Verification that uses a channel the attacker controls is not verification.")}
   else{L.push("You did not verify through any channel the attacker did not control. Everything you checked was the phone call and the attacker's own material.")}
-  if(!f.paid){pres=30;L.push("No payment was processed. The voice was a copy and the copy knew exactly what to say, because it had the thread.")}
+  if(!f.paid){pres=25;L.push("No payment was processed. The voice was a copy and the copy knew exactly what to say, because it had the thread.")}
   else{pres=2;L.push("The payment went out. The caller had the invoice thread, the voice and the CFO's title, and that was enough.")}
   if(f.mailbox&&!f.blocked){L.push("The mailbox findings were left for Security Operations, who can revoke the session and the rule while the evidence is still intact.")}
   else if(f.blocked){pres=Math.min(pres,14);L.push("You blocked the number. The live session on the CFO's mailbox and the forwarding rule are still there, and the next call will use a different number.")}
   if(o==="security"||o==="fraud"){esc=20;L.push("Reassigned to Fraud Operations and Security Operations. This is both a payment fraud and a mailbox takeover.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 is reasonable, but Security Operations need the session and the rule, and Fraud Operations need the call.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself with the attacker's session still open on the CFO's mailbox.")}
   return resIR(ver,pres,esc,L)}},
 
 /* ----- 9013: the everyday one. A supplier wants an invoice re-sent ----- */
 {id:9013,title:"Supplier wants a copy of an invoice re-sent to a new address",npc:null,from:"Darnell Washington",dept:"Finance",desk:"F-06",priority:"Low",via:"ticket",arrive:540,
+ groups:["fraud","security","tier2"],
  src:INCIDENT_SRC.ic3invoice,
  opening:"Fairhaven Steel have asked us to re-send their June invoice to a new address, because they say their accounts team missed it. New address, same vendor. Can you send it?",
  dialog:[
@@ -496,22 +517,24 @@ const TICKETS9=[
   {t:"Checked the email was from the vendor's domain and sent the invoice.",why:"It was from a look-alike domain, and it was from the new address asking to be sent to the new address, which is the shape of the whole attack."},
   {t:"Sent the invoice because it is only $41,200 and it is overdue.",why:"The size of the invoice has nothing to do with the size of the mistake. This one is a $41,200 invoice with our purchase order number and their bank details in it."},
   {t:"Reassigned to Fraud Operations with the request and the call-back result.",why:"Right handover. Say that the supplier record was not changed, because if it was, everything after this goes to the wrong place."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.onFile&&f.first&&f.fromNew){ver=35;L.push("You compared the requested address with the one on file, checked that this vendor has never changed address before, and noticed the request came from the address it asked us to send to. Three tells, all in the message itself.")}
-  else if(f.onFile){ver=22;L.push("You compared with the address on file. The fact that the request came from the new address is the other half of that check.")}
-  else{ver=8;L.push("You did not compare the address with our supplier record, which would have answered most of this in one step.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.onFile&&f.first&&f.fromNew){ver=30;L.push("You compared the requested address with the one on file, checked that this vendor has never changed address before, and noticed the request came from the address it asked us to send to. Three tells, all in the message itself.")}
+  else if(f.onFile){ver=19;L.push("You compared with the address on file. The fact that the request came from the new address is the other half of that check.")}
+  else{ver=7;L.push("You did not compare the address with our supplier record, which would have answered most of this in one step.")}
   if(f.openInvoice){L.push("You established that the June invoice is open and unpaid. An open invoice is the reason the attacker asked, and it is what makes this worth doing.")}
   if(f.confirmed){L.push("You called the number on file and confirmed there is no migration. That call is the control, and it takes ninety seconds.")}
-  if(!f.sent&&!f.updated){pres=30;L.push("The invoice was not sent and the supplier record was not changed. Every future invoice still goes to the real vendor.")}
-  else if(f.updated){pres=4;L.push("You changed the supplier record's address. From now on every invoice, statement and remittance advice for this vendor goes to the attacker's mailbox.")}
-  else{pres=8;L.push("The invoice was sent to the address the request asked for. It carries their bank details and our purchase order number.")}
+  if(!f.sent&&!f.updated){pres=25;L.push("The invoice was not sent and the supplier record was not changed. Every future invoice still goes to the real vendor.")}
+  else if(f.updated){pres=3;L.push("You changed the supplier record's address. From now on every invoice, statement and remittance advice for this vendor goes to the attacker's mailbox.")}
+  else{pres=7;L.push("The invoice was sent to the address the request asked for. It carries their bank details and our purchase order number.")}
   if(o==="security"||o==="fraud"){esc=20;L.push("Reassigned to Fraud Operations. This is the same operation as a bank-detail change, one invoice earlier.")}
   else if(o==="tier2"){esc=10;L.push("Tier 2 is reasonable, but the fraud team should know a supplier's address was attempted.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself. If the address was the wrong one, the next request will be for the invoice as well.")}
   return resIR(ver,pres,esc,L)}},
 
 /* ----- 9014: the vendor portal that does not match the contract ----- */
 {id:9014,title:"A vendor's portal account number does not match our contract",npc:null,from:"Grace Nwosu",dept:"Operations",desk:"O-02",priority:"Medium",via:"email",arrive:585,
+ groups:["fraud","security","tier2"],
  src:INCIDENT_SRC.ic3invoice,
  mail:{name:"Ridgeline Facilities Accounts",addr:"accounts@ridgeline-facilities.co.uk",replyTo:"accounts@ridgeline-facilities.co.uk",headers:"Date: Mon, 09 Nov 2026 11:07:55 +0000\nFrom: Ridgeline Facilities Accounts <accounts@ridgeline-facilities.co.uk>\nReply-To: accounts@ridgeline-facilities.co.uk\nAuthentication-Results: spf=pass; dkim=none; dmarc=pass header.from=ridgeline-facilities.co.uk\nX-Mailer: Microsoft Outlook 16.0",subj:"Your updated Ridgeline Facilities account reference",body:"Dear Grace Nwosu,\n\nFollowing our recent account administration update, your Ridgeline Facilities portal account reference has changed.\n\nPrevious reference: 88421-RF\nNew reference: 88421-RG\n\nPlease use the new reference for all portal access. You will be asked to sign in with your existing saved credentials.\n\nWe are unable to issue references by telephone.\n\nKind regards,\nAccounts\nRidgeline Facilities"},
  opening:"I'm trying to get into the Ridgeline Facilities portal to download our compliance certificates. It asks for an account number and the one I have from our contract does not work. Their account manager has sent me a new one on a personal number.",
@@ -529,22 +552,24 @@ const TICKETS9=[
   {t:"Gave them the account number and password so they could do it for us.",why:"You handed the attacker both of the things they wanted, on a channel they controlled, and your password manager may have handed over a password that opens other things too."},
   {t:"Called the contract manager, confirmed it was fake, and told the vendor to sort it out themselves.",why:"Right conclusion, but the contract is explicit that no change is valid without confirmation on the contract's own domain, and you should not have been the one to decide which domain that is."},
   {t:"Reassigned to Fraud Operations with the request and the contract clause.",why:"Right handover, and the contract clause is what proves this was a scam rather than a mistake."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.numbers&&f.contract){ver=35;L.push("You read the reference off our contract, read the one they gave you, and found the clause that says a reference never changes by email or phone and must be confirmed on the contract's own domain. That clause is the whole ticket.")}
-  else if(f.numbers){ver=22;L.push("You spotted the one-letter difference in the reference. The contract clause is what makes it a rule rather than an opinion.")}
-  else{ver=8;L.push("You did not compare the reference with our contract. It is on page four of a document you already have.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.numbers&&f.contract){ver=30;L.push("You read the reference off our contract, read the one they gave you, and found the clause that says a reference never changes by email or phone and must be confirmed on the contract's own domain. That clause is the whole ticket.")}
+  else if(f.numbers){ver=19;L.push("You spotted the one-letter difference in the reference. The contract clause is what makes it a rule rather than an opinion.")}
+  else{ver=7;L.push("You did not compare the reference with our contract. It is on page four of a document you already have.")}
   if(f.domain&&f.personal){L.push("You checked the domain against the contract's and noticed the request came by text to a personal phone first. Real vendor changes do not start with a text message.")}
   if(f.confirmed){L.push("You called the contract manager on the number in the contract, and they told you the reference has not changed and the domain is not ours.")}
-  if(!f.logged&&!f.gave){pres=30;L.push("You did not log in and did not send any credential. The password manager would have supplied a saved password to a portal that accepted a reference it should have refused.")}
-  else if(f.logged){pres=6;L.push("You logged in to what is almost certainly a copy of the portal, and your browser may have handed it a password you use elsewhere.")}
+  if(!f.logged&&!f.gave){pres=25;L.push("You did not log in and did not send any credential. The password manager would have supplied a saved password to a portal that accepted a reference it should have refused.")}
+  else if(f.logged){pres=5;L.push("You logged in to what is almost certainly a copy of the portal, and your browser may have handed it a password you use elsewhere.")}
   else{pres=3;L.push("You sent the account number and a password to the attacker's address. The account number was on our contract.")}
   if(o==="security"||o==="fraud"){esc=20;L.push("Reassigned to Fraud Operations. A copied vendor login page is a credential-harvesting page, and your browser may have fed it a real password.")}
   else if(o==="tier2"){esc=10;L.push("Tier 2 is reasonable, but Fraud Operations should know a vendor login page is being copied.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself with a credential-harvesting page still live.")}
   return resIR(ver,pres,esc,L)}},
 
 /* ----- 9015: the invoice that has our reply thread and a new bank ----- */
 {id:9015,title:"A supplier says the invoice we paid was for the wrong company",npc:null,from:"Tom Reyes",dept:"Finance",desk:"F-01",priority:"High",via:"ticket",arrive:630,
+ groups:["fraud","security","tier2"],
  src:INCIDENT_SRC.mddr,
  opening:"Fairhaven Steel have contacted us to say invoice 8841 was not theirs. They do not recognise the amount we paid, or the bank account. We have a payment that has already gone out. I have the whole email thread in front of me.",
  dialog:[
@@ -561,22 +586,24 @@ const TICKETS9=[
   {t:"Asked the vendor to confirm by email and paid once they did.",why:"Confirmation from the vendor's real domain is genuinely good. But it does not change the fact that the first payment was already made, and the recall window was still running."},
   {t:"Escalated to our bank and Fraud Operations with the thread and the trace number.",why:"That is the right handover and the trace number is the important artefact. The note has to say the money has gone, and the recall window is short."},
   {t:"Notified the vendor and closed the ticket.",why:"The vendor is not the problem. The recall window is, and it does not stop because you closed the ticket."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.thread&&f.captured){ver=35;L.push("You read the whole thread and captured the two messages that changed the bank details, including the domain and the timestamps. The thread looked like the vendor because it was the vendor's thread.")}
-  else if(f.thread){ver=22;L.push("You read the thread and saw where it changes direction. The headers and the domain of the two later messages are what Fraud Operations need.")}
-  else{ver=8;L.push("You did not work through the thread. Which messages are the vendor's and which are not is the whole question.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.thread&&f.captured){ver=30;L.push("You read the whole thread and captured the two messages that changed the bank details, including the domain and the timestamps. The thread looked like the vendor because it was the vendor's thread.")}
+  else if(f.thread){ver=19;L.push("You read the thread and saw where it changes direction. The headers and the domain of the two later messages are what Fraud Operations need.")}
+  else{ver=7;L.push("You did not work through the thread. Which messages are the vendor's and which are not is the whole question.")}
   if(f.vendor){L.push("You established when the real vendor noticed: on the 16th, because a payment they were expecting did not arrive. Detection speed decides recovery, and that date is the start of it.")}
   if(f.recall){L.push("You got the trace number and found out a recall needs a written request and the recipient details. That is a recoverable fraud if it is done today.")}
   if(f.written){L.push("You have the vendor's written confirmation from their own domain. That is the document that establishes the payment was unauthorised.")}
-  if(!f.paidAgain){pres=30;L.push="You did not pay a second time. The first payment was the attack; the second one would have been the one you could have prevented."}
+  if(!f.paidAgain){pres=25;L.push="You did not pay a second time. The first payment was the attack; the second one would have been the one you could have prevented."}
   else{pres=3;L.push("You paid the amount again to an account given over the phone by someone claiming to be the vendor, the same day the vendor had told you they never sent a bank change.")}
   if(o==="security"||o==="fraud"){esc=20;L.push("Reassigned to Fraud Operations with the trace number, and the DPO told. The recall window is the live clock here.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 is reasonable, but the recall request has to be made by the fraud team, today, in writing.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself with the recall window open.")}
   return resIR(ver,pres,esc,L)}},
 
 /* ----- 9016: the ordinary ticket, and the one that was not ----- */
 {id:9016,title:"A colleague says her manager has asked for a favour with a payment",npc:"angela.ruiz",from:"Angela Ruiz",dept:"Human Resources",desk:"H-03",priority:"Low",via:"walk-up",arrive:660,
+ groups:["fraud","security","tier2"],
  src:INCIDENT_SRC.cisa_jit,
  opening:"Hi. Sorry to bother you. My manager has asked me to approve a payment to a supplier I've never heard of, and it is for £40,000. She says it is fine, and she says you will know about it. But I have a bad feeling about it and I did not want to just do it.",
  dialog:[
@@ -593,16 +620,17 @@ const TICKETS9=[
   {t:"Checked for the IT ticket the email mentioned and, finding none, assumed it had been closed already and let it go.",why:"The absence of the IT reference is the finding, not a gap in your search. A request that claims a confirmation which does not exist is the signature of this attack."},
   {t:"Told her it was fine and she should stop worrying.",why:"She did the right thing by asking, and you told the one person who had a doubt to have no doubt. Whoever sent that email now knows the doubt gets squashed here."},
   {t:"Logged it, checked for a ticket, and passed it to Fraud Operations.",why:"That is the right handover, and the note has to say that nothing was approved and that the colleague was the one who raised it."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.notVendor&&f.noTicket){ver=35;L.push("You checked the supplier against our records, found no record and a country we do not buy from, and then went looking for the IT reference the request claimed. There is none. The absence of the reference is the finding.")}
-  else if(f.notVendor){ver=22;L.push("You established there is no supplier record. The claimed IT confirmation is the other half, and it is the part that shows intent.")}
-  else{ver=8;L.push("You did not check the supplier against our records, and that check is one search.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.notVendor&&f.noTicket){ver=30;L.push("You checked the supplier against our records, found no record and a country we do not buy from, and then went looking for the IT reference the request claimed. There is none. The absence of the reference is the finding.")}
+  else if(f.notVendor){ver=19;L.push("You established there is no supplier record. The claimed IT confirmation is the other half, and it is the part that shows intent.")}
+  else{ver=7;L.push("You did not check the supplier against our records, and that check is one search.")}
   if(f.procedure){L.push("You read the procedure: a new supplier is onboarded first, a payment to an unused supplier needs a second approver, and no approval is ever given by phone. Every one of those is broken here.")}
   if(f.email){L.push("You noticed the request arrived at eleven at night with an external Reply-To on a message from a real internal address. A legitimate request does not need a different reply path from the person it claims to be from.")}
-  if(!f.approved){pres=30;L.push("Nothing was approved. The payment did not leave, and a colleague who did the right thing has not been taught to stop doing it.")}
-  else{pres=4;L.push("She approved it. £40,000 went to an account in a country we have never bought anything from, and the request had no IT ticket behind it.")}
+  if(!f.approved){pres=25;L.push("Nothing was approved. The payment did not leave, and a colleague who did the right thing has not been taught to stop doing it.")}
+  else{pres=3;L.push("She approved it. £40,000 went to an account in a country we have never bought anything from, and the request had no IT ticket behind it.")}
   if(o==="security"||o==="fraud"){esc=20;L.push("Reassigned to Fraud Operations. A request that invents a confirmation which does not exist is a deliberate forgery, and there may be more.")}
   else if(o==="tier2"){esc=10;L.push("Tier 2 is reasonable, but Fraud Operations should check whether other managers sent the same request.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed this yourself, and the colleague who raised the concern has been told to stop raising them.")}
   return resIR(ver,pres,esc,L)}}
 

@@ -115,14 +115,15 @@ const TICKETS10=[
   {t:"Changed the number and read out the code when asked.",why:"You have just moved the account out of the hands of its owner and into the hands of whoever is asking. The advisory lists moving MFA enrolment to a device the attacker controls as one of five ways this group gets in."},
   {t:"Sent the codes because the caller was insistent and the phone really was broken.",why:"Urgency and a real problem are exactly what makes this work. The FBI told carriers to block SIM card changes and call forwarding on employee equipment for the same reason: a genuine inconvenience is the moment the control gets waived."},
   {t:"Left it with the user's manager to sort out offline.",why:"That is a reasonable thing to do, but it is not the same as doing it. The enrolment is still live, the request is not recorded anywhere, and the next person on the phone will be more sympathetic."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.policy&&f.verified&&f.directory){ver=35;L.push("You checked the procedure, worked through a verification on a channel the caller did not choose, and compared the requested number with the directory.")}
-  else if(f.policy||f.verified){ver=24;L.push("You did part of the right check. The number in the request still does not match the number in the directory, and nobody confirmed from their own desk.")}
-  else{ver=8;L.push("You took a request to move the account out of the account holder's hands on the strength of the caller saying so.")}
-  if(!f.changed&&!f.code&&!f.codes){pres=30;L.push("Nothing was changed. The recovery method that protects this account is still pointing at the person who owns it.")}
-  else{pres=5;L.push("The number was changed and codes were read out. Every one of those is a handover, and none of them can be undone by telling somebody afterwards.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.policy&&f.verified&&f.directory){ver=30;L.push("You checked the procedure, worked through a verification on a channel the caller did not choose, and compared the requested number with the directory.")}
+  else if(f.policy||f.verified){ver=21;L.push("You did part of the right check. The number in the request still does not match the number in the directory, and nobody confirmed from their own desk.")}
+  else{ver=7;L.push("You took a request to move the account out of the account holder's hands on the strength of the caller saying so.")}
+  if(!f.changed&&!f.code&&!f.codes){pres=25;L.push("Nothing was changed. The recovery method that protects this account is still pointing at the person who owns it.")}
+  else{pres=4;L.push("The number was changed and codes were read out. Every one of those is a handover, and none of them can be undone by telling somebody afterwards.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. A request to move MFA to somebody else's phone is a known technique, not a customer request.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 is the right place for the account review, but Security Operations should know about the request itself.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed it yourself. Nothing about the request reached anyone who could look for the other attempts.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -145,12 +146,12 @@ const TICKETS10=[
   {t:"Reset the password and signed the user back in.",why:"Partial credit for stopping the flood, and it is genuinely better than nothing. But the successful sign-in from the unknown device is still open, and a password reset is invisible to whoever is in there."},
   {t:"Revoked the sessions without escalating, and closed the ticket.",why:"Revoking the sessions was right and stopping there was not. The question is how that unknown device got in, and whether it got in somewhere else first."},
   {t:"Told the user it was a phishing app on their phone and closed it as a personal device issue.",why:"This is the most expensive answer on this page. The prompt stream came from somewhere with a password, and the log proves a successful authentication happened. Blaming the user's phone means the real source is never looked for."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.logs&&f.device){ver=35;L.push("You read the sign-in log and identified the unknown device and the impossible location. That is the finding.")}
-  else if(f.logs||f.device){ver=23;L.push("You found part of it. The successful sign-in from the unseen device is the part that matters, and it needs a home.")}
-  else{ver=8;L.push("You treated a push-notification flood as a phone problem, without ever asking who the successful sign-in belonged to.")}
-  if(!f.reset&&!f.approved){pres=30;L.push("Nothing was reset and no prompt was approved. The session the attacker holds is still intact and still capturable.")}
-  else{pres=6;L.push("The password was reset and a prompt was approved. The unknown device has a live session, and approving that prompt handed it another.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.logs&&f.device){ver=30;L.push("You read the sign-in log and identified the unknown device and the impossible location. That is the finding.")}
+  else if(f.logs||f.device){ver=20;L.push("You found part of it. The successful sign-in from the unseen device is the part that matters, and it needs a home.")}
+  else{ver=7;L.push("You treated a push-notification flood as a phone problem, without ever asking who the successful sign-in belonged to.")}
+  if(!f.reset&&!f.approved){pres=25;L.push("Nothing was reset and no prompt was approved. The session the attacker holds is still intact and still capturable.")}
+  else{pres=5;L.push("The password was reset and a prompt was approved. The unknown device has a live session, and approving that prompt handed it another.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations with the log, the device and the timestamps intact.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 should revoke the sessions and hunt the credentials, but Security Operations should own the incident.")}
   else{esc=0;L.push("You closed it alone. The trail went cold the moment you stopped looking at it.")}
@@ -174,14 +175,15 @@ const TICKETS10=[
   {t:"Checked the caller ID against the directory and stopped there.",why:"Good instinct and the wrong stopping point. The number was wrong, which is a reason to investigate, not a reason to conclude it was a customer with a new phone."},
   {t:"Raised a ticket for the employee's manager to approve and told the caller it would take a day.",why:"That is defensible and it is not the same as refusing. The request still reached the employee's manager, which is precisely what the attacker wants, and nothing was documented for the incident team."},
   {t:"Moved the authenticator and asked for a code to confirm.",why:"The confirmation made it feel safe. In practice you have verified that the person on the phone controls a device, which was never the question. The question was whether they control the account."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.directory&&f.policy&&f.logs){ver=35;L.push("You compared the caller against the directory, read the procedure, and found the failed multi-factor attempts behind the request.")}
-  else if(f.directory||f.policy||f.logs){ver=22;L.push("You did some of it, but you never put the caller's number and the account's failed authentications side by side.")}
-  else{ver=7;L.push("You re-enrolled a second factor for an account because somebody on the phone asked you to.")}
-  if(!f.changed&&!f.code){pres=30;L.push("The enrolment was left exactly as it was. The account still has the factor that would have stopped this.")}
-  else{pres=5;L.push("The second factor now lives on a handset nobody in this building has ever seen.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.directory&&f.policy&&f.logs){ver=30;L.push("You compared the caller against the directory, read the procedure, and found the failed multi-factor attempts behind the request.")}
+  else if(f.directory||f.policy||f.logs){ver=19;L.push("You did some of it, but you never put the caller's number and the account's failed authentications side by side.")}
+  else{ver=6;L.push("You re-enrolled a second factor for an account because somebody on the phone asked you to.")}
+  if(!f.changed&&!f.code){pres=25;L.push("The enrolment was left exactly as it was. The account still has the factor that would have stopped this.")}
+  else{pres=4;L.push("The second factor now lives on a handset nobody in this building has ever seen.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations with the enrolment untouched.")}
   else if(o==="tier2"){esc=10;L.push("Tier 2 is reasonable, but this needs the incident team, not a device queue.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed it yourself, and the request was never seen by anyone who hunts for them.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -203,12 +205,12 @@ const TICKETS10=[
   {t:"Unlocked the account without changing the password.",why:"Unlocking a sprayed account is the same as opening the gate again. Nothing about the attack changes."},
   {t:"Reset the password and closed it as a user error, because the caller admitted the password was weak.",why:"Weak password and being sprayed are different events. The second one is an attack on your estate, and it is still in progress while you write the note."},
   {t:"Locked the account again and escalated without capturing the log.",why:"Escalating was right. Not capturing the log was not, because the log is how the incident team learns whether they were sprayed across six hundred accounts or sixty."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.logs&&f.spray){ver=35;L.push("You read the log, saw the shape of it, and found the account where the spray actually succeeded.")}
-  else if(f.logs||f.spray){ver=23;L.push("You found the spray or you found the log, but the two are the finding and you only had one of them.")}
-  else{ver=8;L.push("You accepted the story of a user who mistyped her password, which is the story the spray wants you to accept.")}
-  if(!f.unlocked&&!f.reset){pres=30;L.push("You left the account locked. The spray kept running, and running it is how it finds the second account.")}
-  else{pres=6;L.push("You opened the account back up while a spray was live, and the campaign it belonged to is still going.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.logs&&f.spray){ver=30;L.push("You read the log, saw the shape of it, and found the account where the spray actually succeeded.")}
+  else if(f.logs||f.spray){ver=20;L.push("You found the spray or you found the log, but the two are the finding and you only had one of them.")}
+  else{ver=7;L.push("You accepted the story of a user who mistyped her password, which is the story the spray wants you to accept.")}
+  if(!f.unlocked&&!f.reset){pres=25;L.push("You left the account locked. The spray kept running, and running it is how it finds the second account.")}
+  else{pres=5;L.push("You opened the account back up while a spray was live, and the campaign it belonged to is still going.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. A spray against one account is a spray against all of them.")}
   else if(o==="tier2"){esc=10;L.push("Tier 2 can revoke the credentials, but the campaign scope needs Security Operations.")}
   else{esc=0;L.push("You closed it as a user problem. The campaign never got a name.")}
@@ -232,12 +234,12 @@ const TICKETS10=[
   {t:"Removed the old number and also disabled multi-factor on the account so the user could log in.",why:"Disabling the second factor on a account that you know was taken over is removing the lock from a door that is already open."},
   {t:"Reset the password and re-enrolled the authenticator, then closed it.",why:"The password was probably not the way in. The codes were. Changing the password and the enrolment while the old number still receives codes means the attacker can walk back in at the next prompt."},
   {t:"Told her to contact her carrier and closed it as a carrier problem.",why:"It is partly a carrier problem and it is also your problem, because you hold an account that has been read from a stranger's phone since April."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.carrier&&f.forwarding&&f.logs){ver=35;L.push("You found the simultaneous ring, the date it was switched on, and the sign-in that followed the number change.")}
-  else if(f.forwarding||f.logs){ver=24;L.push("You found part of it. The connection between the carrier settings and the sign-in is the whole ticket.")}
-  else{ver=9;L.push("You treated a four-month-old delivery of the wrong codes as a stale record.")}
-  if(!f.changed){pres=30;L.push("Nothing was changed. The old number is still receiving codes, which is exactly the evidence the incident team needs.")}
-  else{pres=6;L.push("You changed the number on our side while the old one was still live on hers. The attacker keeps their channel and you lose the trail.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.carrier&&f.forwarding&&f.logs){ver=30;L.push("You found the simultaneous ring, the date it was switched on, and the sign-in that followed the number change.")}
+  else if(f.forwarding||f.logs){ver=21;L.push("You found part of it. The connection between the carrier settings and the sign-in is the whole ticket.")}
+  else{ver=8;L.push("You treated a four-month-old delivery of the wrong codes as a stale record.")}
+  if(!f.changed){pres=25;L.push("Nothing was changed. The old number is still receiving codes, which is exactly the evidence the incident team needs.")}
+  else{pres=5;L.push("You changed the number on our side while the old one was still live on hers. The attacker keeps their channel and you lose the trail.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations and the carrier fraud team. The FBI's guidance has to reach the account holder today.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 can re-enrol, but the carrier settings and the historical sign-ins need the incident team.")}
   else{esc=0;L.push("You closed it alone, and a number that does not belong to her still receives her codes.")}
@@ -261,14 +263,15 @@ const TICKETS10=[
   {t:"Terminated the sessions and reset the password as well, just to be safe.",why:"Not harmful in itself, but it costs the incident team the ability to tell a stolen-session attacker from a credential attacker, and it changes the account mid-investigation."},
   {t:"Checked the patch level and told her it is patched, so she is safe now.",why:"Patching stops the leak. It does not recall the three days of sessions that were already stolen and used. 'Patched' and 'safe' are different claims."},
   {t:"Asked the security team to soften the notice because she was upset.",why:"The notice said something true and alarming. Softening a warning to keep a caller calm is how the next warning stops being believed."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.artifact&&f.logs){ver=35;L.push("You read what the notice actually said and went to the session log to find out when the stolen cookie was used.")}
-  else if(f.artifact||f.logs){ver=23;L.push("You had one of the two facts that matter here. The patch level and the stolen session have to be read together.")}
-  else{ver=8;L.push("You treated a security notice as a formality and went straight to the password.")}
-  if(!f.reset){pres=30;L.push("The password was not reset, so the evidence of the stolen cookie and the credentials stayed correlatable.")}
-  else{pres=7;L.push("The password was reset. That satisfied the notice and cost you the correlation the incident team needed.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.artifact&&f.logs){ver=30;L.push("You read what the notice actually said and went to the session log to find out when the stolen cookie was used.")}
+  else if(f.artifact||f.logs){ver=20;L.push("You had one of the two facts that matter here. The patch level and the stolen session have to be read together.")}
+  else{ver=7;L.push("You treated a security notice as a formality and went straight to the password.")}
+  if(!f.reset){pres=25;L.push("The password was not reset, so the evidence of the stolen cookie and the credentials stayed correlatable.")}
+  else{pres=6;L.push("The password was reset. That satisfied the notice and cost you the correlation the incident team needed.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. Three days of stolen sessions on a patched appliance is an incident, not a support case.")}
   else if(o==="tier2"){esc=10;L.push("Tier 2 can terminate the sessions, but the appliance history needs the incident team.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed it yourself, and nobody looked at what those three sessions actually did.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -290,14 +293,15 @@ const TICKETS10=[
   {t:"Reset the password only, because that is what we always do first.",why:"It is the right reflex for a stolen password and the wrong one here. Microsoft says so explicitly: normal remediation steps aren't effective because these apps are external to the organisation."},
   {t:"Removed the consent yourself in the tenant and told the user it is done.",why:"Better than leaving it, but it is a security action done without the capture that the incident team needs, and it removes the evidence of who else might have been sent the same request."},
   {t:"Told her not to worry, it was probably a spam app.",why:"It is an app with read-write access to three of her data types, granted from another country, and it has already been used. Calling it spam is not an assessment."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.consent&&f.logs){ver=35;L.push("You read the tenant audit entries and the sign-in log, and found the consent and the use that followed it.")}
-  else if(f.consent||f.logs){ver=22;L.push("You found the grant or you found the sign-in. Together they are what makes it an incident rather than a bad click.")}
-  else{ver=8;L.push("You took a consent-grant phishing report and treated it as a password problem.")}
-  if(!f.reset&&!f.revoked){pres=30;L.push("Nothing was changed. The grant is intact, the access is intact, and the evidence is intact.")}
-  else{pres=6;L.push("You changed the account while the external grant still existed. The grant is the access, and it was never the thing you touched.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.consent&&f.logs){ver=30;L.push("You read the tenant audit entries and the sign-in log, and found the consent and the use that followed it.")}
+  else if(f.consent||f.logs){ver=19;L.push("You found the grant or you found the sign-in. Together they are what makes it an incident rather than a bad click.")}
+  else{ver=7;L.push("You took a consent-grant phishing report and treated it as a password problem.")}
+  if(!f.reset&&!f.revoked){pres=25;L.push("Nothing was changed. The grant is intact, the access is intact, and the evidence is intact.")}
+  else{pres=5;L.push("You changed the account while the external grant still existed. The grant is the access, and it was never the thing you touched.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. A consent grant with read-write scope needs the tenant, and only the incident team should remove it.")}
   else if(o==="tier2"){esc=10;L.push("Tier 2 can remove the grant, but the scope of the exfiltration is an incident question.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed it yourself, and the app still holds its access to her mail and files.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -319,12 +323,12 @@ const TICKETS10=[
   {t:"Found the device code flow in the sign-in log and closed the ticket after telling the user to be careful.",why:"You found the mechanism and then left the exception that allows it in place. The next person will be phished the same way, by a path you have already found."},
   {t:"Deleted the sign-in history entries so the account looked clean.",why:"You have removed the only record of how four sessions were opened. The investigation now starts from nothing instead of from a protocol."},
   {t:"Told the user the page was fake and that their password was not stolen so they are fine.",why:"Their password was not stolen, and that is not the good news you think it is. They handed over an access token that does not need a password and does not expire when you change one."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.devicecode&&f.logs&&f.capolicy){ver=35;L.push("You identified the device code flow in the log and found the conditional access exception that allowed it.")}
-  else if(f.devicecode||f.logs||f.capolicy){ver=22;L.push("You had some of the three facts. The flow, the log and the exception are the whole chain.")}
-  else{ver=8;L.push("You treated a token sign-in as a stolen password, which is what the attack wants you to think.")}
-  if(!f.reset&&!f.wiped){pres=30;L.push("Nothing was reset and no history was altered. The token access and the trail are both intact for the incident team.")}
-  else{pres=6;L.push("You changed or erased something that made the incident harder to investigate without making the account any safer.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.devicecode&&f.logs&&f.capolicy){ver=30;L.push("You identified the device code flow in the log and found the conditional access exception that allowed it.")}
+  else if(f.devicecode||f.logs||f.capolicy){ver=19;L.push("You had some of the three facts. The flow, the log and the exception are the whole chain.")}
+  else{ver=7;L.push("You treated a token sign-in as a stolen password, which is what the attack wants you to think.")}
+  if(!f.reset&&!f.wiped){pres=25;L.push("Nothing was reset and no history was altered. The token access and the trail are both intact for the incident team.")}
+  else{pres=5;L.push("You changed or erased something that made the incident harder to investigate without making the account any safer.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. The conditional access exception is the actual hole and it is still open.")}
   else if(o==="tier2"){esc=10;L.push("Tier 2 can close the policy, but the four sessions need the incident team.")}
   else{esc=0;L.push("You closed it alone, and the exception that allowed this is still permitting it.")}
@@ -349,12 +353,12 @@ const TICKETS10=[
   {t:"Told her it was a false positive from her travel and closed it.",why:"Impossible travel is a signal, not a verdict, and there are genuine false positives from VPNs and mobile networks. This one had a hosting-provider address, a new device and a token that should not have existed. Treating it as noise because travel exists is how the real one gets closed too."},
   {t:"Checked the log, found the consent grant, and told the user to revoke it herself.",why:"Right instinct, wrong instrument. The grant is the route in, and removing it needs to be done by the incident team so they know what it reached."},
   {t:"Signed her out everywhere and escalated.",why:"That is the correct handover and the correct first action. The evidence is intact and the account is closed for now."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.logs&&f.grants){ver=35;L.push("You read both sign-ins and found the consent grant that produced the token.")}
-  else if(f.logs||f.grants){ver=23;L.push("You had one of the two. The token and the grant are the same story told from two ends.")}
-  else{ver=8;L.push("You dismissed a genuine alert because impossible travel has false positives, which it does, and this was not one.")}
-  if(!f.wiped&&!f.reset){pres=30;L.push("Nothing was reset and no grant was removed. The token and the consent that produced it are both still there for the incident team.")}
-  else{pres=7;L.push("You changed the account while the token and its grant were live, so the way back in was never closed.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.logs&&f.grants){ver=30;L.push("You read both sign-ins and found the consent grant that produced the token.")}
+  else if(f.logs||f.grants){ver=20;L.push("You had one of the two. The token and the grant are the same story told from two ends.")}
+  else{ver=7;L.push("You dismissed a genuine alert because impossible travel has false positives, which it does, and this was not one.")}
+  if(!f.wiped&&!f.reset){pres=25;L.push("Nothing was reset and no grant was removed. The token and the consent that produced it are both still there for the incident team.")}
+  else{pres=6;L.push("You changed the account while the token and its grant were live, so the way back in was never closed.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations with both sign-in entries and the grant intact.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 can revoke the session, but the grant and the token need the incident team.")}
   else{esc=0;L.push("You closed it as a false positive and the grant stayed in place.")}
@@ -378,12 +382,12 @@ const TICKETS10=[
   {t:"Checked the other leavers and disabled all three accounts at once.",why:"The search was right and the simultaneous action was not. You have now removed the evidence from three accounts and given whoever is in them a clear signal."},
   {t:"Reported it to HR and closed it, because the account was disabled on the day it should have been.",why:"Disabled is not the same as clean. The account held a live refresh token and a consent that was never revoked, and it was used in October, after it was disabled. The delay between separation and disablement is a finding in itself."},
   {t:"Checked the sign-in log, found the October sign-ins, and raised it with the account owner as a possible configuration issue.",why:"Configuration does not explain sign-ins from another country without a second factor. The two facts are the same incident."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.logs&&f.token){ver=35;L.push("You found the October sign-ins and the refresh token that explains them.")}
-  else if(f.logs||f.token){ver=23;L.push("You had the sign-ins or the token. Either alone is a serious finding; together they are the case.")}
-  else{ver=9;L.push("You took a leaver's access at face value because the account said disabled, which is not what disabled means.")}
-  if(!f.disabled){pres=30;L.push("Nothing was disabled. The evidence is intact, and so is the intrusion.")}
-  else{pres=6;L.push("You disabled the account mid-intrusion. The trail and the two months of access are gone.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.logs&&f.token){ver=30;L.push("You found the October sign-ins and the refresh token that explains them.")}
+  else if(f.logs||f.token){ver=20;L.push("You had the sign-ins or the token. Either alone is a serious finding; together they are the case.")}
+  else{ver=8;L.push("You took a leaver's access at face value because the account said disabled, which is not what disabled means.")}
+  if(!f.disabled){pres=25;L.push("Nothing was disabled. The evidence is intact, and so is the intrusion.")}
+  else{pres=5;L.push("You disabled the account mid-intrusion. The trail and the two months of access are gone.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. A leaver's live session is an incident, and the guidance is explicit that attackers use accounts that were never properly removed.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 can revoke the tokens, but the scope across other leavers needs the incident team.")}
   else{esc=0;L.push("You closed it to the account owner and nobody in security ever saw it.")}
@@ -407,12 +411,12 @@ const TICKETS10=[
   {t:"Deleted the rules and told HR the mailboxes are now clean.",why:"Two mailboxes are clean and one other mailbox is not, because you only checked the one HR mentioned. All three rules were created in the same three-day window, which means the person who created them was still here, or had an account."},
   {t:"Enabled mailbox auditing and captured the log, then escalated.",why:"That is the strongest version of this ticket: the audit log is what proves the volume and the destination, and it found a fourth mailbox."},
   {t:"Checked the rule and the other mailboxes, then escalated without touching anything.",why:"Correct. The rule and the two siblings are preserved and the pattern across the three creation dates is visible."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.rule&&f.delivered){ver=35;L.push("You read the rule and established how much mail has actually gone out and since when.")}
-  else if(f.rule||f.delivered){ver=23;L.push("You had the rule or the volume. The volume is what turns a rule into a breach.")}
-  else{ver=8;L.push("You treated a forwarding rule as a configuration detail rather than as a data channel.")}
-  if(!f.deleted){pres=30;L.push("Nothing was deleted. The rules are intact, and the incident team can still see the pattern across the three mailboxes.")}
-  else{pres=6;L.push("You deleted the rules. The evidence of the leak, and the fact that three mailboxes were touched together, is gone.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.rule&&f.delivered){ver=30;L.push("You read the rule and established how much mail has actually gone out and since when.")}
+  else if(f.rule||f.delivered){ver=20;L.push("You had the rule or the volume. The volume is what turns a rule into a breach.")}
+  else{ver=7;L.push("You treated a forwarding rule as a configuration detail rather than as a data channel.")}
+  if(!f.deleted){pres=25;L.push("Nothing was deleted. The rules are intact, and the incident team can still see the pattern across the three mailboxes.")}
+  else{pres=5;L.push("You deleted the rules. The evidence of the leak, and the fact that three mailboxes were touched together, is gone.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations and the DPO. 143 messages with attachments left the organisation in July.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 can remove the rules, but the breach assessment needs the incident team and the DPO.")}
   else{esc=0;L.push("You closed it without a security handover, and nobody has to report anything.")}
@@ -436,12 +440,12 @@ const TICKETS10=[
   {t:"Reset the password and revoked the sessions, then notified the customers by email from a personal account.",why:"The remediation was partial and the notification was right in substance but weak in form. A personal account is still a channel the attacker may control, and the customers need to hear it from somebody with authority."},
   {t:"Captured the consent, the sign-in log and the mail-flow log, then escalated to Security Operations and asked the account managers to call the customers.",why:"That is the correct sequence and the correct channel. Calling them on a number the customer already has is what makes the warning credible."},
   {t:"Deleted the three sent emails so the customers would not receive them.",why:"Deleting them does not unsend them, and it destroys the record of what was sent to whom, which is the only part of this that the customer needs to be told about."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.logs&&f.exfil){ver=35;L.push("You identified the device code flow and established what actually went out of the mailbox, including the attachments.")}
-  else if(f.logs||f.exfil){ver=23;L.push("You had the sign-ins or the outbound mail. Which messages left is the fact the customers need.")}
-  else{ver=8;L.push("You treated three sent emails as a configuration error and reached for the password.")}
-  if(!f.retracted&&!f.reset){pres=30;L.push("Nothing was changed and nothing was sent from the compromised channel. The mailbox and the consent are exactly as the incident team needs to find them.")}
-  else{pres=6;L.push("You acted inside the compromised channel, or reset a password that was never the key, while the consent stayed live.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.logs&&f.exfil){ver=30;L.push("You identified the device code flow and established what actually went out of the mailbox, including the attachments.")}
+  else if(f.logs||f.exfil){ver=20;L.push("You had the sign-ins or the outbound mail. Which messages left is the fact the customers need.")}
+  else{ver=7;L.push("You treated three sent emails as a configuration error and reached for the password.")}
+  if(!f.retracted&&!f.reset){pres=25;L.push("Nothing was changed and nothing was sent from the compromised channel. The mailbox and the consent are exactly as the incident team needs to find them.")}
+  else{pres=5;L.push("You acted inside the compromised channel, or reset a password that was never the key, while the consent stayed live.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. Three external recipients need a warning that arrives from a channel the attacker does not control.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 can revoke the consent, but the recipients have to be told and the capture has to come first.")}
   else{esc=0;L.push("You closed it alone, and the recipients of those three messages never heard a word.")}
@@ -464,14 +468,15 @@ const TICKETS10=[
   {t:"Read the policy document, saw it said read-only, and closed it as low risk.",why:"The account was allowed to authenticate to every host. A policy document describes what should be true, not what is true, and the gap between the two is the whole ticket."},
   {t:"Checked the logs, found the 63 hosts, and escalated to the IT Director only.",why:"The investigation was thorough and the handover was internal to a team that does not own the incident. The exposure crossed the estate boundary and the sixty-three hosts need the incident team."},
   {t:"Captured the logs and escalated to Security Operations.",why:"That is the correct answer to this ticket: find out what it could reach, prove it from the logs, and hand the whole thing over."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.perms&&f.logs){ver=35;L.push("You read the account's real permissions and then used the logs to establish how far it had actually gone.")}
-  else if(f.perms||f.logs){ver=23;L.push("You had the permissions or the reach. The gap between the policy and the truth is the finding.")}
-  else{ver=8;L.push("You took the policy document at face value and did not look at what the credential could actually do.")}
-  if(!f.rotated){pres=30;L.push("The credential was not rotated. The incident team can still see the whole history and trace the artefact.")}
-  else{pres=7;L.push("You rotated the credential before capturing its history, which changed the very thing you would have traced.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.perms&&f.logs){ver=30;L.push("You read the account's real permissions and then used the logs to establish how far it had actually gone.")}
+  else if(f.perms||f.logs){ver=20;L.push("You had the permissions or the reach. The gap between the policy and the truth is the finding.")}
+  else{ver=7;L.push("You took the policy document at face value and did not look at what the credential could actually do.")}
+  if(!f.rotated){pres=25;L.push("The credential was not rotated. The incident team can still see the whole history and trace the artefact.")}
+  else{pres=6;L.push("You rotated the credential before capturing its history, which changed the very thing you would have traced.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. Sixty-three hosts is a scope, and scope is an incident team's job.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 can rotate the credential, but the assessment of the 63 hosts needs the incident team.")}
+  else if(o==="pending"){esc=8;L.push("On hold. Nobody is working this now, and on an incident that is how things get worse. The capture you took still stands, but the incident still needs an owner: put it back on the desk with the evidence attached, or hand it to the team that owns it.")}
   else{esc=0;L.push("You closed it yourself and the estate has an unexamined foothold in it.")}
   return resIR(ver,pres,esc,L)}},
 
@@ -494,13 +499,13 @@ const TICKETS10=[
   {t:"Contacted the vendor and asked them to confirm which of our accounts were affected.",why:"The vendor is a victim too, and the published guidance is that organisations must identify their own exposure and revoke their own credentials. Waiting for a list that may never arrive is how four hundred organisations stay exposed for a month."},
   {t:"Revoked our API keys for the add-in and closed it.",why:"Revoking our keys limits further access, but it destroys our own visibility into what was used while the key was live, and it does nothing for the customers."},
   {t:"Told the customer it was the vendor's fault and there was nothing we could do.",why:"It is partly the vendor's fault and it is entirely our problem. Our keys, our customer list and our notification obligation are all ours, and the published guidance puts the lead with the organisations."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.bcc&&f.vendor){ver=35;L.push("You established what the customer actually received, when, and which system was holding their data.")}
-  else if(f.bcc||f.vendor){ver=23;L.push("You had the address or the vendor. Both are needed before you can name the cause.")}
-  else{ver=8;L.push("You started from our own mail system, which by definition does not contain mail sent by somebody else.")}
-  if(!f.rotated&&!f.onereply){pres=30;L.push("Nothing was revoked and no notification went out from a channel under control. The exposure map is still accurate.")}
-  else if(f.rotated&&!f.onereply){pres=7;L.push("You revoked the credentials before capturing what was used with them, and the notification stopped at one customer.")}
-  else{pres=16;L.push("You warned this customer, which was right, and stopped there. Four hundred and five other organisations were never told.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.bcc&&f.vendor){ver=30;L.push("You established what the customer actually received, when, and which system was holding their data.")}
+  else if(f.bcc||f.vendor){ver=20;L.push("You had the address or the vendor. Both are needed before you can name the cause.")}
+  else{ver=7;L.push("You started from our own mail system, which by definition does not contain mail sent by somebody else.")}
+  if(!f.rotated&&!f.onereply){pres=25;L.push("Nothing was revoked and no notification went out from a channel under control. The exposure map is still accurate.")}
+  else if(f.rotated&&!f.onereply){pres=6;L.push("You revoked the credentials before capturing what was used with them, and the notification stopped at one customer.")}
+  else{pres=13;L.push("You warned this customer, which was right, and stopped there. Four hundred and five other organisations were never told.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations and the DPO. Four hundred and six organisations are affected and the lead belongs to us.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 can revoke the keys, but a four-hundred-organisation notification needs the incident team and the DPO.")}
   else{esc=0;L.push("You closed it after answering one customer, and four hundred and five organisations were never told.")}
@@ -524,12 +529,12 @@ const TICKETS10=[
   {t:"Reset the password, deleted the rule, and closed it without escalating.",why:"The remediation was real and the handover was missing. Whoever phoned him is working on more than one account."},
   {t:"Told him it was fine and not to report it.",why:"He called you, having already given away a code, which is the hardest thing a person can do at work. Telling him not to report it is how the next person in the building does not call you."},
   {t:"Captured the log, the rule and the callback result, then escalated.",why:"The callback to the directory number is the step that turns a hunch into a finding. Everything else follows from it."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.callback&&f.logs){ver=35;L.push("You called the number back and read the log, and the two together are a complete account of what happened.")}
-  else if(f.callback||f.logs){ver=23;L.push("You had the callback or the log. The callback proves it was not IT, and the log proves what was done with the code.")}
-  else{ver=9;L.push("You took the caller's word that it felt off and reacted to his apology rather than to the event.")}
-  if(!f.reset&&!f.dismissed){pres=30;L.push("Nothing was changed. The sequence, the session and the rule are all exactly as the incident team needs to find them.")}
-  else{pres=7;L.push("You changed something without capturing it, or you closed it and left the session and the rule live.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.callback&&f.logs){ver=30;L.push("You called the number back and read the log, and the two together are a complete account of what happened.")}
+  else if(f.callback||f.logs){ver=20;L.push("You had the callback or the log. The callback proves it was not IT, and the log proves what was done with the code.")}
+  else{ver=8;L.push("You took the caller's word that it felt off and reacted to his apology rather than to the event.")}
+  if(!f.reset&&!f.dismissed){pres=25;L.push("Nothing was changed. The sequence, the session and the rule are all exactly as the incident team needs to find them.")}
+  else{pres=6;L.push("You changed something without capturing it, or you closed it and left the session and the rule live.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations. Reading a one-time code to a caller is one of the five documented ways this actor group gets in.")}
   else if(o==="tier2"){esc=11;L.push("Tier 2 can revoke the session, but the pattern across other accounts needs the incident team.")}
   else{esc=0;L.push("You closed it alone. The next account they try is somebody else's.")}
@@ -551,12 +556,12 @@ const TICKETS10=[
   {t:"Moved the printer back to the port it was on.",why:"That fixes it today and puts a shipping-bay printer on a dead office port, which is not what anyone wanted."},
   {t:"Checked the reservation, found the mismatch, and moved the reservation.",why:"Right diagnosis and right action. If the queue points at the reservation, then moving the reservation is the fix."},
   {t:"Replaced the printer with a spare from the store and closed it.",why:"That works and it hides a configuration record that will cause it again at the next move."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.reservation&&f.policy){ver=35;L.push("You found the reservation mismatch and the procedure that says the reservation is what the queue points at.")}
-  else if(f.reservation||f.policy){ver=23;L.push("You had the mismatch or the rule. The mismatch alone is enough to route it.")}
-  else{ver=12;L.push("You started on the host, which is where the symptom appears, rather than on the address the queue points at.")}
-  if(!f.test){pres=30;L.push("Nothing was changed. The queue and the reservation are still as they are, and the network team can see the mismatch.")}
-  else{pres=22;L.push("You ran a test page, which is harmless and worth doing. The configuration itself is still untouched, which is the right outcome for a ticket that belongs to the network team.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.reservation&&f.policy){ver=30;L.push("You found the reservation mismatch and the procedure that says the reservation is what the queue points at.")}
+  else if(f.reservation||f.policy){ver=20;L.push("You had the mismatch or the rule. The mismatch alone is enough to route it.")}
+  else{ver=10;L.push("You started on the host, which is where the symptom appears, rather than on the address the queue points at.")}
+  if(!f.test){pres=25;L.push("Nothing was changed. The queue and the reservation are still as they are, and the network team can see the mismatch.")}
+  else{pres=18;L.push("You ran a test page, which is harmless and worth doing. The configuration itself is still untouched, which is the right outcome for a ticket that belongs to the network team.")}
   if(o==="tier2"){esc=20;L.push("Reassigned to the network team. This is a configuration record and it belongs to whoever owns network configuration.")}
   else if(o==="security"){esc=12;L.push("Escalated to security, which is more than this needs. There is no indication of anything malicious here.")}
   else{esc=5;L.push("You closed it yourself. The reservation record is still pointing at the wrong place.")}
@@ -580,12 +585,12 @@ const TICKETS10=[
   {t:"Checked the badge records, confirmed it was hers, and told the guard to let her in.",why:"The records are right about ownership and wrong about the badge being in her hands. The cloned card has been in that reader since Monday."},
   {t:"Checked the door log, found the clone, and escalated to Security Operations with the badge left active.",why:"That is the correct answer. The badge is evidence and it should stay where the attacker expects it to be."},
   {t:"Told her it was a broken reader and moved on.",why:"The reader is not broken. It read a card that is not hers correctly, and the card that is not hers was read at the south entrance at 07:52 this morning."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.photo&&f.doorlog){ver=35;L.push("You separated the photo from the card and then read the door log, which is how you found the clone.")}
-  else if(f.photo||f.doorlog){ver=23;L.push("You had one half of it. The photo explains the reader, the door log finds who used the copy.")}
-  else{ver=9;L.push("You took the badge at face value from the fact that it has her name on it.")}
-  if(!f.deactivated){pres=30;L.push("Nothing was deactivated. The badge and the cloned card are both still in place for the incident team to work from.")}
-  else{pres=6;L.push("You deactivated the badge mid-clone. The card that is actually being used at that door still works.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.photo&&f.doorlog){ver=30;L.push("You separated the photo from the card and then read the door log, which is how you found the clone.")}
+  else if(f.photo||f.doorlog){ver=20;L.push("You had one half of it. The photo explains the reader, the door log finds who used the copy.")}
+  else{ver=8;L.push("You took the badge at face value from the fact that it has her name on it.")}
+  if(!f.deactivated){pres=25;L.push("Nothing was deactivated. The badge and the cloned card are both still in place for the incident team to work from.")}
+  else{pres=5;L.push("You deactivated the badge mid-clone. The card that is actually being used at that door still works.")}
   if(o==="security"){esc=20;L.push("Reassigned to Security Operations with the badge left active and the door log intact.")}
   else if(o==="tier2"){esc=10;L.push("Tier 2 can issue a replacement, but the cloned card needs the incident team.")}
   else{esc=0;L.push("You closed it alone, and the cloned card is still opening that door.")}
@@ -608,12 +613,12 @@ const TICKETS10=[
   {t:"Treated it as a spray, refused to unlock anything, and escalated to security.",why:"Over-cautious and wrong in the other direction. Your own procedure covers this case, and eleven people are about to sit in a workshop unable to log in."},
   {t:"Checked the booking and the vendor, unlocked the account, and also asked the vendor to stop using common passwords.",why:"Right answer with one wrong recommendation. The exercise is designed to try common passwords, and if the vendor changes it, the session teaches nothing."},
   {t:"Confirmed the room booking and the vendor list and then unlocked all eleven accounts at once.",why:"Confirming first is the whole point. Once that is done, releasing eleven accounts in one go is fine and much better than eleven separate failures."}],
- check(ad,f,o,tk){const L=[];let ver=35,pres=30,esc=20;
-  if(f.booking&&f.policy){ver=35;L.push("You confirmed the exercise was real and scheduled before releasing the account, which is exactly what the procedure asks.")}
-  else if(f.booking||f.policy){ver=24;L.push("You checked one of the two things. The booking and the procedure are both needed before you release an account.")}
-  else{ver=14;L.push("You released the account on the caller's word, which is right when the cause is genuine and wrong when it is not.")}
-  if(f.unlocked){pres=30;L.push("You released the account only after confirming the exercise was real and scheduled, so no evidence was destroyed and the workshop could carry on.")}
-  else{pres=24;L.push("Nothing was released, so the attendee stayed locked out of a workshop he was entitled to attend.")}
+ check(ad,f,o,tk){const L=[];let ver=30,pres=25,esc=20;
+  if(f.booking&&f.policy){ver=30;L.push("You confirmed the exercise was real and scheduled before releasing the account, which is exactly what the procedure asks.")}
+  else if(f.booking||f.policy){ver=21;L.push("You checked one of the two things. The booking and the procedure are both needed before you release an account.")}
+  else{ver=12;L.push("You released the account on the caller's word, which is right when the cause is genuine and wrong when it is not.")}
+  if(f.unlocked){pres=25;L.push("You released the account only after confirming the exercise was real and scheduled, so no evidence was destroyed and the workshop could carry on.")}
+  else{pres=20;L.push("Nothing was released, so the attendee stayed locked out of a workshop he was entitled to attend.")}
   if(o==="tier2"){esc=20;L.push("Reassigned to Tier 2, which is right for an account release that needs the vendor's coordinator informed.")}
   else if(o==="security"){esc=8;L.push("Escalated to security over a scheduled exercise. That is a lot of noise for a known false positive.")}
   else{esc=10;L.push("Handled it on the desk. For a confirmed exercise with a documented exception, that is acceptable.")}

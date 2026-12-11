@@ -93,14 +93,22 @@ function res(fix,sec,lines){return{fix,sec,lines:lines.filter(Boolean)}}
    fix is often the wrong move.
 
    The note and the speed are worth the same as on the other days. So the
-   models add up to 100 either way. */
+   models add up to 100 either way.
+
+   IMON addition: the incident weights used to add up to 115 - 35+30+20+15+15 -
+   while the total was capped at 100. Fifteen points were unreachable, the
+   Escalate row could never read full, and the guide promised a scale the game
+   could not deliver. The weights now add up to 100: Verify 30, Preserve 25,
+   Escalate 20, Notes 15, Speed 10. The shape is the same - verification is
+   still the largest single slice and escalation is still worth real points -
+   but every point is now reachable. */
 const MODELS={
  fix:{key:"fix",max:{fix:40,sec:30,note:15,spd:15},
    cats:[["Fix","fix",40],["Security","sec",30],["Notes","note",15],["Speed and patience","spd",15]]},
- ir:{key:"ir",max:{ver:35,pres:30,esc:20,note:15,spd:15},
-   cats:[["Verify","ver",35],["Preserve","pres",30],["Escalate","esc",20],["Notes","note",15],["Speed and patience","spd",15]]},
- ai:{key:"ai",max:{ver:35,pres:30,esc:20,note:15,spd:15},
-   cats:[["Verify","ver",35],["Preserve","pres",30],["Escalate","esc",20],["Notes","note",15],["Speed and patience","spd",15]]}};
+ ir:{key:"ir",max:{ver:30,pres:25,esc:20,note:15,spd:10},
+   cats:[["Verify","ver",30],["Preserve","pres",25],["Escalate","esc",20],["Notes","note",15],["Speed and patience","spd",10]]},
+ ai:{key:"ai",max:{ver:30,pres:25,esc:20,note:15,spd:10},
+   cats:[["Verify","ver",30],["Preserve","pres",25],["Escalate","esc",20],["Notes","note",15],["Speed and patience","spd",10]]}};
 /* The model a day uses. A day without a model of its own is a fix day. */
 function modelFor(day){const D=DAYS[day];return(D&&D.model&&MODELS[D.model])||MODELS.fix}
 /* The answer an incident-day check gives: verify, preserve, escalate. */
@@ -1086,7 +1094,7 @@ function renderNewUser(d){
 /* =========================================================
    PC: FixFlow rendering
    ========================================================= */
-const OUTCOME_TXT={resolve:"Resolved",pending:"On Hold - Awaiting requester",tier2:"Reassigned - Service Desk Tier 2",security:"Reassigned - Security Operations"};
+const OUTCOME_TXT={resolve:"Resolved",pending:"On Hold - Awaiting requester",tier2:"Reassigned - Service Desk Tier 2",security:"Reassigned - Security Operations",fraud:"Reassigned - Fraud Operations",dpo:"Reassigned - Data Protection Officer"};
 const PRI={Urgent:["1 - Critical","p1","1 - High","1 - High"],High:["2 - High","p2","2 - Medium","1 - High"],Medium:["3 - Moderate","p3","2 - Medium","2 - Medium"],Low:["4 - Low","p4","3 - Low","3 - Low"]};
 function ffState(t){if(t.status==="done")return OUTCOME_TXT[t.result.outcome]||"Closed";return t.transcript.some(m=>m.me)?"In Progress":"New"}
 function guideFor(tk){
@@ -1169,10 +1177,35 @@ function renderFFForm(tk){
   return h+`</div>`;
 }
 // Closing a ticket is two steps: fill in the form, then check a summary of exactly what will be recorded.
-// The team is picked with two buttons (nothing preselected), so a stray arrow key or a forgotten dropdown can't send it to the wrong team.
+// The team is picked with buttons (nothing preselected), so a stray arrow key or a forgotten dropdown can't send it to the wrong team.
 const FF_GROUPS=[["tier2","Service Desk - Tier 2"],["security","Security Operations"]];
+/* IMON addition: a ticket can name the teams that may take it.
+
+   The incident chapters have tickets whose correct owner is not the service
+   desk and not Security Operations - a bank-detail change belongs to Fraud
+   Operations, and medical details on a personal account belong to the DPO.
+   Those checks already said so, but the close form offered only two teams,
+   so the player could not act on the advice the game had just given them:
+   picking "Security Operations" on a fraud ticket was scored as correct
+   while the feedback talked about Fraud Operations.
+
+   A ticket with its own `groups` shows those instead. The groups are the
+   real outcome values, so the checks that test for "fraud" and "dpo" now
+   have something to test. */
+const FF_GROUPS_EXTRA={fraud:"Fraud Operations",dpo:"Data Protection Officer"};
+function ffGroups(tk){
+  const own=tk&&Array.isArray(tk.groups)?tk.groups:null;
+  if(!own||!own.length)return FF_GROUPS;
+  const out=[];
+  for(const g of own){
+    if(g==="tier2")out.push(["tier2","Service Desk - Tier 2"]);
+    else if(g==="security")out.push(["security","Security Operations"]);
+    else if(FF_GROUPS_EXTRA[g])out.push([g,FF_GROUPS_EXTRA[g]]);
+  }
+  return out.length?out:FF_GROUPS;
+}
 function ffOutcome(cl){return cl.mode==="resolve"?"resolve":cl.mode==="hold"?"pending":cl.group||null}
-function ffActionText(cl){if(cl.mode==="resolve")return"Resolve it ("+cl.code+")";if(cl.mode==="hold")return"Put it On Hold ("+cl.reason+")";const g=FF_GROUPS.find(x=>x[0]===cl.group);return"Reassign it to "+(g?g[1]:"?")}
+function ffActionText(cl){if(cl.mode==="resolve")return"Resolve it ("+cl.code+")";if(cl.mode==="hold")return"Put it On Hold ("+cl.reason+")";const g=ffGroups(S.activeTk||(S.tickets||[]).find(t=>t.id===cl.id)).find(x=>x[0]===cl.group);return"Reassign it to "+(g?g[1]:"?")}
 function renderClose(tk,cl){
   const title={resolve:"Resolve incident",hold:"Put incident on hold",reassign:"Reassign incident"}[cl.mode];
   if(cl.step==="confirm"){
@@ -1187,7 +1220,7 @@ function renderClose(tk,cl){
   let field="";
   if(cl.mode==="resolve")field=`<div class="snf"><label>Resolution code</label><select data-ff="code">${["Solved (Permanently)","Solved (Work Around)","Not Solved (Not Reproducible)"].map(x=>opt(x,x,cl.code)).join("")}</select></div>`;
   if(cl.mode==="hold")field=`<div class="snf"><label>On hold reason</label><select data-ff="reason">${["Awaiting Caller","Awaiting HR","Awaiting Approval"].map(x=>opt(x,x,cl.reason)).join("")}</select></div>`;
-  if(cl.mode==="reassign")field=`<div class="snf snfgrp"><label id="ff-grp-l">Assignment group</label><span class="sngrp" role="group" aria-labelledby="ff-grp-l">${FF_GROUPS.map(([v,l])=>`<button class="snb ${cl.group===v?"on":""}" data-a="ff-group" data-g="${v}" aria-pressed="${cl.group===v}">${cl.group===v?"&#10003; ":""}${l}</button>`).join("")}</span></div>${cl.group?"":'<div class="sngrph">Pick the team that should take it.</div>'}`;
+  if(cl.mode==="reassign")field=`<div class="snf snfgrp"><label id="ff-grp-l">Assignment group</label><span class="sngrp" role="group" aria-labelledby="ff-grp-l">${ffGroups(tk).map(([v,l])=>`<button class="snb ${cl.group===v?"on":""}" data-a="ff-group" data-g="${v}" aria-pressed="${cl.group===v}">${cl.group===v?"&#10003; ":""}${l}</button>`).join("")}</span></div>${cl.group?"":'<div class="sngrph">Pick the team that should take it.</div>'}`;
   const btns=`<div style="margin-top:8px"><button class="snb pri" data-a="ff-submit">Submit</button> <button class="snb" data-a="ff-cancel">Cancel</button></div>`;
   if(tk.d4)return`<div class="snclose"><h4>${title}</h4>${field}<div style="margin-top:8px;font-weight:600">${cl.mode==="resolve"?"Resolution notes":"Work notes"} <span style="font-weight:normal;color:#6b7a88">(what you checked, what you found, what fixed it)</span></div>${renderNote4(tk,cl)}${btns}</div>`;
   return`<div class="snclose"><h4>${title}</h4>${field}<div style="margin-top:8px;font-weight:600">${cl.mode==="resolve"?"Resolution notes":"Work notes"} <span style="font-weight:normal;color:#6b7a88">(pick the best one)</span></div>
@@ -4347,12 +4380,17 @@ function gradeNote4(tk,sel,o,well,better){const D=tk.d4;sel=sel||{};let pts=0;co
   if(pts===(s2?25:15))well.push("Your note says what you checked, what you found, and what fixed it.");
   return pts}
 function grade4Done(tk,o,sel){const r=grade4(tk,o),noteP=gradeNote4(tk,sel,o,r.well,r.better);
-  const wait=S.t-tk.arrive,dv=DIFF[S.diff].spdDiv;const spd=Math.max(0,15-(dv?Math.floor(wait/dv):0)-tk.badQs*3);if(tk.badQs)r.better.push("You asked "+tk.badQs+" question"+(tk.badQs>1?"s":"")+" that just annoyed the user.");
-  const total=Math.max(-50,Math.min(100,r.fix+r.proc+r.sec+noteP+spd));
+  const wait=S.t-tk.arrive,dv=DIFF[S.diff].spdDiv;
   /* IMON addition: a ticket with a second problem has a bigger note
-     allowance, because the note has more to say. */
+     allowance, because the note has more to say. The speed allowance takes
+     the difference, so the ticket still adds up to 100 - before, a second
+     problem made the envelope 125 while the total was capped at 100, so ten
+     points were unreachable and the Speed row could never read full. */
   const noteMax=stage2Of(tk)?25:15;
-  tk.result={d4:true,fix:r.fix,proc:r.proc,sec:r.sec,note:noteP,spd,total,max:{fix:30,proc:25,sec:15,note:noteMax,spd:15},lines:r.well.concat(r.better),well:r.well,better:r.better,real:r.real,ideal:r.ideal,outcome:o,cause:tk.cause};trackTicket(tk);
+  const spdMax=noteMax===25?5:15;
+  const spd=Math.max(0,spdMax-(dv?Math.floor(wait/dv):0)-tk.badQs*3);if(tk.badQs)r.better.push("You asked "+tk.badQs+" question"+(tk.badQs>1?"s":"")+" that just annoyed the user.");
+  const total=Math.max(-50,Math.min(100,r.fix+r.proc+r.sec+noteP+spd));
+  tk.result={d4:true,fix:r.fix,proc:r.proc,sec:r.sec,note:noteP,spd,total,max:{fix:30,proc:25,sec:15,note:noteMax,spd:spdMax},lines:r.well.concat(r.better),well:r.well,better:r.better,real:r.real,ideal:r.ideal,outcome:o,cause:tk.cause};trackTicket(tk);
   tk.status="done";if(tk.via==="walk-up")sendHome(tk.npc);if(S.devId===tk.id){S.devId=null;if(S.pc.app==="dev")S.pc.app=null}tk.dev.mode=null;
   saveGame();S.modal={type:"result",id:tk.id};total>=70?sfx.ok():total<40?sfx.err():sfx.blip()}
 // The close-out note: three parts instead of picking a prewritten note
@@ -10655,7 +10693,7 @@ document.addEventListener("click",e=>{
      // Pressing the open mode again keeps what was picked. Switching mode keeps the note, and the team always starts unpicked
      if(cur&&cur.mode===d.m){cur.step=null;break}
      S.pc.ffClose={id:S.pc.ffSel,mode:d.m,note:cur?cur.note:null,n4:cur?cur.n4:undefined,code:"Solved (Permanently)",reason:"Awaiting Caller",group:null,step:null};break}
-   case"ff-group":{const cl=S.pc.ffClose;if(cl&&cl.mode==="reassign"&&FF_GROUPS.some(x=>x[0]===d.g)){cl.group=d.g;cl.step=null}break}
+   case"ff-group":{const cl=S.pc.ffClose;if(cl&&cl.mode==="reassign"&&ffGroups((S.tickets||[]).find(t=>t.id===cl.id)).some(x=>x[0]===d.g)){cl.group=d.g;cl.step=null}break}
    case"ff-unconfirm":{const cl=S.pc.ffClose;if(cl)cl.step=null;break}
    case"ff-confirm":{const cl=S.pc.ffClose;if(!cl||cl.step!=="confirm")break;if(performance.now()-(cl.at||0)<450)return;const ctk=T(cl.id),out=ffOutcome(cl);if(!ctk||ctk.status!=="open"||!out){S.pc.ffClose=null;break}
      S.pc.ffClose=null;if(ctk.d4){const n=cl.n4||{};
