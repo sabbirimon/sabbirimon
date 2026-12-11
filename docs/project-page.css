@@ -21,6 +21,12 @@
    * the instant it is pressed and eases into its resting place instead of
    * stopping dead. cubic-bezier(.22,1,.36,1) is the curve that does that. */
   --ease-g2:cubic-bezier(.22,1,.36,1);--ease-g2-in:cubic-bezier(.55,0,.55,.2);--g2:.35s;
+  /* The companion button colours. Android is green, iOS is a cool grey
+   * blue, and the source bundle is a violet. Each carries its own ink so
+   * the text and the mark stay legible on it. */
+  --android:#3ddc84;--android-ink:#04240f;
+  --ios:#c9d6e4;--ios-ink:#0a1524;
+  --source:#a78bfa;--source-ink:#170b2e;
   /* The type scale. Each step is a ratio, so the hierarchy holds when the
    * browser text size is changed. */
   --t-hero:clamp(1.6rem,4.2vw,2.6rem);
@@ -83,15 +89,25 @@ h1,h2,h3,p{margin:0}
 .release-links a{color:var(--gold);text-underline-offset:.2em;transition:color var(--g2) var(--ease-g2),text-decoration-color var(--g2) var(--ease-g2),transform var(--g2) var(--ease-g2)}
 .release-links a:hover{text-decoration:underline;transform:translateY(-1px)}
 
-/* The companion buttons. They carry the same gold as the download row
- * above, with a rounded edge so the two groups read apart. */
+/* The companion buttons. Each platform gets its own colour and a
+ * rounded edge, so they read apart from the download row above. */
 .companion-links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.2rem}
-.companion-links a{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.2rem;border:1px solid var(--gold);border-radius:999px;background:var(--gold);color:var(--bg);font-weight:700;font-size:.95rem;transition:transform var(--g2) var(--ease-g2),border-color var(--g2) var(--ease-g2),background var(--g2) var(--ease-g2),box-shadow var(--g2) var(--ease-g2)}
-.companion-links a .platform{width:1.5rem;height:1.5rem;flex:none}
-.companion-links a .arrow{font-size:1.05rem;line-height:1;margin-left:.1rem;color:var(--bg)}
+.companion-links a{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.2rem;border:1px solid transparent;border-radius:999px;font-weight:700;font-size:.95rem;transition:transform var(--g2) var(--ease-g2),box-shadow var(--g2) var(--ease-g2),filter var(--g2) var(--ease-g2)}
+.companion-links a .platform{width:1.35rem;height:1.35rem;flex:none}
+.companion-links a .arrow{font-size:1.05rem;line-height:1;margin-left:.1rem}
 .companion-links a:active{transform:scale(.985);transition-duration:.08s}
 .companion-links a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.companion-links a:hover{transform:translateY(-2px);background:#fbdf5b;border-color:#fbdf5b;box-shadow:0 10px 26px rgba(250,204,21,.24)}
+.companion-links a.android{background:var(--android);border-color:var(--android);color:var(--android-ink)}
+.companion-links a.android .platform{filter:brightness(0) saturate(100%) invert(12%) sepia(19%) saturate(1160%) hue-rotate(115deg) brightness(88%) contrast(96%)}
+.companion-links a.android .arrow{color:var(--android-ink)}
+.companion-links a.android:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(61,220,132,.28);filter:brightness(1.06)}
+.companion-links a.ios{background:var(--ios);border-color:var(--ios);color:var(--ios-ink)}
+.companion-links a.ios .platform{filter:brightness(0) saturate(100%) invert(9%) sepia(19%) saturate(700%) hue-rotate(175deg) brightness(88%) contrast(96%)}
+.companion-links a.ios .arrow{color:var(--ios-ink)}
+.companion-links a.ios:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(201,214,228,.24);filter:brightness(1.05)}
+.companion-links a.source{background:var(--source);border-color:var(--source);color:var(--source-ink)}
+.companion-links a.source .arrow{color:var(--source-ink)}
+.companion-links a.source:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(167,139,250,.28);filter:brightness(1.06)}
 
 /* The feature cards, one colour each. */
 .feature-heading{font-family:var(--pixel);font-size:var(--t-h2);margin:3.2rem 0 1.5rem;letter-spacing:-.01em}
