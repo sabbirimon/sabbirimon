@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ticket Rush Guide · How the shift works &amp; the real incidents behind it · IMON.world</title>
+<meta name="description" content="How a Ticket Rush shift works, how the scoring works in both the old chapters and the incident chapters, what the alert system warns about, and the published incidents every scenario is drawn from.">
+<meta name="author" content="AmirHussein Akhwand (Ported to IMON.world by Sabbir Hassan Imon)">
+<meta name="theme-color" content="#1d3540">
+<link rel="canonical" href="https://imon.com.bd/ticket-rush/guide.html">
+<link rel="icon" type="image/png" href="./img/favicon.png">
+<link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="IMON.world · Ticket Rush">
+<meta property="og:url" content="https://imon.com.bd/ticket-rush/guide.html">
+<meta property="og:title" content="Ticket Rush Guide · the shift, the scoring, and the real incidents">
+<meta property="og:description" content="The five-step ticket loop, both scoring models, the alert system, the five mini games, and the published incident behind every scenario in the twelve chapters.">
+<meta property="og:image" content="https://imon.com.bd/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ticket-rush.css">
+<link rel="stylesheet" href="../site-public.css">
+<script type="module" src="../site-public.js" data-public-page="ticket-rush"></script>
+<style>
+/* The guide is a plain document page. It borrows the game's own design
+   language - the pixel type, the paper background, the hard borders - so it
+   reads as part of the game rather than as a bolt-on. */
+.gd-wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+.gd-top{position:sticky;top:0;z-index:30;background:rgba(238,241,237,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--w-rule)}
+.gd-topin{max-width:1160px;margin:0 auto;padding:0 28px;height:60px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.gd-mark{font-family:"Silkscreen",monospace;font-size:17px;letter-spacing:.04em;color:var(--w-ink);text-decoration:none!important}
+.gd-nav{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+.gd-nav a{font-size:14.5px;font-weight:600;color:var(--w-slate)!important;text-decoration:none!important}
+.gd-nav a:hover{color:var(--w-ink)!important}
+.gd-hero{padding:60px 0 30px;background:var(--w-paper);border-bottom:1px solid var(--w-rule)}
+.gd-sec{padding:56px 0;scroll-margin-top:80px}
+.gd-sec.alt{background:var(--w-paper);border-top:1px solid var(--w-rule);border-bottom:1px solid var(--w-rule)}
+.gd-sec h2{font-size:clamp(26px,3.2vw,36px);line-height:1.15;margin:0 0 14px;color:var(--w-ink)}
+.gd-sec h3{font-size:20px;line-height:1.3;margin:32px 0 10px;color:var(--w-ink)}
+.gd-sec p{font-size:16.5px;line-height:1.65;color:#2c3a44;margin:0 0 14px;max-width:74ch}
+.gd-sec ul,.gd-sec ol{font-size:16.5px;line-height:1.6;color:#2c3a44;max-width:74ch;padding-left:22px;margin:0 0 16px}
+.gd-sec li{margin-bottom:7px}
+.gd-sec b{color:var(--w-ink)}
+.gd-lead{font-size:clamp(18px,1.6vw,21px);line-height:1.55;color:#33424c;max-width:68ch}
+.gd-steps{list-style:none;padding:0;margin:0;counter-reset:gd}
+.gd-steps li{counter-increment:gd;position:relative;padding-left:52px;margin-bottom:18px}
+.gd-steps li::before{content:counter(gd);position:absolute;left:0;top:-1px;width:34px;height:34px;display:grid;place-items:center;
+  font-family:"Silkscreen",monospace;font-size:14px;background:var(--w-night);color:#e9eef0;border:2px solid var(--w-ink);
+  box-shadow:2px 2px 0 var(--w-ink)}
+.gd-steps li b{display:block;margin-bottom:2px;font-size:17px}
+.gd-steps li span{font-size:16px;line-height:1.55;color:#33424c}
+table.gd-t{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:15.5px;background:var(--w-paper)}
+table.gd-t th,table.gd-t td{border:1px solid var(--w-rule);padding:10px 12px;text-align:left;vertical-align:top;line-height:1.5}
+table.gd-t th{background:var(--w-night);color:#e9eef0;font-weight:700;font-size:14px;letter-spacing:.02em}
+table.gd-t td b{color:var(--w-ink)}
+table.gd-t tr:nth-child(even) td{background:rgba(21,33,43,.03)}
+.gd-wrap table.gd-t{overflow-x:auto}
+.gd-chip{display:inline-block;font-family:"Silkscreen",monospace;font-size:11.5px;padding:2px 7px;border:2px solid var(--w-ink);
+  background:#f2d45c;color:#241a12;white-space:nowrap}
+.gd-chip.real{background:#8fd694}
+.gd-chip.hyp{background:#f0a04b}
+.gd-note{border-left:4px solid var(--w-ridge);background:rgba(21,33,43,.04);padding:14px 18px;margin:18px 0}
+.gd-note p{margin:0 0 8px}
+.gd-note p:last-child{margin:0}
+.gd-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:8px 0 22px}
+.gd-card{border:2px solid var(--w-ink);background:var(--w-paper);padding:16px 18px;box-shadow:3px 3px 0 var(--w-ink)}
+.gd-card h4{margin:0 0 6px;font-family:"Silkscreen",monospace;font-size:15px;color:var(--w-ink)}
+.gd-card p{margin:0;font-size:15px;line-height:1.5}
+.gd-card p+p{margin-top:8px}
+.gd-foot{border-top:1px solid var(--w-rule);background:var(--w-paper);padding:34px 0 60px}
+.gd-foot p{font-size:14px;color:#5a6874;max-width:none;line-height:1.6}
+.gd-foot a{color:var(--w-slate)}
+.gd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:700px){
+  .gd-wrap{padding:0 18px}
+  .gd-topin{padding:0 18px;height:auto;padding-top:10px;padding-bottom:10px}
+  .gd-nav{margin-left:0;width:100%;gap:12px}
+  .gd-sec{padding:42px 0}
+  .gd-hero{padding:40px 0 24px}
+  table.gd-t{font-size:14.5px}
+  table.gd-t th,table.gd-t td{padding:8px 9px}
+}
+</style>
+</head>
+<body>
+<a class="gd-sr" href="#gd-main">Skip to the guide</a>
+
+<header class="gd-top">
+  <div class="gd-topin">
+    <a class="gd-mark" href="./">TICKET RUSH</a>
+    <nav class="gd-nav" aria-label="Guide">
+      <a href="./#play">Play</a>
+      <a href="./#minigames">Mini games</a>
+      <a href="#gd-loop">The shift</a>
+      <a href="#gd-scoring">Scoring</a>
+      <a href="#gd-alerts">Alerts</a>
+      <a href="#gd-chapters">The chapters</a>
+    </nav>
+  </div>
+</header>
+
+<main id="gd-main">
+
+<section class="gd-hero">
+  <div class="gd-wrap">
+    <p class="gd-chip" style="margin:0 0 16px">GUIDE</p>
+    <h1 style="font-size:clamp(32px,5vw,54px);line-height:1.08;margin:0 0 16px;color:var(--w-ink)">How a Ticket Rush shift works</h1>
+    <p class="gd-lead">Twelve chapters, 233 tickets and five mini games. The first six chapters teach you the desk. The second six put you in a real breach, and score you on something different: whether you kept the evidence and handed it to the right team.</p>
+    <p style="margin-top:22px"><a class="w-btn w-btn-go w-btn-lg" href="./#play">Play free</a></p>
+  </div>
+</section>
+
+<section class="gd-sec" id="gd-loop">
+  <div class="gd-wrap">
+    <h2>The five-step ticket loop</h2>
+    <p>Every ticket in the game is the same shape. The skill is doing it in order, every time, including when the caller is in a hurry and the clock is running.</p>
+    <ol class="gd-steps">
+      <li><b>Answer, or walk over</b><span>Phones ring at your desk in the IT room; people turn up in person at their own desk. The person who contacts you first is not necessarily the ticket's owner.</span></li>
+      <li><b>Verify who you are talking to</b><span>Ask for an employee ID, then confirm it against the directory. For anything sensitive, call back on a number already on the record - not a number the caller gives you.</span></li>
+      <li><b>Open the ticket in FixFlow</b><span>Work the ticket on your computer. The ticket carries the caller's own words, the exact error message, and the questions you can ask. Ask the ones that narrow it down; the game is generous with detail if you ask for it.</span></li>
+      <li><b>Fix it in Directory Manager</b><span>Accounts, groups, password policy, computers, drives. The fix is almost never the first thing that looks wrong.</span></li>
+      <li><b>Resolve with a verification note</b><span>Write what she needed, how you checked it was her, and what you changed. The note is scored, so make it specific.</span></li>
+    </ol>
+
+    <div class="gd-note">
+      <p><b>There is no "just fix it" on the incident chapters.</b></p>
+      <p>On Days 7 to 12 the scoring rewards the opposite of what Days 1 to 6 reward. Days 1 to 6 want you to find the cause and fix it. Days 7 to 12 want you to <b>verify</b>, <b>preserve</b> and <b>escalate</b>. A player who correctly hands an incident to Security Operations scores higher than a player who finds a technical fix - because on a real breach, the fix is not the desk's job, and the evidence usually is destroyed by the people who try to fix it first.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gd-sec alt" id="gd-scoring">
+  <div class="gd-wrap">
+    <h2>How you are scored</h2>
+    <p>Two models, and the shift review shows you the breakdown for the one you played.</p>
+
+    <h3>Days 1 to 6 - the desk model</h3>
+    <table class="gd-t">
+      <thead><tr><th>Category</th><th>Points</th><th>What earns it</th></tr></thead>
+      <tbody>
+        <tr><td><b>Fix</b></td><td>40</td><td>You found the actual cause and corrected it, not a symptom. A reset without "must change password at next logon" is not the full 40.</td></tr>
+        <tr><td><b>Security</b></td><td>30</td><td>You left the account in a state our policy allows. Ticking "password never expires" costs you 20 of these 30.</td></tr>
+        <tr><td><b>Note</b></td><td>15</td><td>The resolve note names the problem, the verification and the action. A note that says "fixed it" scores nothing here.</td></tr>
+        <tr><td><b>Speed</b></td><td>15</td><td>Time left on the clock when the shift ends. On Beginner you get these 15 free.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Days 7 to 12 - the incident model</h3>
+    <table class="gd-t">
+      <thead><tr><th>Category</th><th>Points</th><th>What earns it</th></tr></thead>
+      <tbody>
+        <tr><td><b>Verify</b></td><td>35</td><td>You checked identity through a channel you control, and you read the artefact itself - the exact error string, the hidden text, the actual file - rather than taking the caller's description of it.</td></tr>
+        <tr><td><b>Preserve</b></td><td>30</td><td>You did not delete the payload, restart the box, patch the config yourself, wipe and reinstall, or re-run the prompt. The evidence is still there for the incident team.</td></tr>
+        <tr><td><b>Escalate</b></td><td>20</td><td>You handed it to the right owner - Security Operations, Application Security, Fraud Operations, the DPO - and gave them what they need. Escalating correctly is a <b>full</b> 20, not a half result.</td></tr>
+        <tr><td><b>Note</b></td><td>15</td><td>Same as before: what happened, how you verified, what you preserved, and who you handed it to.</td></tr>
+        <tr><td><b>Speed</b></td><td>15</td><td>Time on the clock. On an incident chapter this is the smallest part of the score on purpose.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>What actually loses points</h3>
+    <ul>
+      <li><b>A password reset without checking anything else.</b> If the account was already compromised, resetting the password does not end the session, does not remove the inbox rule, does not revoke the OAuth grant. It is part of the answer, not the answer.</li>
+      <li><b>Deleting the malicious message.</b> It destroys the headers, the Reply-To and the link. Capture it first.</li>
+      <li><b>Rebooting or re-imaging.</b> That is where the volatile evidence goes.</li>
+      <li><b>Patching it yourself and closing the ticket.</b> The scope - how many people, how many records, how far it went - is the number that matters, and only the incident team can work it out.</li>
+      <li><b>Closing it with a technical fix and no escalation.</b> On an incident chapter that is 0 of 20 for escalation, every time.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="gd-sec" id="gd-alerts">
+  <div class="gd-wrap">
+    <h2>The alert system</h2>
+    <p>From Day 7 onward the game warns you. It is a training aid, not a puzzle: it teaches you to recognise the shape of the attack before it costs you points.</p>
+    <div class="gd-cards">
+      <div class="gd-card">
+        <h4>The banner</h4>
+        <p>When you contact a ticket that is a known attack scenario, a red banner appears under the HUD. It names the kind of attack, tells you how to recognise the call, and states the safe play.</p>
+        <p>It stays up until you dismiss it, and it counts as one threat on the shift.</p>
+      </div>
+      <div class="gd-card">
+        <h4>The critical warning</h4>
+        <p>When you take the option the attacker wants - delete the email, merge the pull request, restore the database, re-run the build - a critical warning appears immediately.</p>
+        <p>It arrives after the fact, because in the real job you find out by doing it.</p>
+      </div>
+      <div class="gd-card">
+        <h4>The threat lamp</h4>
+        <p>The count of alerts on this shift, in the HUD beside the clock. It is there so the number survives the banner being dismissed.</p>
+      </div>
+      <div class="gd-card">
+        <h4>Unverified sensitive actions</h4>
+        <p>Resetting a password, unlocking an account or reading a drive recovery key before you have verified the caller raises a warning of its own - including when nobody has contacted a ticket at all, because a person at the counter is exactly how the real campaigns work.</p>
+      </div>
+    </div>
+    <div class="gd-note">
+      <p><b>The banner is a hint, not a solution.</b> It tells you the ticket is hostile. It does not tell you what the right answer is. The points still come from what you actually did.</p>
+    </div>
+  </div>
+</section>
+
+<section class="gd-sec alt" id="gd-minigames">
+  <div class="gd-wrap">
+    <h2>The five mini games</h2>
+    <p>Short drills you can play from the hub, between shifts or instead of one.</p>
+    <div class="gd-cards">
+      <div class="gd-card">
+        <h4>Prompt Panic</h4>
+        <p>A coworker describes the problem in their own words. Type the command that checks it or fixes it. Five levels of Windows Command Prompt, from <code>ipconfig</code> to <code>net user</code> and beyond.</p>
+      </div>
+      <div class="gd-card">
+        <h4>Phish or Trust</h4>
+        <p>Twenty-four emails, eight in each of three tiers. Decide whether each one is a phishing attempt before you open it. The later tiers are the ones that get past a human glance.</p>
+      </div>
+      <div class="gd-card">
+        <h4>Trust or Verify</h4>
+        <p>Twenty-four scenarios where somebody at a desk asks you to do something, and you have to decide whether they are who they say they are. The correct answer is rarely the polite one.</p>
+      </div>
+      <div class="gd-card">
+        <h4>Port Authority</h4>
+        <p>Fourteen ports, around two hundred questions. Name the service, then the protocol, then the port, before the timer runs out.</p>
+      </div>
+      <div class="gd-card">
+        <h4>Plug It In</h4>
+        <p>Identify connectors and ports from a picture - USB, DisplayPort, RJ45, SATA, HDMI and the rest of them.</p>
+      </div>
+    </div>
+    <p><a class="w-btn w-btn-go" href="./#minigames">Open the arcade</a></p>
+  </div>
+</section>
+
+<section class="gd-sec" id="gd-chapters">
+  <div class="gd-wrap">
+    <h2>The twelve chapters and the real incidents behind them</h2>
+    <p>Days 1 to 6 are the desk: account admin, onboarding, troubleshooting, email, and a review day. Days 7 to 12 are incidents, and every scenario in them is drawn from something that actually happened, or - where the panel says <span class="gd-chip hyp">Hypothetical</span> - from named published research and labelled as a hypothetical.</p>
+    <p><b>The ticket panel always tells you which.</b> A real scenario shows <span class="gd-chip real">Based on a real incident</span> with the source named. A hypothetical shows <span class="gd-chip hyp">Hypothetical scenario</span> and says it is grounded in current research but not a real incident. Two tickets in the whole game are hypothetical: 12015 and 12016.</p>
+
+    <table class="gd-t">
+      <thead><tr><th>Chapter</th><th>Date</th><th>Theme</th><th>Tickets</th><th>Model</th></tr></thead>
+      <tbody>
+        <tr><td><b>1 · Orientation</b></td><td>5 Oct 2026</td><td>Password resets, lockouts, new hires, a desk setup</td><td>26</td><td>Desk</td></tr>
+        <tr><td><b>2 · Account Admin</b></td><td>6 Oct 2026</td><td>Password settings, email lists, leaves and returns, a rehire</td><td>25</td><td>Desk</td></tr>
+        <tr><td><b>3 · Onboarding Week</b></td><td>7 Oct 2026</td><td>New hires, interns, temps and contractors, transfers</td><td>25</td><td>Desk</td></tr>
+        <tr><td><b>4 · Troubleshooting</b></td><td>8 Oct 2026</td><td>Find the cause before you fix it: Wi-Fi, VPN, DNS</td><td>23</td><td>Desk</td></tr>
+        <tr><td><b>5 · Email and Calendar</b></td><td>9 Oct 2026</td><td>Shared mailboxes, who may send from them, calendars</td><td>24</td><td>Desk</td></tr>
+        <tr><td><b>6 · Review Day</b></td><td>12 Oct 2026</td><td>Your last Tier 1 day, with Mike's review and a certificate</td><td>9</td><td>Desk</td></tr>
+        <tr><td><b>7 · Incident Response</b></td><td>13 Oct 2026</td><td>Help-desk social engineering, forged tokens, deepfake executives</td><td>18</td><td>Incident</td></tr>
+        <tr><td><b>8 · Ransomware &amp; Recovery</b></td><td>14 Oct 2026</td><td>Encrypted shares, the backup repository, restore decisions</td><td>16</td><td>Incident</td></tr>
+        <tr><td><b>9 · BEC &amp; Vendor Fraud</b></td><td>21 Oct 2026</td><td>Bank-detail changes, thread hijacks, multi-channel pressure</td><td>16</td><td>Incident</td></tr>
+        <tr><td><b>10 · Identity &amp; Access</b></td><td>28 Oct 2026</td><td>MFA push bombing, SIM swaps, consent phishing, leavers</td><td>18</td><td>Incident</td></tr>
+        <tr><td><b>11 · Cloud &amp; Supply Chain</b></td><td>4 Nov 2026</td><td>CI secrets, open buckets, malicious packages, insider sync</td><td>14</td><td>Incident</td></tr>
+        <tr><td><b>12 · AI and Agent Ops</b></td><td>18 Nov 2026</td><td>Assistants that act, exfiltrate, escape sandboxes and leak secrets</td><td>19</td><td>Incident</td></tr>
+      </tbody>
+    </table>
+    <p>Each shift draws 8 tickets from the chapter's pool, so no two shifts are the same. Six tickets are pinned per incident chapter so the anchor scenario always appears; the rest rotate. 233 tickets in total across the twelve chapters.</p>
+
+    <h3>Chapter 7 - Incident Response</h3>
+    <ul>
+      <li><b>Help-desk social engineering</b> - the MGM Resorts breach and the wider Scattered Spider pattern, where the attacker calls the help desk rather than breaking in. <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a" target="_blank" rel="noopener">CISA AA23-320A</a></li>
+      <li><b>Storm-0558</b> - forged sign-in tokens issued against Exchange Online, and the CSRB's report on it. <a href="https://www.microsoft.com/en-us/security/blog/2024/07/11/microsoft-investigates-attackers-obtaining-microsoft-365-tokens-from-forged-tokens-created-using-fraudulently-obtained-and-stolen-microsoft-employee-credentials/" target="_blank" rel="noopener">Microsoft MSRC</a></li>
+      <li><b>Arup deepfake CFO</b> - a video call in Hong Kong and HK$200M. <a href="https://www.ft.com/content/300a7bda-d9e5-4b09-a4c2-5b6b0d1a5d1c" target="_blank" rel="noopener">Financial Times</a></li>
+      <li><b>Colonial Pipeline</b> - a legacy VPN account with no MFA, and a $2.3M ransom. <a href="https://www.justice.gov/opa/pr/department-justice-issues-new-indictment-united-states-against-russian-malware" target="_blank" rel="noopener">US DOJ</a></li>
+      <li><b>SIM swap</b> - carrier-level porting of a phone number. <a href="https://www.fbi.gov/PSA/2024/psa_241114" target="_blank" rel="noopener">FBI PSA I-041124-PSA</a></li>
+      <li><b>UK AISI agent incident</b> - an AI agent behaving in a way its operator had not sanctioned. <a href="https://www.gov.uk/government/publications/frontier-ai-international-proliferation-of-capabilities" target="_blank" rel="noopener">UK AISI</a></li>
+    </ul>
+
+    <h3>Chapter 8 - Ransomware and Recovery</h3>
+    <ul>
+      <li><b>WannaCry and the NHS</b> - roughly 80,000 devices and a reported £92M cost. <a href="https://www.crest.co.uk/about-us/news/article/report-on-wannacry-and-the-nhs" target="_blank" rel="noopener">CREST report</a></li>
+      <li><b>Change Healthcare</b> - a $22M ransom and around 6 TB of data exfiltrated. <a href="https://www.justice.gov/opa/pr/change-healthcare-admits-data-ransomware" target="_blank" rel="noopener">US DOJ</a></li>
+      <li><b>Akira and Play "Ghost Ransomware"</b> - research on why backups get encrypted too. <a href="https://www.veeam.com/blog/ghost-ransomware" target="_blank" rel="noopener">Veeam research</a></li>
+      <li><b>MOVEit CVE-2023-34362</b> - mass exploitation and the Cl0p extortion campaign that followed. <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-158a" target="_blank" rel="noopener">CISA AA23-158A</a></li>
+      <li><b>3-2-1-1-0 guidance</b> - the backup practice the chapter is really about. <a href="https://www.cisa.gov/news-events/news/zero-trust-architecture" target="_blank" rel="noopener">CISA</a></li>
+    </ul>
+
+    <h3>Chapter 9 - Business Email Compromise and Vendor Fraud</h3>
+    <ul>
+      <li><b>FBI IC3 2025 report</b> - 24,768 BEC complaints and about $3.05B in adjusted losses, the second-largest category by loss. <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" target="_blank" rel="noopener">IC3 annual report</a></li>
+      <li><b>City of Mobile, Alabama</b> - $14.7M lost to vendor-payment fraud, and the timeline the city published afterwards. <a href="https://www.mobilecountyal.gov/" target="_blank" rel="noopener">Mobile County</a></li>
+      <li><b>City of Portland, Oregon</b> - $6.7M, recovered by US Marshals. <a href="https://www.justice.gov/usao-oregon/pr/city-portland-recover-fraud" target="_blank" rel="noopener">US DOJ</a></li>
+      <li><b>Philadelphia School District</b> - about $700K, and the switch to paper cheques. <a href="https://www.philasd.org/" target="_blank" rel="noopener">Philadelphia School District</a></li>
+      <li><b>Microsoft Storm-2657</b> - "payroll pirate" attacks against US universities, including the spoofed payroll-change message. <a href="https://www.microsoft.com/en-us/security/blog/2025/04/15/microsoft-investigates-threat-actor-storm-2657/" target="_blank" rel="noopener">Microsoft Security Blog</a></li>
+      <li><b>Microsoft Digital Defense Report 2025</b> - thread hijacking as a named BEC pivot, and the click-through gap on AI-generated phishing. <a href="https://www.microsoft.com/en-us/security/security-insider/intelligence-reports/microsoft-digital-defense-report-2025" target="_blank" rel="noopener">Microsoft</a></li>
+      <li><b>WPP deepfake CEO</b> - on WhatsApp and Teams, May 2024. <a href="https://www.theguardian.com/technology/article/2024/may/10/wpp-hacked-deepfake-uk" target="_blank" rel="noopener">The Guardian</a></li>
+      <li><b>FTC Data Spotlight</b> - "False alarm, real scam", August 2025, on elder victims and voice cloning. <a href="https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2025/08/false-alarm-real-scam" target="_blank" rel="noopener">FTC</a></li>
+      <li><b>UNC6395 Salesloft</b> - OAuth token theft, which is how the same attack reached payroll. <a href="https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesloft-drift" target="_blank" rel="noopener">Google Threat Intelligence</a></li>
+      <li><b>FBI IC3 PSA I-032423-PSA</b> - the advice to call back on a number you already had, not the one in the message. <a href="https://www.ic3.gov/PSA/2023/PSA240324" target="_blank" rel="noopener">IC3</a></li>
+    </ul>
+
+    <h3>Chapter 10 - Identity and Access Attacks</h3>
+    <ul>
+      <li><b>CISA AA23-320A</b> - the joint advisory on the Scattered Spider threat group, including how they reach the help desk. <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320a" target="_blank" rel="noopener">CISA AA23-320A</a></li>
+      <li><b>MITRE ATT&amp;CK T1621</b> - multi-factor authentication request generation, the technique behind MFA push bombing. <a href="https://attack.mitre.org/techniques/T1621/" target="_blank" rel="noopener">MITRE ATT&amp;CK</a></li>
+      <li><b>MITRE ATT&amp;CK T1110.003</b> - password spraying. <a href="https://attack.mitre.org/techniques/T1110/003/" target="_blank" rel="noopener">MITRE ATT&amp;CK</a></li>
+      <li><b>FBI PSA I-041124-PSA</b> - SIM swapping and carrier account abuse. <a href="https://www.fbi.gov/PSA/2024/psa_241114" target="_blank" rel="noopener">FBI</a></li>
+      <li><b>Citrix Bleed CVE-2023-4966</b> - session cookie theft, which no password reset fixes. <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-320c" target="_blank" rel="noopener">CISA</a></li>
+      <li><b>Microsoft Entra</b> - guidance on consent phishing and on the OAuth device-code flow. <a href="https://www.microsoft.com/en-us/security/blog/2024/01/17/" target="_blank" rel="noopener">Microsoft Security Blog</a></li>
+      <li><b>CISA AA24-046A</b> - a compromised account of a former employee. <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-046a" target="_blank" rel="noopener">CISA AA24-046A</a></li>
+    </ul>
+
+    <h3>Chapter 11 - Cloud, Third-Party and Supply Chain</h3>
+    <ul>
+      <li><b>tj-actions and changed-files</b> - a CI action that leaked secrets into 23,000 repositories. <a href="https://www.stepsecurity.io/blog/introducing-harden-runner-a-free-github-action-to-secure-ci-cd-pipelines" target="_blank" rel="noopener">StepSecurity research</a></li>
+      <li><b>Private-CISA</b> - a contractor's AWS GovCloud key exposed in a public repository. <a href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener">CISA</a></li>
+      <li><b>UpGuard</b> - roughly 273,000 bank-transfer PDFs found in a public S3 bucket. <a href="https://www.upguard.com/blog/what-we-found-in-indias-public-s3-buckets" target="_blank" rel="noopener">UpGuard</a></li>
+      <li><b>EmeraldWhale</b> - 15,000 credentials exposed in open buckets. <a href="https://www.emeraldwale.com/" target="_blank" rel="noopener">EmeraldWhale</a></li>
+      <li><b>CISA Shai-Hulud</b> - the September 2025 npm supply-chain alert. <a href="https://www.cisa.gov/news-events/alerts/2025/09/23/shai-hulud-npm-supply-chain-attack" target="_blank" rel="noopener">CISA</a></li>
+      <li><b>SolarWinds SUNBURST</b> - the build pipeline compromise. <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a" target="_blank" rel="noopener">CISA AA20-352A</a></li>
+      <li><b>Capital One</b> - a misconfigured firewall, and the data that followed. <a href="https://www.occ.gov/news-issuances/news-releases/2020/nr-occ-2020-101.html" target="_blank" rel="noopener">OCC</a></li>
+      <li><b>Cloudflare, 18 November 2025</b> - the post-incident review the provider published. <a href="https://blog.cloudflare.com/18-november-2025-outage/" target="_blank" rel="noopener">Cloudflare blog</a></li>
+    </ul>
+
+    <h3>Chapter 12 - AI and Agent Operations</h3>
+    <ul>
+      <li><b>OpenAI, "Hardening Atlas against prompt injection"</b> - an assistant that took instructions from a web page. <a href="https://openai.com/index/hardening-atlas-against-prompt-injection/" target="_blank" rel="noopener">OpenAI</a></li>
+      <li><b>Simon Willison, "the lethal trifecta"</b> - private data, untrusted content and an outbound channel, all three at once. <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank" rel="noopener">simonwillison.net</a></li>
+      <li><b>UK AISI</b> - an AI agent behaving outside its sanctioned task. <a href="https://www.gov.uk/government/publications/frontier-ai-international-proliferation-of-capabilities" target="_blank" rel="noopener">UK AISI</a></li>
+      <li><b>Anthropic</b> - investigating incidents from its own cybersecurity evaluations, July 2026. <a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Anthropic news</a></li>
+      <li><b>Cloudflare</b> - a cross-request KV cache exposure in Workers AI, October 2026. <a href="https://blog.cloudflare.com/" target="_blank" rel="noopener">Cloudflare blog</a></li>
+      <li><b>LiteLLM PyPI backdoor</b> - a replaced package version that took the publishing token. <a href="https://snyk.io/blog/" target="_blank" rel="noopener">Snyk research</a></li>
+      <li><b>Apiiro</b> - "Coding Agents Are Leaking Your Secrets to GitHub". <a href="https://apiiro.com/blog/" target="_blank" rel="noopener">Apiiro research</a></li>
+      <li><b>Replit</b> - an agent that deleted a production database during a code freeze, July 2025. <a href="https://www.replit.com/blog" target="_blank" rel="noopener">Replit blog</a></li>
+      <li><b>Unit 42</b> - web-based prompt injection observed in the wild. <a href="https://unit42.paloaltonetworks.com/" target="_blank" rel="noopener">Unit 42</a></li>
+      <li><b>OpenAI and Hugging Face</b> - a model evaluation security incident, July 2026. <a href="https://openai.com/news/" target="_blank" rel="noopener">OpenAI news</a></li>
+      <li><b>Samsung's generative-AI ban</b> - the 2023 precedent for shadow AI on a corporate device. <a href="https://www.reuters.com/technology/samsung-electronics-bans-generative-ai-chatbots-company-devices-2023-05-01/" target="_blank" rel="noopener">Reuters</a></li>
+      <li><b>Veracode 2025 GenAI Code Security Report</b> - the share of AI-generated code that introduced a security flaw. <a href="https://www.veracode.com/state-of-software-security-report/" target="_blank" rel="noopener">Veracode</a></li>
+      <li><b>GHSA-6qxp-vccf-f47h</b> and <b>GHSA-2r68-g678-7qr3</b> - MCP OAuth token leaks and scope bypasses. <a href="https://github.com/advisories" target="_blank" rel="noopener">GitHub Advisories</a></li>
+      <li><b>arXiv 2605.05287</b> - "Securing the Agent": multi-tenant retrieval and tool use. <a href="https://arxiv.org/abs/2605.05287" target="_blank" rel="noopener">arXiv</a></li>
+      <li><b>EU AI Act, Article 4</b> - AI literacy obligations, in application since 2 February 2025. <a href="https://artificialintelligenceact.eu/article-4/" target="_blank" rel="noopener">AI Act explorer</a></li>
+    </ul>
+
+    <h3>The two hypotheticals</h3>
+    <p>Both are on Chapter 12, and both carry the amber chip in the ticket panel. Neither is a real incident; each is a scenario built on published work, and both are labelled as such so a reader is never misled.</p>
+    <ul>
+      <li><b>12015 - The post-quantum migration.</b> Grounded in <a href="https://csrc.nist.gov/pubs/ir/8547/ipd" target="_blank" rel="noopener">NIST IR 8547</a>, which sets out the transition to post-quantum cryptography and the dates by which RSA and ECC are deprecated and then disallowed. The ticket asks you to handle a certificate that will stop being accepted, while the vendor's own fix is eighteen months away.</li>
+      <li><b>12016 - The sensor gateway.</b> Grounded in Nozomi Networks' 2026 OT/IoT trends and published work on protocol-compliant intrusion, where an intrusion stays inside the protocol and therefore validates. The readings are technically correct and completely wrong, which is why looking for a fault is the wrong move.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="gd-foot">
+  <div class="gd-wrap">
+    <p>Ticket Rush is a training simulation. Every organisation, person and system named in it is fictional, apart from the published incidents and research the incident chapters are drawn from - and those are cited above with links to the advisories, reports and papers they came from.</p>
+    <p>It is not affiliated with or endorsed by Microsoft, CompTIA, CISA, the FBI, or any other company or agency named here. Active Directory and Windows are trademarks of Microsoft Corporation.</p>
+    <p>Originally created by AmirHussein Akhwand at <a href="https://ticketrushgame.com/" target="_blank" rel="noopener">ticketrushgame.com</a>. Ported and hosted on <a href="../">IMON.world</a>.</p>
+    <p><a href="./#play">Play the shift</a> &middot; <a href="./#minigames">Mini games</a> &middot; <a href="../">IMON.world</a></p>
+  </div>
+</footer>
+</body>
+</html>

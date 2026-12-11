@@ -204,6 +204,16 @@
       ]
     },
     {
+      "path": "/ticket-rush/",
+      "title": "Ticket Rush",
+      "summary": "A browser IT help desk simulator: 12 chapters and 233 tickets across five IT mini games. Chapters 1 to 6 teach normal Tier-1 support. Chapters 7 to 12 are incident-response chapters built from published real-world incidents — identity-led entry, ransomware, business email compromise, identity attacks, supply chain, and AI and agent operations — where the correct move is to verify, preserve evidence and escalate rather than to fix it yourself."
+    },
+    {
+      "path": "/ticket-rush/guide.html",
+      "title": "Ticket Rush guide",
+      "summary": "How the game works: the five-step ticket loop, the two scoring models, the alert system, the five mini games, and a table of every chapter with the real incidents behind its tickets."
+    },
+    {
       "path": "/credits.html",
       "title": "Source credits",
       "summary": "Where the course material came from: every source family, the licence that comes with it, and how many exercises each one covers. The counts are generated from the published course data."

@@ -37,6 +37,8 @@ const PAGES = [
   { path: 'quests.html', title: 'Mystery quest journal' },
   { path: 'arcade/', title: 'Pixel Arcade' },
   { path: 'arcade/puzzles/', title: 'Word and brain games' },
+  { path: 'ticket-rush/', title: 'Ticket Rush help desk simulator' },
+  { path: 'ticket-rush/guide.html', title: 'Ticket Rush guide' },
   { path: 'gridworks/', title: 'Gridworks' },
   { path: 'tools/', title: 'Developer toolbox and sound library' },
   { path: 'meshlit/', title: 'Meshlit' },

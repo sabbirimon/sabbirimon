@@ -6187,7 +6187,9 @@ const UPDATES_NEXT=["New game modes","Building a PC from parts on the workbench"
    top menu, the phone menu, the page's own section bar and the footer, so they never disagree.
    Section links look like #game/days (page, then section). Old links (#home, #about, #support) still work. */
 const SITE=[
- {id:"game",label:"The game",title:"How the game works",subs:[["shift","How a shift works"],["days","The days"],["tools","Your tools"],["minigames","Mini games"],["difficulty","Difficulty"],["controls","Controls"],["devices","Phones and tablets"]]},
+ /* IMON addition: the "guide" sub is a real page, not a hash section, so the
+    link is written out by hand rather than through wLink(). */
+ {id:"game",label:"The game",title:"How the game works",subs:[["shift","How a shift works"],["days","The days"],["tools","Your tools"],["minigames","Mini games"],["difficulty","Difficulty"],["controls","Controls"],["devices","Phones and tablets"]],link:"guide.html",linkLabel:"Full guide"},
  {id:"minigames",label:"Mini games",title:"Mini games",isNew:true,subs:[]},
  {id:"learn",label:"Skills & A+",title:"What you'll learn",subs:[["skills","Skills by topic"],["method","Troubleshooting method"],["career","Career path"]]},
  {id:"about",label:"About & Credits",title:"About Ticket Rush",subs:[["story","The story"],["faq","Questions"],["privacy","Privacy"],["contact","Credits & links"]]}];
@@ -6236,7 +6238,9 @@ const SITE_URL="https://imon.com.bd/ticket-rush";
 const PAGE_PATHS={home:"#home",game:"#game",minigames:"#minigames",learn:"#learn",schools:"#work",updates:"#updates",about:"#about"};
 const wLink=(p,s)=>{if(p==="home"&&!s)return"#home";const base=p==="schools"?"work":(p||"home");return"#"+base+(s?"/"+s:"")};
 function imonBar(){
-  return`<div class="tr-imonbar"><div class="tr-imonin"><a href="../" class="tr-imonbrand"><span class="tr-imonmark" aria-hidden="true">I</span><span>IMON.WORLD</span></a><nav class="tr-imonlinks" aria-label="IMON navigation"><a href="../courses.html">Courses</a><a href="../support.html">Device Support Lab</a><a href="../arcade/">Pixel Arcade</a><a href="#play">Play Shift</a><a href="#minigames">5 Mini Games</a><a href="#me">My Badge</a></nav></div></div>`;
+  /* IMON addition: the guide is a real page of its own, so it is a real link
+     in the bar rather than a hash route the game handles. */
+  return`<div class="tr-imonbar"><div class="tr-imonin"><a href="../" class="tr-imonbrand"><span class="tr-imonmark" aria-hidden="true">I</span><span>IMON.WORLD</span></a><nav class="tr-imonlinks" aria-label="IMON navigation"><a href="../courses.html">Courses</a><a href="../support.html">Device Support Lab</a><a href="../arcade/">Pixel Arcade</a><a href="#play">Play Shift</a><a href="#minigames">5 Mini Games</a><a href="guide.html">Guide</a><a href="#me">My Badge</a></nav></div></div>`;
 }
 /* The IMON bar and the game's own header are both sticky inside #screen, so
    they need to know about each other. The bar's height is measured and
@@ -6249,14 +6253,16 @@ function syncImonBar(){
   document.documentElement.style.setProperty("--tr-bar-h",h+"px");
 }
 function siteNav(active){
+  /* IMON addition: a group can carry one extra real-page link (the guide),
+     which is rendered with its own href instead of a hash route. */
   const grp=g=>`<li class="w-tab${active===g.id?" on":""}"><a href="${wLink(g.id)}" class="w-tablink"${active===g.id?' aria-current="page"':""}>${g.short||g.label}${g.isNew?'<span class="w-newtag" title="New">New</span>':""}</a>
-   ${g.subs.length?`<ul class="w-drop">${g.subs.map(s=>`<li><a href="${wLink(g.id,s[0])}">${s[1]}</a></li>`).join("")}</ul>`:""}</li>`;
+   ${g.subs.length||g.link?`<ul class="w-drop">${g.subs.map(s=>`<li><a href="${wLink(g.id,s[0])}">${s[1]}</a></li>`).join("")}${g.link?`<li><a href="${g.link}">${g.linkLabel||"Guide"}</a></li>`:""}</ul>`:""}</li>`;
   return`${active==="play"?"":'<button type="button" class="w-skip" data-wskip>Skip to content</button>'}${imonBar()}<header class="w-top"><div class="w-topin">
    <a href="#home" class="w-mark" aria-label="Ticket Rush home">TICKET RUSH</a>
    <nav class="w-nav" aria-label="Site"><ul class="w-tabs">${SITE.map(grp).join("")}</ul></nav>
    <div class="w-acts">${kofiBtn("w-btn-quiet w-coffee")}${active==="play"?"":'<a href="#play" class="w-btn w-btn-go">Play free</a>'}
     <button class="w-menubtn" type="button" aria-expanded="false" aria-controls="w-menu" data-wmenu><span class="w-bars" aria-hidden="true"></span><span class="w-menut">Menu</span></button></div></div>
-   <div class="w-menu" id="w-menu" hidden><a href="#home" class="w-menuhome">Home</a>${SITE.map(g=>`<div class="w-menugrp"><a href="${wLink(g.id)}" class="w-menuh">${g.label}${g.isNew?'<span class="w-newtag">New</span>':""}</a>${g.subs.map(s=>`<a href="${wLink(g.id,s[0])}">${s[1]}</a>`).join("")}</div>`).join("")}
+   <div class="w-menu" id="w-menu" hidden><a href="#home" class="w-menuhome">Home</a>${SITE.map(g=>`<div class="w-menugrp"><a href="${wLink(g.id)}" class="w-menuh">${g.label}${g.isNew?'<span class="w-newtag">New</span>':""}</a>${g.subs.map(s=>`<a href="${wLink(g.id,s[0])}">${s[1]}</a>`).join("")}${g.link?`<a href="${g.link}">${g.linkLabel||"Guide"}</a>`:""}</div>`).join("")}
     <div class="w-menuacts">${kofiBtn("w-btn-quiet")}${active==="play"?"":'<a href="#play" class="w-btn w-btn-go">Play free</a>'}</div></div></header>`;
 }
 // The bar under a page's title that jumps to its sections (and shows which one you're reading)
@@ -6266,7 +6272,7 @@ const sec=(page,id,title,body,cls)=>`<section class="w-sec ${cls||""}" id="s-${p
 function siteFooter(){return`<footer class="w-foot"><div class="w-wrap">
   <div class="w-foottop"><div class="w-footbrand"><a href="#home" class="w-mark">TICKET RUSH</a><p>Your first IT job, before your first IT job.</p>
    <div class="w-footacts"><a href="#play" class="w-btn w-btn-go">Play free</a>${kofiBtn("w-btn-ghost")}</div><p class="w-footfind">Find us on</p>${socialRow("w-socrow-foot")}</div>
-   <div class="w-footcols">${SITE.map(g=>`<div><a href="${wLink(g.id)}" class="w-footh">${g.label}</a>${g.id==="minigames"?`<a href="#minigames">All five games</a><a href="#play/arcade">Open the arcade</a>`:g.subs.map(s=>`<a href="${wLink(g.id,s[0])}">${s[1]}</a>`).join("")}</div>`).join("")}</div></div>
+   <div class="w-footcols">${SITE.map(g=>`<div><a href="${wLink(g.id)}" class="w-footh">${g.label}</a>${g.id==="minigames"?`<a href="#minigames">All five games</a><a href="#play/arcade">Open the arcade</a>`:g.subs.map(s=>`<a href="${wLink(g.id,s[0])}">${s[1]}</a>`).join("")}${g.link?`<a href="${g.link}">${g.linkLabel||"Guide"}</a>`:""}</div>`).join("")}</div></div>
   <div class="w-footbase"><p>Originally created by ${CREATOR} (<a href="https://ticketrushgame.com/" target="_blank" rel="noopener">ticketrushgame.com</a>) &middot; Ported &amp; hosted on <a href="../">IMON.world</a>. Follow @ticketrushgame on <a href="${IG}" target="_blank" rel="noopener">Instagram</a> and <a href="${TIKTOK}" target="_blank" rel="noopener">TikTok</a>, or email <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>
    <p class="w-legal">&copy; 2026 ${CREATOR}. Ridgeline Logistics, everyone in it, and every app and product name in the game are fictional. Ticket Rush is a training simulation and isn't affiliated with or endorsed by Microsoft, CompTIA, or any other company. Active Directory and Windows are trademarks of Microsoft Corporation. CompTIA and A+ are trademarks of CompTIA, Inc.</p></div>
  </div></footer>`}
@@ -6376,7 +6382,10 @@ function renderGamePage(){
     <p class="w-intro">Everyone in the office gets a new name and face each shift, and tickets are drawn from a bigger pool in a new order, so you learn the skill instead of memorizing answers.</p>
     <p class="w-intro">You get your own badge too: put your name on it, pick your look, earn XP and skill badges, collect every case file and finish with a certificate of completion.</p>`)}
    ${sec("game","days",`The ${maxDay()} days`,`<div class="w-daylist">${days.map((d,i)=>`<article><span class="w-dayn">Day ${i+1}</span><h3>${d.name.replace(/^Day \d+: /,"")}</h3><p>${esc(d.desc)}</p></article>`).join("")}</div>
-    <p class="w-intro">Days unlock in order. Once you've finished a day, you can replay it any time from the title screen.</p>`,"w-alt")}
+    <p class="w-intro">Days unlock in order. Once you've finished a day, you can replay it any time from the title screen.</p>
+    <!-- IMON addition: the guide page lists every chapter with the real incidents
+         behind its tickets, so the days section links straight to it. -->
+    <p class="w-intro">Days 7 to 12 are incident-response chapters built from published real-world incidents. <a href="guide.html">The guide</a> lists every chapter with the incident each ticket came from.</p>`,"w-alt")}
    ${sec("game","tools","Your tools",`<div class="w-split">${shot("office","The office in the game, with coworkers at their desks")}<dl class="w-defs">${apps.map(a=>`<div><dt>${a[0]}</dt><dd>${a[1]}</dd></div>`).join("")}</dl></div>`)}
    ${sec("game","minigames","Mini games",`<p class="w-intro">Short games for practicing one skill at a time. Every game has a practice mode with no timer, every answer explains why, and mini games don't change your shift scores.</p>
     <p class="w-swipe" aria-hidden="true">Swipe to see all five &rarr;</p>${miniCards()}
@@ -6395,6 +6404,10 @@ function renderGamePage(){
       <figure class="w-dev w-dev-wide"><div class="w-bez"><img src="./img/phone-pc.jpg" width="1500" height="684" loading="lazy" alt="A phone turned sideways showing the FixFlow ticket queue on the work computer"></div><figcaption>Phone, sideways: your work computer</figcaption></figure>
       <figure class="w-dev w-dev-tab"><div class="w-bez"><img src="./img/tablet.jpg" width="2048" height="1536" loading="lazy" alt="Phone mode on a tablet held sideways, with the D-pad on the left and A and B on the right"></div><figcaption>Tablet: the same controls with a bigger view of the office</figcaption></figure>
      </div></div></div>`)}
+   <!-- IMON addition: the guide is a real page of its own, so it gets its own
+        link block rather than a hash route the game would have to handle. -->
+   ${sec("game","guide","The full guide",`<p class="w-intro">The <a href="guide.html">Ticket Rush guide</a> is the long version: the five-step ticket loop, both scoring models, the alert system, the five mini games, and a table of all ${maxDay()} chapters with the real incidents behind their tickets.</p>
+    <p><a href="guide.html" class="w-btn w-btn-go">Open the guide</a></p>`,"w-alt")}
    ${sec("game","play","",`<div class="w-cta"><h2>Ready for your first shift?</h2><a href="#play" class="w-btn w-btn-go w-btn-lg">Play free</a></div>`)}
   </main>${siteFooter()}`;
 }

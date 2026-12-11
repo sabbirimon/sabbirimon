@@ -36,7 +36,8 @@ The main site. Sections:
 - [Meshlit](https://imon.com.bd/meshlit/) — local GGUF chat and agents on Android, plus a native desktop coding workspace and device pairing.
 - [Pixel world](https://imon.com.bd/#pixel-world) — an illustrated pixel scene with a live weather layer, World Studio controls, day/night cycle and optional synthesised ambience.
 - [Arcade](https://imon.com.bd/#arcade) — free browser games: Snake, Surf, 2048, Ludo, Puzzle, Dev Slots and a racer. No payments, no wagers.
-- [Ticket Rush](https://imon.com.bd/ticket-rush/) — full browser IT help desk simulator with 6 chapters (132 tickets) and 5 IT mini games (Prompt Panic, Phish or Trust, Trust or Verify, Port Authority, Plug It In), originally created by AmirHussein Akhwand and ported for IMON.world learners.
+- [Ticket Rush](https://imon.com.bd/ticket-rush/) — full browser IT help desk simulator with 12 chapters (233 tickets) and 5 IT mini games (Prompt Panic, Phish or Trust, Trust or Verify, Port Authority, Plug It In), originally created by AmirHussein Akhwand and ported for IMON.world learners. Chapters 1 to 6 are the original help-desk training. Chapters 7 to 12 are incident-response chapters built from published real-world incidents, every ticket naming the incident it came from; the last chapter mixes real AI-lab and model-provider incidents with clearly labelled hypotheticals.
+- [Ticket Rush guide](https://imon.com.bd/ticket-rush/guide.html) — how the game works: the five-step ticket loop, the two scoring models, the alert system, the five mini games, and a table of every chapter with the real incidents behind its tickets.
 - [Daily](https://imon.com.bd/#news) — live technology and science/space headlines plus a daily computer-science quiz.
 - [Map](https://imon.com.bd/#map) — a searchable atlas with 176 country and territory outlines and optional approximate country selection.
 - [Achievements](https://imon.com.bd/#achievements) — badges earned from the games and labs.
