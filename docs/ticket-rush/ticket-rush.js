@@ -106,8 +106,6 @@ const MODELS={
  fix:{key:"fix",max:{fix:40,sec:30,note:15,spd:15},
    cats:[["Fix","fix",40],["Security","sec",30],["Notes","note",15],["Speed and patience","spd",15]]},
  ir:{key:"ir",max:{ver:30,pres:25,esc:20,note:15,spd:10},
-   cats:[["Verify","ver",30],["Preserve","pres",25],["Escalate","esc",20],["Notes","note",15],["Speed and patience","spd",10]]},
- ai:{key:"ai",max:{ver:30,pres:25,esc:20,note:15,spd:10},
    cats:[["Verify","ver",30],["Preserve","pres",25],["Escalate","esc",20],["Notes","note",15],["Speed and patience","spd",10]]}};
 /* The model a day uses. A day without a model of its own is a fix day. */
 function modelFor(day){const D=DAYS[day];return(D&&D.model&&MODELS[D.model])||MODELS.fix}
@@ -3596,7 +3594,6 @@ function resolveName(ctx,raw,via){const name=String(raw||"").toLowerCase().repla
   if(!ip)return{err:"unknown"};
   if(ctx==="remote"){const w=winState().ws;if(!wsDnsInternal())return{err:"internal"};if(via!=="nslookup"&&w.negCache)return{err:"cached"}}
   return{ip,fqdn:short+".ridgeline.local"}}
-function hostUp(ip){return!/^10\.20\.9\./.test(ip)}
 function pingOut(ctx,arg){const r=resolveName(ctx,arg,"ping");
   if(!arg)return["The syntax of the command is incorrect. Try: ping fs01"];
   if(r.err)return[{t:"Ping request could not find host "+arg+". Please check the name and try again.",c:"err"}];
@@ -6073,7 +6070,6 @@ const BENCH_IDS=Object.keys(BENCH_JOBS).map(Number);
 function benchJobId(){const tk=(S.tickets||[]).find(t=>t.bench&&t.status==="open")||(S.tickets||[]).find(t=>t.bench);return tk?tk.id:3011}
 function benchJobDef(){return BENCH_JOBS[benchJobId()]||BENCH_JOBS[3011]}
 function benchSteps(){return benchJobDef().steps}
-function benchParts(){const j=benchJobDef(),o={};j.parts.forEach(k=>o[k]=BENCH_PARTS[k]);return o}
 Object.assign(BENCH_ZONES,{
  batpack:{l:"Battery pack",r:b=>[72,104,146,46],show:b=>!b.panel&&benchJobId()===3023},
  bin:{l:"Battery recycling bin",r:b=>[50,163,60,27],show:b=>benchJobId()===3023},
@@ -6530,7 +6526,7 @@ const UPDATES=[
   "Phish or Trust: emails land in your inbox. Report the fakes and trust the real ones. After each one you see every red flag, or why it was safe.",
   "Trust or Verify: someone calls, walks up or messages you and wants something. Go ahead, verify first, or say no?",
   "Port Authority: send each ship to the right port number before it sails past. The ships keep getting faster.",
-  "Plug It In: name the port, or pick the one that fits the job. Twelve connectors, from Ethernet to DisplayPort.",
+  "Plug It In: name the port, or pick the one that fits the job. Thirty-five connectors, from Ethernet to DisplayPort.",
   "Each game has Play (three coffee cups, a streak bonus, stars and a best score) and Practice (no timer, no cups). Miss a few and you can practice just those.",
   "New Share button: post your finished shift, your badge and progress, your certificate or a mini game score to LinkedIn, X, Facebook or any app on your phone. It comes with a picture card and a ready-made post you can edit. Your certificate can also go straight onto your LinkedIn profile."]},
  {v:"2.2.2",date:"November 22, 2026",title:"Small fixes",short:"Day 5: Email and Calendar, now with lots of bug fixes across the whole game.",items:[
@@ -6676,7 +6672,6 @@ const SOC_SVG={
 const SOCIALS=[{k:"ig",name:"Instagram",url:IG,handle:"@ticketrushgame",line:"New updates, sneak peeks and behind the scenes."},
  {k:"tt",name:"TikTok",url:TIKTOK,handle:"@ticketrushgame",line:"Short clips of the calls, tickets and fixes in the game."}];
 const socA=(s,cls,inner)=>`<a href="${s.url}" target="_blank" rel="noopener" class="${cls}" aria-label="Ticket Rush on ${s.name}">${inner}</a>`;
-function socialCards(){return`<div class="w-socs">${SOCIALS.map(s=>socA(s,"w-soc w-soc-"+s.k,`<span class="w-socico">${SOC_SVG[s.k]}</span><span class="w-soctxt"><b>${s.name}</b><small>${s.handle}</small><span>${s.line}</span></span><span class="w-socgo" aria-hidden="true">&rarr;</span>`)).join("")}</div>`}
 function socialRow(cls){return`<div class="w-socrow ${cls||""}">${SOCIALS.map(s=>socA(s,"w-socdot w-soc-"+s.k,SOC_SVG[s.k])).join("")}</div>`}
 // Mini games showcase (home page and The game page). Cards open the mini games hub.
 const miniSite=()=>[{k:"cmd",name:"Prompt Panic",skill:"Command Prompt",desc:"A coworker describes the problem. Type the command that checks or fixes it."},
@@ -7044,13 +7039,11 @@ const SITE_ID_OF={home:"home",gamepage:"game",minigames:"minigames",learn:"learn
 // Words that make the hash a whole route of its own (the old links): #learn, #game/days, #play/arcade, #join/CODE, #support
 const HASH_ROUTES=["home","play","join","support","game","minigames","learn","schools","work","updates","about"];
 // The site page an address names: "/learn/" -> "learn", "/work/" -> "schools". null if it isn't a page address.
-function pathPage(){return"home"}
 function hashParts(){const raw=(location.hash||"").replace(/^#\/?/,"");let dec=raw;try{dec=decodeURIComponent(raw)}catch(e){}const h=dec.split("/"),w=(h[0]||"").toLowerCase();
   if(w&&HASH_ROUTES.includes(w))return{page:w,sec:h[1]||"",sub:h[2]||""};
   if(w==="me")return{page:"me",sec:"",sub:""};
   return{page:"home",sec:"",sub:""}}
 function routeFromHash(){const p=hashParts().page;return p==="play"?"play":p==="me"?"me":p==="support"?"home":p==="work"?"schools":p==="game"?"gamepage":SITE_PAGES.includes(p)?p:"home"}
-function tidyURL(){}
 let ROUTED="";
 function applyRoute(){
   if(classLink()){ROUTED=location.href;setHead("play");return}
@@ -7369,14 +7362,6 @@ document.addEventListener("input",e=>{if(e.target&&e.target.id==="hr-name"&&HR.d
 document.addEventListener("keydown",e=>{if(S&&(S.screen==="hr"||S.modal&&S.modal.type==="hr")&&e.key==="Enter"&&e.target&&e.target.id==="hr-name"){e.preventDefault();e.stopImmediatePropagation();hrSave()}
   else if(S&&S.modal&&S.modal.type==="hr"&&e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();hrSkip()}});
 
-/* ---------- Title screen notice and profile entry ---------- */
-function profileTitleBox(){
-  if(!PROF.asked&&isReturning())return`<div class="mecard"><b>New in v2.0: make it yours</b><p>Put your name on your badge, pick your look, collect skill badges and case files, decorate your desk and earn a certificate. Nothing about your saved progress changes unless you want it to.</p>
-   <div class="mebtns"><button class="btn primary" data-a="hr-open">Set it up</button><button class="btn" data-a="prof-no">No thanks</button></div></div>`;
-  if(PROF.on)return`<div class="mebar"><span>Signed in as <b>${escR(PROF.name)}</b> &middot; ${esc(levelOf(PROF.xp).t)}</span><button class="btn" data-a="me-open">My badge &amp; case files</button></div>`;
-  if(PROF.asked)return`<div class="mebar"><span>Want your name on your badge and coworkers who remember you?</span><button class="btn" data-a="hr-open">Make it yours</button></div>`;
-  return""}
-
 /* ---------- Class pilot: students join a class, their game follows them, the teacher sees it at /teach ----------
    Only when the student joins a class themselves. Sent: the name their teacher gave them, their ticket scores, and
    their saved game (so the same name in the same class picks up on any computer). Separate from the anonymous play
@@ -7541,7 +7526,6 @@ function classRedoBox(){const rd=clsRedoAll();if(!rd.length)return"";const open=
    <p class="meta">${hasSave()?"Finish or end the shift you're in first. ":""}The ticket comes up in your next shift of that day. Your old score is set aside, so this try is the one that counts.</p>
    <div class="mebtns">${days.map(d=>open&&!open.includes(d)?`<span class="meta">Day ${d} isn't open yet. Ask your teacher.</span>`:`<button class="btn primary" data-a="cls-redo" data-d="${d}">Play Day ${d}</button>`).join("")}</div></div>`}
 // Kept for the old title layout (not shown in the current menu)
-function classTitleBox(){return""}
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&S&&S.screen==="title"&&e.target&&/^cls-/.test(e.target.id||"")){e.preventDefault();e.stopImmediatePropagation();if(!CLSF.busy)classJoin()}},true);
 function classGrab(){const v=id=>{const el=document.getElementById(id);return el?el.value:null};
   const c=v("cls-code"),n=v("cls-name");if(c!=null)CLSF.code=c.trim();if(n!=null)CLSF.name=n.trim()}
@@ -7899,8 +7883,6 @@ function musicTick(){if(!MUS.unlocked)return;const w=musicWanted();if(w&&!MUS.bu
 function setMusicVol(v){AUD.music=Math.max(0,Math.min(1,v));if(MUS.master)MUS.master.gain.setTargetAtTime(AUD.music,MUS.ctx.currentTime,.05);saveAudio()}
 ["pointerdown","keydown"].forEach(ev=>window.addEventListener(ev,()=>{musicUnlock();Object.keys(MUSIC_FILES).forEach(musicLoad)},{once:false,capture:true}));
 
-async function sha256(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-
 /* =========================================================
    ANONYMOUS PLAY STATS, for the creator's dashboard at /stats
    A random ID per browser and what happened (visits, shifts, ticket
@@ -8128,7 +8110,6 @@ function mxInit(ad){
   T("carla.diaz@ridgeline.com","dl_ops_team@ridgeline.com","Dock 3 closed for repairs","Delivered");
   ad.mx.trace.forEach(t=>{t.from=tx(t.from);t.to=tx(t.to)});
 }
-function mxEmailOf(text){return String(text||"").trim().toLowerCase()}
 function mxFind(text){const s=String(text||"").trim().toLowerCase().replace(/\s*\(.*\)\s*$/,"");if(!s)return null;
   for(const[k,u]of Object.entries(S.ad.users)){if(u.system)continue;if(u.name.toLowerCase()===s||u.email.toLowerCase()===s||(u.logon||"").toLowerCase()===s||k===s||u.email.split("@")[0].toLowerCase()===s)return{k,kind:u.res?"r":"u"}}
   for(const g of Object.keys(S.ad.groups))if(g.toLowerCase()===s)return{k:g,kind:"g"};return null}
@@ -8242,7 +8223,6 @@ function mxListsView(){const U=mxUI(),mx=mxData(),L=mxListAll(),sel=U.lsel&&mx.l
 function mxOrgView(){return`<div class="mxcard"><h4>Company mail settings (read only)</h4><div class="mxkv"><span>Automatic forwarding to outside addresses</span><b>Blocked by policy</b><span>POP and IMAP</span><b>Off</b><span>New phones</span><b>Need approval in the mailbox's Devices tab</b><span>Deleted items kept</span><b>30 days</b><span>Mailbox size</span><b>50 GB</b></div>
   <p class="mxnote">Phones get company mail through the work account in the mail app, with two-step sign-in. Older POP (port 110 / 995) and IMAP (port 143 / 993) setups are turned off because they skip two-step sign-in.</p></div>`}
 /* ---------- actions ---------- */
-function mxSel(){const U=mxUI();return U.sel}
 function mxAct(a,d){const U=mxUI(),mx=mxData(),k=U.sel,b=k?mxBox(k):null,dr=U.dr;
   if(!b&&/^mx-(perm|auto|alias|hide|fwd|ooo|rule|cal|convert|unconvert|signout|empty|quota|dev|appr|room|name|owner)/.test(a))return false;
   if(/^mx-(view|open|back|tab|make|list-open|cancel|filter)$/.test(a))S.mxScrollTop=true;
@@ -9314,8 +9294,6 @@ function irReviewScript(R,day){
 /* IMON addition: the endShift wrapper below used to fire only on Day 6. It now
    fires for any day that names an incident reviewer, so a new incident day only
    has to register its own function. */
-const IR_REVIEW_DAYS={7:"irReview7",8:"irReview8",9:"irReview9",10:"irReview10",11:"irReview11",12:"irReview12"};
-function irReviewFor(day){const fn=IR_REVIEW_DAYS[day];return fn&&typeof window[fn]==="function"?window[fn]:null}
 {const endShift0=endShift;endShift=function(){
   const irDay=S&&S.screen==="game"?(S.day>=7&&S.day<=12?S.day:0):0;
   if(irDay){
@@ -10332,7 +10310,7 @@ function plDeck(round){
   return shuffle(out)}
 const QG={
  phish:{name:"Phish or Trust",ico:"@",tag:"Spot the fake email",skill:"Security",desc:"Emails land in your inbox. Report the fakes, trust the real ones, and see the red flags.",
-  how:"Read the sender, the message and where the link goes. Then choose.",len:"10 emails",limit:45000,
+  how:"Read the sender, the message and where the link goes. Then choose.",len:"14 emails",limit:45000,
   deck:m=>phDeck(m==="round"?10:0),opts:()=>["Report it","Trust it"],keys:["r","t"],right:q=>q.a?0:1,prompt:phView,
   hintText:()=>"Start with the part marked in yellow.",
   title:(q,res)=>res.ok?(q.a?"Caught it":"Right, it's safe"):q.a?"That was phishing":"That one was real",
@@ -10353,7 +10331,7 @@ const QG={
   after:q=>`<p><b>${escR(q.P.n)}</b> uses port <b>${q.P.p}</b>: ${escR(q.P.d.charAt(0).toLowerCase()+q.P.d.slice(1))}.</p><p class="pp-teach">${escR(PA_TIP[q.P.p])}</p>`,
   ans:q=>q.P.n+" = port "+q.P.p,note:q=>q.P.d,stars:R=>R.right>=35?3:R.right>=20?2:R.right>=10?1:0,starHelp:"Dock 10 ships for one star, 20 for two, 35 for three."},
  plug:{name:"Plug It In",ico:"&#9889;",tag:"Cables and connectors",skill:"Hardware",desc:"Name the port, or pick the one that fits the job. Thirty-five connectors to know on sight.",
-  how:"Look at the shape first: corners, pins and screws tell them apart.",len:"35 ports",limit:20000,auto:1100,
+  how:"Look at the shape first: corners, pins and screws tell them apart.",len:"35 connectors",limit:20000,auto:1100,
   deck:m=>plDeck(m==="round"),opts:q=>q.opts||q.pics.map(k=>plCv(k)),pics:q=>!!q.pics,right:q=>q.a,prompt:plView,fifty:true,
   title:(q,res)=>res.ok?"That fits":"Not that one",
   after:q=>`<div class="pl-ans">${plCv(q.k)}<p><b>${escR(PLUGS[q.k].n)}</b>: ${escR(PLUGS[q.k].fact)}</p></div>`,
@@ -10366,11 +10344,19 @@ const QG_KEYS=Object.keys(QG);
    player can work through them again later.
 
    The id is built from the question's own content, not its position in the
-   deck, because the deck is shuffled every time. */
+   deck, because the deck is shuffled every time.
+
+   IMON addition: the Trust or Verify id used the name, the channel and a
+   field called "ask" that no question has. Two callers share a name and a
+   channel - Luis Ortega asks for a sign-in reset from his mobile and then
+   again from a number you called yourself - so they shared an id. Missing one
+   marked the other as missed too, and "practice these" replayed the wrong
+   question. The id now uses the line that says how the caller proved
+   themselves, which is what actually tells the two apart. */
 function qgQid(g,q){
   if(!q)return "";
   if(g==="phish")return"p:"+(q.s||"")+"|"+(q.fa||"");
-  if(g==="tv")return"t:"+(q.nm||"")+"|"+(q.via||"")+"|"+(q.ask||"");
+  if(g==="tv")return"t:"+(q.nm||"")+"|"+(q.via||"")+"|"+(q.id||q.ask||"");
   if(g==="port")return"o:"+(q.P?q.P.p:"");
   if(g==="plug")return"u:"+(q.k||"")+(q.job?"j":"");
   return"";
@@ -10425,11 +10411,6 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 function qgStarsHtml(n){return`<span class="arc-stars" aria-label="${n} of 3 stars">${"&#9733;".repeat(n)}<span class="off">${"&#9733;".repeat(3-n)}</span></span>`}
 /* ---------- Screens ---------- */
 function qgHeader(R,back){return`<div class="arc-top"><button class="btn arc-back" data-a="${back}" data-nav="back">&lsaquo; Mini games</button><h1 class="arc-h">${QG[R.g].name}</h1></div>`}
-function qgCard(g){const G=QG[g],D=ARCD[g];
-  return`<div class="arc-card arc-game"><div class="arc-cardh"><span class="arc-ico ico-${g}" aria-hidden="true">${G.ico}</span><div><h2>${G.name}</h2><p class="arc-tagl">${G.tag}</p></div></div>
-   <p class="arc-desc">${G.desc}</p>
-   <p class="arc-stat">${D.runs?`<span>Best: <b>${fmtN(D.best)}</b></span>${qgStarsHtml(D.stars||0)}`:`<span>${G.skill} &middot; ${G.len}</span>`}</p>
-   <div class="arc-btns two"><button class="btn arc-round arc-prim" data-a="qg-round" data-g="${g}" data-nav="${g}-round">Play <span class="arc-bs">3 cups</span></button><button class="btn arc-round" data-a="qg-practice" data-g="${g}" data-nav="${g}-practice">Practice <span class="arc-bs">No timer</span></button></div></div>`}
 function qgPlay(){const R=ARC.q,G=QG[R.g],q=qgQ(R),round=R.mode==="round",res=R.res,ask=R.state==="ask",a=G.right(q),opts=G.opts(q),pics=G.pics&&G.pics(q);
   const cups=round?`<span class="pp-cups" aria-label="${R.cups} coffee cups left">${[0,1,2].map(i=>`<span class="${i<R.cups?"":"gone"}">&#9749;</span>`).join("")}</span>`:`<span class="pp-mode">Practice</span>`;
   const count=R.g==="port"&&round?`Ship ${R.i+1}`:`${R.i+1} of ${R.deck.length}`;

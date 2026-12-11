@@ -573,3 +573,72 @@ test('the keyboard zoom and the picture-size setting are the same control', () =
   assert.match(js, /function visSyncZoom\(\)\{/);
   assert.match(js, /if\(hit&&hit\[0\]!==VIS\.canvas\)\{VIS\.canvas=hit\[0\];visSave\(\);visApply\(\);/);
 });
+
+test('every mini-game question has its own id, so a miss marks only that question', () => {
+  // Two Trust or Verify callers share a name and a channel: Luis Ortega asks
+  // for a sign-in reset from his mobile, then again from a number you called
+  // yourself. The id used a field no question has, so the two shared an id:
+  // missing one marked the other as missed, and "practice these" replayed the
+  // wrong question.
+  assert.match(js, /if\(g==="tv"\)return"t:"\+\(q\.nm\|\|""\)\+"\|"\+\(q\.via\|\|""\)\+"\|"\+\(q\.id\|\|q\.ask\|\|""\);/);
+
+  // Check it against the real data rather than trusting the regex.
+  const grab = (name) => {
+    const at = js.indexOf('const ' + name + '=[');
+    assert.ok(at > -1, name + ' is missing');
+    let depth = 0, open = js.indexOf('[', at), end = -1;
+    for (let k = open; k < js.length; k++) {
+      if (js[k] === '[') depth++;
+      else if (js[k] === ']') { depth--; if (depth === 0) { end = k; break; } }
+    }
+    return eval('(' + js.slice(open, end + 1) + ')');
+  };
+  const tvIds = grab('TV_CALLS').map(q => 't:' + (q.nm || '') + '|' + (q.via || '') + '|' + (q.id || q.ask || ''));
+  assert.equal(new Set(tvIds).size, tvIds.length, 'two Trust or Verify questions share an id');
+  const phIds = grab('PH_MAILS').map(q => 'p:' + (q.s || '') + '|' + (q.fa || ''));
+  assert.equal(new Set(phIds).size, phIds.length, 'two Phish or Trust emails share an id');
+});
+
+test('the mini game labels say what the game actually contains', () => {
+  // The Phish or Trust round draws 14 emails, not 10.
+  assert.match(js, /len:"14 emails"/);
+  // Plug It In is about connectors, not ports. Port Authority is the ports one.
+  assert.match(js, /len:"35 connectors"/);
+  // And the connector set really has 35 of them.
+  const at = js.indexOf('const PLUGS={');
+  let depth = 0, open = js.indexOf('{', at), end = -1;
+  for (let k = open; k < js.length; k++) {
+    if (js[k] === '{') depth++;
+    else if (js[k] === '}') { depth--; if (depth === 0) { end = k; break; } }
+  }
+  const plugs = eval('(' + js.slice(open, end + 1) + ')');
+  assert.equal(Object.keys(plugs).length, 35);
+});
+
+test('the guide does not promise more pinned tickets than the game pins', () => {
+  const guide = read('docs/ticket-rush/guide.html');
+  assert.match(guide, /Three tickets are pinned per incident chapter/);
+  assert.ok(!/Six tickets are pinned/.test(guide));
+  // And the game really pins three on each incident chapter.
+  for (const d of [7, 8, 9, 10, 11, 12]) {
+    const file = read(DAY_FILES[d]);
+    const m = file.match(new RegExp('POOLS\\[' + d + '\\]=\{always:\\[([0-9,]+)\\]'));
+    assert.ok(m, 'day ' + d + ' has no pool');
+    assert.equal(m[1].split(',').length, 3, 'day ' + d + ' does not pin three tickets');
+  }
+});
+
+test('the dead code is gone', () => {
+  // Each of these was checked: the name appeared exactly once in the whole
+  // chapter directory, on its own definition line.
+  for (const name of ['hostUp', 'benchParts', 'socialCards', 'pathPage', 'tidyURL',
+                      'profileTitleBox', 'classTitleBox', 'sha256', 'mxEmailOf', 'mxSel', 'qgCard']) {
+    const n = (js.match(new RegExp('\\b' + name + '\\b', 'g')) || []).length;
+    assert.equal(n, 0, name + ' is still in the file');
+  }
+  // The incident-review registry pointed at functions that were never written.
+  assert.ok(!js.includes('IR_REVIEW_DAYS'));
+  assert.ok(!js.includes('irReviewFor'));
+  // There was a second scoring model that no day used.
+  assert.ok(!/MODELS=\{[\s\S]*?\bai:\{key:"ai"/.test(js));
+});
