@@ -67,6 +67,34 @@ test('a sql line comment does not count as the answer', () => {
   assert.equal(stripComments(source, 'sql').includes('SELECT here'), false);
 });
 
+test('a comment marker inside a quoted string is part of the string', () => {
+  const source = 'echo "# Claude Lab 02 Project" > README.md\n';
+  const stripped = stripComments(source, 'bash');
+  assert.equal(stripped.includes('#'), true, 'the marker inside the string was cut away');
+  assert.equal(matchesPattern(stripped, 'echo\\s+"#\\s+Claude\\s+Lab\\s+02\\s+Project"\\s+>\\s+README\\.md'), true);
+});
+
+test('a comment marker inside a heredoc body is part of the file', () => {
+  const source = [
+    "cat > css/style.css <<'CSS'",
+    'body {',
+    '  background: #f4f5f7;',
+    '}',
+    'CSS',
+    '',
+  ].join('\n');
+  const stripped = stripComments(source, 'bash');
+  assert.equal(stripped.includes('#f4f5f7'), true, 'the marker inside the heredoc was cut away');
+  assert.equal(matchesPattern(stripped, 'body\\s+\\{\\s+background:\\s+#f4f5f7;\\s+\\}'), true);
+});
+
+test('a comment outside a string is still removed', () => {
+  const source = 'ls -la # list the files\ncat file\n';
+  const stripped = stripComments(source, 'bash');
+  assert.equal(stripped.includes('list the files'), false);
+  assert.equal(stripped.includes('cat file'), true);
+});
+
 test('a pattern matches the shape it asks for', () => {
   assert.equal(matchesPattern('def add(a, b):', 'def\\s+add\\s*\\('), true);
   assert.equal(matchesPattern('def add(a, b):', 'class\\s+add'), false);

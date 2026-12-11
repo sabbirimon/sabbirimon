@@ -67,6 +67,15 @@ const PATTERNS = [
   [/\bporidhiEng\b/g, 'imonEng'],
   [/\bPoridhiEng\b/g, 'IMONEng'],
 
+  // The name with the frame stuck to it, in either casing. The frame
+  // is part of the name here, so the boundary after it is the one that
+  // fails and the catch-all below cannot see it.
+  [/\bPoridhiframe\b/g, 'ImonFrame'],
+  // The name with an underscore in front of it. An underscore is a word
+  // character, so there is no boundary before the name and the catch-all
+  // below cannot see it either.
+  [/poridhi(?=[A-Za-z])/g, 'imon'],
+
   // The name on its own, in any casing.
   [/\bPoridhi\.io\b/g, 'IMON'],
   [/\bporidhi\.io\b/g, 'imon'],

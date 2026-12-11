@@ -153,13 +153,75 @@ export function stripComments(source, language) {
     }
   }
   if (rules.line) {
-    text = text.split('\n').map((line, index) => {
+    const lines = text.split('\n');
+    let heredoc = '';
+    text = lines.map((line, index) => {
       if (language === 'bash' && index === 0 && /^#!\s*\//.test(line)) return line;
-      const at = line.indexOf(rules.line);
-      return at === -1 ? line : line.slice(0, at);
+      // The body of a heredoc is literal text until the delimiter, so a
+      // comment marker inside it is part of the content. The lab writes
+      // a stylesheet or a page this way, and a rule that asks for a line
+      // of that file could never match if the marker cut it short.
+      if (heredoc) {
+        if (line.trim() === heredoc) heredoc = '';
+        return line;
+      }
+      const start = commentStart(line, rules);
+      // A heredoc opens after the redirection, so the delimiter has to be
+      // read from the line before the comment cut it short.
+      const opened = heredocStart(line);
+      if (opened) heredoc = opened;
+      // A start of -1 means the marker was not found on this line at all.
+      // Searching from -1 would start at the beginning of the line and cut
+      // it short, so the line is left alone.
+      if (start === -1) return line;
+      return line.slice(0, start);
     }).join('\n');
   }
   return text;
+}
+
+/**
+ * The delimiter of a heredoc the line opens, if it opens one.
+ *
+ * A heredoc is written `cat > file <<'DELIMITER'`. The body runs until a
+ * line that holds the delimiter on its own, and none of it is a comment.
+ *
+ * @param {string} line  the line to look at
+ * @returns {string} the delimiter, or an empty string
+ */
+function heredocStart(line) {
+  const match = /<<-?\s*(['"]?)([A-Za-z_][A-Za-z0-9_]*)\1/.exec(line);
+  return match ? match[2] : '';
+}
+
+/**
+ * Where the line comment marker really starts.
+ *
+ * A marker inside a quoted string is part of the string, not a comment:
+ * `echo "# title" > README.md` writes a heading, it does not open a
+ * comment, and a rule that asks for that command can only match if the
+ * string is left alone. Without this the marker was found wherever it
+ * came first, which cut the line short inside a string and left a rule
+ * that no answer could ever satisfy.
+ *
+ * @param {string} line  the line to look at
+ * @param {object} rules  the comment rules of the language
+ * @returns {number} the index the marker starts at, or -1 when there is none
+ */
+function commentStart(line, rules) {
+  const quotes = rules.quotes || [];
+  let quote = '';
+  for (let index = 0; index < line.length; index += 1) {
+    const ch = line[index];
+    if (ch === '\\') { index += 1; continue; }
+    if (quote) {
+      if (ch === quote) quote = '';
+      continue;
+    }
+    if (quotes.includes(ch)) { quote = ch; continue; }
+    if (line.startsWith(rules.line, index)) return index;
+  }
+  return -1;
 }
 
 /**
@@ -216,11 +278,20 @@ export function hasWord(source, word, language) {
  *
  * The pattern is a regular expression, so a rule can ask for a whole
  * shape such as `SELECT\s+.*FROM` or `function\s+\w+\s*\(`.
+ *
+ * The pattern is matched line by line. A rule that begins with `^` is
+ * asking about the start of a line, not the start of the whole answer:
+ * a Dockerfile rule wants the `WORKDIR` line wherever it sits, and a
+ * rule that bans a module-level `let count = 1` has to be able to see
+ * it wherever it was written. Without the line flag a `^` could only
+ * ever match the very first character of the answer, which made every
+ * rule of that shape either impossible to satisfy or impossible to
+ * enforce.
  */
 export function matchesPattern(source, pattern) {
   if (!source || !pattern) return false;
   try {
-    return new RegExp(pattern, 'i').test(String(source));
+    return new RegExp(pattern, 'im').test(String(source));
   } catch {
     return false;
   }
