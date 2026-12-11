@@ -377,7 +377,7 @@ stays the truth.
 | 4 — Gameplay gaps | Done | One scoring model driven by each ticket's own `max`; `dayLocked()` made real; Expert variants; the mini-game fixes. |
 | 5 — Guide | Done | `/ticket-rush/guide.html`, registered in the sitemap and the service worker, linked from the nav. |
 | 6 — Tests and docs | Done | 42 Ticket Rush tests, 1,202 across the repository, all green. |
-| 7 — Ship | Pending | Commits pushed to `private-source` then `origin`. The Worker still needs `wrangler d1 migrations apply imon-world --remote` before its next deploy, which will apply `0002_notify.sql` and `0003_contact.sql`. |
+| 7 — Ship | Done | Commits pushed to `private-source` then `origin`; the edge deploy ran green and the health check answered. Both D1 migrations are applied, so `/api/notify` and `/api/contact` are live. |
 | 8 — Visual customisation | Done | The Settings sheet carries a "How it looks" panel: reading font, text size, picture size and movement. Saved, applied before the first frame, and reset in one click. |
 | 9 — IMON branding of the site pages | Done | The site pages read as IMON's own product and credit the upstream author as the original creator. The footer carries the IMON mark with the game's name behind it, the nav has an IMON.world entry, a fifth footer column carries the site's own sections, and the social row points at IMON's GitHub, YouTube and Facebook. IMON has no public email, so "get in touch" is a GitHub issue on the source repo and the contact form posts to a real endpoint. |
 
