@@ -6601,15 +6601,10 @@ function miniArt(){clearInterval(miniArt.t);const all=()=>[...document.querySele
 const SITE_URL="https://imon.com.bd/ticket-rush";
 const PAGE_PATHS={home:"#home",game:"#game",minigames:"#minigames",learn:"#learn",schools:"#work",updates:"#updates",about:"#about"};
 const wLink=(p,s)=>{if(p==="home"&&!s)return"#home";const base=p==="schools"?"work":(p||"home");return"#"+base+(s?"/"+s:"")};
-function imonBar(){
-  /* IMON addition: the guide is a real page of its own, so it is a real link
-     in the bar rather than a hash route the game handles. */
-  return`<div class="tr-imonbar"><div class="tr-imonin"><a href="../" class="tr-imonbrand"><span class="tr-imonmark" aria-hidden="true">I</span><span>IMON.WORLD</span></a><nav class="tr-imonlinks" aria-label="IMON navigation"><a href="../courses.html">Courses</a><a href="../support.html">Device Support Lab</a><a href="../arcade/">Pixel Arcade</a><a href="#play">Play Shift</a><a href="#minigames">5 Mini Games</a><a href="guide.html">Guide</a><a href="#me">My Badge</a></nav></div></div>`;
-}
-/* The IMON bar and the game's own header are both sticky inside #screen, so
-   they need to know about each other. The bar's height is measured and
-   published as --tr-bar-h; the game header then sticks below it instead of
-   sliding over it. */
+/* The header is sticky inside #screen, and the sub-navigation below it is
+   sticky too. They need to know about each other, so the header's height is
+   measured and published as --tr-bar-h; the sub-navigation then sticks just
+   below it instead of sliding under it. */
 function syncImonBar(){
   const bar=document.querySelector(".tr-imonbar");
   if(!bar){document.documentElement.style.setProperty("--tr-bar-h","0px");return}
@@ -6617,28 +6612,49 @@ function syncImonBar(){
   document.documentElement.style.setProperty("--tr-bar-h",h+"px");
 }
 function siteNav(active){
-  /* IMON addition: a group can carry one extra real-page link (the guide),
-     which is rendered with its own href instead of a hash route. */
+  /* IMON addition: the whole site header is now one IMON bar. Upstream had
+     two stacked strips - a dark IMON bar above a light game bar - and the
+     stack of thin lines read as clutter rather than as branding. The game's
+     own nav now lives inside the IMON bar, so there is one header, one
+     surface, one border. */
   const grp=g=>`<li class="w-tab${active===g.id?" on":""}"><a href="${wLink(g.id)}" class="w-tablink"${active===g.id?' aria-current="page"':""}>${g.short||g.label}${g.isNew?'<span class="w-newtag" title="New">New</span>':""}</a>
    ${g.subs.length||g.link?`<ul class="w-drop">${g.subs.map(s=>`<li><a href="${wLink(g.id,s[0])}">${s[1]}</a></li>`).join("")}${g.link?`<li><a href="${g.link}">${g.linkLabel||"Guide"}</a></li>`:""}</ul>`:""}</li>`;
-  return`${active==="play"?"":'<button type="button" class="w-skip" data-wskip>Skip to content</button>'}${imonBar()}<header class="w-top"><div class="w-topin">
-   <a href="#home" class="w-mark" aria-label="Ticket Rush home">TICKET RUSH</a>
-   <nav class="w-nav" aria-label="Site"><ul class="w-tabs">${SITE.map(grp).join("")}</ul></nav>
-   <div class="w-acts">${kofiBtn("w-btn-quiet w-coffee")}${active==="play"?"":'<a href="#play" class="w-btn w-btn-go">Play free</a>'}
+  return`${active==="play"?"":'<button type="button" class="w-skip" data-wskip>Skip to content</button>'}<header class="w-top"><div class="tr-imonbar"><div class="tr-imonin">
+   <a href="../" class="tr-imonbrand" aria-label="IMON.world home"><span class="tr-imonmark" aria-hidden="true">I</span><span class="tr-imonword">IMON.WORLD</span><span class="tr-imonsep" aria-hidden="true"></span><span class="tr-imonproduct">Ticket Rush</span></a>
+   <nav class="w-nav tr-gamenav" aria-label="Site"><ul class="w-tabs">${SITE.map(grp).join("")}</ul></nav>
+   <div class="w-acts">
+    ${active==="play"?"":'<a href="#play" class="w-btn w-btn-go">Play free</a>'}
     <button class="w-menubtn" type="button" aria-expanded="false" aria-controls="w-menu" data-wmenu><span class="w-bars" aria-hidden="true"></span><span class="w-menut">Menu</span></button></div></div>
    <div class="w-menu" id="w-menu" hidden><a href="#home" class="w-menuhome">Home</a>${SITE.map(g=>`<div class="w-menugrp"><a href="${wLink(g.id)}" class="w-menuh">${g.label}${g.isNew?'<span class="w-newtag">New</span>':""}</a>${g.subs.map(s=>`<a href="${wLink(g.id,s[0])}">${s[1]}</a>`).join("")}${g.link?`<a href="${g.link}">${g.linkLabel||"Guide"}</a>`:""}</div>`).join("")}
+    <div class="w-menugrp w-menuimon"><a href="../" class="w-menuh">IMON.world</a><a href="../courses.html">Courses</a><a href="../support.html">Device Support Lab</a><a href="../arcade/">Pixel Arcade</a><a href="guide.html">Full guide</a></div>
     <div class="w-menuacts">${kofiBtn("w-btn-quiet")}${active==="play"?"":'<a href="#play" class="w-btn w-btn-go">Play free</a>'}</div></div></header>`;
 }
 // The bar under a page's title that jumps to its sections (and shows which one you're reading)
 function subNav(id){const g=SITE.find(x=>x.id===id);if(!g.subs.length)return"";return`<nav class="w-sub" aria-label="On this page"><div class="w-subin">${g.subs.map(s=>`<a href="${wLink(id,s[0])}" data-sec="${s[0]}">${s[1]}</a>`).join("")}</div></nav>`}
 function pageHead(id,lead){const g=SITE.find(x=>x.id===id);return`<header class="w-phead"><div class="w-wrap"><h1>${g.title}</h1>${lead?`<p class="w-lead">${lead}</p>`:""}</div></header>${subNav(id)}`}
+/* IMON addition: the About page gets its own head. The other pages put a
+   lead line under the title; the About page had nothing, so the title sat
+   alone. This one carries a lead and a small card that says what the page
+   is, so a reader knows where they are before they scroll. */
+function aboutHead(){return`<header class="w-phead w-abouthead"><div class="w-wrap">
+  <div class="w-aboutgrid">
+   <div class="w-abouttxt"><p class="w-aboutkick">About &amp; Credits</p><h1>About Ticket Rush</h1>
+    <p class="w-lead">Why Ticket Rush exists, who makes it, how your data is handled, and how to get in touch. Free, with no ads and no accounts.</p>
+    <div class="w-aboutacts"><a href="${wLink("play")}" class="w-btn w-btn-go">Play free</a><a href="${wLink("about","contact")}" class="w-btn w-btn-quiet">Credits &amp; links</a></div></div>
+   <aside class="w-aboutcard"><p class="w-kick">At a glance</p>
+    <ul class="w-aboutlist">
+     <li><b>Cost</b><span>Free. No ads, no accounts, no sign-up.</span></li>
+     <li><b>Your data</b><span>Stays in your browser. Exportable and restorable.</span></li>
+     <li><b>What it is</b><span>A free training simulation for a Tier 1 help desk.</span></li>
+     <li><b>Made by</b><span>${CREATOR}, and ported to IMON.world.</span></li></ul>
+    <p class="w-aboutfoot"><a href="${wLink("about","story")}">Read the story</a> &middot; <a href="${wLink("about","privacy")}">Privacy</a> &middot; <a href="${wLink("about","faq")}">Questions</a></p></aside>
+  </div></div></header>${subNav("about")}`}
 const sec=(page,id,title,body,cls)=>`<section class="w-sec ${cls||""}" id="s-${page}-${id}"><div class="w-wrap">${title?`<h2>${title}</h2>`:""}${body}</div></section>`;
 function siteFooter(){return`<footer class="w-foot"><div class="w-wrap">
   <div class="w-foottop"><div class="w-footbrand"><a href="#home" class="w-mark">TICKET RUSH</a><p>Your first IT job, before your first IT job.</p>
    <div class="w-footacts"><a href="#play" class="w-btn w-btn-go">Play free</a>${kofiBtn("w-btn-ghost")}</div><p class="w-footfind">Find us on</p>${socialRow("w-socrow-foot")}</div>
    <div class="w-footcols">${SITE.map(g=>`<div><a href="${wLink(g.id)}" class="w-footh">${g.label}</a>${g.id==="minigames"?`<a href="#minigames">All five games</a><a href="#play/arcade">Open the arcade</a>`:g.subs.map(s=>`<a href="${wLink(g.id,s[0])}">${s[1]}</a>`).join("")}${g.link?`<a href="${g.link}">${g.linkLabel||"Guide"}</a>`:""}</div>`).join("")}</div></div>
-  <div class="w-footbase"><p>Originally created by ${CREATOR} (<a href="https://ticketrushgame.com/" target="_blank" rel="noopener">ticketrushgame.com</a>) &middot; Ported &amp; hosted on <a href="../">IMON.world</a>. Follow @ticketrushgame on <a href="${IG}" target="_blank" rel="noopener">Instagram</a> and <a href="${TIKTOK}" target="_blank" rel="noopener">TikTok</a>, or email <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>
-   <p class="w-legal">&copy; 2026 ${CREATOR}. Ridgeline Logistics, everyone in it, and every app and product name in the game are fictional. Ticket Rush is a training simulation and isn't affiliated with or endorsed by Microsoft, CompTIA, or any other company. Active Directory and Windows are trademarks of Microsoft Corporation. CompTIA and A+ are trademarks of CompTIA, Inc.</p></div>
+  <div class="w-footbase"><p>Originally created by ${CREATOR} (<a href="https://ticketrushgame.com/" target="_blank" rel="noopener">ticketrushgame.com</a>) &middot; Ported &amp; hosted on <a href="../">IMON.world</a>. Follow @ticketrushgame on <a href="${IG}" target="_blank" rel="noopener">Instagram</a> and <a href="${TIKTOK}" target="_blank" rel="noopener">TikTok</a>, or email <a href="mailto:${CONTACT}">${CONTACT}</a>.</p></div>
  </div></footer>`}
 function seasonNote(){return FALL?`<p class="w-season">${LEAF_SVG}<span>Happy Thanksgiving from Ridgeline Logistics. Byte the office dog is on vacation, so say hi to Gobbles the turkey in the hallway.</span></p>`:WINTER?`<p class="w-season">${SNOW_SVG}<span>Happy holidays from Ridgeline Logistics. Byte is back in a Santa hat, and the office tree is up in the hallway.</span></p>`:""}
 // "New in vX" line: the website's version (site) and the game's title screen version (game look)
@@ -6882,7 +6898,7 @@ function renderAbout(){
    ["Is every shift the same?","No. Every shift gives everyone in the office new names and faces, draws tickets from a bigger pool in a new order, and the troubleshooting tickets pick a different cause each time. Your shift won't look like anyone else's."],
    ["Can I use it with a class or team?","Yes, the free game works for groups as it is. We also run a free pilot for schools, training programs and IT teams, with a teacher page to follow every learner's progress. See <a href=\""+wLink("schools")+"\">Work with us</a>."],
    ["What's coming next?","New game modes, and building a PC from parts on the workbench. Leave your email at the end of Day 6 to hear when the first new mode opens."]];
-  return`${siteNav("about")}<main class="w">${pageHead("about","")}
+  return`${siteNav("about")}<main class="w">${aboutHead()}
    ${sec("about","story","The story",`<div class="w-story"><div class="w-prose">
     <p class="w-big">Breaking into IT has a catch: every job wants experience, but you need a job to get experience. Ticket Rush closes that gap.</p>
     <p>You play the new Tier 1 tech at Ridgeline Logistics, a fictional freight company. Phones ring, coworkers walk up to your desk, and HR sends requests. You verify who you're talking to, fix user accounts, swap parts on the IT workbench, troubleshoot coworkers' computers until you find the real cause, decide when to escalate, and write it all up in the ticketing system, just like on a real help desk.</p>

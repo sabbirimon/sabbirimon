@@ -317,6 +317,10 @@ html.pr-off #screen[data-pre]>*{visibility:hidden}
 /* The game's title screen shows the same top bar above the game panel */
 .screen:not(.sitemode)>.w-top{top:calc(-20px - env(safe-area-inset-top,0px));font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:18px;line-height:1.6;color:var(--w-ink);margin:calc(-20px - env(safe-area-inset-top,0px)) -12px 18px}
 .screen:not(.sitemode)>.w-top *{box-sizing:border-box}
+/* IMON addition: on the site pages the game bar is now only a wrapper - the
+   IMON bar inside it is the visible header - so the wrapper must not draw a
+   second surface, border or sticky offset of its own. */
+.screen.sitemode>.w-top{position:static;background:none;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding-top:0}
 .screen.sitemode{
   background:var(--w-wall);padding:0;color:var(--w-ink);font-family:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
 html.fall .screen.sitemode,html.fall .w-top{--w-ridge:#7a3b1c;--w-wall:#f0eee8}
@@ -380,6 +384,31 @@ html.winter .w-top{background:rgba(237,241,238,.94)}
 /* Page heads and the section bar */
 .w-phead{padding:64px 0 34px}
 .w-phead .w-lead{margin-top:16px}
+/* The About page head. A lead line and a small card, so the page says
+   what it is before the reader scrolls. */
+.w-abouthead{padding:56px 0 40px}
+.w-aboutgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:56px;align-items:start}
+.w-aboutkick{font-family:'Silkscreen',monospace;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--w-ridge);margin:0 0 14px!important}
+.w-abouttxt h1{font-size:clamp(38px,5.4vw,64px);line-height:1.04;letter-spacing:-.02em}
+.w-abouttxt .w-lead{margin-top:18px;max-width:52ch}
+.w-aboutacts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.w-aboutcard{background:var(--w-paper);border:1px solid var(--w-rule);border-radius:14px;padding:26px 26px 22px;box-shadow:0 18px 40px -30px rgba(21,33,43,.5)}
+.w-aboutlist{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.w-aboutlist li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--w-rule)}
+.w-aboutlist li:last-child{border-bottom:0;padding-bottom:0}
+.w-aboutlist b{font-size:14px;font-weight:700;color:var(--w-ink)}
+.w-aboutlist span{font-size:14.5px;line-height:1.5;color:var(--w-slate)}
+/* On a phone the two-column head stacks and the card goes full width, so the
+   label and the value stack too. A fixed 96px label column squeezed the
+   value into a few characters per line and the card ran off the screen. */
+@media (max-width:860px){
+  .w-abouthead{padding:40px 0 26px}
+  .w-aboutgrid{grid-template-columns:minmax(0,1fr);gap:32px}
+  .w-aboutcard{padding:20px 20px 16px}
+  .w-aboutlist li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .w-aboutacts{gap:10px}
+}
+.w-aboutfoot{margin:18px 0 0!important;padding-top:16px;border-top:1px solid var(--w-rule);font-size:14px;line-height:1.6;color:var(--w-slate)}
 .w-sub{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:20;background:rgba(238,241,237,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--w-rule)}
 html.fall .w-sub{background:rgba(240,238,232,.94)}
 html.winter .w-sub{background:rgba(237,241,238,.94)}
@@ -664,7 +693,6 @@ html.winter .w-sub{background:rgba(237,241,238,.94)}
 .w-footcols .w-footh{color:#fff;font-weight:700;margin-bottom:6px}
 .w-footbase{padding-top:26px}
 .w-footbase p{margin:0 0 10px}
-.w-legal{font-size:13.5px;color:#8996a0;max-width:900px}
 /* Smaller screens */
 @media (max-width:1180px){.w-top .w-nav{display:none}.w-top .w-menubtn{display:inline-flex}.w-top .w-topin{justify-content:space-between}}
 @media (max-width:1080px){
@@ -1746,38 +1774,86 @@ body.phonemode .pp-body kbd{display:none}
 @font-face{font-family:'Mulish';src:url('../fonts/mulish-regular.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:'Mulish';src:url('../fonts/mulish-extra-bold.ttf') format('truetype');font-weight:800;font-display:swap}
 
-/* The IMON bar and the game's own header are both inside #screen, which is
-   the scroll container. Two `position:sticky` siblings both stick to the
-   scrollport's top edge, so the second one slides under the first. The bar
-   therefore owns the top layer and the game header is pushed down by the
-   bar's measured height. */
-:root{--tr-bar-h:0px}
-.tr-imonbar{position:sticky;top:0;z-index:32;background:#0b1324;border-bottom:2px solid #26395c;color:#e7eefc;font-family:'Mulish','Schibsted Grotesk',system-ui,sans-serif;font-size:13px}
-.tr-imonin{max-width:1160px;margin:0 auto;padding:7px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-/* The game header sticks below the bar rather than over it. */
-.screen.sitemode>.w-top{top:var(--tr-bar-h)}
-.tr-imonbar+.w-top{margin-top:0}
-.tr-imonbrand{display:inline-flex;align-items:center;gap:8px;color:#ffd166;text-decoration:none;font-family:'Silkscreen',monospace;font-size:12px;letter-spacing:.04em}
-.tr-imonbrand:hover{color:#fff3bf}
-.tr-imonmark{display:inline-grid;place-items:center;width:22px;height:22px;background:#ffd166;color:#0b1324;border:2px solid #fff3bf;font-weight:bold;line-height:1}
-.tr-imonlinks{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
-.tr-imonlinks a{color:#bfd2f6;text-decoration:none;font-weight:700;padding:3px 7px;border-radius:5px;transition:background .15s,color .15s}
-.tr-imonlinks a:hover{background:#182746;color:#73f8ed}
+/* ---- IMON addition: one unified header ----------------------------------
+   Upstream drew two stacked strips: a dark IMON bar and, right under it, a
+   light game bar. Two thin bands with two borders read as clutter, and the
+   light bar looked like it belonged to a different site. The game's nav now
+   lives inside the IMON bar, so there is one header, one surface, one edge.
 
-/* On a phone the six links wrapped onto two rows and pushed the whole game
-   below the fold. They become one scrollable row instead: every link stays
-   reachable, the bar stays a single row tall. */
-@media (max-width:700px){
-  .tr-imonin{padding:5px 12px;gap:8px;flex-wrap:nowrap}
+   The header is `position:sticky` inside #screen, which is the scroll
+   container, so it holds the top of the scrollport on its own. */
+:root{--tr-bar-h:0px}
+.tr-imonbar{position:sticky;top:0;z-index:32;background:#080d1c;color:#e7eefc;font-family:'Mulish','Schibsted Grotesk',system-ui,sans-serif;font-size:13px;border-bottom:1px solid #1e2c4a;box-shadow:0 10px 30px -22px rgba(0,0,0,.9)}
+.tr-imonin{max-width:1160px;margin:0 auto;padding:0 28px;min-height:64px;display:flex;align-items:center;gap:20px}
+.tr-imonbrand{display:inline-flex;align-items:center;gap:9px;color:#ffd166;text-decoration:none;font-family:'Silkscreen',monospace;font-size:12px;letter-spacing:.04em;flex:none}
+.tr-imonbrand:hover{color:#fff3bf}
+.tr-imonmark{display:inline-grid;place-items:center;width:24px;height:24px;background:#ffd166;color:#080d1c;border:2px solid #fff3bf;font-weight:bold;line-height:1;flex:none}
+/* The product name sits after the brand, separated by a hairline, so the
+   header reads "IMON.WORLD | Ticket Rush" rather than two competing logos. */
+.tr-imonsep{width:1px;height:18px;background:#2b3c60;flex:none;margin:0 2px}
+.tr-imonproduct{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-size:14px;font-weight:700;letter-spacing:.01em;color:#cfdcf7;white-space:nowrap}
+.tr-imonbrand:hover .tr-imonproduct{color:#fff}
+
+/* The game's own nav, moved into the IMON bar. It keeps the upstream
+   dropdown behaviour, restyled for a dark surface. */
+.tr-gamenav{flex:1;min-width:0;display:flex;justify-content:flex-start;margin-left:14px}
+.tr-gamenav .w-tabs{gap:2px}
+.tr-gamenav .w-tablink{padding:22px 11px;font-size:14.5px;font-weight:700;color:#b9c8e8!important;transition:color .15s}
+.tr-gamenav .w-tablink:hover{color:#ffd166!important}
+.tr-gamenav .w-tab.on>.w-tablink{box-shadow:inset 0 -3px 0 #ffd166;color:#ffd166!important}
+.tr-gamenav .w-drop{background:#0d1428;border:1px solid #26365c;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.55);padding:7px}
+.tr-gamenav .w-drop a{color:#cfdcf7!important;font-size:14.5px}
+.tr-gamenav .w-drop a:hover,.tr-gamenav .w-drop a:focus-visible{background:#16203c;color:#ffd166}
+.tr-gamenav .w-newtag{background:#ffd166;color:#080d1c}
+
+/* IMON's own site links are not in the header. The bar already sits under an
+   IMON wordmark that links back to the IMON home page, so repeating the
+   whole site nav here only crowded the game's own links. They live in the
+   mobile menu instead, where there is room for them. */
+.tr-imonlinks{display:none}
+
+/* The call to action keeps the game's own button shape, restyled for dark. */
+.tr-imonbar .w-btn-go{background:#ffd166;border-color:#ffd166;color:#080d1c!important;box-shadow:0 3px 0 #b98f1f;font-weight:800}
+.tr-imonbar .w-btn-go:hover{background:#ffe08a}
+.tr-imonbar .w-menubtn{background:#141d38;border-color:#33456f;color:#e7eefc}
+.tr-imonbar .w-bars,.tr-imonbar .w-bars::before,.tr-imonbar .w-bars::after{background:#e7eefc}
+
+/* The mobile menu panel is dark too, so it matches the bar above it. */
+.tr-imonbar .w-menu{background:#0b1224;border-top:1px solid #1e2c4a}
+.tr-imonbar .w-menu a{color:#cfdcf7!important}
+.tr-imonbar .w-menugrp{border-top-color:#1e2c4a}
+.tr-imonbar .w-menugrp a:not(.w-menuh){color:#8fa4cc!important}
+.tr-imonbar .w-menuacts{border-top-color:#1e2c4a}
+.tr-imonbar .w-menuacts .w-btn-quiet{background:#141d38;border-color:#33456f;color:#e7eefc!important}
+/* The IMON links live in the menu panel, where there is room for them. */
+.tr-imonbar .w-menuimon{border-top:1px solid #26365c;margin-top:6px}
+.tr-imonbar .w-menuimon .w-menuh{color:#ffd166!important;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-family:'Silkscreen',monospace}
+
+/* On a phone the links wrapped onto two rows and pushed the whole game
+   below the fold. The game nav becomes one scrollable row instead, and the
+   IMON links drop into the menu panel where the Menu button can reach them. */
+@media (max-width:900px){
+  .tr-imonin{padding:0 16px;gap:14px;min-height:56px}
   .tr-imonbrand{flex:none;font-size:11px}
-  .tr-imonmark{width:20px;height:20px;font-size:12px}
-  .tr-imonlinks{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:2px;
+  .tr-imonmark{width:22px;height:22px;font-size:12px}
+  .tr-imonsep{height:16px}
+  .tr-imonproduct{font-size:13px}
+  .tr-gamenav{order:3;flex:1 0 100%;overflow-x:auto;overflow-y:hidden;
     -webkit-overflow-scrolling:touch;scrollbar-width:none;
     mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 18px),transparent 100%)}
-  .tr-imonlinks::-webkit-scrollbar{display:none}
-  .tr-imonlinks a{flex:none;font-size:12px;padding:4px 8px;white-space:nowrap}
-  .tr-imonlinks a:active{background:#182746;color:#73f8ed}
+  .tr-gamenav::-webkit-scrollbar{display:none}
+  .tr-gamenav .w-tabs{flex-wrap:nowrap}
+  .tr-gamenav .w-tablink{padding:14px 10px;font-size:13.5px;white-space:nowrap}
 }
+
+/* The sub-navigation used to be a third full-bleed strip under the header.
+   It is now a contained row of tabs on the page background, so the page has
+   one band of navigation - the header - instead of three. It sticks just
+   below the header, whose height is measured into --tr-bar-h. */
+.screen.sitemode .w-sub{top:var(--tr-bar-h);background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;padding:0 0 2px}
+.screen.sitemode .w-subin{max-width:1160px;margin:0 auto;padding:0 28px;gap:6px;align-items:center}
+.screen.sitemode .w-sub a{padding:9px 13px;font-size:14px;font-weight:700;color:var(--w-slate)!important;border-bottom:2px solid transparent;border-radius:7px 7px 0 0}
+.screen.sitemode .w-sub a.on,.screen.sitemode .w-sub a:hover{color:var(--w-ink)!important;border-bottom-color:var(--w-signal);background:var(--w-paper)}
 
 /* Make day cards on the Home screen directly clickable */
 .w-days5 li{padding:0;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
