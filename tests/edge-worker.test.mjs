@@ -166,7 +166,9 @@ const PAGES = {
   '/ai-lab.html': '<title>AI Lab</title>',
   '/credits.html': '<title>Source credits</title>',
   '/privacy.html': '<title>Privacy</title>',
-  '/exams/index.html': '<title>Practical exams</title>'
+  '/exams/index.html': '<title>Practical exams</title>',
+  '/ticket-rush/index.html': '<title>Ticket Rush</title>',
+  '/ticket-rush/guide.html': '<title>Ticket Rush guide</title>'
 };
 
 test('no address sends a reader round in a circle', async () => {
@@ -175,7 +177,13 @@ test('no address sends a reader round in a circle', async () => {
     '/', '/index.html', '/courses.html', '/courses', '/catalog',
     '/labs', '/lab.html', '/lab', '/ai', '/ai-lab.html', '/ai-lab',
     '/code', '/exams', '/exams/', '/credits.html', '/credits',
-    '/privacy.html', '/privacy'
+    '/privacy.html', '/privacy',
+    // The Ticket Rush pages. The guide is a page of its own inside a
+    // directory, and the directory has a slash of its own, so both
+    // addresses have to end at the guide and not at a hop that
+    // points back at the address it came from.
+    '/ticket-rush', '/ticket-rush/', '/ticket-rush/index.html',
+    '/ticket-rush/guide.html', '/ticket-rush/guide'
   ];
 
   for (const path of paths) {

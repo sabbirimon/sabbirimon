@@ -282,6 +282,23 @@ def check_canonical_and_sitemap():
         if not page.has_description:
             fail(f'{label(page_path)}: the page has no meta description')
 
+    # Two addresses that end at the same page are one page as far as a
+    # search engine is concerned, and the sitemap should name each of
+    # them once. The asset store answers a request for a page by its
+    # file name with a 307 to the address without the extension, so a
+    # sitemap that lists both /courses.html and /courses points two
+    # entries at the same page. The rule is the site's: the address in
+    # the sitemap is the name of the file on disk, and the short
+    # address is the hop the asset store makes on its own.
+    seen_addresses = {}
+    for url in listed:
+        path = urlsplit(url).path
+        key = path[:-5] if path.endswith('.html') else path
+        if key in seen_addresses:
+            fail(f'docs/sitemap.xml: {url} and {seen_addresses[key]} both name the page {key}')
+        else:
+            seen_addresses[key] = url
+
 
 def check_jsonld():
     """Structured data must be valid JSON with the fields a reader needs.

@@ -25,6 +25,44 @@ The Worker needs no shared state between requests, so anything that has to remem
 
 The deployment needs two repository secrets, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. The token can write to the Worker, so it is a secret and never appears in the code. Until it exists, the edge workflow cannot publish and the site stays on GitHub Pages, which is a perfectly good place for it to be.
 
+### The two addresses of a page
+
+A page on this site is addressed two ways, and which one is which matters before changing a
+link, a canonical tag or the sitemap.
+
+**The address of a page is the name of the file on disk.** `/courses.html`,
+`/ticket-rush/guide.html`, `/lab.html`. That is what goes in the sitemap, in the
+`<link rel="canonical">` of the page, and in `docs/llms.txt`.
+
+**The asset store prefers the address without the extension.** A request for
+`/ticket-rush/guide.html` comes back as a **`307`** to `/ticket-rush/guide`, and
+`/ticket-rush/guide` is then served with a `200`. This is Cloudflare's rule, not the
+Worker's, and it applies to every page on the site: 40 of the 52 sitemap entries take
+this hop.
+
+The hop is deliberate. Commit `3bb4fe0` fixed a redirect loop that used to make the
+course catalog unreachable: the asset store moved `/courses.html` to `/courses`, and a
+Worker rule of its own moved `/courses` back to `/courses.html`, and a reader went round
+and round until the browser gave up. The rule now is that **the Worker only redirects
+addresses that have no file of their own** (`REDIRECTS` in `worker/index.js`), and an
+address that does have one is served. So `/catalog` is moved to `/courses.html`, the
+asset store moves that to `/courses`, and the reader has the catalog in two hops. The
+`tests/edge-worker.test.mjs` test walks every address the site answers and fails if one
+comes back to where it started, so the loop cannot come back unnoticed.
+
+Two things follow:
+
+- A `307` on a `.html` address is **not a broken link**. Check the chain, not the first
+  hop. `curl -sL -o /dev/null -w "%{url_effective} %{http_code}\n" <url>` follows the
+  chain and shows where the reader actually lands.
+- Do not add a Worker's own `301` for an address that has a file. That is what makes the
+  loop. `REDIRECTS` and `DIRECTORY_PAGES` are the only two places a Worker redirect
+  belongs, and neither may name an address that exists in `docs/`.
+
+The sitemap lists each page once, by its file name. `scripts/check-site.py` fails if two
+entries name the same page, so the short address and the file name can never both appear
+in the sitemap.
+
 ## Run and check
 
 Use Node.js 22+ and Python 3.10+. The site has no npm runtime dependencies.
