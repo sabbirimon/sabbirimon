@@ -159,7 +159,7 @@ authored tickets (so no two shifts are identical), matching `POOLS[n]`'s existin
 The ported `ticket-rush.js` is kept **re-syncable from upstream**: every IMON addition
 lives either in `alert.js` (a separate file) or in clearly-marked `/* IMON addition */`
 blocks, so a future upstream refresh does not produce a merge conflict. As of this build
-the file carries **92** such markers.
+the file carries **98** such markers.
 
 ---
 
@@ -315,7 +315,7 @@ can never disagree with what is on it.
 
 | File | What it holds |
 |---|---|
-| `docs/ticket-rush/ticket-rush.js` | the ported game, plus 92 marked IMON additions |
+| `docs/ticket-rush/ticket-rush.js` | the ported game, plus 98 marked IMON additions |
 | `docs/ticket-rush/alert.js` | the alert layer and the 103-entry `THREATS` table |
 | `docs/ticket-rush/days-incidents.js` … `days-ai.js` | the six new chapters, one file each |
 | `docs/ticket-rush/guide.html` | the gameplay guide and the incident table |
@@ -376,9 +376,31 @@ stays the truth.
 | 3 — Days 7–12 | Done | Six chapters, 101 new tickets, each with a KB entry, a hint, a caller, a source tag and — where the scenario is invented — a `hypo:true` chip. |
 | 4 — Gameplay gaps | Done | One scoring model driven by each ticket's own `max`; `dayLocked()` made real; Expert variants; the mini-game fixes. |
 | 5 — Guide | Done | `/ticket-rush/guide.html`, registered in the sitemap and the service worker, linked from the nav. |
-| 6 — Tests and docs | Done | 40 Ticket Rush tests, 1,200 across the repository, all green. |
-| 7 — Ship | Pending | Commits pushed to `private-source` then `origin`. The Worker still needs `wrangler d1 migrations apply imon-world --remote` before its next deploy. |
+| 6 — Tests and docs | Done | 42 Ticket Rush tests, 1,202 across the repository, all green. |
+| 7 — Ship | Pending | Commits pushed to `private-source` then `origin`. The Worker still needs `wrangler d1 migrations apply imon-world --remote` before its next deploy, which will apply `0002_notify.sql` and `0003_contact.sql`. |
 | 8 — Visual customisation | Done | The Settings sheet carries a "How it looks" panel: reading font, text size, picture size and movement. Saved, applied before the first frame, and reset in one click. |
+| 9 — IMON branding of the site pages | Done | The site pages read as IMON's own product and credit the upstream author as the original creator. The footer carries the IMON mark with the game's name behind it, the nav has an IMON.world entry, a fifth footer column carries the site's own sections, and the social row points at IMON's GitHub, YouTube and Facebook. IMON has no public email, so "get in touch" is a GitHub issue on the source repo and the contact form posts to a real endpoint. |
+
+### The branding split, and why
+
+The owner asked for the game to become IMON's own with the site's sections in it. Two
+questions came out of that: whether the wordmark should be IMON-first or keep "Ticket
+Rush" first, and whether the in-game screens should be rethemed too. Neither was
+answered, so the split the code already implied was taken:
+
+- **The in-game screens stay Ticket Rush.** They are the simulation — Ridgeline
+  Logistics, its own help desk, its own employees. Re-theming them would rename the
+  fiction rather than the product, and the fiction is what makes the game teach
+  something.
+- **The site pages around the game become IMON's.** The header, the nav, the footer,
+  the About page and the contact routes are the site's chrome, and those now read as
+  IMON.world with the game as one of its sections.
+
+The wordmark keeps "Ticket Rush" as the product name because that is what people call
+it, but it sits behind the IMON mark and points home. The credit to the upstream author
+was never removed — it moved from the footer's "made by" to the About page's contact
+section and the footer credit line, where it says plainly that he made the original and
+IMON ported, extended and hosts it.
 
 ### What the build turned up that the plan did not
 

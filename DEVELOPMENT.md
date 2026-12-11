@@ -207,10 +207,29 @@ built from published incidents.
 **The re-sync rule — this is the important one.** The ported `ticket-rush.js` is kept
 re-syncable from upstream. Every IMON addition lives either in `alert.js` (a separate
 file, so it never conflicts) or inside a clearly-marked `/* IMON addition */` block in
-`ticket-rush.js`. The file currently carries **92** such markers. A new IMON change to
+`ticket-rush.js`. The file currently carries **98** such markers. A new IMON change to
 the game file goes in a marked block; a new feature that can live on its own goes in
 `alert.js` or in a new `days-*.js` chapter file. Do not edit an upstream block without
 marking it.
+
+**The branding split.** The site pages around the game are IMON's; the in-game screens
+stay Ticket Rush, because they are the simulation rather than the site's chrome. The
+facts of the port are stated once, in constants at the top of `ticket-rush.js`:
+`UPSTREAM_URL` (the original game, for the credit), `IMON_HOME`, `IMON_GITHUB`,
+`IMON_ISSUES`, `IMON_WHATSAPP` and `IMON_SECTIONS` (the site's own sections, for the nav
+and the footer's fifth column). There is no public email address for IMON, so the
+contact route is a GitHub issue on the source repo — sending a reader to the upstream
+author's inbox about pages he does not maintain would be wrong. The upstream author is
+credited as the original creator in the footer's credit line and on the About page.
+
+**The contact endpoint.** The "Work with us" form on the About page posts to
+`/api/contact`, which is a Worker route in `worker/index.js` handled by
+`handleContact` in `worker/api.js` and backed by the D1 table in
+`worker/migrations/0003_contact.sql`. The handler drops a filled honeypot field
+without storing it, caps every field's length before it is written, and its GET returns
+a count only — a message and an address are personal data. The form used to resolve a
+made-up `{ok:true}` without sending anything; the test suite now fails if that pattern
+reappears.
 
 **The two scoring models.** Days 1–6 use `MODELS.fix` — Fix 40 / Security 30 / Notes 15 /
 Speed 15. Days 7–12 use `MODELS.ir` — Verify 35 / Preserve 30 / Escalate 20 / Notes 15 /
@@ -270,6 +289,10 @@ wrangler d1 migrations apply imon-world --remote
 
 The form must not fake success. If the fetch fails it says so plainly; the localStorage
 flag is only set on a real success.
+
+**The contact endpoint** needs the same treatment and its own migration,
+`worker/migrations/0003_contact.sql`, so the same one command applies both tables:
+`wrangler d1 migrations apply imon-world --remote`.
 
 **The email channel.** A ticket can arrive as `via:"email"`. It has nobody to phone and
 nobody at the desk, so it arrives as a real message in the Ridgeline Mail inbox and is
