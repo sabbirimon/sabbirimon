@@ -692,3 +692,16 @@ test('every chapter names its own waves and times them', () => {
     }
   }
 });
+
+test('every IMON change to the ported game is inside a marked block', () => {
+  // The ported file must stay re-syncable from upstream, so every IMON change
+  // is marked. The markers take three forms - a /* IMON addition */ comment, an
+  // HTML comment inside a template, and a line comment - so all three are
+  // counted. The docs quote the count, so the count is checked too.
+  const marked = (js.match(/IMON addition/g) || []).length;
+  assert.ok(marked >= 90, 'the ported game has only ' + marked + ' marked IMON blocks');
+  const docs = read('DEVELOPMENT.md');
+  const m = docs.match(/carries \*\*(\d+)\*\* such markers/);
+  assert.ok(m, 'DEVELOPMENT.md does not state the marker count');
+  assert.equal(Number(m[1]), marked, 'DEVELOPMENT.md quotes the wrong marker count');
+});

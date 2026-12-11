@@ -159,7 +159,7 @@ authored tickets (so no two shifts are identical), matching `POOLS[n]`'s existin
 The ported `ticket-rush.js` is kept **re-syncable from upstream**: every IMON addition
 lives either in `alert.js` (a separate file) or in clearly-marked `/* IMON addition */`
 blocks, so a future upstream refresh does not produce a merge conflict. As of this build
-the file carries **58** such markers.
+the file carries **92** such markers.
 
 ---
 
@@ -242,7 +242,7 @@ IMON bar.
 
 ### Phase 6 — Tests and docs
 
-`tests/ticket-rush.test.mjs` grew from 7 tests to **22**, covering:
+`tests/ticket-rush.test.mjs` grew from 7 tests to **40**, covering:
 
 - all 12 days and all 233 tickets, and **global ticket-id uniqueness**;
 - the chapter files loading in the right order;
@@ -256,7 +256,12 @@ IMON bar.
 - the mini-game fixes and the Day 3 variety;
 - the Expert second-problem mechanic being wired end to end;
 - the notify endpoint really being implemented on the Worker;
-- the guide page being published and registered.
+- the guide page being published and registered;
+- the visual settings — font, text size, picture size and movement — being real CSS
+  and not just data attributes, and the keyboard zoom and the picture-size setting
+  being the same control;
+- every mini-game question carrying its own id, so a miss marks only that question;
+- every chapter naming and timing its own waves.
 
 ### Phase 7 — Ship
 
@@ -265,11 +270,31 @@ standing rule). Deploy the Worker with the new migration applied:
 `wrangler d1 migrations apply imon-world --remote` before the Worker deploy, so
 `/api/notify` has its table.
 
+### Phase 8 — Visual customisation
+
+The owner asked for "settings for fonts, size and other visual customization settings".
+The Settings sheet now carries a **How it looks** panel with four controls:
+
+| Control | Options | What it changes |
+|---|---|---|
+| Reading font | Pixel (the original) / Readable (a plain sans) / System mono | `--tr-body-font` and `--tr-ui-font`. The readable face swaps the body copy to Mulish but keeps the labels in the pixel face, so the game keeps its character. |
+| Text size | Small / Normal / Large / Largest | `--tr-body-size`, and the derived sizes that follow from it. |
+| Picture size | Tiny / Small / Normal / Large / Huge / Giant | `window.ZOOM`, the integer step `resize()` reads to scale the office canvas. The six options map exactly onto the keyboard's five steps plus the default, so the two controls agree. |
+| Movement | On / Off | `--tr-motion`, and `prefers-reduced-motion` sets it to off by itself. |
+
+Settings are stored in `localStorage` under `ticketrush-visual` and applied **before the
+first frame**, so a saved choice does not flash the old look on reload. "Put the look back
+to normal" restores every control at once.
+
+The picture-size setting and the `-`/`+` keyboard zoom are the same control: pressing a
+zoom key updates the setting, and changing the setting updates the screen, so the panel
+can never disagree with what is on it.
+
 ---
 
 ## Verification
 
-- `node --test tests/*.test.mjs` → **1179 tests, 1179 pass, 0 fail**.
+- `node --test tests/*.test.mjs` → **1200 tests, 1200 pass, 0 fail**.
 - `node scripts/check-precache.mjs` → every one of the 392 precached files is on disk.
 - `python3 scripts/check-site.py` → 427 HTML pages, 779 local asset/anchor targets.
 - Browser (Chrome DevTools MCP) at 1440×900 and 390×844:
@@ -290,7 +315,7 @@ standing rule). Deploy the Worker with the new migration applied:
 
 | File | What it holds |
 |---|---|
-| `docs/ticket-rush/ticket-rush.js` | the ported game, plus 58 marked IMON additions |
+| `docs/ticket-rush/ticket-rush.js` | the ported game, plus 92 marked IMON additions |
 | `docs/ticket-rush/alert.js` | the alert layer and the 103-entry `THREATS` table |
 | `docs/ticket-rush/days-incidents.js` … `days-ai.js` | the six new chapters, one file each |
 | `docs/ticket-rush/guide.html` | the gameplay guide and the incident table |
@@ -300,7 +325,7 @@ standing rule). Deploy the Worker with the new migration applied:
 | `worker/migrations/0002_notify.sql` | the `notify_signups` table |
 | `docs/sw.js` | precaches the new files |
 | `scripts/build-sitemap.mjs` | registers the guide page |
-| `tests/ticket-rush.test.mjs` | the 22 tests |
+| `tests/ticket-rush.test.mjs` | the 40 tests |
 | `plan.md`, `BUILD-PROGRESS.md`, `DEVELOPMENT.md` | these docs |
 
 ## Research source index
@@ -351,8 +376,9 @@ stays the truth.
 | 3 — Days 7–12 | Done | Six chapters, 101 new tickets, each with a KB entry, a hint, a caller, a source tag and — where the scenario is invented — a `hypo:true` chip. |
 | 4 — Gameplay gaps | Done | One scoring model driven by each ticket's own `max`; `dayLocked()` made real; Expert variants; the mini-game fixes. |
 | 5 — Guide | Done | `/ticket-rush/guide.html`, registered in the sitemap and the service worker, linked from the nav. |
-| 6 — Tests and docs | Done | 27 Ticket Rush tests, 1,184 across the repository, all green. |
+| 6 — Tests and docs | Done | 40 Ticket Rush tests, 1,200 across the repository, all green. |
 | 7 — Ship | Pending | Commits pushed to `private-source` then `origin`. The Worker still needs `wrangler d1 migrations apply imon-world --remote` before its next deploy. |
+| 8 — Visual customisation | Done | The Settings sheet carries a "How it looks" panel: reading font, text size, picture size and movement. Saved, applied before the first frame, and reset in one click. |
 
 ### What the build turned up that the plan did not
 
@@ -395,6 +421,33 @@ picker, the click handler and the launcher — and the path shows padlocks on th
 chapters you have not reached. The function that draws the chapter grid had been
 written for a screen that was never built and sat as dead code; it is now the
 **chapters** sheet, on `C` from the title screen.
+
+**The zoom keys the HUD advertised were dead for most of the game.** The `-` and `+`
+handlers sat at the bottom of the keydown handler, *below* the `if(S.dlg){…return}`
+block — so they did nothing during any dialogue, which is most of the game. The block
+now sits above the dialogue handler. The same fix revealed that the keyboard zoom and
+the picture-size setting were two controls for one thing, so they now stay in step.
+
+**Two Trust or Verify questions shared an id.** `qgQid` built the id from `q.ask`,
+a field no `TV_CALLS` entry has, so the third segment of every id read `undefined` and
+two questions that shared a caller and a channel collided. The id is now built from
+`q.id` — the "how they proved themselves" line — and all 24 questions are distinct.
+Before the fix, a miss on one question marked the other one wrong as well.
+
+**The mini games promised more than they held.** The labels said "10 emails" and
+"Twelve connectors" when the decks held 14 and 35, and Plug It In was the thinnest of
+the five mini games with no difficulty ramp. The copy now matches the content, and
+Plug It In grew from 12 connectors to 35.
+
+**The Settings panel was invisible.** The visual-settings code emitted a whole set of
+classes — `.visbox`, `.visrow`, `.vislabel`, `.visopts`, `.visnote`, `.vish` — and not
+one of them had a CSS rule, so the controls rendered as unstyled text. They now wear
+the game's own pixel language.
+
+**One thing that looked like a bug was not.** The "On" button in the settings panel
+renders red, which reads as a warning. It is the game's own seasonal palette:
+`html.winter{--bar:#9e2b25}` in December, and the selected state uses `--bar`. The
+computed style was checked before touching it, and nothing was changed.
 
 ### The scoring rule, restated
 

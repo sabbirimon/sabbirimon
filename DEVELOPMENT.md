@@ -207,7 +207,7 @@ built from published incidents.
 **The re-sync rule — this is the important one.** The ported `ticket-rush.js` is kept
 re-syncable from upstream. Every IMON addition lives either in `alert.js` (a separate
 file, so it never conflicts) or inside a clearly-marked `/* IMON addition */` block in
-`ticket-rush.js`. The file currently carries **58** such markers. A new IMON change to
+`ticket-rush.js`. The file currently carries **92** such markers. A new IMON change to
 the game file goes in a marked block; a new feature that can live on its own goes in
 `alert.js` or in a new `days-*.js` chapter file. Do not edit an upstream block without
 marking it.
@@ -308,6 +308,49 @@ screen that was never built and sat as dead code until the sheet was wired to it
 array in `docs/sw.js`, as a plain relative path in the same string style, because
 `scripts/version-assets.py` rewrites that array with a fixed regex and the service
 worker would otherwise fetch a stale un-versioned URL.
+
+**The visual settings.** The Settings sheet carries a "How it looks" panel with four
+controls: reading font, text size, picture size and movement. It is written to
+`localStorage` under `ticketrush-visual` and applied **before the first frame** — the
+boot sequence calls `visApply()` ahead of `applyPhoneMode()` — so a saved choice does
+not flash the old look on reload.
+
+| Control | CSS / JS | Notes |
+|---|---|---|
+| Reading font | `--tr-body-font`, `--tr-ui-font` | The readable face swaps the body copy to Mulish but keeps the labels in the pixel face, so the game keeps its character. |
+| Text size | `--tr-body-size` | Derived sizes follow from it with `calc()`. |
+| Picture size | `window.ZOOM` | This is the integer step `resize()` reads to scale the office canvas — **not** a CSS variable. `VIS_ZOOM` maps the six options onto the keyboard's five steps plus the default, so the two controls agree. |
+| Movement | `--tr-motion` | `prefers-reduced-motion:reduce` sets it to off by itself. |
+
+Two rules hold this together. First, the picture-size setting and the `-`/`+` keyboard
+zoom are the same control: the zoom handler calls `visSyncZoom()`, which updates the
+setting, and `visSet()` writes back to `window.ZOOM`. The panel can never disagree with
+the screen. Second, the zoom handler must sit **above** the `if(S.dlg){…return}` block
+in the keydown handler — it used to sit below it, so the zoom keys did nothing during
+any dialogue, which is most of the game, even though the HUD advertised them all shift.
+
+The settings classes need real CSS. `.visbox`, `.visrow`, `.vislabel`, `.visopts`,
+`.visnote` and `.vish` were all emitted by the code with no rule to match them, and the
+controls rendered as unstyled text.
+
+**Naming the waves.** A chapter names its own waves, next to the tickets they describe:
+
+```js
+WAVE_NAMES[12] = ["The assistant does something", "Something it read", "..."];
+WAVE_STARTS[12] = [0, 90, 180, 270];
+```
+
+Days 1–6 keep the single `WAVE_NAMES` object literal in `ticket-rush.js`. A chapter that
+forgets its names falls back to "Wave 1", "Wave 2" and so on on screen, so the test
+asserts that every one of the twelve chapters has names that do not repeat, times that
+rise, and times that fall inside the shift.
+
+**A mini-game question needs its own id.** `qgQid(g, q)` builds the id that decides
+which question a miss marks. It must read fields the question actually has — the
+Trust or Verify deck has no `ask` field, so building the id from `q.ask` made every id
+read `undefined` and two questions collided. Use `q.id` (the "how they proved
+themselves" line). All 24 Trust or Verify and all 24 Phish or Trust questions are
+distinct, and the test evaluates the real arrays to prove it.
 
 ## Artwork
 
