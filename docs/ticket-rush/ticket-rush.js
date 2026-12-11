@@ -803,7 +803,7 @@ function grade(id,outcome,noteIdx){
     ?Math.max(-50,Math.min(100,r.fix+r.sec+noteP+spd))
     :Math.max(-50,Math.min(100,(r.ver||0)+(r.pres||0)+(r.esc||0)+noteP+spd));
   tk.result=model.key==="fix"
-    ?{fix:r.fix,sec:r.sec,note:noteP,spd,total,lines:r.lines,outcome}
+    ?{fix:r.fix,sec:r.sec,note:noteP,spd,total,max:model.max,lines:r.lines,outcome}
     :{ver:r.ver||0,pres:r.pres||0,esc:r.esc||0,note:noteP,spd,total,max:model.max,lines:r.lines,outcome};
   trackTicket(tk);
   tk.status="done";if(tk.via==="walk-up")sendHome(tk.npc);
@@ -10444,16 +10444,34 @@ function renderWaveReport(i){
    ${last?"":`<p class="meta" style="margin:6px 0 0">The clock is paused until you start the next wave.</p>`}</div></div></div>`}
 // How players leave the wave report (stats: do they go straight on, or take a break?)
 function waveClosed(msg){if(S.modal&&S.modal.type==="wave")track("nav",{msg,day:S.day||1,diff:S.diff})}
+/* IMON addition: the score rows on the close panel are read from the result
+   the ticket wrote, not typed in here.
+
+   The panel used to have two hardcoded layouts: one for Day 4 and one for
+   everything else. On the incident days that showed "Fix 0/40" and
+   "Security 0/30" for every ticket and never mentioned Verify, Preserve or
+   Escalate, which are the three things those days are actually graded on.
+   The result carries its own envelope (`max`), so the rows are built from
+   that and the panel always shows the categories the day is scored on. */
+const SCORE_LABELS={fix:"Fix",sec:"Security",note:"Note",spd:"Speed and patience",ver:"Verify",pres:"Preserve",esc:"Escalate",proc:"Troubleshooting process"};
+function scoreRows(r){
+  if(!r)return"";
+  const mx=r.max||null;
+  if(!mx)return"";
+  const order=["fix","proc","ver","pres","esc","sec","note","spd"];
+  const keys=order.filter(k=>mx[k]!=null);
+  if(!keys.length)return"";
+  return keys.map(k=>`<div class="scoreRow"><span>${SCORE_LABELS[k]||k}</span><span>${Number(r[k])||0}/${mx[k]}</span></div>`).join("");
+}
 function renderModal(){
   if(!S.modal||S.modal.type==="arcade")return"";if(S.modal.type==="settings")return renderSettings();if(S.modal.type==="me")return renderMeModal();if(S.modal.type==="hr")return renderHRModal();if(S.modal.type==="help")return renderHelp();if(S.modal.type==="wave")return renderWaveReport(S.modal.w);if(S.modal.type==="storage")return renderStorage();if(S.modal.type==="desk")return renderDeskModal();if(S.modal.type==="tkhelp")return renderTkHelp();if(S.modal.type==="bench")return renderBench();if(S.modal.type==="admin")return renderAdmin();const tk=T(S.modal.id);
   if(S.modal.type==="note")return`<div class="modal"><div class="win" role="dialog" aria-modal="true"><h2><span>Resolution note ${tkNum(tk)}</span></h2><div class="wb"><p style="margin-top:0">Pick the note to attach before closing:</p><div class="qs">${tk.notes.map((n,i)=>`<button class="btn" data-a="note" data-i="${i}">${esc(n.t)}</button>`).join("")}</div><button class="btn" data-a="mclose">Back</button></div></div></div>`;
   const r=tk.result;
   return`<div class="modal"><div class="win" role="dialog" aria-modal="true"><h2><span>${tkNum(tk)} closed</span><span>${esc(OUTCOME_TXT[r.outcome]||"")}</span></h2><div class="wb">
    <p class="big ${r.total>=70?"green":r.total<40?"red":""}">${r.total}<span class="meta" style="font-size:18px"> / 100</span></p>
-   ${r.d4?`<div class="scoreRow"><span>Fix</span><span>${r.fix}/30</span></div><div class="scoreRow"><span>Troubleshooting process</span><span>${r.proc}/25</span></div><div class="scoreRow"><span>Security</span><span>${r.sec}/15</span></div><div class="scoreRow"><span>Note</span><span>${r.note}/15</span></div><div class="scoreRow"><span>Speed and patience</span><span>${r.spd}/15</span></div>
-    <div class="r4"><h3 class="wrh">What was really going on</h3><p>${esc(r.real)}</p>${r.well.length?`<h3 class="wrh green">What you did well</h3><ul>${r.well.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}${r.better.length?`<h3 class="wrh">What to do better</h3><ul>${r.better.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}<h3 class="wrh">How a good tech would handle it</h3><p>${esc(r.ideal)}</p></div>`
-    :`<div class="scoreRow"><span>Fix</span><span>${r.fix}/40</span></div><div class="scoreRow"><span>Security</span><span>${r.sec}/30</span></div><div class="scoreRow"><span>Note</span><span>${r.note}/15</span></div><div class="scoreRow"><span>Speed and patience</span><span>${r.spd}/15</span></div>
-   <h3 class="meta" style="font-family:Silkscreen,monospace;font-size:13px;font-weight:normal">Feedback</h3><ul>${r.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`}<div class="rfoot"><button class="btn primary" data-a="mclose">Back to work</button></div></div></div></div>`;
+   ${scoreRows(r)}
+   ${r.d4?`<div class="r4"><h3 class="wrh">What was really going on</h3><p>${esc(r.real)}</p>${r.well.length?`<h3 class="wrh green">What you did well</h3><ul>${r.well.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}${r.better.length?`<h3 class="wrh">What to do better</h3><ul>${r.better.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}<h3 class="wrh">How a good tech would handle it</h3><p>${esc(r.ideal)}</p></div>`
+    :`<h3 class="meta" style="font-family:Silkscreen,monospace;font-size:13px;font-weight:normal">Feedback</h3><ul>${r.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`}<div class="rfoot"><button class="btn primary" data-a="mclose">Back to work</button></div></div></div></div>`;
 }
 function renderDialogBox(){
   const d=S.dlg;if(!d)return"";
