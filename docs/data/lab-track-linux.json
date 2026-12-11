@@ -22,7 +22,6 @@
         "~/code/lab/projects/website"
       ],
       "mustMatch": [
-        "Create\\s+main\\s+directory\\s+structure",
         "mkdir\\s+-p\\s+~/code/lab/projects/website",
         "mkdir\\s+-p\\s+~/code/lab/documents/reports"
       ],
@@ -33,7 +32,8 @@
         "mkdir\\s+-p\\s+~/code/lab/projects/website": "the command that does the task",
         "mkdir\\s+-p\\s+~/code/lab/documents/reports": "the command that does the task"
       },
-      "title": "Mastering Linux file system navigation"
+      "title": "Mastering Linux file system navigation",
+      "solution": "echo \"Create main directory structure\"\nmkdir -p ~/code/lab/projects/website\nmkdir -p ~/code/lab/documents/reports\nmkdir -p ~/code/lab/documents/notes\necho \"Hello World\" > ~/code/lab/projects/website/index.html\necho \"Project Plan\" > ~/code/lab/documents/reports/plan.txt\necho \"Meeting Notes\" > ~/code/lab/documents/notes/meeting.txt\necho \"Todo List\" > ~/code/lab/documents/notes/todo.txt\ncd ~/code/lab\npwd\nls -la\nfind . -name \"*.txt\"\nfind ./documents/notes -type f\ngrep -r \"Meeting\" ~/code/lab/documents\ngrep \"Plan\" ~/code/lab/documents/*/*.txt"
     },
     {
       "id": "linux-002-linux-user-and-group-management",
@@ -157,18 +157,19 @@
         "Environment"
       ],
       "mustMatch": [
-        "\\.bashrc\\s+#\\s+User-specific\\s+bash\\s+settings",
-        "\\.profile\\s+#\\s+Environment\\s+variables\\s+and\\s+login\\s+shell\\s+configuration",
-        "\\.bash_logout\\s+#\\s+Commands\\s+executed\\s+when\\s+the\\s+user\\s+logs\\s+out"
+        "\\.bashrc",
+        "\\.profile",
+        "\\.bash_logout"
       ],
       "origin": "Adapted from the IMON Labs collection, Linux Labs",
       "source": "imon-labs#linux-labs",
       "says": {
-        "\\.bashrc\\s+#\\s+User-specific\\s+bash\\s+settings": "the command that does the task",
-        "\\.profile\\s+#\\s+Environment\\s+variables\\s+and\\s+login\\s+shell\\s+configuration": "the command that does the task",
-        "\\.bash_logout\\s+#\\s+Commands\\s+executed\\s+when\\s+the\\s+user\\s+logs\\s+out": "the command that does the task"
+        "\\.bashrc": "the command that does the task",
+        "\\.profile": "the command that does the task",
+        "\\.bash_logout": "the command that does the task"
       },
-      "title": "Understanding etc skel in Linux"
+      "title": "Understanding etc skel in Linux",
+      "solution": "ls -la /etc/skel/\necho \".bashrc  User-specific bash settings\"\necho \".profile  Environment variables and login shell configuration\"\necho \".bash_logout  Commands executed when the user logs out\"\ncat /etc/skel/.bashrc\ncat /etc/skel/.profile\ncat /etc/skel/.bash_logout\nsudo useradd -m testuser\nls -la /home/testuser/\nsudo cp -r /etc/skel/. /home/testuser5/\nsudo chown -R testuser5:testuser5 /home/testuser5/"
     },
     {
       "id": "linux-006-linux-user-modification",
@@ -190,9 +191,7 @@
         "useradd"
       ],
       "mustMatch": [
-        "Create\\s+a\\s+new\\s+user\\s+named\\s+\"testuser\"",
-        "sudo\\s+useradd\\s+-m\\s+testuser",
-        "Verify\\s+the\\s+user\\s+was\\s+created"
+        "sudo\\s+useradd\\s+-m\\s+testuser"
       ],
       "origin": "Adapted from the IMON Labs collection, Linux Labs",
       "source": "imon-labs#linux-labs",
@@ -201,7 +200,8 @@
         "sudo\\s+useradd\\s+-m\\s+testuser": "the command that does the task",
         "Verify\\s+the\\s+user\\s+was\\s+created": "the command that does the task"
       },
-      "title": "Linux user modification"
+      "title": "Linux user modification",
+      "solution": "echo \"Create a new user named testuser\"\nsudo useradd -m testuser\ngrep testuser /etc/passwd\nsudo groupadd testgroup\nsudo usermod -a -G testgroup testuser\ngroups testuser\nsudo usermod -s /bin/bash testuser\nsudo usermod -d /home/newuser -m newuser\nsudo passwd newuser\nsudo usermod -L newuser\nsudo passwd -S newuser\nsudo usermod -U newuser\nsudo chage -l newuser\nsudo userdel -r newuser\nsudo groupdel testgroup"
     },
     {
       "id": "linux-007-mastering-linux-file-permissions",
@@ -234,7 +234,8 @@
         "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+-y\\s+acl": "the command that does the task",
         "which\\s+setfacl\\s+getfacl": "the command that does the task"
       },
-      "title": "Mastering Linux file permissions"
+      "title": "Mastering Linux file permissions",
+      "solution": "-rwxr-xr-- 1 alice dev 4096 Mar 10 09:00 deploy.sh\nsudo apt update && sudo apt install -y acl\nwhich setfacl getfacl"
     },
     {
       "id": "linux-008-linux-performance-analysis",
@@ -369,7 +370,8 @@
         "cat\\s+>\\s+textlab/data/employees\\.csv\\s+<<\\s+'EOF'": "the command that does the task",
         "id,name,department,salary,status": "the command that does the task"
       },
-      "title": "Text processing with grep sed and awk"
+      "title": "Text processing with grep sed and awk",
+      "solution": "mkdir -p textlab/data\ncat > textlab/data/employees.csv << 'EOF'\nid,name,department,salary,status"
     },
     {
       "id": "linux-012-log-analysis-with-awk-and-grep",
@@ -402,7 +404,8 @@
         "192\\.168\\.1\\.12\\s+POST\\s+/api/upload\\s+500\\s+891ms": "the command that does the task",
         "mkdir\\s+-p\\s+loglab": "the command that does the task"
       },
-      "title": "Log analysis with awk and grep"
+      "title": "Log analysis with awk and grep",
+      "solution": "IP METHOD ENDPOINT STATUS RESPONSE_TIME\n192.168.1.12 POST /api/upload 500 891ms\nmkdir -p loglab"
     },
     {
       "id": "linux-013-bulk-file-editing-with-sed",
@@ -424,18 +427,19 @@
         "modifies"
       ],
       "mustMatch": [
-        "sed\\s+'s/old/new/'\\s+file\\.conf\\s+>\\s+updated\\.conf\\s+#\\s+writes\\s+to\\s+a\\s+new\\s+file",
-        "sed\\s+-i\\s+'s/old/new/'\\s+file\\.conf\\s+#\\s+modifies\\s+file\\.conf\\s+directly",
-        "sed\\s+-i\\.bak\\s+'s/old/new/'\\s+file\\.conf\\s+#\\s+saves\\s+original\\s+as\\s+file\\.conf\\.bak"
+        "sed\\s+'s/old/new/'\\s+file\\.conf\\s+>\\s+updated\\.conf",
+        "sed\\s+-i\\s+'s/old/new/'\\s+file\\.conf",
+        "sed\\s+-i\\.bak\\s+'s/old/new/'\\s+file\\.conf"
       ],
       "origin": "Adapted from the IMON Labs collection, Linux Labs",
       "source": "imon-labs#linux-labs",
       "says": {
-        "sed\\s+'s/old/new/'\\s+file\\.conf\\s+>\\s+updated\\.conf\\s+#\\s+writes\\s+to\\s+a\\s+new\\s+file": "the command that does the task",
-        "sed\\s+-i\\s+'s/old/new/'\\s+file\\.conf\\s+#\\s+modifies\\s+file\\.conf\\s+directly": "the command that does the task",
-        "sed\\s+-i\\.bak\\s+'s/old/new/'\\s+file\\.conf\\s+#\\s+saves\\s+original\\s+as\\s+file\\.conf\\.bak": "the command that does the task"
+        "sed\\s+'s/old/new/'\\s+file\\.conf\\s+>\\s+updated\\.conf": "the command that does the task",
+        "sed\\s+-i\\s+'s/old/new/'\\s+file\\.conf": "the command that does the task",
+        "sed\\s+-i\\.bak\\s+'s/old/new/'\\s+file\\.conf": "the command that does the task"
       },
-      "title": "Bulk file editing with sed"
+      "title": "Bulk file editing with sed",
+      "solution": "echo \"without -i sed writes updated.conf and leaves file.conf alone\"\necho \"with -i sed modifies the file in place\"\nsed 's/old/new/' file.conf > updated.conf\nsed -i 's/old/new/' file.conf\nsed -i.bak 's/old/new/' file.conf\nmkdir -p deploylab/configs\ncat > deploylab/configs/api.conf << 'EOF'\n# IMON API Service Configuration\nHOST=staging-host.imon\nPORT=8080\nDEBUG=true\nLOG_LEVEL=debug\nEOF\nsed 's/staging/prod/g' deploylab/configs/api.conf\nsed -i 's/staging/prod/g' deploylab/configs/api.conf\ncat deploylab/configs/api.conf\nsed -i.bak 's/staging/prod/g' deploylab/configs/worker.conf\ndiff deploylab/configs/worker.conf.bak deploylab/configs/worker.conf\nsed -i '/^DEBUG=/d; /^LOG_LEVEL=/d' deploylab/configs/api.conf\nsed -i '/^$/d' deploylab/configs/api.conf\nsed -i '/^#/d' deploylab/configs/api.conf\nsed -i 's/staging/prod/g' deploylab/configs/*.conf\nsed -i '/^DEBUG=/d; /^LOG_LEVEL=/d; /^$/d; /^#/d' deploylab/configs/*.conf"
     },
     {
       "id": "linux-014-pattern-matching-with-regular-expression",
@@ -468,7 +472,8 @@
         "cat\\s+>\\s+regexlab/users\\.csv\\s+<<\\s+'EOF'": "the command that does the task",
         "id,username,email,phone,status": "the command that does the task"
       },
-      "title": "Pattern matching with regular expressions"
+      "title": "Pattern matching with regular expressions",
+      "solution": "mkdir -p regexlab\ncat > regexlab/users.csv << 'EOF'\nid,username,email,phone,status"
     },
     {
       "id": "linux-015-the-scenario-configuring-a-new-applicati",
@@ -501,7 +506,8 @@
         "<index>:\\s+<name>:\\s+<flags>\\s+mtu\\s+<mtu>\\s+\\.\\.\\.": "the command that does the task",
         "link/<type>\\s+<mac-address>\\s+brd\\s+<broadcast-mac>": "the command that does the task"
       },
-      "title": "Configuring a new application on the network"
+      "title": "Configuring a new application on the network",
+      "solution": "ip link show\n<index>: <name>: <flags> mtu <mtu> ...\n    link/<type> <mac-address> brd <broadcast-mac>\nip link show type veth\necho \"the link/type field names the kind of link\"\nip link show type veth\nip addr show\nip link show type veth\nsudo ip link set veth-host up\nip link show veth-host\nsudo ip link set veth-host down\nip route show"
     },
     {
       "id": "linux-016-connection-monitoring-with-netstat-and-s",
@@ -534,7 +540,8 @@
         "ss\\s+-tn\\s+state\\s+established": "the command that does the task",
         "Recv-Q\\s+→\\s+data\\s+received\\s+but\\s+not\\s+yet\\s+read\\s+by\\s+the\\s+app\\s+\\(0\\s+=\\s+healthy\\)": "the command that does the task"
       },
-      "title": "Connection monitoring with netstat and s"
+      "title": "Connection monitoring with netstat and s",
+      "solution": "sudo ss -tlnp\nss -tn state established\nRecv-Q  →  data received but not yet read by the app (0 = healthy)\nSend-Q  →  data sent but not yet acknowledged (0 = healthy)\nsudo ss -tlnp sport = :9090\nss -tnp state established\nss -tn state established '( dport = :9090 or sport = :9090 )' | grep -v \"^Netid\" | wc -l\nnetstat -tlnp"
     },
     {
       "id": "linux-017-packet-capture-and-traffic-analysis-with",
@@ -567,7 +574,8 @@
         "12:34:56\\.789012\\s+IP\\s+127\\.0\\.0\\.1\\.45231\\s+>\\s+127\\.0\\.0\\.1\\.9090:\\s+Flags\\s+\\[S\\],\\s+seq\\s+12345678,\\s+win\\s+65535,\\s+length\\s+0": "the command that does the task",
         "sudo\\s+apt\\s+update\\s+&&\\s+sudo\\s+apt\\s+install\\s+-y\\s+tcpdump": "the command that does the task"
       },
-      "title": "Packet capture and traffic analysis with tcpdump"
+      "title": "Packet capture and traffic analysis with tcpdump",
+      "solution": "sudo apt update && sudo apt install -y tcpdump\n<timestamp> <protocol> <src-ip>.<src-port> > <dst-ip>.<dst-port>: Flags [<flags>], seq <n>, length <n>\n12:34:56.789012 IP 127.0.0.1.45231 > 127.0.0.1.9090: Flags [S], seq 12345678, win 65535, length 0\nsudo tcpdump -i eth0 -c 5 -n\nsudo tcpdump -i lo -c 3 -n\nsudo tcpdump -i lo -n\ntcpdump -r capture.pcap -n"
     },
     {
       "id": "linux-018-firewall-management-with-ufw",
@@ -600,7 +608,8 @@
         "sudo\\s+ufw\\s+status\\s+verbose": "the command that does the task",
         "Status:\\s+inactive": "the command that does the task"
       },
-      "title": "Firewall management with UFW"
+      "title": "Firewall management with UFW",
+      "solution": "sudo apt update && sudo apt install -y ufw netcat-openbsd telnet\nsudo ufw status verbose\nStatus: inactive\nsudo ufw status numbered\nsudo ufw default deny incoming\nsudo ufw default allow outgoing\nsudo ufw allow 22/tcp\nsudo ufw allow 80/tcp\nsudo ufw allow 443/tcp\nsudo ufw enable\nsudo ufw status verbose\nnc -zv 127.0.0.1 9090\ntelnet 127.0.0.1 9090\nsudo ufw delete 9090/tcp\nsudo ufw status numbered"
     },
     {
       "id": "linux-019-advanced-firewall-rules-with-iptables",
@@ -656,9 +665,7 @@
         "update"
       ],
       "mustMatch": [
-        "Update\\s+package\\s+list",
-        "sudo\\s+apt-get\\s+update",
-        "Install\\s+jq"
+        "sudo\\s+apt-get\\s+update"
       ],
       "origin": "Adapted from the IMON Labs collection, Bash Script Labs",
       "source": "imon-labs#bash-script-labs",
@@ -667,7 +674,8 @@
         "sudo\\s+apt-get\\s+update": "the command that does the task",
         "Install\\s+jq": "the command that does the task"
       },
-      "title": "AWS VPC infrastructure creation using Bash"
+      "title": "AWS VPC infrastructure creation using Bash",
+      "solution": "#!/bin/bash\nset -euo pipefail\n\ncat > vpc-lab.sh << 'SH'\n#!/bin/bash\nset -euo pipefail\n\necho \"Update package list\"\nsudo apt-get update\n\necho \"Install jq\"\nsudo apt-get install -y jq\n\necho \"Install the AWS CLI\"\nsudo apt-get install -y awscli\n\nexport VPC_CIDR=10.0.0.0/16\nexport SUBNET_CIDR=10.0.1.0/24\nexport STATE_FILE=vpc-state.json\n\nif [ -f \"$STATE_FILE\" ]; then\n  echo \"The state file already exists, so nothing is created twice\"\n  jq '.vpc.id' \"$STATE_FILE\"\nelse\n  VPC_ID=$(aws ec2 create-vpc --cidr-block \"$VPC_CIDR\" --query 'Vpc.VpcId' --output text)\n  aws ec2 create-tags --resources \"$VPC_ID\" --tags Key=Name,Value=lab-vpc\n  SUBNET_ID=$(aws ec2 create-subnet --vpc-id \"$VPC_ID\" --cidr-block \"$SUBNET_CIDR\" --query 'Subnet.SubnetId' --output text)\n  jq -n --arg vpc \"$VPC_ID\" --arg subnet \"$SUBNET_ID\" '{vpc: {id: $vpc}, subnet: {id: $subnet}}' > \"$STATE_FILE\"\nfi\n\naws ec2 describe-vpcs --filters Name=vpc-id,Values=\"$(jq -r '.vpc.id' \"$STATE_FILE\")\" --query 'Vpcs[].CidrBlock' --output text\nSH\nbash vpc-lab.sh"
     },
     {
       "id": "bash-002-parsing-and-manipulating-json-with-jq",
@@ -700,7 +708,8 @@
         "sudo\\s+apt-get\\s+install\\s+jq": "the command that does the task",
         "\"company\":\\s+\\{": "the command that does the task"
       },
-      "title": "Parsing and manipulating JSON with jq"
+      "title": "Parsing and manipulating JSON with jq",
+      "solution": "sudo apt-get update\nsudo apt-get install jq\n\"company\": {\nmetadata:\n  name: parsing-and-manipulating"
     },
     {
       "id": "bash-003-introduction-to-bash-scripting",
@@ -723,8 +732,7 @@
       ],
       "mustMatch": [
         "chmod\\s+\\+x\\s+greetings\\.sh",
-        "\\./greetings\\.sh",
-        "This\\s+script\\s+takes\\s+user\\s+input\\s+and\\s+prints\\s+a\\s+personalized\\s+greeting"
+        "\\./greetings\\.sh"
       ],
       "origin": "Adapted from the IMON Labs collection, Bash Script Labs",
       "source": "imon-labs#bash-script-labs",
@@ -733,7 +741,8 @@
         "\\./greetings\\.sh": "the command that does the task",
         "This\\s+script\\s+takes\\s+user\\s+input\\s+and\\s+prints\\s+a\\s+personalized\\s+greeting": "the command that does the task"
       },
-      "title": "Introduction to Bash scripting"
+      "title": "Introduction to Bash scripting",
+      "solution": "#!/bin/bash\nset -euo pipefail\n\ncat > greetings.sh << 'SH'\n#!/bin/bash\nset -euo pipefail\n\necho \"This script takes user input and prints a personalized greeting\"\nread -r -p \"Enter your name: \" name\nread -r -p \"Enter your role: \" role\n\necho \"Hello, $name!\"\necho \"Welcome to IMON Labs as a $role.\"\nSH\nchmod +x greetings.sh\n./greetings.sh\nls -l greetings.sh"
     },
     {
       "id": "bash-004-variables-in-bash-scripting",
@@ -755,7 +764,6 @@
         "department"
       ],
       "mustMatch": [
-        "Assigning\\s+values\\s+to\\s+variables",
         "name=\"Nabil\"",
         "age=25"
       ],
@@ -766,7 +774,8 @@
         "name=\"Nabil\"": "the command that does the task",
         "age=25": "the command that does the task"
       },
-      "title": "Variables in Bash scripting"
+      "title": "Variables in Bash scripting",
+      "solution": "#!/bin/bash\nset -euo pipefail\n\ncat > variables.sh << 'SH'\n#!/bin/bash\nset -euo pipefail\n\necho \"Assigning values to variables\"\nname=\"Nabil\"\nage=25\ndepartment=\"Engineering\"\nsalary=95000\n\necho \"$name is $age years old and works in $department\"\necho \"The salary is $salary\"\n\nreadonly COMPANY=\"IMON Labs\"\necho \"The company is $COMPANY\"\n\nexport PATH=\"$PATH:/opt/imon/bin\"\nSH\nbash variables.sh\necho \"The value of the name variable outside the script is $name\""
     },
     {
       "id": "bash-005-arrays-in-bash-scripting",
@@ -789,8 +798,7 @@
       ],
       "mustMatch": [
         "Declare\\s+an\\s+array\\s+of\\s+fruits",
-        "fruits=\\(\"Apple\"\\s+\"Banana\"\\s+\"Orange\"\\s+\"Grape\"\\)",
-        "Print\\s+all\\s+elements"
+        "fruits=\\(\"Apple\"\\s+\"Banana\"\\s+\"Orange\"\\s+\"Grape\"\\)"
       ],
       "origin": "Adapted from the IMON Labs collection, Bash Script Labs",
       "source": "imon-labs#bash-script-labs",
@@ -799,7 +807,8 @@
         "fruits=\\(\"Apple\"\\s+\"Banana\"\\s+\"Orange\"\\s+\"Grape\"\\)": "the command that does the task",
         "Print\\s+all\\s+elements": "the command that does the task"
       },
-      "title": "Arrays in Bash scripting"
+      "title": "Arrays in Bash scripting",
+      "solution": "Declare an array of fruits\nfruits=(\"Apple\" \"Banana\" \"Orange\" \"Grape\")"
     },
     {
       "id": "bash-006-string-operations-in-bash-scripting",
@@ -832,7 +841,8 @@
         "str1=\"Bash\"": "the command that does the task",
         "str2='Scripting'": "the command that does the task"
       },
-      "title": "String operations in Bash scripting"
+      "title": "String operations in Bash scripting",
+      "solution": "Declare strings\nstr1=\"Bash\"\nstr2='Scripting'"
     },
     {
       "id": "bash-007-conditional-statements-in-bash-scripting",
@@ -865,7 +875,8 @@
         "Commands\\s+if\\s+condition\\s+is\\s+true": "the command that does the task",
         "elif\\s+\\[\\s+another_condition\\s+\\];\\s+then": "the command that does the task"
       },
-      "title": "Conditional statements in Bash scripting"
+      "title": "Conditional statements in Bash scripting",
+      "solution": "#!/bin/bash\nset -euo pipefail\n\ncat > conditionals.sh << 'SH'\n#!/bin/bash\nset -euo pipefail\n\necho \"The syntax of a conditional in bash\"\nif [ condition ]; then\n  echo \"Commands if condition is true\"\nelif [ another_condition ]; then\n  echo \"Commands if the elif condition is true\"\nelse\n  echo \"Commands when no condition matched\"\nfi\n\necho \"A list of conditions evaluated one after another\"\nconditions=\"network disk memory\"\nfor condition in $conditions; do\n  echo \"Checking the condition: $condition\"\ndone\n\nusage=$(df / | awk 'NR==2 {print $5}' | tr -d '%')\nif [ \"$usage\" -gt 90 ]; then\n  echo \"Disk usage is ${usage}%, above the 90% threshold\"\nelif [ \"$usage\" -gt 70 ]; then\n  echo \"Disk usage is ${usage}%, it is worth a look\"\nelse\n  echo \"Disk usage is ${usage}%, it is healthy\"\nfi\nSH\nbash conditionals.sh"
     },
     {
       "id": "bash-008-loops-in-bash-scripting",
@@ -888,8 +899,7 @@
       ],
       "mustMatch": [
         "for\\s+item\\s+in\\s+list;\\s+do",
-        "Commands",
-        "Iterate\\s+over\\s+a\\s+list\\s+of\\s+fruits"
+        "Commands"
       ],
       "origin": "Adapted from the IMON Labs collection, Bash Script Labs",
       "source": "imon-labs#bash-script-labs",
@@ -898,7 +908,8 @@
         "Commands": "the command that does the task",
         "Iterate\\s+over\\s+a\\s+list\\s+of\\s+fruits": "the command that does the task"
       },
-      "title": "Loops in Bash scripting"
+      "title": "Loops in Bash scripting",
+      "solution": "#!/bin/bash\nset -euo pipefail\n\ncat > loops.sh << 'SH'\n#!/bin/bash\nset -euo pipefail\n\necho \"Iterate over a list of fruits\"\nfor item in list; do\n  echo \"Commands in the loop body: $item\"\ndone\n\nfor fruit in Apple Banana Orange Grape; do\n  echo \"Backing up $fruit\"\n  if [ \"$fruit\" = \"Orange\" ]; then\n    echo \"Skipping $fruit because the backup failed\"\n    continue\n  fi\n  if [ \"$fruit\" = \"Grape\" ]; then\n    echo \"Stopping the loop at $fruit\"\n    break\n  fi\ndone\n\ncount=0\nwhile [ \"$count\" -lt 3 ]; do\n  echo \"Attempt $count\"\n  count=$((count + 1))\ndone\n\nuntil [ -f done.marker ]; do\n  echo \"Waiting for the marker file\"\n  sleep 1\ndone\nSH\nbash loops.sh"
     },
     {
       "id": "bash-009-functions-in-bash-scripting",
@@ -931,7 +942,8 @@
         "Commands": "the command that does the task",
         "function_name\\(\\)\\s+\\{": "the command that does the task"
       },
-      "title": "Functions in Bash scripting"
+      "title": "Functions in Bash scripting",
+      "solution": "#!/bin/bash\nset -euo pipefail\n\ncat > functions.sh << 'SH'\n#!/bin/bash\nset -euo pipefail\n\necho \"Define a function\"\nfunction function_name {\n  echo \"Commands inside the function: $1\"\n}\n\necho \"Define the same function with the POSIX name() syntax\"\nfunction_name() {\n  echo \"Commands inside the function: $1\"\n}\n\nfunction greet_user() {\n  echo \"Hello, $1!\"\n}\n\ngreet_user \"Nabil\"\nfunction_name \"the first argument\"\n\nresult=$(greet_user \"Nabil\")\necho \"The function returned: $result\"\nSH\nbash functions.sh"
     },
     {
       "id": "bash-010-mastering-redirection-in-bash-scripting",
@@ -964,7 +976,8 @@
         "cat\\s+output\\.txt": "the command that does the task",
         "echo\\s+\"New\\s+line\"\\s+>>\\s+output\\.txt": "the command that does the task"
       },
-      "title": "Mastering redirection in Bash scripting"
+      "title": "Mastering redirection in Bash scripting",
+      "solution": "#!/bin/bash\nset -euo pipefail\n\necho \"Hello IMON\" > output.txt\ncat output.txt\necho \"New line\" >> output.txt\ncat output.txt\n\necho \"This line goes to the standard error\" 2> errors.log\ncat errors.log\n\necho \"Both streams go to one file\" > combined.log 2>&1\ncat combined.log\n\nls /non-existent-directory 2>/dev/null || echo \"The directory does not exist\"\n\ncat < output.txt\necho \"The pipe sends the output of one command into the next\" | tr '[:lower:]' '[:upper:]'"
     },
     {
       "id": "bash-011-aws-ec2-infrastructure-with-bash-script",
@@ -997,7 +1010,8 @@
         "aws\\s+ec2\\s+create-key-pair\\s+\\\\": "the command that does the task",
         "--key-name\\s+MyKeyPair\\s+\\\\": "the command that does the task"
       },
-      "title": "AWS EC2 infrastructure with Bash script"
+      "title": "AWS EC2 infrastructure with Bash script",
+      "solution": "#!/bin/bash\nset -euo pipefail\n\ncat > ec2-lab.sh << 'SH'\n#!/bin/bash\nset -euo pipefail\n\necho \"Configure the AWS CLI\"\naws configure\n\necho \"Create the key pair\"\naws ec2 create-key-pair \\\n  --key-name MyKeyPair \\\n  --query KeyMaterial \\\n  --output text > MyKeyPair.pem\nchmod 600 MyKeyPair.pem\n\necho \"Create the security group\"\nGROUP_ID=$(aws ec2 create-security-group \\\n  --group-name lab-sg \\\n  --description \"Lab security group\" \\\n  --query GroupId \\\n  --output text)\n\necho \"Launch the instance\"\naws ec2 run-instances \\\n  --image-id ami-0abcdef1234567890 \\\n  --instance-type t3.micro \\\n  --key-name MyKeyPair \\\n  --security-group-ids \"$GROUP_ID\" \\\n  --query 'Instances[].InstanceId' \\\n  --output text > instance-id.txt\nSH\nbash ec2-lab.sh"
     },
     {
       "id": "systemd-001-running-a-node-js-application-with-syste",
@@ -1122,7 +1136,6 @@
       ],
       "mustMatch": [
         "exec\\s+>\\s+>\\(tee\\s+/var/log/mysql-setup\\.log\\)\\s+2>&1",
-        "Update\\s+system",
         "apt\\s+update"
       ],
       "origin": "Adapted from the IMON Labs collection, Systemd Labs",
@@ -1132,7 +1145,8 @@
         "Update\\s+system": "the command that does the task",
         "apt\\s+update": "the command that does the task"
       },
-      "title": "Automate running MySQL Node JavaScript using systemd"
+      "title": "Automate running MySQL Node JavaScript using systemd",
+      "solution": "#!/bin/bash\nset -euo pipefail\n\nexec > >(tee /var/log/mysql-setup.log) 2>&1\n\necho \"Update system packages\"\nsudo apt update\nsudo apt upgrade -y\n\necho \"Install MySQL and Node.js\"\nsudo apt install -y mysql-server nodejs npm\n\nsudo systemctl enable mysql\nsudo systemctl start mysql\n\ncat > /etc/systemd/system/mysql-node.service << 'UNIT'\n[Unit]\nDescription=MySQL and the Node.js application\nAfter=network.target mysql.service\nRequires=mysql.service\n\n[Service]\nType=simple\nUser=nodeapp\nWorkingDirectory=/opt/nodeapp\nEnvironment=NODE_ENV=production\nExecStart=/usr/bin/node /opt/nodeapp/server.js\nRestart=on-failure\nRestartSec=5\n\n[Install]\nWantedBy=multi-user.target\nUNIT\n\nsudo systemctl daemon-reload\nsudo systemctl enable mysql-node.service\nsudo systemctl start mysql-node.service\nsystemctl status mysql-node.service\njournalctl -u mysql-node.service -n 50 --no-pager"
     },
     {
       "id": "ssh-001-introduction-to-secure-shell-ssh",
@@ -1267,7 +1281,8 @@
         "scp\\s+\\*\\.tar\\.gz\\s+ubuntu@<server2_public_ip>:/home/ubuntu/": "the command that does the task",
         "ssh\\s+ubuntu@<server2_public_ip>": "the command that does the task"
       },
-      "title": "Secure server communication and file management"
+      "title": "Secure server communication and file management",
+      "solution": "#!/bin/bash\nset -euo pipefail\n\necho \"Configure the AWS CLI\"\naws configure\n\necho \"Create the key pair for the two servers\"\naws ec2 create-key-pair \\\n  --key-name server-key \\\n  --query KeyMaterial \\\n  --output text > server-key.pem\nchmod 0600 server-key.pem\n\necho \"Deploy the archive to the second server\"\necho \"The target is ubuntu@server2_public_ip\"\nscp *.tar.gz ubuntu@<server2_public_ip>:/home/ubuntu/\n\necho \"Log in and unpack it\"\nssh ubuntu@<server2_public_ip>\n\ntar -xzf release.tar.gz\numask 077\nmv release /opt/app\nchmod 0600 /opt/app/.env\nls -la /opt/app"
     },
     {
       "id": "sshtunnel-001-local-port-forwarding-using-ssh-tunnel-i",

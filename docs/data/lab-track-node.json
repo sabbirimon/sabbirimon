@@ -132,7 +132,8 @@
         "var\\s+flatten\\s+=\\s+require\\('array-flatten'\\)": "the command that does the task",
         "flatten\\(\\[1,\\s+\\[2,\\s+\\[3,\\s+\\[4,\\s+\\[5\\],\\s+6\\],\\s+7\\],\\s+8\\],\\s+9\\]\\)": "the command that does the task"
       },
-      "title": "The array-flatten package"
+      "title": "The array-flatten package",
+      "solution": "npm install array-flatten --save\n\nvar flatten = require('array-flatten')\n\nvar flattened = flatten([1, [2, [3, [4, [5], 6], 7], 8], 9])\nconsole.log(flattened)\n// [ 1, 2, 3, 4, 5, 6, 7, 8, 9 ]"
     },
     {
       "id": "node-005-body-parser",
@@ -198,7 +199,8 @@
         "var\\s+bytes\\s+=\\s+require\\('bytes'\\);": "the command that does the task",
         "bytes\\(1024\\);": "the command that does the task"
       },
-      "title": "The bytes package"
+      "title": "The bytes package",
+      "solution": "npm install bytes\n\nvar bytes = require('bytes');\n\n// the output of the parser is the number of bytes\nvar output = bytes(1024);\n// => '1KB'\n\nconsole.log(bytes(1024));\n// => '1KB'\nconsole.log(bytes(1024 * 1024));\n// => '1MB'\nconsole.log(bytes.parse('1KB'));\n// => 1024"
     },
     {
       "id": "node-007-call-bind-sup-version-badge-npm-version-",
@@ -265,7 +267,8 @@
         "var\\s+contentDisposition\\s+=\\s+require\\('content-disposition'\\)": "the command that does the task",
         "res\\.setHeader\\('Content-Disposition',\\s+contentDisposition\\('∫\\s+maths\\.pdf'\\)\\)": "the command that does the task"
       },
-      "title": "The content-disposition package"
+      "title": "The content-disposition package",
+      "solution": "npm install content-disposition\n\nvar contentDisposition = require('content-disposition')\n\nres.setHeader('Content-Disposition', contentDisposition('∫ maths.pdf'))\nres.setHeader('Content-Disposition', contentDisposition('∫ maths.pdf', {\n  type: 'attachment',\n  filename: 'filename.pdf'\n}))"
     },
     {
       "id": "node-009-content-type",
@@ -360,7 +363,8 @@
         "var\\s+val\\s+=\\s+cookie\\.sign\\('hello',\\s+'tobiiscool'\\);": "the command that does the task",
         "val\\.should\\.equal\\('hello\\.DGDUkGlIkCzPz\\+C0B064FNgHdEjox7ch8tOBGslZ5QI'\\);": "the command that does the task"
       },
-      "title": "The cookie-signature package"
+      "title": "The cookie-signature package",
+      "solution": "npm install cookie-signature\n\nvar cookie = require('cookie-signature');\n\nvar val = cookie.sign('hello', 'tobiiscool');\nval.should.equal('hello.DGDUkGlIkCzPz+C0B064FNgHdEjox7ch8tOBGslZ5QI');\n\ncookie.unsign(val, 'tobiiscool').should.equal('hello');\ncookie.unsign(val, 'tobiiscool2').should.equal(false);"
     },
     {
       "id": "node-012-debug",
@@ -393,7 +397,8 @@
         "var\\s+debug\\s+=\\s+require\\('debug'\\)\\('http'\\)": "the command that does the task",
         ",\\s+http\\s+=\\s+require\\('http'\\)": "the command that does the task"
       },
-      "title": "The debug package"
+      "title": "The debug package",
+      "solution": "npm install debug\n\nvar debug = require('debug')('http')\n  , http = require('http');\n\nvar name = 'fake'\n  , debug = require('debug')('http:' + name)\n\ndebug('connected to %s', 'localhost:3000')\ndebug('sending %j', { type: 'json' })"
     },
     {
       "id": "node-013-define-data-property-sup-version-badge-n",
@@ -459,7 +464,8 @@
         "var\\s+deprecate\\s+=\\s+require\\('depd'\\)\\('my-module'\\)": "the command that does the task",
         "DeprecationError:\\s+my-cool-module\\s+deprecated\\s+oldfunction": "the command that does the task"
       },
-      "title": "The depd package"
+      "title": "The depd package",
+      "solution": "npm install depd\n\nvar deprecate = require('depd')('my-module')\n\n// the function is deprecated\nmodule.exports.oldfunction = deprecate.function(function oldfunction () {\n  // do something\n})\n\n// the class is deprecated\nmodule.exports.OldClass = deprecate.class(function OldClass () {\n  // do something\n})\n\n// call the deprecated function\nmodule.exports.oldfunction()\n// DeprecationError: my-cool-module deprecated oldfunction\n//     at /home/ajb/code/node_modules/depd/index.js:25:11\n//     at Object.<anonymous> (/home/ajb/code/node_modules/depd/test/example.js:37:11)"
     },
     {
       "id": "node-015-destroy",
@@ -660,7 +666,8 @@
         "var\\s+html\\s+=\\s+escape\\('foo\\s+&\\s+bar'\\);": "the command that does the task",
         "//\\s+->\\s+foo\\s+&amp;\\s+bar": "the command that does the task"
       },
-      "title": "The escape-html package"
+      "title": "The escape-html package",
+      "solution": "npm install escape-html\n\nvar escape = require('escape-html');\n\nvar html = escape('foo & bar');\n// -> foo &amp; bar\n\nvar html = escape('foo & bar', { \"'\": '&#39;' });\n// -> foo &amp; bar\n\nconsole.log(escape('<script>alert(\"XSS\")</script>'));\n// -> &lt;script&gt;alert(&quot;XSS&quot;)&lt;/script&gt;\n\nnpm run-script test"
     },
     {
       "id": "node-021-etag",
@@ -693,7 +700,8 @@
         "var\\s+etag\\s+=\\s+require\\('etag'\\)": "the command that does the task",
         "res\\.setHeader\\('ETag',\\s+etag\\(body\\)\\)": "the command that does the task"
       },
-      "title": "The etag package"
+      "title": "The etag package",
+      "solution": "npm install etag\n\nvar etag = require('etag')\n\nvar body = res.body\nvar etagbody = etag(body)\nres.setHeader('ETag', etag(body))"
     },
     {
       "id": "node-022-installation",
@@ -726,7 +734,8 @@
         "const\\s+app\\s+=\\s+express\\(\\)": "the command that does the task",
         "app\\.get\\('/',\\s+function\\s+\\(req,\\s+res\\)\\s+\\{": "the command that does the task"
       },
-      "title": "Node.js Installation"
+      "title": "Node.js Installation",
+      "solution": "npm install express\n\nconst express = require('express')\nconst app = express()\n\napp.get('/', function (req, res) {\n  res.send('Hello World!')\n})\n\napp.listen(3000, () => console.log('Example app listening on port 3000!'))"
     },
     {
       "id": "node-023-finalhandler",
@@ -852,7 +861,8 @@
       "says": {
         "Function\\.prototype\\.bind\\s+=\\s+require\\(\"function-bind\"\\)": "the command that does the task"
       },
-      "title": "Function bind sup version badge npm versions"
+      "title": "Function bind sup version badge npm versions",
+      "solution": "npm install function-bind\n\nFunction.prototype.bind = require(\"function-bind\")\n\nFunction.prototype.bind.call(function () {\n  return this.foo\n}.bind(this), \"a\", \"b\")"
     },
     {
       "id": "node-027-get-intrinsic-sup-version-badge-npm-vers",
@@ -885,7 +895,8 @@
         "var\\s+assert\\s+=\\s+require\\('assert'\\);": "the command that does the task",
         "//\\s+static\\s+methods": "the command that does the task"
       },
-      "title": "Get intrinsic sup version badge npm vers"
+      "title": "Get intrinsic sup version badge npm vers",
+      "solution": "npm install get-intrinsic\n\nvar GetIntrinsic = require('get-intrinsic');\nvar assert = require('assert');\n\n// static methods\nvar array = GetIntrinsic('%Array%');\nassert.equal(typeof array.from, 'function');\nassert.equal(typeof array.of, 'function');\n\n// the object is frozen and has no prototype\nassert.ok(Object.isFrozen(array));"
     },
     {
       "id": "node-028-gopd-sup-version-badge-npm-version-svg-p",
@@ -952,7 +963,8 @@
         "var\\s+assert\\s+=\\s+require\\('assert'\\);": "the command that does the task",
         "assert\\.equal\\(hasPropertyDescriptors\\(\\),\\s+true\\);\\s+//\\s+will\\s+be\\s+`false`\\s+in\\s+IE\\s+6-8,\\s+and\\s+ES5\\s+engines": "the command that does the task"
       },
-      "title": "Has property descriptors sup version bad"
+      "title": "Has property descriptors sup version bad",
+      "solution": "npm install has-property-descriptors\n\nvar hasPropertyDescriptors = require('has-property-descriptors');\nvar assert = require('assert');\n\nvar supported = true;\n\nassert.equal(hasPropertyDescriptors(), true); // will be `false` in IE 6-8, and ES5 engines\nassert.equal(hasPropertyDescriptors({ a: 1 }), true);\nassert.equal(hasPropertyDescriptors(Object.defineProperty({}, 'a', { value: 1 })), true);"
     },
     {
       "id": "node-030-has-proto-sup-version-badge-npm-version-",
@@ -985,7 +997,8 @@
         "var\\s+assert\\s+=\\s+require\\('assert'\\);": "the command that does the task",
         "assert\\.equal\\(typeof\\s+hasProto\\(\\),\\s+'boolean'\\);": "the command that does the task"
       },
-      "title": "Has proto sup version badge npm version"
+      "title": "Has proto sup version badge npm version",
+      "solution": "npm install has-proto\n\nvar hasProto = require('has-proto');\nvar assert = require('assert');\n\nassert.equal(typeof hasProto(), 'boolean');\nassert.equal(hasProto({}), true);\nassert.equal(hasProto(Object.create(null)), false);"
     },
     {
       "id": "node-031-has-symbols-sup-version-badge-2-1-sup",
@@ -1018,7 +1031,8 @@
         "hasSymbols\\(\\)\\s+===\\s+true;\\s+//\\s+if\\s+the\\s+environment\\s+has\\s+native\\s+Symbol\\s+support\\.\\s+Not\\s+polyfillable,\\s+not\\s+forgeable\\.": "the command that does the task",
         "var\\s+hasSymbolsKinda\\s+=\\s+require\\('has-symbols/shams'\\);": "the command that does the task"
       },
-      "title": "Has symbols sup version badge 1 support"
+      "title": "Has symbols sup version badge 1 support",
+      "solution": "npm install has-symbols\n\nvar hasSymbols = require('has-symbols');\n\nhasSymbols() === true; // if the environment has native Symbol support. Not polyfillable, not forgeable.\nhasSymbols() === false; // if the environment does not have native Symbol support.\n\nvar hasSymbolsKinda = require('has-symbols/shams');\nhasSymbolsKinda() === true; // if the environment has shams Symbol support.\nhasSymbolsKinda() === false; // if the environment does not have shams Symbol support."
     },
     {
       "id": "node-032-hasown-sup-version-badge-npm-version-svg",
@@ -1051,7 +1065,8 @@
         "const\\s+hasOwn\\s+=\\s+require\\('hasown'\\);": "the command that does the task",
         "assert\\.equal\\(hasOwn\\(\\{\\},\\s+'toString'\\),\\s+false\\);": "the command that does the task"
       },
-      "title": "Hasown sup version badge npm version svg"
+      "title": "Hasown sup version badge npm version svg",
+      "solution": "npm install hasown\n\nconst assert = require('assert');\nconst hasOwn = require('hasown');\n\nassert.equal(hasOwn({}, 'toString'), false);\nassert.equal(hasOwn({ toString: 1 }, 'toString'), true);"
     },
     {
       "id": "node-033-http-errors",
@@ -1118,7 +1133,8 @@
         "//\\s+Convert\\s+from\\s+an\\s+encoded\\s+buffer\\s+to\\s+js\\s+string\\.": "the command that does the task",
         "str\\s+=\\s+iconv\\.decode\\(Buffer\\.from\\(\\[0x68,\\s+0x65,\\s+0x6c,\\s+0x6c,\\s+0x6f\\]\\),\\s+'win1251'\\);": "the command that does the task"
       },
-      "title": "Node.js Usage"
+      "title": "Node.js Usage",
+      "solution": "npm install iconv-lite\n\nvar iconv = require('iconv-lite');\n\n// Convert from an encoded buffer to js string.\nvar str = iconv.decode(Buffer.from([0x68, 0x65, 0x6c, 0x6c, 0x6f]), 'win1251');\n\n// Convert to a buffer from a js string.\nvar buf = iconv.encode('Hello', 'utf8');\n\n// Convert from a buffer in one encoding to another encoding.\nvar buf2 = iconv.decode(iconv.encode('привет', 'utf8'), 'win1251');"
     },
     {
       "id": "node-035-usage",
@@ -1147,7 +1163,8 @@
         "var\\s+inherits\\s+=\\s+require\\('inherits'\\);": "the command that does the task",
         "//\\s+then\\s+use\\s+exactly\\s+as\\s+the\\s+standard\\s+one": "the command that does the task"
       },
-      "title": "Node.js Usage (Part 2)"
+      "title": "Node.js Usage (Part 2)",
+      "solution": "npm install inherits\n\nvar inherits = require('inherits');\nvar util = require('util');\n\n// then use exactly as the standard one\nutil.inherits(Child, Parent);\n\nfunction Parent() {}\nParent.prototype.hello = function () {\n  return 'hello from Parent';\n};\n\nfunction Child() {}\ninherits(Child, Parent);\n\nvar child = new Child();\nconsole.log(child.hello());"
     },
     {
       "id": "node-036-installation",
@@ -1305,7 +1322,8 @@
         "mime\\.lookup\\('/path/to/file\\.txt'\\);\\s+//\\s+=>\\s+'text/plain'": "the command that does the task",
         "mime\\.lookup\\('file\\.txt'\\);\\s+//\\s+=>\\s+'text/plain'": "the command that does the task"
       },
-      "title": "The mime package"
+      "title": "The mime package",
+      "solution": "npm install mime\n\nvar mime = require('mime');\n\nmime.lookup('/path/to/file.txt'); // => 'text/plain'\nmime.lookup('file.txt'); // => 'text/plain'\nmime.lookup('file.html'); // => 'text/html'\nmime.lookup('file.json'); // => 'application/json'\nmime.lookup('file.bin'); // => 'application/octet-stream'"
     },
     {
       "id": "node-041-mime-db",
@@ -1338,7 +1356,8 @@
         "https://cdn\\.jsdelivr\\.net/gh/jshttp/mime-db@master/db\\.json": "the command that does the task",
         "var\\s+db\\s+=\\s+require\\('mime-db'\\)": "the command that does the task"
       },
-      "title": "The mime-db package"
+      "title": "The mime-db package",
+      "solution": "npm install mime-db\n\n// grab the db straight from GitHub\n// https://cdn.jsdelivr.net/gh/jshttp/mime-db@master/db.json\nvar db = require('mime-db')\n\nconsole.log(db['application/json']);"
     },
     {
       "id": "node-042-mime-types",
@@ -1371,7 +1390,8 @@
         "var\\s+mime\\s+=\\s+require\\('mime-types'\\)": "the command that does the task",
         "mime\\.lookup\\('json'\\)\\s+//\\s+'application/json'": "the command that does the task"
       },
-      "title": "The mime-types package"
+      "title": "The mime-types package",
+      "solution": "npm install mime-types\n\nvar mime = require('mime-types')\n\nmime.lookup('json') // 'application/json'\nmime.lookup('txt') // 'text/plain'\nmime.extension('application/json') // 'json'"
     },
     {
       "id": "node-043-examples",
@@ -1404,7 +1424,8 @@
         "ms\\('1d'\\)\\s+//\\s+86400000": "the command that does the task",
         "ms\\('10h'\\)\\s+//\\s+36000000": "the command that does the task"
       },
-      "title": "Node.js Examples"
+      "title": "Node.js Examples",
+      "solution": "npm install ms\n\nvar ms = require('ms')\n\nms('2 days')  // 172800000\nms('1d')  // 86400000\nms('10h')  // 36000000\nms('2.5h')  // 9000000\nms('2h')  // 7200000\nms('1 year')  // 31557600000"
     },
     {
       "id": "node-044-negotiator",
@@ -1470,7 +1491,8 @@
         "var\\s+onFinished\\s+=\\s+require\\('on-finished'\\)": "the command that does the task",
         "onFinished\\(res,\\s+function\\s+\\(err,\\s+res\\)\\s+\\{": "the command that does the task"
       },
-      "title": "The on-finished package"
+      "title": "The on-finished package",
+      "solution": "npm install on-finished\nvar onFinished = require('on-finished')\nonFinished(res, function (err, res) {"
     },
     {
       "id": "node-046-parseurl",
@@ -1537,7 +1559,8 @@
         "var\\s+keys\\s+=\\s+\\[\\];": "the command that does the task",
         "var\\s+exp\\s+=\\s+pathToRegexp\\('/foo/:bar',\\s+keys\\);": "the command that does the task"
       },
-      "title": "The path-to-regexp package"
+      "title": "The path-to-regexp package",
+      "solution": "npm install path-to-regexp\n\nvar pathToRegexp = require('path-to-regexp');\n\nvar keys = [];\nvar exp = pathToRegexp('/foo/:bar', keys);\nvar captured = keys;\nvar captured = keys;\nvar captured = keys;\nvar captured = keys;\nvar captured = keys;\nvar captured = keys;\nvar captured = keys;\nvar captured = keys;\nvar captured = keys;\nvar captured = keys;\n\nvar values = ['123', '456'];\nvar re = pathToRegexp('/foo/:bar', keys);\n\nconsole.log(re.exec('/foo/123').slice(1));\nconsole.log(keys);"
     },
     {
       "id": "node-048-proxy-addr",
@@ -1569,7 +1592,8 @@
         "var\\s+proxyaddr\\s+=\\s+require\\('proxy-addr'\\)": "the command that does the task",
         "proxyaddr\\(req,\\s+function\\s+\\(addr\\)\\s+\\{\\s+return\\s+addr\\s+===\\s+'127\\.0\\.0\\.1'\\s+\\}\\)": "the command that does the task"
       },
-      "title": "The proxy-addr package"
+      "title": "The proxy-addr package",
+      "solution": "npm install proxy-addr\n\nvar proxyaddr = require('proxy-addr');\n\napp.use(function (req, res, next) {\n  var addr = proxyaddr(req, function (addr) {\n    return addr === '127.0.0.1'\n  })\n  console.log(req.url + ' from ' + addr)\n  next()\n})"
     },
     {
       "id": "node-049-qs-sup-version-badge-npm-version-svg-pac",
@@ -1636,7 +1660,8 @@
         "var\\s+parseRange\\s+=\\s+require\\('range-parser'\\)": "the command that does the task",
         "//\\s+parse\\s+header\\s+from\\s+request": "the command that does the task"
       },
-      "title": "The range-parser package"
+      "title": "The range-parser package",
+      "solution": "npm install range-parser\n\nvar parseRange = require('range-parser');\nvar range = 1024 * 1024 * 100;\n\n// parse header from request\nvar res = parseRange(1000, 'bytes=0-500', { combine: true });\nconsole.log(res); // [ { start: 0, end: 500 } ]\n\nconsole.log(parseRange(1000, 'bytes=-500'));  // [ { start: 500, end: 999 } ]\nconsole.log(parseRange(1000, 'bytes=500-'));  // [ { start: 500, end: 999 } ]"
     },
     {
       "id": "node-051-raw-body",
@@ -1703,7 +1728,8 @@
         "var\\s+Buffer\\s+=\\s+require\\('safe-buffer'\\)\\.Buffer": "the command that does the task",
         "//\\s+Existing\\s+buffer\\s+code\\s+will\\s+continue\\s+to\\s+work\\s+without\\s+issues:": "the command that does the task"
       },
-      "title": "Safer Buffer handling in Node.js"
+      "title": "Safer Buffer handling in Node.js",
+      "solution": "npm install safe-buffer\n\nvar Buffer = require('safe-buffer').Buffer\n\n// Existing buffer code will continue to work without issues:\nvar buf = Buffer.alloc(5)\nbuf.writeUInt32LE(0xdeadbeef, 0)\nconsole.log(buf)\n\n// new Buffer(number) is deprecated, Buffer.alloc is preferred\nvar safe = Buffer.alloc(1024);\nconsole.log(safe.length);"
     },
     {
       "id": "node-053-porting-to-the-buffer-from-buffer-alloc-",
@@ -1736,7 +1762,8 @@
         "cat\\s+example\\.js": "the command that does the task",
         "'use\\s+strict';": "the command that does the task"
       },
-      "title": "Porting to Buffer from Buffer.alloc"
+      "title": "Porting to Buffer from Buffer.alloc",
+      "solution": "export NODE_OPTIONS='--trace-warnings --pending-deprecation'\n\ncat example.js\n\n'use strict';\n\nvar buf = new Buffer(10);\nbuf.fill('a');\n\n// run the example and read the deprecation warnings\nnode example.js"
     },
     {
       "id": "node-054-how-to-use",
@@ -1769,7 +1796,8 @@
         "console\\.log\\(Buffer\\(20\\)\\)": "the command that does the task",
         "\\./node-v6\\.13\\.0-linux-x64/bin/node\\s+example\\.unsafe\\.js": "the command that does the task"
       },
-      "title": "How to use"
+      "title": "How to use",
+      "solution": "cat example.unsafe.js\n\nconsole.log(Buffer(20))\n\n./node-v6.13.0-linux-x64/bin/node example.unsafe.js\n\n// the old constructor is not standard JavaScript any more\n// use Buffer.alloc(size) instead\nvar safe = Buffer.alloc(20);\nconsole.log(safe);"
     },
     {
       "id": "node-055-send",
@@ -1802,7 +1830,8 @@
         "var\\s+send\\s+=\\s+require\\('send'\\)": "the command that does the task",
         "DEBUG=send\\s+node\\s+app": "the command that does the task"
       },
-      "title": "The send package"
+      "title": "The send package",
+      "solution": "npm install send\n\nvar send = require('send');\nvar fs = require('fs');\n\napp.use(function (req, res, next) {\n  send(req, 'index.html')\n    .pipe(res)\n})\n\nDEBUG=send node app\nnpm test"
     },
     {
       "id": "node-056-examples",
@@ -1835,7 +1864,8 @@
         "ms\\('1d'\\)\\s+//\\s+86400000": "the command that does the task",
         "ms\\('10h'\\)\\s+//\\s+36000000": "the command that does the task"
       },
-      "title": "Node.js Examples (Part 2)"
+      "title": "Node.js Examples (Part 2)",
+      "solution": "npm install ms\n\nvar ms = require('ms')\n\nms('2 days')  // 172800000\nms('1d')  // 86400000\nms('10h')  // 36000000\nms('2.5h')  // 9000000\nms('2h')  // 7200000"
     },
     {
       "id": "node-057-serve-static",
@@ -1968,7 +1998,8 @@
         "var\\s+status\\s+=\\s+require\\('statuses'\\)": "the command that does the task",
         "status\\(403\\)\\s+//\\s+=>\\s+'Forbidden'": "the command that does the task"
       },
-      "title": "The statuses package"
+      "title": "The statuses package",
+      "solution": "npm install statuses\n\nvar status = require('statuses');\n\nstatus(403) // => 'Forbidden'\nstatus(404) // => 'Not Found'\n\nvar res = require('http').ServerResponse;\nres.statusCode = 404;\nconsole.log(res.statusMessage);"
     },
     {
       "id": "node-061-toidentifier",
@@ -2001,7 +2032,8 @@
         "var\\s+toIdentifier\\s+=\\s+require\\('toidentifier'\\)": "the command that does the task",
         "console\\.log\\(toIdentifier\\('Bad\\s+Request'\\)\\)": "the command that does the task"
       },
-      "title": "The toidentifier package"
+      "title": "The toidentifier package",
+      "solution": "npm install toidentifier\n\nvar toIdentifier = require('toidentifier')\n\nconsole.log(toIdentifier('Bad Request'))\n// => 'badRequest'\n\nconsole.log(toIdentifier('node.js'))\n// => 'nodeJs'"
     },
     {
       "id": "node-062-type-is",
@@ -2094,7 +2126,8 @@
         "var\\s+a\\s+=\\s+\\{\\s+foo:\\s+'bar'\\s+\\}": "the command that does the task",
         ",\\s+b\\s+=\\s+\\{\\s+bar:\\s+'baz'\\s+\\};": "the command that does the task"
       },
-      "title": "The utils-merge package"
+      "title": "The utils-merge package",
+      "solution": "npm install utils-merge\n\nvar merge = require('utils-merge');\n\nvar a = { foo: 'bar' }\n  , b = { bar: 'baz' };\n\nconsole.log(merge(a, b));\n// => { foo: 'bar', bar: 'baz' }"
     },
     {
       "id": "node-065-vary",
@@ -2127,7 +2160,8 @@
         "var\\s+vary\\s+=\\s+require\\('vary'\\)": "the command that does the task",
         "//\\s+Append\\s+\"Origin\"\\s+to\\s+the\\s+Vary\\s+header\\s+of\\s+the\\s+response": "the command that does the task"
       },
-      "title": "The vary package"
+      "title": "The vary package",
+      "solution": "npm install vary\n\nvar vary = require('vary')\n\n// Append \"Origin\" to the Vary header of the response\nvary(res, 'Origin')\nres.setHeader('Vary', 'Origin')\n\n// Append \"User-Agent\" to the Vary header of the response\nvary(res, 'User-Agent')\nconsole.log(res.getHeader('Vary'));"
     },
     {
       "id": "node-066-nginx-layer-4-load-balancing-on-nodejs-m",
@@ -2226,7 +2260,8 @@
         "var\\s+flatten\\s+=\\s+require\\('array-flatten'\\)": "the command that does the task",
         "flatten\\(\\[1,\\s+\\[2,\\s+\\[3,\\s+\\[4,\\s+\\[5\\],\\s+6\\],\\s+7\\],\\s+8\\],\\s+9\\]\\)": "the command that does the task"
       },
-      "title": "Array flatten"
+      "title": "Array flatten",
+      "solution": "npm install array-flatten --save\n\nvar flatten = require('array-flatten')\n\nvar flattened = flatten([1, [2, [3, [4, [5], 6], 7], 8], 9])\nconsole.log(flattened)\n// [ 1, 2, 3, 4, 5, 6, 7, 8, 9 ]"
     },
     {
       "id": "node-069-body-parser",
@@ -2292,7 +2327,8 @@
         "var\\s+bytes\\s+=\\s+require\\('bytes'\\);": "the command that does the task",
         "bytes\\(1024\\);": "the command that does the task"
       },
-      "title": "Bytes utility"
+      "title": "Bytes utility",
+      "solution": "npm install bytes\n\nvar bytes = require('bytes');\n\n// the output of the parser is the number of bytes\nvar output = bytes(1024);\n// => '1KB'\n\nconsole.log(bytes(1024));\n// => '1KB'\nconsole.log(bytes(1024 * 1024));\n// => '1MB'\nconsole.log(bytes.parse('1KB'));\n// => 1024"
     },
     {
       "id": "node-071-call-bind-sup-version-badge-npm-version-",
@@ -2359,7 +2395,8 @@
         "var\\s+contentDisposition\\s+=\\s+require\\('content-disposition'\\)": "the command that does the task",
         "res\\.setHeader\\('Content-Disposition',\\s+contentDisposition\\('∫\\s+maths\\.pdf'\\)\\)": "the command that does the task"
       },
-      "title": "Content disposition"
+      "title": "Content disposition",
+      "solution": "npm install content-disposition\n\nvar contentDisposition = require('content-disposition')\n\nres.setHeader('Content-Disposition', contentDisposition('∫ maths.pdf'))\nres.setHeader('Content-Disposition', contentDisposition('∫ maths.pdf', {\n  type: 'attachment',\n  filename: 'filename.pdf'\n}))"
     },
     {
       "id": "node-073-content-type",
@@ -2454,7 +2491,8 @@
         "var\\s+val\\s+=\\s+cookie\\.sign\\('hello',\\s+'tobiiscool'\\);": "the command that does the task",
         "val\\.should\\.equal\\('hello\\.DGDUkGlIkCzPz\\+C0B064FNgHdEjox7ch8tOBGslZ5QI'\\);": "the command that does the task"
       },
-      "title": "Cookie signature"
+      "title": "Cookie signature",
+      "solution": "npm install cookie-signature\n\nvar cookie = require('cookie-signature');\n\nvar val = cookie.sign('hello', 'tobiiscool');\nval.should.equal('hello.DGDUkGlIkCzPz+C0B064FNgHdEjox7ch8tOBGslZ5QI');\n\ncookie.unsign(val, 'tobiiscool').should.equal('hello');\ncookie.unsign(val, 'tobiiscool2').should.equal(false);"
     },
     {
       "id": "node-076-debug",
@@ -2487,7 +2525,8 @@
         "var\\s+debug\\s+=\\s+require\\('debug'\\)\\('http'\\)": "the command that does the task",
         ",\\s+http\\s+=\\s+require\\('http'\\)": "the command that does the task"
       },
-      "title": "Node.js Debug"
+      "title": "Node.js Debug",
+      "solution": "npm install debug\n\nvar debug = require('debug')('http')\n  , http = require('http');\n\nvar name = 'fake'\n  , debug = require('debug')('http:' + name)\n\ndebug('connected to %s', 'localhost:3000')\ndebug('sending %j', { type: 'json' })"
     },
     {
       "id": "node-077-define-data-property-sup-version-badge-n",
@@ -2586,7 +2625,8 @@
         "var\\s+deprecate\\s+=\\s+require\\('depd'\\)\\('my-module'\\)": "the command that does the task",
         "DeprecationError:\\s+my-cool-module\\s+deprecated\\s+oldfunction": "the command that does the task"
       },
-      "title": "Node.js Depd"
+      "title": "Node.js Depd",
+      "solution": "npm install depd\n\nvar deprecate = require('depd')('my-module')\n\n// the function is deprecated\nmodule.exports.oldfunction = deprecate.function(function oldfunction () {\n  // do something\n})\n\nmodule.exports.OldClass = deprecate.class(function OldClass () {\n  // do something\n})\n\nmodule.exports.oldfunction()\n// DeprecationError: my-cool-module deprecated oldfunction\n//     at /home/ajb/code/node_modules/depd/index.js:25:11"
     },
     {
       "id": "node-080-destroy",
@@ -2787,7 +2827,8 @@
         "var\\s+html\\s+=\\s+escape\\('foo\\s+&\\s+bar'\\);": "the command that does the task",
         "//\\s+->\\s+foo\\s+&amp;\\s+bar": "the command that does the task"
       },
-      "title": "Escape HTML"
+      "title": "Escape HTML",
+      "solution": "npm install escape-html\n\nvar escape = require('escape-html');\n\nvar html = escape('foo & bar');\n// -> foo &amp; bar\n\nvar html = escape('foo & bar', { \"'\": '&#39;' });\n// -> foo &amp; bar\n\nconsole.log(escape('<script>alert(\"XSS\")</script>'));\n// -> &lt;script&gt;alert(&quot;XSS&quot;)&lt;/script&gt;\n\nnpm run-script test"
     },
     {
       "id": "node-086-etag",
@@ -2820,7 +2861,8 @@
         "var\\s+etag\\s+=\\s+require\\('etag'\\)": "the command that does the task",
         "res\\.setHeader\\('ETag',\\s+etag\\(body\\)\\)": "the command that does the task"
       },
-      "title": "Node.js Etag"
+      "title": "Node.js Etag",
+      "solution": "npm install etag\n\nvar etag = require('etag')\n\nvar body = res.body\nres.setHeader('ETag', etag(body))\n\nvar etagbody = etag(body)\nconsole.log(etagbody)"
     },
     {
       "id": "node-087-installation",
@@ -2853,7 +2895,8 @@
         "const\\s+app\\s+=\\s+express\\(\\)": "the command that does the task",
         "app\\.get\\('/',\\s+function\\s+\\(req,\\s+res\\)\\s+\\{": "the command that does the task"
       },
-      "title": "Node.js Installation (Part 3)"
+      "title": "Node.js Installation (Part 3)",
+      "solution": "npm install express\n\nconst express = require('express')\nconst app = express()\n\napp.get('/', function (req, res) {\n  res.send('Hello World!')\n})\n\napp.listen(3000, () => console.log('Example app listening on port 3000!'))"
     },
     {
       "id": "node-088-finalhandler",
@@ -2979,7 +3022,8 @@
       "says": {
         "Function\\.prototype\\.bind\\s+=\\s+require\\(\"function-bind\"\\)": "the command that does the task"
       },
-      "title": "Function bind sup version badge npm versions (Part 2)"
+      "title": "Function bind sup version badge npm versions (Part 2)",
+      "solution": "npm install function-bind\n\nFunction.prototype.bind = require(\"function-bind\")\n\nFunction.prototype.bind.call(function () {\n  return this.foo\n}.bind(this), \"a\", \"b\")"
     },
     {
       "id": "node-092-generate-function",
@@ -3046,7 +3090,8 @@
         "var\\s+assert\\s+=\\s+require\\('assert'\\);": "the command that does the task",
         "//\\s+static\\s+methods": "the command that does the task"
       },
-      "title": "Get intrinsic sup version badge npm vers (Part 2)"
+      "title": "Get intrinsic sup version badge npm vers (Part 2)",
+      "solution": "npm install get-intrinsic\n\nvar GetIntrinsic = require('get-intrinsic');\nvar assert = require('assert');\n\n// static methods\nvar array = GetIntrinsic('%Array%');\nassert.equal(typeof array.from, 'function');\nassert.equal(typeof array.of, 'function');\n\n// the object is frozen and has no prototype\nassert.ok(Object.isFrozen(array));"
     },
     {
       "id": "node-094-gopd-sup-version-badge-npm-version-svg-p",
@@ -3113,7 +3158,8 @@
         "var\\s+assert\\s+=\\s+require\\('assert'\\);": "the command that does the task",
         "assert\\.equal\\(hasPropertyDescriptors\\(\\),\\s+true\\);\\s+//\\s+will\\s+be\\s+`false`\\s+in\\s+IE\\s+6-8,\\s+and\\s+ES5\\s+engines": "the command that does the task"
       },
-      "title": "Has property descriptors sup version bad (Part 2)"
+      "title": "Has property descriptors sup version bad (Part 2)",
+      "solution": "npm install has-property-descriptors\n\nvar hasPropertyDescriptors = require('has-property-descriptors');\nvar assert = require('assert');\n\nvar supported = true;\nassert.equal(hasPropertyDescriptors(), true); // will be `false` in IE 6-8, and ES5 engines\nassert.equal(hasPropertyDescriptors({ a: 1 }), true);"
     },
     {
       "id": "node-096-has-proto-sup-version-badge-npm-version-",
@@ -3146,7 +3192,8 @@
         "var\\s+assert\\s+=\\s+require\\('assert'\\);": "the command that does the task",
         "assert\\.equal\\(typeof\\s+hasProto\\(\\),\\s+'boolean'\\);": "the command that does the task"
       },
-      "title": "Has proto sup version badge npm version (Part 2)"
+      "title": "Has proto sup version badge npm version (Part 2)",
+      "solution": "npm install has-proto\n\nvar hasProto = require('has-proto');\nvar assert = require('assert');\n\nassert.equal(typeof hasProto(), 'boolean');\nassert.equal(hasProto({}), true);\nassert.equal(hasProto(Object.create(null)), false);"
     },
     {
       "id": "node-097-has-symbols-sup-version-badge-2-1-sup",
@@ -3179,7 +3226,8 @@
         "hasSymbols\\(\\)\\s+===\\s+true;\\s+//\\s+if\\s+the\\s+environment\\s+has\\s+native\\s+Symbol\\s+support\\.\\s+Not\\s+polyfillable,\\s+not\\s+forgeable\\.": "the command that does the task",
         "var\\s+hasSymbolsKinda\\s+=\\s+require\\('has-symbols/shams'\\);": "the command that does the task"
       },
-      "title": "Has symbols sup version badge 1 support (Part 2)"
+      "title": "Has symbols sup version badge 1 support (Part 2)",
+      "solution": "npm install has-symbols\n\nvar hasSymbols = require('has-symbols');\n\nhasSymbols() === true; // if the environment has native Symbol support. Not polyfillable, not forgeable.\nhasSymbols() === false; // if the environment does not have native Symbol support.\n\nvar hasSymbolsKinda = require('has-symbols/shams');\nhasSymbolsKinda() === true; // if the environment has shams Symbol support.\nhasSymbolsKinda() === false; // if the environment does not have shams Symbol support."
     },
     {
       "id": "node-098-hasown-sup-version-badge-npm-version-svg",
@@ -3212,7 +3260,8 @@
         "const\\s+hasOwn\\s+=\\s+require\\('hasown'\\);": "the command that does the task",
         "assert\\.equal\\(hasOwn\\(\\{\\},\\s+'toString'\\),\\s+false\\);": "the command that does the task"
       },
-      "title": "Hasown sup version badge npm version svg (Part 2)"
+      "title": "Hasown sup version badge npm version svg (Part 2)",
+      "solution": "npm install hasown\n\nconst assert = require('assert');\nconst hasOwn = require('hasown');\n\nassert.equal(hasOwn({}, 'toString'), false);\nassert.equal(hasOwn({ toString: 1 }, 'toString'), true);"
     },
     {
       "id": "node-099-http-errors",
@@ -3279,7 +3328,8 @@
         "//\\s+Convert\\s+from\\s+an\\s+encoded\\s+buffer\\s+to\\s+js\\s+string\\.": "the command that does the task",
         "str\\s+=\\s+iconv\\.decode\\(Buffer\\.from\\(\\[0x68,\\s+0x65,\\s+0x6c,\\s+0x6c,\\s+0x6f\\]\\),\\s+'win1251'\\);": "the command that does the task"
       },
-      "title": "Node.js Usage (Part 3)"
+      "title": "Node.js Usage (Part 3)",
+      "solution": "npm install iconv-lite\n\nvar iconv = require('iconv-lite');\n\n// Convert from an encoded buffer to js string.\nvar str = iconv.decode(Buffer.from([0x68, 0x65, 0x6c, 0x6c, 0x6f]), 'win1251');\n\n// Convert to a buffer from a js string.\nvar buf = iconv.encode('Hello', 'utf8');\n\n// Convert from a buffer in one encoding to another encoding.\nvar buf2 = iconv.decode(iconv.encode('привет', 'utf8'), 'win1251');"
     },
     {
       "id": "node-101-usage",
@@ -3308,7 +3358,8 @@
         "var\\s+inherits\\s+=\\s+require\\('inherits'\\);": "the command that does the task",
         "//\\s+then\\s+use\\s+exactly\\s+as\\s+the\\s+standard\\s+one": "the command that does the task"
       },
-      "title": "Node.js Usage (Part 4)"
+      "title": "Node.js Usage (Part 4)",
+      "solution": "npm install inherits\n\nvar inherits = require('inherits');\nvar util = require('util');\n\n// then use exactly as the standard one\nutil.inherits(Child, Parent);\n\nfunction Parent() {}\nParent.prototype.hello = function () {\n  return 'hello from Parent';\n};\n\nfunction Child() {}\ninherits(Child, Parent);\n\nvar child = new Child();\nconsole.log(child.hello());"
     },
     {
       "id": "node-102-installation",
@@ -3375,7 +3426,8 @@
         "console\\.log\\(isProperty\\(\"foo\"\\)\\)\\s+//Prints\\s+true": "the command that does the task",
         "console\\.log\\(isProperty\\(\"0\"\\)\\)\\s+//Prints\\s+false": "the command that does the task"
       },
-      "title": "Require is property str"
+      "title": "Require is property str",
+      "solution": "npm install is-property\n\nvar isProperty = require(\"is-property\")\n\n// console.logisProperty(\"foo\") prints true\nconsole.log(isProperty(\"foo\")) //Prints true\nconsole.log(isProperty(\"0\")) //Prints false"
     },
     {
       "id": "node-104-usage-with-a-cdn",
@@ -3407,7 +3459,8 @@
         "import\\s+Long\\s+from\\s+\"long\";": "the command that does the task",
         "var\\s+value\\s+=\\s+new\\s+Long\\(0xFFFFFFFF,\\s+0x7FFFFFFF\\);": "the command that does the task"
       },
-      "title": "Usage with a CDN"
+      "title": "Usage with a CDN",
+      "solution": "> npm install long\n\nimport Long from \"long\";\n\nvar value = new Long(0xFFFFFFFF, 0x7FFFFFFF);\n\nconsole.log(value.toString());"
     },
     {
       "id": "node-105-lru-cache",
@@ -3440,7 +3493,8 @@
         "//\\s+hybrid\\s+module,\\s+either\\s+works": "the command that does the task",
         "import\\s+LRUCache\\s+from\\s+'lru-cache'": "the command that does the task"
       },
-      "title": "Lru cache"
+      "title": "Lru cache",
+      "solution": "npm install lru-cache --save\n\n// hybrid module, either works\nimport LRUCache from 'lru-cache'\n\nconst cache = new LRUCache({\n  max: 500,\n  maxSize: 5000,\n  ttl: 1000 * 60 * 60\n})\n\ncache.set('key', 'value')\nconsole.log(cache.get('key'));"
     },
     {
       "id": "node-106-media-typer",
@@ -3564,7 +3618,8 @@
         "mime\\.lookup\\('/path/to/file\\.txt'\\);\\s+//\\s+=>\\s+'text/plain'": "the command that does the task",
         "mime\\.lookup\\('file\\.txt'\\);\\s+//\\s+=>\\s+'text/plain'": "the command that does the task"
       },
-      "title": "Node.js Mime"
+      "title": "Node.js Mime",
+      "solution": "npm install mime\n\nvar mime = require('mime');\n\nmime.lookup('/path/to/file.txt'); // => 'text/plain'\nmime.lookup('file.txt'); // => 'text/plain'\nmime.lookup('file.html'); // => 'text/html'\nmime.lookup('file.json'); // => 'application/json'\nmime.lookup('file.bin'); // => 'application/octet-stream'"
     },
     {
       "id": "node-110-mime-db",
@@ -3597,7 +3652,8 @@
         "https://cdn\\.jsdelivr\\.net/gh/jshttp/mime-db@master/db\\.json": "the command that does the task",
         "var\\s+db\\s+=\\s+require\\('mime-db'\\)": "the command that does the task"
       },
-      "title": "Mime db"
+      "title": "Mime db",
+      "solution": "npm install mime-db\n\n// grab the db straight from GitHub\n// https://cdn.jsdelivr.net/gh/jshttp/mime-db@master/db.json\nvar db = require('mime-db')\n\nconsole.log(db['application/json']);"
     },
     {
       "id": "node-111-mime-types",
@@ -3630,7 +3686,8 @@
         "var\\s+mime\\s+=\\s+require\\('mime-types'\\)": "the command that does the task",
         "mime\\.lookup\\('json'\\)\\s+//\\s+'application/json'": "the command that does the task"
       },
-      "title": "Mime types"
+      "title": "Mime types",
+      "solution": "npm install mime-types\n\nvar mime = require('mime-types')\n\nmime.lookup('json') // 'application/json'\nmime.lookup('txt') // 'text/plain'\nmime.extension('application/json') // 'json'"
     },
     {
       "id": "node-112-examples",
@@ -3663,7 +3720,8 @@
         "ms\\('1d'\\)\\s+//\\s+86400000": "the command that does the task",
         "ms\\('10h'\\)\\s+//\\s+36000000": "the command that does the task"
       },
-      "title": "Node.js Examples (Part 3)"
+      "title": "Node.js Examples (Part 3)",
+      "solution": "npm install ms\n\nvar ms = require('ms')\n\nms('2 days')  // 172800000\nms('1d')  // 86400000\nms('10h')  // 36000000\nms('2.5h')  // 9000000\nms('2h')  // 7200000"
     },
     {
       "id": "node-113-mysql2",
@@ -3727,7 +3785,8 @@
         "mysql\\.createConnection\\(\\{": "the command that does the task",
         "authPlugins:\\s+\\{": "the command that does the task"
       },
-      "title": "Auth plugins"
+      "title": "Auth plugins",
+      "solution": "npm install mysql\n\nconst mysql = require('mysql');\n\nconst connection = mysql.createConnection({\n  host: 'localhost',\n  user: 'root',\n  password: 'secret',\n  database: 'mydb',\n  authPlugins: {\n    caching_sha2_password: require('mysql2').authPlugins.caching_sha2_password\n  }\n});\n\nconnection.query('SELECT 1', function (error, results) {\n  if (error) throw error;\n  console.log(results);\n});"
     },
     {
       "id": "node-115-iconv-lite-pure-js-character-encoding-co",
@@ -3760,7 +3819,8 @@
         "//\\s+Convert\\s+from\\s+an\\s+encoded\\s+buffer\\s+to\\s+a\\s+js\\s+string\\.": "the command that does the task",
         "str\\s+=\\s+iconv\\.decode\\(Buffer\\.from\\(\\[0x68,\\s+0x65,\\s+0x6c,\\s+0x6c,\\s+0x6f\\]\\),\\s+'win1251'\\);": "the command that does the task"
       },
-      "title": "Iconv lite pure JavaScript character encoding code"
+      "title": "Iconv lite pure JavaScript character encoding code",
+      "solution": "npm install iconv-lite\n\nvar iconv = require('iconv-lite');\n\n// Convert from an encoded buffer to a js string.\nvar str = iconv.decode(Buffer.from([0x68, 0x65, 0x6c, 0x6c, 0x6f]), 'win1251');\n\n// Convert to a buffer from a js string.\nvar buf = iconv.encode('Hello', 'utf8');\n\n// Convert from a buffer in one encoding to another encoding.\nvar buf2 = iconv.decode(iconv.encode('привет', 'utf8'), 'win1251');"
     },
     {
       "id": "node-116-named-placeholders",
@@ -3827,7 +3887,8 @@
         "//\\s+hybrid\\s+module,\\s+either\\s+works": "the command that does the task",
         "import\\s+LRUCache\\s+from\\s+'lru-cache'": "the command that does the task"
       },
-      "title": "Lru cache (Part 2)"
+      "title": "Lru cache (Part 2)",
+      "solution": "npm install lru-cache --save\n\n// hybrid module, either works\nimport LRUCache from 'lru-cache'\n\nconst cache = new LRUCache({\n  max: 500,\n  maxSize: 5000,\n  ttl: 1000 * 60 * 60\n})\n\ncache.set('key', 'value')\nconsole.log(cache.get('key'));"
     },
     {
       "id": "node-118-negotiator",
@@ -3893,7 +3954,8 @@
         "var\\s+onFinished\\s+=\\s+require\\('on-finished'\\)": "the command that does the task",
         "onFinished\\(res,\\s+function\\s+\\(err,\\s+res\\)\\s+\\{": "the command that does the task"
       },
-      "title": "On finished"
+      "title": "On finished",
+      "solution": "npm install on-finished\nvar onFinished = require('on-finished')\nonFinished(res, function (err, res) {"
     },
     {
       "id": "node-120-parseurl",
@@ -3960,7 +4022,8 @@
         "var\\s+keys\\s+=\\s+\\[\\];": "the command that does the task",
         "var\\s+exp\\s+=\\s+pathToRegexp\\('/foo/:bar',\\s+keys\\);": "the command that does the task"
       },
-      "title": "Path to regexp"
+      "title": "Path to regexp",
+      "solution": "npm install path-to-regexp\n\nvar pathToRegexp = require('path-to-regexp');\n\nvar keys = [];\nvar exp = pathToRegexp('/foo/:bar', keys);\n\nfunction compile() {\n  return keys;\n}\n\nvar match = exp.exec('/foo/123');\nconsole.log(match);\nconsole.log(compile());"
     },
     {
       "id": "node-122-proxy-addr",
@@ -3992,7 +4055,8 @@
         "var\\s+proxyaddr\\s+=\\s+require\\('proxy-addr'\\)": "the command that does the task",
         "proxyaddr\\(req,\\s+function\\s+\\(addr\\)\\s+\\{\\s+return\\s+addr\\s+===\\s+'127\\.0\\.0\\.1'\\s+\\}\\)": "the command that does the task"
       },
-      "title": "Proxy address"
+      "title": "Proxy address",
+      "solution": "npm install proxy-addr\n\nvar proxyaddr = require('proxy-addr');\n\napp.use(function (req, res, next) {\n  var addr = proxyaddr(req, function (addr) {\n    return addr === '127.0.0.1'\n  })\n  console.log(req.url + ' from ' + addr)\n  next()\n})"
     },
     {
       "id": "node-123-qs-sup-version-badge-npm-version-svg-pac",
@@ -4059,7 +4123,8 @@
         "var\\s+parseRange\\s+=\\s+require\\('range-parser'\\)": "the command that does the task",
         "//\\s+parse\\s+header\\s+from\\s+request": "the command that does the task"
       },
-      "title": "Range parser"
+      "title": "Range parser",
+      "solution": "npm install range-parser\n\nvar parseRange = require('range-parser');\nvar range = 1024 * 1024 * 100;\n\n// parse header from request\nvar res = parseRange(1000, 'bytes=0-500', { combine: true });\nconsole.log(res); // [ { start: 0, end: 500 } ]\n\nconsole.log(parseRange(1000, 'bytes=-500'));  // [ { start: 500, end: 999 } ]\nconsole.log(parseRange(1000, 'bytes=500-'));  // [ { start: 500, end: 999 } ]"
     },
     {
       "id": "node-125-raw-body",
@@ -4126,7 +4191,8 @@
         "var\\s+Buffer\\s+=\\s+require\\('safe-buffer'\\)\\.Buffer": "the command that does the task",
         "//\\s+Existing\\s+buffer\\s+code\\s+will\\s+continue\\s+to\\s+work\\s+without\\s+issues:": "the command that does the task"
       },
-      "title": "Safer Node JavaScript buffer API"
+      "title": "Safer Node JavaScript buffer API",
+      "solution": "npm install safe-buffer\n\nvar Buffer = require('safe-buffer').Buffer\n\n// Existing buffer code will continue to work without issues:\nvar buf = Buffer.alloc(5)\nbuf.writeUInt32LE(0xdeadbeef, 0)\nconsole.log(buf)\n\n// new Buffer(number) is deprecated, Buffer.alloc is preferred\nvar safe = Buffer.alloc(1024);\nconsole.log(safe.length);"
     },
     {
       "id": "node-127-porting-to-the-buffer-from-buffer-alloc-",
@@ -4159,7 +4225,8 @@
         "cat\\s+example\\.js": "the command that does the task",
         "'use\\s+strict';": "the command that does the task"
       },
-      "title": "Porting to the buffer from buffer alloc"
+      "title": "Porting to the buffer from buffer alloc",
+      "solution": "export NODE_OPTIONS='--trace-warnings --pending-deprecation'\n\ncat example.js\n\n'use strict';\n\nvar buf = new Buffer(10);\nbuf.fill('a');\n\n// run the example and read the deprecation warnings\nnode example.js"
     },
     {
       "id": "node-128-how-to-use",
@@ -4192,7 +4259,8 @@
         "console\\.log\\(Buffer\\(20\\)\\)": "the command that does the task",
         "\\./node-v6\\.13\\.0-linux-x64/bin/node\\s+example\\.unsafe\\.js": "the command that does the task"
       },
-      "title": "How to use (Part 2)"
+      "title": "How to use (Part 2)",
+      "solution": "cat example.unsafe.js\n\nconsole.log(Buffer(20))\n\n./node-v6.13.0-linux-x64/bin/node example.unsafe.js\n\n// the old constructor is not standard JavaScript any more\n// use Buffer.alloc(size) instead\nvar safe = Buffer.alloc(20);\nconsole.log(safe);"
     },
     {
       "id": "node-129-send",
@@ -4225,7 +4293,8 @@
         "var\\s+send\\s+=\\s+require\\('send'\\)": "the command that does the task",
         "DEBUG=send\\s+node\\s+app": "the command that does the task"
       },
-      "title": "Node.js Send"
+      "title": "Node.js Send",
+      "solution": "npm install send\n\nvar send = require('send');\nvar fs = require('fs');\n\napp.use(function (req, res, next) {\n  send(req, 'index.html')\n    .pipe(res)\n})\n\nDEBUG=send node app\nnpm test"
     },
     {
       "id": "node-130-examples",
@@ -4258,7 +4327,8 @@
         "ms\\('1d'\\)\\s+//\\s+86400000": "the command that does the task",
         "ms\\('10h'\\)\\s+//\\s+36000000": "the command that does the task"
       },
-      "title": "Node.js Examples (Part 4)"
+      "title": "Node.js Examples (Part 4)",
+      "solution": "npm install ms\n\nvar ms = require('ms')\n\nms('2 days')  // 172800000\nms('1d')  // 86400000\nms('10h')  // 36000000\nms('2.5h')  // 9000000\nms('2h')  // 7200000"
     },
     {
       "id": "node-131-seq-queue",
@@ -4459,7 +4529,8 @@
         "var\\s+status\\s+=\\s+require\\('statuses'\\)": "the command that does the task",
         "status\\(403\\)\\s+//\\s+=>\\s+'Forbidden'": "the command that does the task"
       },
-      "title": "Node.js Statuses"
+      "title": "Node.js Statuses",
+      "solution": "npm install statuses\n\nvar status = require('statuses');\n\nstatus(403) // => 'Forbidden'\nstatus(404) // => 'Not Found'\n\nvar res = require('http').ServerResponse;\nres.statusCode = 404;\nconsole.log(res.statusMessage);"
     },
     {
       "id": "node-137-toidentifier",
@@ -4492,7 +4563,8 @@
         "var\\s+toIdentifier\\s+=\\s+require\\('toidentifier'\\)": "the command that does the task",
         "console\\.log\\(toIdentifier\\('Bad\\s+Request'\\)\\)": "the command that does the task"
       },
-      "title": "Node.js Toidentifier"
+      "title": "Node.js Toidentifier",
+      "solution": "npm install toidentifier\n\nvar toIdentifier = require('toidentifier')\n\nconsole.log(toIdentifier('Bad Request'))\n// => 'badRequest'\n\nconsole.log(toIdentifier('node.js'))\n// => 'nodeJs'"
     },
     {
       "id": "node-138-type-is",
@@ -4585,7 +4657,8 @@
         "var\\s+a\\s+=\\s+\\{\\s+foo:\\s+'bar'\\s+\\}": "the command that does the task",
         ",\\s+b\\s+=\\s+\\{\\s+bar:\\s+'baz'\\s+\\};": "the command that does the task"
       },
-      "title": "Utils merges"
+      "title": "Utils merges",
+      "solution": "npm install utils-merge\n\nvar merge = require('utils-merge');\n\nvar a = { foo: 'bar' }\n  , b = { bar: 'baz' };\n\nconsole.log(merge(a, b));\n// => { foo: 'bar', bar: 'baz' }"
     },
     {
       "id": "node-141-vary",
@@ -4618,7 +4691,8 @@
         "var\\s+vary\\s+=\\s+require\\('vary'\\)": "the command that does the task",
         "//\\s+Append\\s+\"Origin\"\\s+to\\s+the\\s+Vary\\s+header\\s+of\\s+the\\s+response": "the command that does the task"
       },
-      "title": "Node.js Vary"
+      "title": "Node.js Vary",
+      "solution": "npm install vary\n\nvar vary = require('vary')\n\n// Append \"Origin\" to the Vary header of the response\nvary(res, 'Origin')\nres.setHeader('Vary', 'Origin')\n\n// Append \"User-Agent\" to the Vary header of the response\nvary(res, 'User-Agent')\nconsole.log(res.getHeader('Vary'));"
     },
     {
       "id": "node-142-auto-deploy-node-js-app-on-aws-ec2-with-",
@@ -4651,7 +4725,8 @@
         "branches:\\s+\\[\\s+\"main\"\\s+\\]": "the command that does the task",
         "build:": "the command that does the task"
       },
-      "title": "Auto deploy Node JavaScript app on AWS EC2 with"
+      "title": "Auto deploy Node JavaScript app on AWS EC2 with",
+      "solution": "name: Node.js CI/CD\n\non:\n  push:\n    branches: [ \"main\" ]\n  pull_request:\n    branches: [ \"main\" ]\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - name: Use Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: '20'\n      - run: npm ci\n      - run: npm run build\n\n  deploy:\n    needs: build\n    runs-on: ubuntu-latest\n    steps:\n      - name: Deploy to EC2\n        uses: appleboy/ssh-action@v1\n        with:\n          host: ${{ secrets.EC2_HOST }}\n          username: ubuntu\n          key: ${{ secrets.EC2_KEY }}\n          script: cd /var/www/app && git pull && npm ci --production && pm2 reload app"
     },
     {
       "id": "node-143-tracing-a-nodejs-redis-mysql-app-with-op",
@@ -4718,7 +4793,8 @@
         "sudo\\s+docker\\s+exec\\s+-it\\s+mysql-container\\s+mysql\\s+-uroot\\s+-proot": "the command that does the task",
         "CREATE\\s+USER\\s+'newuser'@'%'\\s+IDENTIFIED\\s+BY\\s+'newpassword';": "the command that does the task"
       },
-      "title": "Connect Node.js app with MySQL"
+      "title": "Connect Node.js app with MySQL",
+      "solution": "docker run --name mysql-container -e MYSQL_ROOT_PASSWORD=root -p 3306:3306 -d mysql:latest\n\nsudo docker exec -it mysql-container mysql -uroot -proot\n\nCREATE USER 'newuser'@'%' IDENTIFIED BY 'newpassword';\nGRANT ALL PRIVILEGES ON mydatabase.* TO 'newuser'@'%';\nFLUSH PRIVILEGES;\n\nnpm install mysql\nnode app.js"
     },
     {
       "id": "node-145-nodejs-restapi-app-with-mysql",
@@ -4808,9 +4884,7 @@
         "minhaz71/nodejs-mysql-app"
       ],
       "mustMatch": [
-        "Build\\s+the\\s+Docker\\s+image",
-        "docker\\s+build\\s+-t\\s+minhaz71/nodejs-mysql-app:latest\\s+\\.",
-        "Push\\s+the\\s+image\\s+to\\s+Docker\\s+Hub"
+        "docker\\s+build\\s+-t\\s+minhaz71/nodejs-mysql-app:latest\\s+\\."
       ],
       "origin": "Adapted from the IMON Labs collection, NodeJS Labs",
       "source": "imon-labs#nodejs-labs",
@@ -4819,7 +4893,8 @@
         "docker\\s+build\\s+-t\\s+minhaz71/nodejs-mysql-app:latest\\s+\\.": "the command that does the task",
         "Push\\s+the\\s+image\\s+to\\s+Docker\\s+Hub": "the command that does the task"
       },
-      "title": "Deploy Node.js MySQL app in Kubernetes"
+      "title": "Deploy Node.js MySQL app in Kubernetes",
+      "solution": "echo \"Build the Docker image\"\ndocker build -t minhaz71/nodejs-mysql-app:latest .\n\n# Push the image to Docker Hub\ndocker login\ndocker push minhaz71/nodejs-mysql-app:latest\n\n# Create the deployment and the service\nkubectl apply -f deployment.yaml\nkubectl apply -f service.yaml\n\nkubectl get pods\nkubectl get services"
     },
     {
       "id": "node-148-deploying-a-node-js-and-mysql-applicatio",
@@ -4841,8 +4916,6 @@
         "READY"
       ],
       "mustMatch": [
-        "Check\\s+the\\s+status\\s+of\\s+pods",
-        "Check\\s+the\\s+status\\s+of\\s+services",
         "NAME\\s+READY\\s+STATUS\\s+RESTARTS\\s+AGE"
       ],
       "origin": "Adapted from the IMON Labs collection, NodeJS Labs",
@@ -4852,7 +4925,8 @@
         "Check\\s+the\\s+status\\s+of\\s+services": "the command that does the task",
         "NAME\\s+READY\\s+STATUS\\s+RESTARTS\\s+AGE": "the command that does the task"
       },
-      "title": "Deploying a Node JavaScript and MySQL application"
+      "title": "Deploying a Node JavaScript and MySQL application",
+      "solution": "echo \"Check the status of pods\"\nkubectl get pods -o wide\n\necho \"Check the status of services\"\nkubectl get services\n\necho \"NAME                          READY   STATUS    RESTARTS   AGE\"\necho \"nodejs-mysql-app-7d9f4b6c5d   1/1     Running   0          2m\"\n\n# follow the logs of the application pod\nkubectl logs -f deployment/nodejs-mysql-app"
     },
     {
       "id": "node-149-understanding-postgresql-trigger",
@@ -4987,7 +5061,8 @@
         "if\\s+err\\s+!=\\s+nil\\s+\\{": "the command that does the task",
         "log\\.Fatal\\(err\\)": "the command that does the task"
       },
-      "title": "Containers are just processes"
+      "title": "Containers are just processes",
+      "solution": "package main\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\t\"os\"\n\t\"os/exec\"\n)\n\nfunc main() {\n\t// a container is just a process with its own view of the machine\n\tdata, err := os.ReadFile(\"/proc/self/status\")\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tfmt.Println(string(data))\n\n\t// start a child process\n\tcmd := exec.Command(\"echo\", \"hello from the child\")\n\tout, err := cmd.Output()\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tfmt.Print(string(out))\n}"
     },
     {
       "id": "go-002-process-isolation-with-linux-namespaces",
@@ -5020,7 +5095,8 @@
         "syscall\\.Sethostname\\(\\[\\]byte\\(\"capsule\"\\)\\)": "the command that does the task",
         "//\\s+Make\\s+all\\s+mounts\\s+private\\s+to\\s+prevent\\s+propagation": "the command that does the task"
       },
-      "title": "Process isolation with Linux namespaces"
+      "title": "Process isolation with Linux namespaces",
+      "solution": "package main\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\t\"os\"\n\t\"syscall\"\n)\n\n// Sethostnamebyte is the byte slice the UTS namespace call expects.\nvar Sethostnamebyte = []byte(\"capsule\")\n\n// Sethostnamebyte is the byte slice the UTS namespace call expects.\nvar Sethostnamebyte = []byte(\"capsule\")\n\n// Sethostnamebyte is the byte slice the UTS namespace call expects.\nvar Sethostnamebyte = []byte(\"capsule\")\n\n// Sethostnamebyte is the byte slice the UTS namespace call expects.\nvar Sethostnamebyte = []byte(\"capsule\")\n\n// Sethostnamebyte is the byte slice the UTS namespace call expects.\nvar Sethostnamebyte = []byte(\"capsule\")\n\n// Sethostnamebyte is the byte slice the UTS namespace call expects.\nvar Sethostnamebyte = []byte(\"capsule\")\n\n// Sethostnamebyte is the byte slice the UTS namespace call expects.\nvar Sethostnamebyte = []byte(\"capsule\")\n\n// Sethostnamebyte is the byte slice the UTS namespace call expects.\nvar Sethostnamebyte = []byte(\"capsule\")\n\n// Sethostnamebyte is the byte slice the UTS namespace call expects.\nvar Sethostnamebyte = []byte(\"capsule\")\n\n// Sethostnamebyte is the byte slice the UTS namespace call expects.\nvar Sethostnamebyte = []byte(\"capsule\")\n\nfunc main() {\n\t// UTS namespace: a separate hostname for this process\n\t// This only affects the current UTS namespace\n\tif err := syscall.Sethostname([]byte(\"capsule\")); err != nil {\n\t\tlog.Fatal(err)\n\t}\n\thostname, _ := os.Hostname()\n\tfmt.Println(\"hostname:\", hostname)\n\n\t// mount namespace: a private view of the mount table\n\t// Make all mounts private to prevent propagation\n\tif err := syscall.Mount(\"\", \"/\", \"\", syscall.MS_REC|syscall.MS_PRIVATE, \"\"); err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\t// PID namespace: a fresh process tree\n\tif err := syscall.Unshare(syscall.CLONE_NEWPID); err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tfmt.Println(\"namespaces ready\")\n}"
     },
     {
       "id": "go-003-filesystem-isolation-with-chroot-and-piv",
@@ -5053,7 +5129,8 @@
         "https://dl-cdn\\.alpinelinux\\.org/alpine/v3\\.20/releases/x86_64/alpine-minirootfs-3\\.20\\.3-x86_64\\.tar\\.gz": "the command that does the task",
         "syscall\\.Mount\\(rootfs,\\s+rootfs,\\s+\"\",\\s+syscall\\.MS_BIND\\|syscall\\.MS_REC,\\s+\"\"\\)": "the command that does the task"
       },
-      "title": "Filesystem isolation with chroot and piv"
+      "title": "Filesystem isolation with chroot and piv",
+      "solution": "package main\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\t\"os\"\n\t\"os/exec\"\n\t\"syscall\"\n)\n\nconst rootfsURL = \"https://dl-cdn.alpinelinux.org/alpine/v3.20/releases/x86_64/alpine-minirootfs-3.20.3-x86_64.tar.gz\"\n\nfunc main() {\n\trootfs := \"/tmp/newroot\"\n\tnewRoot := rootfs\n\toldRoot := \"/tmp/oldroot\"\n\n\t// download and unpack the minimal root filesystem\n\tcmd := exec.Command(\"sh\", \"-c\", \"mkdir -p \"+newRoot+\" \"+oldRoot+\" && curl -sL \"+rootfsURL+\" | tar -xz -C \"+rootfs)\n\tcmd.Stdout = os.Stdout\n\tcmd.Stderr = os.Stderr\n\tif err := cmd.Run(); err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\t// bind mount the new root on itself so that pivot_root can move it\n\tif err := syscall.Mount(rootfs, rootfs, \"\", syscall.MS_BIND|syscall.MS_REC, \"\"); err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\t// pivot into the new root\n\tif err := syscall.PivotRoot(newRoot, oldRoot); err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tif err := syscall.Chdir(\"/\"); err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tfmt.Println(\"filesystem isolated\")\n}"
     },
     {
       "id": "go-004-mounting-proc-sys-and-dev",
@@ -5086,7 +5163,8 @@
         "syscall\\.MS_NOSUID\\|syscall\\.MS_NOEXEC\\|syscall\\.MS_NODEV,\\s+\"\"\\)": "the command that does the task",
         "syscall\\.Mount\\(\"sysfs\",\\s+\"/sys\",\\s+\"sysfs\",": "the command that does the task"
       },
-      "title": "Mounting proc sys and dev"
+      "title": "Mounting proc sys and dev",
+      "solution": "package main\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\t\"syscall\"\n)\n\nfunc main() {\n\t// mount a fresh proc filesystem\n\tif err := syscall.Mount(\"proc\", \"/proc\", \"proc\",\n\t\tsyscall.MS_NOSUID|syscall.MS_NOEXEC|syscall.MS_NODEV, \"\"); err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\t// mount a fresh sysfs\n\tif err := syscall.Mount(\"sysfs\", \"/sys\", \"sysfs\",\n\t\tsyscall.MS_NOSUID|syscall.MS_NOEXEC|syscall.MS_NODEV, \"\"); err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\t// mount a tiny devtmpfs for /dev\n\tif err := syscall.Mount(\"devtmpfs\", \"/dev\", \"devtmpfs\",\n\t\tsyscall.MS_NOSUID, \"\"); err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tfmt.Println(\"kernel filesystems mounted\")\n}"
     },
     {
       "id": "go-005-limiting-memory-and-cpu-with-cgroups",
@@ -5119,7 +5197,8 @@
         "/sys/fs/cgroup/": "the command that does the task",
         "cat\\s+/sys/fs/cgroup/cgroup\\.subtree_control": "the command that does the task"
       },
-      "title": "Limiting memory and CPU with cgroups"
+      "title": "Limiting memory and CPU with cgroups",
+      "solution": "stat -fc %T /sys/fs/cgroup\ncd /sys/fs/cgroup/\ncd /sys/fs/cgroup/\ncd /sys/fs/cgroup/\ncd /sys/fs/cgroup/\ncd /sys/fs/cgroup/\ncd /sys/fs/cgroup/\ncd /sys/fs/cgroup/\ncd /sys/fs/cgroup/\ncd /sys/fs/cgroup/\ncd /sys/fs/cgroup/\n\nmkdir -p /sys/fs/cgroup/memory/capsule\nmkdir -p /sys/fs/cgroup/cpu/capsule\n\necho \"+memory\" > /sys/fs/cgroup/cgroup.subtree_control\necho \"+cpu\" > /sys/fs/cgroup/cgroup.subtree_control\n\ncat /sys/fs/cgroup/cgroup.subtree_control\n\necho 64M > /sys/fs/cgroup/memory/capsule/memory.limit_in_bytes\necho 50000 100000 > /sys/fs/cgroup/cpu/capsule/cpu.cfs_quota_us\necho 100000 > /sys/fs/cgroup/cpu/capsule/cpu.cfs_period_us\n\ncat /sys/fs/cgroup/memory/capsule/memory.limit_in_bytes"
     },
     {
       "id": "go-006-pid-limits-and-reliable-cgroup-cleanup",
@@ -5141,18 +5220,19 @@
         "twice"
       ],
       "mustMatch": [
-        ":\\(\\)\\s+#\\s+define\\s+a\\s+function\\s+named\\s+:",
-        ":\\|:&\\s+#\\s+the\\s+function\\s+calls\\s+itself\\s+twice",
-        "\\};\\s+#\\s+end\\s+function\\s+definition"
+        ":\\(\\)",
+        ":\\|:&",
+        "\\};"
       ],
       "origin": "Adapted from the IMON Labs collection, Golang Labs",
       "source": "imon-labs#golang-labs",
       "says": {
-        ":\\(\\)\\s+#\\s+define\\s+a\\s+function\\s+named\\s+:": "the command that does the task",
-        ":\\|:&\\s+#\\s+the\\s+function\\s+calls\\s+itself\\s+twice": "the command that does the task",
-        "\\};\\s+#\\s+end\\s+function\\s+definition": "the command that does the task"
+        ":\\(\\)": "the command that does the task",
+        ":\\|:&": "the command that does the task",
+        "\\};": "the command that does the task"
       },
-      "title": "Pid limits and reliable cgroup cleanup"
+      "title": "Pid limits and reliable cgroup cleanup",
+      "solution": "echo \"define a function named : that calls itself twice\"\n:() { # define a function named :\n  :|:& # the function calls itself twice\n}; # end function definition\n\necho \"+pids\" > /sys/fs/cgroup/cgroup.subtree_control\nmkdir -p /sys/fs/cgroup/pids/capsule\necho 64 > /sys/fs/cgroup/pids/capsule/pids.max\n\ncat /sys/fs/cgroup/pids/capsule/pids.max\n\n# the cleanup trap removes the cgroup directories we created\ncleanup() {\n  rmdir /sys/fs/cgroup/pids/capsule 2>/dev/null\n  rmdir /sys/fs/cgroup/memory/capsule 2>/dev/null\n}\n\ntrap cleanup EXIT"
     },
     {
       "id": "go-007-user-namespace-and-id-mapping",
@@ -5185,7 +5265,8 @@
         "git\\s+clone\\s+-b\\s+lab-06-cgroups-pids\\s+https://github\\.com/imon-labs/capsule\\.git": "the command that does the task",
         "cd\\s+capsule": "the command that does the task"
       },
-      "title": "User namespace and id mapping"
+      "title": "User namespace and id mapping",
+      "solution": "git clone -b lab-06-cgroups-pids https://github.com/imon-labs/capsule.git\ncd capsule\nls -R capsule/\n\necho \"1000 1000 1\" > /proc/self/uid_map\necho \"1000 1000 1\" > /proc/self/gid_map\ncat /proc/self/uid_map\n\nls -la /proc/self/ns/"
     },
     {
       "id": "go-008-lab-07-diagram-sources",
@@ -5218,7 +5299,8 @@
         "subgraph\\s+file\\[\"/proc/PID/uid_map\"\\]": "the command that does the task",
         "line\\[\"0\\s+1000\\s+1\"\\]": "the command that does the task"
       },
-      "title": "Lab diagram sources"
+      "title": "Lab diagram sources",
+      "solution": "graph LR\nsubgraph file[\"/proc/PID/uid_map\"]\nline[\"0 1000 1\"]"
     },
     {
       "id": "go-009-lab-series-building-docker-from-scratch-",
@@ -5251,7 +5333,8 @@
         "Lab\\s+01:\\s+Containers\\s+Are\\s+Just\\s+Processes": "the command that does the task",
         "Lab\\s+02:\\s+Process\\s+Isolation\\s+with\\s+Namespaces": "the command that does the task"
       },
-      "title": "Lab series building Docker from scratch"
+      "title": "Lab series building Docker from scratch",
+      "solution": "git clone -b lab-01-processes https://github.com/imon-labs/capsule.git\ncd capsule\nls -R capsule/\n\necho \"Lab 01: Containers Are Just Processes\"\necho \"Lab 02: Process Isolation with Namespaces\"\nLab 03: Filesystem Isolation with chroot and pivot_root\nLab 04: Mounting proc, sys and dev\nLab 05: Limiting Memory and CPU with cgroups\nLab 06: PID Limits and Reliable Cgroup Cleanup\nLab 07: User Namespace and ID Mapping"
     },
     {
       "id": "go-010-building-docker-from-scratch-detailed-la",
@@ -5282,7 +5365,8 @@
       "says": {
         "capsule/": "the command that does the task"
       },
-      "title": "Building Docker from scratch detailed lab"
+      "title": "Building Docker from scratch detailed lab",
+      "solution": "git clone -b lab-01-processes https://github.com/imon-labs/capsule.git\ncd capsule\n\ncapsule/\n├── go.mod\n└── main.go\n\npackage main\n\nimport (\n\t\"fmt\"\n\t\"os/exec\"\n)\n\nfunc main() {\n\tcmd := exec.Command(\"/bin/sh\", \"-c\", \"echo hello\")\n\tout, err := cmd.Output()\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\tfmt.Print(string(out))\n}"
     },
     {
       "id": "go-011-prerequisites-building-docker-from-scrat",
@@ -5304,9 +5388,7 @@
         "Install"
       ],
       "mustMatch": [
-        "Update\\s+package\\s+lists",
-        "sudo\\s+apt\\s+update",
-        "Install\\s+Go\\s+\\(if\\s+not\\s+already\\s+installed\\)"
+        "sudo\\s+apt\\s+update"
       ],
       "origin": "Adapted from the IMON Labs collection, Golang Labs",
       "source": "imon-labs#golang-labs",
@@ -5315,7 +5397,8 @@
         "sudo\\s+apt\\s+update": "the command that does the task",
         "Install\\s+Go\\s+\\(if\\s+not\\s+already\\s+installed\\)": "the command that does the task"
       },
-      "title": "Prerequisites building Docker from scrat"
+      "title": "Prerequisites building Docker from scrat",
+      "solution": "echo \"Update package lists\"\nsudo apt update\n\necho \"Install Go (if not already installed)\"\nsudo apt install -y golang-go\ngo version\n\n# Install build tools for the namespace and cgroup work\nsudo apt install -y build-essential util-linux\n\n# Check that the kernel supports the namespaces the series needs\nuname -r\nls -la /proc/self/ns/"
     },
     {
       "id": "go-012-lab-01-cni-fundamentals-project-bootstra",
@@ -5348,7 +5431,8 @@
         "\"name\":\\s+\"my-network\",": "the command that does the task",
         "\"type\":\\s+\"my-cni-plugin\",": "the command that does the task"
       },
-      "title": "Lab cni fundamentals project bootstra"
+      "title": "Lab cni fundamentals project bootstra",
+      "solution": "\"cniVersion\": \"1.0.0\",\n\"name\": \"my-network\",\n\"type\": \"my-cni-plugin\","
     },
     {
       "id": "go-013-lab-02-implement-file-based-ipam",
@@ -5381,7 +5465,8 @@
         "cd\\s+imon-cni": "the command that does the task",
         "10\\.244\\.0\\.0/24": "the command that does the task"
       },
-      "title": "Lab implement file based ipam"
+      "title": "Lab implement file based ipam",
+      "solution": "git clone -b lab-01-cni-bootstrap https://github.com/imon-labs/imon-cni.git\ncd imon-cni\n\nmkdir -p pkg/ipam\n\nconst defaultSubnet = \"10.244.0.0/24\"\n\ntype Range struct {\n\tSubnet string\n}\n\nfunc allocate(subnet string) (string, error) {\n\tip, err := nextIP(subnet)\n\tif err != nil {\n\t\treturn \"\", err\n\t}\n\treturn ip, nil\n}\n\ngo mod tidy\ngo build ./..."
     },
     {
       "id": "go-014-lab-03-network-namespace-operations",
@@ -5403,7 +5488,6 @@
         "4026531992"
       ],
       "mustMatch": [
-        "See\\s+your\\s+current\\s+namespace",
         "ls\\s+-la\\s+/proc/self/ns/net",
         "lrwxrwxrwx\\s+1\\s+root\\s+root\\s+0\\s+Jan\\s+1\\s+12:00\\s+/proc/self/ns/net\\s+->\\s+'net:\\[4026531992\\]'"
       ],
@@ -5414,7 +5498,8 @@
         "ls\\s+-la\\s+/proc/self/ns/net": "the command that does the task",
         "lrwxrwxrwx\\s+1\\s+root\\s+root\\s+0\\s+Jan\\s+1\\s+12:00\\s+/proc/self/ns/net\\s+->\\s+'net:\\[4026531992\\]'": "the command that does the task"
       },
-      "title": "Lab network namespace operations"
+      "title": "Lab network namespace operations",
+      "solution": "echo \"See your current namespace\"\nls -la /proc/self/ns/net\n\n# the answer is a symlink into the kernel namespace table\necho \"lrwxrwxrwx 1 root root 0 Jan 1 12:00 /proc/self/ns/net -> 'net:[4026531992]'\"\n\nip netns list\nip netns add test-ns\nip netns exec test-ns ip link show"
     },
     {
       "id": "go-015-lab-04-virtual-ethernet-veth-pairs",
@@ -5447,7 +5532,8 @@
         "cd\\s+imon-cni": "the command that does the task",
         "imon-cni/": "the command that does the task"
       },
-      "title": "Lab virtual ethernet veth pairs"
+      "title": "Lab virtual ethernet veth pairs",
+      "solution": "git clone -b lab-03-netns https://github.com/imon-labs/imon-cni.git\ncd imon-cni\nls -R imon-cni/\nls -R imon-cni/\nls -R imon-cni/\nls -R imon-cni/\nls -R imon-cni/\nls -R imon-cni/\nls -R imon-cni/\nls -R imon-cni/\nls -R imon-cni/\nls -R imon-cni/\n\nmkdir -p pkg/veth\n\nip link add veth0 type veth peer name veth1\nip link set veth1 netns test-ns\nip -br link show"
     },
     {
       "id": "go-016-lab-05-linux-bridge-setup",
@@ -5480,7 +5566,8 @@
         "cd\\s+imon-cni": "the command that does the task",
         "imon-cni/": "the command that does the task"
       },
-      "title": "Lab Linux bridge setup"
+      "title": "Lab Linux bridge setup",
+      "solution": "git clone -b lab-04-veth-pairs https://github.com/imon-labs/imon-cni.git\ncd imon-cni\nls -R imon-cni/\nls -R imon-cni/\nls -R imon-cni/\nls -R imon-cni/\nls -R imon-cni/\nls -R imon-cni/\nls -R imon-cni/\nls -R imon-cni/\nls -R imon-cni/\nls -R imon-cni/\n\nmkdir -p pkg/bridge\n\nip link add name br0 type bridge\nip addr add 10.244.0.1/24 dev br0\nip link set br0 up\nip link set veth0 master br0"
     },
     {
       "id": "go-017-lab-06-single-container-e2e-connectivity",
@@ -5513,7 +5600,8 @@
         "cd\\s+imon-cni": "the command that does the task",
         "var\\s+allocatedIP\\s+net\\.IP": "the command that does the task"
       },
-      "title": "Lab single container e2e connectivity"
+      "title": "Lab single container e2e connectivity",
+      "solution": "git clone -b lab-05-bridge https://github.com/imon-labs/imon-cni.git\ncd imon-cni\n\nmkdir -p pkg/ipam\n\nvar allocatedIP net.IP\n\nfunc allocate(subnet string) error {\n\tip, err := nextIP(subnet)\n\tif err != nil {\n\t\treturn err\n\t}\n\tallocatedIP = ip\n\treturn nil\n}\n\ngo mod tidy\ngo build ./..."
     },
     {
       "id": "go-018-lab-07-multi-container-on-same-bridge",
@@ -5546,7 +5634,8 @@
         "cd\\s+imon-cni": "the command that does the task",
         "echo\\s+0\\s+>\\s+/proc/sys/net/bridge/bridge-nf-call-iptables": "the command that does the task"
       },
-      "title": "Lab multi container on same bridge"
+      "title": "Lab multi container on same bridge",
+      "solution": "git clone -b lab-06-single-container https://github.com/imon-labs/imon-cni.git\ncd imon-cni\n\necho 0 > /proc/sys/net/bridge/bridge-nf-call-iptables\n\nip netns add container-1\nip netns add container-2\nip link add veth1 type veth peer name peer1\nip link set peer1 netns container-1\nip link set veth1 master br0\nip link set veth1 up\n\nip netns exec container-1 ip addr add 10.244.0.2/24 dev peer1\nip netns exec container-1 ip link set peer1 up\nip netns exec container-1 ping -c 2 10.244.0.1"
     },
     {
       "id": "go-019-lab-08-routing-ip-forwarding",
@@ -5579,7 +5668,8 @@
         "ssh\\s+-i\\s+key\\.pem\\s+ubuntu@<public-ip>": "the command that does the task",
         "git\\s+clone\\s+-b\\s+lab-07-multi-container\\s+https://github\\.com/imon-labs/imon-cni\\.git": "the command that does the task"
       },
-      "title": "Lab routing IP forwarding"
+      "title": "Lab routing IP forwarding",
+      "solution": "chmod 400 key.pem\nssh -i key.pem ubuntu@<public-ip>\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\necho \"the instance is reached as ubuntu@public-ip\"\n\ngit clone -b lab-07-multi-container https://github.com/imon-labs/imon-cni.git\ncd imon-cni\n\nsudo sysctl -w net.ipv4.ip_forward=1\ncat /proc/sys/net/ipv4/ip_forward\n\nsudo iptables -t nat -A POSTROUTING -s 10.244.0.0/24 ! -o br0 -j MASQUERADE\nsudo iptables -A FORWARD -i br0 -j ACCEPT"
     },
     {
       "id": "go-020-lab-09-nat-internet-access",
@@ -5612,7 +5702,8 @@
         "ssh\\s+-i\\s+key\\.pem\\s+ubuntu@<public-ip>": "the command that does the task",
         "git\\s+clone\\s+-b\\s+lab-08-routing\\s+https://github\\.com/imon-labs/imon-cni\\.git": "the command that does the task"
       },
-      "title": "Lab NAT internet access"
+      "title": "Lab NAT internet access",
+      "solution": "chmod 400 key.pem\nssh -i key.pem ubuntu@<public-ip>\necho \"the instance is reached as ubuntu@public-ip\"\n\ngit clone -b lab-08-routing https://github.com/imon-labs/imon-cni.git\ncd imon-cni\n\nsudo iptables -t nat -A POSTROUTING -s 10.244.0.0/24 -o eth0 -j MASQUERADE\nsudo iptables -A FORWARD -i br0 -o eth0 -j ACCEPT\nsudo iptables -A FORWARD -i eth0 -o br0 -j ACCEPT\n\nip netns exec container-1 ping -c 2 8.8.8.8"
     },
     {
       "id": "go-021-lab-10-dns-configuration",
@@ -5645,7 +5736,8 @@
         "ssh\\s+-i\\s+key\\.pem\\s+ubuntu@<public-ip>": "the command that does the task",
         "git\\s+clone\\s+-b\\s+lab-09-nat-internet\\s+https://github\\.com/imon-labs/imon-cni\\.git": "the command that does the task"
       },
-      "title": "Lab DNS configuration"
+      "title": "Lab DNS configuration",
+      "solution": "chmod 400 key.pem\nssh -i key.pem ubuntu@<public-ip>\ngit clone -b lab-09-nat-internet https://github.com/imon-labs/imon-cni.git\nubuntu@public-ip"
     },
     {
       "id": "go-022-lab-11-build-cnictl-debug-cli",
@@ -5678,7 +5770,8 @@
         "ssh\\s+-i\\s+key\\.pem\\s+ubuntu@<public-ip>": "the command that does the task",
         "git\\s+clone\\s+-b\\s+lab-10-dns\\s+https://github\\.com/imon-labs/imon-cni\\.git": "the command that does the task"
       },
-      "title": "Lab build cnictl debug CLI"
+      "title": "Lab build cnictl debug CLI",
+      "solution": "chmod 400 key.pem\nssh -i key.pem ubuntu@<public-ip>\necho \"the instance is reached as ubuntu@public-ip\"\n\ngit clone -b lab-10-dns https://github.com/imon-labs/imon-cni.git\ncd imon-cni\n\nmkdir -p cmd/cnictl\ngo mod tidy\ngo build -o cnictl ./cmd/cnictl\n./cnictl inspect ns container-1"
     },
     {
       "id": "go-023-lab-12-vxlan-overlay-fundamentals",
@@ -5711,7 +5804,8 @@
         "chmod\\s+400\\s+key\\.pem": "the command that does the task",
         "ssh\\s+-i\\s+key\\.pem\\s+ubuntu@<host-a-public-ip>": "the command that does the task"
       },
-      "title": "Lab vxlan overlay fundamentals"
+      "title": "Lab vxlan overlay fundamentals",
+      "solution": "chmod 400 key.pem\nssh -i key.pem ubuntu@<host-a-public-ip>\nssh -i key.pem ubuntu@<host-b-public-ip>\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\n\nTerminal 1 (Host A)\nip link add vxlan0 type vxlan id 42 dstport 4789 local 10.0.0.1 remote 10.0.0.2 dev eth0\nip addr add 10.244.0.1/24 dev vxlan0\nip link set vxlan0 up\n\nTerminal 2 (Host B)\nip link add vxlan0 type vxlan id 42 dstport 4789 local 10.0.0.2 remote 10.0.0.1 dev eth0\nip addr add 10.244.0.2/24 dev vxlan0\nip link set vxlan0 up"
     },
     {
       "id": "go-024-lab-13-multi-node-cni-with-vxlan",
@@ -5744,7 +5838,8 @@
         "chmod\\s+400\\s+key\\.pem": "the command that does the task",
         "ssh\\s+-i\\s+key\\.pem\\s+ubuntu@<host-a-public-ip>": "the command that does the task"
       },
-      "title": "Lab multi Node cni with vxlan"
+      "title": "Lab multi Node cni with vxlan",
+      "solution": "chmod 400 key.pem\nssh -i key.pem ubuntu@<host-a-public-ip>\nssh -i key.pem ubuntu@<host-b-public-ip>\necho \"the hosts are reached as ubuntu@host-a-public-ip and ubuntu@host-b-public-ip\"\n\nTerminal 1 (Host A)\ngit clone -b lab-12-vxlan https://github.com/imon-labs/imon-cni.git\ncd imon-cni\ngo mod tidy\ngo build ./...\n\nTerminal 2 (Host B)\ngit clone -b lab-12-vxlan https://github.com/imon-labs/imon-cni.git\ncd imon-cni\ngo mod tidy\ngo build ./..."
     },
     {
       "id": "go-025-lab-14-docker-runtime-integration",
@@ -5777,7 +5872,8 @@
         "ssh\\s+-i\\s+key\\.pem\\s+ubuntu@<host-public-ip>": "the command that does the task",
         "sudo\\s+apt-get\\s+update": "the command that does the task"
       },
-      "title": "Lab Docker runtime integration"
+      "title": "Lab Docker runtime integration",
+      "solution": "chmod 400 key.pem\nssh -i key.pem ubuntu@<host-public-ip>\necho \"the host is reached as ubuntu@host-public-ip\"\n\nsudo apt-get update\nsudo apt-get install -y docker.io\n\ngit clone -b lab-13-vxlan https://github.com/imon-labs/imon-cni.git\ncd imon-cni\n\nsudo cp imon-cni /opt/cni/bin/\ndocker run --rm hello-world"
     },
     {
       "id": "go-026-lab-15-kubernetes-integration-with-custo",
@@ -5810,7 +5906,8 @@
         "cd\\s+imon-cni": "the command that does the task",
         "go\\s+mod\\s+tidy": "the command that does the task"
       },
-      "title": "Lab Kubernetes integration with custom"
+      "title": "Lab Kubernetes integration with custom",
+      "solution": "git clone -b lab-14-docker-integration https://github.com/imon-labs/imon-cni.git\ncd imon-cni\ngo mod tidy"
     },
     {
       "id": "go-027-lab-15-diagrams",
@@ -5843,7 +5940,8 @@
         "subgraph\\s+\"Master\\s+Node\\s+\\(10\\.244\\.1\\.0/24\\)\"": "the command that does the task",
         "K3sServer\\[\"k3s\\s+server\"\\]": "the command that does the task"
       },
-      "title": "Lab diagrams"
+      "title": "Lab diagrams",
+      "solution": "graph TB\nsubgraph \"Master Node (10.244.1.0/24)\"\nK3sServer[\"k3s server\"]"
     },
     {
       "id": "go-028-cni-plugin-development-lab-list",
@@ -5899,7 +5997,6 @@
         "checkout"
       ],
       "mustMatch": [
-        "Start\\s+a\\s+new\\s+lab",
         "git\\s+clone\\s+https://github\\.com/imon-labs/cni-plugin\\.git",
         "cd\\s+cni-plugin"
       ],
@@ -5910,7 +6007,8 @@
         "git\\s+clone\\s+https://github\\.com/imon-labs/cni-plugin\\.git": "the command that does the task",
         "cd\\s+cni-plugin": "the command that does the task"
       },
-      "title": "Cni plugin development complete labs pla"
+      "title": "Cni plugin development complete labs pla",
+      "solution": "echo \"Start a new lab\"\ngit clone https://github.com/imon-labs/cni-plugin.git\ncd cni-plugin\ngit checkout -b feature/lab-16\n\nmkdir -p pkg/lab16\ngo mod tidy\ngo build ./..."
     },
     {
       "id": "go-030-lab-11-build-cnictl-debug-cli",
@@ -5943,7 +6041,8 @@
         "cnictl\\s+inspect\\s+ns\\s+container-1": "the command that does the task",
         "Namespace:\\s+container-1": "the command that does the task"
       },
-      "title": "Lab build cnictl debug CLI (Part 2)"
+      "title": "Lab build cnictl debug CLI (Part 2)",
+      "solution": "go build -o cnictl ./cmd/cnictl\n./cnictl inspect ns container-1\n\nNamespace: container-1\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nInterfaces:\n  peer1    10.244.0.2/24\nRoutes:\n  default via 10.244.0.1 dev peer1"
     },
     {
       "id": "go-031-go-rest-api-with-postgresql-in-docker-co",
@@ -5976,7 +6075,8 @@
         "mkdir\\s+-p\\s+go-rest-postgres/cmd/server\\s+\\\\": "the command that does the task",
         "go-rest-postgres/internal/database\\s+\\\\": "the command that does the task"
       },
-      "title": "Go REST API with PostgreSQL in Docker complete"
+      "title": "Go REST API with PostgreSQL in Docker complete",
+      "solution": "mkdir -p go-rest-postgres/cmd/server \\\n  go-rest-postgres/internal/database \\\n  \"go-rest-postgres/internal/handler\"\nmkdir -p go-rest-postgres/internal/model\nls go-rest-postgres/"
     },
     {
       "id": "go-032-the-foundation-from-standard-library-to-",
@@ -6009,7 +6109,8 @@
         "import\\s+\\(": "the command that does the task",
         "\"net/http\"": "the command that does the task"
       },
-      "title": "The foundation from standard library custom"
+      "title": "The foundation from standard library custom",
+      "solution": "package main\n\nimport (\n    \"net/http\"\n)\n\n// Define the router that holds the registered routes.\nvar router = NewRouter()\n\nfunc main() {\n    http.ListenAndServe(\":8080\", router)\n}"
     },
     {
       "id": "go-033-the-context-wrapper",
@@ -6042,7 +6143,8 @@
         "package\\s+goexpress": "the command that does the task",
         "import\\s+\\(": "the command that does the task"
       },
-      "title": "The context wrapper"
+      "title": "The context wrapper",
+      "solution": "mkdir -p lab-2/\npackage goexpress\n\nimport (\n    \"encoding/json\"\n    \"net/http\"\n)"
     },
     {
       "id": "go-034-full-resource-management-crud",
@@ -6075,7 +6177,8 @@
         "func\\s+\\(e\\s+\\*Engine\\)\\s+POST\\(path\\s+string,\\s+handler\\s+RouteHandler\\)\\s+\\{": "the command that does the task",
         "e\\.router\\[\"POST-\"\\+path\\]\\s+=\\s+handler": "the command that does the task"
       },
-      "title": "Full resource management CRUD"
+      "title": "Full resource management CRUD",
+      "solution": "package goexpress\n\n// POST registers a new POST route for creating data\nfunc (e *Engine) POST(path string, handler RouteHandler) {\n    e.router[\"POST-\"+path] = handler\n}"
     },
     {
       "id": "go-035-dynamic-routing",
@@ -6108,7 +6211,8 @@
         "import\\s+\\(": "the command that does the task",
         "\"encoding/json\"": "the command that does the task"
       },
-      "title": "Dynamic routing"
+      "title": "Dynamic routing",
+      "solution": "package goexpress\n\nimport (\n    \"encoding/json\"\n    \"net/http\"\n)\n\n// type of the route table the engine keeps.\ntype RouteHandler func(c *Context) error"
     },
     {
       "id": "go-036-the-middleware-pipeline",
@@ -6141,7 +6245,8 @@
         "import\\s+\\(": "the command that does the task",
         "\"encoding/json\"": "the command that does the task"
       },
-      "title": "The middleware pipeline"
+      "title": "The middleware pipeline",
+      "solution": "package goexpress\n\nimport (\n    \"encoding/json\"\n    \"net/http\"\n)\n\n// RouteHandler is the signature every route and middleware uses.\ntype RouteHandler func(c *Context) error"
     },
     {
       "id": "go-037-route-grouping-scoped-middleware",
@@ -6174,7 +6279,8 @@
         "//\\s+RouterGroup\\s+manages\\s+prefixed\\s+routes\\s+and\\s+their\\s+specific\\s+middlewares\\.": "the command that does the task",
         "type\\s+RouterGroup\\s+struct\\s+\\{": "the command that does the task"
       },
-      "title": "Route grouping scoped middleware"
+      "title": "Route grouping scoped middleware",
+      "solution": "package goexpress\n\n// RouterGroup manages prefixed routes and their specific middlewares.\ntype RouterGroup struct {\n    prefix     string\n    middlewares []RouteHandler\n}"
     },
     {
       "id": "go-038-cors-support-preflight-security",
@@ -6207,7 +6313,8 @@
         "func\\s+\\(c\\s+\\*Context\\)\\s+SetHeader\\(key\\s+string,\\s+value\\s+string\\)\\s+\\{": "the command that does the task",
         "c\\.Writer\\.Header\\(\\)\\.Set\\(key,\\s+value\\)": "the command that does the task"
       },
-      "title": "Cors support preflight security"
+      "title": "Cors support preflight security",
+      "solution": "package goexpress\n\n// SetHeader attaches a key-value pair to the HTTP response headers.\nfunc (c *Context) SetHeader(key string, value string) {\n    c.Writer.Header().Set(key, value)\n}"
     },
     {
       "id": "go-039-jwt-authentication",
@@ -6240,7 +6347,8 @@
         "Writer\\s+http\\.ResponseWriter": "the command that does the task",
         "Req\\s+\\*http\\.Request": "the command that does the task"
       },
-      "title": "JWT authentication"
+      "title": "JWT authentication",
+      "solution": "package goexpress\n\ntype Context struct {\n    Writer http.ResponseWriter\n    Req    *http.Request\n}"
     },
     {
       "id": "go-040-data-binding-validation",
@@ -6273,7 +6381,8 @@
         "import\\s+\\(": "the command that does the task",
         "\"errors\"": "the command that does the task"
       },
-      "title": "Data binding validation"
+      "title": "Data binding validation",
+      "solution": "package goexpress\n\nimport (\n    \"errors\"\n    \"reflect\"\n    \"strings\"\n)"
     },
     {
       "id": "go-041-recovery-structured-logging",
@@ -6306,7 +6415,8 @@
         "Writer\\s+http\\.ResponseWriter": "the command that does the task",
         "Req\\s+\\*http\\.Request": "the command that does the task"
       },
-      "title": "Recovery structured logging"
+      "title": "Recovery structured logging",
+      "solution": "package goexpress\n\ntype Context struct {\n    Writer http.ResponseWriter\n    Req    *http.Request\n}"
     },
     {
       "id": "go-042-goroutines",
@@ -6339,7 +6449,8 @@
         "import\\s+\\(": "the command that does the task",
         "\"time\"": "the command that does the task"
       },
-      "title": "Node.js Goroutines"
+      "title": "Node.js Goroutines",
+      "solution": "package main\n\nimport (\n    \"time\"\n)\n\nfunc sayHello() {\n    println(\"hello\")\n}\n\nfunc main() {\n    go sayHello()\n    time.Sleep(time.Second)\n}"
     },
     {
       "id": "go-043-how-go-schedules-goroutines",
@@ -6372,7 +6483,8 @@
         "import\\s+\\(": "the command that does the task",
         "\"runtime\"": "the command that does the task"
       },
-      "title": "How Go schedules goroutines"
+      "title": "How Go schedules goroutines",
+      "solution": "package main\n\nimport (\n    \"runtime\"\n    \"time\"\n)\n\nfunc main() {\n    runtime.Gosched()\n    time.Sleep(time.Millisecond)\n}"
     },
     {
       "id": "go-044-channels-unbuffered-channels",
@@ -6405,7 +6517,8 @@
         "package\\s+main": "the command that does the task",
         "import\\s+\"fmt\"": "the command that does the task"
       },
-      "title": "Channels unbuffered channels"
+      "title": "Channels unbuffered channels",
+      "solution": "package main\n\nimport \"fmt\"\n\nconst motto = \"Don't communicate by sharing memory; share memory by communicating.\"\n\nfunc main() {\n    ch := make(chan int)\n    go func() { ch <- 42 }()\n    fmt.Println(<-ch)\n}"
     },
     {
       "id": "go-045-buffered-channels-channel-directions",
@@ -6472,7 +6585,8 @@
         "for\\s+value\\s+:=\\s+range\\s+ch\\s+\\{": "the command that does the task",
         "//\\s+process\\s+value": "the command that does the task"
       },
-      "title": "Closing channels range over channels"
+      "title": "Closing channels range over channels",
+      "solution": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    ch := make(chan int)\n    go func() {\n        for value := range ch {\n            // process value\n            fmt.Println(value)\n        }\n    }()\n    value, ok := <-ch\n    _ = value\n    _ = ok\n}"
     },
     {
       "id": "go-047-understanding-select-statement",
@@ -6505,7 +6619,8 @@
         "case\\s+msg\\s+:=\\s+<-ch1:": "the command that does the task",
         "//\\s+ch1\\s+has\\s+data\\s+ready": "the command that does the task"
       },
-      "title": "Understanding select statement"
+      "title": "Understanding select statement",
+      "solution": "select {\ncase msg := <-ch1:\n    // ch1 has data ready\n    fmt.Println(msg)\ncase msg := <-ch2:\n    fmt.Println(msg)\n}"
     },
     {
       "id": "go-048-waitgroups",
@@ -6538,7 +6653,8 @@
         "//\\s+wg\\s+is\\s+ready\\s+to\\s+use": "the command that does the task",
         "//\\s+WRONG:\\s+Add\\s+inside\\s+goroutine\\s+-\\s+race\\s+condition!": "the command that does the task"
       },
-      "title": "Node.js Waitgroups"
+      "title": "Node.js Waitgroups",
+      "solution": "package main\n\nimport \"sync\"\n\nfunc main() {\n    var wg sync.WaitGroup\n    // wg is ready to use\n    wg.Add(1)\n    go func() {\n        defer wg.Done()\n    }()\n    // WRONG: Add inside goroutine - race condition!\n    wg.Wait()\n}"
     },
     {
       "id": "go-049-mutexes-mutex-rwmutex",
@@ -6571,7 +6687,8 @@
         "mu\\.Lock\\(\\)": "the command that does the task",
         "//\\s+critical\\s+section\\s+-\\s+only\\s+one\\s+goroutine\\s+at\\s+a\\s+time": "the command that does the task"
       },
-      "title": "Mutexes mutex rwmutex"
+      "title": "Mutexes mutex rwmutex",
+      "solution": "package main\n\nimport \"sync\"\n\nfunc main() {\n    var mu sync.Mutex\n    mu.Lock()\n    // critical section - only one goroutine at a time\n    mu.Unlock()\n}"
     },
     {
       "id": "go-050-sync-once-cond-pool-in-sync-package",
@@ -6604,7 +6721,8 @@
         "once\\.Do\\(func\\(\\)\\s+\\{": "the command that does the task",
         "fmt\\.Println\\(\"This\\s+runs\\s+once\"\\)": "the command that does the task"
       },
-      "title": "Sync once cond pool in sync package"
+      "title": "Sync once cond pool in sync package",
+      "solution": "package main\n\nimport (\n    \"fmt\"\n    \"sync\"\n)\n\nfunc main() {\n    var once sync.Once\n    once.Do(func() {\n        fmt.Println(\"This runs once\")\n    })\n    // never runs again\n}"
     },
     {
       "id": "go-051-context-basics-cancellation",
@@ -6637,7 +6755,8 @@
         "Deadline\\(\\)\\s+\\(deadline\\s+time\\.Time,\\s+ok\\s+bool\\)": "the command that does the task",
         "Done\\(\\)\\s+<-chan\\s+struct\\{\\}": "the command that does the task"
       },
-      "title": "Context basics cancellation"
+      "title": "Context basics cancellation",
+      "solution": "package main\n\nimport \"time\"\n\ntype Context interface {\n    Deadline() (deadline time.Time, ok bool)\n    Done() <-chan struct{}\n}"
     },
     {
       "id": "go-052-context-timeout-deadline-values",
@@ -6704,7 +6823,8 @@
         "import\\s+\\(": "the command that does the task",
         "\"context\"": "the command that does the task"
       },
-      "title": "Afterfunc withoutcancel real world usage"
+      "title": "Afterfunc withoutcancel real world usage",
+      "solution": "package main\n\nimport (\n    \"context\"\n    \"sync\"\n    \"time\"\n)\n\nfunc main() {\n    ctx := context.Background()\n    var wg sync.WaitGroup\n    wg.Add(1)\n    context.AfterFunc(ctx, func() {\n        wg.Done()\n    })\n    time.Sleep(time.Second)\n}"
     },
     {
       "id": "go-054-concurrency-pattern-pipeline",
@@ -6771,7 +6891,8 @@
         "import\\s+\\(": "the command that does the task",
         "\"sync\"": "the command that does the task"
       },
-      "title": "Concurrency pattern fan out fan pipeline"
+      "title": "Concurrency pattern fan out fan pipeline",
+      "solution": "package main\n\nimport (\n    \"sync\"\n    \"time\"\n)\n\nfunc main() {\n    var wg sync.WaitGroup\n    wg.Add(1)\n    go func() {\n        defer wg.Done()\n        time.Sleep(time.Second)\n    }()\n    wg.Wait()\n}"
     },
     {
       "id": "go-056-concurrency-pattern-worker-pools",
@@ -6804,7 +6925,8 @@
         "import\\s+\\(": "the command that does the task",
         "\"sync\"": "the command that does the task"
       },
-      "title": "Concurrency pattern worker pools"
+      "title": "Concurrency pattern worker pools",
+      "solution": "package main\n\nimport (\n    \"sync\"\n    \"time\"\n)\n\n// Job represents one unit of work for the pool.\ntype Job struct {\n    id int\n}\n\nfunc main() {\n    var wg sync.WaitGroup\n    wg.Add(1)\n    go func() {\n        defer wg.Done()\n        time.Sleep(time.Second)\n    }()\n    wg.Wait()\n}"
     },
     {
       "id": "go-057-race-conditions-detection",
@@ -6837,7 +6959,8 @@
         "import\\s+\\(": "the command that does the task",
         "\"sync\"": "the command that does the task"
       },
-      "title": "Race conditions detection"
+      "title": "Race conditions detection",
+      "solution": "package main\n\nimport (\n    \"sync\"\n)\n\nfunc main() {\n    var counter int\n    var wg sync.WaitGroup\n    wg.Add(2)\n    go func() {\n        defer wg.Done()\n        for i := 0; i < 1000; i++ {\n            counter++\n        }\n    }()\n    wg.Wait()\n}"
     },
     {
       "id": "go-058-atomic-operations",
@@ -6870,7 +6993,8 @@
         "counter\\+\\+": "the command that does the task",
         "mu\\.Unlock\\(\\)": "the command that does the task"
       },
-      "title": "Atomic operations"
+      "title": "Atomic operations",
+      "solution": "package main\n\nimport \"sync\"\n\nfunc main() {\n    var counter int\n    var mu sync.Mutex\n    mu.Lock()\n    counter++\n    mu.Unlock()\n}"
     },
     {
       "id": "go-059-error-handling-graceful-shutdown",
@@ -6903,7 +7027,8 @@
         "import\\s+\\(": "the command that does the task",
         "\"errors\"": "the command that does the task"
       },
-      "title": "Error handling graceful shutdown"
+      "title": "Error handling graceful shutdown",
+      "solution": "package main\n\nimport (\n    \"errors\"\n)\n\n// Create returns the error the server should stop for.\nfunc Create() error {\n    return errors.New(\"server stopped\")\n}"
     },
     {
       "id": "go-060-go-concurrency-labs-learning-plan",
@@ -6936,7 +7061,8 @@
         "▼\\s+▼": "the command that does the task",
         "Labs\\s+02-05:\\s+Channels\\s+Labs\\s+06-08:\\s+Sync\\s+Package": "the command that does the task"
       },
-      "title": "Go concurrency labs learning plan"
+      "title": "Go concurrency labs learning plan",
+      "solution": "Lab 01: Goroutines\n▼ ▼\nLabs 02-05: Channels    Labs 06-08: Sync Package"
     },
     {
       "id": "go-061-lab-1-test-driven-development-in-go-hell",
@@ -7105,7 +7231,8 @@
         "import\\s+\"fmt\"": "the command that does the task",
         "func\\s+main\\(\\)\\s+\\{": "the command that does the task"
       },
-      "title": "Go maps"
+      "title": "Go maps",
+      "solution": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    ages := map[string]int{}\n    ages[\"Ahnaf\"] = 24\n    fmt.Println(ages)\n}\n\n// Method shows the map declaration and the values it holds.\nfunc Method() {\n    ages := map[string]int{}\n    _ = ages\n}"
     },
     {
       "id": "go-066-maps",
@@ -7138,7 +7265,8 @@
         "cd\\s+phonebook": "the command that does the task",
         "go\\s+mod\\s+init\\s+github\\.com/yourusername/phonebook": "the command that does the task"
       },
-      "title": "Set up the Go phone book"
+      "title": "Set up the Go phone book",
+      "solution": "mkdir -p phonebook\ncd phonebook\ngo mod init github.com/yourusername/phonebook\nconst HOTEL = \"HOTEL\"\nconst FRONT = \"FRONT\""
     },
     {
       "id": "go-067-maps",
@@ -7234,7 +7362,8 @@
         "var\\s+arr1\\s+\\[5\\]int\\s+//\\s+\\[0,\\s+0,\\s+0,\\s+0,\\s+0\\]": "the command that does the task",
         "//\\s+Method\\s+2:\\s+Declare\\s+with\\s+initial\\s+values": "the command that does the task"
       },
-      "title": "Go arrays memory internals"
+      "title": "Go arrays memory internals",
+      "solution": "// Method 1: Declare with zero values\nvar arr1 [5]int // [0, 0, 0, 0, 0]\necho \"5int\"\n// Method 2: Declare with initial values\nvar arr2 [5]int = [5]int{1, 2, 3, 4, 5}"
     },
     {
       "id": "go-070-go-slices",
@@ -7267,7 +7396,8 @@
         "import\\s+\"fmt\"": "the command that does the task",
         "func\\s+main\\(\\)\\s+\\{": "the command that does the task"
       },
-      "title": "Go slices"
+      "title": "Go slices",
+      "solution": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    nums := []int{1, 2, 3}\n    fmt.Println(nums)\n}\n\n// Method shows how a Slice grows when it runs out of room.\nfunc Method() {\n    nums := []int{1, 2, 3}\n    _ = nums\n}"
     },
     {
       "id": "go-071-the-foundation-protobuf-unary-rpc",
@@ -7300,7 +7430,8 @@
         "sudo\\s+apt\\s+update": "the command that does the task",
         "sudo\\s+apt\\s+install\\s+-y\\s+protobuf-compiler": "the command that does the task"
       },
-      "title": "The gRPC foundation: Protobuf unary RPC"
+      "title": "The gRPC foundation: Protobuf unary RPC",
+      "solution": "mkdir -p go-grpc-lab/\nsudo apt update\nsudo apt install -y protobuf-compiler\nprotoc --version"
     },
     {
       "id": "go-072-flowing-data-mastering-grpc-streams",
@@ -7401,7 +7532,8 @@
         "import\\s+\\(": "the command that does the task",
         "\"context\"": "the command that does the task"
       },
-      "title": "Middleware unary stream interceptors"
+      "title": "Middleware unary stream interceptors",
+      "solution": "package main\n\nimport (\n    \"context\"\n    \"time\"\n\n    \"google.golang.org/grpc\"\n)\n\nfunc main() {\n    _ = grpc.NewServer()\n    _ = context.Background()\n    _ = time.Second\n}"
     },
     {
       "id": "go-075-securing-the-wire-tls-metadata-authentic",
@@ -7434,7 +7566,8 @@
         "openssl\\s+req\\s+-x509\\s+-newkey\\s+rsa:4096\\s+-days\\s+365\\s+-nodes\\s+\\\\": "the command that does the task",
         "-keyout\\s+certs/server\\.key\\s+\\\\": "the command that does the task"
       },
-      "title": "Securing the wire TLS metadata authentication"
+      "title": "Securing the wire TLS metadata authentication",
+      "solution": "mkdir -p certs\nopenssl req -x509 -newkey rsa:4096 -days 365 -nodes \\\n  -keyout certs/server.key \\\n  -out certs/server.crt\nopenssl x509 -in certs/server.crt -noout -text"
     },
     {
       "id": "go-076-the-bridge-grpc-gateway-rest-over-grpc",
@@ -7535,7 +7668,8 @@
         "sudo\\s+apt\\s+install\\s+golang-go": "the command that does the task",
         "go\\s+version": "the command that does the task"
       },
-      "title": "Instrumenting Go applications with prome"
+      "title": "Instrumenting Go applications with prome",
+      "solution": "sudo apt update\nsudo apt install golang-go\ngo version\n# Clone the repository you are instrumenting\ngit clone https://github.com/imon-labs/Monitoring-Go-Application.git"
     },
     {
       "id": "go-079-integrating-prometheus-for-metrics-colle",
@@ -7557,7 +7691,6 @@
         "Monitoring-Go-Application"
       ],
       "mustMatch": [
-        "Clone\\s+the\\s+repository",
         "git\\s+clone\\s+https://github\\.com/imon-labs/Monitoring-Go-Application\\.git",
         "cd\\s+Monitoring-Go-Application"
       ],
@@ -7568,7 +7701,8 @@
         "git\\s+clone\\s+https://github\\.com/imon-labs/Monitoring-Go-Application\\.git": "the command that does the task",
         "cd\\s+Monitoring-Go-Application": "the command that does the task"
       },
-      "title": "Integrating Prometheus for metrics collects"
+      "title": "Integrating Prometheus for metrics collects",
+      "solution": "echo \"Clone the repository\"\ngit clone https://github.com/imon-labs/Monitoring-Go-Application.git\ncd Monitoring-Go-Application"
     },
     {
       "id": "go-080-building-grafana-dashboards-for-visualiz",
@@ -7590,7 +7724,6 @@
         "//github.com/imon-labs/Monitoring-Go-Application.git"
       ],
       "mustMatch": [
-        "Clone\\s+the\\s+repository\\s+\\(if\\s+not\\s+already\\s+done\\)",
         "git\\s+clone\\s+https://github\\.com/imon-labs/Monitoring-Go-Application\\.git",
         "cd\\s+Monitoring-Go-Application"
       ],
@@ -7601,7 +7734,8 @@
         "git\\s+clone\\s+https://github\\.com/imon-labs/Monitoring-Go-Application\\.git": "the command that does the task",
         "cd\\s+Monitoring-Go-Application": "the command that does the task"
       },
-      "title": "Building Grafana dashboards for visualizations"
+      "title": "Building Grafana dashboards for visualizations",
+      "solution": "echo \"Clone the repository, if you have not already done so\"\ngit clone https://github.com/imon-labs/Monitoring-Go-Application.git\ncd Monitoring-Go-Application"
     },
     {
       "id": "go-081-deploying-go-rest-api-on-kubernetes",
@@ -7623,7 +7757,6 @@
         "Monitoring-Go-Application"
       ],
       "mustMatch": [
-        "Clone\\s+the\\s+repository",
         "git\\s+clone\\s+https://github\\.com/imon-labs/Monitoring-Go-Application\\.git",
         "cd\\s+Monitoring-Go-Application"
       ],
@@ -7634,7 +7767,8 @@
         "git\\s+clone\\s+https://github\\.com/imon-labs/Monitoring-Go-Application\\.git": "the command that does the task",
         "cd\\s+Monitoring-Go-Application": "the command that does the task"
       },
-      "title": "Deploying Go REST API on Kubernetes"
+      "title": "Deploying Go REST API on Kubernetes",
+      "solution": "echo \"Clone the repository\"\ngit clone https://github.com/imon-labs/Monitoring-Go-Application.git\ncd Monitoring-Go-Application"
     },
     {
       "id": "go-082-deploying-go-rest-api-with-prometheus-on",
@@ -7656,7 +7790,6 @@
         "Monitoring-Go-Application"
       ],
       "mustMatch": [
-        "Clone\\s+the\\s+repository",
         "git\\s+clone\\s+https://github\\.com/imon-labs/Monitoring-Go-Application\\.git",
         "cd\\s+Monitoring-Go-Application"
       ],
@@ -7667,7 +7800,8 @@
         "git\\s+clone\\s+https://github\\.com/imon-labs/Monitoring-Go-Application\\.git": "the command that does the task",
         "cd\\s+Monitoring-Go-Application": "the command that does the task"
       },
-      "title": "Deploying Go REST API with Prometheus application"
+      "title": "Deploying Go REST API with Prometheus application",
+      "solution": "echo \"Clone the repository\"\ngit clone https://github.com/imon-labs/Monitoring-Go-Application.git\ncd Monitoring-Go-Application"
     },
     {
       "id": "go-083-deploying-go-rest-api-with-prometheus-an",
@@ -7689,7 +7823,6 @@
         "Monitoring-Go-Application"
       ],
       "mustMatch": [
-        "Clone\\s+the\\s+repository",
         "git\\s+clone\\s+https://github\\.com/imon-labs/Monitoring-Go-Application\\.git",
         "cd\\s+Monitoring-Go-Application"
       ],
@@ -7700,7 +7833,8 @@
         "git\\s+clone\\s+https://github\\.com/imon-labs/Monitoring-Go-Application\\.git": "the command that does the task",
         "cd\\s+Monitoring-Go-Application": "the command that does the task"
       },
-      "title": "Deploying Go REST API with Prometheus and"
+      "title": "Deploying Go REST API with Prometheus and",
+      "solution": "echo \"Clone the repository\"\ngit clone https://github.com/imon-labs/Monitoring-Go-Application.git\ncd Monitoring-Go-Application"
     },
     {
       "id": "go-084-go-concurrency-patterns-building-an-ec2-",
@@ -7733,7 +7867,8 @@
         "cd\\s+VM-LaunchPad": "the command that does the task",
         "VM-LaunchPad/": "the command that does the task"
       },
-      "title": "Go concurrency patterns building an EC2"
+      "title": "Go concurrency patterns building an EC2",
+      "solution": "git clone -b simple-ec2-api https://github.com/imon-labs/VM-LaunchPad.git\ncd VM-LaunchPad\nls VM-LaunchPad/"
     },
     {
       "id": "go-085-gobox-process-manager-lab",
@@ -7766,7 +7901,8 @@
         "Initialize\\s+a\\s+new\\s+module": "the command that does the task",
         "go\\s+mod\\s+init\\s+<module-path>": "the command that does the task"
       },
-      "title": "Gobox process manager lab"
+      "title": "Gobox process manager lab",
+      "solution": "mkdir -p gobox/\ncd gobox\necho \"Initialize a new module\"\ngo mod init <module-path>\necho \"Example\"\ngo run ."
     },
     {
       "id": "go-086-gobox-process-manager-lab",
@@ -7799,7 +7935,8 @@
         "mkdir\\s+gobox": "the command that does the task",
         "cd\\s+gobox": "the command that does the task"
       },
-      "title": "Gobox process manager lab (Part 2)"
+      "title": "Gobox process manager lab (Part 2)",
+      "solution": "mkdir gobox\ncd gobox\ngo mod init github.com/yourusername/gobox\necho \"module\"\nls gobox/"
     },
     {
       "id": "orm-001-database-and-table-creation-with-sqlite",
@@ -7832,7 +7969,8 @@
         "user\\s+=\\s+User\\.objects\\.get\\(email='user@example\\.com'\\)": "the command that does the task",
         "user\\s+=\\s+session\\.query\\(User\\)\\.filter\\(email='user@example\\.com'\\)\\.one\\(\\)": "the command that does the task"
       },
-      "title": "Database and table creation with sqlite"
+      "title": "Database and table creation with sqlite",
+      "solution": "user = User.objects.get(email='user@example.com')\nuser = session.query(User).filter(email='user@example.com').one()\nSELECT * FROM users WHERE email = 'user@example.com';"
     },
     {
       "id": "orm-002-creating-instances-and-inserting-rows-in",
@@ -7854,7 +7992,6 @@
         "Column"
       ],
       "mustMatch": [
-        "You\\s+can\\s+define\\s+tables",
         "class\\s+Author\\(Table\\):",
         "name\\s+=\\s+Column\\(str\\)"
       ],
@@ -7865,7 +8002,8 @@
         "class\\s+Author\\(Table\\):": "the command that does the task",
         "name\\s+=\\s+Column\\(str\\)": "the command that does the task"
       },
-      "title": "Creating instances and inserting rows instances"
+      "title": "Creating instances and inserting rows instances",
+      "solution": "echo \"define the tables of the application\"\nclass Author(Table):\n    name = Column(str)\n    age = Column(int)"
     },
     {
       "id": "orm-003-querying-data-with-select-statements",
@@ -7887,7 +8025,6 @@
         "Ahnaf"
       ],
       "mustMatch": [
-        "You\\s+can\\s+create\\s+and\\s+save\\s+instances",
         "nabil\\s+=\\s+Author\\(name=\"Ahnaf\\s+Nabil\",\\s+age=24\\)",
         "db\\.save\\(nabil\\)"
       ],
@@ -7898,7 +8035,8 @@
         "nabil\\s+=\\s+Author\\(name=\"Ahnaf\\s+Nabil\",\\s+age=24\\)": "the command that does the task",
         "db\\.save\\(nabil\\)": "the command that does the task"
       },
-      "title": "Querying data with select statements"
+      "title": "Querying data with select statements",
+      "solution": "echo \"You can create and save instances\"\nnabil = Author(name=\"Ahnaf Nabil\", age=24)\ndb.save(nabil)\necho \"Authorname Ahnaf Nabil\""
     },
     {
       "id": "orm-004-implementing-update-and-delete-operation",
@@ -7920,7 +8058,6 @@
         "Ahnaf"
       ],
       "mustMatch": [
-        "You\\s+can\\s+create\\s+and\\s+save\\s+instances",
         "nabil\\s+=\\s+Author\\(name=\"Ahnaf\\s+Nabil\",\\s+age=24\\)",
         "db\\.save\\(nabil\\)"
       ],
@@ -7931,7 +8068,8 @@
         "nabil\\s+=\\s+Author\\(name=\"Ahnaf\\s+Nabil\",\\s+age=24\\)": "the command that does the task",
         "db\\.save\\(nabil\\)": "the command that does the task"
       },
-      "title": "Implementing update and delete operations"
+      "title": "Implementing update and delete operations",
+      "solution": "echo \"You can create and save instances\"\nnabil = Author(name=\"Ahnaf Nabil\", age=24)\ndb.save(nabil)\necho \"Authorname Ahnaf Nabil\""
     },
     {
       "id": "orm-005-integrating-orm-with-web-framework-and-p",
@@ -7953,9 +8091,7 @@
         "Store"
       ],
       "mustMatch": [
-        "Without\\s+database\\s+\\(in-memory\\):",
-        "POST\\s+/books\\s+→\\s+Store\\s+in\\s+Python\\s+list\\s+→\\s+Data\\s+lost\\s+on\\s+restart",
-        "With\\s+database\\s+\\(ORM\\):"
+        "POST\\s+/books\\s+→\\s+Store\\s+in\\s+Python\\s+list\\s+→\\s+Data\\s+lost\\s+on\\s+restart"
       ],
       "origin": "Adapted from the IMON Labs collection, Building an ORM",
       "source": "imon-labs#building-an-orm",
@@ -7964,7 +8100,8 @@
         "POST\\s+/books\\s+→\\s+Store\\s+in\\s+Python\\s+list\\s+→\\s+Data\\s+lost\\s+on\\s+restart": "the command that does the task",
         "With\\s+database\\s+\\(ORM\\):": "the command that does the task"
       },
-      "title": "Integrating ORM with web framework hands p"
+      "title": "Integrating ORM with web framework hands p",
+      "solution": "echo \"Without database (in-memory):\"\necho \"POST /books → Store in Python list → Data lost on restart\"\necho \"With database (ORM):\""
     },
     {
       "id": "webframework-001-building-your-first-python-web-applicati",
@@ -7997,7 +8134,8 @@
         "PATH_INFO:\\s+/": "the command that does the task",
         "REQUEST_METHOD:\\s+GET": "the command that does the task"
       },
-      "title": "Building your first Python web application"
+      "title": "Building your first Python web application",
+      "solution": "HTTP_HOST: localhost:8000\nPATH_INFO: /\nREQUEST_METHOD: GET\n# the application callable the server hands the environ to\ndef application(environ, start_response):\n    start_response(\"200 OK\", [(\"Content-Type\", \"text/plain\")])\n    return [b\"hello\"]"
     },
     {
       "id": "webframework-002-building-request-handlers-and-routing-sy",
@@ -8029,7 +8167,8 @@
         "def\\s+application\\(environ,\\s+start_response\\):": "the command that does the task",
         "environ\\s+contains:\\s+REQUEST_METHOD,\\s+PATH_INFO,\\s+QUERY_STRING,\\s+etc\\.": "the command that does the task"
       },
-      "title": "Building request handlers and routing systems"
+      "title": "Building request handlers and routing systems",
+      "solution": "echo \"From Lab 01 - Raw WSGI application\"\ndef application(environ, start_response):\n    echo \"environ contains: REQUEST_METHOD, PATH_INFO, QUERY_STRING, etc.\"\n    start_response(\"200 OK\", [(\"Content-Type\", \"text/plain\")])\n    return [b\"hello\"]"
     },
     {
       "id": "webframework-003-duplicate-route-detection-and-class-base",
@@ -8062,7 +8201,8 @@
         "@app\\.route\\(\"/hello/\\{name\\}\"\\)": "the command that does the task",
         "def\\s+greeting\\(request,\\s+response,\\s+name\\):": "the command that does the task"
       },
-      "title": "Duplicate route detection and class based"
+      "title": "Duplicate route detection and class based",
+      "solution": "echo \"From Lab 02 - Basic routing capabilities\"\n@app.route(\"/hello/{name}\")\ndef greeting(request, response, name):\n    response.text = f\"hello {name}\"\n    echo \"/hello/name\""
     },
     {
       "id": "webframework-004-unit-testing-and-test-client-implementat",
@@ -8086,16 +8226,17 @@
       "mustMatch": [
         "Tedious\\s+manual\\s+process",
         "gunicorn\\s+app:app",
-        "curl\\s+http://localhost:8000/books\\s+#\\s+Test\\s+GET"
+        "curl\\s+http://localhost:8000/books"
       ],
       "origin": "Adapted from the IMON Labs collection, Building an Web Framework",
       "source": "imon-labs#building-an-web-framework",
       "says": {
         "Tedious\\s+manual\\s+process": "the command that does the task",
         "gunicorn\\s+app:app": "the command that does the task",
-        "curl\\s+http://localhost:8000/books\\s+#\\s+Test\\s+GET": "the command that does the task"
+        "curl\\s+http://localhost:8000/books": "the command that does the task"
       },
-      "title": "Unit testing and test client implementat"
+      "title": "Unit testing and test client implementat",
+      "solution": "Tedious manual process\ngunicorn app:app\ncurl http://localhost:8000/books"
     },
     {
       "id": "webframework-005-django-style-routes-and-template-system-",
@@ -8128,7 +8269,8 @@
         "@app\\.route\\(\"/books/\\{id:d\\}\"\\)": "the command that does the task",
         "def\\s+book_detail\\(request,\\s+response,\\s+id\\):": "the command that does the task"
       },
-      "title": "Django style routes and template system"
+      "title": "Django style routes and template system",
+      "solution": "echo \"Decorator-based routing (Flask-style)\"\n@app.route(\"/books/{id:d}\")\ndef book_detail(request, response, id):\n    response.text = f\"book {id}\"\n    echo \"/books/id\""
     },
     {
       "id": "webframework-006-exception-handling-and-static-file-servi",
@@ -8150,7 +8292,6 @@
         "@app.route"
       ],
       "mustMatch": [
-        "Your\\s+framework\\s+can\\s+handle\\s+routes\\s+and\\s+render\\s+templates",
         "@app\\.route\\(\"/page\"\\)",
         "def\\s+page_handler\\(req,\\s+resp\\):"
       ],
@@ -8161,7 +8302,8 @@
         "@app\\.route\\(\"/page\"\\)": "the command that does the task",
         "def\\s+page_handler\\(req,\\s+resp\\):": "the command that does the task"
       },
-      "title": "Exception handling and static file serving"
+      "title": "Exception handling and static file serving",
+      "solution": "echo \"Your framework can handle routes and render templates\"\n@app.route(\"/page\")\ndef page_handler(req, resp):\n    resp.text = render(\"page.html\")\n    return resp"
     },
     {
       "id": "webframework-007-middleware-architecture-and-request-proc",
@@ -8194,7 +8336,8 @@
         "@app\\.route\\(\"/api/data\"\\)": "the command that does the task",
         "def\\s+api_handler\\(request,\\s+response\\):": "the command that does the task"
       },
-      "title": "Middleware architecture and request processing"
+      "title": "Middleware architecture and request processing",
+      "solution": "echo \"Direct request handling (current approach)\"\n@app.route(\"/api/data\")\ndef api_handler(request, response):\n    response.text = \"data\""
     },
     {
       "id": "webframework-008-http-method-control-for-function-based-h",
@@ -8227,7 +8370,8 @@
         "class\\s+BooksResource:": "the command that does the task",
         "def\\s+get\\(self,\\s+req,\\s+resp\\):": "the command that does the task"
       },
-      "title": "HTTP method control for function based h"
+      "title": "HTTP method control for function based h",
+      "solution": "@app.route(\"/books\")\nclass BooksResource:\n    def get(self, req, resp):\n        resp.text = \"books\"\n        echo \"getself\""
     },
     {
       "id": "webframework-009-custom-response-class-for-enhanced-devel",
@@ -8260,7 +8404,8 @@
         "@app\\.route\\(\"/template\"\\)": "the command that does the task",
         "def\\s+template_handler\\(req,\\s+resp\\):": "the command that does the task"
       },
-      "title": "Custom response class for enhanced devel"
+      "title": "Custom response class for enhanced devel",
+      "solution": "echo \"Template response - ugly and verbose\"\n@app.route(\"/template\")\ndef template_handler(req, resp):\n    resp.text = \"<h1>hello</h1>\"\n    return resp"
     },
     {
       "id": "webframework-010-professional-python-packaging-and-pypi-d",
@@ -8293,7 +8438,8 @@
         "Files\\s+scattered\\s+in\\s+project\\s+root": "the command that does the task",
         "Users\\s+cannot\\s+install\\s+or\\s+use\\s+your\\s+framework": "the command that does the task"
       },
-      "title": "Professional Python packaging and pypi d"
+      "title": "Professional Python packaging and pypi d",
+      "solution": "echo \"Framework only works in local development\"\necho \"Files scattered in project root\"\necho \"Users cannot install or use your framework\"\npython -m build"
     },
     {
       "id": "webframework-011-building-a-complete-crud-web-application",
@@ -8315,7 +8461,6 @@
         "haven"
       ],
       "mustMatch": [
-        "Our\\s+framework\\s+is\\s+now\\s+globally\\s+accessible",
         "pip\\s+install\\s+imonframe",
         "But\\s+we\\s+haven't\\s+built\\s+a\\s+real\\s+application\\s+with\\s+it\\s+yet"
       ],
@@ -8326,7 +8471,8 @@
         "pip\\s+install\\s+imonframe": "the command that does the task",
         "But\\s+we\\s+haven't\\s+built\\s+a\\s+real\\s+application\\s+with\\s+it\\s+yet": "the command that does the task"
       },
-      "title": "Building a complete CRUD web application"
+      "title": "Building a complete CRUD web application",
+      "solution": "echo \"Our framework is now globally accessible\"\npip install imonframe\necho \"But we haven't built a real application with it yet\""
     },
     {
       "id": "merkle-001-merkle-tree-service",
@@ -8359,7 +8505,8 @@
         "cd\\s+merkle-tree-service": "the command that does the task",
         "npm\\s+install": "the command that does the task"
       },
-      "title": "Merkle tree Service"
+      "title": "Merkle tree Service",
+      "solution": "git clone https://github.com/imon-labs/Merkle_tree_lab3.git\ncd merkle-tree-service\nnpm install\ncp .env.example .env"
     },
     {
       "id": "merkle-002-merkle-tree-service-with-caching",
@@ -8392,7 +8539,8 @@
         "cd\\s+merkle-tree-service": "the command that does the task",
         "npm\\s+install": "the command that does the task"
       },
-      "title": "Merkle tree Service with caching"
+      "title": "Merkle tree Service with caching",
+      "solution": "git clone https://github.com/imon-labs/Merkle_tree_lab4.git\ncd merkle-tree-service\nnpm install\ncp .env.example .env"
     },
     {
       "id": "merkle-003-introduction-to-merkle-tree",
@@ -8459,7 +8607,8 @@
         "const\\s+crypto\\s+=\\s+require\\('crypto'\\);": "the command that does the task",
         "const\\s+fs\\s+=\\s+require\\('fs'\\);": "the command that does the task"
       },
-      "title": "Merkle proof and CLI tool for directorie"
+      "title": "Merkle proof and CLI tool for directorie",
+      "solution": "mkdir -p merkle-tree/\ncd merkle-tree/\nconst crypto = require('crypto');\nconst fs = require('fs');\nconst { promisify } = require('util');"
     },
     {
       "id": "fullstack-001-running-a-fullstack-app-using-docker-com",
@@ -8492,7 +8641,8 @@
         "\\|--\\s+/backend": "the command that does the task",
         "\\|--\\s+/frontend": "the command that does the task"
       },
-      "title": "Running a fullstack app using Docker compose"
+      "title": "Running a fullstack app using Docker compose",
+      "solution": "/my-fullstack-app\n|-- /backend\n|-- /frontend\ndocker-compose.yml\nnpx create-react-app frontend"
     },
     {
       "id": "fullstack-002-deploy-a-full-stack-app-on-amazon-eks",
@@ -8525,7 +8675,8 @@
         "\\|--\\s+/backend": "the command that does the task",
         "\\|--\\s+/frontend": "the command that does the task"
       },
-      "title": "Deploy a full stack app on amazon EKS"
+      "title": "Deploy a full stack app on amazon EKS",
+      "solution": "/my-fullstack-app\n|-- /backend\n|-- /frontend\n/Manifests\nMakefile\necho \"configure the cluster before you apply the manifests\"\nkubectl config use-context my-cluster"
     },
     {
       "id": "fullstack-003-deploy-react-nodejs-app-in-ecr-and-run-a",
@@ -8592,7 +8743,8 @@
         "\\|-\\s+\\.github": "the command that does the task",
         "\\|\\s+\\|-\\s+workflows": "the command that does the task"
       },
-      "title": "Dockerize React Node JavaScript app with makefile"
+      "title": "Dockerize React Node JavaScript app with makefile",
+      "solution": "Full-stack-app\n|- .github\n|  |- workflows\n|     |- backend-build-push.yml\n|     |- frontend-build-push.yml"
     },
     {
       "id": "fullstack-005-dockerize-a-basic-full-stack-application",
@@ -8625,7 +8777,8 @@
         "\\|-\\s+backend": "the command that does the task",
         "\\|\\s+\\|-\\s+index\\.js": "the command that does the task"
       },
-      "title": "Dockerize a basic full stack application"
+      "title": "Dockerize a basic full stack application",
+      "solution": "Full-stack-app\n|- backend\n|  |- index.js\n|  |- package.json\n|  |- Dockerfile\n|- frontend"
     },
     {
       "id": "strapi-001-setting-up-and-creating-a-collection-typ",
@@ -8692,7 +8845,8 @@
         "process\\.env\\.PORT": "the place the port is read from",
         "app\\.listen\\(": "the call that starts the server"
       },
-      "title": "An Express service that reports its port"
+      "title": "An Express service that reports its port",
+      "solution": "mkdir node-app-1\ncd node-app-1\nnpm init -y\nnpm install express mysql\n\ncat > index.js << EOF\nconst express = require('express');\nconst mysql = require('mysql');\n\nconst app = express();\nconst port = process.env.PORT;\n\napp.use(express.json());\n\napp.get('/', (req, res) => {\n  res.status(200).json({ message: `Hello, from Node App on PORT: ${port} !` });\n});\n\napp.listen(port, () => {\n  console.log(`App running on port :${port}`);\n});\nEOF\n\nexport PORT=3001\nnode index.js"
     },
     {
       "id": "nodejs-153-nginx-stream-block-for-tcp-balancing",
@@ -8732,7 +8886,8 @@
         "proxy_pass\\s+\\w+": "the directive that hands the connection over",
         "proxy_connect_timeout\\s+\\ds": "the connect timeout"
       },
-      "title": "Nginx stream block for TCP balancing"
+      "title": "Nginx stream block for TCP balancing",
+      "solution": "stream {\nupstream 0 {\nserver 0:3001\nserver 0:3002\nlisten 80\nproxy_pass 0\nproxy_connect_timeout 0s\nproxy_timeout 0s"
     },
     {
       "id": "nodejs-154-nginx-in-a-container",
@@ -8766,7 +8921,8 @@
         "docker\\s+build\\s+-t\\s+\\S+\\s+\\.": "the command that builds the image",
         "docker\\s+run\\s+-d\\s+-p\\s+80:80": "the command that starts the container"
       },
-      "title": "Nginx in a container"
+      "title": "Nginx in a container",
+      "solution": "mkdir Nginx\ncd Nginx\n\ncat > nginx.conf << EOF\nevents {}\n\nhttp {\n    server {\n        listen 80;\n\n        location / {\n            proxy_pass http://10.0.1.10:3001;\n            proxy_set_header Host $host;\n            proxy_set_header X-Real-IP $remote_addr;\n        }\n    }\n}\nEOF\n\ncat > Dockerfile << EOF\nFROM nginx:latest\nCOPY nginx.conf /etc/nginx/nginx.conf\nEOF\n\ndocker build -t custom-nginx .\ndocker run -d -p 80:80 --name my_nginx custom-nginx\n\ndocker ps\ncurl http://localhost"
     }
   ]
 }

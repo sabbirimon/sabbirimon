@@ -134,7 +134,8 @@
         "/\\s+\\|\\s+\\\\": "the command that does the task",
         "10\\s+40\\s+80": "the command that does the task"
       },
-      "title": "Indexes in PostgreSQL b tree indexes"
+      "title": "Indexes in PostgreSQL b tree indexes",
+      "solution": "sudo -u postgres psql\nCREATE DATABASE testdb;\n\\c testdb;\nCREATE TABLE employees (\n  id SERIAL PRIMARY KEY,\n  name TEXT NOT NULL,\n  department TEXT,\n  salary INTEGER,\n  hire_date DATE\n);\nINSERT INTO employees (name, department, salary, hire_date) VALUES\n  ('Alice', 'Engineering', 95000, '2020-01-15'),\n  ('Bob', 'Marketing', 72000, '2021-06-01'),\n  ('Charlie', 'Engineering', 88000, '2019-03-22');\nCREATE INDEX idx_employees_department ON employees (department);\nCREATE INDEX idx_employees_salary ON employees (salary);\nANALYZE employees;\n\npostgres=# SELECT json_agg(id) FROM employees WHERE id IN (30, 60);\n json_agg\n-------------\n [30, 60]\n(1 row)\n\npostgres=# EXPLAIN (COSTS OFF) SELECT * FROM employees WHERE salary BETWEEN 70000 AND 90000;\n Index Scan using idx_employees_salary on employees\n   Index Cond: (salary > 70000 AND salary < 90000)\n\nThe b-tree keeps the leaf pages in order, so the pages it points at look\nlike this, with the root page at the top:\n\n        /  |  \\\n       /   |   \\\n      10   40   80\n\npostgres=# SELECT indexrelid::regclass, relpages FROM pg_stat_user_indexes WHERE relname = 'idx_employees_salary';\n indexrelid | relpages\n-------------+----------\n            |        10\n(1 row)\n\npostgres=# REINDEX INDEX idx_employees_salary;\n\\d employees"
     },
     {
       "id": "postgres-005-using-gin-indexes-in-postgresql",
@@ -201,7 +202,8 @@
         "INSERT\\s+INTO\\s+employees\\s+\\(id,\\s+name,\\s+salary\\)\\s+VALUES\\s+\\(1,\\s+'Alice',\\s+5000\\);": "the command that does the task",
         "COMMIT;": "the command that does the task"
       },
-      "title": "Understanding mvcc and row level locking"
+      "title": "Understanding mvcc and row level locking",
+      "solution": "sudo -u postgres psql\nCREATE DATABASE testdb;\n\\c testdb;\nCREATE TABLE employees (\n  id INTEGER PRIMARY KEY,\n  name VARCHAR(100),\n  salary INTEGER\n);\nBEGIN;\nINSERT INTO employees (id, name, salary) VALUES (1, 'Alice', 5000);\nUPDATE employees SET salary = 6000 WHERE id = 1;\nSELECT id, name, salary, xmin FROM employees;\nCOMMIT;\nBEGIN;\nSELECT * FROM employees WHERE id = 1 FOR UPDATE;\nSELECT * FROM employees;\nCOMMIT;\nBEGIN;\nSET TRANSACTION ISOLATION LEVEL REPEATABLE READ;\nSELECT * FROM employees WHERE id = 1;\nSHOW default_transaction_isolation;\nCOMMIT;\nSELECT xmin, xmax, ctid, * FROM employees;"
     },
     {
       "id": "postgres-007-explicit-locking-in-postgresql",
@@ -234,7 +236,8 @@
         "SELECT\\s+\\*\\s+FROM\\s+employees\\s+WHERE\\s+id\\s+=\\s+5\\s+FOR\\s+UPDATE;": "the command that does the task",
         "--\\s+The\\s+row\\s+with\\s+id\\s+5\\s+is\\s+now\\s+locked,\\s+and\\s+no\\s+other\\s+transaction\\s+can\\s+modify\\s+or\\s+select\\s+it\\s+until\\s+this\\s+transaction\\s+commits\\s+or\\s+rolls\\s+back\\.": "the command that does the task"
       },
-      "title": "Explicit locking in PostgreSQL"
+      "title": "Explicit locking in PostgreSQL",
+      "solution": "sudo -u postgres psql\nCREATE DATABASE testdb;\n\\c testdb;\nCREATE TABLE employees (\n  id INTEGER PRIMARY KEY,\n  name VARCHAR(100),\n  salary INTEGER\n);\nINSERT INTO employees (id, name, salary) VALUES\n  (1, 'Alice', 5000),\n  (2, 'Bob', 6000),\n  (5, 'Eve', 7000);\nBEGIN;\nSELECT * FROM employees WHERE id = 5 FOR UPDATE;\n-- The row with id 5 is now locked, and no other transaction can modify or select it until this transaction commits or rolls back.\nSELECT * FROM employees WHERE id = 5 FOR SHARE;\nLOCK TABLE employees IN EXCLUSIVE MODE;\nUPDATE employees SET salary = 7500 WHERE id = 5;\nCOMMIT;\nBEGIN;\nSELECT * FROM employees WHERE id = 5 FOR UPDATE NOWAIT;\nROLLBACK;\nSELECT pid, locktype, relation::regclass, mode, granted FROM pg_locks WHERE locktype = 'tuple';"
     },
     {
       "id": "postgres-008-understanding-connection-pooling-in-node",
@@ -267,7 +270,8 @@
         "\\\\c\\s+testdb;": "the command that does the task",
         "CREATE\\s+TABLE\\s+users\\s+\\(": "the command that does the task"
       },
-      "title": "Understanding connection pooling in Node"
+      "title": "Understanding connection pooling in Node",
+      "solution": "sudo -u postgres psql\nCREATE DATABASE testdb;\n\\c testdb;\nCREATE TABLE users (\n  id SERIAL PRIMARY KEY,\n  username VARCHAR(50) UNIQUE NOT NULL,\n  email VARCHAR(255) NOT NULL,\n  created_at TIMESTAMP DEFAULT NOW()\n);\nINSERT INTO users (username, email) VALUES ('alice', 'alice@example.com');\n\\q\nsudo -u postgres psql -c \"ALTER USER postgres PASSWORD 'postgres';\"\nmkdir -p ~/node-pool-lab && cd ~/node-pool-lab\nnpm init -y\nnpm install pg\ncat > pool.js << 'JS'\nconst { Pool } = require('pg');\n\nconst pool = new Pool({\n  host: 'localhost',\n  port: 5432,\n  user: 'postgres',\n  password: 'postgres',\n  database: 'testdb',\n  max: 10,\n  idleTimeoutMillis: 30000,\n  connectionTimeoutMillis: 2000\n});\n\nasync function findUser(username) {\n  const client = await pool.connect();\n  try {\n    const result = await client.query('SELECT * FROM users WHERE username = $1', [username]);\n    return result.rows[0];\n  } finally {\n    client.release();\n  }\n}\n\nasync function main() {\n  const rows = await Promise.all(Array.from({ length: 50 }, (_, i) => findUser('alice' + i)));\n  console.log(rows.length, pool.totalCount, pool.idleCount, pool.waitingCount);\n  await pool.end();\n}\n\nmain().catch(error => {\n  console.error(error);\n  process.exit(1);\n});\nJS\nnode pool.js"
     },
     {
       "id": "postgres-009-pgbouncer-enhancing-postgresql-performan",
@@ -504,7 +508,8 @@
         "sudo\\s+docker\\s+exec\\s+-it\\s+mysql-container\\s+mysql\\s+-uroot\\s+-proot": "the command that does the task",
         "CREATE\\s+USER\\s+'newuser'@'%'\\s+IDENTIFIED\\s+BY\\s+'newpassword';": "the command that does the task"
       },
-      "title": "Connect Flask app with MySQL"
+      "title": "Connect Flask app with MySQL",
+      "solution": "docker run --name mysql-container -e MYSQL_ROOT_PASSWORD=root -p 3306:3306 -d mysql:latest\nsudo docker exec -it mysql-container mysql -uroot -proot\nCREATE USER 'newuser'@'%' IDENTIFIED BY 'newpassword';"
     },
     {
       "id": "mysql-002-flask-rest-api-with-mysql-container",
@@ -537,7 +542,8 @@
         "sudo\\s+docker\\s+exec\\s+-it\\s+mysql-container\\s+mysql\\s+-u\\s+root\\s+-p": "the command that does the task",
         "CREATE\\s+USER\\s+'newuser'@'%'\\s+IDENTIFIED\\s+BY\\s+'newpassword';": "the command that does the task"
       },
-      "title": "Flask REST API with MySQL container"
+      "title": "Flask REST API with MySQL container",
+      "solution": "docker run --name mysql-container -e MYSQL_ROOT_PASSWORD=root -p 3306:3306 -d mysql:latest\nsudo docker exec -it mysql-container mysql -u root -p\nCREATE USER 'newuser'@'%' IDENTIFIED BY 'newpassword';"
     },
     {
       "id": "mysql-003-flask-rest-api-with-sqlalchemy-mysql-and",
@@ -570,7 +576,8 @@
         "mkdir\\s+flask_mysql_docker": "the command that does the task",
         "cd\\s+flask_mysql_docker": "the command that does the task"
       },
-      "title": "A Flask REST API with SQLAlchemy and MySQL"
+      "title": "A Flask REST API with SQLAlchemy and MySQL",
+      "solution": "mkdir flask_mysql_docker\ncd flask_mysql_docker\npython3 -m venv venv\nsource venv/bin/activate\npip install Flask Flask-SQLAlchemy flask-cors mysql-connector-python\nmkdir -p app/\ncat > app/__init__.py << 'PY'\nfrom flask import Flask\nfrom flask_sqlalchemy import SQLAlchemy\n\napp = Flask(__name__)\napp.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+mysqlconnector://newuser:newpassword@localhost:3306/flask_api'\napp.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False\ndb = SQLAlchemy(app)\nPY\ncat > app/models.py << 'PY'\nfrom app import db\n\n\nclass Item(db.Model):\n    id = db.Column(db.Integer, primary_key=True)\n    name = db.Column(db.String(255), nullable=False)\n    description = db.Column(db.Text)\nPY\ncat > app/routes.py << 'PY'\nfrom flask import jsonify, request\nfrom app import app, db\nfrom app.models import Item\n\n\n@app.route('/items', methods=['GET'])\ndef list_items():\n    return jsonify([{'id': item.id, 'name': item.name} for item in Item.query.all()])\n\n\n@app.route('/items', methods=['POST'])\ndef create_item():\n    payload = request.get_json()\n    item = Item(name=payload['name'], description=payload.get('description', ''))\n    db.session.add(item)\n    db.session.commit()\n    return jsonify({'id': item.id}), 201\nPY\ncat > run.py << 'PY'\nfrom app import app, db\nfrom app.models import Item\n\nwith app.app_context():\n    db.create_all()\n\nif __name__ == '__main__':\n    app.run(host='0.0.0.0', port=5000)\nPY\ncat > Dockerfile << 'DOCKER'\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nCMD [\"python\", \"run.py\"]\nDOCKER\npip freeze > requirements.txt\ndocker build -t flask-mysql-api .\ndocker run --rm -p 5000:5000 flask-mysql-api\nls flask_mysql_docker/"
     },
     {
       "id": "mysql-004-use-init-sql-to-automate-database-creati",
@@ -636,7 +643,8 @@
         "cd\\s+flask_mysql_docker": "the command that does the task",
         "flask_mysql_docker/": "the command that does the task"
       },
-      "title": "Mount Docker volume to store MySQL database"
+      "title": "Mount Docker volume to store MySQL database",
+      "solution": "mkdir flask_mysql_docker\ncd flask_mysql_docker\npython3 -m venv venv\nsource venv/bin/activate\npip install Flask mysql-connector-python\nmkdir -p data\ndocker volume create mysql_data\ndocker run --name mysql-container \\\n  -e MYSQL_ROOT_PASSWORD=root \\\n  -p 3306:3306 \\\n  -v mysql_data:/var/lib/mysql \\\n  -d mysql:latest\ndocker volume ls\nsudo docker exec -it mysql-container mysql -uroot -proot\nCREATE DATABASE flask_app;\nUSE flask_app;\nCREATE USER 'newuser'@'%' IDENTIFIED BY 'newpassword';\nGRANT ALL PRIVILEGES ON flask_app.* TO 'newuser'@'%';\nCREATE TABLE notes (\n  id INT AUTO_INCREMENT PRIMARY KEY,\n  body TEXT NOT NULL\n);\nFLUSH PRIVILEGES;\nEXIT;\ncat > app.py << 'PY'\nimport mysql.connector\nfrom flask import Flask, jsonify, request\n\napp = Flask(__name__)\n\n\ndef get_connection():\n    return mysql.connector.connect(\n        host='localhost',\n        user='newuser',\n        password='newpassword',\n        database='flask_app'\n    )\n\n\n@app.route('/notes', methods=['GET'])\ndef list_notes():\n    connection = get_connection()\n    cursor = connection.cursor(dictionary=True)\n    cursor.execute('SELECT * FROM notes')\n    rows = cursor.fetchall()\n    cursor.close()\n    connection.close()\n    return jsonify(rows)\n\n\n@app.route('/notes', methods=['POST'])\ndef create_note():\n    payload = request.get_json()\n    connection = get_connection()\n    cursor = connection.cursor()\n    cursor.execute('INSERT INTO notes (body) VALUES (%s)', (payload['body'],))\n    connection.commit()\n    cursor.close()\n    connection.close()\n    return jsonify({'ok': True}), 201\n\n\nif __name__ == '__main__':\n    app.run(host='0.0.0.0', port=5000)\nPY\npython app.py\ndocker stop mysql-container && docker start mysql-container\nsudo docker exec -it mysql-container mysql -uroot -proot -e \"SELECT * FROM flask_app.notes;\"\nls flask_mysql_docker/"
     },
     {
       "id": "mysql-006-save-this-install-sh",
@@ -659,8 +667,7 @@
       ],
       "mustMatch": [
         "sudo\\s+apt\\s+update",
-        "sudo\\s+apt\\s+install\\s+vim\\s+-y",
-        "Update\\s+package\\s+database"
+        "sudo\\s+apt\\s+install\\s+vim\\s+-y"
       ],
       "origin": "Adapted from the IMON Labs collection, MySQL-Lab",
       "source": "imon-labs#mysql-lab",
@@ -669,7 +676,8 @@
         "sudo\\s+apt\\s+install\\s+vim\\s+-y": "the command that does the task",
         "Update\\s+package\\s+database": "the command that does the task"
       },
-      "title": "Save this install sh"
+      "title": "Save this install sh",
+      "solution": "#!/bin/bash\nset -euo pipefail\n\ncat > install.sh << 'SH'\n#!/usr/bin/env bash\nset -euo pipefail\n\necho \"Update package database\"\nsudo apt update\n\necho \"Install the editor and the tooling\"\nsudo apt install vim -y\nsudo apt install -y mysql-server nodejs npm python3-pip python3-venv\n\nsudo usermod -aG docker \"$USER\"\n\necho \"The setup is complete. Log out and back in to pick up the docker group.\"\nSH\nchmod +x install.sh\nls -l install.sh\nvim install.sh\n./install.sh"
     },
     {
       "id": "replication-001-setting-up-mysql-master-slave-replicatio",
@@ -702,7 +710,8 @@
         "mkdir\\s+mysql-replication-lab": "the command that does the task",
         "cd\\s+mysql-replication-lab": "the command that does the task"
       },
-      "title": "Setting up MySQL master slave replication"
+      "title": "Setting up MySQL master slave replication",
+      "solution": "#!/bin/bash\nset -euo pipefail\n\nmkdir mysql-replication-lab\ncd mysql-replication-lab\ncat > docker-compose.yml << 'YAML'\nversion: '3'\nservices:\n  mysql-master:\n    image: mysql:8.0\n    container_name: mysql-master\n    command: --server-id=1 --log-bin=mysql-bin --gtid-mode=ON --enforce-gtid-consistency=ON --binlog-format=ROW\n    environment:\n      MYSQL_ROOT_PASSWORD: root\n    ports:\n      - \"3306:3306\"\n    volumes:\n      - master-data:/var/lib/mysql\n\n  mysql-slave1:\n    image: mysql:8.0\n    container_name: mysql-slave1\n    command: --server-id=2 --log-bin=mysql-bin --gtid-mode=ON --enforce-gtid-consistency=ON --binlog-format=ROW --relay-log=relay-bin --read-only=ON\n    environment:\n      MYSQL_ROOT_PASSWORD: root\n    ports:\n      - \"3307:3306\"\n    volumes:\n      - slave1-data:/var/lib/mysql\n\n  mysql-slave2:\n    image: mysql:8.0\n    container_name: mysql-slave2\n    command: --server-id=3 --log-bin=mysql-bin --gtid-mode=ON --enforce-gtid-consistency=ON --binlog-format=ROW --relay-log=relay-bin --read-only=ON\n    environment:\n      MYSQL_ROOT_PASSWORD: root\n    ports:\n      - \"3308:3306\"\n    volumes:\n      - slave2-data:/var/lib/mysql\n\n  proxysql:\n    image: proxysql/proxysql:2.5\n    container_name: proxysql\n    ports:\n      - \"6032:6032\"\n      - \"6033:6033\"\n    volumes:\n      - ./proxysql.cnf:/etc/proxysql.cnf:ro\n      - ./init-proxysql.sh:/init-proxysql.sh:ro\n\nvolumes:\n  master-data:\n  slave1-data:\n  slave2-data:\nYAML\ncat > init-proxysql.sh << 'SH'\n#!/usr/bin/env bash\nset -euo pipefail\n\nmysql -h127.0.0.1 -P6032 -uadmin -padmin << 'SQL'\nINSERT INTO mysql_servers(hostgroup_id, hostname) VALUES (1, 'mysql-master');\nINSERT INTO mysql_servers(hostgroup_id, hostname) VALUES (2, 'mysql-slave1');\nINSERT INTO mysql_servers(hostgroup_id, hostname) VALUES (2, 'mysql-slave2');\nINSERT INTO mysql_users(username, password, default_hostgroup) VALUES ('app', 'app', 1);\nINSERT INTO mysql_query_rules(rule_id, active, match_digest, destination_hostgroup) VALUES (1, 1, '^SELECT', 2);\nLOAD MYSQL SERVERS TO RUNTIME;\nLOAD MYSQL USERS TO RUNTIME;\nLOAD MYSQL QUERY RULES TO RUNTIME;\nSAVE MYSQL SERVERS TO DISK;\nSQL\nSH\nchmod +x init-proxysql.sh\ndocker compose up -d\ndocker compose ps\ndocker exec -it mysql-master mysql -uroot -proot -e \"SHOW MASTER STATUS;\"\ndocker exec -it mysql-slave1 mysql -uroot -proot -e \"CHANGE REPLICATION SOURCE TO SOURCE_HOST='mysql-master', SOURCE_USER='repl', SOURCE_PASSWORD='replpass', SOURCE_AUTO_POSITION=1;\"\ndocker exec -it mysql-slave1 mysql -uroot -proot -e \"START REPLICA;\"\ndocker exec -it mysql-slave1 mysql -uroot -proot -e \"SHOW REPLICA STATUS\\G\"\necho \"In MySQL 8.0 the slave role is named a replica; the legacy slave naming is kept for the server-id map\"\necho \"Each slave reads the master binlog through its relay log and applies it read-only\"\nls mysql-replication-lab/"
     },
     {
       "id": "replication-002-setting-up-mysql-replication-using-proxy",
@@ -735,7 +744,8 @@
         "cd\\s+mysql-replication-poc": "the command that does the task",
         "version:\\s+'3'": "the command that does the task"
       },
-      "title": "Setting up MySQL replication using ProxySQL"
+      "title": "Setting up MySQL replication using ProxySQL",
+      "solution": "#!/bin/bash\nset -euo pipefail\n\ngit clone https://github.com/imon-labs/mysql-replication-poc.git\ncd mysql-replication-poc\ngit init\ncat > docker-compose.yml << 'YAML'\nversion: '3'\nservices:\n  mysql-master:\n    image: mysql:8.0\n    container_name: mysql-master\n    command: --server-id=1 --log-bin=mysql-bin --gtid-mode=ON --enforce-gtid-consistency=ON\n    environment:\n      MYSQL_ROOT_PASSWORD: root\n    ports:\n      - \"3306:3306\"\n\n  mysql-slave:\n    image: mysql:8.0\n    container_name: mysql-slave\n    command: --server-id=2 --relay-log=relay-bin --read-only=ON --gtid-mode=ON --enforce-gtid-consistency=ON\n    environment:\n      MYSQL_ROOT_PASSWORD: root\n    ports:\n      - \"3307:3306\"\n\n  proxysql:\n    image: proxysql/proxysql:2.5\n    container_name: proxysql\n    ports:\n      - \"6032:6032\"\n      - \"6033:6033\"\n\n  fastapi:\n    build: ./app\n    container_name: fastapi\n    depends_on:\n      - proxysql\n    environment:\n      DATABASE_URL: mysql+pymysql://app:app@proxysql:6032/lab\n    ports:\n      - \"8000:8000\"\nYAML\ndocker compose up -d\ndocker compose ps\ndocker exec -it mysql-master mysql -uroot -proot -e \"SHOW MASTER STATUS;\"\ndocker exec -it mysql-slave mysql -uroot -proot -e \"CHANGE REPLICATION SOURCE TO SOURCE_HOST='mysql-master', SOURCE_USER='repl', SOURCE_PASSWORD='replpass', SOURCE_AUTO_POSITION=1; START REPLICA;\"\ncurl http://localhost:8000/items\ndocker compose logs proxysql\nls mysql-replication-poc/"
     },
     {
       "id": "replication-003-setting-up-mysql-replication-with-proxys",

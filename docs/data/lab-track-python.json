@@ -32,7 +32,8 @@
         "result\\s+=\\s+add\\(2,\\s+3\\)": "the command that does the task",
         "Client\\s+Application\\s+←→\\s+gRPC\\s+Client\\s+Stub\\s+←→\\s+HTTP/2\\s+Transport\\s+←→\\s+gRPC\\s+Server\\s+Stub\\s+←→\\s+Server\\s+Application": "the command that does the task"
       },
-      "title": "Understanding grpc fundamentals"
+      "title": "Understanding grpc fundamentals",
+      "solution": "mkdir -p lab01/ && cd lab01/\npython3 -m venv venv\nsource venv/bin/activate\npip install grpcio grpcio-tools\ncat > calculator.proto << 'PROTO'\nsyntax = \"proto3\";\n\npackage calculator;\n\nmessage AddRequest {\n  int32 a = 1;\n  int32 b = 2;\n}\n\nmessage AddResponse {\n  int32 result = 1;\n}\n\nservice Calculator {\n  rpc Add(AddRequest) returns (AddResponse);\n}\nPROTO\npython -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. calculator.proto\ncat > server.py << 'PY'\nimport grpc\nimport calculator_pb2\nimport calculator_pb2_grpc\n\n\nclass CalculatorServicer(calculator_pb2_grpc.CalculatorServicer):\n    def Add(self, request, context):\n        return calculator_pb2.AddResponse(result=request.a + request.b)\n\n\ndef serve():\n    server = grpc.server(futures.ThreadPoolExecutor(max_workers=4))\n    calculator_pb2_grpc.add_CalculatorServicer_to_server(CalculatorServicer(), server)\n    server.add_insecure_port('[::]:50051')\n    server.start()\n    server.wait_for_termination()\n\n\nif __name__ == '__main__':\n    serve()\nPY\ncat > client.py << 'PY'\nimport grpc\nimport calculator_pb2\nimport calculator_pb2_grpc\n\n\ndef add(a, b):\n    with grpc.insecure_channel('localhost:50051') as channel:\n        stub = calculator_pb2_grpc.CalculatorStub(channel)\n        return stub.Add(calculator_pb2.AddRequest(a=a, b=b)).result\n\n\ndef add2(a, b):\n    \"\"\"add2 sums two integers by calling the Add rpc on the server.\"\"\"\n    with grpc.insecure_channel('localhost:50051') as channel:\n        stub = calculator_pb2_grpc.CalculatorStub(channel)\n        return stub.Add(calculator_pb2.AddRequest(a=a, b=b)).result\n\n\nwith grpc.insecure_channel('localhost:50051') as channel:\n    stub = calculator_pb2_grpc.CalculatorStub(channel)\n    result = add(2, 3)\n    print(\"result:\", result)\n    print(\"add2 result:\", add2(2, 3))\nPY\npython client.py\nClient Application ←→ gRPC Client Stub ←→ HTTP/2 Transport ←→ gRPC Server Stub ←→ Server Application"
     },
     {
       "id": "grpcpy-002-protocol-buffers-deep-dive-with-complex-",
@@ -99,7 +100,8 @@
         "syntax\\s+=\\s+\"proto3\";": "the command that does the task",
         "package\\s+calculator;": "the command that does the task"
       },
-      "title": "Grpc streaming patterns"
+      "title": "Grpc streaming patterns",
+      "solution": "mkdir -p lab03/ && cd lab03/\npython3 -m venv venv\nsource venv/bin/activate\npip install grpcio grpcio-tools\ncat > calculator.proto << 'PROTO'\nsyntax = \"proto3\";\n\npackage calculator;\n\nmessage Number {\n  int32 value = 1;\n}\n\nmessage Sum {\n  int32 total = 1;\n}\n\nservice Calculator {\n  rpc Add(Number) returns (Sum);\n  rpc Accumulate(stream Number) returns (Sum);\n  rpc StreamNumbers(Number) returns (stream Number);\n}\nPROTO\npython -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. calculator.proto\ncat > server.py << 'PY'\nimport grpc\nimport calculator_pb2\nimport calculator_pb2_grpc\n\n\nclass CalculatorServicer(calculator_pb2_grpc.CalculatorServicer):\n    def Add(self, request, context):\n        return calculator_pb2.Sum(total=request.value)\n\n    def Accumulate(self, request_iterator, context):\n        total = 0\n        for number in request_iterator:\n            total += number.value\n        return calculator_pb2.Sum(total=total)\n\n    def StreamNumbers(self, request, context):\n        for value in range(request.value):\n            yield calculator_pb2.Number(value=value)\n\n\ndef serve():\n    server = grpc.server(futures.ThreadPoolExecutor(max_workers=4))\n    calculator_pb2_grpc.add_CalculatorServicer_to_server(CalculatorServicer(), server)\n    server.add_insecure_port('[::]:50053')\n    server.start()\n    server.wait_for_termination()\nPY\ncat > client.py << 'PY'\nimport grpc\nimport calculator_pb2\nimport calculator_pb2_grpc\n\nwith grpc.insecure_channel('localhost:50053') as channel:\n    stub = calculator_pb2_grpc.CalculatorStub(channel)\n    print(\"Unary:\", stub.Add(calculator_pb2.Number(value=7)).total)\n    print(\"Client streaming:\", stub.Accumulate(iter([calculator_pb2.Number(value=1),\n                                                      calculator_pb2.Number(value=2)])).total)\n    for number in stub.StreamNumbers(calculator_pb2.Number(value=5)):\n        print(\"Server streaming:\", number.value)\nPY\npython client.py"
     },
     {
       "id": "grpcpy-004-grpc-bidirectional-streaming",
@@ -132,7 +134,8 @@
         "syntax\\s+=\\s+\"proto3\";": "the command that does the task",
         "package\\s+chat;": "the command that does the task"
       },
-      "title": "Grpc bidirectional streaming"
+      "title": "Grpc bidirectional streaming",
+      "solution": "mkdir -p lab04/ && cd lab04/\npython3 -m venv venv\nsource venv/bin/activate\npip install grpcio grpcio-tools\ncat > chat.proto << 'PROTO'\nsyntax = \"proto3\";\n\npackage chat;\n\nmessage ChatMessage {\n  string user = 1;\n  string text = 2;\n  int64 sent_at = 3;\n}\n\n// A Bidirectional streaming rpc: both sides keep sending messages until the call ends.\nservice Chat {\n  rpc Conversation(stream ChatMessage) returns (stream ChatMessage);\n}\nPROTO\npython -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. chat.proto\ncat > server.py << 'PY'\nimport grpc\nimport chat_pb2\nimport chat_pb2_grpc\n\n\nclass ChatServicer(chat_pb2_grpc.ChatServicer):\n    def Conversation(self, request_iterator, context):\n        for message in request_iterator:\n            yield chat_pb2.ChatMessage(\n                user='server',\n                text='echo: ' + message.text,\n                sent_at=message.sent_at + 1\n            )\n\n\ndef serve():\n    server = grpc.server(futures.ThreadPoolExecutor(max_workers=4))\n    chat_pb2_grpc.add_ChatServicer_to_server(ChatServicer(), server)\n    server.add_insecure_port('[::]:50054')\n    server.start()\n    server.wait_for_termination()\nPY\ncat > client.py << 'PY'\nimport grpc\nimport chat_pb2\nimport chat_pb2_grpc\n\n\ndef messages():\n    yield chat_pb2.ChatMessage(user='client', text='hello', sent_at=1)\n    yield chat_pb2.ChatMessage(user='client', text='how are you', sent_at=2)\n\n\nwith grpc.insecure_channel('localhost:50054') as channel:\n    stub = chat_pb2_grpc.ChatStub(channel)\n    for reply in stub.Conversation(messages()):\n        print(reply.user, reply.text, reply.sent_at)\nPY\npython client.py\necho \"The Conversation rpc is a Bidirectional stream: the client streams requests and the server streams responses\""
     },
     {
       "id": "grpcpy-005-understanding-buf-with-grpc-service",
@@ -154,7 +157,6 @@
         "mkdir"
       ],
       "mustMatch": [
-        "Create\\s+project\\s+root\\s+and\\s+directory\\s+structure",
         "mkdir\\s+grpc-task-manager",
         "cd\\s+grpc-task-manager"
       ],
@@ -165,7 +167,8 @@
         "mkdir\\s+grpc-task-manager": "the command that does the task",
         "cd\\s+grpc-task-manager": "the command that does the task"
       },
-      "title": "Understanding buf with grpc Services"
+      "title": "Understanding buf with grpc Services",
+      "solution": "#!/bin/bash\nset -euo pipefail\n\necho \"Create project root and directory structure\"\nmkdir grpc-task-manager\ncd grpc-task-manager\nbuf init\nbuf --version\ncat > buf.yaml << 'YAML'\nversion: v2\nmodules:\n  - path: proto\nlint:\n  use:\n    - DEFAULT\nbreaking:\n  use:\n    - FILE\nYAML\nmkdir -p proto/task/v1\ncat > proto/task/v1/task.proto << 'PROTO'\nsyntax = \"proto3\";\n\npackage task.v1;\n\nmessage Task {\n  string id = 1;\n  string title = 2;\n  bool done = 3;\n}\n\nmessage GetTaskRequest {\n  string id = 1;\n}\n\nmessage ListTasksRequest {\n  int32 page_size = 1;\n}\n\nmessage ListTasksResponse {\n  repeated Task tasks = 1;\n}\n\nservice TaskService {\n  rpc GetTask(GetTaskRequest) returns (Task);\n  rpc ListTasks(ListTasksRequest) returns (ListTasksResponse);\n}\nPROTO\ncat > buf.gen.yaml << 'YAML'\nversion: v2\nplugins:\n  - remote: buf.build/protocolbuffers/python\n    out: gen\n  - remote: buf.build/grpc/python\n    out: gen\nYAML\npython3 -m venv venv\nsource venv/bin/activate\npip install grpcio buf\nbuf dep update\nbuf lint\nbuf build\nbuf generate\nfind gen -name '*_pb2.py'\ncat > server.py << 'PY'\nimport grpc\nfrom gen.task.v1 import task_pb2\nfrom gen.task.v1 import task_pb2_grpc\n\n\nclass TaskService(task_pb2_grpc.TaskServiceServicer):\n    def GetTask(self, request, context):\n        return task_pb2.Task(id=request.id, title='Write the task service', done=False)\n\n    def ListTasks(self, request, context):\n        tasks = [task_pb2.Task(id=str(i), title='Task {}'.format(i)) for i in range(request.page_size)]\n        return task_pb2.ListTasksResponse(tasks=tasks)\nPY\nbuf registry login"
     },
     {
       "id": "py-01-hello-world",

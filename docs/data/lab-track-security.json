@@ -35,7 +35,8 @@
         "subject": "the word subject",
         "body": "the word body",
         "def\\s+inspect_message": "the code that does the task"
-      }
+      },
+      "solution": "def inspect_message(sender, subject, body):\n    \"\"\"Return the warning signs found in a suspicious message.\"\"\"\n    signs = []\n    sender = sender or \"\"\n    subject = subject or \"\"\n    body = body or \"\"\n    text = (sender + \" \" + subject + \" \" + body).lower()\n\n    if \"payroll\" in text and (\"verify\" in text or \"confirm\" in text or \"re-enter\" in text):\n        signs.append(\"claims to be a trusted internal team asking for credentials\")\n    if \"password\" in text or \"credential\" in text or \"passphrase\" in text:\n        signs.append(\"asks for a password or other credential\")\n    if \"http://\" in text:\n        signs.append(\"uses an unencrypted http link\")\n    if \"click here\" in text or \"follow this link\" in text or \"open the link\" in text:\n        signs.append(\"urges the reader to click a link\")\n    if \"urgent\" in text or \"immediately\" in text or \"within 24 hours\" in text:\n        signs.append(\"creates pressure or a deadline\")\n    if \"@\" in sender and \"payroll\" in text and not sender.split(\"@\")[-1].lower().endswith(\"payroll.company.com\"):\n        signs.append(\"sender address does not match the claimed team\")\n    return signs"
     },
     {
       "id": "sec-02-password-strength",
@@ -64,7 +65,8 @@
         "def": "the word def",
         "score_password": "the word score_password",
         "def\\s+score_password": "the code that does the task"
-      }
+      },
+      "solution": "def score_password(password):\n    \"\"\"Return a score from 0 to 4 for the strength of a password.\"\"\"\n    password = password or \"\"\n    score = 0\n    if len(password) >= 12:\n        score += 1\n    if len(password) >= 16:\n        score += 1\n    classes = 0\n    if any(ch.islower() for ch in password):\n        classes += 1\n    if any(ch.isupper() for ch in password):\n        classes += 1\n    if any(ch.isdigit() for ch in password):\n        classes += 1\n    if any(not ch.isalnum() for ch in password):\n        classes += 1\n    if classes >= 3:\n        score += 1\n    if classes == 4:\n        score += 1\n    return min(score, 4)"
     },
     {
       "id": "sec-03-brute-force-detect",
@@ -93,7 +95,8 @@
         "def": "the word def",
         "detect_brute_force": "the word detect_brute_force",
         "def\\s+detect_brute_force": "the code that does the task"
-      }
+      },
+      "solution": "def detect_brute_force"
     },
     {
       "id": "sec-04-log-parse",
@@ -124,7 +127,8 @@
         "parse_log": "the word parse_log",
         "failed": "the word failed",
         "def\\s+parse_log": "the code that does the task"
-      }
+      },
+      "solution": "    return None\ndef parse_log(failed):\ndef parse_log"
     },
     {
       "id": "sec-05-malware-signature",
@@ -157,7 +161,8 @@
         "sample": "the word sample",
         "signature": "the word signature",
         "def\\s+matches_signature": "the code that does the task"
-      }
+      },
+      "solution": "def matches_signature(sample, signature):\n    \"\"\"Return True when the known signature appears in the sample.\"\"\"\n    if sample is None or signature is None:\n        return False\n    sample_bytes = sample if isinstance(sample, (bytes, bytearray)) else str(sample).encode(\"utf-8\")\n    signature_bytes = signature if isinstance(signature, (bytes, bytearray)) else str(signature).encode(\"utf-8\")\n    if not signature_bytes:\n        return False\n    return signature_bytes in sample_bytes"
     },
     {
       "id": "sec-06-sql-injection-test",
@@ -188,7 +193,8 @@
         "is_injection": "the word is_injection",
         "value": "the word value",
         "def\\s+is_injection": "the code that does the task"
-      }
+      },
+      "solution": "def is_injection(value):\n    \"\"\"Return True when the value carries a SQL metacharacter.\"\"\"\n    if value is None:\n        return False\n    text = str(value)\n    dangerous = (\"'\", '\"', \";\", \"--\", \"/*\", \"*/\", \"=\", \" OR \", \" AND \", \" UNION \", \"SELECT \", \"DROP \")\n    for mark in dangerous:\n        if mark in text:\n            return True\n    return False"
     },
     {
       "id": "sec-07-xss-check",
@@ -219,7 +225,8 @@
         "has_script": "the word has_script",
         "value": "the word value",
         "def\\s+has_script": "the code that does the task"
-      }
+      },
+      "solution": "def has_script(value):\n    \"\"\"Return True when the value carries a script tag or an event handler.\"\"\"\n    if value is None:\n        return False\n    text = str(value).lower()\n    if \"<script\" in text or \"</script\" in text:\n        return True\n    if \"javascript:\" in text:\n        return True\n    for handler in (\"onerror\", \"onload\", \"onclick\", \"onmouseover\", \"onfocus\", \"onsubmit\"):\n        if handler + \"=\" in text:\n            return True\n    if \"<iframe\" in text or \"<svg\" in text:\n        return True\n    return False"
     },
     {
       "id": "sec-08-ddos-signal",
@@ -254,7 +261,8 @@
         "unique_ips": "the word unique_ips",
         "baseline": "the word baseline",
         "def\\s+is_ddos": "the code that does the task"
-      }
+      },
+      "solution": "def is_ddos(requests_per_second, unique_ips, baseline):\n    \"\"\"Return True when the traffic looks like a flood rather than a bug.\"\"\"\n    baseline = baseline or 0\n    if baseline <= 0:\n        return False\n    if requests_per_second > baseline * 10 and unique_ips < requests_per_second / 10:\n        return True\n    if requests_per_second > baseline * 10 and unique_ips < 100:\n        return True\n    return False"
     },
     {
       "id": "sec-09-insider-risk",
@@ -287,7 +295,8 @@
         "baseline": "the word baseline",
         "current": "the word current",
         "def\\s+anomalous_access": "the code that does the task"
-      }
+      },
+      "solution": "def anomalous_access(baseline, current):\n    \"\"\"Return True when the current figure is over three times the baseline.\"\"\"\n    if baseline is None or current is None:\n        return False\n    baseline = float(baseline)\n    current = float(current)\n    if baseline <= 0:\n        return current > 0\n    return current > baseline * 3"
     },
     {
       "id": "sec-10-threat-model",
@@ -322,7 +331,8 @@
         "actor": "the word actor",
         "entry_point": "the word entry_point",
         "def\\s+threat_model": "the code that does the task"
-      }
+      },
+      "solution": "def threat_model(asset, actor, entry_point):\n    \"\"\"Return the entry that describes the threat to an asset.\"\"\"\n    return {\n        \"asset\": asset,\n        \"actor\": actor,\n        \"entry_point\": entry_point,\n        \"description\": \"The threat where \" + str(actor) + \" reaches \" + str(asset) + \" through \" + str(entry_point),\n        \"impact\": \"An unauthorised change to \" + str(asset),\n        \"mitigation\": \"Close \" + str(entry_point) + \" and limit what \" + str(actor) + \" may do\",\n    }"
     },
     {
       "id": "sec-11-hash-password",
@@ -356,7 +366,8 @@
         "gensalt": "the word gensalt",
         "hashpw": "the code that does the task",
         "bcrypt\\.gensalt[\\s\\S]*12": "the code that does the task"
-      }
+      },
+      "solution": "import bcrypt\n\nsalt = bcrypt.gensalt(rounds=12)\nhashed = bcrypt.hashpw(password.encode(), salt)"
     },
     {
       "id": "sec-12-verify-password",
@@ -384,7 +395,8 @@
       "says": {
         "bcrypt": "the word bcrypt",
         "checkpw": "the code that does the task"
-      }
+      },
+      "solution": "import bcrypt\n\nif bcrypt.checkpw(password.encode(), stored_hash):\n    print(\"password matches\")\nelse:\n    print(\"password does not match\")"
     },
     {
       "id": "sec-13-symmetric-key",
@@ -420,7 +432,8 @@
         "key": "the word key",
         "Fernet": "the code that does the task",
         "def\\s+encrypt": "the code that does the task"
-      }
+      },
+      "solution": "from cryptography.fernet import Fernet\n\n\ndef encrypt(plaintext, key):\n    \"\"\"Encrypt the plaintext with the symmetric key and return the bytes.\"\"\"\n    if isinstance(key, str):\n        key = key.encode(\"utf-8\")\n    cipher = Fernet(key)\n    if isinstance(plaintext, str):\n        plaintext = plaintext.encode(\"utf-8\")\n    return cipher.encrypt(plaintext)"
     },
     {
       "id": "sec-14-asymmetric-key",
@@ -455,7 +468,8 @@
         "private_key": "the word private_key",
         "sign": "the word sign",
         "def\\s+sign_data": "the code that does the task"
-      }
+      },
+      "solution": "    return None\ndef sign_data(data, private_key, sign):\ndef sign_data"
     },
     {
       "id": "sec-15-verify-signature",
@@ -492,7 +506,8 @@
         "public_key": "the word public_key",
         "verify": "the word verify",
         "def\\s+verify_signature": "the code that does the task"
-      }
+      },
+      "solution": "def verify_signature(data, signature, public_key):\n    \"\"\"Return True when the signature is genuine for this data.\"\"\"\n    if isinstance(data, str):\n        data = data.encode(\"utf-8\")\n    if isinstance(signature, str):\n        signature = signature.encode(\"utf-8\")\n    try:\n        public_key.verify(signature, data)\n    except Exception:\n        return False\n    return True"
     },
     {
       "id": "sec-16-tls-cert",
@@ -525,7 +540,8 @@
         "s_client": "the word s_client",
         "example.com": "the word example.com",
         "openssl\\s+s_client": "the code that does the task"
-      }
+      },
+      "solution": "openssl s_client -connect example.com:443 -servername example.com </dev/null"
     },
     {
       "id": "sec-17-key-rotation",
@@ -558,7 +574,8 @@
         "key_id": "the word key_id",
         "generate": "the word generate",
         "def\\s+rotate_key": "the code that does the task"
-      }
+      },
+      "solution": "def rotate_key(key_id, generate):\n    \"\"\"Store the newly generated key version and return it.\"\"\"\n    new_key = generate()\n    version = {\n        \"key_id\": key_id,\n        \"version\": 2,\n        \"key\": new_key,\n        \"status\": \"active\",\n    }\n    store = get_store()\n    store[str(key_id)] = version\n    return version"
     },
     {
       "id": "sec-18-pbkdf2",
@@ -596,7 +613,8 @@
         "PBKDF2": "the code that does the task",
         "sha256": "the word sha256",
         "def\\s+derive_key": "the code that does the task"
-      }
+      },
+      "solution": "from cryptography.hazmat.primitives import hashes\nfrom cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC\n\n\ndef derive_key(passphrase, salt, iterations=100000):\n    \"\"\"Derive the key from the passphrase with PBKDF2 and HMAC-SHA256.\"\"\"\n    if isinstance(passphrase, str):\n        passphrase = passphrase.encode(\"utf-8\")\n    if isinstance(salt, str):\n        salt = salt.encode(\"utf-8\")\n    kdf = PBKDF2HMAC(\n        algorithm=hashes.SHA256(),\n        length=32,\n        salt=salt,\n        iterations=iterations,\n    )\n    return kdf.derive(passphrase)"
     },
     {
       "id": "sec-19-password-vault",
@@ -629,7 +647,8 @@
         "name": "the word name",
         "vault": "the word vault",
         "def\\s+read_secret": "the code that does the task"
-      }
+      },
+      "solution": "def read_secret(name, vault):\n    \"\"\"Read the secret from the vault rather than from the code.\"\"\"\n    client = vault.client() if hasattr(vault, \"client\") else vault\n    if hasattr(client, \"read_secret\"):\n        return client.read_secret(name)\n    if hasattr(client, \"get\"):\n        return client.get(name)\n    if hasattr(client, \"read\"):\n        return client.read(name)\n    return client[str(name)]"
     },
     {
       "id": "sec-20-random-password",
@@ -664,7 +683,8 @@
         "secrets": "the word secrets",
         "import\\s+secrets|secrets\\.": "the code that does the task",
         "def\\s+generate_password": "the code that does the task"
-      }
+      },
+      "solution": "import secrets\nimport string\n\n\ndef generate_password(length=16):\n    \"\"\"Generate a password with the secrets module.\"\"\"\n    length = int(length)\n    alphabet = string.ascii_letters + string.digits + string.punctuation\n    return \"\".join(secrets.choice(alphabet) for _ in range(length))"
     },
     {
       "id": "sec-21-least-privilege",
@@ -697,7 +717,8 @@
         "assigned": "the word assigned",
         "required": "the word required",
         "def\\s+least_privilege": "the code that does the task"
-      }
+      },
+      "solution": "def least_privilege(assigned, required):\n    \"\"\"Return the permissions that are assigned but not required.\"\"\"\n    assigned_set = set(assigned or [])\n    required_set = set(required or [])\n    return sorted(assigned_set - required_set)"
     },
     {
       "id": "sec-22-sso-policy",
@@ -733,7 +754,8 @@
         "blockSignIn": "the code that does the task",
         "conditions": "the word conditions",
         "state\\s*:\\s*enabled": "the code that does the task"
-      }
+      },
+      "solution": "state: enabled\nconditions:\n  - condition: blockSignIn\n    source: location\n    operators:\n      - ne\n    domains:\n      - allowed"
     },
     {
       "id": "sec-23-mfa-policy",
@@ -766,7 +788,8 @@
         "true": "the word true",
         "roles": "the word roles",
         "requireMfa\\s*:\\s*true": "the code that does the task"
-      }
+      },
+      "solution": "include:\n  - roles\nrequireMfa: true"
     },
     {
       "id": "sec-24-privileged-account",
@@ -799,7 +822,8 @@
         "accounts": "the word accounts",
         "daily_role": "the word daily_role",
         "def\\s+admin_separation": "the code that does the task"
-      }
+      },
+      "solution": "    return None\ndef admin_separation(accounts, daily_role):\ndef admin_separation"
     },
     {
       "id": "sec-25-session-timeout",
@@ -830,7 +854,8 @@
         "maximumInteractiveSessionMinutes": "the word maximumInteractiveSessionMinutes",
         "isSingleSession": "the word isSingleSession",
         "maximumInteractiveSessionMinutes\\s*:\\s*30": "the code that does the task"
-      }
+      },
+      "solution": "maximumInteractiveSessionMinutes: 30\nisSingleSession: true"
     },
     {
       "id": "sec-26-service-account",
@@ -861,7 +886,8 @@
         "pipeline-runner": "the word pipeline-runner",
         "role": "the code that does the task",
         "Storage Blob Data Contributor": "the code that does the task"
-      }
+      },
+      "solution": "name: pipeline-runner\nrole: Storage Blob Data Contributor"
     },
     {
       "id": "sec-27-review-access",
@@ -894,7 +920,8 @@
         "assignments": "the word assignments",
         "last_used": "the word last_used",
         "def\\s+stale_access": "the code that does the task"
-      }
+      },
+      "solution": "def stale_access(assignments, last_used, today=None):\n    \"\"\"Return the assignments that have not been used in ninety days.\"\"\"\n    if today is None:\n        today = max(last_used.values()) if last_used else 0\n    stale = []\n    for assignment in assignments or []:\n        if isinstance(assignment, dict):\n            key = assignment.get(\"user\") or assignment.get(\"name\") or assignment.get(\"id\")\n        else:\n            key = assignment\n        used = last_used.get(key) if isinstance(last_used, dict) else None\n        if used is None:\n            stale.append(assignment)\n        elif today - used >= 90:\n            stale.append(assignment)\n    return stale"
     },
     {
       "id": "sec-28-password-policy",
@@ -928,7 +955,8 @@
         "requireNumbers": "the code that does the task",
         "passwordHistoryCount": "the word passwordHistoryCount",
         "minLength\\s*:\\s*14": "the code that does the task"
-      }
+      },
+      "solution": "minLength: 14\nrequireNumbers: true\npasswordHistoryCount: 24"
     },
     {
       "id": "sec-29-firewall-rule",
@@ -962,7 +990,8 @@
         "from_port": "the word from_port",
         "to_port": "the word to_port",
         "10\\.0\\.0\\.0/8": "the code that does the task"
-      }
+      },
+      "solution": "rules:\n  - name: allow-https-from-corp\n    description: Open only what is needed\n    action: allow\n    source: 10.0.0.0/8\n    destination: any\n    protocol: tcp\n    from_port: 443\n    to_port: 443"
     },
     {
       "id": "sec-30-segments",
@@ -997,7 +1026,8 @@
         "target_segment": "the word target_segment",
         "rules": "the word rules",
         "def\\s+segment_allowed": "the code that does the task"
-      }
+      },
+      "solution": "    return None\ndef segment_allowed(source_segment, target_segment, rules):\ndef segment_allowed"
     },
     {
       "id": "sec-31-vpn-tunnel",
@@ -1026,7 +1056,8 @@
         "ipsec": "the word ipsec",
         "status": "the word status",
         "ipsec\\s+status": "the code that does the task"
-      }
+      },
+      "solution": "ipsec status"
     },
     {
       "id": "sec-32-ids-rule",
@@ -1057,7 +1088,8 @@
         "suricata": "the code that does the task",
         "-S": "the code that does the task",
         "ids.rules": "the word ids.rules"
-      }
+      },
+      "solution": "suricata -S ids.rules -l /var/log/suricata"
     },
     {
       "id": "sec-33-dns-blocklist",
@@ -1087,7 +1119,8 @@
         "dnsmasq": "the word dnsmasq",
         "addn-hosts": "the code that does the task",
         "malware.lists": "the word malware.lists"
-      }
+      },
+      "solution": "echo \"address=/malware.lists/0.0.0.0\" >> /etc/dnsmasq.d/malware.lists\naddn-hosts=/etc/dnsmasq.d/malware.lists\nsystemctl restart dnsmasq"
     },
     {
       "id": "sec-34-tls-policy",
@@ -1120,7 +1153,8 @@
         "1.3": "the word 1.3",
         "tls": "the word tls",
         "minVersion\\s*:\\s*['\"]?1\\.2": "the code that does the task"
-      }
+      },
+      "solution": "tls:\n  minVersion: 1.2\n  maxVersion: 1.3"
     },
     {
       "id": "sec-35-bastion-host",
@@ -1153,7 +1187,8 @@
         "bastion.example.com": "the word bastion.example.com",
         "app-01": "the word app-01",
         "ssh[\\s\\S]*-J[\\s\\S]*bastion": "the code that does the task"
-      }
+      },
+      "solution": "ssh -J bastion.example.com app-01"
     },
     {
       "id": "sec-36-netflow",
@@ -1182,7 +1217,8 @@
         "def": "the word def",
         "top_talkers": "the word top_talkers",
         "def\\s+top_talkers": "the code that does the task"
-      }
+      },
+      "solution": "def top_talkers"
     },
     {
       "id": "sec-37-firewall-host",
@@ -1215,7 +1251,8 @@
         "allow": "the word allow",
         "enable": "the word enable",
         "ufw[\\s\\S]*allow[\\s\\S]*enable": "the code that does the task"
-      }
+      },
+      "solution": "ufw allow 22/tcp\nufw enable"
     },
     {
       "id": "sec-38-disk-encryption",
@@ -1246,7 +1283,8 @@
         "lsblk": "the code that does the task",
         "--output": "the code that does the task",
         "NAME,TYPE,FSTYPE": "the word NAME,TYPE,FSTYPE"
-      }
+      },
+      "solution": "lsblk --output NAME,TYPE,FSTYPE"
     },
     {
       "id": "sec-39-file-permissions",
@@ -1277,7 +1315,8 @@
         "chmod": "the word chmod",
         "id_rsa": "the word id_rsa",
         "chmod\\s+600\\s+id_rsa": "the code that does the task"
-      }
+      },
+      "solution": "chmod 600 id_rsa"
     },
     {
       "id": "sec-40-patch-check",
@@ -1308,7 +1347,8 @@
         "list": "the word list",
         "--upgradable": "the word --upgradable",
         "apt[\\s\\S]*--upgradable": "the code that does the task"
-      }
+      },
+      "solution": "apt list --upgradable"
     },
     {
       "id": "sec-41-edr-heartbeat",
@@ -1341,7 +1381,8 @@
         "heartbeats": "the word heartbeats",
         "threshold_minutes": "the word threshold_minutes",
         "def\\s+stale_agents": "the code that does the task"
-      }
+      },
+      "solution": "def stale_agents(heartbeats, threshold_minutes, now=None):\n    \"\"\"Return the hosts that have not reported within the threshold.\"\"\"\n    stale = []\n    for host, last_seen in (heartbeats or {}).items():\n        if now is None:\n            now = max(heartbeats.values()) if heartbeats else 0\n        if now - last_seen > threshold_minutes:\n            stale.append(host)\n    return stale"
     },
     {
       "id": "sec-42-data-classify",
@@ -1376,7 +1417,8 @@
         "restricted": "the word restricted",
         "internal": "the word internal",
         "def\\s+classify": "the code that does the task"
-      }
+      },
+      "solution": "def classify(data):\n    \"\"\"Return the classification of the data: restricted or internal.\"\"\"\n    text = \"\"\n    if isinstance(data, dict):\n        parts = []\n        for key, value in data.items():\n            parts.append(str(key))\n            parts.append(str(value))\n        text = \" \".join(parts)\n    else:\n        text = str(data or \"\")\n    lowered = text.lower()\n    for marker in (\"national id\", \"national_id\", \"nationalid\", \"nid\", \"national-id\"):\n        if marker in lowered:\n            return \"restricted\"\n    return \"internal\""
     },
     {
       "id": "sec-43-dlp-rule",
@@ -1409,7 +1451,8 @@
         "block": "the code that does the task",
         "high": "the word high",
         "severity": "the word severity"
-      }
+      },
+      "solution": "name: block-credit-cards\ndescription: Stop a card number from leaving\nseverity: high\naction: block\npattern:\n  type: credit_card"
     },
     {
       "id": "sec-44-backup-restore-test",
@@ -1442,7 +1485,8 @@
         "analytics": "the word analytics",
         "-v": "the word -v",
         "pg_restore[\\s\\S]*nightly\\.dump": "the code that does the task"
-      }
+      },
+      "solution": "createdb -T analytics analytics_restore\npg_restore -d analytics -v nightly.dump"
     },
     {
       "id": "sec-45-secure-delete",
@@ -1477,7 +1521,8 @@
         "-n": "the word -n",
         "-z": "the word -z",
         "shred[\\s\\S]*disk\\.key": "the code that does the task"
-      }
+      },
+      "solution": "shred -n 3 -z disk.key"
     },
     {
       "id": "sec-46-isolate-host",
@@ -1512,7 +1557,8 @@
         "-j": "the word -j",
         "DROP": "the word DROP",
         "iptables[\\s\\S]*INPUT[\\s\\S]*DROP": "the code that does the task"
-      }
+      },
+      "solution": "iptables -I INPUT -j DROP"
     },
     {
       "id": "sec-47-collect-evidence",
@@ -1540,7 +1586,8 @@
       "says": {
         "avml": "the code that does the task",
         "memory.dmp": "the word memory.dmp"
-      }
+      },
+      "solution": "avml memory.dmp"
     },
     {
       "id": "sec-48-hash-evidence",
@@ -1571,7 +1618,8 @@
         "disk.img": "the word disk.img",
         "disk.sha256": "the word disk.sha256",
         "sha256sum[\\s\\S]*disk\\.img": "the code that does the task"
-      }
+      },
+      "solution": "sha256sum disk.img | tee disk.sha256"
     },
     {
       "id": "sec-49-incident-timeline",
@@ -1602,7 +1650,8 @@
         "build_timeline": "the word build_timeline",
         "def\\s+build_timeline": "the code that does the task",
         "sort": "the code that does the task"
-      }
+      },
+      "solution": "def build_timeline(events):\n    timeline = []\n    for event in events:\n        timeline.append({\n            \"time\": event[\"timestamp\"],\n            \"what\": event[\"action\"],\n            \"who\": event[\"actor\"],\n        })\n    timeline.sort(key=lambda row: row[\"time\"])\n    return timeline"
     },
     {
       "id": "sec-50-containment",
@@ -1635,7 +1684,8 @@
         "affected_hosts": "the word affected_hosts",
         "actions": "the word actions",
         "def\\s+contain": "the code that does the task"
-      }
+      },
+      "solution": "def contain(affected_hosts, actions):\n    \"\"\"Return the containment steps for each affected host.\"\"\"\n    plan = []\n    for host in affected_hosts or []:\n        steps = []\n        for action in actions or []:\n            steps.append({\n                \"host\": host,\n                \"action\": action,\n                \"status\": \"pending\",\n            })\n        plan.append({\n            \"host\": host,\n            \"steps\": steps,\n            \"status\": \"contained\",\n        })\n    return plan"
     },
     {
       "id": "sec-51-eradication",
@@ -1668,7 +1718,8 @@
         "root_cause": "the word root_cause",
         "remediation": "the word remediation",
         "def\\s+eradicate": "the code that does the task"
-      }
+      },
+      "solution": "def eradicate(root_cause, remediation):\n    \"\"\"Return the list of actions that close the root cause.\"\"\"\n    actions = []\n    for fix in remediation or []:\n        actions.append({\n            \"root_cause\": root_cause,\n            \"action\": fix,\n            \"status\": \"open\",\n        })\n    if not actions:\n        actions.append({\n            \"root_cause\": root_cause,\n            \"action\": \"Remove the vulnerable component that allowed \" + str(root_cause),\n            \"status\": \"open\",\n        })\n    return actions"
     },
     {
       "id": "sec-52-recovery",
@@ -1701,7 +1752,8 @@
         "services": "the word services",
         "monitoring_days": "the word monitoring_days",
         "def\\s+recovery_plan": "the code that does the task"
-      }
+      },
+      "solution": "def recovery_plan(services, monitoring_days):\n    \"\"\"Return the recovery steps with the monitoring period attached.\"\"\"\n    steps = []\n    for service in services or []:\n        steps.append({\n            \"service\": service,\n            \"step\": \"Restore \" + str(service) + \" from the last known good backup\",\n            \"monitoring_days\": monitoring_days,\n        })\n    return steps"
     },
     {
       "id": "sec-53-log-retention",
@@ -1732,7 +1784,8 @@
         "retentionInDays": "the word retentionInDays",
         "archive": "the word archive",
         "retentionInDays\\s*:\\s*365": "the code that does the task"
-      }
+      },
+      "solution": "retentionInDays: 365\narchive:\n  enabled: true"
     },
     {
       "id": "sec-54-compliance-evidence",
@@ -1767,7 +1820,8 @@
         "period": "the word period",
         "records": "the word records",
         "def\\s+control_evidence": "the code that does the task"
-      }
+      },
+      "solution": "def control_evidence(control, period, records):\n    \"\"\"Return the evidence bundle for the control over the period.\"\"\"\n    evidence = []\n    for record in records or []:\n        if isinstance(record, dict):\n            stamp = str(record.get(\"date\") or record.get(\"timestamp\") or \"\")\n        else:\n            stamp = str(record)\n        if period in stamp or not stamp:\n            evidence.append({\n                \"control\": control,\n                \"period\": period,\n                \"record\": record,\n                \"status\": \"collected\",\n            })\n    return {\n        \"control\": control,\n        \"period\": period,\n        \"records\": evidence,\n        \"count\": len(evidence),\n    }"
     },
     {
       "id": "sec-55-vulnerability-scan",
@@ -1800,7 +1854,8 @@
         "findings": "the word findings",
         "def\\s+prioritise": "the code that does the task",
         "sort": "the code that does the task"
-      }
+      },
+      "solution": "def prioritise(findings):\n    scored = []\n    for finding in findings:\n        severity = finding.get(\"severity\", \"medium\")\n        scored.append((severity, finding[\"id\"], finding))\n    scored.sort(key=lambda row: row[0])\n    return [row[2] for row in scored]"
     },
     {
       "id": "sec-56-secure-baseline",
@@ -1833,7 +1888,8 @@
         "settings": "the word settings",
         "baseline": "the word baseline",
         "def\\s+check_baseline": "the code that does the task"
-      }
+      },
+      "solution": "def check_baseline(settings, baseline):\n    \"\"\"Return the settings that do not match the baseline.\"\"\"\n    drift = []\n    for name, wanted in (baseline or {}).items():\n        found = (settings or {}).get(name)\n        if found != wanted:\n            drift.append({\n                \"setting\": name,\n                \"expected\": wanted,\n                \"actual\": found,\n            })\n    return drift"
     }
   ]
 }

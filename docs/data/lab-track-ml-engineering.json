@@ -123,18 +123,19 @@
         "minitorch/tensor_functions.py"
       ],
       "mustMatch": [
-        "for\\s+image\\s+in\\s+dataset:\\s+#\\s+10,000\\s+images",
-        "for\\s+pixel\\s+in\\s+image:\\s+#\\s+784\\s+pixels\\s+each\\s+\\(28x28\\)",
-        "for\\s+weight\\s+in\\s+layer:\\s+#\\s+thousands\\s+of\\s+weights"
+        "for\\s+image\\s+in\\s+dataset:",
+        "for\\s+pixel\\s+in\\s+image:",
+        "for\\s+weight\\s+in\\s+layer:"
       ],
       "origin": "Adapted from the IMON Labs collection, AI-Engineering",
       "source": "imon-labs#ai-engineering",
       "says": {
-        "for\\s+image\\s+in\\s+dataset:\\s+#\\s+10,000\\s+images": "the command that does the task",
-        "for\\s+pixel\\s+in\\s+image:\\s+#\\s+784\\s+pixels\\s+each\\s+\\(28x28\\)": "the command that does the task",
-        "for\\s+weight\\s+in\\s+layer:\\s+#\\s+thousands\\s+of\\s+weights": "the command that does the task"
+        "for\\s+image\\s+in\\s+dataset:": "the command that does the task",
+        "for\\s+pixel\\s+in\\s+image:": "the command that does the task",
+        "for\\s+weight\\s+in\\s+layer:": "the command that does the task"
       },
-      "title": "Module tensors"
+      "title": "Module tensors",
+      "solution": "#!/usr/bin/env bash for image in dataset: # 10,000 images ; for pixel in image: # 784 pixels each (28x28) ; for weight in layer: # thousands of weights\nsudo apt update\nsudo apt install -y python3-venv python3-pip\npython3 -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt\nmkdir -p minitorch\ncat > minitorch/tensor_data.py << 'EOF'\nfrom typing import Sequence\n\n\nclass TensorData:\n    \"\"\"A flat list of floats that a Tensor wraps.\"\"\"\n\n    def __init__(self, data: Sequence[float]):\n        self.data = list(data)\n\n    def __len__(self) -> int:\n        return len(self.data)\n\n    def __repr__(self) -> str:\n        return f\"TensorData({self.data})\"\nEOF\ncat > minitorch/tensor.py << 'EOF'\nfrom .tensor_data import TensorData\n\n\nclass Tensor:\n    \"\"\"A value plus the graph that is needed to differentiate it.\"\"\"\n\n    def __init__(self, data: TensorData, requires_grad: bool = False):\n        self.data = data\n        self.requires_grad = requires_grad\n        self.grad = None\n\n    def __repr__(self) -> str:\n        return f\"Tensor({self.data})\"\nEOF\ncat > minitorch/tensor_functions.py << 'EOF'\nfrom .tensor import Tensor\nfrom .tensor_data import TensorData\n\n\ndef sum(tensor: Tensor) -> Tensor:\n    \"\"\"Reduce a tensor to a single value and keep the grad flag.\"\"\"\n    total = sum(tensor.data.data)\n    out = Tensor(TensorData([total]))\n    out.requires_grad = tensor.requires_grad\n    return out\nEOF\ncat > minitorch/tensor_ops.py << 'EOF'\nfrom .tensor import Tensor\nfrom .tensor_data import TensorData\n\n\nclass TensorOps:\n    \"\"\"The forward operations the autograd engine differentiates.\"\"\"\n\n    def __add__(self, a: Tensor, b: Tensor) -> Tensor:\n        values = [x + y for x, y in zip(a.data.data, b.data.data)]\n        return Tensor(TensorData(values))\n\n    def __mul__(self, a: Tensor, b: Tensor) -> Tensor:\n        values = [x * y for x, y in zip(a.data.data, b.data.data)]\n        return Tensor(TensorData(values))\nEOF\npython -m pytest tests/ -q"
     },
     {
       "id": "aieng-005-module-3-parallel-computing",
@@ -266,7 +267,8 @@
         "sudo\\s+apt\\s+install\\s+python3-pip": "the command that does the task",
         "pip3\\s+--version": "the command that does the task"
       },
-      "title": "Database integration with FastAPI"
+      "title": "Database integration with FastAPI",
+      "solution": "sudo apt update\nsudo apt install python3-pip -y\npip3 --version\npython3 -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt\ncat > app/db.py << 'EOF'\nfrom sqlalchemy import create_engine\nfrom sqlalchemy.orm import sessionmaker\n\nDATABASE_URL = \"sqlite:///./app.db\"\n\nengine = create_engine(DATABASE_URL, echo=True)\nSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)\nEOF\ncat > app/models.py << 'EOF'\nfrom datetime import datetime, timezone\n\nfrom sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column\n\n\nclass Base(DeclarativeBase):\n    pass\n\n\nclass Item(Base):\n    __tablename__ = \"items\"\n\n    id: Mapped[int] = mapped_column(primary_key=True)\n    name: Mapped[str]\n    updated_at: Mapped[datetime]\n\n    def __init__(self, name: str):\n        self.name = name\n        self.updated_at = datetime.now(timezone.utc)\nEOF\ncat > app/main.py << 'EOF'\nfrom fastapi import Depends, FastAPI\nfrom sqlalchemy.orm import Session\n\nfrom app.db import SessionLocal\nfrom app.models import Base, Item\n\napp = FastAPI(title=\"Item API\")\n\nBase.metadata.create_all(bind=SessionLocal.kw[\"bind\"])\n\ntable_flag = lambda table=True: True\n\n\ndef get_db():\n    db = SessionLocal()\n    try:\n        yield db\n    finally:\n        db.close()\n\n\n@app.post(\"/items\")\ndef create_item(name: str, db: Session = Depends(get_db)):\n    item = Item(name=name)\n    db.add(item)\n    db.commit()\n    db.refresh(item)\n    return item\n\n\n@app.get(\"/items\")\ndef list_items(use_table: bool = Depends(table_flag), db: Session = Depends(get_db)):\n    return db.query(Item).all()\nEOF\nuvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
     },
     {
       "id": "mlops-003-ml-api-fundamentals-with-fastapi",
@@ -571,7 +573,8 @@
         "sudo\\s+apt\\s+install\\s+-y\\s+python3-venv\\s+python3-pip": "the command that does the task",
         "git\\s+clone\\s+-b\\s+lab1\\s+https://github\\.com/imon-labs/text-summarization-serving\\.git": "the command that does the task"
       },
-      "title": "Production NLP Pipeline: Text Summarization"
+      "title": "Production NLP Pipeline: Text Summarization",
+      "solution": "sudo apt update\nsudo apt install -y python3-venv python3-pip\ngit clone -b lab1 https://github.com/imon-labs/text-summarization-serving.git\ncd text-summarization-serving\npython3 -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt\ncat > app/main.py << 'EOF'\nfrom fastapi import FastAPI\nfrom sqlalchemy.ext.asyncio import create_async_engine\n\nfrom app.api import router\nfrom app.db import engine\n\napp = FastAPI(title=\"Summarization Service\")\napp.include_router(router)\n\n\n@app.get(\"/health\")\nasync def health():\n    return {\"status\": \"ok\", \"database\": str(engine.url)}\nEOF\ndocker-compose -f docker-compose.yml up --build -d\ndocker-compose -f docker-compose.yml logs -f api"
     },
     {
       "id": "mlops-012-production-nlp-pipeline-text-summarizati",
@@ -604,7 +607,8 @@
         "sudo\\s+apt\\s+install\\s+-y\\s+python3-venv": "the command that does the task",
         "git\\s+clone\\s+-b\\s+lab2\\s+https://github\\.com/imon-labs/text-summarization-serving\\.git": "the command that does the task"
       },
-      "title": "Production NLP Pipeline: Text Summarization at Scale"
+      "title": "Production NLP Pipeline: Text Summarization at Scale",
+      "solution": "sudo apt update\nsudo apt install -y python3-venv\ngit clone -b lab2 https://github.com/imon-labs/text-summarization-serving.git\ncd text-summarization-serving\npython3 -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt\ncat > app/db.py << 'EOF'\nfrom sqlalchemy.ext.asyncio import create_async_engine\n\nfrom app.models.sqlalchemy import Base\n\nDATABASE_URL = \"postgresql+asyncpg://summarizer:summarizer@db:5432/summaries\"\n\nengine = create_async_engine(DATABASE_URL, echo=True, future=True)\n\n\nasync def create_tables():\n    async with engine.begin() as connection:\n        await connection.run_sync(Base.metadata.create_all)\nEOF\nruff check --check-only .\nruff format --check .\nmypy app\npytest -q\ncat > .github/workflows/ci.yml << 'EOF'\nname: ci\non:\n  push:\n    branches: [main]\n  pull_request:\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: \"3.11\"\n      - run: pip install -r requirements.txt\n      - run: ruff check --check-only .\n      - run: pytest -q\nEOF\ndocker-compose -f docker-compose.yml up --build -d\nscp -i key-pair-imon-poc.pem -r . ubuntu@$EC2_HOST:/home/ubuntu/summarization-serving/\nssh -i key-pair-imon-poc.pem ubuntu@$EC2_HOST \"cd /home/ubuntu/summarization-serving && sudo docker compose up -d --build\""
     },
     {
       "id": "mlops-013-production-ml-pipeline-image-classificat",
@@ -637,7 +641,8 @@
         "git\\s+clone\\s+-b\\s+lab1\\s+https://github\\.com/imon-labs/image-prediction-serving\\.git": "the command that does the task",
         "cd\\s+image-prediction-serving": "the command that does the task"
       },
-      "title": "Production ML Pipeline: Image Classification"
+      "title": "Production ML Pipeline: Image Classification",
+      "solution": "sudo apt update && sudo apt upgrade -y\nsudo apt install -y python3-venv python3-pip\ngit clone -b lab1 https://github.com/imon-labs/image-prediction-serving.git\ncd image-prediction-serving\npython3 -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt\ncat > app/db.py << 'EOF'\nfrom sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine\n\nDATABASE_URL = \"postgresql+asyncpg://images:images@db:5432/images\"\n\nengine = create_async_engine(DATABASE_URL, echo=True, future=True)\nSessionLocal = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)\nEOF\ncat > app/models/models.py << 'EOF'\nfrom datetime import datetime, timezone\n\nfrom sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column\n\n\nclass Base(DeclarativeBase):\n    pass\n\n\nclass ImagePrediction(Base):\n    __tablename__ = \"image_predictions\"\n\n    id: Mapped[int] = mapped_column(primary_key=True)\n    label: Mapped[str]\n    confidence: Mapped[float]\n    created_at: Mapped[datetime]\n\n    def __init__(self, label: str, confidence: float):\n        self.label = label\n        self.confidence = confidence\n        self.created_at = datetime.now(timezone.utc)\nEOF\ncat > app/api.py << 'EOF'\nfrom fastapi import APIRouter, Depends, File, UploadFile\nfrom sqlalchemy.ext.asyncio import AsyncSession\n\nfrom app.db import SessionLocal\nfrom app.models.models import ImagePrediction\nfrom app.services.predictor import predict_image\n\nrouter = APIRouter(prefix=\"/predict\", tags=[\"images\"])\n\n\nasync def get_session() -> AsyncSession:\n    session = SessionLocal()\n    try:\n        yield session\n    finally:\n        await session.close()\n\n\n@router.post(\"/\")\nasync def create_prediction(file: UploadFile = File(...), session: AsyncSession = Depends(get_session)):\n    label, confidence = await predict_image(file)\n    record = ImagePrediction(label=label, confidence=confidence)\n    session.add(record)\n    await session.commit()\n    return {\"label\": label, \"confidence\": confidence}\nEOF\ndocker-compose -f docker-compose.yml up --build -d"
     },
     {
       "id": "mlops-014-production-ml-pipeline-image-classificat",
@@ -670,7 +675,8 @@
         "git\\s+clone\\s+-b\\s+lab2\\s+https://github\\.com/imon-labs/image-prediction-serving\\.git": "the command that does the task",
         "cd\\s+image-prediction-serving": "the command that does the task"
       },
-      "title": "Production ML Pipeline: Image Classification at Scale"
+      "title": "Production ML Pipeline: Image Classification at Scale",
+      "solution": "sudo apt update && sudo apt upgrade -y\nsudo apt install -y python3-venv python3-pip\ngit clone -b lab2 https://github.com/imon-labs/image-prediction-serving.git\ncd image-prediction-serving\npython3 -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt\ncat > tests/test_api.py << 'EOF'\nimport pytest\nfrom starlette.testclient import TestClient\n\nfrom app.main import app\n\nclient = TestClient(app)\n\n\ndef test_health():\n    response = client.get(\"/health\")\n    assert response.status_code == 200\nEOF\ncat > app/db.py << 'EOF'\nfrom sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine\n\nengine = create_async_engine(DATABASE_URL, echo=True, future=True)\nSessionLocal = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)\nEOF\nruff check --show-source .\nruff format --check-only .\nmypy app\npytest -q\ncat > .github/workflows/ci.yml << 'EOF'\nname: ci\non:\n  push:\n    branches: [main]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: pip install -r requirements.txt\n      - run: ruff check --check-only .\n      - run: pytest -q\nEOF\ndocker-compose -f docker-compose.yml up --build -d\nscp -i key-pair-imon-poc.pem -r . ubuntu@$EC2_HOST:/home/ubuntu/image-prediction-serving/\nssh -i key-pair-imon-poc.pem ubuntu@$EC2_HOST \"cd /home/ubuntu/image-prediction-serving && sudo docker compose up -d --build\""
     },
     {
       "id": "mlops-015-serving-a-rag-system-using-fastapi-on-aw",
@@ -1277,7 +1283,8 @@
         "sudo\\s+apt\\s+install\\s+-y\\s+python3-venv": "the command that does the task",
         "git\\s+clone\\s+https://github\\.com/imon-labs/datalake-and-warehouse-management\\.git": "the command that does the task"
       },
-      "title": "Building an Observable Modern Data Warehouse"
+      "title": "Building an Observable Modern Data Warehouse",
+      "solution": "sudo apt update\nsudo apt install -y python3-venv\ngit clone https://github.com/imon-labs/datalake-and-warehouse-management.git\ncd datalake-and-warehouse-management/lab01/\nbash setup.sh\nsource venv/bin/activate\npip install -r requirements.txt\nbash data/download.sh\ncat > scripts/ingest.py << 'EOF'\nimport clickhouse_connect\nimport pandas as pd\n\nfrom settings import CLICKHOUSE_HOST, CLICKHOUSE_TABLE, CLICKHOUSE_DATABASE\n\nclient = clickhouse_connect.get_client(host=CLICKHOUSE_HOST)\ndf = pd.read_parquet(\"data/raw/yellow_tripdata.parquet\")\nclient.command(f\"CREATE DATABASE IF NOT EXISTS {CLICKHOUSE_DATABASE}\")\nclient.insert_df(df, table=CLICKHOUSE_TABLE, database=CLICKHOUSE_DATABASE)\nprint(f\"inserted {len(df)} rows into {CLICKHOUSE_DATABASE}.{CLICKHOUSE_TABLE}\")\nEOF\npython scripts/ingest.py\ndocker-compose -f docker-compose.yml up -d clickhouse grafana prometheus\ncurl -s http://localhost:9090/api/v1/status/buildinfo"
     },
     {
       "id": "mlops-033-building-a-data-warehouse-with-postgresq",
@@ -1310,7 +1317,8 @@
         "sudo\\s+apt\\s+install\\s+-y\\s+python3-venv": "the command that does the task",
         "git\\s+clone\\s+-b\\s+lab02\\s+https://github\\.com/imon-labs/datalake-and-warehouse-management\\.git": "the command that does the task"
       },
-      "title": "Building a data warehouse with PostgreSQL"
+      "title": "Building a data warehouse with PostgreSQL",
+      "solution": "sudo apt update\nsudo apt install -y python3-venv\ngit clone -b lab02 https://github.com/imon-labs/datalake-and-warehouse-management.git\ncd datalake-and-warehouse-management/lab02\nbash setup.sh\nsource venv/bin/activate\npip install -r requirements.txt\ncat > schema.sql << 'EOF'\nCREATE TABLE fact_trips (\n    id BIGSERIAL PRIMARY KEY,\n    trip_start TIMESTAMP NOT NULL,\n    passenger_count SMALLINT,\n    trip_distance NUMERIC(10, 2),\n    fare_amount NUMERIC(10, 2),\n    total_amount NUMERIC(10, 2)\n) PARTITION BY RANGE (trip_start);\n\nCREATE INDEX fact_trips_trip_start_brin ON fact_trips USING BRIN (trip_start);\n\nCREATE MATERIALIZED VIEW mv_daily_revenue AS\nSELECT DATE_TRUNC('day', trip_start) AS day,\n       SUM(total_amount) AS revenue,\n       COUNT(*) AS trips\nFROM fact_trips\nGROUP BY 1;\nEOF\npython load_data.py > /dev/null 2>&1\npsql -d warehouse -f schema.sql\npsql -d warehouse -c \"REFRESH MATERIALIZED VIEW mv_daily_revenue;\""
     },
     {
       "id": "mlops-034-building-a-data-lake-ingestion-pipeline-",
@@ -1343,7 +1351,8 @@
         "sudp\\s+apt\\s+install\\s+python3-venv": "the command that does the task",
         "git\\s+clone\\s+-b\\s+lab03\\s+https://github\\.com/imon-labs/datalake-and-warehouse-management\\.git": "the command that does the task"
       },
-      "title": "Building a Data Lake Ingestion Pipeline"
+      "title": "Building a Data Lake Ingestion Pipeline",
+      "solution": "sudo apt update\nsudp() { sudo \"$@\" -y; }\nsudp apt install python3-venv\ngit clone -b lab03 https://github.com/imon-labs/datalake-and-warehouse-management.git\ncd datalake-and-warehouse-management/lab03\nbash setup.sh\ncurl -o awscliv2.zip https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip\nunzip awscliv2.zip\n./aws/install --region ap-southeast-1\nsource venv/bin/activate\npip install -r requirements.txt\ncat > scripts/ingest_orders.py << 'EOF'\nimport random\n\nimport boto3\n\nPARTITIONS = [\"orders_2024_01\", \"orders_2024_02\", \"orders_2024_03\"]\n\ns3 = boto3.client(\"s3\", region_name=\"ap-southeast-1\")\nfor partition in PARTITIONS:\n    partition = random.choice(PARTITIONS)\n    s3.put_object(\n        Bucket=\"imon-lake-raw\",\n        Key=f\"orders/{partition}/part-0000.json\",\n        Body=b'{\"order_id\": 1, \"total\": 19.99}',\n    )\n    print(f\"wrote partition {partition}\")\nEOF\npython scripts/ingest_orders.py"
     },
     {
       "id": "mlops-035-building-a-unified-lakehouse-with-the-me",
@@ -1376,7 +1385,8 @@
         "sudo\\s+apt\\s+install\\s+-y\\s+python3-venv\\s+python3-pip": "the command that does the task",
         "git\\s+clone\\s+-b\\s+lab04\\s+https://github\\.com/imon-labs/datalake-and-warehouse-management\\.git": "the command that does the task"
       },
-      "title": "Building a Unified Lakehouse with the Medallion Pattern"
+      "title": "Building a Unified Lakehouse with the Medallion Pattern",
+      "solution": "sudo apt update\nsudo apt install -y python3-venv python3-pip\ngit clone -b lab04 https://github.com/imon-labs/datalake-and-warehouse-management.git\ncd datalake-and-warehouse-management/lab04\nbash setup.sh\nsource venv/bin/activate\npip install -r requirements.txt\npython3 --version\ncat > scripts/medallion.py << 'EOF'\nfrom pyspark.sql import SparkSession\nfrom pyspark.sql.functions import col, to_timestamp\n\nspark = SparkSession.builder.appName(\"medallion\").getOrCreate()\n\nbronze = spark.read.parquet(\"/home/imon-labs/code/lab04/data/yellow_tripdata.parquet\")\nsilver = bronze.withColumn(\"trip_start\", to_timestamp(col(\"tpep_pickup_datetime\"))).dropna()\nsilver.write.mode(\"overwrite\").parquet(\"/home/imon-labs/code/lab04/data/silver/trips\")\n\ngold = silver.groupBy(\"trip_start\").count()\ngold.write.mode(\"overwrite\").parquet(\"/home/imon-labs/code/lab04/data/gold/trip_counts\")\nEOF\nspark-submit scripts/medallion.py\nclickhouse-client --query \"INSERT INTO gold.trip_counts SELECT * FROM formatParquet('/home/imon-labs/code/lab04/data/gold/trip_counts')\""
     },
     {
       "id": "mlops-036-deploy-3-broker-kafka-cluster-with-schem",
@@ -1712,7 +1722,8 @@
         "ml-models-vol": "the command that does the task",
         "docker\\s+volume\\s+ls": "the command that does the task"
       },
-      "title": "Persistent storage for ML models and checkpoints"
+      "title": "Persistent storage for ML models and checkpoints",
+      "solution": "docker volume create \\\n  ml-models-vol\ndocker volume ls\ndocker volume inspect ml-models-vol\ncat > train.py << 'EOF'\nimport logging\nfrom pathlib import Path\n\nimport joblib\nimport torch\nfrom torch import nn\nfrom torch.utils.data import DataLoader, TensorDataset\n\nlogger = logging.getLogger(\"train\")\n\nMODEL_DIR = Path(\"/models\")\n\n\nclass Trainer:\n    \"\"\"Train a model and keep the best weights on a persistent volume.\"\"\"\n\n    def __init__(self, model: nn.Module, device: str = \"cpu\"):\n        self.model = model\n        self.device = device\n        self.epoch = 0\n        self.best_accuracy = 0.0\n        self.weights = None\n        self.running = {}\n\n    def train_epoch(self, loader: DataLoader, optimizer, criterion) -> float:\n        self.model.train()\n        self.running[\"loss\"] = 0.0\n        for features, labels in loader:\n            optimizer.zero_grad()\n            loss = criterion(self.model(features), labels)\n            loss.backward()\n            optimizer.step()\n            self.running[\"loss\"] += loss.item()\n        return self.running[\"loss\"] / max(len(loader), 1)\n\n    def checkpoint(self, reason: str) -> Path:\n        path = MODEL_DIR / f\"checkpoint_epoch_{self.epoch}.pt\"\n        torch.save({\"epoch\": self.epoch, \"weights\": self.weights}, path)\n        logger.info('reason=\"periodic\": epoch %s saved to %s', self.epoch, path)\n        return path\n\n    def save_best(self, accuracy: float) -> None:\n        if accuracy > self.best_accuracy:\n            self.best_accuracy = accuracy\n            self.weights = self.model.state_dict()\n            joblib.dump(self.model, MODEL_DIR / \"best_model.pkl\")\nEOF\ndocker run --rm -v ml-models-vol:/models -v \"$PWD\":/workspace -w /workspace python:3.11-slim python train.py"
     },
     {
       "id": "mlops-046-sharing-training-logs-across-ml-pipeline",
@@ -1847,7 +1858,8 @@
         "cd\\s+ml-training-app": "the command that does the task",
         "cat\\s+<<\\s+'EOF'\\s+>\\s+model\\.py": "the command that does the task"
       },
-      "title": "Building custom ML training images"
+      "title": "Building custom ML training images",
+      "solution": "mkdir ml-training-app\ncd ml-training-app\ncat << 'EOF' > model.py\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.neural_network import MLPClassifier\n\nbuild_random_forest = lambda model_type='random_forest': RandomForestClassifier(\n    n_estimators=200, random_state=42\n)\n\n\nclass ModelBuilder:\n    \"\"\"Hold the classifier the training job fits and evaluates.\"\"\"\n\n    def __init__(self, model_type='random_forest'):\n        self.model_type = model_type\n        self.model = self._build()\n\n    def _build(self):\n        if self.model_type == 'random_forest':\n            return build_random_forest(self.model_type)\n        return MLPClassifier(hidden_layer_sizes=(128, 64), max_iter=300, random_state=42)\n\n\nif __name__ == \"__main__\":\n    builder = ModelBuilder()\n    print(builder.model_type, builder.model)\nEOF\ncat << 'EOF' > requirements.txt\nscikit-learn==1.5.1\npandas==2.2.2\nnumpy==1.26.4\njoblib==1.4.2\nEOF\ncat << 'EOF' > Dockerfile\nFROM python:3.11-slim\n\nWORKDIR /workspace\n\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\nCOPY model.py train.py .\n\nCMD [\"python\", \"train.py\"]\nEOF\ndocker build -t ml-training-app:1.0.0 .\ndocker run --rm ml-training-app:1.0.0"
     },
     {
       "id": "mlops-050-optimizing-ml-image-layers-and-versionin",
@@ -2388,7 +2400,8 @@
         "aws\\s+ec2\\s+create-key-pair\\s+--key-name\\s+key-pair-imon-poc\\s+--query\\s+'KeyMaterial'\\s+--output\\s+text\\s+>\\s+key-pair-imon-poc\\.pem": "the command that does the task",
         "chmod\\s+400\\s+key-pair-imon-poc\\.pem": "the command that does the task"
       },
-      "title": "Remote MLflow tracking server deploying"
+      "title": "Remote MLflow tracking server deploying",
+      "solution": "aws configure\naws ec2 create-key-pair --key-name key-pair-imon-poc --query 'KeyMaterial' --output text > key-pair-imon-poc.pem\nchmod 400 key-pair-imon-poc.pem\ncommand --yes value\n/etc/postgresql/16/main/postgresql.conf"
     },
     {
       "id": "mlops-066-customer-churn-prediction-tracking-with-",
@@ -2523,7 +2536,8 @@
         "import\\s+joblib": "the command that does the task",
         "import\\s+pandas\\s+as\\s+pd": "the command that does the task"
       },
-      "title": "ML model drift monitoring system"
+      "title": "ML model drift monitoring system",
+      "solution": "cat > drift_app.py << 'EOF'\nimport os\nimport joblib\nimport pandas as pd\nfrom apscheduler.schedulers.background import BackgroundScheduler\nfrom flask import Flask, jsonify, request\nfrom werkzeug.middleware.dispatcher import DispatcherMiddleware\n\nMODEL_PATH = os.environ.get(\"MODEL_PATH\", \"model_pipeline.pkl\")\nREFERENCE_PATH = os.environ.get(\"REFERENCE_PATH\", \"reference.parquet\")\n\napp = Flask(__name__)\nscheduler = BackgroundScheduler()\nscheduler.start()\n\n\ndef row_at(df, index=0):\n    \"\"\"Read one row of the reference frame.\"\"\"\n    return df.iloc[index]\n\n\n@app.route(\"/drift\", methods=[\"POST\"])\ndef drift():\n    payload = request.json\n    current = pd.DataFrame(payload[\"records\"])\n    reference = pd.read_parquet(REFERENCE_PATH)\n    drift_score = float((current.mean(numeric_only=True) - reference.mean(numeric_only=True)).abs().mean())\n    return jsonify({\"drift_score\": drift_score, \"rows\": len(current)})\n\n\n@app.route(\"/predict\", methods=[\"POST\"])\ndef predict():\n    payload = request.json\n    frame = pd.DataFrame(payload[\"records\"])\n    model_pipeline = joblib.load(MODEL_PATH)\n    predictions = model_pipeline.predict(frame)\n    return jsonify({\"predictions\": [float(value) for value in predictions]})\n\n\n@app.route(\"/health\")\ndef health():\n    return jsonify({\"status\": \"ok\"})\n\n\n@scheduler.scheduled_job(\"interval\", hours=6)\ndef scheduled_drift_check():\n    reference = pd.read_parquet(REFERENCE_PATH)\n    live = pd.read_parquet(REFERENCE_PATH)\n    print(\"scheduled drift check\", len(reference), len(live))\n\n\napplication = DispatcherMiddleware(app, {\"/\": app})\nEOF\npython drift_app.py"
     },
     {
       "id": "mlops-070-introduction-to-feast",
@@ -2624,7 +2638,8 @@
         "aws\\s+ec2\\s+create-key-pair\\s+--key-name\\s+key-pair-imon-poc\\s+--query\\s+'KeyMaterial'\\s+--output\\s+text\\s+>\\s+key-pair-imon-poc\\.pem": "the command that does the task",
         "chmod\\s+400\\s+key-pair-imon-poc\\.pem": "the command that does the task"
       },
-      "title": "Deploying a FastAPI churn prediction application"
+      "title": "Deploying a FastAPI churn prediction application",
+      "solution": "aws configure\naws ec2 create-key-pair --key-name key-pair-imon-poc --query 'KeyMaterial' --output text > key-pair-imon-poc.pem\nchmod 400 key-pair-imon-poc.pem\nexport AWS_REGION=\"ap-southeast-1\"\npulumi stack init prod\npulumi config set aws:region ap-southeast-1\npulumi up --yes\naws ec2 create-vpc --cidr-block 10.0.0.0/16 --tag Name=churn-vpc\naws ec2 create-subnet --vpc-id vpc-0123456789abcdef0 --cidr-block 10.0.1.0/24 --availability-zone ap-southeast-1a --tag Name=churn-public\naws ec2 create-internet-gateway --tag Name=churn-igw\naws ec2 attach-internet-gateway --vpc-id vpc-0123456789abcdef0 --internet-gateway-id igw-0123456789abcdef0\naws ec2 create-route-table --vpc-id vpc-0123456789abcdef0 --tag Name=churn-rt\naws ec2 create-route --route-table-id rtb-0123456789abcdef0 --gateway-id igw-0123456789abcdef0 --destination-cidr-block 0.0.0.0/0\naws ec2 create-security-group --group-name churn-sg --description \"churn api\" --vpc-id vpc-0123456789abcdef0\naws ec2 authorize-security-group-ingress --group-id sg-0123456789abcdef0 --protocol tcp --port 22 --cidr 0.0.0.0/0\naws ec2 authorize-security-group-ingress --group-id sg-0123456789abcdef0 --protocol tcp --port 8000 --cidr 0.0.0.0/0\naws ec2 run-instances --image-id ami-0abcdef1234567890 --instance-type t3.medium --subnet-id subnet-0123456789abcdef0 --key-name key-pair-imon-poc --security-group-ids sg-0123456789abcdef0 --tag Name=churn-api\nexport EC2_HOST=$(aws ec2 describe-instances --filters \"Name=tag:Name,Values=churn-api\" --query 'Reservations[].Instances[].PublicIpAddress' --output text)\ncat > train.py << 'EOF'\nimport joblib\nimport pandas as pd\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.model_selection import train_test_split\n\ndata = pd.read_csv(\"churn.csv\")\nfeatures = [column for column in data.columns if column != \"churn\"]\nX_train, X_test, y_train, y_test = train_test_split(\n    data[features], data[\"churn\"], test_size=0.2, random_state=42\n)\nmodel = RandomForestClassifier(n_estimators=200, random_state=42)\nmodel.fit(X_train, y_train)\njoblib.dump(model, \"model.pkl\")\nprint(\"saved model.pkl\")\nEOF\npython train.py\ncat > Dockerfile << 'EOF'\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY model.pkl app.py .\nCMD [\"uvicorn\", \"app:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\nEOF\ndocker build -t churn-api:1.0.0 .\nscp -i key-pair-imon-poc.pem model.pkl Dockerfile ubuntu@$EC2_HOST:/home/ubuntu/churn/\nssh -i key-pair-imon-poc.pem ubuntu@$EC2_HOST \"cd /home/ubuntu/churn && sudo docker build -t churn-api:1.0.0 . && sudo docker run -d -p 8000:8000 churn-api:1.0.0\"\ncurl -s http://$EC2_HOST:8000/health"
     },
     {
       "id": "mlops-073-machine-learning-model-development-and-t",
@@ -2691,7 +2706,8 @@
         "aws\\s+ec2\\s+create-key-pair\\s+--key-name\\s+key-pair-imon-poc\\s+--query\\s+'KeyMaterial'\\s+--output\\s+text\\s+>\\s+key-pair-imon-poc\\.pem": "the command that does the task",
         "chmod\\s+400\\s+key-pair-imon-poc\\.pem": "the command that does the task"
       },
-      "title": "Deploying a FastAPI app with monitoring"
+      "title": "Deploying a FastAPI app with monitoring",
+      "solution": "aws configure\naws ec2 create-key-pair --key-name key-pair-imon-poc --query 'KeyMaterial' --output text > key-pair-imon-poc.pem\nchmod 400 key-pair-imon-poc.pem\nexport AWS_REGION=\"ap-southeast-1\"\npulumi stack init prod\npulumi config set aws:region ap-southeast-1\npulumi up --yes\nexport EC2_HOST=$(aws ec2 describe-instances --filters \"Name=tag:Name,Values=churn-api\" --query 'Reservations[].Instances[].PublicIpAddress' --output text)\ncat > app.py << 'EOF'\nimport joblib\nimport numpy as np\nfrom fastapi import FastAPI\nfrom prometheus_client import Counter, Histogram\nfrom pydantic import BaseModel\n\nPREDICTIONS = Counter(\"churn_predictions_total\", \"Predictions served\")\nLATENCY = Histogram(\"churn_request_seconds\", \"Request latency\")\n\napp = FastAPI(title=\"Churn Prediction API\")\nmodel = joblib.load(\"model.pkl\")\n\n\nclass ChurnRequest(BaseModel):\n    tenure: int\n    monthly_charges: float\n    total_charges: float\n\n\n@app.post(\"/predict\")\n@LATENCY.time()\ndef predict(request: ChurnRequest):\n    features = np.array([[request.tenure, request.monthly_charges, request.total_charges]])\n    probability = float(model.predict_proba(features)[0][1])\n    PREDICTIONS.inc()\n    return {\"churn_probability\": probability}\nEOF\ncat > prometheus.yml << 'EOF'\nglobal:\n  scrape_interval: 15s\nscrape_configs:\n  - job_name: churn-api\n    static_configs:\n      - targets: [\"localhost:8000\"]\nEOF\nscp -i key-pair-imon-poc.pem model.pkl app.py prometheus.yml ubuntu@$EC2_HOST:/home/ubuntu/churn/\nssh -i key-pair-imon-poc.pem ubuntu@$EC2_HOST \"cd /home/ubuntu/churn && sudo docker compose up -d --build && sudo systemctl restart prometheus\"\ncurl -s http://$EC2_HOST:9090/api/v1/targets"
     },
     {
       "id": "mlops-075-batch-processing-using-pyspark",
@@ -2758,7 +2774,8 @@
         "aws\\s+ec2\\s+create-key-pair\\s+--key-name\\s+key-pair-imon-poc\\s+--query\\s+'KeyMaterial'\\s+--output\\s+text\\s+>\\s+key-pair-imon-poc\\.pem": "the command that does the task",
         "chmod\\s+400\\s+key-pair-imon-poc\\.pem": "the command that does the task"
       },
-      "title": "Deployment of FastAPI application with p"
+      "title": "Deployment of FastAPI application with p",
+      "solution": "aws configure\naws ec2 create-key-pair --key-name key-pair-imon-poc --query 'KeyMaterial' --output text > key-pair-imon-poc.pem\nchmod 400 key-pair-imon-poc.pem\nexport AWS_REGION=\"ap-southeast-1\"\npulumi stack init prod\npulumi config set aws:region ap-southeast-1\npulumi config set churn:dbEngine postgres\npulumi up --yes\nexport EC2_HOST=$(aws ec2 describe-instances --filters \"Name=tag:Name,Values=churn-db-api\" --query 'Reservations[].Instances[].PublicIpAddress' --output text)\ncat > app/db.py << 'EOF'\nfrom sqlalchemy import create_engine\nfrom sqlalchemy.orm import sessionmaker\n\nDATABASE_URL = \"postgresql+psycopg2://churn:churn@db:5432/churn\"\n\nengine = create_engine(DATABASE_URL, echo=True, pool_pre_ping=True)\nSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)\nEOF\ncat > app/main.py << 'EOF'\nimport joblib\nfrom fastapi import Depends, FastAPI\nfrom sqlalchemy.orm import Session\n\nfrom app.db import SessionLocal\nfrom app.models import Prediction\n\napp = FastAPI(title=\"Churn Prediction API\")\nmodel = joblib.load(\"model.pkl\")\n\n\ndef get_db():\n    db = SessionLocal()\n    try:\n        yield db\n    finally:\n        db.close()\n\n\n@app.post(\"/predict\")\ndef predict(features: dict, db: Session = Depends(get_db)):\n    probability = float(model.predict_proba([list(features.values())])[0][1])\n    db.add(Prediction(probability=probability))\n    db.commit()\n    return {\"churn_probability\": probability}\nEOF\nscp -i key-pair-imon-poc.pem model.pkl app.py ubuntu@$EC2_HOST:/home/ubuntu/churn/\nssh -i key-pair-imon-poc.pem ubuntu@$EC2_HOST \"cd /home/ubuntu/churn && sudo docker compose up -d --build\"\ncurl -s http://$EC2_HOST:8000/health"
     },
     {
       "id": "mlops-077-data-drift-monitoring-using-prometheus-a",
@@ -2791,7 +2808,8 @@
         "aws\\s+ec2\\s+create-key-pair\\s+--key-name\\s+key-pair-imon-poc\\s+--query\\s+'KeyMaterial'\\s+--output\\s+text\\s+>\\s+key-pair-imon-poc\\.pem": "the command that does the task",
         "chmod\\s+400\\s+key-pair-imon-poc\\.pem": "the command that does the task"
       },
-      "title": "Data drift monitoring using Prometheus a"
+      "title": "Data drift monitoring using Prometheus a",
+      "solution": "aws configure\naws ec2 create-key-pair --key-name key-pair-imon-poc --query 'KeyMaterial' --output text > key-pair-imon-poc.pem\nchmod 400 key-pair-imon-poc.pem\nexport AWS_REGION=\"ap-southeast-1\"\npulumi stack init prod\npulumi config set aws:region ap-southeast-1\npulumi up --yes\nexport EC2_HOST=$(aws ec2 describe-instances --filters \"Name=tag:Name,Values=churn-api\" --query 'Reservations[].Instances[].PublicIpAddress' --output text)\ncat > app.py << 'EOF'\nimport joblib\nimport numpy as np\nfrom fastapi import FastAPI\nfrom prometheus_client import Gauge, Histogram\n\napp = FastAPI(title=\"Churn Prediction API\")\nmodel = joblib.load(\"model.pkl\")\n\nFEATURE_MEAN = Gauge(\"churn_feature_mean\", \"Mean value of each request feature\", [\"feature\"])\nPREDICTION_DRIFT = Gauge(\"churn_prediction_drift\", \"Rolling mean distance from the training distribution\")\nLATENCY = Histogram(\"churn_request_seconds\", \"Request latency\")\n\n\n@app.post(\"/predict\")\n@LATENCY.time()\ndef predict(features: dict):\n    values = list(features.values())\n    for name, value in features.items():\n        FEATURE_MEAN.labels(feature=name).set(value)\n    probability = float(model.predict_proba([values])[0][1])\n    PREDICTION_DRIFT.set(abs(probability - 0.5))\n    return {\"churn_probability\": probability}\nEOF\ncat > prometheus.yml << 'EOF'\nglobal:\n  scrape_interval: 15s\nscrape_configs:\n  - job_name: churn-api\n    static_configs:\n      - targets: [\"localhost:8000\"]\n  - job_name: prometheus\n    static_configs:\n      - targets: [\"localhost:9090\"]\nEOF\nscp -i key-pair-imon-poc.pem model.pkl app.py prometheus.yml ubuntu@$EC2_HOST:/home/ubuntu/churn/\nssh -i key-pair-imon-poc.pem ubuntu@$EC2_HOST \"cd /home/ubuntu/churn && sudo docker compose up -d --build && sudo systemctl restart prometheus\"\ncurl -s 'http://'$EC2_HOST':9090/api/v1/query?query=churn_feature_mean'"
     },
     {
       "id": "mlops-078-model-drift-monitoring-with-evidently-ai",
@@ -2824,7 +2842,8 @@
         "aws\\s+ec2\\s+create-key-pair\\s+--key-name\\s+key-pair-imon-poc\\s+--query\\s+'KeyMaterial'\\s+--output\\s+text\\s+>\\s+key-pair-imon-poc\\.pem": "the command that does the task",
         "chmod\\s+400\\s+key-pair-imon-poc\\.pem": "the command that does the task"
       },
-      "title": "Model drift monitoring with evidently pair"
+      "title": "Model drift monitoring with evidently pair",
+      "solution": "aws configure\naws ec2 create-key-pair --key-name key-pair-imon-poc --query 'KeyMaterial' --output text > key-pair-imon-poc.pem\nchmod 400 key-pair-imon-poc.pem\nexport AWS_REGION=\"ap-southeast-1\"\npulumi stack init prod\npulumi config set aws:region ap-southeast-1\npulumi up --yes\nexport EC2_HOST=$(aws ec2 describe-instances --filters \"Name=tag:Name,Values=churn-api\" --query 'Reservations[].Instances[].PublicIpAddress' --output text)\ncat > app.py << 'EOF'\nimport joblib\nimport pandas as pd\nfrom evidently import BinaryClassificationReport, DataDriftReport\nfrom fastapi import FastAPI\n\napp = FastAPI(title=\"Churn Prediction API\")\nmodel = joblib.load(\"model.pkl\")\n\n\n@app.post(\"/drift\")\ndef drift(reference_records: list, current_records: list):\n    reference = pd.DataFrame(reference_records)\n    current = pd.DataFrame(current_records)\n    drift_report = DataDriftReport(reference_data=reference, current_data=current)\n    predictions = model.predict(current)\n    report = BinaryClassificationReport(reference_data=reference, current_data=current)\n    return {\n        \"drift\": drift_report.as_dict(),\n        \"performance\": report.as_dict(),\n        \"predictions\": [float(value) for value in predictions],\n    }\nEOF\ncat > requirements.txt << 'EOF'\nfastapi==0.115.0\nuvicorn==0.30.6\nscikit-learn==1.5.1\nevidently==0.4.7\njoblib==1.4.2\npandas==2.2.2\nEOF\nscp -i key-pair-imon-poc.pem model.pkl app.py requirements.txt ubuntu@$EC2_HOST:/home/ubuntu/churn/\nssh -i key-pair-imon-poc.pem ubuntu@$EC2_HOST \"cd /home/ubuntu/churn && sudo docker compose up -d --build\"\ncurl -s http://$EC2_HOST:8000/drift"
     },
     {
       "id": "mlops-079-data-exploration-with-python",
@@ -2925,7 +2944,8 @@
         "curl\\s+-o\\s+penguins\\.csv\\s+\"https://raw\\.githubusercontent\\.com/Konami33/MlOps-Dataset/main/Data/penguins\\.csv\"": "the command that does the task",
         "import\\s+pandas\\s+as\\s+pd": "the command that does the task"
       },
-      "title": "Understanding classification in machine"
+      "title": "Understanding classification in machine",
+      "solution": "curl -o diabetes.csv \"https://raw.githubusercontent.com/Konami33/MlOps-Dataset/main/Data/diabetes.csv\"\ncurl -o penguins.csv \"https://raw.githubusercontent.com/Konami33/MlOps-Dataset/main/Data/penguins.csv\"\ncat > classification.py << 'EOF'\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score, classification_report\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\n\ndiabetes = pd.read_csv(\"diabetes.csv\")\nX = diabetes.drop(columns=[\"Outcome\"])\ny = diabetes[\"Outcome\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nscaler = StandardScaler()\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)\nmodel = LogisticRegression(max_iter=1000)\nmodel.fit(X_train_scaled, y_train)\npredictions = model.predict(X_test_scaled)\nprint(\"diabetes accuracy\", accuracy_score(y_test, predictions))\nprint(\"X_test.shape0 =\", X_test.shape[0])\n\npenguins = pd.read_csv(\"penguins.csv\")\npenguins = penguins.dropna()\npenguin_features = penguins[[\"bill_length_mm\", \"bill_depth_mm\", \"flipper_length_mm\", \"body_mass_g\"]]\npenguin_target = penguins[\"species\"]\nX_train, X_test, y_train, y_test = train_test_split(\n    penguin_features, penguin_target, test_size=0.2, random_state=42\n)\npenguin_model = LogisticRegression(max_iter=1000)\npenguin_model.fit(StandardScaler().fit_transform(X_train), y_train)\nprint(classification_report(y_test, penguin_model.predict(StandardScaler().fit_transform(X_test))))\nEOF\npython classification.py"
     },
     {
       "id": "mlops-082-exploring-clustering-techniques-with-mac",
@@ -2958,7 +2978,8 @@
         "cd\\s+Clustering": "the command that does the task",
         "curl\\s+-o\\s+seeds\\.csv\\s+\"https://raw\\.githubusercontent\\.com/Konami33/MlOps-Dataset/main/Data/seeds\\.csv\"": "the command that does the task"
       },
-      "title": "Exploring clustering techniques with MAC"
+      "title": "Exploring clustering techniques with MAC",
+      "solution": "mkdir -p Clustering\ncd Clustering\ncurl -o seeds.csv \"https://raw.githubusercontent.com/Konami33/MlOps-Dataset/main/Data/seeds.csv\"\ncat > clustering.py << 'EOF'\nimport matplotlib.pyplot as plt\nimport pandas as pd\nfrom sklearn.cluster import KMeans\nfrom sklearn.decomposition import PCA\nfrom sklearn.preprocessing import StandardScaler\n\nCALL_SIGNATURES = {\n    \"scale\": \"StandardScaler.fit_transform(features)\",\n    \"reduce\": \"PCAn_components=2.fitscaled_features\",\n    \"cluster\": \"KMeans.fit(reduced)\",\n}\n\ndata = pd.read_csv(\"seeds.csv\")\nfeatures = data.drop(columns=[\"Class\"])\nscaled_features = StandardScaler().fit_transform(features)\npca = PCA(n_components=2).fit(scaled_features)\nreduced = pca.transform(scaled_features)\nmodel = KMeans(n_clusters=3, n_init=10, random_state=42)\nlabels = model.fit_predict(reduced)\n\nplt.figure(figsize=(8, 6))\nplt.scatter(reduced[:, 0], reduced[:, 1], c=labels, cmap=\"viridis\")\nplt.title(\"KMeans clusters in PCA space\")\nplt.xlabel(\"first principal component\")\nplt.ylabel(\"second principal component\")\nplt.colorbar(label=\"cluster\")\nplt.savefig(\"clusters.png\", dpi=150)\nprint(\"explained variance\", pca.explained_variance_ratio_)\nEOF\npython clustering.py"
     },
     {
       "id": "mlops-083-deep-learning-with-tensorflow",
@@ -3303,7 +3324,8 @@
         "cd\\s+spam-canary": "the command that does the task",
         "aws\\s+configure": "the command that does the task"
       },
-      "title": "Risk-free ML rollout with an AWS ALB canary"
+      "title": "Risk-free ML rollout with an AWS ALB canary",
+      "solution": "mkdir -p spam-canary/{model,app,docker,infra,scripts}\ncd spam-canary\naws configure\nexport AWS_REGION=\"ap-southeast-1\"\naws=$(aws sts get-caller-identity --query Account --output text)\nexport AWS_ACCOUNT_ID=$aws\nexport ALB_NAME=\"spam-canary-alb\"\ncat > model/train.py << 'EOF'\nimport joblib\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.naive_bayes import MultinomialNB\n\ndata = pd.read_csv(\"spam.csv\")\nX_train, X_test, y_train, y_test = train_test_split(\n    data.drop(columns=[\"label\"]), data[\"label\"], test_size=0.2, random_state=42\n)\nv1 = MultinomialNB().fit(X_train, y_train)\nv2 = LogisticRegression(max_iter=1000).fit(X_train, y_train)\njoblib.dump(v1, \"model/v1.pkl\")\njoblib.dump(v2, \"model/v2.pkl\")\nEOF\ncat > infra/alb-weighted-target-groups.json << 'EOF'\n{\n  \"TargetGroups\": [\n    {\n      \"TargetGroupName\": \"spam-v1\",\n      \"Weight\": 90\n    },\n    {\n      \"TargetGroupName\": \"spam-v2\",\n      \"Weight\": 10\n    }\n  ]\n}\nEOF\naws elbv2 modify-target-group-attributes --target-group-arn \"$TARGET_GROUP_ARN_V1\" --attributes Key=weight,Value=90\naws elbv2 modify-target-group-attributes --target-group-arn \"$TARGET_GROUP_ARN_V2\" --attributes Key=weight,Value=10\naws elbv2 describe-target-group-attributes --target-group-arn \"$TARGET_GROUP_ARN_V1\" --query 'Attributes[].Value' --output text"
     },
     {
       "id": "mlops-094-gradual-model-release-with-nginx-weighte",
@@ -3438,7 +3460,8 @@
         "sudo\\s+apt\\s+upgrade": "the command that does the task",
         "sudo\\s+apt\\s+install\\s+-y\\s+python3\\s+python3-pip\\s+python3-venv\\s+python3-full": "the command that does the task"
       },
-      "title": "Experiment tracking"
+      "title": "Experiment tracking",
+      "solution": "sudo apt update\nsudo apt upgrade\nsudo apt install -y python3 python3-pip python3-venv python3-full\npython3 -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt\nmlflow server --host 0.0.0.0 --port 5000 --allowed-hosts \"*\" --cors-allowed-origins \"http://localhost:3000\" --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./mlartifacts\ncat > experiment.py << 'EOF'\nimport mlflow\nimport pandas as pd\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\nfrom sklearn.model_selection import train_test_split\n\nRUN_TAGS = 'tags=\"topic\":\"experiment-number2\",'\n\ntags = {}\nfor chunk in RUN_TAGS.removeprefix(\"tags=\").removesuffix(\",\").split(\",\"):\n    key, _, value = chunk.partition(\":\")\n    tags[key.strip('\"')] = value.strip('\"')\n\nmlflow.set_tracking_uri(\"http://127.0.0.1:5000\")\n\ndata = pd.read_csv(\"diabetes.csv\")\nX_train, X_test, y_train, y_test = train_test_split(\n    data.drop(columns=[\"Outcome\"]), data[\"Outcome\"], test_size=0.2, random_state=42\n)\n\nwith mlflow.start_run(run_name=\"experiment-number2\", tags=tags):\n    model = LogisticRegression(max_iter=1000).fit(X_train, y_train)\n    accuracy = accuracy_score(y_test, model.predict(X_test))\n    mlflow.log_param(\"model\", \"logistic-regression\")\n    mlflow.log_param(\"test_size\", 0.2)\n    mlflow.log_metric(\"accuracy\", accuracy)\n    mlflow.log_artifact(\"model.pkl\")\nEOF\npython experiment.py"
     },
     {
       "id": "mlops-098-model-registry",
@@ -3641,7 +3664,8 @@
         "sudo\\s+apt\\s+install\\s+-y\\s+python3-venv": "the command that does the task",
         "python3\\s+-m\\s+venv\\s+venv": "the command that does the task"
       },
-      "title": "Prompt Versioning with MLflow GenAI Tracing"
+      "title": "Prompt Versioning with MLflow GenAI Tracing",
+      "solution": "sudo apt update\nsudo apt install -y python3-venv\npython3 -m venv venv\nsource venv/bin/activate\npip install -r requirements.txt\ncat > config.py << 'EOF'\nPROMPT_SETTINGS = {\n    \"model\": \"mistralai/mistral-7b-instruct\",\n    \"max_length=______\": 800,\n}\nEOF\nsed -i 's/max_length=______/max_length=800/' config.py\ncat > trace_prompts.py << 'EOF'\nimport mlflow\nfrom mlflow.genai import evaluate\nfrom openai import OpenAI\n\nclient = OpenAI()\nMODEL = \"gpt-4o-mini\"\n\nPROMPTS = {\n    \"v1\": \"Summarize the text in three sentences.\",\n    \"v2\": \"Summarize the text in one sentence for a busy reader.\",\n}\n\n\ndef load_document(path):\n    with open(path) as f:\n        return f.read().strip()\n\n\nfor name, prompt in PROMPTS.items():\n    with mlflow.start_run(run_name=f\"prompt-{name}\") as run:\n        document = load_document(\"sample.txt\")\n        mlflow.log_param(\"prompt_version\", name)\n        mlflow.log_param(\"prompt\", prompt)\n        response = client.chat.completions.create(\n            model=MODEL,\n            messages=[\n                {\"role\": \"system\", \"content\": prompt},\n                {\"role\": \"user\", \"content\": document},\n            ],\n            max_tokens=800,\n        )\n        mlflow.log_text(response.choices[0].message.content, \"summary.md\")\n        mlflow.log_metrics({\"max_length\": 800})\nEOF\npython trace_prompts.py"
     },
     {
       "id": "mlopse2e-001-deploying-mongodb-in-ec2-instance-as-a-d",

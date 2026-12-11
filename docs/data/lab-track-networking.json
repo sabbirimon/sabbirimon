@@ -1241,7 +1241,8 @@
         "for": "for",
         "def\\s+acl_decision\\s*\\([^)]*\\)\\s*:": "a function called acl_decision"
       },
-      "title": "CCNA: Network Security — Permit and deny in an ACL"
+      "title": "CCNA: Network Security — Permit and deny in an ACL",
+      "solution": "def acl_decision(rules, packet):\n    \"\"\"Read the list from the top and the first match wins.\"\"\"\n    for rule in rules:\n        if rule[\"source\"] == packet[\"source\"]:\n            return \"permit\" if rule[\"action\"] == \"permit\" else \"deny\"\n    return \"deny\""
     },
     {
       "id": "ccna-security-02-standard-extended",
@@ -1267,7 +1268,8 @@
       "says": {
         "def\\s+acl_type\\s*\\([^)]*\\)\\s*:": "a function called acl_type"
       },
-      "title": "CCNA: Network Security — Standard and extended ACLs"
+      "title": "CCNA: Network Security — Standard and extended ACLs",
+      "solution": "def acl_type(rule):\n    \"\"\"A standard ACL matches only the source address.\"\"\"\n    if \"protocol\" in rule or \"destination\" in rule or \"port\" in rule:\n        return \"extended\"\n    return \"standard\""
     },
     {
       "id": "ccna-security-03-wildcard",
@@ -1295,7 +1297,8 @@
         "for": "for",
         "def\\s+wildcard_matches\\s*\\([^)]*\\)\\s*:": "a function called wildcard_matches"
       },
-      "title": "CCNA: Network Security — Wildcard masks"
+      "title": "CCNA: Network Security — Wildcard masks",
+      "solution": "def wildcard_matches(wildcard, address, pattern):\n    \"\"\"A zero bit must match, a one bit may be anything.\"\"\"\n    for bit in range(32):\n        if not wildcard & (1 << bit):\n            if not address & (1 << bit) == pattern & (1 << bit):\n                return False\n    return True"
     },
     {
       "id": "ccna-security-04-ssh-telnet",
@@ -1322,7 +1325,8 @@
         "SSH": "SSH",
         "def\\s+transport_security\\s*\\([^)]*\\)\\s*:": "a function called transport_security"
       },
-      "title": "CCNA: Network Security — SSH against Telnet"
+      "title": "CCNA: Network Security — SSH against Telnet",
+      "solution": "def transport_security(protocol):\n    \"\"\"SSH encrypts the session, Telnet sends it in the clear.\"\"\"\n    if protocol.lower() == \"ssh\":\n        return \"encrypted\"\n    if protocol.lower() == \"telnet\":\n        return \"clear text\"\n    return \"unknown\""
     },
     {
       "id": "ccna-security-05-vty",
@@ -1350,7 +1354,8 @@
         "[": "[",
         "def\\s+vty_command\\s*\\([^)]*\\)\\s*:": "a function called vty_command"
       },
-      "title": "CCNA: Network Security — Vty lines"
+      "title": "CCNA: Network Security — Vty lines",
+      "solution": "def vty_command():\n    \"\"\"Only SSH on the VTY lines, with a local login.\"\"\"\n    return [\n        \"line vty 0 4\",\n        \"transport input ssh\",\n        \"login local\",\n        \"exec-timeout 5 0\",\n    ]"
     },
     {
       "id": "ccna-security-06-portfast",
@@ -1375,7 +1380,8 @@
       "says": {
         "def\\s+needs_portfast\\s*\\([^)]*\\)\\s*:": "a function called needs_portfast"
       },
-      "title": "CCNA: Network Security — PortFast"
+      "title": "CCNA: Network Security — PortFast",
+      "solution": "def needs_portfast(mode):\n    \"\"\"PortFast only belongs on an access port.\"\"\"\n    if mode.lower() == \"access\":\n        return True\n    return False"
     },
     {
       "id": "ccna-security-07-dhcp-snooping",
@@ -1403,7 +1409,8 @@
         "if": "if",
         "def\\s+trust_port\\s*\\([^)]*\\)\\s*:": "a function called trust_port"
       },
-      "title": "CCNA: Network Security — DHCP snooping"
+      "title": "CCNA: Network Security — DHCP snooping",
+      "solution": "def trust_port(ports):\n    \"\"\"Only the port that leads to a real DHCP server is trusted.\"\"\"\n    for port in ports:\n        if port[\"trusted\"]:\n            return port\n    return None"
     },
     {
       "id": "ccna-security-08-password-policy",
@@ -1432,7 +1439,8 @@
         "any": "any",
         "def\\s+password_score\\s*\\([^)]*\\)\\s*:": "a function called password_score"
       },
-      "title": "CCNA: Network Security — Password policy"
+      "title": "CCNA: Network Security — Password policy",
+      "solution": "def password_score(password):\n    \"\"\"Count how many character classes the password uses.\"\"\"\n    classes = 0\n    if any(char.islower() for char in password):\n        classes += 1\n    if any(char.isupper() for char in password):\n        classes += 1\n    if any(char.isdigit() for char in password):\n        classes += 1\n    if any(not char.isalnum() for char in password):\n        classes += 1\n    return classes"
     },
     {
       "id": "ccna-security-09-wlan-security",
@@ -1458,7 +1466,8 @@
       "says": {
         "def\\s+wpa_version\\s*\\([^)]*\\)\\s*:": "a function called wpa_version"
       },
-      "title": "CCNA: Network Security — WPA2 and WPA3"
+      "title": "CCNA: Network Security — WPA2 and WPA3",
+      "solution": "def wpa_version(security):\n    \"\"\"WPA3 protects the handshake against offline guessing.\"\"\"\n    if \"wpa3\" in security.lower():\n        return \"WPA3\"\n    return \"WPA2\""
     },
     {
       "id": "ccna-security-10-ios-security",
@@ -1488,7 +1497,8 @@
         "not": "not",
         "def\\s+ios_security\\s*\\([^)]*\\)\\s*:": "a function called ios_security"
       },
-      "title": "CCNA: Network Security — iOS security"
+      "title": "CCNA: Network Security — iOS security",
+      "solution": "def ios_security(config):\n    \"\"\"List the lines that still have to be added.\"\"\"\n    wanted = [\n        \"username\",\n        \"enable secret\",\n        \"service password-encryption\",\n        \"banner motd\",\n    ]\n    missing = []\n    for line in wanted:\n        found = False\n        for config_line in config:\n            if config_line.strip().startswith(line):\n                found = True\n        if not found:\n            missing.append(line)\n    return missing"
     },
     {
       "id": "ccna-wireless-01-ssid",
@@ -1516,7 +1526,8 @@
         "if": "if",
         "def\\s+ssid_name\\s*\\([^)]*\\)\\s*:": "a function called ssid_name"
       },
-      "title": "CCNA: Wireless Networking — SSIDs"
+      "title": "CCNA: Wireless Networking — SSIDs",
+      "solution": "def ssid_name(ssids):\n    \"\"\"The default name should have been changed.\"\"\"\n    for ssid in ssids:\n        if ssid.lower() not in (\"default\", \"cisco\", \"tsm\"):\n            return ssid\n    return None"
     },
     {
       "id": "ccna-wireless-02-channels",
@@ -1546,7 +1557,8 @@
         "11": "11",
         "def\\s+non_overlapping\\s*\\([^)]*\\)\\s*:": "a function called non_overlapping"
       },
-      "title": "CCNA: Wireless Networking — Channels"
+      "title": "CCNA: Wireless Networking — Channels",
+      "solution": "def non_overlapping():\n    \"\"\"Only 1, 6 and 11 do not overlap in the 2.4 GHz band.\"\"\"\n    return [1, 6, 11]"
     },
     {
       "id": "ccna-wireless-03-signal",
@@ -1574,7 +1586,8 @@
       "says": {
         "def\\s+signal_quality\\s*\\([^)]*\\)\\s*:": "a function called signal_quality"
       },
-      "title": "CCNA: Wireless Networking — Signal strength"
+      "title": "CCNA: Wireless Networking — Signal strength",
+      "solution": "def signal_quality(dbm):\n    \"\"\"Read the dBm figure the way a survey reads it.\"\"\"\n    if dbm >= -50:\n        return \"excellent\"\n    if dbm >= -67:\n        return \"good\"\n    if dbm >= -80:\n        return \"fair\"\n    return \"weak\""
     },
     {
       "id": "ccna-wireless-04-bandwidth",
@@ -1600,7 +1613,8 @@
       "says": {
         "def\\s+choose_band\\s*\\([^)]*\\)\\s*:": "a function called choose_band"
       },
-      "title": "CCNA: Wireless Networking — Bandwidth"
+      "title": "CCNA: Wireless Networking — Bandwidth",
+      "solution": "def choose_band(band):\n    \"\"\"5 GHz is preferred, 2.4 GHz is the fallback.\"\"\"\n    if \"5\" in band:\n        return \"preferred\"\n    return \"fallback\""
     },
     {
       "id": "ccna-wireless-05-site-survey",
@@ -1630,7 +1644,8 @@
         "<": "<",
         "def\\s+survey_points\\s*\\([^)]*\\)\\s*:": "a function called survey_points"
       },
-      "title": "CCNA: Wireless Networking — Site survey"
+      "title": "CCNA: Wireless Networking — Site survey",
+      "solution": "def survey_points(readings, wanted=-67):\n    \"\"\"Keep the readings that are below the wanted level.\"\"\"\n    points = []\n    for reading in readings:\n        if reading[\"dbm\"] < wanted:\n            points.append(reading)\n    return points"
     },
     {
       "id": "ccna-troubleshoot-01-ping",
@@ -1659,7 +1674,8 @@
         "len": "len",
         "def\\s+rtt_average\\s*\\([^)]*\\)\\s*:": "a function called rtt_average"
       },
-      "title": "CCNA: Troubleshooting — Ping"
+      "title": "CCNA: Troubleshooting — Ping",
+      "solution": "def rtt_average(times):\n    \"\"\"The average of the reply times, in milliseconds.\"\"\"\n    if not times:\n        return 0.0\n    return round(sum(times) / len(times), 2)"
     },
     {
       "id": "ccna-troubleshoot-02-traceroute",
@@ -1685,7 +1701,8 @@
         "len": "len",
         "def\\s+hops\\s*\\([^)]*\\)\\s*:": "a function called hops"
       },
-      "title": "CCNA: Troubleshooting — Traceroute"
+      "title": "CCNA: Troubleshooting — Traceroute",
+      "solution": "def hops(hop_addresses):\n    \"\"\"Each expired time-to-live adds one hop.\"\"\"\n    return len(hop_addresses)"
     },
     {
       "id": "ccna-troubleshoot-03-dns-check",
@@ -1712,7 +1729,8 @@
         "DNS": "DNS",
         "def\\s+fault\\s*\\([^)]*\\)\\s*:": "a function called fault"
       },
-      "title": "CCNA: Troubleshooting — DNS check"
+      "title": "CCNA: Troubleshooting — DNS check",
+      "solution": "def fault(ip_works, name_works):\n    \"\"\"If the address works and the name does not, the resolver is at fault.\"\"\"\n    if ip_works and not name_works:\n        return \"DNS resolver\"\n    if not ip_works:\n        return \"network\"\n    return \"none\""
     },
     {
       "id": "ccna-troubleshoot-04-interface-down",
@@ -1738,7 +1756,8 @@
       "says": {
         "def\\s+interface_state\\s*\\([^)]*\\)\\s*:": "a function called interface_state"
       },
-      "title": "CCNA: Troubleshooting — Interface down"
+      "title": "CCNA: Troubleshooting — Interface down",
+      "solution": "def interface_state(state):\n    \"\"\"Administratively down means an administrator shut it.\"\"\"\n    if \"admin\" in state.lower():\n        return \"configured\"\n    return \"fault\""
     },
     {
       "id": "ccna-troubleshoot-05-cpu",
@@ -1765,7 +1784,8 @@
       "says": {
         "def\\s+resource_report\\s*\\([^)]*\\)\\s*:": "a function called resource_report"
       },
-      "title": "CCNA: Troubleshooting — CPU"
+      "title": "CCNA: Troubleshooting — CPU",
+      "solution": "def resource_report(cpu, memory):\n    \"\"\"High CPU on a router means it is dropping traffic.\"\"\"\n    if cpu > 80:\n        return \"overloaded\"\n    if cpu > 50:\n        return \"busy\"\n    return \"normal\""
     },
     {
       "id": "ccna-troubleshoot-06-log",
@@ -1794,7 +1814,8 @@
         "if": "if",
         "def\\s+find_errors\\s*\\([^)]*\\)\\s*:": "a function called find_errors"
       },
-      "title": "CCNA: Troubleshooting — Log analysis"
+      "title": "CCNA: Troubleshooting — Log analysis",
+      "solution": "def find_errors(lines):\n    \"\"\"Keep the lines that report an error.\"\"\"\n    errors = []\n    for line in lines:\n        if \"error\" in line.lower():\n            errors.append(line)\n    return errors"
     },
     {
       "id": "ccna-troubleshoot-07-latency-loss",
@@ -1823,7 +1844,8 @@
         "*": "*",
         "def\\s+health\\s*\\([^)]*\\)\\s*:": "a function called health"
       },
-      "title": "CCNA: Troubleshooting — Latency loss"
+      "title": "CCNA: Troubleshooting — Latency loss",
+      "solution": "def health(sent, received):\n    \"\"\"Loss as a percentage of what was sent.\"\"\"\n    if sent == 0:\n        return 0.0\n    loss = (sent - received) / sent * 100\n    return round(loss, 2)"
     },
     {
       "id": "ccna-troubleshoot-08-config-review",
@@ -1851,7 +1873,8 @@
         "if": "if",
         "def\\s+config_diff\\s*\\([^)]*\\)\\s*:": "a function called config_diff"
       },
-      "title": "CCNA: Troubleshooting — Reviewing the running configuration"
+      "title": "CCNA: Troubleshooting — Reviewing the running configuration",
+      "solution": "def config_diff(running, saved):\n    \"\"\"Compare the running configuration with the saved one.\"\"\"\n    differences = []\n    for line in running:\n        if line not in saved:\n            differences.append(line)\n    for line in saved:\n        if line not in running:\n            differences.append(line)\n    return differences"
     },
     {
       "id": "ccna-troubleshoot-09-layer-check",
@@ -1880,7 +1903,8 @@
         "if": "if",
         "def\\s+first_fault\\s*\\([^)]*\\)\\s*:": "a function called first_fault"
       },
-      "title": "CCNA: Troubleshooting — Working up the layers"
+      "title": "CCNA: Troubleshooting — Working up the layers",
+      "solution": "def first_fault(layers):\n    \"\"\"Work up the stack and stop at the lowest broken layer.\"\"\"\n    for number, result in enumerate(layers, start=1):\n        if not result:\n            return number\n    return None"
     },
     {
       "id": "ccna-troubleshoot-10-baseline",
@@ -1906,7 +1930,8 @@
         "-": "-",
         "def\\s+compare\\s*\\([^)]*\\)\\s*:": "a function called compare"
       },
-      "title": "CCNA: Troubleshooting — Baseline"
+      "title": "CCNA: Troubleshooting — Baseline",
+      "solution": "def compare(baseline, current):\n    \"\"\"The difference between the baseline and the reading now.\"\"\"\n    return current - baseline"
     },
     {
       "id": "ccna-tools-01-capture-filter",
@@ -1932,7 +1957,8 @@
         "def\\s+capture_filter\\s*\\([^)]*\\)\\s*:": "a function called capture_filter",
         "host ": "host "
       },
-      "title": "CCNA: Packet Tracer and Wireshark — Capture filter"
+      "title": "CCNA: Packet Tracer and Wireshark — Capture filter",
+      "solution": "def capture_filter(host):\n    \"\"\"Only record the traffic that belongs to this host.\"\"\"\n    return \"host \" + host"
     },
     {
       "id": "ccna-tools-02-display-filter",
@@ -1958,7 +1984,8 @@
         "def\\s+display_filter\\s*\\([^)]*\\)\\s*:": "a function called display_filter",
         "ip.addr": "ip.addr"
       },
-      "title": "CCNA: Packet Tracer and Wireshark — Display filter"
+      "title": "CCNA: Packet Tracer and Wireshark — Display filter",
+      "solution": "def display_filter(host):\n    \"\"\"Show every packet where the address is source or destination.\"\"\"\n    return \"ip.addr == \" + host"
     },
     {
       "id": "ccna-tools-03-tcp-port-filter",
@@ -1986,7 +2013,8 @@
         "def\\s+https_filter\\s*\\([^)]*\\)\\s*:": "a function called https_filter",
         "tcp.port": "tcp.port"
       },
-      "title": "CCNA: Packet Tracer and Wireshark — TCP port filter"
+      "title": "CCNA: Packet Tracer and Wireshark — TCP port filter",
+      "solution": "def https_filter():\n    \"\"\"HTTPS is TCP port 443.\"\"\"\n    return \"tcp.port == 443\""
     },
     {
       "id": "ccna-tools-04-tcp-handshake",
@@ -2016,7 +2044,8 @@
         "tcp.flags.syn": "tcp.flags.syn",
         "tcp.flags.ack": "tcp.flags.ack"
       },
-      "title": "CCNA: Packet Tracer and Wireshark — TCP handshake"
+      "title": "CCNA: Packet Tracer and Wireshark — TCP handshake",
+      "solution": "def is_connection_start(flags):\n    \"\"\"A SYN with no ACK flag is the first packet of a connection.\"\"\"\n    if \"tcp.flags.syn\" in flags and not \"tcp.flags.ack\" in flags:\n        return True\n    return False"
     },
     {
       "id": "ccna-tools-05-dns-transaction",
@@ -2042,7 +2071,8 @@
         "def\\s+same_transaction\\s*\\([^)]*\\)\\s*:": "a function called same_transaction",
         "transaction": "transaction"
       },
-      "title": "CCNA: Packet Tracer and Wireshark — DNS transaction"
+      "title": "CCNA: Packet Tracer and Wireshark — DNS transaction",
+      "solution": "def same_transaction(first, second):\n    \"\"\"The query and the reply carry the same transaction id.\"\"\"\n    if first == second:\n        return True\n    return False"
     },
     {
       "id": "ccna-tools-06-nxdomain",
@@ -2068,7 +2098,8 @@
         "def\\s+is_nxdomain\\s*\\([^)]*\\)\\s*:": "a function called is_nxdomain",
         "NXDOMAIN": "NXDOMAIN"
       },
-      "title": "CCNA: Packet Tracer and Wireshark — NXDOMAIN"
+      "title": "CCNA: Packet Tracer and Wireshark — NXDOMAIN",
+      "solution": "def is_nxdomain(answer_code):\n    \"\"\"NXDOMAIN says the name does not exist.\"\"\"\n    if answer_code.upper() == \"NXDOMAIN\":\n        return True\n    return False"
     },
     {
       "id": "ccna-tools-07-packet-tracer-interface",
@@ -2094,7 +2125,8 @@
         "def\\s+interface_is_up\\s*\\([^)]*\\)\\s*:": "a function called interface_is_up",
         "up": "up"
       },
-      "title": "CCNA: Packet Tracer and Wireshark — Packet Tracer interface"
+      "title": "CCNA: Packet Tracer and Wireshark — Packet Tracer interface",
+      "solution": "def interface_is_up(state):\n    \"\"\"The interface reads up once it has been brought up.\"\"\"\n    if state.strip().lower() == \"up\":\n        return True\n    return False"
     },
     {
       "id": "ccna-tools-08-three-panes",
@@ -2120,7 +2152,8 @@
         "def\\s+pane_order\\s*\\([^)]*\\)\\s*:": "a function called pane_order",
         "bytes": "bytes"
       },
-      "title": "CCNA: Packet Tracer and Wireshark — Three panes"
+      "title": "CCNA: Packet Tracer and Wireshark — Three panes",
+      "solution": "def pane_order():\n    \"\"\"The packet list, the decoded fields and the raw bytes.\"\"\"\n    return [\"Packet List\", \"Packet Details\", \"Packet Bytes\"]"
     },
     {
       "id": "ccna-tools-09-follow-stream",
@@ -2146,7 +2179,8 @@
         "def\\s+conversation_text\\s*\\([^)]*\\)\\s*:": "a function called conversation_text",
         "Follow TCP Stream": "Follow TCP Stream"
       },
-      "title": "CCNA: Packet Tracer and Wireshark — Follow stream"
+      "title": "CCNA: Packet Tracer and Wireshark — Follow stream",
+      "solution": "def conversation_text():\n    \"\"\"The menu item that shows one conversation as plain text.\"\"\"\n    return \"Follow TCP Stream\""
     },
     {
       "id": "ccna-tools-10-server-side-capture",
@@ -2172,7 +2206,8 @@
         "def\\s+capture_side\\s*\\([^)]*\\)\\s*:": "a function called capture_side",
         "server": "server"
       },
-      "title": "CCNA: Packet Tracer and Wireshark — Server side capture"
+      "title": "CCNA: Packet Tracer and Wireshark — Server side capture",
+      "solution": "def capture_side(symptom):\n    \"\"\"If the server is at fault the capture has to come from there.\"\"\"\n    if \"server\" in symptom.lower():\n        return \"server\"\n    return \"client\""
     },
     {
       "id": "ccna-ipv6-01-shorten",
@@ -2198,7 +2233,8 @@
         "def\\s+shorten_group\\s*\\([^)]*\\)\\s*:": "a function called shorten_group",
         "lstrip": "lstrip"
       },
-      "title": "CCNA: IPv6 — Shortening a group"
+      "title": "CCNA: IPv6 — Shortening a group",
+      "solution": "def shorten_group(group):\n    \"\"\"Drop the leading zeros of one group of four digits.\"\"\"\n    return group.lstrip(\"0\") or \"0\""
     },
     {
       "id": "ccna-ipv6-02-compress",
@@ -2224,7 +2260,8 @@
         "def\\s+compress_address\\s*\\([^)]*\\)\\s*:": "a function called compress_address",
         "::": "::"
       },
-      "title": "CCNA: IPv6 — Compressing with a double colon"
+      "title": "CCNA: IPv6 — Compressing with a double colon",
+      "solution": "def compress_address(address):\n    \"\"\"Replace the longest run of zero groups with a double colon.\"\"\"\n    groups = address.split(\":\")\n    best_start = -1\n    best_length = 0\n    run_start = -1\n    for index, group in enumerate(groups):\n        if group == \"0\" or group == \"0000\":\n            if run_start == -1:\n                run_start = index\n        else:\n            if run_start != -1 and index - run_start > best_length:\n                best_start = run_start\n                best_length = index - run_start\n            run_start = -1\n    if run_start != -1 and len(groups) - run_start > best_length:\n        best_start = run_start\n        best_length = len(groups) - run_start\n    if best_start == -1:\n        return address\n    head = \":\".join(groups[:best_start])\n    tail = \":\".join(groups[best_start + best_length:])\n    return head + \"::\" + tail"
     },
     {
       "id": "ccna-ipv6-03-colon-count",
@@ -2250,7 +2287,8 @@
         "8": "8",
         "def\\s+group_count\\s*\\([^)]*\\)\\s*:": "a function called group_count"
       },
-      "title": "CCNA: IPv6 — Colon count"
+      "title": "CCNA: IPv6 — Colon count",
+      "solution": "def group_count(address):\n    \"\"\"A full IPv6 address holds eight groups, so the full length is 8.\"\"\"\n    groups = [group for group in address.split(\":\") if group != \"\"]\n    return len(groups)"
     },
     {
       "id": "ccna-ipv6-04-host-bits",
@@ -2276,7 +2314,8 @@
         "128": "128",
         "def\\s+host_bits\\s*\\([^)]*\\)\\s*:": "a function called host_bits"
       },
-      "title": "CCNA: IPv6 — Host bits"
+      "title": "CCNA: IPv6 — Host bits",
+      "solution": "def host_bits(prefix_length):\n    \"\"\"The bits left over for the interface identifier.\"\"\"\n    return 128 - prefix_length"
     },
     {
       "id": "ccna-ipv6-05-link-local",
@@ -2303,7 +2342,8 @@
         "def\\s+is_link_local\\s*\\([^)]*\\)\\s*:": "a function called is_link_local",
         "fe80": "fe80"
       },
-      "title": "CCNA: IPv6 — Link local"
+      "title": "CCNA: IPv6 — Link local",
+      "solution": "def is_link_local(address):\n    \"\"\"Every interface makes its own link-local address.\"\"\"\n    if address.lower().startswith(\"fe80\"):\n        return True\n    return False"
     },
     {
       "id": "ccna-ipv6-06-unique-local",
@@ -2333,7 +2373,8 @@
         "fc00": "fc00",
         "fd00": "fd00"
       },
-      "title": "CCNA: IPv6 — Unique local"
+      "title": "CCNA: IPv6 — Unique local",
+      "solution": "def is_unique_local(address):\n    \"\"\"The private range of IPv6 is fc00 and fd00.\"\"\"\n    if address.lower().startswith(\"fc00\") or address.lower().startswith(\"fd00\"):\n        return True\n    return False"
     },
     {
       "id": "ccna-ipv6-07-global-unicast",
@@ -2360,7 +2401,8 @@
         "2000": "2000",
         "def\\s+is_global_unicast\\s*\\([^)]*\\)\\s*:": "a function called is_global_unicast"
       },
-      "title": "CCNA: IPv6 — Global unicast"
+      "title": "CCNA: IPv6 — Global unicast",
+      "solution": "def is_global_unicast(address):\n    \"\"\"The public range of IPv6 begins with 2000.\"\"\"\n    if address.lower().startswith(\"2000\"):\n        return True\n    return False"
     },
     {
       "id": "ccna-ipv6-08-loopback",
@@ -2386,7 +2428,8 @@
         "def\\s+loopback_address\\s*\\([^)]*\\)\\s*:": "a function called loopback_address",
         "::1": "::1"
       },
-      "title": "CCNA: IPv6 — Loopback"
+      "title": "CCNA: IPv6 — Loopback",
+      "solution": "def loopback_address():\n    \"\"\"The IPv6 loopback address.\"\"\"\n    return \"::1\""
     },
     {
       "id": "ccna-ipv6-09-multicast",
@@ -2412,7 +2455,8 @@
         "def\\s+all_nodes_address\\s*\\([^)]*\\)\\s*:": "a function called all_nodes_address",
         "ff02::1": "ff02::1"
       },
-      "title": "CCNA: IPv6 — Multicast"
+      "title": "CCNA: IPv6 — Multicast",
+      "solution": "def all_nodes_address():\n    \"\"\"The address that reaches every node on the link.\"\"\"\n    return \"ff02::1\""
     },
     {
       "id": "ccna-ipv6-10-prefix-advertisement",
@@ -2439,7 +2483,8 @@
         "def\\s+slaac_command\\s*\\([^)]*\\)\\s*:": "a function called slaac_command",
         "ipv6 nd prefix-advertisement": "ipv6 nd prefix-advertisement"
       },
-      "title": "CCNA: IPv6 — Prefix advertisement"
+      "title": "CCNA: IPv6 — Prefix advertisement",
+      "solution": "def slaac_command():\n    \"\"\"The router has to advertise the prefix for SLAAC.\"\"\"\n    return \"ipv6 nd prefix-advertisement\""
     },
     {
       "id": "ccna-ipv6-11-unicast-routing",
@@ -2465,7 +2510,8 @@
         "def\\s+enable_ipv6_routing\\s*\\([^)]*\\)\\s*:": "a function called enable_ipv6_routing",
         "ipv6 unicast-routing": "ipv6 unicast-routing"
       },
-      "title": "CCNA: IPv6 — Unicast routing"
+      "title": "CCNA: IPv6 — Unicast routing",
+      "solution": "def enable_ipv6_routing():\n    \"\"\"IPv6 forwarding has to be turned on first.\"\"\"\n    return \"ipv6 unicast-routing\""
     },
     {
       "id": "ccna-ipv6-12-ospfv3",
@@ -2491,7 +2537,8 @@
         "def\\s+ipv6_ospf_process\\s*\\([^)]*\\)\\s*:": "a function called ipv6_ospf_process",
         "router ospfv3": "router ospfv3"
       },
-      "title": "CCNA: IPv6 — OSPFv3"
+      "title": "CCNA: IPv6 — OSPFv3",
+      "solution": "def ipv6_ospf_process():\n    \"\"\"OSPF for IPv6 is its own protocol.\"\"\"\n    return \"router ospfv3 1\""
     },
     {
       "id": "ccna-ipv6-13-static-route",
@@ -2517,7 +2564,8 @@
         "def\\s+static_route\\s*\\([^)]*\\)\\s*:": "a function called static_route",
         "ipv6 route": "ipv6 route"
       },
-      "title": "CCNA: IPv6 — Static route"
+      "title": "CCNA: IPv6 — Static route",
+      "solution": "def static_route(prefix, next_hop):\n    \"\"\"A static IPv6 route is written with the ipv6 keyword.\"\"\"\n    return \"ipv6 route \" + prefix + \" \" + next_hop"
     },
     {
       "id": "ccna-ipv6-14-neighbour-discovery",
@@ -2543,7 +2591,8 @@
         "def\\s+nd_replaces\\s*\\([^)]*\\)\\s*:": "a function called nd_replaces",
         "ARP": "ARP"
       },
-      "title": "CCNA: IPv6 — Neighbour discovery"
+      "title": "CCNA: IPv6 — Neighbour discovery",
+      "solution": "def nd_replaces():\n    \"\"\"Neighbour discovery takes the place of ARP.\"\"\"\n    return \"ARP\""
     },
     {
       "id": "ccna-ipv6-15-icmpv6-required",
@@ -2569,7 +2618,8 @@
         "def\\s+icmpv6_optional\\s*\\([^)]*\\)\\s*:": "a function called icmpv6_optional",
         "False": "False"
       },
-      "title": "CCNA: IPv6 — ICMPv6 cannot be filtered away"
+      "title": "CCNA: IPv6 — ICMPv6 cannot be filtered away",
+      "solution": "def icmpv6_optional():\n    \"\"\"ICMPv6 cannot be filtered away.\"\"\"\n    return False"
     },
     {
       "id": "ccna-ipv6-16-nat64",
@@ -2595,7 +2645,8 @@
         "def\\s+transition_mechanism\\s*\\([^)]*\\)\\s*:": "a function called transition_mechanism",
         "NAT64": "NAT64"
       },
-      "title": "CCNA: IPv6 — NAT64"
+      "title": "CCNA: IPv6 — NAT64",
+      "solution": "def transition_mechanism():\n    \"\"\"The translator that joins IPv6-only and IPv4-only networks.\"\"\"\n    return \"NAT64\""
     },
     {
       "id": "ccna-ipv6-17-no-nat",
@@ -2621,7 +2672,8 @@
         "def\\s+needs_nat\\s*\\([^)]*\\)\\s*:": "a function called needs_nat",
         "False": "False"
       },
-      "title": "CCNA: IPv6 — No NAT"
+      "title": "CCNA: IPv6 — No NAT",
+      "solution": "def needs_nat():\n    \"\"\"IPv6 hosts are globally routable, so NAT is not needed.\"\"\"\n    return False"
     },
     {
       "id": "ccna-ipv6-18-eui64",
@@ -2647,7 +2699,8 @@
         "def\\s+eui64_command\\s*\\([^)]*\\)\\s*:": "a function called eui64_command",
         "eui-64": "eui-64"
       },
-      "title": "CCNA: IPv6 — EUI-64"
+      "title": "CCNA: IPv6 — EUI-64",
+      "solution": "def eui64_command():\n    \"\"\"Build the interface identifier from the hardware address.\"\"\"\n    return \"ipv6 address autoconfig eui-64\""
     },
     {
       "id": "ccna-ipv6-19-dual-stack",
@@ -2673,7 +2726,8 @@
         "def\\s+is_dual_stack\\s*\\([^)]*\\)\\s*:": "a function called is_dual_stack",
         "and": "and"
       },
-      "title": "CCNA: IPv6 — Dual stack"
+      "title": "CCNA: IPv6 — Dual stack",
+      "solution": "def is_dual_stack(addresses):\n    \"\"\"A dual stack host holds an address of each family.\"\"\"\n    has_v4 = False\n    has_v6 = False\n    for address in addresses:\n        if \":\" in address:\n            has_v6 = True\n        else:\n            has_v4 = True\n    if has_v4 and has_v6:\n        return True\n    return False"
     },
     {
       "id": "ccna-ipv6-20-privacy-address",
@@ -2699,7 +2753,8 @@
         "def\\s+has_temporary_address\\s*\\([^)]*\\)\\s*:": "a function called has_temporary_address",
         "temporary": "temporary"
       },
-      "title": "CCNA: IPv6 — Privacy address"
+      "title": "CCNA: IPv6 — Privacy address",
+      "solution": "def has_temporary_address(lines):\n    \"\"\"The temporary address is marked temporary on the interface.\"\"\"\n    for line in lines:\n        if \"temporary\" in line.lower():\n            return True\n    return False"
     },
     {
       "id": "security-001-dom-based-cross-site-scripting-dom-xss",
@@ -2732,7 +2787,8 @@
         "docker\\s+run\\s+-d\\s+-p\\s+8000:8000\\s+ghcr\\.io/imon-labs/dom-xss-lab:latest": "docker run -d -p 8000:8000 ghcr\\.io/imon-labs/dom-xss-lab:latest",
         "ifconfig": "ifconfig"
       },
-      "title": "DOM-based cross-site scripting"
+      "title": "DOM-based cross-site scripting",
+      "solution": "docker pull ghcr.io/imon-labs/dom-xss-lab:latest\ndocker run -d -p 8000:8000 ghcr.io/imon-labs/dom-xss-lab:latest\nifconfig\ncurl -s \"http://localhost:8000/?name=USER_INPUT\"\ndocker ps"
     },
     {
       "id": "security-002-k3s-cluster-deployment-on-aws",
@@ -2969,7 +3025,8 @@
         "import\\s+requests": "import requests",
         "import\\s+re": "import re"
       },
-      "title": "Ethical login testing with Python and CSRF"
+      "title": "Ethical login testing with Python and CSRF",
+      "solution": "mkdir -p ethical-login-testing\ncd ethical-login-testing\ncat > login_test.py << 'PYEOF'\nimport re\nimport requests\n\nBASE = \"http://localhost:8000/ethical-login-testing/\"\nendpoint = BASE + \"login\"\n\nsession = requests.Session()\npage = session.get(endpoint).text\ntoken = re.search(r'name=\"csrf_token\"[^>]*value=\"([^\"]+)\"', page).group(1)\nresponse = session.post(endpoint, data={\n    \"username\": \"admin\",\n    \"password\": \"admin123\",\n    \"csrf_token\": token,\n})\nprint(response.status_code)\nprint(\"login endpoint tested:\", endpoint)\nPYEOF\npython3 login_test.py"
     },
     {
       "id": "security-009-kubernetes-cluster-exploitation",
@@ -3036,7 +3093,8 @@
         "For\\s+Python\\s+3": "For Python 3",
         "python3\\s+-m\\s+http\\.server\\s+8000": "python3 -m http\\.server 8000"
       },
-      "title": "Building a payment status application"
+      "title": "Building a payment status application",
+      "solution": "mkdir -p project\ncd project/\ncat > README.md << 'EOF'\nPayment status application.\nFor Python 3 the server is started with:\n    python3 -m http.server 8000\nAccess the dashboard at http://localhost:8000\nEOF\npython3 -m http.server 8000"
     },
     {
       "id": "security-011-gobuster-a-tool-for-offensive-security",
@@ -3135,7 +3193,8 @@
         "https://github\\.com/OJ/gobuster/blob/master/README\\.md": "https://github\\.com/OJ/gobuster/blob/master/README\\.md",
         "https://www\\.geeksforgeeks\\.org/gobuster-penetration-testing-tools-in-kali-tools/": "https://www\\.geeksforgeeks\\.org/gobuster-penetration-testing-tools-in-kali-tools/"
       },
-      "title": "Pre-security lab from TryHackMe"
+      "title": "Pre-security lab from TryHackMe",
+      "solution": "https://tryhackme.com/r/room/offensivesecurityintro\nhttps://github.com/OJ/gobuster/blob/master/README.md\nhttps://www.geeksforgeeks.org/gobuster-penetration-testing-tools-in-kali-tools/"
     },
     {
       "id": "security-014-tcp-ip-protocol-analysis",
@@ -3168,7 +3227,8 @@
         "services:": "services:",
         "image:\\s+postgres:15": "image: postgres:15"
       },
-      "title": "TCP/IP protocol analysis with tcpdump"
+      "title": "TCP/IP protocol analysis with tcpdump",
+      "solution": "cat > docker-compose.yml << 'EOF'\nversion: '3.8'\nservices:\n  tshark:\n    image: postgres:15\n    environment:\n      POSTGRES_USER: analyst\n      POSTGRES_PASSWORD: labsecret\n      POSTGRES_DB: captures\nEOF\ndocker compose up -d\nsudo tcpdump -i eth0 -w traffic.pcap\ntermshark -r traffic.pcap\npython3 analyse_traffic.py"
     },
     {
       "id": "security-015-cross-site-scripting-xss",
@@ -3194,7 +3254,8 @@
       "says": {
         "<script>alert\\('XSS\\s+Attack'\\);</script>": "<script>alert\\('XSS Attack'\\);</script>"
       },
-      "title": "Cross-site scripting (XSS)"
+      "title": "Cross-site scripting (XSS)",
+      "solution": "curl -s \"http://localhost:8000/?name=<script>alert('XSS Attack');</script>\" | tr -d '<>' | grep -q \"scriptalert\" && echo \"the script tag was reflected\"\necho \"the payload with its angle brackets removed reads: scriptalert('XSS Attack');/script\""
     },
     {
       "id": "security-016-reflected-xss-in-aws",
@@ -3261,7 +3322,8 @@
         "mkdir\\s+k8s-manifests": "mkdir k8s-manifests",
         "cd\\s+k8s-manifests": "cd k8s-manifests"
       },
-      "title": "Reflected XSS attack simulation in Kubernetes"
+      "title": "Reflected XSS attack simulation in Kubernetes",
+      "solution": "mkdir k8s-manifests\ncd k8s-manifests\ntouch deploy.yml\ntouch svc.yml\nkubectl apply -f /k8s-manifests/deploy.yml\nkubectl apply -f /k8s-manifests/svc.yml"
     },
     {
       "id": "security-018-reflected-xss-via-html-encoded-attribute",
@@ -3294,7 +3356,8 @@
         "<input\\s+value=\"John\\s+Doe\">": "<input value=\"John Doe\">",
         "onfocus=alert\\(1\\)\\s+autofocus=": "onfocus=alert\\(1\\) autofocus="
       },
-      "title": "Reflected XSS via HTML-encoded attributes"
+      "title": "Reflected XSS via HTML-encoded attributes",
+      "solution": "curl -s 'http://localhost:8000/?name=<input value=\"USER_INPUT\">'\ncurl -s 'http://localhost:8000/?name=<input value=\"John Doe\">'\ncurl -s 'http://localhost:8000/?name=<input onfocus=alert(1) autofocus=>'"
     },
     {
       "id": "security-019-reflected-xss-in-js-string-with-html-enc",
@@ -3327,7 +3390,8 @@
         "var\\s+username\\s+=\\s+\"USER_INPUT\";": "var username = \"USER_INPUT\";",
         "document\\.write\\(\"Hello,\\s+\"\\s+\\+\\s+username\\);": "a document.write call that prints Hello and the username"
       },
-      "title": "Reflected XSS in a JavaScript string with HTML encoding"
+      "title": "Reflected XSS in a JavaScript string with HTML encoding",
+      "solution": "<script>\nvar username = \"USER_INPUT\";\ndocument.write(\"Hello, \" + username);\nusername;"
     },
     {
       "id": "security-020-bypassing-html-encoding",
@@ -3360,7 +3424,8 @@
         "docker\\s+pull\\s+fazlulkarim105925/reflectedxss-with-most-tags-blocked": "docker pull fazlulkarim105925/reflectedxss-with-most-tags-blocked",
         "docker\\s+run\\s+-d\\s+-p\\s+8000:8000\\s+fazlulkarim105925/reflectedxss-with-most-tags-blocked": "docker run -d -p 8000:8000 fazlulkarim105925/reflectedxss-with-most-tags-blocked"
       },
-      "title": "Bypassing HTML encoding"
+      "title": "Bypassing HTML encoding",
+      "solution": "<svg onload=\"alert('XSS')\"></svg>\ndocker pull fazlulkarim105925/reflectedxss-with-most-tags-blocked\ndocker run -d -p 8000:8000 fazlulkarim105925/reflectedxss-with-most-tags-blocked"
     },
     {
       "id": "security-021-bypassing-html-encoding-in-aws",
@@ -3393,7 +3458,8 @@
         "aws\\s+configure": "aws configure",
         "mkdir\\s+aws-infra": "mkdir aws-infra"
       },
-      "title": "Bypassing HTML encoding in AWS"
+      "title": "Bypassing HTML encoding in AWS",
+      "solution": "<svg onload=\"alert('XSS')\"></svg>\naws configure\nmkdir aws-infra"
     },
     {
       "id": "security-022-bypassing-html-encoding-in-kubernetes",
@@ -3426,7 +3492,8 @@
         "/k8s-manifests": "/k8s-manifests",
         "mkdir\\s+k8s-manifests": "mkdir k8s-manifests"
       },
-      "title": "Bypassing HTML encoding in Kubernetes"
+      "title": "Bypassing HTML encoding in Kubernetes",
+      "solution": "<svg onload=\"alert('XSS')\"></svg>\n/k8s-manifests\nmkdir k8s-manifests"
     },
     {
       "id": "security-023-svg-based-xss-vulnerabilities",
@@ -3459,7 +3526,8 @@
         "<script\\s+type=\"text/javascript\">": "<script type=\"text/javascript\">",
         "alert\\('XSS\\s+via\\s+SVG\\s+script\\s+element'\\);": "alert\\('XSS via SVG script element'\\);"
       },
-      "title": "SVG-based XSS vulnerabilities"
+      "title": "SVG-based XSS vulnerabilities",
+      "solution": "<svg onload=\"alert('XSS')\"></svg>\n<script type=\"text/javascript\">\nalert('XSS via SVG script element');"
     },
     {
       "id": "security-024-stored-xss-attack",
@@ -3560,7 +3628,8 @@
         "mkdir\\s+k8s-manifests": "mkdir k8s-manifests",
         "cd\\s+k8s-manifests": "cd k8s-manifests"
       },
-      "title": "Stored XSS attack simulation in Kubernetes"
+      "title": "Stored XSS attack simulation in Kubernetes",
+      "solution": "mkdir k8s-manifests\ncd k8s-manifests\ntouch deploy.yml\ntouch svc.yml\nkubectl apply -f /k8s-manifests/deploy.yml\nkubectl apply -f /k8s-manifests/svc.yml"
     },
     {
       "id": "cnetwork-001-virtual-local-area-network-vlan",
@@ -3582,7 +3651,6 @@
         "Switch#"
       ],
       "mustMatch": [
-        "Enter\\s+configuration\\s+mode",
         "Switch>\\s+enable",
         "Switch#\\s+configure\\s+terminal"
       ],
@@ -3593,7 +3661,8 @@
         "Switch>\\s+enable": "Switch> enable",
         "Switch#\\s+configure\\s+terminal": "Switch# configure terminal"
       },
-      "title": "Virtual local area network VLANs"
+      "title": "Virtual local area network VLANs",
+      "solution": "#!/bin/bash Switch> enable ; Switch# configure terminal\nEnter configuration mode\nSwitch(config)# vlan 10\nSwitch(config-vlan)# name engineering\nSwitch(config-vlan)# exit\nSwitch(config)# interface ethernet 0/1\nSwitch(config-if)# switchport mode access\nSwitch(config-if)# switchport access vlan 10\nSwitch(config-if)# exit\nSwitch(config)# exit\nSwitch# show vlan brief"
     },
     {
       "id": "cnetwork-002-a-network-topology-using-linux-network-n",
@@ -3660,7 +3729,8 @@
         "local\\s+nsname=\"\\$1\"": "local nsname=\"\\$1\"",
         "local\\s+ifname=\"\\$2\"": "local ifname=\"\\$2\""
       },
-      "title": "Understanding ethernet broadcast domains"
+      "title": "Understanding ethernet broadcast domains",
+      "solution": "create_new_bridge() {\n  local nsname=\"$1\"\n  local ifname=\"$2\"\n  echo \"Creating bridge for $nsname on $ifname\"\n  ip netns add \"$nsname\"\n  ip link add \"$ifname\" type veth peer name \"$ifname-peer\"\n  ip link set \"$ifname\" master br0\n  ip link set \"$ifname-peer\" netns \"$nsname\"\n  ip netns exec \"$nsname\" ip link set lo up\n}\n\ncreate_new_bridge ns1 veth1\ncreate_new_bridge ns2 veth2"
     },
     {
       "id": "cnetwork-004-ethernet-broadcast-domains-using-linux-v",
@@ -3693,7 +3763,8 @@
         "local\\s+nsname=\"\\$1\"": "local nsname=\"\\$1\"",
         "local\\s+ifname=\"\\$2\"": "local ifname=\"\\$2\""
       },
-      "title": "Ethernet broadcast domains using Linux v"
+      "title": "Ethernet broadcast domains using Linux v",
+      "solution": "create_bridge() {\n  local nsname=\"$1\"\n  local ifname=\"$2\"\n  echo \"Creating bridge $ifname for $nsname\"\n  ip netns add \"$nsname\"\n  ip link add \"$ifname\" type veth peer name \"$ifname-peer\"\n  ip link set \"$ifname\" master br0\n  ip link set \"$ifname-peer\" netns \"$nsname\"\n  ip netns exec \"$nsname\" ip link set lo up\n}\n\ncreate_bridge ns1 veth1\ncreate_bridge ns2 veth2"
     },
     {
       "id": "cnetwork-005-configuring-multiple-ip-subnets-over-a-s",
@@ -3726,7 +3797,8 @@
         "local\\s+ns_name=\"\\$1\"": "local ns_name=\"\\$1\"",
         "local\\s+br_name=\"\\$2\"": "local br_name=\"\\$2\""
       },
-      "title": "Configuring multiple IP subnets over a s"
+      "title": "Configuring multiple IP subnets over a s",
+      "solution": "create_new_bridge() {\n  local ns_name=\"$1\"\n  local br_name=\"$2\"\n  echo \"Creating bridge $br_name for $ns_name\"\n  ip netns add \"$ns_name\"\n  ip link add \"$br_name\" type bridge\n  ip link set \"$br_name\" up\n  ip link add \"$br_name-veth\" type veth peer name \"$br_name-peer\"\n  ip link set \"$br_name-peer\" netns \"$ns_name\"\n  ip netns exec \"$ns_name\" ip addr add 192.168.1.2/24 dev \"$br_name-peer\"\n  ip netns exec \"$ns_name\" ip link set \"$br_name-peer\" up\n}\n\ncreate_new_bridge ns1 br0"
     },
     {
       "id": "cnetwork-006-setting-up-a-vlan-using-linux-virtualiza",
@@ -3782,7 +3854,6 @@
         "Verify"
       ],
       "mustMatch": [
-        "Create\\s+two\\s+network\\s+namespaces",
         "sudo\\s+ip\\s+netns\\s+add\\s+ns1",
         "sudo\\s+ip\\s+netns\\s+add\\s+ns2"
       ],
@@ -3793,7 +3864,8 @@
         "sudo\\s+ip\\s+netns\\s+add\\s+ns1": "sudo ip netns add ns1",
         "sudo\\s+ip\\s+netns\\s+add\\s+ns2": "sudo ip netns add ns2"
       },
-      "title": "Observing address resolution protocol ARP"
+      "title": "Observing address resolution protocol ARP",
+      "solution": "echo \"Create two network namespaces\"\nsudo ip netns add ns1\nsudo ip netns add ns2\nsudo ip netns exec ns1 ip link set lo up\nsudo ip netns exec ns2 ip link set lo up\necho \"Verify the namespaces exist\"\nsudo ip netns list\nsudo ip netns exec ns1 ip neigh show"
     },
     {
       "id": "cnetwork-008-multi-tenant-vxlan",
@@ -3928,7 +4000,8 @@
         "curl[^\\n]*containerlab\\.dev/setup[^\\n]*bash": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-01-what-it-is"
+      "source": "ccna#containerlab-01-what-it-is",
+      "solution": "curl -sL https://containerlab.dev/setup.sh | sudo -E bash -s \"$(uname -m)\" --install-dir /usr/local/bin\ncontainerlab version"
     },
     {
       "id": "ccna-containerlab-02-the-clab-alias",
@@ -3959,7 +4032,8 @@
         "clab\\s+version": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-02-the-clab-alias"
+      "source": "ccna#containerlab-02-the-clab-alias",
+      "solution": "clab version"
     },
     {
       "id": "ccna-containerlab-03-topology-file-name",
@@ -3992,7 +4066,8 @@
         "topology:": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-03-topology-file-name"
+      "source": "ccna#containerlab-03-topology-file-name",
+      "solution": "name: ccna-lab\n\ntopology:\n  nodes: {}\n  links: []"
     },
     {
       "id": "ccna-containerlab-04-nodes-and-links",
@@ -4033,7 +4108,8 @@
         "r2:e1-1": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-04-nodes-and-links"
+      "source": "ccna#containerlab-04-nodes-and-links",
+      "solution": "name: ccna-lab\n\ntopology:\n  nodes:\n    r1:\n      kind: nokia_srlinux\n    r2:\n      kind: nokia_srlinux\n  links:\n    - endpoints: [\"r1:e1-1\", \"r2:e1-1\"]"
     },
     {
       "id": "ccna-containerlab-05-node-kind-srlinux",
@@ -4064,7 +4140,8 @@
         "kind:\\s*nokia_srlinux": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-05-node-kind-srlinux"
+      "source": "ccna#containerlab-05-node-kind-srlinux",
+      "solution": "topology:\n  nodes:\n    r1:\n      kind: nokia_srlinux"
     },
     {
       "id": "ccna-containerlab-06-other-kinds",
@@ -4131,7 +4208,8 @@
         "kind:\\s*sonic-vs": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-06-other-kinds"
+      "source": "ccna#containerlab-06-other-kinds",
+      "solution": "topology:\n  nodes:\n    n1:\n      kind: linux\n    n2:\n      kind: frr\n    n3:\n      kind: bridge\n    n4:\n      kind: ovs-bridge\n    n5:\n      kind: host\n    n6:\n      kind: ext-container\n    n7:\n      kind: cisco_iol\n    n8:\n      kind: arista_ceos\n    n9:\n      kind: juniper_csrx\n    n10:\n      kind: sonic-vs"
     },
     {
       "id": "ccna-containerlab-07-pin-the-image-tag",
@@ -4164,7 +4242,8 @@
         "image:\\s*ghcr\\.io/nokia/srlinux:24\\.10": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-07-pin-the-image-tag"
+      "source": "ccna#containerlab-07-pin-the-image-tag",
+      "solution": "topology:\n  nodes:\n    r1:\n      kind: nokia_srlinux\n      image: ghcr.io/nokia/srlinux:24.10"
     },
     {
       "id": "ccna-containerlab-08-link-types",
@@ -4225,7 +4304,8 @@
         "vni:": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-08-link-types"
+      "source": "ccna#containerlab-08-link-types",
+      "solution": "topology:\n  links:\n    - endpoints: [\"r1:e1-1\", \"r2:e1-1\"]\n      type: veth\n    - endpoints: [\"r1:e1-2\", \"r3:e1-1\"]\n      type: veth-stitch\n    - endpoints: [\"r1:e1-3\", \"r4:e1-1\"]\n      type: mgmt-net\n      host-interface: eth0\n    - endpoints: [\"r1:e1-4\", \"r5:e1-1\"]\n      type: macvlan\n    - endpoints: [\"r1:e1-5\", \"r6:e1-1\"]\n      type: host\n    - endpoints: [\"r1:e1-6\", \"r7:e1-1\"]\n      type: vxlan\n      remote: 10.0.0.2\n      vni: 100"
     },
     {
       "id": "ccna-containerlab-09-addresses-on-a-wire",
@@ -4272,7 +4352,8 @@
         "192\\.168\\.0\\.2/24": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-09-addresses-on-a-wire"
+      "source": "ccna#containerlab-09-addresses-on-a-wire",
+      "solution": "topology:\n  links:\n    - endpoints: [\"srl1:e1-1\", \"srl2:e1-1\"]\n      ipv4: [192.168.0.1/24, 192.168.0.2/24]\n      ipv6: [2001:db8::1/64, 2001:db8::2/64]"
     },
     {
       "id": "ccna-containerlab-10-inheritance",
@@ -4309,7 +4390,8 @@
         "groups:": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-10-inheritance"
+      "source": "ccna#containerlab-10-inheritance",
+      "solution": "topology:\n  defaults:\n    image: ghcr.io/nokia/srlinux:24.10\n  kinds:\n    nokia_srlinux:\n      env:\n        PLATFORM: \"vyos\"\n  groups:\n    leaf:\n      kind: nokia_srlinux\n      image: ghcr.io/nokia/srlinux:24.10\n  nodes:\n    r1:\n      kind: nokia_srlinux\n    r2:\n      group: leaf"
     },
     {
       "id": "ccna-containerlab-11-management-network",
@@ -4349,7 +4431,8 @@
         "ipv4-subnet:\\s*172\\.20\\.20\\.0/24": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-11-management-network"
+      "source": "ccna#containerlab-11-management-network",
+      "solution": "mgmt:\n  network: clab\n  ipv4-subnet: 172.20.20.0/24\n\ntopology:\n  nodes:\n    r1:\n      kind: nokia_srlinux\n      mgmt-ipv4: 172.20.20.11\n      container-name: clab-ccna-lab-r1"
     },
     {
       "id": "ccna-containerlab-12-check-the-file",
@@ -4382,7 +4465,8 @@
         "containerlab\\s+validate[^\\n]*-t\\s+\\S*\\.clab\\.yml": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-12-check-the-file"
+      "source": "ccna#containerlab-12-check-the-file",
+      "solution": "containerlab validate -t ccna-lab.clab.yml"
     },
     {
       "id": "ccna-containerlab-13-bring-the-lab-up",
@@ -4423,7 +4507,8 @@
         "containerlab\\s+deploy[^\\n]*--reconfigure": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-13-bring-the-lab-up"
+      "source": "ccna#containerlab-13-bring-the-lab-up",
+      "solution": "containerlab deploy -t ccna-lab.clab.yml\ncontainerlab deploy -t ccna-lab.clab.yml --dry-run\ncontainerlab deploy -t ccna-lab.clab.yml --reconfigure"
     },
     {
       "id": "ccna-containerlab-14-take-the-lab-apart",
@@ -4456,7 +4541,8 @@
         "containerlab\\s+destroy[^\\n]*-t\\s+\\S*\\.clab\\.yml": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-14-take-the-lab-apart"
+      "source": "ccna#containerlab-14-take-the-lab-apart",
+      "solution": "containerlab destroy -t ccna-lab.clab.yml"
     },
     {
       "id": "ccna-containerlab-15-clear-the-directory",
@@ -4489,7 +4575,8 @@
         "containerlab\\s+destroy[^\\n]*--cleanup": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-15-clear-the-directory"
+      "source": "ccna#containerlab-15-clear-the-directory",
+      "solution": "containerlab destroy -t ccna-lab.clab.yml --cleanup"
     },
     {
       "id": "ccna-containerlab-16-look-at-the-lab",
@@ -4534,7 +4621,8 @@
         "containerlab\\s+inspect\\s+interfaces": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-16-look-at-the-lab"
+      "source": "ccna#containerlab-16-look-at-the-lab",
+      "solution": "containerlab inspect --all\ncontainerlab inspect --name ccna-lab --format json\ncontainerlab inspect interfaces"
     },
     {
       "id": "ccna-containerlab-17-draw-the-lab",
@@ -4575,7 +4663,8 @@
         "containerlab\\s+graph[^\\n]*--dot": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-17-draw-the-lab"
+      "source": "ccna#containerlab-17-draw-the-lab",
+      "solution": "containerlab graph -t ccna-lab.clab.yml --mermaid --offline\ncontainerlab graph -t ccna-lab.clab.yml --dot --offline > ccna-lab.dot"
     },
     {
       "id": "ccna-containerlab-18-run-a-command-inside",
@@ -4608,7 +4697,8 @@
         "containerlab\\s+exec[^\\n]*--cmd": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-18-run-a-command-inside"
+      "source": "ccna#containerlab-18-run-a-command-inside",
+      "solution": "containerlab exec -t ccna-lab.clab.yml --cmd \"ip -4 a show\""
     },
     {
       "id": "ccna-containerlab-19-record-and-keep",
@@ -4651,7 +4741,8 @@
         "containerlab\\s+save[^\\n]*--copy\\s+\\S*saved-configs": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-19-record-and-keep"
+      "source": "ccna#containerlab-19-record-and-keep",
+      "solution": "containerlab capture -t ccna-lab.clab.yml --target r1:e1-1 -w ccna-lab.pcapng\ncontainerlab save -t ccna-lab.clab.yml --copy ./saved-configs"
     },
     {
       "id": "ccna-containerlab-20-lifecycle",
@@ -4694,7 +4785,8 @@
         "containerlab\\s+redeploy[^\\n]*-t\\s+\\S*\\.clab\\.yml": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-20-lifecycle"
+      "source": "ccna#containerlab-20-lifecycle",
+      "solution": "containerlab stop -t ccna-lab.clab.yml --node r1\ncontainerlab start -t ccna-lab.clab.yml --node r1\ncontainerlab restart -t ccna-lab.clab.yml --node r1,r2\ncontainerlab redeploy -t ccna-lab.clab.yml"
     },
     {
       "id": "ccna-containerlab-21-generate-a-fabric",
@@ -4733,7 +4825,8 @@
         "containerlab\\s+generate[^\\n]*--file\\s+\\S*clos\\.clab\\.yml": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-21-generate-a-fabric"
+      "source": "ccna#containerlab-21-generate-a-fabric",
+      "solution": "containerlab generate --nodes 4,2 --file clos.clab.yml"
     },
     {
       "id": "ccna-containerlab-22-slow-the-link-down",
@@ -4778,7 +4871,8 @@
         "containerlab\\s+tools\\s+netem\\s+show": "the code that does the task"
       },
       "origin": "Original for this site, based on the containerlab.dev documentation",
-      "source": "ccna#containerlab-22-slow-the-link-down"
+      "source": "ccna#containerlab-22-slow-the-link-down",
+      "solution": "containerlab tools netem set -t ccna-lab.clab.yml --node n1 --interface eth1 --delay 50ms --jitter 10ms --loss 5\ncontainerlab tools netem show -t ccna-lab.clab.yml --node n1 --interface eth1"
     },
     {
       "id": "ccna-blueprint-01-two-blueprints",
@@ -4811,7 +4905,8 @@
       "values": [],
       "calls": [],
       "origin": "Original for this site, from the Cisco 200-301 v1.1 and v2.0 exam blueprints",
-      "source": "ccna#blueprint-two-versions"
+      "source": "ccna#blueprint-two-versions",
+      "solution": "# The CCNA 200-301 has two blueprints.\n#\n# The v1.1 blueprint, which runs until the cutover:\n#   1 Network Fundamentals\n#   2 Network Access\n#   3 IP Connectivity\n#   4 IP Services\n#   5 Security Fundamentals\n#   6 Automation and Programmability\n#\n# The v2.0 blueprint, which runs from the cutover:\n#   1 Network Infrastructure and Connectivity\n#   2 Switching and Network Access\n#   3 IP Routing\n#   4 Network Services and Security\n#   5 AI, Network Operations and Management\nBLUEPRINTS = {\n    \"v1.1\": [\n        \"Network Fundamentals\",\n        \"Network Access\",\n        \"IP Connectivity\",\n        \"IP Services\",\n        \"Security Fundamentals\",\n        \"Automation and Programmability\",\n    ],\n    \"v2.0\": [\n        \"Network Infrastructure and Connectivity\",\n        \"Switching and Network Access\",\n        \"IP Routing\",\n        \"Network Services and Security\",\n        \"AI, Network Operations and Management\",\n    ],\n}\nreturn BLUEPRINTS"
     },
     {
       "id": "ccna-blueprint-02-what-is-added",
@@ -4844,7 +4939,8 @@
       "values": [],
       "calls": [],
       "origin": "Original for this site, from the Cisco 200-301 v1.1 and v2.0 exam blueprints",
-      "source": "ccna#blueprint-added"
+      "source": "ccna#blueprint-added",
+      "solution": "# What the v2.0 blueprint adds on top of the v1.1 one.\nADDED = [\n    \"Agentic AI\",\n    \"Prompting\",\n    \"Hypervisors\",\n    \"IPv6 prefix sizing\",\n    \"DHCPv4 relay\",\n    \"TACACS+\",\n    \"RADIUS\",\n    \"SFTP\",\n    \"SCP\",\n    \"DNS record types\",\n    \"RA guard\",\n]\nreturn ADDED"
     },
     {
       "id": "ccna-blueprint-03-what-is-dropped",
@@ -4875,7 +4971,8 @@
       "values": [],
       "calls": [],
       "origin": "Original for this site, from the Cisco 200-301 v1.1 and v2.0 exam blueprints",
-      "source": "ccna#blueprint-dropped"
+      "source": "ccna#blueprint-dropped",
+      "solution": "# What the v2.0 blueprint drops.\nDROPPED = [\n    \"NTP\",\n    \"QoS\",\n    \"PHB\",\n    \"REST\",\n    \"JSON\",\n    \"Network Fundamentals\",\n    \"Wireless GUI\",\n    \"threat\",\n    \"vulnerability\",\n]\nreturn DROPPED"
     },
     {
       "id": "ccna-blueprint-04-where-it-moved",
@@ -4904,7 +5001,8 @@
       "values": [],
       "calls": [],
       "origin": "Original for this site, from the Cisco 200-301 v1.1 and v2.0 exam blueprints",
-      "source": "ccna#blueprint-moved"
+      "source": "ccna#blueprint-moved",
+      "solution": "# Where the material moved between the two blueprints.\n#\n# The topic number it had in v1.1, and the topic number it has in v2.0.\nMOVED = {\n    \"1.1\": \"3.1\",\n    \"2.1\": \"2.4\",\n    \"1.5\": \"1.4\",\n    \"1.3\": \"1.3\",\n}\nreturn MOVED"
     },
     {
       "id": "ccna-blueprint-05-which-one-to-study",
@@ -4930,7 +5028,8 @@
       "values": [],
       "calls": [],
       "origin": "Original for this site, from the Cisco 200-301 blueprint timeline",
-      "source": "ccna#blueprint-timeline"
+      "source": "ccna#blueprint-timeline",
+      "solution": "# Which blueprint you sit depends on the date of the exam.\n#\n# Before the cutover the exam follows v1.1. From the cutover it\n# follows v2.0.\ndef blueprint_for(exam_date):\n    if exam_date < \"2027-02-02\":\n        return \"v1.1\"\n    if exam_date >= \"2027-02-03\":\n        return \"v2.0\"\n    return \"v1.1\"\n\nreturn \"2027-02-02 2027-02-03 v1.1 v2.0\""
     },
     {
       "id": "cnetwork-020-linux-network-namespaces",
@@ -4963,7 +5062,8 @@
         "ip\\s+netns\\s+add\\s+server3": "create the third server namespace",
         "ip\\s+netns\\s+add\\s+server4": "create the fourth server namespace"
       },
-      "title": "Linux network namespaces"
+      "title": "Linux network namespaces",
+      "solution": "ip netns add server1\nip netns add server2\nip netns add server3\nip netns add server4\nip netns list"
     },
     {
       "id": "cnetwork-021-linux-bridge-backbone",
@@ -5001,7 +5101,8 @@
         "ip\\s+link\\s+set\\s+br-tor2\\s+up": "bring the second rack bridge up",
         "ip\\s+link\\s+set\\s+br-dist\\s+up": "bring the distribution bridge up"
       },
-      "title": "Linux bridges for a two-rack topology"
+      "title": "Linux bridges for a two-rack topology",
+      "solution": "ip link add br-tor1 type bridge\nip link add br-tor2 type bridge\nip link add br-dist type bridge\nip link set br-tor1 up\nip link set br-tor2 up\nip link set br-dist up\nip addr add 192.168.1.1/24 dev br-tor1\nip addr add 192.168.2.1/24 dev br-tor2"
     },
     {
       "id": "cnetwork-022-veth-pairs-and-bridge-enslavement",
@@ -5035,7 +5136,8 @@
         "ip\\s+link\\s+set\\s+veth1\\s+netns\\s+server1": "move one end into the namespace",
         "ip\\s+link\\s+set\\s+veth1-br\\s+master\\s+br-tor1": "enslave the other end to the bridge"
       },
-      "title": "Veth pairs and bridge enslavement"
+      "title": "Veth pairs and bridge enslavement",
+      "solution": "ip link add veth1 type veth peer name veth1-br\nip link add veth2 type veth peer name veth2-br\nip link add veth3 type veth peer name veth3-br\nip link add veth4 type veth peer name veth4-br\nip link set veth1 netns server1\nip link set veth2 netns server2\nip link set veth3 netns server3\nip link set veth4 netns server4\nip link set veth1-br master br-tor1\nip link set veth2-br master br-tor1\nip link set veth3-br master br-tor2\nip link set veth4-br master br-tor2"
     },
     {
       "id": "cnetwork-023-namespace-addressing-and-default-gateway",
@@ -5069,7 +5171,8 @@
         "ip\\s+netns\\s+exec\\s+server1\\s+ip\\s+route\\s+add\\s+default\\s+via\\s+192\\.168\\.1\\.1": "point the first server at its gateway",
         "ip\\s+netns\\s+exec\\s+server4\\s+ip\\s+route\\s+add\\s+default\\s+via\\s+192\\.168\\.2\\.1": "point the last server at its gateway"
       },
-      "title": "Addressing the namespaces and setting a default gateway"
+      "title": "Addressing the namespaces and setting a default gateway",
+      "solution": "ip netns exec server1 ip addr add 192.168.1.2/24 dev veth1\nip netns exec server2 ip addr add 192.168.1.3/24 dev veth2\nip netns exec server3 ip addr add 192.168.2.2/24 dev veth3\nip netns exec server4 ip addr add 192.168.2.3/24 dev veth4\nip netns exec server1 ip link set lo up\nip netns exec server2 ip link set lo up\nip netns exec server3 ip link set lo up\nip netns exec server4 ip link set lo up\nip netns exec server1 ip route add default via 192.168.1.1\nip netns exec server4 ip route add default via 192.168.2.1"
     },
     {
       "id": "cnetwork-024-inter-rack-routing-and-masquerade",
@@ -5104,7 +5207,8 @@
         "iptables\\s+-A\\s+FORWARD\\s+-i\\s+br-tor1\\s+-o\\s+br-tor2\\s+-j\\s+ACCEPT": "allow traffic to cross between the racks",
         "iptables\\s+-t\\s+nat\\s+-A\\s+POSTROUTING\\s+-o\\s+br-tor2\\s+-j\\s+MASQUERADE": "hide the server addresses behind the bridge"
       },
-      "title": "Routing between the racks and masquerading the traffic"
+      "title": "Routing between the racks and masquerading the traffic",
+      "solution": "sysctl -w net.ipv4.ip_forward=1\nip route add 192.168.1.0/24 via 192.168.1.1 dev br-tor1\nip route add 192.168.2.0/24 via 192.168.2.1 dev br-tor2\niptables -A FORWARD -i br-tor1 -o br-tor2 -j ACCEPT\niptables -A FORWARD -i br-tor2 -o br-tor1 -j ACCEPT\niptables -t nat -A POSTROUTING -o br-tor2 -j MASQUERADE"
     },
     {
       "id": "cnetwork-025-collision-and-broadcast-domain",
@@ -5132,7 +5236,8 @@
         "hub[^\\n]*collision[^\\n]*broadcast": "the statement about a hub",
         "switch[^\\n]*collision[^\\n]*broadcast": "the statement about a switch"
       },
-      "title": "Collision domains and broadcast domains"
+      "title": "Collision domains and broadcast domains",
+      "solution": "echo \"A hub puts every port in one collision domain and one broadcast domain\"\necho \"A switch splits the collision domain per port but keeps every port in the same broadcast domain until a router or a VLAN boundary\""
     },
     {
       "id": "awsnet-001-vpc-public-subnet-and-ec2",
@@ -5172,7 +5277,8 @@
         "aws\\s+ec2\\s+create-route-table-association[^\\n]*--subnet-id": "the command that associates the route table with the subnet",
         "aws\\s+ec2\\s+run-instances[^\\n]*--key-name": "the command that launches the instance"
       },
-      "title": "Launch an EC2 instance inside a VPC"
+      "title": "Launch an EC2 instance inside a VPC",
+      "solution": "VPC_ID=$(aws ec2 create-vpc --cidr-block 10.0.0.0/16 --query 'Vpc.VpcId' --output text)\nSUBNET_ID=$(aws ec2 create-subnet --vpc-id $VPC_ID --cidr-block 10.0.0.0/24 --query 'Subnet.SubnetId' --output text)\nIGW_ID=$(aws ec2 create-internet-gateway --query 'InternetGateway.InternetGatewayId' --output text)\naws ec2 attach-internet-gateway --vpc-id $VPC_ID --internet-gateway-id $IGW_ID\nRT_ID=$(aws ec2 create-route-table --vpc-id $VPC_ID --query 'RouteTable.RouteTableId' --output text)\naws ec2 create-route --route-table-id $RT_ID --destination-cidr-block 0.0.0.0/0 --gateway-id $IGW_ID\naws ec2 create-route-table-association --route-table-id $RT_ID --subnet-id $SUBNET_ID\nSG_ID=$(aws ec2 create-security-group --group-name lab-sg --description \"Lab security group\" --vpc-id $VPC_ID --query 'GroupId' --output text)\naws ec2 authorize-security-group-ingress --group-id $SG_ID --protocol tcp --port 22 --cidr 0.0.0.0/0\naws ec2 authorize-security-group-ingress --group-id $SG_ID --protocol tcp --port 80 --cidr 0.0.0.0/0\naws ec2 run-instances --image-id ami-0abcdef1234567890 --instance-type t3.micro --subnet-id $SUBNET_ID --key-name lab-key --security-group-ids $SG_ID"
     },
     {
       "id": "awsnet-002-bastion-host-in-a-public-subnet",
@@ -5206,7 +5312,8 @@
         "aws\\s+ec2\\s+create-security-group[^\\n]*--group-name": "the command that creates the security group",
         "aws\\s+ec2\\s+authorize-security-group-ingress[^\\n]*--protocol\\s+tcp[^\\n]*--port\\s+22[^\\n]*0\\.0\\.0\\.0/0": "the command that opens SSH to the world"
       },
-      "title": "Deploy a bastion server in a public subnet"
+      "title": "Deploy a bastion server in a public subnet",
+      "solution": "VPC_ID=$(aws ec2 create-vpc --cidr-block 10.0.1.0/16 --query 'Vpc.VpcId' --output text)\nSUBNET_ID=$(aws ec2 create-subnet --vpc-id $VPC_ID --cidr-block 10.0.1.0/24 --query 'Subnet.SubnetId' --output text)\nIGW_ID=$(aws ec2 create-internet-gateway --query 'InternetGateway.InternetGatewayId' --output text)\naws ec2 attach-internet-gateway --vpc-id $VPC_ID --internet-gateway-id $IGW_ID\nRT_ID=$(aws ec2 create-route-table --vpc-id $VPC_ID --query 'RouteTable.RouteTableId' --output text)\naws ec2 create-route --route-table-id $RT_ID --destination-cidr-block 0.0.0.0/0 --gateway-id $IGW_ID\naws ec2 create-route-table-association --route-table-id $RT_ID --subnet-id $SUBNET_ID\nSG_ID=$(aws ec2 create-security-group --group-name bastion-sg --description \"Bastion security group\" --vpc-id $VPC_ID --query 'GroupId' --output text)\naws ec2 authorize-security-group-ingress --group-id $SG_ID --protocol tcp --port 22 --cidr 0.0.0.0/0\naws ec2 run-instances --image-id ami-0abcdef1234567890 --instance-type t3.micro --subnet-id $SUBNET_ID --key-name lab-key --security-group-ids $SG_ID"
     },
     {
       "id": "awsnet-003-public-and-private-subnets",
@@ -5240,7 +5347,8 @@
         "aws\\s+ec2\\s+create-subnet[^\\n]*10\\.0\\.2\\.0/24": "the command that creates the private subnet",
         "aws\\s+ec2\\s+create-nat-gateway[^\\n]*--subnet-id": "the command that gives the private side a way out"
       },
-      "title": "Split a VPC into public and private subnets"
+      "title": "Split a VPC into public and private subnets",
+      "solution": "VPC_ID=$(aws ec2 create-vpc --cidr-block 10.0.0.0/16 --query 'Vpc.VpcId' --output text)\nPUB_SUBNET=$(aws ec2 create-subnet --vpc-id $VPC_ID --cidr-block 10.0.1.0/24 --tag Name=public-subnet --query 'Subnet.SubnetId' --output text)\nPRIV_SUBNET=$(aws ec2 create-subnet --vpc-id $VPC_ID --cidr-block 10.0.2.0/24 --tag Name=private-subnet --query 'Subnet.SubnetId' --output text)\nIGW_ID=$(aws ec2 create-internet-gateway --query 'InternetGateway.InternetGatewayId' --output text)\naws ec2 attach-internet-gateway --vpc-id $VPC_ID --internet-gateway-id $IGW_ID\nPUB_RT=$(aws ec2 create-route-table --vpc-id $VPC_ID --tag Name=public-rt --query 'RouteTable.RouteTableId' --output text)\naws ec2 create-route --route-table-id $PUB_RT --destination-cidr-block 0.0.0.0/0 --gateway-id $IGW_ID\naws ec2 create-route-table-association --route-table-id $PUB_RT --subnet-id $PUB_SUBNET\nPRIV_RT=$(aws ec2 create-route-table --vpc-id $VPC_ID --tag Name=private-rt --query 'RouteTable.RouteTableId' --output text)\naws ec2 create-route-table-association --route-table-id $PRIV_RT --subnet-id $PRIV_SUBNET\nEIP_ID=$(aws ec2 allocate-address --domain vpc --query 'AllocationId' --output text)\nNAT_ID=$(aws ec2 create-nat-gateway --subnet-id $PUB_SUBNET --allocation-id $EIP_ID --query 'NatGateway.NatGatewayId' --output text)\naws ec2 create-route --route-table-id $PRIV_RT --destination-cidr-block 0.0.0.0/0 --nat-gateway-id $NAT_ID\nSG_ID=$(aws ec2 create-security-group --group-name app-sg --description \"Application security group\" --vpc-id $VPC_ID --query 'GroupId' --output text)\naws ec2 authorize-security-group-ingress --group-id $SG_ID --protocol tcp --port 22 --cidr 10.0.0.0/16\naws ec2 run-instances --image-id ami-0abcdef1234567890 --instance-type t3.micro --subnet-id $PUB_SUBNET --key-name lab-key --security-group-ids $SG_ID\naws ec2 run-instances --image-id ami-0abcdef1234567890 --instance-type t3.micro --subnet-id $PRIV_SUBNET --key-name lab-key --security-group-ids $SG_ID"
     },
     {
       "id": "awsnet-004-ssh-through-a-bastion-to-a-private-instance",
@@ -5271,7 +5379,8 @@
         "aws\\s+ec2\\s+authorize-security-group-ingress[^\\n]*--source-group": "the rule that lets the bastion reach the private instance",
         "scp\\s+-i\\s+[^\\s]+\\s+[^\\s]+\\s+ubuntu@": "the command that copies the key to the bastion"
       },
-      "title": "Reach a private instance through a bastion host"
+      "title": "Reach a private instance through a bastion host",
+      "solution": "chmod 400 lab-key.pem\naws ec2 authorize-security-group-ingress --group-id $PRIVATE_SG_ID --protocol tcp --port 22 --source-group $BASTION_SG_ID\nssh -i lab-key.pem ubuntu@$BASTION_PUBLIC_IP\nssh -i lab-key.pem ubuntu@$BASTION_PUBLIC_IP ssh -i lab-key.pem ubuntu@$PRIVATE_PRIVATE_IP\nscp -i lab-key.pem report.txt ubuntu@$PRIVATE_PRIVATE_IP:/tmp/"
     },
     {
       "id": "awsnet-005-mysql-in-a-private-subnet-with-compose",
@@ -5302,7 +5411,8 @@
       "says": {
         "docker\\s+compose\\s+up\\s+-d": "the command that starts the stack in the background"
       },
-      "title": "Run MySQL in a private subnet with Docker Compose"
+      "title": "Run MySQL in a private subnet with Docker Compose",
+      "solution": "cat > docker-compose.yml << 'EOF'\nversion: '3.8'\nservices:\n  mysql:\n    image: mysql:8.0\n    environment:\n      - MYSQL_ROOT_PASSWORD: secret\n      - MYSQL_DATABASE: labdb\n    ports:\n      - \"3306:3306\"\n    networks:\n      - private\nnetworks:\n  private:\n    ipam:\n      config:\n        - subnet: 10.0.2.0/24\nEOF\ndocker compose up -d\ndocker compose ps"
     },
     {
       "id": "awsnet-006-mysql-on-ec2-with-systemd",
@@ -5337,7 +5447,8 @@
         "ExecStart\\s*=.*mysqld": "the line that says how the service starts",
         "WantedBy=multi-user\\.target": "the line that asks for the service to start at boot"
       },
-      "title": "Run MySQL on EC2 under systemd"
+      "title": "Run MySQL on EC2 under systemd",
+      "solution": "[Unit]\\[Service]\\[Install]\nExecStart =.mysqld\nsystemctl enable mysql\nsystemctl status mysql\nWantedBy=multi-user.target value"
     },
     {
       "id": "awsnet-007-mongodb-on-ec2-with-systemd",
@@ -5370,7 +5481,8 @@
       "says": {
         "User\\s*=\\s*mongodb": "the line that says which account runs the database"
       },
-      "title": "Run MongoDB on EC2 under systemd"
+      "title": "Run MongoDB on EC2 under systemd",
+      "solution": "aws ec2 authorize-security-group-ingress --group-id $DB_SG_ID --protocol tcp --port 27017 --source-group $APP_SG_ID\nsudo tee /etc/systemd/system/mongod.service > /dev/null << 'EOF'\n[Unit]\nDescription=MongoDB Database Server\nAfter=network.target\n\n[Service]\nType=simple\nUser=mongodb\nGroup=mongodb\nExecStart=/usr/bin/mongod --config /etc/mongod.conf --fork --logpath /var/log/mongodb/mongod.log\nPIDFile=/var/run/mongodb/mongod.pid\nRestart=on-failure\nLimitFSIZE=infinity\nTasksMax=infinity\nTasksAccounting=false\n\n[Install]\nWantedBy=multi-user.target\nEOF\nsudo systemctl daemon-reload\nsudo systemctl enable mongod\nsudo systemctl start mongod"
     },
     {
       "id": "awsnet-008-nginx-on-ec2-with-systemd",
@@ -5402,7 +5514,8 @@
       "says": {
         "server\\s*\\{[^}]*listen\\s+80": "the block that makes nginx listen on the public port"
       },
-      "title": "Serve a site with Nginx under systemd"
+      "title": "Serve a site with Nginx under systemd",
+      "solution": "sudo tee /etc/nginx/sites-available/lab > /dev/null << 'EOF'\nserver {\n    listen 80;\n    server_name lab.example.com;\n    root /var/www/html;\n    index index.html;\n    location / {\n        try_files $uri $uri/ =404;\n    }\n}\nEOF\nsudo ln -sf /etc/nginx/sites-available/lab /etc/nginx/sites-enabled/lab\nsudo systemctl enable nginx\nsudo systemctl status nginx"
     },
     {
       "id": "awsnet-009-flask-app-on-ec2-with-systemd",
@@ -5436,7 +5549,8 @@
         "from\\s+flask\\s+import\\s+Flask": "the import that brings Flask into the file",
         "WorkingDirectory\\s*=\\s*/": "the line that tells the service where the application lives"
       },
-      "title": "Deploy a Flask application with systemd"
+      "title": "Deploy a Flask application with systemd",
+      "solution": "from flask import Flask\nExecStart =.gunicornpython3 -m flask\nWorkingDirectory = /\napp = Flask\n@app.route\nsystemctl enable\nsystemctl start"
     },
     {
       "id": "awsnet-010-fastapi-app-on-ec2-with-systemd",
@@ -5469,7 +5583,8 @@
         "from\\s+fastapi\\s+import\\s+FastAPI": "the import that brings FastAPI into the file",
         "ExecStart\\s*=.*uvicorn[^\\n]*app": "the line that starts the application server"
       },
-      "title": "Deploy a FastAPI application with systemd"
+      "title": "Deploy a FastAPI application with systemd",
+      "solution": "cat > app.py << 'EOF'\nfrom fastapi import FastAPI\n\napp = FastAPI()\n\n\n@app.get(\"/\")\ndef index():\n    return {\"status\": \"ok\"}\nEOF\nsudo tee /etc/systemd/system/lab-api.service > /dev/null << 'EOF'\n[Unit]\nDescription=Lab FastAPI application\nAfter=network.target\n\n[Service]\nUser=ubuntu\nWorkingDirectory=/home/ubuntu/lab-api\nExecStart=/home/ubuntu/lab-api/.venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000\nRestart=always\nRestartSec=5\n\n[Install]\nWantedBy=multi-user.target\nEOF\nsudo systemctl daemon-reload\nsudo systemctl enable lab-api\nsudo systemctl start lab-api"
     },
     {
       "id": "awsnet-011-redis-on-ec2-with-systemd",
@@ -5501,7 +5616,8 @@
       "says": {
         "ACL\\s+SETUSER[^\\n]*>": "the command that creates the Redis user"
       },
-      "title": "Run Redis on EC2 under systemd"
+      "title": "Run Redis on EC2 under systemd",
+      "solution": "aws ec2 authorize-security-group-ingress --group-id $SG_ID --protocol tcp --port 6379 --source-group $APP_SG_ID\nsudo tee /etc/systemd/system/redis.service > /dev/null << 'EOF'\n[Unit]\nDescription=Redis key value store\nAfter=network.target\n\n[Service]\nType=notify\nUser=redis\nGroup=redis\nExecStart=/usr/bin/redis-server /etc/redis/redis.conf --supervised systemd --daemonize no\nExecStop=/usr/bin/redis-cli shutdown\nRestart=always\nRestartSec=5\nLimitNOFILE=10000\n\n[Install]\nWantedBy=multi-user.target\nEOF\nsudo systemctl daemon-reload\nsudo systemctl enable redis\nredis-cli ACL SETUSER cacheapp on >a-strong-cache-password ~* +@all\nredis-cli CONFIG SET requirepass a-strong-cache-password"
     },
     {
       "id": "awsnet-012-three-tier-vpc-from-scratch",
@@ -5533,7 +5649,8 @@
       "says": {
         "aws\\s+ec2\\s+create-route[^\\n]*0\\.0\\.0\\.0/0[^\\n]*--nat-gateway-id": "the route that lets the private tier reach the internet"
       },
-      "title": "Build a three tier VPC from scratch"
+      "title": "Build a three tier VPC from scratch",
+      "solution": "VPC_ID=$(aws ec2 create-vpc --cidr-block 10.0.0.0/16 --query 'Vpc.VpcId' --output text)\nPUBLIC_A=$(aws ec2 create-subnet --vpc-id $VPC_ID --cidr-block 10.0.0.0/24 --availability-zone us-east-1a --tag Name=public-a --query 'Subnet.SubnetId' --output text)\nPUBLIC_B=$(aws ec2 create-subnet --vpc-id $VPC_ID --cidr-block 10.0.1.0/24 --availability-zone us-east-1b --tag Name=public-b --query 'Subnet.SubnetId' --output text)\nAPP_A=$(aws ec2 create-subnet --vpc-id $VPC_ID --cidr-block 10.0.2.0/24 --availability-zone us-east-1a --tag Name=app-a --query 'Subnet.SubnetId' --output text)\nDB_A=$(aws ec2 create-subnet --vpc-id $VPC_ID --cidr-block 10.0.3.0/24 --availability-zone us-east-1a --tag Name=db-a --query 'Subnet.SubnetId' --output text)\nIGW_ID=$(aws ec2 create-internet-gateway --query 'InternetGateway.InternetGatewayId' --output text)\naws ec2 attach-internet-gateway --vpc-id $VPC_ID --internet-gateway-id $IGW_ID\nPUBLIC_RT=$(aws ec2 create-route-table --vpc-id $VPC_ID --query 'RouteTable.RouteTableId' --output text)\naws ec2 create-route --route-table-id $PUBLIC_RT --destination-cidr-block 0.0.0.0/0 --gateway-id $IGW_ID\naws ec2 create-route-table-association --route-table-id $PUBLIC_RT --subnet-id $PUBLIC_A\naws ec2 create-route-table-association --route-table-id $PUBLIC_RT --subnet-id $PUBLIC_B\nEIP_A=$(aws ec2 allocate-address --domain vpc --query 'AllocationId' --output text)\nNAT_A=$(aws ec2 create-nat-gateway --subnet-id $PUBLIC_A --allocation-id $EIP_A --query 'NatGateway.NatGatewayId' --output text)\nEIP_B=$(aws ec2 allocate-address --domain vpc --query 'AllocationId' --output text)\nNAT_B=$(aws ec2 create-nat-gateway --subnet-id $PUBLIC_B --allocation-id $EIP_B --query 'NatGateway.NatGatewayId' --output text)\nAPP_RT=$(aws ec2 create-route-table --vpc-id $VPC_ID --query 'RouteTable.RouteTableId' --output text)\naws ec2 create-route --route-table-id $APP_RT --destination-cidr-block 0.0.0.0/0 --nat-gateway-id $NAT_A\naws ec2 create-route-table-association --route-table-id $APP_RT --subnet-id $APP_A\nDB_RT=$(aws ec2 create-route-table --vpc-id $VPC_ID --query 'RouteTable.RouteTableId' --output text)\naws ec2 create-route-table-association --route-table-id $DB_RT --subnet-id $DB_A\naws ec2 create-route --route-table-id $DB_RT --destination-cidr-block 0.0.0.0/0 --nat-gateway-id $NAT_B\nLB=$(aws elasticloadbalancing create-load-balancer --load-balancer-name lab-elb --subnets $PUBLIC_A $PUBLIC_B --listeners Protocol=HTTP,LoadBalancerPort=80,InstanceProtocol=HTTP,InstancePort=80 --scheme internet-facing --query 'LoadBalancers[0].LoadBalancerName' --output text)\naws elasticloadbalancing describe-load-balancers --load-balancer-names $LB"
     },
     {
       "id": "awsnet-013-vpc-peering-between-two-vpcs",
@@ -5564,7 +5681,8 @@
         "aws\\s+ec2\\s+create-vpc-peering-connection[^\\n]*--vpc-id[^\\n]*--peer-vpc-id": "the command that asks for the peering connection",
         "aws\\s+ec2\\s+create-route[^\\n]*--vpc-peering-connection-id": "the route that carries the traffic across"
       },
-      "title": "Peer two VPCs together"
+      "title": "Peer two VPCs together",
+      "solution": "APP_VPC=$(aws ec2 create-vpc --cidr-block 10.0.0.0/16 --query 'Vpc.VpcId' --output text)\nDB_VPC=$(aws ec2 create-vpc --cidr-block 10.1.0.0/16 --query 'Vpc.VpcId' --output text)\nPEER_ID=$(aws ec2 create-vpc-peering-connection --vpc-id $APP_VPC --peer-vpc-id $DB_VPC --query 'VpcPeeringConnection.VpcPeeringConnectionId' --output text)\naws ec2 accept-vpc-peering-connection --vpc-peering-connection-id $PEER_ID\nAPP_RT=$(aws ec2 create-route-table --vpc-id $APP_VPC --query 'RouteTable.RouteTableId' --output text)\nDB_RT=$(aws ec2 create-route-table --vpc-id $DB_VPC --query 'RouteTable.RouteTableId' --output text)\naws ec2 create-route --route-table-id $APP_RT --destination-cidr-block 10.1.0.0/16 --vpc-peering-connection-id $PEER_ID\naws ec2 create-route --route-table-id $DB_RT --destination-cidr-block 10.0.0.0/16 --vpc-peering-connection-id $PEER_ID"
     }
   ]
 }

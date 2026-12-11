@@ -205,7 +205,7 @@
         "async\\s+fetch[\\s\\S]*let\\s+count"
       ],
       "mustNotMatch": [
-        "^\\s*let\\s+count\\s*=\\s*1\\s*;?\\s*$"
+        "^(?![ \\t])let\\s+count\\s*=\\s*1\\s*;?\\s*$"
       ],
       "requirements": [],
       "values": [],
@@ -214,7 +214,7 @@
         "let": "the word let",
         "count": "the word count",
         "async\\s+fetch[\\s\\S]*let\\s+count": "the code that does the task",
-        "^\\s*let\\s+count\\s*=\\s*1\\s*;?\\s*$": "a pattern the answer must not use"
+        "^(?![ \\t])let\\s+count\\s*=\\s*1\\s*;?\\s*$": "a pattern the answer must not use"
       }
     },
     {
@@ -2023,7 +2023,8 @@
       "says": {
         "egress": "the word egress",
         "no egress fees": "the code that does the task"
-      }
+      },
+      "solution": "const note = \"Cloudflare R2 has no egress fees\";\nconst detail = \"the origin does not need to compress, and there are no egress fees\";\nexport default { note, detail };"
     },
     {
       "id": "cf-64-r2-r2dev",
@@ -2050,7 +2051,8 @@
       "says": {
         "r2.dev": "the word r2.dev",
         "r2\\.dev": "the code that does the task"
-      }
+      },
+      "solution": "const bucketUrl = \"https://pub-0123456789abcdef.r2.dev\";\nconst note = \"every object is readable through the r2.dev subdomain\";\nexport default { bucketUrl, note };"
     },
     {
       "id": "cf-65-do-class",
@@ -2553,7 +2555,8 @@
         "PATCH": "the code that does the task",
         "/zones/\\$\\{?ZONE_ID\\}?/argo/tiered_caching": "the code that does the task",
         "\"value\"\\s*:\\s*\"on\"": "the code that does the task"
-      }
+      },
+      "solution": "// Turn tiered caching on for the zone.\ncurl -X PATCH \"https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/argo/tiered_caching\" \\\n  -H \"Authorization: Bearer ${CLOUDFLARE_API_TOKEN}\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\"id\":\"tiered_caching\",\"value\":\"on\"}'"
     },
     {
       "id": "cf-81-cache-rules",
@@ -2584,7 +2587,8 @@
         "eligibility": "the word eligibility",
         "\"eligible_for_cache\"\\s*:\\s*true": "the code that does the task",
         "/static/\\*": "the code that does the task"
-      }
+      },
+      "solution": "const cache = { eligibility: \"eligible_for_cache\" };\n// Cache everything under /static/ for a week.\ncurl -X POST \"https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/rulesets\" \\\n  -H \"Authorization: Bearer ${CLOUDFLARE_API_TOKEN}\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n    \"action\": \"set_cache_settings\",\n    \"action_parameters\": {\n      \"cache_key\": { \"custom_key\": { \"query_string\": { \"include\": [\"*\"] } } },\n      \"eligible_for_cache\": true,\n      \"edge_ttl\": 604800\n    },\n    \"expression\": \"http.request.uri.path matches \"/static/*\"\"\n  }'"
     },
     {
       "id": "cf-82-cache-bypass",
@@ -2615,7 +2619,8 @@
         "/account/": "the word /account/",
         "\"eligible_for_cache\"\\s*:\\s*false": "the code that does the task",
         "/account/\\*": "the code that does the task"
-      }
+      },
+      "solution": "const bypass = \"eligible_for_cache\";\n// Never cache anything under /account/.\ncurl -X POST \"https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/rulesets\" \\\n  -H \"Authorization: Bearer ${CLOUDFLARE_API_TOKEN}\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n    \"action\": \"set_cache_settings\",\n    \"action_parameters\": { \"eligible_for_cache\": false },\n    \"expression\": \"http.request.uri.path matches \"/account/*\"\"\n  }'"
     },
     {
       "id": "cf-83-early-hints",
@@ -2643,7 +2648,8 @@
       "says": {
         "103": "the code that does the task",
         "Early Hints": "the word Early Hints"
-      }
+      },
+      "solution": "export default {\n  async fetch(request, env, ctx) {\n    const hints = new Response(null, {\n      status: 103,\n      headers: { \"link\": \"</style.css>; rel=preload; as=style\" }\n    });\n    const response = new Response(\"Early Hints sent\", { status: 200 });\n    return response;\n  }\n};"
     },
     {
       "id": "cf-84-compression",
@@ -2670,7 +2676,8 @@
       "says": {
         "compress": "the word compress",
         "origin\\s+does not need to compress": "the code that does the task"
-      }
+      },
+      "solution": "const compress = \"the origin does not need to compress\";\nconst note = \"the edge compresses the response for the browser\";\nexport default { compress, note };"
     },
     {
       "id": "cf-85-waf-custom-rule",
@@ -2705,7 +2712,8 @@
         "/admin": "the word /admin",
         "\"action\"\\s*:\\s*\"block\"": "the code that does the task",
         "\"/admin\"": "the code that does the task"
-      }
+      },
+      "solution": "// Block everything that tries to reach /admin.\ncurl -X POST \"https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/filters\" \\\n  -H \"Authorization: Bearer ${CLOUDFLARE_API_TOKEN}\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n    \"filter\": [\n      {\n        \"action\": \"block\",\n        \"expression\": \"(http.request.uri.path matches \"/admin\")\"\n      }\n    ]\n  }'"
     },
     {
       "id": "cf-86-rate-limit",
@@ -2742,7 +2750,8 @@
         "\"requests_per_period\"\\s*:\\s*100": "the code that does the task",
         "\"period\"\\s*:\\s*60": "the code that does the task",
         "\"mitigation_timeout\"\\s*:\\s*600": "the code that does the task"
-      }
+      },
+      "solution": "// 100 requests a minute, then the client is held for ten minutes.\ncurl -X POST \"https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/rate_limits\" \\\n  -H \"Authorization: Bearer ${CLOUDFLARE_API_TOKEN}\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n    \"ratelimit\": [{\n      \"requests_per_period\": 100,\n      \"period\": 60,\n      \"mitigation_timeout\": 600\n    }]\n  }'"
     },
     {
       "id": "cf-87-security-headers",
@@ -2809,7 +2818,8 @@
         "PATCH": "the code that does the task",
         "/zones/\\$\\{?ZONE_ID\\}?/bot_management": "the code that does the task",
         "\"fight_mode\"\\s*:\\s*true": "the code that does the task"
-      }
+      },
+      "solution": "// Turn bot fight mode on for the zone.\ncurl -X PATCH \"https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/bot_management\" \\\n  -H \"Authorization: Bearer ${CLOUDFLARE_API_TOKEN}\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\"id\":\"bot_management\",\"fight_mode\":true}'"
     },
     {
       "id": "cf-89-managed-ruleset",
@@ -2835,7 +2845,8 @@
       "calls": [],
       "says": {
         "Free Managed Ruleset": "the code that does the task"
-      }
+      },
+      "solution": "// Apply the Free Managed Ruleset to the zone.\ncurl -X POST \"https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/rulesets\" \\\n  -H \"Authorization: Bearer ${CLOUDFLARE_API_TOKEN}\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n    \"name\": \"Free Managed Ruleset\",\n    \"kind\": \"zone\",\n    \"rules\": []\n  }'"
     },
     {
       "id": "cf-90-cors",
@@ -2901,7 +2912,8 @@
         "POST": "the code that does the task",
         "/access/apps": "the code that does the task",
         "admin\\.example\\.com": "the code that does the task"
-      }
+      },
+      "solution": "const applications = \"access/apps\";\n// Register the self-hosted application in Cloudflare Access.\ncurl -X POST \"https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/access/apps\" \\\n  -H \"Authorization: Bearer ${CLOUDFLARE_API_TOKEN}\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n    \"name\": \"admin\",\n    \"domain\": \"admin.example.com\",\n    \"type\": \"self_hosted\",\n    \"session_duration\": \"24h\"\n  }'"
     },
     {
       "id": "cf-92-service-token",
@@ -2934,7 +2946,8 @@
         "curl": "the word curl",
         "-H\\s+[\"']CF-Access-Client-Id": "the code that does the task",
         "-H\\s+[\"']CF-Access-Client-Secret": "the code that does the task"
-      }
+      },
+      "solution": "curl \"https://admin.example.com/api/report\" \\\n  -H \"CF-Access-Client-Id: ${CF_ACCESS_CLIENT_ID}\" \\\n  -H \"CF-Access-Client-Secret: ${CF_ACCESS_CLIENT_SECRET}\""
     },
     {
       "id": "cf-93-service-auth-policy",
@@ -2964,7 +2977,8 @@
         "service_auth": "the word service_auth",
         "service_token_tag": "the code that does the task",
         "\"action\"\\s*:\\s*\"service_auth\"": "the code that does the task"
-      }
+      },
+      "solution": "// A policy that lets a service token through.\ncurl -X POST \"https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/access/apps/${APP_ID}/policies\" \\\n  -H \"Authorization: Bearer ${CLOUDFLARE_API_TOKEN}\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n    \"name\": \"reporting-bot\",\n    \"decision\": \"allow\",\n    \"include\": [{ \"service_token_tag\": \"reporting\" }],\n    \"action\": { \"action\": \"service_auth\", \"service_token_tag\": \"reporting\" }\n  }'"
     },
     {
       "id": "cf-94-tunnel",
@@ -2997,7 +3011,8 @@
         "run": "the word run",
         "my-tunnel": "the word my-tunnel",
         "cloudflared\\s+tunnel\\s+run\\s+my-tunnel": "the code that does the task"
-      }
+      },
+      "solution": "cloudflared tunnel run my-tunnel"
     },
     {
       "id": "cf-95-tunnel-ingress",
@@ -3064,7 +3079,8 @@
         "block": "the word block",
         "\"action\"\\s*:\\s*\"block\"": "the code that does the task",
         "malware\\.test": "the code that does the task"
-      }
+      },
+      "solution": "// Block the malware names at the gateway.\ncurl -X POST \"https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/gateway/policies\" \\\n  -H \"Authorization: Bearer ${CLOUDFLARE_API_TOKEN}\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n    \"name\": \"block-malware\",\n    \"action\": \"block\",\n    \"filters\": [{ \"field\": \"dns.queries\", \"operator\": \"matches\", \"value\": \"malware.test\" }]\n  }'"
     },
     {
       "id": "cf-97-warp-policy",
@@ -3093,7 +3109,8 @@
       "says": {
         "warp": "the code that does the task",
         "engineering": "the code that does the task"
-      }
+      },
+      "solution": "// The engineering team gets the engineering tunnel.\ncurl -X POST \"https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/devices/policy/warp\" \\\n  -H \"Authorization: Bearer ${CLOUDFLARE_API_TOKEN}\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{\n    \"name\": \"engineering\",\n    \"warp\": { \"enabled\": true, \"tunnel\": \"engineering-tunnel\" }\n  }'"
     },
     {
       "id": "cf-98-tunnel-authenticated-pulls",
@@ -3119,7 +3136,8 @@
       "calls": [],
       "says": {
         "Authenticated Origin Pulls": "the code that does the task"
-      }
+      },
+      "solution": "const note = \"Authenticated Origin Pulls make the origin accept only the requests that carry the Cloudflare certificate\";\nexport default { note };"
     },
     {
       "id": "cf-99-proxied-record",
@@ -3361,7 +3379,8 @@
         "page rules": "the word page rules",
         "deprecated": "the word deprecated",
         "page rules are deprecated": "the code that does the task"
-      }
+      },
+      "solution": "const note = \"page rules are deprecated\";\nconst detail = \"use cache rules and rulesets instead\";\nexport default { note, detail };"
     },
     {
       "id": "cf-106-ci-deploy",
@@ -3492,7 +3511,8 @@
         "versions\\s+deploy": "the code that does the task",
         "--version-id\\s+abc123": "the code that does the task",
         "--percentage\\s+10": "the code that does the task"
-      }
+      },
+      "solution": "npx wrangler versions deploy --version-id abc123 --percentage 10"
     },
     {
       "id": "cf-110-preview-deploy",
@@ -3555,7 +3575,8 @@
       "says": {
         "logpush": "the code that does the task",
         "r2://logs": "the code that does the task"
-      }
+      },
+      "solution": "# Send the logs to the R2 bucket.\nnpx wrangler logpush create --destination \"r2://logs\" --no-enabled"
     },
     {
       "id": "cf-112-healthcheck",

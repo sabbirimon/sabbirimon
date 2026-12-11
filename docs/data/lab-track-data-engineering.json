@@ -1192,7 +1192,8 @@
         "register_schema": "the word register_schema",
         "orders-value": "the word orders-value",
         "BACKWARD": "the code that does the task"
-      }
+      },
+      "solution": "schema = {\n    \"type\": \"record\",\n    \"name\": \"orders-value\",\n    \"namespace\": \"payments\",\n    \"fields\": [\n        {\"name\": \"order_id\", \"type\": \"string\"},\n        {\"name\": \"amount\", \"type\": \"double\"},\n        {\"name\": \"currency\", \"type\": \"string\"},\n        {\"name\": \"created_at\", \"type\": \"string\"},\n    ],\n}\n\nregistry.register_schema(\"orders-value\", schema, version=1, compatibility=\"BACKWARD\")"
     },
     {
       "id": "de-36-lineage",
@@ -1222,7 +1223,8 @@
         "add_lineage": "the code that does the task",
         "stg_customers": "the word stg_customers",
         "raw_customers": "the word raw_customers"
-      }
+      },
+      "solution": "registry.add_lineage(\n    model_name=\"stg_customers\",\n    source=\"raw_customers\",\n    columns=[\"customer_id\", \"name\", \"email\", \"country\"],\n    job=\"dbt_customer_staging\",\n)"
     },
     {
       "id": "de-37-freshness",

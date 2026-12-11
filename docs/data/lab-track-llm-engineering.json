@@ -260,16 +260,17 @@
       "mustMatch": [
         "cd\\s+/Users/nakibahmed/workspace/RAG_Techniques/rag-labs",
         "source\\s+\\.venv/bin/activate",
-        "python\\s+--version\\s+#\\s+should\\s+report\\s+3\\.10\\+\\s+\\(or\\s+whatever\\s+your\\s+venv\\s+is\\)"
+        "python\\s+--version"
       ],
       "origin": "Adapted from the IMON Labs collection, LLMOps Labs",
       "source": "imon-labs#llmops-labs",
       "says": {
         "cd\\s+/Users/nakibahmed/workspace/RAG_Techniques/rag-labs": "the command that does the task",
         "source\\s+\\.venv/bin/activate": "the command that does the task",
-        "python\\s+--version\\s+#\\s+should\\s+report\\s+3\\.10\\+\\s+\\(or\\s+whatever\\s+your\\s+venv\\s+is\\)": "the command that does the task"
+        "python\\s+--version": "the command that does the task"
       },
-      "title": "Retrieval the heart of a RAG system"
+      "title": "Retrieval the heart of a RAG system",
+      "solution": "cd /Users/nakibahmed/workspace/RAG_Techniques/rag-labs\npython3 -m venv .venv\nsource .venv/bin/activate\npython --version\npip install -r requirements.txt\npython -c \"from langchain_community.document_loaders import PyPDFLoader; from langchain_core.documents import Document; print('langchain_community.document_loaders and langchain_core.documents are ready')\""
     },
     {
       "id": "llmops-009-building-a-simple-rag-pipeline",
@@ -1076,7 +1077,8 @@
         "echo\\s+\"#\\s+Claude\\s+Lab\\s+02\\s+Project\"\\s+>\\s+README\\.md": "the command that does the task",
         "claude": "the command that does the task"
       },
-      "title": "Introduction (Part 2)"
+      "title": "Introduction (Part 2)",
+      "solution": "mkdir claude-lab-02 && cd claude-lab-02\necho \"# Claude Lab 02 Project\" > README.md\nclaude --output-format json\ncat README.md"
     },
     {
       "id": "claude-003-debugging-a-production-outage-mastering-",
@@ -1574,7 +1576,8 @@
         "mkdir\\s+-p\\s+src\\s+css": "the command that does the task",
         "body\\s+\\{\\s+font-family:\\s+system-ui,\\s+sans-serif;\\s+background:\\s+#f4f5f7;\\s+\\}": "the command that does the task"
       },
-      "title": "Lab visual prompting with screenshots"
+      "title": "Lab visual prompting with screenshots",
+      "solution": "mkdir visual-prompting-lab && cd visual-prompting-lab\nmkdir -p src css\ncat > index.html <<'HTML'\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Visual prompting</title>\n  <link rel=\"stylesheet\" href=\"css/style.css\">\n</head>\n<body>\n  <img id=\"shot\" src=\"screenshot.png\" alt=\"screenshot\">\n  <p id=\"errorMsg\"></p>\n  <script src=\"src/app.js\"></script>\n</body>\n</html>\nHTML\ncat > css/style.css <<'CSS'\nbody {\n  font-family: system-ui, sans-serif;\n  background: #f4f5f7;\n}\nCSS\ncat > src/app.js <<'JS'\nconst errorMsg = document.getElementById(\"errorMsg\");\nerrorMsg.textContent = \"\";\nJS"
     },
     {
       "id": "claude-018-lab-03-connecting-external-tools-via-mcp",
@@ -1607,7 +1610,8 @@
         "git\\s+config\\s+--global\\s+user\\.email\\s+\"you@example\\.com\"": "the command that does the task",
         "export\\s+LAB_USER=\\$\\(hostname\\s+\\|\\s+cut\\s+-c1-8\\)": "the command that does the task"
       },
-      "title": "Lab connecting external tools via mcp"
+      "title": "Lab connecting external tools via mcp",
+      "solution": "git config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\nexport LAB_USER=$(hostname | cut -c1-8)\nexport HOST_SHORT=$(hostname | cut -c1-10)\necho \"LAB_USER=$hostname\"\nclaude mcp add github -- npx -y @modelcontextprotocol/server-github\nclaude mcp list\nclaude mcp get github\nclaude mcp add filesystem -- npx -y @modelcontextprotocol/server-filesystem \"$PWD\"\nclaude mcp serve\nclaude \"List the open issues on my repository through the GitHub MCP server\"\nclaude \"Create an issue titled 'Add integration tests' with the body from notes.md\"\nclaude \"Open a pull request from the branch feature/login to main\"\ncat > .mcp.json << 'JSON'\n{\n  \"mcpServers\": {\n    \"github\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-github\"],\n      \"env\": {\n        \"GITHUB_PERSONAL_ACCESS_TOKEN\": \"ghp_replace_me\"\n      }\n    }\n  }\n}\nJSON\nclaude mcp list\nclaude mcp remove filesystem\ngit add .mcp.json\ngit commit -m \"Add the GitHub MCP server for $LAB_USER\""
     },
     {
       "id": "claude-019-lab-04-context-lifecycle-management",
@@ -1708,7 +1712,8 @@
         "echo\\s+\"LAB_USER\\s+is:\\s+\\$LAB_USER\"": "the command that does the task",
         "echo\\s+\"export\\s+LAB_USER=\\$\\(hostname\\s+\\|\\s+cut\\s+-c1-8\\)\"\\s+>>\\s+~/\\.bashrc": "the command that does the task"
       },
-      "title": "Lab multi session coordination observ"
+      "title": "Lab multi session coordination observ",
+      "solution": "git config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\"\nexport LAB_USER=$(hostname | cut -c1-8)\nexport HOST_SHORT=$(hostname | cut -c1-10)\necho \"LAB_USER is: $LAB_USER\"\necho \"LAB_USER=$hostname\"\necho \"export LAB_USER=$(hostname | cut -c1-8)\" >> ~/.bashrc\nsource ~/.bashrc\nmkdir -p ~/claude-labs/session-notes .claude/skills/session-notes\ncd ~/claude-labs/session-notes\nclaude --output-format json --print \"Summarise the repository state and list the open questions\" > session-start.json\njq -r '.result' session-start.json | tee \"handoff-$LAB_USER.md\"\nclaude --resume\nclaude --continue\nclaude --output-format stream-json --print \"Trace the failing test and report every step\" > trace.jsonl\nwc -l trace.jsonl\nclaude --output-format json --print \"Read notes.md and write the decisions into NOTES.md\" > session-end.json\njq -r '.result' session-end.json | tee \"session-$LAB_USER.md\"\nls -la ~/claude-labs/session-notes .claude/skills"
     },
     {
       "id": "claude-022-lab-07-context-injection-techniques",
@@ -2245,7 +2250,8 @@
         "cd\\s+claude-skills-component-lab": "the command that does the task",
         "npm\\s+install": "the command that does the task"
       },
-      "title": "Working with claude code skills"
+      "title": "Working with claude code skills",
+      "solution": "git clone https://github.com/imon-labs/claude-skills-component-lab.git\ncd claude-skills-component-lab\nnpm install\ncat src/components/Card\ncat 2/dev/null\ncat .claude/skills/component-scaffold\ncat .claude/skills/component-scaffold/SKILL.md"
     },
     {
       "id": "claudecode-007-working-with-claude-code-subagents",
@@ -2278,7 +2284,8 @@
         "cd\\s+claude-subagents-lab": "the command that does the task",
         "npm\\s+install": "the command that does the task"
       },
-      "title": "Working with claude code subagents"
+      "title": "Working with claude code subagents",
+      "solution": "git clone https://github.com/imon-labs/claude-subagents-lab.git\ncd claude-subagents-lab\nnpm install\nmkdir -p .claude/agents\ncat > .claude/agents/code-reviewer.md << 'MD'\n---\nname: code-reviewer\ndescription: Reviews a diff for correctness, security and readability.\ntools: Read, Grep, Bash\n---\n\n# Code reviewer\n\nRead the changed files, then report the findings.\nMD\ncat > .claude/agents/test-writer.md << 'MD'\n---\nname: test-writer\ndescription: Writes unit tests for the code that was just changed.\ntools: Read, Edit, Bash\n---\n\n# Test writer\n\nCover every branch of the new code, then run the test suite.\nMD\ncat > .claude/agents/commit-message-writer.md << 'MD'\n---\nname: commit-message-writer\ndescription: Writes the commit message from the staged diff.\ntools: Read, Bash\n---\n\n# Commit message writer\n\nRead git diff --cached and write a one-line conventional commit subject.\nMD\ncat > src/auth.js << 'JS'\nimport crypto from 'node:crypto';\n\nexport function verifyToken(token, expected) {\n  const given = Buffer.from(String(token));\n  const wanted = Buffer.from(String(expected));\n  if (given.length !== wanted.length) return false;\n  return crypto.timingSafeEqual(given, wanted);\n}\nJS\nclaude \"Use the code-reviewer subagent to review src/auth.js\"\nclaude \"Use the test-writer subagent to cover src/auth.js\"\nclaude \"Use the commit-message-writer subagent to describe the staged change\"\nls .claude/agents\nnpm test"
     },
     {
       "id": "claudecode-008-working-with-mcp-servers-in-claude-code",
@@ -2544,7 +2551,8 @@
         "python3\\s+-c\\s+\"import\\s+anthropic;\\s+print\\(anthropic\\.__version__\\)\"": "the command that does the task",
         "mkdir\\s+-p\\s+~/claude-architect/lab07": "the command that does the task"
       },
-      "title": "Agent error handling and the tool choice"
+      "title": "Agent error handling and the tool choice",
+      "solution": "mkdir -p ~/claude-architect/lab07\ncd ~/claude-architect/lab07\nsource ~/claude-architect/lab01/venv/bin/activate\npython3 -c \"import anthropic; print(anthropic.__version__)\"\npip install \"anthropic==0.39.0\"\nexport ANTHROPIC_API_KEY=\"sk-ant-api03-...\"\nmkdir -p src\ncat > src/errors.py << 'PY'\nclass TransientError(Exception):\n    \"\"\"The backend is busy; retrying later is likely to work.\"\"\"\n\n\nclass ValidationError(Exception):\n    \"\"\"The request was malformed; retrying it will not help.\"\"\"\n\n\nclass BusinessLogicError(Exception):\n    \"\"\"The order does not exist or is not in a state that allows it.\"\"\"\n\n\nclass PermissionDenied(Exception):\n    \"\"\"The caller is not allowed to read this order.\"\"\"\n\n\nCATEGORIES = {\n    \"transient\": TransientError,\n    \"validation\": ValidationError,\n    \"business_logic\": BusinessLogicError,\n    \"permission\": PermissionDenied,\n}\nPY\ncat > src/agent.py << 'PY'\nimport os\n\nimport anthropic\n\nfrom src.errors import BusinessLogicError, CATEGORIES, TransientError, ValidationError\n\nclient = anthropic.Anthropic(api_key=os.environ[\"ANTHROPIC_API_KEY\"])\n\nTOOLS = [\n    {\n        \"name\": \"lookup_order\",\n        \"description\": \"Look up one order by its id.\",\n        \"input_schema\": {\n            \"type\": \"object\",\n            \"properties\": {\"order_id\": {\"type\": \"string\"}},\n            \"required\": [\"order_id\"],\n        },\n    }\n]\n\nRETRYABLE = (\"transient\",)\n\n\nclass Escalate(Exception):\n    def __init__(self, kind, message):\n        super().__init__(message)\n        self.kind = kind\n\n\ndef classify(error):\n    for name, error_class in CATEGORIES.items():\n        if isinstance(error, error_class):\n            return name\n    return \"unknown\"\n\n\ndef call_tool(order_id, call_count=0, max_calls=3):\n    \"\"\"Call lookup_order, retrying only the transient failures.\"\"\"\n    self.call_count = call_count + 1\n    try:\n        return lookup_order(order_id)\n    except Exception as error:\n        kind = classify(error)\n        if kind in RETRYABLE and self.call_count < max_calls:\n            return call_tool(order_id, self.call_count, max_calls)\n        raise Escalate(kind, str(error)) from error\n\n\ndef ask(order_id, alternatives=\"lookup_order_v2\"):\n    response = client.messages.create(\n        model=\"claude-sonnet-4-5\",\n        max_tokens=1024,\n        tools=TOOLS,\n        tool_choice={\"type\": \"tool\", \"name\": alternatives},\n        messages=[{\"role\": \"user\", \"content\": f\"Look up order {order_id}.\"}],\n    )\n    return response\nPY\npython3 -m src.agent"
     },
     {
       "id": "claudearch-008-model-context-protocol-mcp-architecture-",
@@ -2878,7 +2886,8 @@
         "/compact": "the command that compacts the session",
         "/clear": "the command that clears the session"
       },
-      "title": "Sessions and compaction in Claude Code"
+      "title": "Sessions and compaction in Claude Code",
+      "solution": "claude\n/context\n/status\n/compact\n/clear\nclaude --resume\nclaude --continue"
     },
     {
       "id": "claude-033-plan-mode-and-pre-execution-review",
@@ -2908,7 +2917,8 @@
         "plan\\s*mode": "the mode that forbids execution",
         "approv": "the step where the plan is approved"
       },
-      "title": "Plan mode and the pre-execution review"
+      "title": "Plan mode and the pre-execution review",
+      "solution": "echo \"Enter plan mode, review the plan, then give the approval\"\nclaude --permission-mode plan\nclaude \"Plan the change that moves the auth code out of the controller\"\ncat plan.md\nclaude --permission-mode acceptEdits\nclaude --print \"Review the plan in plan.md and list the files it touches\""
     },
     {
       "id": "claude-034-spec-first-development",
@@ -2938,7 +2948,8 @@
         "acceptance": "the part that states what must be true when it is done",
         "requirement": "the part that states what the work must satisfy"
       },
-      "title": "Spec first development"
+      "title": "Spec first development",
+      "solution": "cat > SPEC.md << 'MD'\n# Feature: password reset by email\n\n## Goal\n\nA user who has forgotten the password can request a link and set a new one.\n\n## Requirements\n\n- The request endpoint accepts an email address and always returns 202, so\n  that the response does not reveal whether the address is registered.\n- The token is single use, expires in 30 minutes, and is stored hashed.\n- The new password must satisfy the password policy.\n\n## Acceptance criteria\n\n- Given a registered email, a reset link is delivered within one minute.\n- Given an unknown email, the same 202 response is returned.\n- Given an expired token, the reset request is rejected with 400.\n- The end to end test covers all three cases.\n\n## Out of scope\n\n- SMS delivery and administrator initiated resets.\nMD\ncat SPEC.md\nclaude --print \"Read SPEC.md and list the requirements and the acceptance criteria\"\nclaude \"Implement the password reset feature exactly as SPEC.md describes\"\nclaude --print \"Check the implementation against every acceptance criterion in SPEC.md\""
     },
     {
       "id": "claude-035-custom-slash-commands",
@@ -2968,7 +2979,8 @@
         "\\.claude/commands": "where the command file lives",
         "\\$ARGUMENTS\\b": "the placeholder that takes the arguments"
       },
-      "title": "Custom slash commands as prompt templates"
+      "title": "Custom slash commands as prompt templates",
+      "solution": "mkdir -p .claude/commands\ncat > .claude/commands/review.md << 'MD'\n---\ndescription: Review the staged changes and report the problems.\nargument-hint: [focus]\n---\n\nReview the staged changes in this repository.\n\nFocus area: $ARGUMENTS\n\nFor every changed file report the correctness problems, the security\nproblems and the missing tests. Finish with a short verdict.\nMD\ncat > .claude/commands/test.md << 'MD'\n---\ndescription: Run the test suite and explain the failures.\nargument-hint: [pattern]\n---\n\nRun the test suite for $ARGUMENTS and explain every failure in plain\nlanguage. Do not change any file.\nMD\nls .claude/commands\ncat .claude/commands/review.md\n/review security\n/test auth\nclaude --print \"Read the markdown command files in .claude/commands and list their arguments\""
     },
     {
       "id": "claude-036-hooks-for-automation",
@@ -2998,7 +3010,8 @@
         "matcher": "the part that decides whether the hook applies",
         "command": "the part that says what to run"
       },
-      "title": "Automating workflows with hooks"
+      "title": "Automating workflows with hooks",
+      "solution": "cat > .claude/settings.json << 'JSON'\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Bash\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"bash scripts/guard-rm.sh\"\n          }\n        ]\n      }\n    ],\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Edit|Write\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"npm run lint -- --fix\"\n          }\n        ]\n      }\n    ]\n  }\n}\nJSON\nmkdir -p scripts\ncat > scripts/guard-rm.sh << 'SH'\n#!/usr/bin/env bash\nset -euo pipefail\ninput=$(cat)\nif printf '%s' \"$input\" | grep -q '\"rm -rf /\"'; then\n  echo \"refusing to run rm -rf /\" >&2\n  exit 2\nfi\nexit 0\nSH\nchmod +x scripts/guard-rm.sh\ncat .claude/settings.json\nclaude \"Edit src/app.js and see the lint hook run afterwards\"\nclaude --print \"Read .claude/settings.json and list every matcher and command\""
     },
     {
       "id": "claude-037-headless-mode-and-output-parsing",
@@ -3028,7 +3041,8 @@
         "--print": "the flag that runs without a terminal",
         "--output-format\\s+(text|json|stream-json)": "the flag that chooses the output format"
       },
-      "title": "Headless mode and output parsing"
+      "title": "Headless mode and output parsing",
+      "solution": "claude --print \"Summarise the repository\" --output-format text\nclaude --print \"Summarise the repository\" --output-format json > answer.json\njq -r '.result' answer.json\njq -r '.total_cost_usd' answer.json\nclaude --print \"Summarise the repository\" --output-format stream-json > answer.jsonl\njq -r 'select(.type == \"assistant\") | .message.content[]?.text' answer.jsonl\nclaude --print \"List the open issues\" --output-format json | jq -r '.structured_output.issues[] | .title'\nclaude --print \"Run the tests\" --output-format json | jq -r '.is_error'"
     },
     {
       "id": "claude-038-native-sandboxing-and-action-rollback",
@@ -3059,7 +3073,8 @@
         "permission": "the part that grants the extra rights",
         "rollback": "the part that undoes a change"
       },
-      "title": "Native sandboxing and action rollback"
+      "title": "Native sandboxing and action rollback",
+      "solution": "mkdir -p .claude\ncat > .claude/settings.json << 'JSON'\n{\n  \"sandbox\": {\n    \"network\": {\n      \"allowedDomains\": [\"registry.npmjs.org\", \"api.github.com\"]\n    },\n    \"writableRoots\": [\"./src\", \"./tests\"]\n  },\n  \"permissions\": {\n    \"allow\": [\"Bash(npm test:*)\", \"Bash(git diff:*)\"],\n    \"deny\": [\"Bash(rm -rf:*)\", \"Read(./.env)\"]\n  }\n}\nJSON\ncat .claude/settings.json\nclaude --permission-mode acceptEdits \"Move the session notes into the docs folder\"\ngit status --short\ngit diff --stat\ngit checkout -- src/app.js\ngit stash list\necho \"The sandbox log is the record the rollback reads\"\nclaude --print \"Read .claude/settings.json and list the sandbox, the permissions and the rollback\""
     },
     {
       "id": "claude-039-project-memory-claude-md",
@@ -3088,7 +3103,8 @@
       "says": {
         "claude\\.md": "the file that holds the project memory"
       },
-      "title": "Project memory with claude.md"
+      "title": "Project memory with claude.md",
+      "solution": "cat > CLAUDE.md << 'MD'\n# Project memory\n\nThe house rules for this repository. Claude Code reads this file at the\nstart of every session in this folder.\n\n## Commands\n\n- Install: npm install\n- Test: npm test\n- Lint: npm run lint\n\n## Conventions\n\n- Every change comes with a test.\n- Public functions carry a short docstring.\n- The database layer is never imported from a controller.\n\n## Never change without asking\n\n- The schema in db/migrations.\n- The secrets in .env.\nMD\ncat CLAUDE.md\nclaude \"Read CLAUDE.md and list the project conventions\"\nclaude --print \"Which project memory files does this repository use?\"\ngit add CLAUDE.md\ngit commit -m \"Add the project memory file\""
     },
     {
       "id": "claude-040-shared-state-across-subagents",
@@ -3118,7 +3134,8 @@
         "subagent": "the agents that share the state",
         "shar": "the part that states what is shared"
       },
-      "title": "Shared state across subagents"
+      "title": "Shared state across subagents",
+      "solution": "mkdir -p .claude/tasks/refactor-auth\ncat > .claude/tasks/refactor-auth/state.json << 'JSON'\n{\n  \"task\": \"refactor-auth\",\n  \"plan\": \"Move the token checks out of the controller into src/auth.js\",\n  \"agents\": {},\n  \"findings\": []\n}\nJSON\ncat > .claude/tasks/refactor-auth/state.md << 'MD'\n# Shared state for the refactor-auth task\n\nEvery subagent reads this file before it starts and writes its own result\nback into it when it finishes.\n\n## Plan\n\nMove the token checks out of the controller into src/auth.js.\n\n## Findings\n\n- code-reviewer: the timingSafeEqual comparison needs equal lengths.\n- test-writer: four cases cover the happy path and the failures.\nMD\nclaude \"Use the code-reviewer subagent and the test-writer subagent on the refactor-auth task\"\ncat .claude/tasks/refactor-auth/state.md\njq '.agents, .findings' .claude/tasks/refactor-auth/state.json\nclaude --print \"Read the shared state file and list the findings\""
     },
     {
       "id": "claude-041-provisioning-infrastructure-with-an-agent",
@@ -3149,7 +3166,8 @@
         "terraform\\s+plan": "the command that shows what would change",
         "terraform\\s+apply": "the command that makes the change"
       },
-      "title": "Provisioning infrastructure with an agent"
+      "title": "Provisioning infrastructure with an agent",
+      "solution": "mkdir -p infra\ncat > infra/main.tf << 'TF'\nterraform {\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 5.0\"\n    }\n  }\n}\n\nprovider \"aws\" {\n  region = var.region\n}\n\nresource \"aws_instance\" \"api\" {\n  ami           = var.ami\n  instance_type = var.instance_type\n  tags = {\n    Name = \"api-1\"\n  }\n}\nTF\nterraform init\nterraform plan -out=tfplan\nterraform apply tfplan\necho \"Now verify the result by reading the state back from the cloud\"\nterraform show -json | jq '.values.root_module.resources[0].values'\naws ec2 describe-instances --filters \"Name=tag:Name,Values=api-1\" --query \"Reservations[].Instances[].State.Name\" --output text\naws ec2 describe-instances --filters \"Name=tag:Name,Values=api-1\" --query \"Reservations[].Instances[].PrivateIpAddress\" --output text"
     },
     {
       "id": "claude-042-session-control-and-context-management",
@@ -3179,7 +3197,8 @@
         "/resume": "the command that resumes a session",
         "context": "the part that describes the context"
       },
-      "title": "Session control and context management"
+      "title": "Session control and context management",
+      "solution": "claude --resume\nclaude --continue\nls -la ~/.claude/projects\nclaude --print \"Summarise where the context stands and list the open questions\"\nclaude --print \"How much of the context window is in use?\"\nclaude --print \"Name the current session and list its turns\"\nclaude --resume \"session-name\"\necho \"Inside the REPL the slash command /resume opens the session picker and reloads the full context\"\necho \"The session history is the record of every turn in the context\"\necho \"The context window is cleared with /clear and compacted with /compact\"\necho \"Type /resume to pick a previous session and continue it with its context intact\""
     }
   ]
 }

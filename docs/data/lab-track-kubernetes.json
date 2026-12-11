@@ -1011,7 +1011,8 @@
         "ExternalSecret": "the code that does the task",
         "secretStoreRef": "the code that does the task",
         "vault": "the word vault"
-      }
+      },
+      "solution": "apiVersion: external-secrets.io/v1beta1\nkind: ExternalSecret\nmetadata:\n  name: api-secret\n  namespace: production\nspec:\n  refreshInterval: 1h\n  secretStoreRef:\n    name: vault\n    kind: ClusterSecretStore\n  target:\n    name: api-secret\n    creationPolicy: Owner\n  data:\n    - secretKey: DB_PASSWORD\n      remoteRef:\n        key: prod/api\n        property: db_password"
     },
     {
       "id": "k8s-29-mount-config",
@@ -1231,7 +1232,8 @@
         "efs": "the code that does the task",
         "fs-12345678": "the code that does the task",
         "server": "the word server"
-      }
+      },
+      "solution": "volumes:\n- name: shared\n  efs:\n    server: efs-12345678.efs.us-east-1.amazonaws.com\n    path: /\n    volumeId: fs-12345678"
     },
     {
       "id": "k8s-35-backup-pvc",
@@ -1266,7 +1268,8 @@
         "api-data": "the word api-data",
         "production": "the word production",
         "velero\\s+backup\\s+create": "the code that does the task"
-      }
+      },
+      "solution": "velero backup create api-data-backup \\\n  --include-resources persistentvolumeclaims \\\n  --selector app=api \\\n  --namespace production \\\n  --volume-namespace production \\\n  --ttl 720h\nvelero backup describe api-data-backup --details\nkubectl get backup api-data-backup -n production"
     },
     {
       "id": "k8s-36-pv-reclaim",
@@ -1930,7 +1933,8 @@
         "backup_name": "the word backup_name",
         "pvcs": "the word pvcs",
         "def\\s+restore_plan": "the code that does the task"
-      }
+      },
+      "solution": "def restore_plan(namespace, backup_name, pvcs):\n    \"\"\"Return the commands that restore a namespace and its claims.\"\"\"\n    commands = [\n        \"kubectl create namespace {}\".format(namespace),\n        \"velero restore create {} --namespace {}\".format(backup_name, namespace),\n    ]\n    for pvc in pvcs:\n        commands.append(\n            \"kubectl apply -n {ns} -f claim-{pvc}.yaml\".format(ns=namespace, pvc=pvc)\n        )\n        commands.append(\n            \"kubectl wait -n {ns} --for=condition=Bound pvc/{pvc} --timeout=120s\".format(\n                ns=namespace, pvc=pvc\n            )\n        )\n    commands.append(\"kubectl get pvc -n {}\".format(namespace))\n    return commands"
     }
   ]
 }
