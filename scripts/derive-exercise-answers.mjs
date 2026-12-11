@@ -20,6 +20,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { toExercise } from '../docs/lab-curriculum.js';
+import { scaffold } from './exercise-scaffolds.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dataDir = path.join(here, '..', 'docs', 'data');
@@ -96,11 +97,29 @@ function literalFromPattern(pattern) {
 }
 
 /**
+ * Does the text already contain the word?
+ *
+ * The checker looks for the word on its own, or on the last part of a
+ * dotted name, so the search here is the same. A word the answer already
+ * has does not need a scaffold line for it.
+ */
+function hasWord(text, word) {
+  if (!text || !word) return false;
+  const tail = String(word).includes('.') ? String(word).split('.').pop() : String(word);
+  const escaped = String(tail).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp('(^|[^\\w$])' + escaped + '(?![\\w$])', 'i').test(text);
+}
+
+/**
  * The candidate answer for an exercise.
  *
  * Every `mustMatch` pattern gives a line. The lines are put in the order
  * the patterns are listed, because the checker looks for all of them and
  * the usual shape of an answer is the order of the steps.
+ *
+ * The patterns describe one step. The words in `mustContain` describe the
+ * steps around it - the install before the tool runs, the metadata every
+ * Kubernetes object needs. Those steps are added from the scaffold table.
  */
 function candidate(entry) {
   const patterns = Array.isArray(entry.mustMatch) ? entry.mustMatch : [];
@@ -111,7 +130,17 @@ function candidate(entry) {
     if (!literal) continue;
     if (!lines.includes(literal)) lines.push(literal);
   }
-  return lines.join('\n');
+  let text = lines.join('\n');
+
+  const words = Array.isArray(entry.mustContain) ? entry.mustContain : [];
+  const missing = words.filter(word => !hasWord(text, word));
+  if (missing.length) {
+    for (const line of scaffold(entry, missing)) {
+      if (!lines.includes(line)) lines.push(line);
+    }
+    text = lines.join('\n');
+  }
+  return text;
 }
 
 let total = 0;
