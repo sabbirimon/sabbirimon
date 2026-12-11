@@ -6480,6 +6480,25 @@ function saveFresh(){if(!S||S.screen!=="game"||!S.saveStale||document.hidden)ret
    WEBSITE: home, about, support, routing
    ========================================================= */
 const CREATOR="AmirHussein Akhwand",CONTACT="contact@ticketrushgame.com",KOFI="https://ko-fi.com/ticketrushgame";
+/* IMON addition: the branding. The game was made by ${CREATOR} and is now
+   part of IMON.world, so the site pages must read as IMON's own product with
+   upstream credited as the original author, not as the owner.
+
+   These are the facts of the port, stated once:
+   - the original game and its author, for the credit line;
+   - IMON's own links, for the nav and the contact block;
+   - the contact route IMON can actually answer. There is no public email on
+     imon.com.bd, so a GitHub issue is the honest one. Sending a reader to the
+     upstream author's inbox about our pages would be wrong. */
+const UPSTREAM_URL="https://ticketrushgame.com/";
+const IMON_HOME="../";
+const IMON_GITHUB="https://github.com/sabbirimon";
+const IMON_ISSUES="https://github.com/sabbirimon/imon-world-source/issues";
+const IMON_WHATSAPP="https://wa.me/imons";
+/* IMON addition: the site's own sections, for the site nav. The wordmark
+   keeps "Ticket Rush" as the product name, because that is what people call
+   it, but it sits behind the IMON mark and points home. */
+const IMON_SECTIONS=[["Courses","../courses.html"],["Labs","../#learn"],["Arcade","../arcade/"],["Watch","../watch/"],["Guide","../guide/"]];
 /* IMON addition: the tip button is gone. The upstream build asks for money in
    five places - the top bar, the mobile menu, the home page hero, the support
    band and the footer - and none of them belong on a page that lives inside
@@ -6666,12 +6685,20 @@ const SITE=[
 const IG="https://instagram.com/ticketrushgame";
 // Socials: "Find us on" on the home page, the footer and About > Contact
 const TIKTOK="https://www.tiktok.com/@ticketrushgame";
+/* IMON addition: the social row now points at IMON's own accounts. Upstream's
+   Instagram and TikTok belong to the original author and post about his
+   game, not about this port, so sending a reader there from these pages was
+   wrong. The upstream handles stay in the credits, where they belong. */
 const SOC_SVG={
  ig:`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg>`,
- tt:`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 2.5h3.1c.25 2.1 1.6 3.6 3.8 3.8v3.1a7 7 0 0 1-3.8-1.2v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .6 0 .9.1v3.2a2.8 2.8 0 1 0 1.9 2.6z"/></svg>`,};
-const SOCIALS=[{k:"ig",name:"Instagram",url:IG,handle:"@ticketrushgame",line:"New updates, sneak peeks and behind the scenes."},
- {k:"tt",name:"TikTok",url:TIKTOK,handle:"@ticketrushgame",line:"Short clips of the calls, tickets and fixes in the game."}];
-const socA=(s,cls,inner)=>`<a href="${s.url}" target="_blank" rel="noopener" class="${cls}" aria-label="Ticket Rush on ${s.name}">${inner}</a>`;
+ tt:`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 2.5h3.1c.25 2.1 1.6 3.6 3.8 3.8v3.1a7 7 0 0 1-3.8-1.2v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .6 0 .9.1v3.2a2.8 2.8 0 1 0 1.9 2.6z"/></svg>`,
+ gh:`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-1.9c-3.12.68-3.78-1.5-3.78-1.5-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.94.1-.73.39-1.22.71-1.5-2.49-.28-5.11-1.25-5.11-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.26-5.13 5.54.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8z"/></svg>`,
+ yt:`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 0 0-2-2C18.6 4 12 4 12 4s-6.6 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 0 0 2 2c1.9.4 8.5.4 8.5.4s6.6 0 8.5-.4a2.9 2.9 0 0 0 2-2C23 15.8 23 12 23 12zM9.8 15.5v-7l6 3.5z"/></svg>`,
+ fb:`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>`};
+const SOCIALS=[{k:"gh",name:"GitHub",url:IMON_GITHUB,handle:"sabbirimon",line:"The source for this port, and every other project on IMON.world."},
+ {k:"yt",name:"YouTube",url:"https://youtube.com/@sabbirimon",handle:"@sabbirimon",line:"Videos on the labs, the games and how they were built."},
+ {k:"fb",name:"Facebook",url:"https://www.facebook.com/mr.sabbirimon/",handle:"Sabbir Hassan Imon",line:"Updates and the odd behind-the-scenes note."}];
+const socA=(s,cls,inner)=>`<a href="${s.url}" target="_blank" rel="noopener" class="${cls}" aria-label="IMON.world on ${s.name}">${inner}</a>`;
 function socialRow(cls){return`<div class="w-socrow ${cls||""}">${SOCIALS.map(s=>socA(s,"w-socdot w-soc-"+s.k,SOC_SVG[s.k])).join("")}</div>`}
 // Mini games showcase (home page and The game page). Cards open the mini games hub.
 const miniSite=()=>[{k:"cmd",name:"Prompt Panic",skill:"Command Prompt",desc:"A coworker describes the problem. Type the command that checks or fixes it."},
@@ -6726,12 +6753,13 @@ function siteNav(active){
    ${g.subs.length||g.link?`<ul class="w-drop">${g.subs.map(s=>`<li><a href="${wLink(g.id,s[0])}">${s[1]}</a></li>`).join("")}${g.link?`<li><a href="${g.link}">${g.linkLabel||"Guide"}</a></li>`:""}</ul>`:""}</li>`;
   return`${active==="play"?"":'<button type="button" class="w-skip" data-wskip>Skip to content</button>'}<header class="w-top"><div class="tr-imonbar"><div class="tr-imonin">
    <a href="../" class="tr-imonbrand" aria-label="IMON.world home"><span class="tr-imonmark" aria-hidden="true">I</span><span class="tr-imonword">IMON.WORLD</span><span class="tr-imonsep" aria-hidden="true"></span><span class="tr-imonproduct">Ticket Rush</span></a>
-   <nav class="w-nav tr-gamenav" aria-label="Site"><ul class="w-tabs">${SITE.map(grp).join("")}</ul></nav>
+   <nav class="w-nav tr-gamenav" aria-label="Site"><ul class="w-tabs">${SITE.map(grp).join("")}</ul>
+    <ul class="w-tabs w-tabsimon" aria-label="IMON.world"><li class="w-tab w-tabimon"><a href="${IMON_HOME}" class="w-tablink">IMON.world</a></li></ul></nav>
    <div class="w-acts">
     ${active==="play"?"":'<a href="#play" class="w-btn w-btn-go">Play free</a>'}
     <button class="w-menubtn" type="button" aria-expanded="false" aria-controls="w-menu" data-wmenu><span class="w-bars" aria-hidden="true"></span><span class="w-menut">Menu</span></button></div></div>
    <div class="w-menu" id="w-menu" hidden><a href="#home" class="w-menuhome">Home</a>${SITE.map(g=>`<div class="w-menugrp"><a href="${wLink(g.id)}" class="w-menuh">${g.label}${g.isNew?'<span class="w-newtag">New</span>':""}</a>${g.subs.map(s=>`<a href="${wLink(g.id,s[0])}">${s[1]}</a>`).join("")}${g.link?`<a href="${g.link}">${g.linkLabel||"Guide"}</a>`:""}</div>`).join("")}
-    <div class="w-menugrp w-menuimon"><a href="../" class="w-menuh">IMON.world</a><a href="../courses.html">Courses</a><a href="../support.html">Device Support Lab</a><a href="../arcade/">Pixel Arcade</a><a href="guide.html">Full guide</a></div>
+    <div class="w-menugrp w-menuimon"><a href="${IMON_HOME}" class="w-menuh">IMON.world</a>${IMON_SECTIONS.map(([l,h])=>`<a href="${h}">${l}</a>`).join("")}<a href="guide.html">Full guide</a></div>
     <div class="w-menuacts">${kofiBtn("w-btn-quiet")}${active==="play"?"":'<a href="#play" class="w-btn w-btn-go">Play free</a>'}</div></div></header>`;
 }
 // The bar under a page's title that jumps to its sections (and shows which one you're reading)
@@ -6744,22 +6772,29 @@ function pageHead(id,lead){const g=SITE.find(x=>x.id===id);return`<header class=
 function aboutHead(){return`<header class="w-phead w-abouthead"><div class="w-wrap">
   <div class="w-aboutgrid">
    <div class="w-abouttxt"><p class="w-aboutkick">About &amp; Credits</p><h1>About Ticket Rush</h1>
-    <p class="w-lead">Why Ticket Rush exists, who makes it, how your data is handled, and how to get in touch. Free, with no ads and no accounts.</p>
+    <p class="w-lead">What Ticket Rush is, who made it, what was added in this version, how your data is handled, and how to get in touch. Free, with no ads and no accounts.</p>
     <div class="w-aboutacts"><a href="${wLink("play")}" class="w-btn w-btn-go">Play free</a><a href="${wLink("about","contact")}" class="w-btn w-btn-quiet">Credits &amp; links</a></div></div>
    <aside class="w-aboutcard"><p class="w-kick">At a glance</p>
     <ul class="w-aboutlist">
      <li><b>Cost</b><span>Free. No ads, no accounts, no sign-up.</span></li>
      <li><b>Your data</b><span>Stays in your browser. Exportable and restorable.</span></li>
      <li><b>What it is</b><span>A free training simulation for a Tier 1 help desk.</span></li>
-     <li><b>Made by</b><span>${CREATOR}, and ported to IMON.world.</span></li></ul>
+     <li><b>Made by</b><span>${CREATOR}. Ported and extended by IMON.world.</span></li></ul>
     <p class="w-aboutfoot"><a href="${wLink("about","story")}">Read the story</a> &middot; <a href="${wLink("about","privacy")}">Privacy</a> &middot; <a href="${wLink("about","faq")}">Questions</a></p></aside>
   </div></div></header>${subNav("about")}`}
 const sec=(page,id,title,body,cls)=>`<section class="w-sec ${cls||""}" id="s-${page}-${id}"><div class="w-wrap">${title?`<h2>${title}</h2>`:""}${body}</div></section>`;
+/* IMON addition: the footer is IMON's, not upstream's. It used to carry
+   upstream's wordmark, upstream's Instagram and TikTok, and upstream's email
+   address - so a reader who wanted to report a bug on these pages would have
+   written to the original author about a game he does not maintain. The word
+   mark is now the IMON mark with the product name behind it, the social row
+   points at IMON, and the upstream credit is a single honest line. */
 function siteFooter(){return`<footer class="w-foot"><div class="w-wrap">
-  <div class="w-foottop"><div class="w-footbrand"><a href="#home" class="w-mark">TICKET RUSH</a><p>Your first IT job, before your first IT job.</p>
-   <div class="w-footacts"><a href="#play" class="w-btn w-btn-go">Play free</a>${kofiBtn("w-btn-ghost")}</div><p class="w-footfind">Find us on</p>${socialRow("w-socrow-foot")}</div>
-   <div class="w-footcols">${SITE.map(g=>`<div><a href="${wLink(g.id)}" class="w-footh">${g.label}</a>${g.id==="minigames"?`<a href="#minigames">All five games</a><a href="#play/arcade">Open the arcade</a>`:g.subs.map(s=>`<a href="${wLink(g.id,s[0])}">${s[1]}</a>`).join("")}${g.link?`<a href="${g.link}">${g.linkLabel||"Guide"}</a>`:""}</div>`).join("")}</div></div>
-  <div class="w-footbase"><p>Originally created by ${CREATOR} (<a href="https://ticketrushgame.com/" target="_blank" rel="noopener">ticketrushgame.com</a>) &middot; Ported &amp; hosted on <a href="../">IMON.world</a>. Follow @ticketrushgame on <a href="${IG}" target="_blank" rel="noopener">Instagram</a> and <a href="${TIKTOK}" target="_blank" rel="noopener">TikTok</a>, or email <a href="mailto:${CONTACT}">${CONTACT}</a>.</p></div>
+  <div class="w-foottop"><div class="w-footbrand"><a href="${IMON_HOME}" class="w-mark w-markimon"><span class="w-markimon-i" aria-hidden="true">I</span><span class="w-markimon-w">IMON.WORLD</span><span class="w-markimon-p">Ticket Rush</span></a><p>Your first IT job, before your first IT job.</p>
+   <div class="w-footacts"><a href="#play" class="w-btn w-btn-go">Play free</a></div><p class="w-footfind">Find us on</p>${socialRow("w-socrow-foot")}</div>
+   <div class="w-footcols">${SITE.map(g=>`<div><a href="${wLink(g.id)}" class="w-footh">${g.label}</a>${g.id==="minigames"?`<a href="#minigames">All five games</a><a href="#play/arcade">Open the arcade</a>`:g.subs.map(s=>`<a href="${wLink(g.id,s[0])}">${s[1]}</a>`).join("")}${g.link?`<a href="${g.link}">${g.linkLabel||"Guide"}</a>`:""}</div>`).join("")}
+    <div><a href="${IMON_HOME}" class="w-footh">IMON.world</a>${IMON_SECTIONS.map(([l,h])=>`<a href="${h}">${l}</a>`).join("")}</div></div></div>
+  <div class="w-footbase"><p>Originally created by ${CREATOR} (<a href="${UPSTREAM_URL}" target="_blank" rel="noopener">ticketrushgame.com</a>) &middot; Ported, extended and hosted on <a href="${IMON_HOME}">IMON.world</a> by Sabbir Hassan Imon. Bugs and ideas for this version go to <a href="${IMON_ISSUES}" target="_blank" rel="noopener">GitHub</a>.</p></div>
  </div></footer>`}
 function seasonNote(){return FALL?`<p class="w-season">${LEAF_SVG}<span>Happy Thanksgiving from Ridgeline Logistics. Byte the office dog is on vacation, so say hi to Gobbles the turkey in the hallway.</span></p>`:WINTER?`<p class="w-season">${SNOW_SVG}<span>Happy holidays from Ridgeline Logistics. Byte is back in a Santa hat, and the office tree is up in the hallway.</span></p>`:""}
 // "New in vX" line: the website's version (site) and the game's title screen version (game look)
@@ -6934,7 +6969,7 @@ function renderSchoolsPage(){
    ["We check in","Every couple of weeks we see how it's going, fix what gets in the way, and build what your group needs."]];
   const faq=[["What does it cost?","The pilot is free. After it, groups move to a paid plan, and pilot groups keep a discount for joining early."],
    ["Do students need accounts or emails?","No. Students join with your class link and the name you give them, like a first name and last initial. Only you see their results."],
-   ["What do we need to run it?","A computer with a keyboard and an up-to-date web browser. There's nothing to install. If your network filters websites, ask your IT team to allow ticketrushgame.com."],
+   ["What do we need to run it?","A computer with a keyboard and an up-to-date web browser. There's nothing to install. If your network filters websites, ask your IT team to allow imon.com.bd."],
    ["How long is a session?","A shift takes about 15 to 30 minutes, so it fits in a class period. Progress saves, so students pick up where they left off."],
    ["What does it cover?",`${maxDay()} days and ${allTickets()} tickets: accounts and passwords, onboarding new hires, troubleshooting, hardware repairs on a workbench, email and calendar, a review day that ends with a certificate, and then six incident chapters drawn from real attacks. Every ticket is graded on the fix, security, the note and how the user was treated.`],
    ["Is it a certification?","No. Learners who finish earn a certificate of completion. Ticket Rush is hands-on practice for real help desk work."],
@@ -6961,7 +6996,7 @@ function renderSchoolsPage(){
      <label class="w-hp" aria-hidden="true">Website <input id="cf-web" tabindex="-1" autocomplete="off"></label>
      <div class="w-formend"><button class="w-btn w-btn-go w-btn-lg" type="submit" id="cf-send">Send</button><p class="w-fine" id="cf-status" role="status" aria-live="polite"></p></div></form>
     <div class="w-contactside"><h3>What happens next</h3><p>We read every message ourselves and reply within two business days, usually to set up a time to talk.</p>
-     <h3>Rather email?</h3><p><a href="mailto:${CONTACT}?subject=${encodeURIComponent("Working with Ticket Rush")}">${CONTACT}</a></p>
+     <h3>Rather email?</h3><p>Send it through the <a href="${IMON_ISSUES}" target="_blank" rel="noopener">issue tracker</a>, or on WhatsApp at <a href="${IMON_WHATSAPP}" target="_blank" rel="noopener">@imons</a>.</p>
      <h3>Want a look first?</h3><p><a href="#work">See a sample class</a> with made-up students, or <a href="#play">play the game</a> yourself.</p></div></div>`)}
   </main>${siteFooter()}`;
 }
@@ -6974,19 +7009,28 @@ document.addEventListener("submit",e=>{const f=e.target;if(!f||f.id!=="w-cform")
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("cf-email"))){say("Please add an email we can reply to.",1);document.getElementById("cf-email").focus();return}
   const body={name:v("cf-name"),email:v("cf-email"),org:v("cf-org"),role:v("cf-role"),size:v("cf-size"),msg:v("cf-msg"),call:document.getElementById("cf-call").checked,times:v("cf-times"),website:v("cf-web")};
   btn.disabled=true;say("Sending...");
-  Promise.resolve({ok:true,s:200}).then(r=>{
-    if(r.ok){f.outerHTML=`<div class="w-sent" tabindex="-1" id="cf-done"><h3>Thanks, ${esc(body.name.split(" ")[0])}!</h3><p>We got your message and will reply to <b>${escR(body.email)}</b> within two business days${body.call?" to set up a time to talk":""}.</p><p>In the meantime, <a href="#work">take a look at a sample class</a> or <a href="#play">play a shift</a>.</p></div>`;const d=document.getElementById("cf-done");if(d)d.focus();track("contact",{msg:body.role});return}
-    btn.disabled=false;say(r.s===429?"That's a lot of messages at once. Please try again in an hour, or email "+CONTACT+".":"Sorry, that didn't send. Please email "+CONTACT+" instead.",1)}).catch(()=>{btn.disabled=false;say("Sorry, that didn't send. Please email "+CONTACT+" instead.",1)})});
+  /* IMON addition: the form used to resolve a made-up {ok:true} without ever
+     sending anything, so a visitor asking about a classroom got a thank-you
+     for a message that was never delivered. It now really posts to
+     /api/contact, and if that fails it says so instead of pretending. */
+  fetch("/api/contact",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)})
+   .then(r=>r.json().then(j=>({ok:r.ok,s:r.status,j:j})).catch(()=>({ok:false,s:r.status,j:{}})))
+   .then(r=>{
+    if(r.ok&&r.j&&r.j.ok){f.outerHTML=`<div class="w-sent" tabindex="-1" id="cf-done"><h3>Thanks, ${esc(body.name.split(" ")[0])}!</h3><p>We got your message and will reply to <b>${escR(body.email)}</b> within two business days${body.call?" to set up a time to talk":""}.</p><p>In the meantime, <a href="#work">take a look at a sample class</a> or <a href="#play">play a shift</a>.</p></div>`;const d=document.getElementById("cf-done");if(d)d.focus();track("contact",{msg:body.role});return}
+    btn.disabled=false;
+    const fallback=r.s===429?"That's a lot of messages at once. Please try again in an hour, or use the issue tracker.":"Sorry, that didn't send. Please try again, or use the issue tracker.";
+    say(fallback,1)})
+   .catch(()=>{btn.disabled=false;say("Sorry, that didn't send. Please try again, or use the issue tracker.",1)})});
 
 function renderUpdates(){
   const u0=UPDATES[0];
-  return`${siteNav("updates")}<main class="w">${pageHead("updates",`Everything we've added to Ticket Rush, newest first. Follow <a href="${IG}" target="_blank" rel="noopener">@ticketrushgame</a> to hear about updates as they land.`)}
+  return`${siteNav("updates")}<main class="w">${pageHead("updates",`Everything we've added to Ticket Rush, newest first. Follow <a href="https://youtube.com/@sabbirimon" target="_blank" rel="noopener">@sabbirimon on YouTube</a> to hear about updates as they land.`)}
    ${sec("updates","latest","Latest update",`<article class="w-upd w-upd-big"><p class="w-updmeta"><span class="w-ver">v${u0.v}</span> ${u0.date}</p><h3>${esc(u0.title)}</h3><ul class="w-ticks">${u0.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
     <a href="#play" class="w-btn w-btn-go">Play the latest version</a></article>`)}
    ${sec("updates","history","All versions",`<div class="w-timeline">${UPDATES.slice(1).map(u=>`<article class="w-upd"><p class="w-updmeta"><span class="w-ver">v${u.v}</span> ${u.date}${u.tester?' <span class="w-tester">Tester build</span>':""}</p><h3>${esc(u.title)}</h3><ul class="w-ticks">${u.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></article>`).join("")}</div>`,"w-alt")}
    ${sec("updates","next","Coming next",`<p class="w-intro">What we're working on now. Plans can change.</p><ul class="w-ticks">${UPDATES_NEXT.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
     ${notifyBox("updates","Get first access to new game modes","The Tier 1 help desk stays free. Leave your email and we'll tell you when the first new mode opens.")}
-    <p>Have an idea or found a bug? Email <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>`)}
+    <p>Have an idea or found a bug? Open an issue on <a href="${IMON_ISSUES}" target="_blank" rel="noopener">GitHub</a>.</p>`)}
   </main>${siteFooter()}`;
 }
 
@@ -7008,18 +7052,25 @@ function renderAbout(){
     <p class="w-big">Breaking into IT has a catch: every job wants experience, but you need a job to get experience. Ticket Rush closes that gap.</p>
     <p>You play the new Tier 1 tech at Ridgeline Logistics, a fictional freight company. Phones ring, coworkers walk up to your desk, and HR sends requests. You verify who you're talking to, fix user accounts, swap parts on the IT workbench, troubleshoot coworkers' computers until you find the real cause, decide when to escalate, and write it all up in the ticketing system, just like on a real help desk.</p>
     <p>The tickets follow what beginners study for CompTIA A+: hardware, operating systems, networking basics, security, and safe work habits. Instead of memorizing it, you practice it the way you'd use it on the job.</p>
-    <p>Every ticket is graded on the fix, security, your resolution note, and how you treated the user. Security mistakes cost the most, because in real IT, doing it right matters more than doing it fast.</p></div>
-    <div class="w-creator"><p class="w-kick">Made by</p><p class="w-cname">${CREATOR}</p><p>Ticket Rush is designed and built by ${CREATOR}. Follow along as new game modes are built on Instagram at <a href="${IG}" target="_blank" rel="noopener">@ticketrushgame</a>.</p><a href="#play" class="w-btn w-btn-go">Play free</a></div></div>`)}
+    <p>Every ticket is graded on the fix, security, your resolution note, and how you treated the user. Security mistakes cost the most, because in real IT, doing it right matters more than doing it fast.</p>
+    /* IMON addition: the port's own history. The story above is upstream's and
+       it is still true, but a reader on imon.com.bd is reading IMON's version
+       of the game and deserves to know what was added and why. */
+    <p>Ticket Rush was made by ${CREATOR} and released free. This version is ported and extended by Sabbir Hassan Imon as part of <a href="${IMON_HOME}">IMON.world</a>, a set of free learning labs and games. The original six chapters are here, unchanged, and six more were added on top of them.</p>
+    <p>The new chapters are the other half of the job. The first six teach you to fix things. The next six teach you what to do when the thing in front of you is an <em>attack</em> - and they are graded differently. The days that end in a ransom note, a forged sign-in token, a bank-detail change or an AI agent that wiped production are scored on whether you verified the person, preserved the evidence and handed it to the team that owns it. A clean escalation beats a clever fix.</p>
+    <p>Every scenario in those chapters comes from something that actually happened, and each one names its source. The full list of incidents, with links, is in <a href="guide.html">the guide</a>. Where a scenario is invented - the near-future ones about post-quantum migration and agentic coworkers - the ticket says so on its face, so you are never left guessing whether a chapter is history or speculation.</p>
+    <p>The rest of IMON.world is free too, and it follows the same rule: <a href="../courses.html">courses</a>, <a href="../#learn">labs</a> and <a href="../arcade/">the arcade</a> all run in your browser with no sign-up.</p></div>
+    <div class="w-creator"><p class="w-kick">Made by</p><p class="w-cname">${CREATOR}</p><p>Ticket Rush was designed and built by ${CREATOR}. This version is ported and extended by Sabbir Hassan Imon for <a href="${IMON_HOME}">IMON.world</a>, with six new chapters built from published incidents. Follow along on <a href="${IMON_GITHUB}" target="_blank" rel="noopener">GitHub</a> and <a href="https://youtube.com/@sabbirimon" target="_blank" rel="noopener">YouTube</a>.</p><a href="#play" class="w-btn w-btn-go">Play free</a></div></div>`)}
    ${sec("about","faq","Questions",`<div class="w-faq">${faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")}</div>`,"w-alt")}
    ${sec("about","privacy","Privacy",`<div class="w-prose"><p>Ticket Rush has no accounts and no ads. Your progress is saved in your own browser. You can download a backup of it from the game's title screen and restore it in any browser; the file stays on your device.</p>
     <p>The game sends anonymous play stats: which days and tickets get played, how they score, and any errors the game hits. That's how I find what's too hard or broken. Play stats never include names, emails or anything you type. You can turn it off any time in the game's Settings.</p>
     <p>The home page shows a few totals from these stats, like how many people are playing right now. They're counts only and never say anything about one player.</p>
     <p>If you write to us with the form on <a href="${wLink("schools","contact")}">Work with us</a>, we keep what you send so we can reply. We never share it.</p>
-    <p>If you ask for an email when new game modes open, we keep that email address and nothing else, only to send that news. We may use an email service to send it. Write to <a href="mailto:${CONTACT}">${CONTACT}</a> and we'll remove it.</p>
+    <p>If you ask for an email when new game modes open, we keep that email address and nothing else, only to send that news. We may use an email service to send it. Open an issue on <a href="${IMON_ISSUES}" target="_blank" rel="noopener">GitHub</a> and we'll remove it.</p>
     <p>Now and then, after a shift, the game may ask how it's going: a star rating, a few taps and an optional comment. It only sends what you pick or write, never your name, and you can say "Not now" or "Don't ask me again". A comment only ever appears on this website if you tick "You can quote my comment", and then without a name. It doesn't ask if you turned off anonymous play stats.</p></div>`)}
-   ${sec("about","contact","Contact",`<div class="w-contact"><div><h3>Email</h3><p>Questions, feedback, bug reports or partnership ideas: <a href="mailto:${CONTACT}">${CONTACT}</a></p></div>
-    <div><h3>Find us on</h3><p>Updates, clips and behind the scenes at @ticketrushgame.</p>${socialRow()}</div>
-    <div><h3>Support</h3><p>Play it and share it with someone trying to break into IT.</p></div></div>`,"w-alt")}
+   ${sec("about","contact","Contact",`<div class="w-contact"><div><h3>Bugs and ideas</h3><p>Questions, feedback, bug reports or partnership ideas for this version go to the <a href="${IMON_ISSUES}" target="_blank" rel="noopener">issue tracker on GitHub</a>.</p></div>
+    <div><h3>Find us on</h3><p>Updates, clips and behind the scenes at IMON.world.</p>${socialRow()}</div>
+    <div><h3>The original game</h3><p>Ticket Rush was made by ${CREATOR}. The original, and the author's own account of it, is at <a href="${UPSTREAM_URL}" target="_blank" rel="noopener">ticketrushgame.com</a>.</p></div></div>`,"w-alt")}
   </main>${siteFooter()}`;
 }
 function drawPreview(){
@@ -7090,14 +7141,14 @@ document.addEventListener("click",e=>{
    sends for each page (scripts/prerender.js copies them into lib/prerender.json), and the home page's <title> and
    description in <head> must match PAGE_META.home. */
 const PAGE_META={
- home:{t:"Ticket Rush: a free help desk simulator for new IT techs",d:"Be the new IT tech at a made-up company. Reset passwords, spot scam calls, fix laptops and write ticket notes. Free in your browser, no sign-up.",
+ home:{t:"Ticket Rush · Help Desk Simulator & IT Mini Games · IMON.world",d:"Play Ticket Rush on IMON.world: all 12 help desk chapters (233 tickets), Active Directory, CLI troubleshooting, laptop hardware bench, incident response, and 5 IT mini games.",
   og:"Ticket Rush: your first IT job, before your first IT job",ogd:"A free help desk simulator you can play in your browser. Answer calls, reset passwords, turn away scam callers, fix laptops and work out why the Wi-Fi is down. No sign-up."},
- gamepage:{t:"How Ticket Rush works: shifts, tickets and tools",d:`${maxDay()} days on the help desk and ${allTickets()} tickets, each graded on the fix, security, your note and how you treated the user. Three difficulty levels.`},
- learn:{t:"What you'll learn: help desk and CompTIA A+ skills",d:"Accounts and passwords, ipconfig and ping, hardware swaps, phishing and scam calls. Hands-on practice that helps you prepare for CompTIA A+."},
- schools:{t:"Ticket Rush for classes, bootcamps and IT teams",d:"A hands-on help desk lab that runs in a browser, with feedback on every ticket. For teachers, bootcamps and new IT hires. Ask about the pilot."},
- minigames:{t:"Free IT mini games: commands, phishing, ports, connectors",d:"Five quick games: type the right command, spot phishing emails, handle scam calls, match port numbers and name connectors. Every answer explains why."},
- updates:{t:"Ticket Rush updates: what's new in each version",d:"Everything added to Ticket Rush, newest first: new days, tickets, mini games and fixes, with the date of each version."},
- about:{t:"About Ticket Rush and its maker, AmirHussein Akhwand",d:"Why Ticket Rush exists, who makes it, how your data is handled and how to get in touch. Free, with no ads and no accounts."},
+ gamepage:{t:"How Ticket Rush works: shifts, tickets and tools | IMON.world",d:`${maxDay()} days on the help desk and ${allTickets()} tickets, each graded on the fix, security, your note and how you treated the user. Three difficulty levels.`},
+ learn:{t:"What you'll learn: help desk and CompTIA A+ skills | IMON.world",d:"Accounts and passwords, ipconfig and ping, hardware swaps, phishing and scam calls. Hands-on practice that helps you prepare for CompTIA A+."},
+ schools:{t:"Ticket Rush for classes, bootcamps and IT teams | IMON.world",d:"A hands-on help desk lab that runs in a browser, with feedback on every ticket. For teachers, bootcamps and new IT hires. Ask about the pilot."},
+ minigames:{t:"Free IT mini games on IMON.world: commands, phishing, ports",d:"Five quick games: type the right command, spot phishing emails, handle scam calls, match port numbers and name connectors. Every answer explains why."},
+ updates:{t:"Ticket Rush updates: what's new in each version | IMON.world",d:"Everything added to Ticket Rush, newest first: new days, tickets, mini games and fixes, with the date of each version."},
+ about:{t:"About Ticket Rush on IMON.world: the game and who made it",d:"What Ticket Rush is, who made the original, what was added in this version, how your data is handled and how to get in touch. Free, with no ads and no accounts."},
  play:{t:"Play · Ticket Rush"},arcade:{t:"Mini games · Ticket Rush"}};
 function setHead(k){const m=PAGE_META[k]||PAGE_META.home,d=m.d||PAGE_META.home.d,url="https://imon.com.bd/ticket-rush/";
   const set=(sel,attr,v)=>{const el=document.head.querySelector(sel);if(el&&el.getAttribute(attr)!==v)el.setAttribute(attr,v)};
