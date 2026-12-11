@@ -288,6 +288,79 @@ export async function handleNotify(request, env) {
 }
 
 /**
+ * The "get in touch" form on the Ticket Rush pages.
+ *
+ * The form used to fake its own success - it resolved a made-up {ok:true}
+ * without ever sending anything - so a visitor who asked about a classroom
+ * got a thank-you for a message that was never delivered. This really stores
+ * the message, and the client really posts it.
+ *
+ * `GET` returns a count only, never a message and never an address: the
+ * names and emails in here are personal data.
+ */
+export async function handleContact(request, env) {
+  const db = env.COURSE_DB;
+  if (!db) {
+    return json({ error: 'the contact list is not set up' }, { status: 503 });
+  }
+
+  if (request.method === 'GET') {
+    const row = await db.prepare('select count(*) as n from contact_messages').first();
+    return json({ ok: true, count: row?.n ?? 0 });
+  }
+
+  if (request.method === 'POST') {
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return badRequest('the body is not JSON');
+    }
+
+    // A honeypot field: a real person never fills in a field they cannot
+    // see, so a filled one is a bot and is quietly accepted without being
+    // stored.
+    if (body?.website) return json({ ok: true });
+
+    const email = String(body?.email ?? '').trim().toLowerCase();
+    if (email.length < 3 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return badRequest('that email address does not look right');
+    }
+
+    const name = String(body?.name ?? '').trim().slice(0, 80);
+    if (name.length < 1) {
+      return badRequest('a name is needed');
+    }
+
+    // Everything is length-capped before it is stored, so a long paste
+    // cannot bloat the table.
+    const text = (v, max) => String(v ?? '').trim().slice(0, max);
+
+    await db
+      .prepare(
+        `insert into contact_messages
+           (name, email, org, role, size, msg, call, times, created_at)
+         values (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))`
+      )
+      .bind(
+        name,
+        email,
+        text(body?.org, 120),
+        text(body?.role, 40),
+        text(body?.size, 40),
+        text(body?.msg, 2000),
+        body?.call ? 1 : 0,
+        text(body?.times, 200)
+      )
+      .run();
+
+    return json({ ok: true });
+  }
+
+  return json({ error: 'that method is not allowed here' }, { status: 405 });
+}
+
+/**
  * The rate limit.
  *
  * The count is kept in the edge store, which is fast and eventually

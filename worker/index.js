@@ -24,6 +24,7 @@ import {
   handleFiles,
   handleHealth,
   handleNotify,
+  handleContact,
   handleProgress,
   handleScores,
   json,
@@ -214,6 +215,11 @@ async function handleApi(request, env, url) {
   // The "tell me when the next update opens" list.
   if (path === 'notify') {
     return handleNotify(request, env);
+  }
+
+  // The "get in touch" form on the Ticket Rush pages.
+  if (path === 'contact') {
+    return handleContact(request, env);
   }
 
   // The large files, kept in the bucket.
