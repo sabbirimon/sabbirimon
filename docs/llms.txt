@@ -185,3 +185,9 @@ Optional Google account registration and sign-in for private cloud progress. Sig
 - MeshLit local AI chat and animated companions for Android and Mac: https://imon.com.bd/meshlit/llms.txt
 
 - HyperL native compute SDK, Metal graph execution and benchmarks: https://imon.com.bd/hyperl/llms.txt
+
+## Native product development roadmaps
+
+- [MeshLit roadmap and device milestones](https://imon.com.bd/meshlit/#roadmap)
+- [MeshLit desktop ARTEX findings review](https://imon.com.bd/meshlit/#artex)
+- [HyperL native compute SDK roadmap](https://imon.com.bd/hyperl/#roadmap)

@@ -10,3 +10,6 @@ Run local AI chat with Qwen, twelve animated companions and six illustrated room
 
 - Illustrated feature list and all twelve profiles: https://imon.com.bd/meshlit/#companion-features
 - Desktop Studio 2.0.52 includes the companion room, searchable controls and workspace approvals. Sound effects and spoken replies have independent switches.
+- Product roadmap and future milestones: https://imon.com.bd/meshlit/#roadmap
+- Engineering handoff: https://github.com/sabbirimon/meshlit/blob/feature/native-rust-c-goose-2026-12-11/docs/architecture/UPGRADE_PLAN.md
+- Offline ARTEX report review in Studio 2.0.53 and standalone Intel Mac: https://imon.com.bd/meshlit/#artex
