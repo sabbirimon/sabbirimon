@@ -32,6 +32,7 @@ on:
       - 'docs/**'
       - 'scripts/version-assets.py'
       - 'scripts/refresh-daily.py'
+      - 'scripts/project-download-links.py'
       - '.github/workflows/cloudflare.yml'
   workflow_dispatch:
   schedule:
