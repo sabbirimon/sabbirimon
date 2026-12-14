@@ -254,7 +254,7 @@ def rewrite_page(project, config, release):
         return f"{match.group('head')}{tag}/{asset['name']}"
 
     def replace_tag(match):
-        if match.group(1) not in movable:
+        if match.group(2) not in movable:
             return match.group(0)
         return f"{match.group(1)}{tag}"
 
@@ -270,8 +270,8 @@ def rewrite_page(project, config, release):
         # The source link points at the tag, but the link to the main
         # branch has to keep pointing at main: that is what it says.
         region = re.sub(
-            r'(https://github\.com/sabbirimon/' + re.escape(repo) + r'/tree/)(?!main["\'>])[^"\'>]+',
-            rf"\g<1>{tag}",
+            r'(https://github\.com/sabbirimon/' + re.escape(repo) + r'/(?:tree|blob)/)([^/"\'<>?#]+)',
+            replace_tag,
             region,
         )
         return region
@@ -286,6 +286,12 @@ def rewrite_page(project, config, release):
         text = rewrite_region(text)
 
     # The version the page shows in words.
+    if project == "omnicast":
+        channel = "Preview" if release.get("prerelease") else "Release"
+        text = re.sub(r'(<span class="hot">)(?:PREVIEW|RELEASE) v[^<]+(</span>)',
+                      rf"\g<1>{channel.upper()} {version}\g<2>", text)
+        text = re.sub(r'(<p class="release">)(?:Preview|Release) <strong>v[^<]+</strong>',
+                      rf"\g<1>{channel} <strong>{version}</strong>", text)
     text = re.sub(r'(PREVIEW\s+)v[0-9][^<\s]*\s*r[0-9]+', rf"\g<1>{version}", text)
     text = re.sub(r'(<strong>)v[0-9][^<]*?\s*r[0-9]+(</strong>)', rf"\g<1>{version}\g<2>", text)
     text = re.sub(r'(<span class="hot">PREVIEW\s+)v[0-9][^<\s]*\s*r[0-9]+(</span>)', rf"\g<1>{version}\g<2>", text)
