@@ -4,3 +4,9 @@
 .companion-previews img{display:block;max-width:90%;height:95%;object-fit:contain;filter:drop-shadow(0 3px 3px #0005)}
 .companion-previews figcaption{padding:.65rem 1rem;color:#eef6fb;font-size:1rem;background:#18252f}
 .room-workshop{background-image:url(companions/studio.jpg)}.room-stars{background-image:url(companions/observatory.jpg)}.room-dhaka{background-image:url(companions/rooftop.jpg)}
+
+.companion-previews{padding:0;list-style:none;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr))}
+.companion-previews li,.companion-previews figure{height:100%;background:#18252f;border-radius:.9rem}
+.companion-previews figcaption span{display:block;margin-top:.4rem;color:#ccdae3;font-size:.94rem;line-height:1.5}
+.feature-list{padding-inline-start:1.35rem;max-width:76ch}.feature-list li{margin:.55rem 0}
+.room-garden{background-image:url(companions/garden.jpg)}.room-beach{background-image:url(companions/cabana.jpg)}.room-jazz{background-image:url(companions/jazz.jpg)}
