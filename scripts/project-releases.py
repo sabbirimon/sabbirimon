@@ -34,13 +34,13 @@ def releases(repo):
         page += 1
     rows.sort(key=lambda r: (r["published_at"], r["id"]), reverse=True)
     if not rows:
-        return '<p>No public release has been published yet.</p>'
+        return [], '<p>No public release has been published yet.</p>'
     featured = [rows[0]]
     if rows[0]["prerelease"]:
         stable = next((row for row in rows if not row["prerelease"]), None)
         if stable:
             featured.append(stable)
-    return "\n".join(release_html(r) for r in featured)
+    return featured, "\n".join(release_html(r) for r in featured)
 
 
 def release_html(row):
@@ -68,17 +68,27 @@ def main():
     parser.add_argument("--check-live", action="store_true")
     args = parser.parse_args()
     blocks = {key: releases(repo) for key, repo in PROJECTS.items()}
-    versions = {key: hashlib.sha256(value.encode()).hexdigest() for key, value in blocks.items()}
+    versions = {key: hashlib.sha256(block.encode()).hexdigest() for key, (_, block) in blocks.items()}
     if args.check_live:
         live = request_json("https://imon.com.bd/project-release-state.json")
         print("current" if live == versions else "changed")
         return
-    for key, block in blocks.items():
+    for key, (featured, block) in blocks.items():
         path = DOCS / key / "index.html"
         before, start, rest = path.read_text().partition(START)
         _, end, after = rest.partition(END)
         if not start or not end:
             raise ValueError(f"Release section missing in {key}")
+        if featured:
+            def update_schema(match):
+                data=json.loads(match.group(1))
+                if data.get("@type") != "SoftwareApplication":
+                    return match.group(0)
+                data["softwareVersion"] = featured[0]["tag_name"].lstrip("v")
+                data["releaseNotes"] = featured[0]["html_url"]
+                encoded = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")
+                return '<script type="application/ld+json">' + encoded + '</script>'
+            before = re.sub(r'<script type="application/ld\+json">(.*?)</script>', update_schema, before, flags=re.S)
         path.write_text(before + start + "\n" + block + "\n" + end + after)
     (DOCS / "project-release-state.json").write_text(json.dumps(versions, indent=2) + "\n")
 
