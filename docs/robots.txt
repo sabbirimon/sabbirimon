@@ -22,3 +22,5 @@ Allow: /
 # A machine-readable description of the site for AI agents.
 # https://imon.com.bd/.well-known/agents.json
 # OmniCast project guide: https://imon.com.bd/omnicast/llms.txt
+
+# Product agent guides: https://imon.com.bd/meshlit/llms.txt and https://imon.com.bd/hyperl/llms.txt

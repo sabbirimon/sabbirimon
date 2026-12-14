@@ -1,25 +1,34 @@
 <!doctype html>
 <html lang="en" class="mesh"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meshlit · Product guide and benchmarks · IMON</title>
-<meta name="description" content="Start in chat. Choose a local model, call a connected provider or run a small calculation offline on your phone or desktop.">
+<title>MeshLit local AI chat and animated companions for Android and Mac · IMON</title>
+<meta name="description" content="Run local AI chat with Qwen, twelve animated companions and six illustrated rooms. Get the Android or Intel Mac preview, build instructions and release checksums.">
 <link rel="canonical" href="https://imon.com.bd/meshlit/">
-<meta property="og:title" content="Meshlit · Product guide"><meta property="og:description" content="Start in chat. Choose a local model, call a connected provider or run a small calculation offline on your phone or desktop."><meta property="og:url" content="https://imon.com.bd/meshlit/">
+<meta property="og:title" content="MeshLit local AI chat and animated companions for Android and Mac"><meta property="og:description" content="Run local AI chat with Qwen, twelve animated companions and six illustrated rooms. Get the Android or Intel Mac preview, build instructions and release checksums."><meta property="og:url" content="https://imon.com.bd/meshlit/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Meshlit", "url": "https://imon.com.bd/meshlit/", "description": "Start in chat. Choose a local model, call a connected provider or run a small calculation offline on your phone or desktop.", "applicationCategory": "ProductivityApplication", "operatingSystem": "macOS, Linux, Windows, Android"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Meshlit", "url": "https://imon.com.bd/meshlit/", "description": "Run local AI chat with Qwen, twelve animated companions and six illustrated rooms. Get the Android or Intel Mac preview, build instructions and release checksums.", "applicationCategory": "ProductivityApplication", "operatingSystem": "macOS, Linux, Windows, Android", "softwareVersion": "companions-2026.12.14", "releaseNotes": "https://github.com/sabbirimon/meshlit/releases/tag/companions-2026.12.14", "codeRepository": "https://github.com/sabbirimon/meshlit"}</script>
 <link rel="stylesheet" href="../quests.css"><script type="module" src="../quests.js" data-quest-page="meshlit"></script>
-<link rel="stylesheet" href="../site-public.css"><script type="module" src="../site-public.js" data-public-page="meshlit"></script><link rel="stylesheet" href="../project-guides.css"><link rel="stylesheet" href="motion.css"><script type="module" src="motion.js"></script></head><body><a class="skip" href="#content">Skip to guide</a>
+<link rel="stylesheet" href="../site-public.css"><script type="module" src="../site-public.js" data-public-page="meshlit"></script><link rel="stylesheet" href="../project-guides.css"><link rel="stylesheet" href="motion.css"><script type="module" src="motion.js"></script><link rel="stylesheet" href="companions.css"><link rel="alternate" type="text/plain" href="llms.txt" title="Project guide for agents"></head><body><a class="skip" href="#content">Skip to guide</a>
 <header class="wrap mast"><a class="home" href="../#projects">IMON / Projects</a>
 <nav aria-label="Products"><a href="../hyperl/">HyperL</a><a href="../meshlit/" aria-current="page">Meshlit</a></nav></header>
 <main class="wrap" id="content">
 <section class="hero"><div><div class="kicker"><img src="logo.svg" alt="">Chat workspace for desktop &amp; Android</div>
 <h1>Meshlit</h1><p class="lede">Start in chat. Choose a local model, call a connected provider or run a small calculation offline on your phone or desktop.</p><div class="actions"><a class="primary" href="#releases">Get Meshlit</a><a href="#start">Follow the guide</a><a href="#evidence">See hardware results</a></div></div>
 <figure class="diagram"><div class="figure-toolbar"><p class="figure-label">Inside a sandbox request</p><button class="motion-control" type="button" hidden>Pause animation</button></div><div class="figure-body"><div class="unit packet"><b>[3,5,7]</b>Composer</div><span class="signal" aria-hidden="true">→</span><div class="unit packet"><b>Wasm</b>Local worker</div><span class="signal" aria-hidden="true">→</span><div class="unit packet"><b>5</b>Chat result</div></div><figcaption>The numeric task returns the median to chat. It runs locally without loading a language model.</figcaption></figure></section>
-<nav class="jump" aria-label="On this page"><a href="#start">Getting started</a><a href="#formats">Model formats</a><a href="#applications">Use cases</a><a href="#tradeoffs">Pros and cons</a><a href="#hardware">Hardware</a><a href="#benchmarks">Benchmarks</a><a href="#evidence">Evidence</a></nav>
+<nav class="jump" aria-label="On this page"><a href="#native-companions">Companions</a><a href="#start">Getting started</a><a href="#formats">Model formats</a><a href="#applications">Use cases</a><a href="#tradeoffs">Pros and cons</a><a href="#hardware">Hardware</a><a href="#benchmarks">Benchmarks</a><a href="#evidence">Evidence</a></nav>
 <section class="section" id="releases">
 <h2>Latest public release</h2><!-- public-release:start -->
 <article class="release-entry"><p class="label">Release · <time>2026-12-03</time></p><h3>Meshlit Studio 2.0.50 · Offline sandbox tasks</h3><p>Desktop Studio and the Android ARM64 preview now run three offline tasks from chat. Count words and lines, summarize numeric samples, or compare baseline and candidate predictions on labelled examples.</p><p><a href="https://github.com/sabbirimon/meshlit/releases/tag/v2.0.50-studio.1">Full release notes for v2.0.50-studio.1</a></p><details><summary>Release files (3)</summary><ul><li><a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.50-studio.1/Meshlit-Android-arm64-debug.apk">Meshlit-Android-arm64-debug.apk</a></li><li><a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.50-studio.1/Meshlit-Studio.vsix">Meshlit-Studio.vsix</a></li><li><a href="https://github.com/sabbirimon/meshlit/releases/download/v2.0.50-studio.1/SHA256SUMS.txt">SHA256SUMS.txt</a></li></ul></details></article>
 <!-- public-release:end --></section>
+<section class="section" id="native-companions">
+<h2>MeshLit Companions</h2>
+<p>Twelve companions share one native Rust chat workspace on Android and Intel Mac. Pick a personality, set a nickname and choose one of six illustrated rooms. Qwen runs locally. Feeding a companion, changing the theme and running a short sequence of settings actions work offline without starting the model.</p>
+<div class="companion-previews">
+<figure><div class="room room-workshop"><img src="companions/robot.png" width="320" height="320" loading="lazy" alt="Relay, a cream robot with a blue display"></div><figcaption>Relay · Systems engineer</figcaption></figure>
+<figure><div class="room room-stars"><img src="companions/ghost.png" width="320" height="320" loading="lazy" alt="Wisp, a lavender ghost beneath the observatory sky"></div><figcaption>Wisp · Night listener</figcaption></figure>
+<figure><div class="room room-dhaka"><img src="companions/sari.png" width="320" height="320" loading="lazy" alt="Nila, a Bangladeshi photographer in a Jamdani sari"></div><figcaption>Nila · Dhaka photographer</figcaption></figure>
+</div><p>Each companion has a distinct voice and animated reactions. You control motion, text size and which routines may run automatically. Adults can enable fictional romantic scenes for four adult human profiles and end a scene from the composer.</p>
+<div class="refs"><a href="https://github.com/sabbirimon/meshlit/releases/tag/companions-2026.12.14">Download the companion preview and checksums</a></div></section>
 <section class="section" id="start">
 <h2>Run your first sandbox task</h2><div class="cols">
 <article>

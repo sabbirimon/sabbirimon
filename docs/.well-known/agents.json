@@ -247,6 +247,16 @@
       "path": "/circuits.html",
       "title": "Circuits & Signals",
       "summary": "Build virtual circuits, change their connections, and inspect signals on a scope."
+    },
+    {
+      "path": "/meshlit/llms.txt",
+      "title": "MeshLit Companions",
+      "summary": "Native local chat, animated companions, Android and Intel Mac downloads."
+    },
+    {
+      "path": "/hyperl/llms.txt",
+      "title": "HyperL native SDK",
+      "summary": "C, C++ and Goose examples, graph compilation and measured Metal execution."
     }
   ],
   "machineReadable": [

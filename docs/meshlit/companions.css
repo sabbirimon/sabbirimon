@@ -1,0 +1,6 @@
+.companion-previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));gap:1rem;margin:1rem 0}
+.companion-previews figure{margin:0;border-radius:.9rem;overflow:hidden;background:var(--panel,#18252f)}
+.companion-previews .room{height:10rem;display:grid;place-items:end center;background-position:center;background-size:cover}
+.companion-previews img{display:block;max-width:90%;height:95%;object-fit:contain;filter:drop-shadow(0 3px 3px #0005)}
+.companion-previews figcaption{padding:.65rem 1rem;color:#eef6fb;font-size:1rem;background:#18252f}
+.room-workshop{background-image:url(companions/studio.jpg)}.room-stars{background-image:url(companions/observatory.jpg)}.room-dhaka{background-image:url(companions/rooftop.jpg)}
