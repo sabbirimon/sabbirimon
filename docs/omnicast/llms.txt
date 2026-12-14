@@ -2,6 +2,8 @@
 
 > Mirror and control Android over USB or Wi-Fi from Windows, macOS or Linux. Manage several phones, record sessions, send files and stream to multiple destinations. The iOS companion shares a view-only screen. HarmonyOS device tools require authorized HDC.
 
+- [Features and benefits](https://imon.com.bd/omnicast/#benefits)
+- [OmniCast compared with Vysor Pro and AirDroid Cast](https://imon.com.bd/omnicast/#compare)
 - [Project overview](https://imon.com.bd/omnicast/)
 - [Latest release and installers](https://github.com/sabbirimon/OmniCast/releases/latest)
 - [Platform downloads and setup](https://github.com/sabbirimon/OmniCast#readme)
