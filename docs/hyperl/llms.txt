@@ -12,3 +12,5 @@ Build C and C++ applications with the HyperL native SDK. Explore Goose extension
 - SDK guide: https://github.com/sabbirimon/HyperL/blob/native-sdk-2026.12.14/docs/NATIVE_SDK.md
 - Product roadmap and future milestones: https://imon.com.bd/hyperl/#roadmap
 - Engineering handoff: https://github.com/sabbirimon/HyperL/blob/feature/native-mlir-engine/docs/ARCHITECTURE_AND_ROADMAP.md
+
+- [Development preview · When should a projection stay on the Mac?](https://github.com/sabbirimon/HyperL/blob/a79acab846fa7ecee97a66c3090bf355ba28e5b5/docs/R7_MAC_QUALIFICATION.md) Across five USB runs the Mac and AQUOS R7 produced the correct combined output for a 256 × 256 projection. The median was 656 ms with transfer and startup, compared with 36 ms on the Mac alone. Studio now compares setup costs and repeated runs on the selected GPU and CPU in the development build.

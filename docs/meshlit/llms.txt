@@ -16,3 +16,5 @@ Run local AI chat with Qwen, twelve animated companions and six illustrated room
 - Product roadmap and future milestones: https://imon.com.bd/meshlit/#roadmap
 - Engineering handoff: https://github.com/sabbirimon/meshlit/blob/feature/native-rust-c-goose-2026-12-11/docs/architecture/UPGRADE_PLAN.md
 - Offline ARTEX report review in Studio 2.0.53 and standalone Intel Mac: https://imon.com.bd/meshlit/#artex
+
+- [Development preview · Wireless pairing with the AQUOS R7](https://github.com/sabbirimon/meshlit/blob/90288c3762b4ffffac5163fca91f54912d045b58/docs/MAC_R7_LINK.md) A Mac sent five small HyperL calculations directly over Wi-Fi and five through the encrypted imon.com.bd gateway. All ten results matched. The median round trip was 183 ms directly and 380 ms through the gateway. Both devices used the same Wi-Fi. The test closes the connection after verification and grants no remote control.
