@@ -1,5 +1,8 @@
 # HyperL native compute SDK, Metal graph execution and benchmarks
 
+- [HyperL Studio for Windows, Linux and macOS](https://github.com/sabbirimon/HyperL/releases/tag/studio-2026.12.16)
+- Run an offline Qwen prompt with the included CPU server. The desktop package includes the native runtime. Extract the full archive and run HyperL-Studio with --local-check to verify generation. For development, the Intel Mac SDK is a separate release asset.
+
 Build C and C++ applications with the HyperL native SDK. Explore Goose extensions, verified Metal execution, graph compiler targets and reproducible CPU benchmarks.
 
 - Product guide: https://imon.com.bd/hyperl/

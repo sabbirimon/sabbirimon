@@ -1,11 +1,14 @@
-# MeshLit local AI chat and animated companions for Android and Mac
+# MeshLit local AI chat and animated companions for Android, Windows, Linux and macOS
 
-Run local AI chat with Qwen, twelve animated companions and six illustrated rooms. Get the Android or Intel Mac preview, build instructions and release checksums.
+- [MeshLit Desktop for Windows, Linux and macOS](https://github.com/sabbirimon/meshlit/releases/tag/desktop-2026.12.16.1)
+- Chat offline with Qwen and 12 animated companions. Assign roles to up to four resident models in Settings → Local models. Auto chooses one model per prompt using keywords. Selected only keeps one model in charge. Available RAM and CPU cores determine how many you can load.
+
+Run local AI chat with Qwen, twelve animated companions and six illustrated rooms. Get the Android preview or a desktop package, build instructions and release checksums.
 
 - Product guide: https://imon.com.bd/meshlit/
-- Source: https://github.com/sabbirimon/meshlit/tree/companions-2026.12.14
-- Release assets and checksums: https://github.com/sabbirimon/meshlit/releases/tag/companions-2026.12.14
-- Native runtime: Rust, egui, C/C++ and llama.cpp. The Android package targets ARM64 and x86_64 on API 28+. The Mac archive targets Intel. Private conversation text and roleplay premises stay out of the preferences file.
+- Source: https://github.com/sabbirimon/meshlit/tree/desktop-2026.12.16.1
+- Earlier Android preview assets and checksums: https://github.com/sabbirimon/meshlit/releases/tag/companions-2026.12.14
+- Native runtime: Rust, egui, C/C++ and llama.cpp. The Android package targets ARM64 and x86_64 on API 28+. Separate Mac archives target Intel and Apple silicon. Private conversation text and roleplay premises stay out of the preferences file.
 - User guide: https://github.com/sabbirimon/meshlit/blob/companions-2026.12.14/docs/COMPANIONS.md
 
 - Illustrated feature list and all twelve profiles: https://imon.com.bd/meshlit/#companion-features
