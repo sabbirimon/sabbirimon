@@ -18,4 +18,4 @@ Run local AI chat with Qwen, twelve animated companions and six illustrated room
 - Offline ARTEX report review in Studio 2.0.53 and standalone Intel Mac: https://imon.com.bd/meshlit/#artex
 
 - [Paired preview for Android ARM64 and Intel macOS](https://github.com/sabbirimon/meshlit/releases/tag/peers-2026.12.16) Development-signed APK and ad hoc Mac app. One optional saved peer, foreground reconnect and independent answers from two local models. [Setup](https://imon.com.bd/meshlit/#mac-r7).
-- [AQUOS R7 test results](https://github.com/sabbirimon/meshlit/blob/52c9be8ff80e9a2000f254a4a49418f82b19cbd6/docs/MAC_R7_LINK.md) Five cross-network HyperL checks passed via imon.com.bd with a 405 ms median round trip. USB layer splitting is experimental and slower than the Intel Mac alone.
+- [AQUOS R7 test results](https://github.com/sabbirimon/meshlit/blob/2e954b7d6b1a5920f846321ef9ae95c46010eec2/docs/MAC_R7_LINK.md) Five cross-network HyperL checks passed via imon.com.bd with a 405 ms median round trip. USB layer splitting is experimental and slower than the Intel Mac alone.
