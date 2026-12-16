@@ -1,3 +1,5 @@
+import { mesh } from './mesh.js';
+export { MeshLink } from './mesh.js';
 /**
  * The IMON World edge Worker.
  *
@@ -311,6 +313,8 @@ async function recordingResponse(asset, request) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    if (url.pathname === '/api/meshlit/link/v1') return mesh(request, env);
 
     // The site has one address. The www name is a second name for the
     // same pages, and a page that can be reached at two addresses is

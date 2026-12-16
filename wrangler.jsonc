@@ -78,6 +78,9 @@
   // The ids are created by the setup script and are not secrets, but
   // they are kept in the file so that a fork cannot write to this
   // account by accident.
+  "durable_objects": {"bindings":[{"name":"MESH_LINK","class_name":"MeshLink"}]},
+  "migrations": [{"tag":"mesh-v1","new_sqlite_classes":["MeshLink"]}],
+  "ratelimits": [{"name":"MESH_LIMIT","namespace_id":"121601","simple":{"limit":24,"period":60}}],
   "kv_namespaces": [
     {
       "binding": "COURSE_KV",
