@@ -158,6 +158,21 @@ try{
       const {setupManagement}=await import('./management.js');await setupManagement(document.body.dataset.admin,request);
       if(loadingLibrary)$('#private').hidden=false;
     }
+    if(document.body.dataset.admin==='overview'){
+      const {TRACKS}=await import('../lab-tracks.js');
+      for(const track of TRACKS){
+        const row=document.createElement('p');
+        row.textContent=track.title+' · ';
+        for(const [label,path] of [['Syllabus','learn/'+track.id+'/'],['Lab',track.lab],['Exam','exams/?track='+track.id]]){
+          const link=document.createElement('a');
+          link.href='../'+path; link.textContent=label;
+          row.append(link,'  ');
+        }
+        document.querySelector('[data-track-review]').append(row);
+      }
+      const {feed}=await import('../blog/feed.js');
+      feed(document.querySelector('[data-blog-admin]'),'queue',true);
+    }
     if(document.body.dataset.admin==='content')await editor();
     if(document.body.dataset.admin==='settings')await settings();
     if(document.body.dataset.admin==='metrics')await metrics();

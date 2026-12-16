@@ -1,7 +1,8 @@
 import {exams,grade,review} from './cases.js';
-import {enablePictureMotion} from '../picture-motion.js';
+import {TRACKS} from '../lab-tracks.js';
+import {playSound} from '../audio.js';
 
-enablePictureMotion(document.getElementById('exam-motion'));
+
 const query=new URLSearchParams(location.search).get('track');
 const track=Object.hasOwn(exams,query)?query:'code', exam=exams[track];
 const paper=document.querySelector('#paper'),report=document.querySelector('#report');
@@ -16,6 +17,9 @@ function el(tag,text){const node=document.createElement(tag);node.textContent=te
 function best(){try{const n=localStorage.getItem(key);return n===null?null:Number(n)}catch{return null}}
 function record(){const score=best();document.querySelector('#record').textContent=Number.isFinite(score)?'Best on this device: '+score+'%':'First attempt on this device'}
 record();
+if (Object.hasOwn(exams,query) && !location.hash) {
+  requestAnimationFrame(()=>document.getElementById('exam-paper')?.scrollIntoView());
+}
 
 const questions=[];
 for(const study of exam.cases){
@@ -34,6 +38,38 @@ for(const study of exam.cases){
  }
  paper.append(section);
 }
+const course=TRACKS.find(entry=>entry.exam===track);
+const study=el('a','Review syllabus');
+study.href=course?'../learn/'+course.id+'/#syllabus':'../courses.html';
+const work=el('a','Open practice lab ↗');
+work.href='../'+exam.lab;
+document.querySelector('#prepare').append(study,work);
+const search=document.getElementById('exam-query');
+const choices=Array.from(document.querySelectorAll('#tracks [data-track]'));
+function filterExams(){
+ const words=search.value.toLowerCase().trim().split(/\s+/);
+ for(const item of choices){
+   const subject=TRACKS.find(entry=>entry.exam===item.dataset.track);
+   const terms=[item.textContent,item.dataset.track,subject?.title,exams[item.dataset.track]?.name].join(' ').toLowerCase();
+   item.hidden=!words.every(word=>terms.includes(word));
+ }
+ const shown=choices.filter(item=>!item.hidden).length;
+ document.getElementById('match-count').textContent=shown?shown+' of '+choices.length+' exams':'No match. Try a language or another topic.';
+}
+search.addEventListener('input',filterExams);
+filterExams();
+const meter=document.getElementById('completion'),bar=meter.querySelector('progress');
+bar.max=questions.length;
+function updateProgress(){
+ const pending=questions.filter(({field})=>!field.querySelector('input:checked')&&!field.querySelector('input[type="number"]:valid')?.value);
+ bar.value=questions.length-pending.length;
+ meter.querySelector('output').textContent=bar.value+' / '+bar.max+' answered';
+ meter.querySelector('button').disabled=!pending.length;
+ return pending;
+}
+meter.querySelector('button').onclick=()=>updateProgress()[0]?.field.querySelector('input').focus();
+paper.addEventListener('input',updateProgress);
+updateProgress();
 const submit=el('button','Submit for evaluation');submit.type='submit';paper.append(submit);
 
 /**
@@ -61,11 +97,11 @@ function explain(field,task,response){
  note.hidden=false;
  // Mark the options themselves so the wrong one is visible in place.
  field.querySelectorAll('label').forEach((label,index)=>{
-  const checked=field.querySelector('input[name]')?.checked;
+
   delete label.dataset.result;
   if(task.options){
    const wasChecked=[...field.querySelectorAll('input')].some(input=>input.checked&&Number(input.value)===index);
-   if(wasChecked)label.dataset.result=result.right?'correct':'incorrect';
+   if(wasChecked)label.dataset.result=task.correct.includes(index)?'correct':'incorrect';
    else if(task.correct.includes(index))label.dataset.result='expected';
   }
  });
@@ -86,11 +122,12 @@ paper.addEventListener('submit',event=>{
  // Show the explanation under every question before the summary, so a
  // wrong answer is read where it was made.
  for(const [index,{task,name,field}] of questions.entries())explain(field,task,results[index].response);
- paper.hidden=true;report.hidden=false;
+ paper.hidden=true;report.hidden=false;meter.hidden=true;
+ playSound(percent>=75?'correct':'retry');
  report.replaceChildren(
   el('h2',percent+'% · '+(percent>=75?'Passed':'Keep practising')),
   el('p',total+' of '+results.length+' points. Multiple selections earn partial credit; incorrect selections reduce it.'),
-  el('p','Every question above now shows the correct answer and the explanation.'));
+  el('p','Review the answers below. Use the explanations to decide what to practise next.'));
  for(const {task,response,points} of results){
   const result=review(task,response);
   const row=el('article','');
@@ -104,6 +141,16 @@ paper.addEventListener('submit',event=>{
   report.append(row);
  }
  const lab=el('a','Practise in the lab');lab.href='../'+exam.lab;
- const retry=el('button','Try again');retry.type='button';retry.onclick=()=>{report.hidden=true;paper.hidden=false;paper.reset();questions.forEach(({field})=>{const note=field.querySelector('.task-feedback');note.hidden=true;delete note.dataset.result;field.querySelectorAll('label').forEach(label=>delete label.dataset.result)});paper.querySelector('input').focus()};
+ const retry=el('button','Try again');retry.type='button';retry.onclick=()=>{report.hidden=true;paper.hidden=false;for(const input of paper.elements)input.disabled=false;paper.reset();meter.hidden=false;updateProgress();questions.forEach(({field})=>{const note=field.querySelector('.task-feedback');note.hidden=true;delete note.dataset.result;field.querySelectorAll('label').forEach(label=>delete label.dataset.result)});paper.querySelector('input').focus()};
+ const expand=el('button','Review marked paper');expand.type='button';
+ expand.setAttribute('aria-expanded','false');
+ expand.onclick=()=>{
+   paper.hidden=!paper.hidden;
+   expand.textContent=paper.hidden?'Review marked paper':'Hide marked paper';
+   expand.setAttribute('aria-expanded',String(!paper.hidden));
+   if(!paper.hidden)paper.scrollIntoView({block:'start'});
+ };
+ for(const input of paper.elements)input.disabled=true;
+ report.insertBefore(expand,report.querySelector('article'));
  report.append(lab,' · ',retry);record();report.focus();
 });

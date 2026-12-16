@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Community blog · IMON World</title>
+<meta name="description" content="Read and share field notes about programming, network engineering and hands-on labs with the IMON World learning community.">
+<link rel="canonical" href="https://imon.com.bd/blog/">
+<link rel="stylesheet" href="blog.css"><link rel="icon" href="../icon.svg">
+<script type="module" src="blog.js"></script></head>
+<body>
+<nav><a href="../">IMON / Learn</a><a href="../courses.html">Courses</a><a href="../#learn">Labs</a><a href="../progress.html">Progress</a></nav>
+<main><header><small>COMMUNITY BLOG</small><h1>Field notes</h1>
+<p>Share the moment a tricky concept clicked, a bug finally made sense or a project came together.</p>
+<a class="cta" href="#write">Write an article ↗</a></header>
+<div class="columns"><section><h2>From the community</h2><div id="articles"></div>
+<article class="feature"><small>EDITOR’S NOTE &nbsp; / &nbsp; DEBUGGING</small>
+<h3>When a passing test hides a bug</h3>
+<p>A function that adds two values can look perfect with the inputs 2 and 3. Now pass the same values from an HTML form. The result might be “23”. Input values arrive as strings, so JavaScript joins them.</p>
+<p>Try logging each value with <code>typeof</code> before doing the math. For a numeric input, read <code>valueAsNumber</code> and check <code>Number.isFinite</code>. Try a blank field, a decimal and a negative number. Which inputs should your form accept?</p>
+<a href="../learn/code/path-javascript.html">Explore the JavaScript syllabus →</a></article></section>
+<aside id="write"><h2>Write an article</h2>
+<p>Any signed-in learner can submit. Editors review articles before they appear here. Your account name stays private. Use original text and leave out personal details.</p>
+<a id="login" href="../login.html?return=blog/">Sign in to write →</a>
+<form hidden><label>Title<input name="title" required minlength="4" maxlength="120" placeholder="What did you learn?"></label>
+<label>Article<textarea name="body" rows="10" required minlength="80" maxlength="8000" placeholder="Describe the problem, what you tried and a way to check the result."></textarea></label>
+<small>80–8,000 characters · Plain text</small><button>Submit for review</button></form>
+<p role="status" id="result"></p></aside></div></main></body></html>

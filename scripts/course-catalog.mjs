@@ -59,43 +59,43 @@ function courseCard(course){
   const subject=Object.keys(subjects).find(name=>subjects[name].includes(course.id));
   if(!subject)throw Error('Missing catalog subject for '+course.id);
   const chapters=syllabus.get(course.id).modules.flatMap(module=>module.chapters);
-  const cover=course.id==='systems'?'waterfall-valley':'lab-'+course.id;
+
   const study='learn/'+course.id+'/';
-  return `<section id="${course.id}" class="catalog-card" data-subject="${escape(subject)}" data-topics="${escape(chapters.map(chapter=>chapter.name).join(' '))}" aria-labelledby="${course.id}-title">
-  <div class="course-cover"><img width="900" height="300" src="art/${cover}.webp" alt="" loading="lazy"></div>
+  return `<section id="${course.id}" class="catalog-card" data-subject="${escape(subject)}" data-topics="${escape(course.subject)} ${escape(chapters.map(chapter=>chapter.name).join(' '))}" aria-labelledby="${course.id}-title">
+
   <div class="catalog-copy">
     <span class="catalog-subject">${escape(subject)}</span>
     <h3 id="${course.id}-title"><a href="${study}">${escape(course.title)}</a></h3>
-    <p>${escape(course.subject)}</p>
+    <p>${escape(syllabus.get(course.id).summary)}</p>
     <p class="catalog-meta">${chapters.length} chapters · ${course.exercises.length} practice activities</p>
     <div class="track-actions">
-      <a href="${study}" aria-label="View course and syllabus for ${escape(course.title)}">View course</a>
-      <a href="${course.url.slice(origin.length)}" aria-label="Open workbench for ${escape(course.title)}">Workbench</a>
+      <a href="${study}" aria-label="View course and syllabus for ${escape(course.title)}">Syllabus</a>
+      <a href="${course.url.slice(origin.length)}" aria-label="Open workbench for ${escape(course.title)}">Open lab ↗</a>
       <a href="exams/?track=${course.exam}" aria-label="Take practical exam for ${escape(course.title)}">Exam</a>
     </div>
   </div>
 </section>`;
 }
-const description='Explore '+courses.length+' free courses in programming, web development, AI, electronics and systems, with syllabi, browser exercises and practical exams.';
+const description='Explore '+courses.length+' courses in programming, web development, AI, electronics and systems, with syllabi, browser exercises and practical exams.';
 const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'IMON course catalog',url:origin+'courses.html',description,mainEntity:{'@type':'ItemList',itemListElement:courses.map((c,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Course','@id':origin+'learn/'+c.id+'/',name:c.title,url:origin+'learn/'+c.id+'/',description:c.subject,isAccessibleForFree:true}}))}};
 const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Course catalog · IMON.world</title><meta name="description" content="${description}">
 <link rel="canonical" href="${origin}courses.html"><link rel="alternate" type="application/json" href="data/course-index.json" title="Course and exercise index">
 <meta property="og:title" content="Course catalog · IMON.world"><meta property="og:description" content="${description}"><meta property="og:image" content="${origin}art/course-valley.webp"><meta property="og:url" content="${origin}courses.html">
-<script type="module" src="learning-art.js"></script><link rel="icon" href="icon.svg"><link rel="stylesheet" href="studio.css"><script type="application/ld+json">${JSON.stringify(schema)}</script><link rel="stylesheet" href="quests.css"><script type="module" src="quests.js" data-quest-page="courses"></script>
-<link rel="stylesheet" href="site-public.css"><script type="module" src="site-public.js" data-public-page="courses"></script><link rel="stylesheet" href="study-nav.css"><link rel="stylesheet" href="course-world.css"><script type="module" src="catalog-filter.js"></script></head>
+<link rel="icon" href="icon.svg"><script type="application/ld+json">${JSON.stringify(schema)}</script><link rel="stylesheet" href="quests.css"><script type="module" src="quests.js" data-quest-page="courses"></script>
+<link rel="stylesheet" href="site-public.css"><script type="module" src="site-public.js" data-public-page="courses"></script><link rel="stylesheet" href="academy.css"><script type="module" src="catalog-filter.js"></script></head>
 <body class="catalog-page">
 <a class="skip-link" href="#catalog">Skip to courses</a>
 <header class="course-topbar">
-  <a class="course-brand" href="./#learn"><span class="course-brand-mark" aria-hidden="true">I</span>IMON.world</a>
+  <a class="course-brand" href="./#learn"><span class="course-brand-mark" aria-hidden="true">◩</span> IMON Learning</a>
   <nav aria-label="Learning navigation"><a href="#catalog" aria-current="page">Courses</a><a href="practice/">Interview practice</a><a href="watch/">Videos</a><a href="exams/">Exams</a><a href="progress.html">My progress</a></nav>
 </header>
 <main>
-<div class="course-valley">
-  <canvas data-learning-art="valley" width="540" height="225" aria-hidden="true"></canvas>
-  <div class="valley-copy"><h1><span>Courses</span></h1><p>Follow a syllabus, practise in the browser, and test what you learned.</p><a class="valley-cta" href="#catalog">Browse courses</a></div>
-  <button type="button" class="valley-motion" data-cover-motion hidden>Pause animation</button>
+<div class="academy-intro">
+  <div><p class="academy-label">IMON Learning</p><h1>What will you build?</h1><p>Learn a concept, test it in a lab and check your understanding. Choose a full course or follow a language path.</p>
+  <a href="learn/code/">Choose a coding path →</a> <a href="#catalog">Explore courses</a></div>
+  <img src="art/academy.svg" alt="" width="440" height="280">
 </div>
 <nav class="catalog-shortcuts" aria-label="Learning resources">
   <a href="language-syllabi.html">Language syllabi</a>

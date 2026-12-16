@@ -60,7 +60,7 @@ export function initSceneGallery({ presets, scenes, art, phases, weatherNames, c
   function render() {
     const text=search.value.trim().toLowerCase();
     filtered=items.filter(({p,keywords})=>(!family.value||p.scene===family.value) && (!phase.value||p.phase===phase.value) && keywords.includes(text));
-    const variants=get('#scene-variants').checked || Boolean(text || family.value || phase.value);
+    const variants=get('#scene-variants').checked;
     if (!variants) {
       const seen=new Set();
       filtered=filtered.filter(({p})=>{
@@ -68,6 +68,7 @@ export function initSceneGallery({ presets, scenes, art, phases, weatherNames, c
         seen.add(p.scene); return true;
       });
     }
+    // A filter may match a late variant. Keep pagination in the visible card order.
     const pages=Math.ceil(filtered.length/perPage);
     page=Math.max(0,Math.min(page,pages-1));
     const visible=new Set(showAll?filtered:filtered.slice(page*perPage,(page+1)*perPage));

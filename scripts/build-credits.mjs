@@ -182,7 +182,7 @@ const data = {
     {
       id: 'ticket-rush',
       name: 'Ticket Rush (IT Help Desk Simulator & Mini Games)',
-      detail: 'Interactive 6-chapter Tier 1 IT help desk simulation (132 tickets across Orientation, Account Admin, Onboarding Week, Troubleshooting, Email & Calendar, and Review Day) plus 5 IT mini games, originally created by AmirHussein Akhwand and ported to imon.com.bd/ticket-rush/.',
+      detail: 'Ticket Rush has 233 tickets across 12 chapters. The original help desk simulation and mini games were created by AmirHussein Akhwand. This edition is adapted for IMON World.',
       url: 'https://ticketrushgame.com/',
       license: '',
       licenseUrl: ''

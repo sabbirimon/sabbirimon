@@ -13,3 +13,6 @@ body:not(.book) section {border-width:2px;box-shadow:4px 4px #080f1d}
 #signin h2{margin-top:0}
 #signin .admin-note{color:#a8bdd2;font-size:.9rem;border-left:3px solid #455871;padding-left:.8rem}
 #signin button{font:400 1rem/1.45 Silkscreen,monospace;color:#ffe39c}
+[data-blog-admin] article{border-top:1px solid #496581;padding:1rem 0;overflow-wrap:anywhere}
+[data-blog-admin] article p{white-space:pre-wrap}
+[data-blog-admin] button,[data-track-review] a{margin-right:.7rem}

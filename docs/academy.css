@@ -1,0 +1,54 @@
+/* The catalog is independent from game and landscape themes. */
+body.catalog-page{margin:0;background:#f6f7fc;color:#171a31;--text:#171a31;--muted:#56637b;color-scheme:light;font:16px/1.55 system-ui,sans-serif}
+.catalog-page *{box-sizing:border-box}
+.catalog-page [hidden]{display:none!important}
+.catalog-page :focus-visible{outline:3px solid #9382ff;outline-offset:4px}
+.catalog-page .skip-link:not(:focus){position:absolute;left:-10000px}
+.catalog-page .course-topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:white;padding:20px max(5vw,calc(50% - 610px));border-bottom:1px solid #dde1ee;flex-wrap:wrap}
+.course-topbar a,.catalog-page main a{text-decoration:none;color:#4738b0;font:650 15px/1.4 system-ui,sans-serif}
+.catalog-page .course-brand{font-size:21px;font-weight:800;letter-spacing:-.05em;color:#191c36}
+.course-brand-mark{color:#7053e8;font-size:24px;vertical-align:middle}
+.course-topbar nav,.catalog-shortcuts{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.course-topbar nav a{color:#4b536e}
+.course-topbar a:hover,.catalog-page main a:hover{text-decoration:underline;text-underline-offset:4px}
+.catalog-page main{width:min(90%,1220px);margin:32px auto 72px}
+.academy-intro{display:grid;grid-template-columns:1.35fr 1fr;background:radial-gradient(ellipse at 84% 54%,#48429b,#211f51 57%,#171633);border-radius:26px;align-items:center;padding:40px 5%;gap:24px;color:white}
+.academy-intro h1,.catalog-page h2,.catalog-page h3{font-family:system-ui,sans-serif;letter-spacing:-.045em;text-shadow:none;color:inherit;font-weight:750;line-height:1.1;margin:.4em 0}
+.academy-intro h1{font-size:clamp(38px,4.4vw,66px);text-wrap:balance;margin:.24em 0}
+.academy-intro p{color:#dedffa;max-width:48ch;font:400 18px/1.55 system-ui;margin:.75rem 0}
+.academy-intro p.academy-label{color:#98efda;font:700 14px/1.4 system-ui;letter-spacing:.08em;text-transform:uppercase}
+.academy-intro img{width:100%;height:auto}
+.catalog-page main .academy-intro a{display:inline-block;background:#f8f7ff;color:#32207f;border-radius:10px;padding:14px 18px;margin:12px 8px 0 0}
+.catalog-page main .academy-intro a+a{background:#ffffff12;color:white;border:1px solid #a19ccc88}
+.catalog-shortcuts{margin:24px 0 42px}
+.catalog-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#525d76}
+.catalog-page h2{font-size:32px;color:#191932}
+.course-find{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:12px 0 26px}
+.course-find label{display:grid;gap:5px;flex:1;min-width:min(100%,235px);font:650 15px system-ui}
+.course-find label:first-child{flex-grow:2}
+.course-find :is(input,select,button){border:1px solid #ccd2e2;color:#192340;background:white;border-radius:10px;min-width:0;padding:12px 14px;height:48px;font:16px system-ui}
+.course-find output{width:100%;color:#525d76}
+.catalog-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,326px),1fr));gap:22px}
+.catalog-card{background:white;border:1px solid #dfe2ef;border-radius:18px;display:flex;transition:box-shadow .2s;overflow:hidden}
+.catalog-card:hover{box-shadow:0 12px 36px #251e6d12}
+.catalog-copy{padding:25px;flex:1;display:flex;flex-direction:column}
+.catalog-subject{font:680 14px/1.5 system-ui;color:#5b48c7}
+.catalog-card:nth-child(3n+2) .catalog-subject{color:#077365}
+.catalog-card:nth-child(3n) .catalog-subject{color:#a34463}
+.catalog-page main .catalog-copy h3 a{color:#1a1b33;font-size:25px;letter-spacing:-.04em}
+.catalog-copy p{color:#515c77;font:16px/1.55 system-ui;margin:0 0 18px}
+.catalog-copy .catalog-meta{margin-top:auto;font-size:14px}
+.track-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px;border-top:1px solid #ebedf6;padding-top:18px}
+.catalog-page main .track-actions a:first-child{background:#5244ca;color:white;padding:11px 16px;border-radius:9px}
+.catalog-resources{margin:40px 0}
+@media(max-width:730px){
+ .academy-intro{display:block;padding:24px}.academy-intro img{display:none}
+ .course-topbar nav,.catalog-shortcuts{gap:14px;flex-wrap:nowrap;overflow:auto;white-space:nowrap;max-width:100%;padding-bottom:8px}
+ .catalog-page main{margin:18px auto}.catalog-heading p{margin:0}.catalog-shortcuts{margin-bottom:16px}
+}
+.catalog-page main .academy-intro a:first-of-type{background:#ffcf69;color:#201b3f}
+@media(prefers-reduced-motion:no-preference){
+ .academy-intro img{animation:book-in .8s ease-out both}
+ @keyframes book-in{from{opacity:0;transform:translateY(20px)}}
+ .catalog-card{transition:transform .2s,box-shadow .2s}.catalog-card:hover{transform:translateY(-3px)}
+}

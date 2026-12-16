@@ -319,7 +319,7 @@ export function consumeEmailFlow() {
  */
 export function loginReturnTarget(search = location.search) {
   const page = new URLSearchParams(search).get('return') || '';
-  return /^(admin\/(content\/|metrics\/|settings\/|users\/|library\/|data\/|backups\/|guide\/)?|progress\.html|leaderboard\.html)$/.test(page) ? page : './';
+  return /^(admin\/(content\/|metrics\/|settings\/|users\/|library\/|data\/|backups\/|guide\/)?|blog\/|progress\.html|leaderboard\.html)$/.test(page) ? page : './';
 }
 
 export async function signIn(provider) {

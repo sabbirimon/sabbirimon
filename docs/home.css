@@ -124,3 +124,41 @@
   .world-home .site-header:not(.has-nav-menu) nav a { padding-inline: .65rem; }
   .world-home .site-header.is-nav-open nav a { min-height: 44px; }
 }
+
+/* The landscape stays interactive. Editing belongs in World Studio. */
+body.world-home .arrival #scene-stage{position:relative;min-height:34rem;height:clamp(34rem,68svh,48rem);padding:0;display:flex;align-items:center}
+body.world-home .arrival #scene-stage .hero-content{width:min(100%,49rem);padding:clamp(24px,6vw,94px);max-width:none;position:relative;inset:auto;transform:none}
+body.world-home .arrival #scene-stage #hero-title{font-size:clamp(2rem,3.55vw,3.55rem);line-height:1.27;letter-spacing:-.065em;margin:.48em 0}
+body.world-home #scene-stage .hero-shade{background:linear-gradient(90deg,#070e22ed,#0b1632b0 36%,#07153408 78%)}
+body.world-home #scene-stage .hero-description{font:600 clamp(1rem,1.32vw,1.2rem)/1.6 system-ui,sans-serif;max-width:42ch;color:#f5f7ff;margin-block:1rem}
+body.world-home .arrival #scene-stage .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.5rem}
+body.world-home #scene-stage .hero-actions>*{border-radius:8px;min-height:44px;font:700 1rem/1.25 system-ui;padding:13px 16px;box-shadow:none}
+body.world-home #scene-stage .hero-actions .play-games-button,body.world-home #scene-stage .hero-view{background:#121c33cc;color:white;border:1px solid #c8deff91}
+body.world-home #scene-stage #world-settings,.world-home #scene-stage #collect-coin{background:#0c172de6;color:white;border:1px solid #b5d9f576;min-height:46px;box-shadow:0 4px 18px #07132833;border-radius:12px;cursor:pointer}
+body.world-home #scene-stage #world-settings{position:absolute;top:20px;right:clamp(16px,4vw,64px);width:48px;display:grid;place-items:center;z-index:12;padding:0;pointer-events:auto}
+body.world-home #scene-stage #world-settings:hover{background:#354e76}
+body.world-home #scene-stage .world-toolbar{position:absolute;inset:auto clamp(16px,4vw,64px) 16px auto;display:flex;width:auto;min-height:0;padding:0;background:none;border:0}
+body.world-home #scene-stage #collect-coin{font:700 14px system-ui;gap:10px;padding:0 14px}
+.world-home #scene-stage .world-caption{color:#a9f8de;font:700 14px/1.6 system-ui,sans-serif;letter-spacing:.04em;margin:0}
+.world-home #scene-stage #visitor-time{font:inherit}
+.world-home #scene-stage #conditions{display:none}
+.world-home #world-studio .scene-weather{margin:12px 0;padding:12px;border:1px solid #425776;border-radius:10px}
+.world-home #world-studio .scene-weather summary{cursor:pointer;color:#a3f2de;font:700 16px/1.5 system-ui}
+.world-home #world-studio .sky-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.world-home #world-studio :is(#ambient-toggle,#sfx-toggle,#cyber-mode,.quick-weather-settings,.sky-controls .sound-mixer-trigger){display:none}
+.start-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#101b30;padding:1.5rem 5vw;gap:1rem;border-bottom:1px solid #31405c}
+.start-map a{display:grid;gap:.4rem;text-decoration:none;color:#a7f0db;padding:.45rem 1.2rem;border-left:3px solid currentColor;font:700 1.2rem/1.3 system-ui}
+.start-map a:nth-child(2){color:#c8b0ff}.start-map a:last-child{color:#ffd587}
+.start-map a:hover{background:#1c2b43}.start-map span{color:#cfdbef;font:400 1rem/1.5 system-ui}
+@media(max-width:800px){
+ .start-map{grid-template-columns:1fr;padding:1rem}
+ body.world-home .arrival #scene-stage{align-items:flex-start;height:37rem}
+ body.world-home .arrival #scene-stage .hero-content{padding:78px 16px 0}
+ body.world-home .arrival #scene-stage #hero-title{font-size:clamp(1.31rem,5.85vw,2.34rem)}
+ body.world-home #scene-stage .hero-shade{background:linear-gradient(#050919db,#0a1229aa 54%,transparent 89%)}
+ body.world-home #scene-stage .hero-actions>*{font-size:14px;padding:11px}
+ body.world-home #scene-stage .hero-description{max-width:35ch}
+}
+.world-home .arrival #scene-stage #collect-coin{display:flex;align-items:center;white-space:nowrap;width:auto}
+body.world-home #scene-stage .world-caption{order:-1;align-self:flex-start}
+@media(min-width:901px){body.world-home .arrival #scene-stage #hero-title{font-size:clamp(2rem,3.2vw,3rem)}}

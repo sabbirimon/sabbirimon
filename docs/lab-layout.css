@@ -99,7 +99,7 @@
 }
 
 /* The objective beside a lesson in the rail. */
-.lab-objective {
+.lab-rail .lab-objective {
   display: inline-block;
   margin-left: .45rem;
   padding: 0 .32rem;

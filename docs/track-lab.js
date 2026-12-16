@@ -19,6 +19,7 @@ import { registerChapters, initLabLearn, chapterMaterial } from './lab-chapters.
 import { initLabFeedback, buildTrackFeedback } from './lab-feedback.js';
 import { initLabReward } from './lab-reward.js';
 import { initLabConsole, initLabChecklist, initLabObjective, evaluateChecklist } from './lab-environment.js';
+import { orderedChapters } from './learning-modules.js';
 import { trackById } from './lab-tracks.js';
 import { TRACK_PROGRESS_KEY, draftKey } from './progress-store.js';
 import { blueprintLabel, chapterBlueprintFor } from './networking-blueprint.js';
@@ -350,7 +351,10 @@ export async function initTrackLab(root = document, options = {}) {
   }
 
   const loaded = await loadTrackCurriculum(trackId, fetchImpl);
-  const exercises = loaded.exercises || [];
+  // Imports can be ordered by source. The workbench and Next follow the syllabus.
+  const imported = loaded.exercises || [];
+  const order = new Map(orderedChapters(trackId, imported.map(e => e.chapter)).map((c,i) => [c,i]));
+  const exercises = [...imported].sort((a,b) => order.get(a.chapter) - order.get(b.chapter));
   const repeated = repeatedExercises(exercises);
   const progress = readTrackProgress(trackId);
   const solved = new Set(Object.keys(progress.solved));

@@ -1,5 +1,8 @@
 # IMON.world
 
+- [Learning paths](https://imon.com.bd/learn/code/) – 24 language and technology syllabi
+- [Community blog](https://imon.com.bd/blog/) – editorially reviewed learner articles
+
 > Sabbir Hassan Imon's personal site: software projects, a pixel-art world, browser games, and free browser-based learning labs. Static site, no server-side runtime, optional aggregate usage counts, no accounts required for learning.
 
 This file is a plain-text map of the site for language models and other automated readers. Every URL below is a real page. Nothing here is a marketing claim beyond what the pages themselves state.

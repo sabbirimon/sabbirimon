@@ -326,8 +326,8 @@
 }
 
 .lab-help-note {
-  color: #7f8db3 !important;
-  font-size: 13px !important;
+  color: #495b7a !important;
+  font-size: 15px !important;
 }
 
 /* The workbench ------------------------------------------------------ */
@@ -1296,4 +1296,80 @@
   .lab-reset:active span {
     transform: none;
   }
+}
+
+.lab-page .track-switch{display:block;width:100%;margin:1.25rem 0;text-align:left}
+.lab-page .track-switch details{background:#141f35;border:1px solid #344664;border-radius:10px}
+.lab-page .track-switch summary{padding:13px 16px;color:#a6f3db;font:700 16px/1.4 system-ui;cursor:pointer}
+.lab-page .track-switch details div{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.lab-page .track-switch details a{border:1px solid #445b78;border-radius:6px;min-height:40px;display:flex;align-items:center;padding:4px 10px}
+.lab-page .lab-brief .lab-objective{display:block;white-space:normal;overflow-wrap:anywhere;width:auto;margin:1rem 0;padding:1rem;font-size:.96rem;line-height:1.55;border-left:3px solid #76e2bf;background:#15233c}
+.lab-page .lab-brief .lab-objective[hidden]{display:none}
+.lab-page .lab-topnav{min-width:0;gap:14px;overflow:auto}
+.lab-page .lab-topnav a{flex:none;white-space:nowrap;display:flex;min-height:42px;align-items:center;font-size:.95rem}
+.lab-page .lab-work-top{background:#18263c;border-radius:10px 10px 0 0}
+.lab-page .lab-work-top button,.lab-page .lab-topbar button{border-radius:6px;font-size:15px;min-height:38px}
+.lab-page .lab-code{line-height:1.65;font-size:16px}
+.lab-page .lab-code:focus{outline:2px solid #87dccc;outline-offset:-2px}
+.lab-page .lab-title{line-height:1.2;text-wrap:balance}
+@media(max-width:780px){
+ .lab-page .lab-topbar .lab-topnav{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:18px}
+ .lab-page .lab-topbar .lab-topnav a{font-size:15px}
+ .lab-page .lab-work-top{flex-wrap:wrap;gap:10px}
+}
+
+/* IMON Learning · a quiet reading pane beside a dark coding surface. */
+body.lab-page{--pixel:system-ui,sans-serif;--body:system-ui,sans-serif;--lab-gold:#beb6fc;--studio-mint:#9ce3d2;--lab-panel:#14192b;--lab-rim:#2d354d;background:#101627;font-family:system-ui,sans-serif}
+body.lab-page .lab-topbar{background:#fff;border-bottom:1px solid #dfe3ed;color:#16192e;box-shadow:none;padding-inline:clamp(14px,2.5vw,42px);gap:18px}
+body.lab-page .lab-brand,body.lab-page .lab-brand-text{font:800 18px/1.3 system-ui;letter-spacing:-.035em;color:#20214b;text-shadow:none;gap:8px}
+body.lab-page .lab-brand-mark{border:none;box-shadow:none;background:#5544ce;color:white;border-radius:8px;font:800 19px/1.3 system-ui;height:30px;width:30px}
+body.lab-page .lab-topnav a{color:#4b526d;font:600 15px/1.4 system-ui}
+body.lab-page .lab-topbar :is(.studio-control,.lab-xp){font:650 14px/1.4 system-ui;letter-spacing:0;color:#4234a6;background:#efedff;border:1px solid #dcd8f9;border-radius:9px;box-shadow:none;padding:9px 13px}
+body.lab-page .lab-topbar .studio-control:hover{background:#dfdcff}
+body.lab-page .lab-lesson{background:#f8f9fd;color:#1a223b;border-right:1px solid #d6dceb;--lab-rim:#dce1ef;--lab-rim-strong:#ccd4e8;--lab-panel:#fff;--lab-panel-2:#eff1fa;--muted:#525e78;--text:#17223b;--lab-gold:#5042bf;--studio-mint:#146557;--gold:#5846c9;color-scheme:light}
+body.lab-page .lab-brief{background:#f8f9fd;color:#1a223b;line-height:1.6;box-shadow:none}
+body.lab-page .lab-brief .lab-title{font:760 clamp(28px,2.4vw,38px)/1.16 system-ui;letter-spacing:-.04em;color:#131b32;margin:14px 0;text-wrap:pretty}
+body.lab-page .lab-brief .lab-kicker{color:#5544c2;font:700 13px/1.4 system-ui;letter-spacing:.07em}
+body.lab-page .lab-brief .lab-lead{font:400 17px/1.65 system-ui;color:#323d56}
+body.lab-page .lab-brief :is(.lab-source,.lab-credit,.ai-credit){font:400 14px/1.5 system-ui;color:#57607a}
+body.lab-page .lab-brief :is(.lab-objective,.lab-checklist,.mastery,.study-chapter,.lab-instructions,.lab-help){background:white;border:1px solid #dce1ef;border-radius:12px;color:#283453;padding:16px;margin:16px 0}
+body.lab-page .lab-brief :is(.lab-objective,.lab-checklist,.mastery,.lab-instructions,.lab-help) :is(h2,h3,p,strong,li,label,span,a){color:#36435b;letter-spacing:0;font-family:system-ui,sans-serif}
+body.lab-page .lab-brief :is(.lab-checklist,.lab-objective,.mastery) :is(h2,strong,.lab-objective-module){color:#4f39b7;font-size:14px}
+body.lab-page .lab-brief .study-chapter summary{color:#3e30ac;cursor:pointer;font:680 16px system-ui}
+body.lab-page .lab-brief .track-switch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:18px 0}
+body.lab-page .track-switch :is(.guide-link,details){margin:0;background:transparent;border:0;padding:0}
+body.lab-page .track-switch .guide-link,body.lab-page .track-switch summary{font:650 15px/1.4 system-ui;color:#4e3ab3}
+body.lab-page .track-switch summary{padding:10px;cursor:pointer}
+body.lab-page .track-switch details[open]{width:100%;background:white;border:1px solid #e1e4f3}
+body.lab-page .track-switch details div{display:grid;grid-template-columns:1fr 1fr;gap:0;max-height:265px;overflow:auto}
+body.lab-page .track-switch details a{border:none;border-radius:0;color:#354366;justify-content:start;background:white;font:530 15px system-ui;text-align:left}
+body.lab-page .track-switch details a:is(:hover,[aria-current]){background:#f1efff;color:#4437b7}
+body.lab-page .lab-brief .track-actions{justify-content:start;gap:10px;margin:16px 0}
+body.lab-page .lab-brief .track-actions a{background:#ebe8ff;border:0;border-radius:8px;color:#4338a6;font:650 14px/1.4 system-ui;padding:11px}
+body.lab-page .lab-brief .track-actions a:first-child{background:#5242bc;color:white}
+body.lab-page .lab-work{background:#101627;color:#e3e7fb}
+body.lab-page .lab-work-top{background:#1b233a;border:1px solid #343c55;border-radius:12px 12px 0 0;padding:12px}
+body.lab-page .lab-work-top button{padding:8px 12px;font:620 15px/1.4 system-ui;box-shadow:none;border-radius:8px}
+body.lab-page .lab-work-top [aria-selected=true]{background:#d9d4ff;border-color:#d9d4ff;color:#281d70}
+body.lab-page :focus-visible{outline:3px solid #9386fd;outline-offset:2px}
+@media(max-width:780px){
+ body.lab-page .lab-topbar{height:auto;flex-wrap:wrap;gap:8px}
+ body.lab-page .lab-topbar :is(.studio-control,.lab-xp){padding:8px;font-size:14px}
+ body.lab-page .lab-brand-text{display:none}
+}
+body.lab-page .lab-lesson .lab-help{background:#fff;border:1px solid #dce1ee;border-radius:12px;color:#36435c;--studio-mint:#41379e;--lab-gold:#4534a8}
+body.lab-page .lab-lesson .lab-help :is(p,h2,strong,a){color:#475370}
+body.lab-page .lab-lesson .study-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start}
+body.lab-page .lab-lesson .study-actions a{border:0;background:#ebeaff;color:#4036a7;font:650 15px/1.4 system-ui;padding:11px 14px;border-radius:9px}
+body.lab-page .lab-lesson .study-actions a:first-child{background:#5141bc;color:white}
+body.lab-page .lab-brief .lab-objective .lab-objective-badge{background:#eae8ff;border:0;color:#4235ac}
+body.lab-page .lab-brand [data-wordmark]{font:800 17px/1.4 system-ui!important;color:#281e60!important;letter-spacing:-.035em}
+body.lab-page .lab-topbar .lab-brand .imon-wordmark{display:none}
+body.lab-page .lab-brand-text:has(.imon-wordmark)::after{content:"IMON Learning";white-space:nowrap}
+body.lab-page .lab-lesson .study-actions .quiz-launch,
+body.lab-page .lab-lesson .track-actions .quiz-launch{border:0;background:#ebeaff;color:#4036a7;font:650 15px/1.4 system-ui;padding:11px 14px;border-radius:9px;box-shadow:none}
+body.lab-page .lab-lesson .quiz-launch:hover{background:#ddd9ff}
+@media(max-width:780px){
+ body.lab-page .lab-topbar .lab-topnav{flex-wrap:wrap;gap:0 14px;justify-content:flex-start;overflow:visible}
+ body.lab-page .lab-topbar .lab-topnav a{min-height:34px;font-size:14px}
 }

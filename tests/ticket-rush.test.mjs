@@ -411,9 +411,11 @@ test('the pages are branded as IMON and credit the original author', () => {
     'a page still tells the reader to email the upstream address');
   // The credit line has to stay - the original work is not IMON's to claim.
   assert.match(js, /Originally created by \$\{CREATOR\}/);
-  assert.match(js, /const UPSTREAM_URL="https:\/\/ticketrushgame\.com\/"/);
+  assert.doesNotMatch(js, /UPSTREAM_URL|https:..(?:ticketrushgame|ko-fi)\.com/);
+  assert.ok(js.includes('href="#minigames"'));
+  assert.ok(js.includes('href="guide.html"'));
   // And IMON's own routes have to be there.
-  assert.match(js, /const IMON_ISSUES="https:\/\/github\.com\/sabbirimon\/imon-world-source\/issues"/);
+  assert.match(js, /const IMON_ISSUES="https:\/\/github\.com\/sabbirimon\/sabbirimon\/issues"/);
   assert.match(js, /IMON_SECTIONS=\[\["Courses","\.\.\/courses\.html"\]/);
   // The footer's wordmark is the IMON mark now.
   assert.match(js, /w-markimon/);

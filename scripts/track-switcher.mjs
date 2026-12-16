@@ -51,6 +51,7 @@ export function switcher(track) {
     return `<a href="${other.lab}"${current}>${SHORT[other.id] || other.title}</a>`;
   }).join('');
   return `<nav class="track-switch" aria-label="Learning tracks" data-track-switch="${track.id}">` +
-    links +
-    `<a href="exams/?track=${track.exam}">Practical exam →</a></nav>`;
+    `<a class="guide-link" href="learn/${track.id}/index.html">Course guide &amp; syllabus →</a>` +
+    `<details><summary>Change lab</summary><div>` + links +
+    `<a href="exams/?track=${track.exam}">Practical exam →</a></div></details></nav>`;
 }

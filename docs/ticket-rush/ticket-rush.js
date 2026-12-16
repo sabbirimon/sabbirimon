@@ -6479,7 +6479,7 @@ function saveFresh(){if(!S||S.screen!=="game"||!S.saveStale||document.hidden)ret
 /* =========================================================
    WEBSITE: home, about, support, routing
    ========================================================= */
-const CREATOR="AmirHussein Akhwand",CONTACT="contact@ticketrushgame.com",KOFI="https://ko-fi.com/ticketrushgame";
+const CREATOR="AmirHussein Akhwand";
 /* IMON addition: the branding. The game was made by ${CREATOR} and is now
    part of IMON.world, so the site pages must read as IMON's own product with
    upstream credited as the original author, not as the owner.
@@ -6490,10 +6490,10 @@ const CREATOR="AmirHussein Akhwand",CONTACT="contact@ticketrushgame.com",KOFI="h
    - the contact route IMON can actually answer. There is no public email on
      imon.com.bd, so a GitHub issue is the honest one. Sending a reader to the
      upstream author's inbox about our pages would be wrong. */
-const UPSTREAM_URL="https://ticketrushgame.com/";
+// IMON addition: retain attribution as text and route support to the public project.
 const IMON_HOME="../";
 const IMON_GITHUB="https://github.com/sabbirimon";
-const IMON_ISSUES="https://github.com/sabbirimon/imon-world-source/issues";
+const IMON_ISSUES="https://github.com/sabbirimon/sabbirimon/issues";
 const IMON_WHATSAPP="https://wa.me/imons";
 /* IMON addition: the site's own sections, for the site nav. The wordmark
    keeps "Ticket Rush" as the product name, because that is what people call
@@ -6643,7 +6643,7 @@ const UPDATES=[
  {v:"1.0.1",date:"October 26, 2026",title:"Anonymous play stats",items:[
   "The game now sends anonymous play stats (which tickets get played, scores, and errors) so we can find what's too hard or broken. No names, emails, or anything you type. Turn it off any time in Settings."]},
  {v:"1.0",date:"October 23, 2026",title:"Launch day",items:[
-  "Ticket Rush is free for everyone at ticketrushgame.com. No waitlist and no code. Thank you to every early tester!"]},
+  "Ticket Rush is free for everyone on IMON.world. No waitlist and no code. Thank you to every early tester!"]},
  {v:"0.5",date:"October 18, 2026",title:"Day 4: Troubleshooting",tester:true,items:[
   "Day 4 with five troubleshooting tickets: a VPN that won't connect, no internet, a second monitor on a new dock, an app that won't open, and a laptop camera.",
   "Every ticket has more than one possible cause, picked at random, and you're graded on how you troubleshoot: ask, look, then change.",
@@ -6770,7 +6770,7 @@ function siteNav(active){
   return`${active==="play"?"":'<button type="button" class="w-skip" data-wskip>Skip to content</button>'}<header class="w-top"><div class="tr-imonbar"><div class="tr-imonin">
    <a href="../" class="tr-imonbrand" aria-label="IMON.world home"><span class="tr-imonmark" aria-hidden="true">I</span><span class="tr-imonword">IMON.WORLD</span><span class="tr-imonsep" aria-hidden="true"></span><span class="tr-imonproduct">Ticket Rush</span></a>
    <nav class="w-nav tr-gamenav" aria-label="Site"><ul class="w-tabs">${SITE.map(grp).join("")}</ul>
-    <ul class="w-tabs w-tabsimon" aria-label="IMON.world"><li class="w-tab w-tabimon"><a href="${IMON_HOME}" class="w-tablink">IMON.world</a></li></ul></nav>
+    <ul class="w-tabs w-tabsimon" aria-label="IMON.world"><li class="w-tab w-tabimon"><a href="../support.html" class="w-tablink">Support Lab</a></li></ul></nav>
    <div class="w-acts">
     ${active==="play"?"":'<a href="#play" class="w-btn w-btn-go">Play free</a>'}
     <button class="w-menubtn" type="button" aria-expanded="false" aria-controls="w-menu" data-wmenu><span class="w-bars" aria-hidden="true"></span><span class="w-menut">Menu</span></button></div></div>
@@ -6806,11 +6806,11 @@ const sec=(page,id,title,body,cls)=>`<section class="w-sec ${cls||""}" id="s-${p
    mark is now the IMON mark with the product name behind it, the social row
    points at IMON, and the upstream credit is a single honest line. */
 function siteFooter(){return`<footer class="w-foot"><div class="w-wrap">
-  <div class="w-foottop"><div class="w-footbrand"><a href="${IMON_HOME}" class="w-mark w-markimon"><span class="w-markimon-i" aria-hidden="true">I</span><span class="w-markimon-w">IMON.WORLD</span><span class="w-markimon-p">Ticket Rush</span></a><p>Your first IT job, before your first IT job.</p>
+  <div class="w-foottop"><div class="w-footbrand"><a href="${IMON_HOME}" class="w-mark w-markimon"><span class="w-markimon-i" aria-hidden="true">I</span><span class="w-markimon-w">IMON.WORLD</span><span class="w-markimon-p">Ticket Rush</span></a><p>Ticket Rush</p>
    <div class="w-footacts"><a href="#play" class="w-btn w-btn-go">Play free</a></div><p class="w-footfind">Find us on</p>${socialRow("w-socrow-foot")}</div>
    <div class="w-footcols">${SITE.map(g=>`<div><a href="${wLink(g.id)}" class="w-footh">${g.label}</a>${g.id==="minigames"?`<a href="#minigames">All five games</a><a href="#play/arcade">Open the arcade</a>`:g.subs.map(s=>`<a href="${wLink(g.id,s[0])}">${s[1]}</a>`).join("")}${g.link?`<a href="${g.link}">${g.linkLabel||"Guide"}</a>`:""}</div>`).join("")}
     <div><a href="${IMON_HOME}" class="w-footh">IMON.world</a>${IMON_SECTIONS.map(([l,h])=>`<a href="${h}">${l}</a>`).join("")}</div></div></div>
-  <div class="w-footbase"><p>Originally created by ${CREATOR} (<a href="${UPSTREAM_URL}" target="_blank" rel="noopener">ticketrushgame.com</a>) &middot; Ported, extended and hosted on <a href="${IMON_HOME}">IMON.world</a> by Sabbir Hassan Imon. Bugs and ideas for this version go to <a href="${IMON_ISSUES}" target="_blank" rel="noopener">GitHub</a>.</p></div>
+  <div class="w-footbase"><p>Originally created by ${CREATOR} &middot; Ported, extended and hosted on <a href="${IMON_HOME}">IMON.world</a> by Sabbir Hassan Imon. Bugs and ideas for this version go to <a href="${IMON_ISSUES}" target="_blank" rel="noopener">GitHub</a>.</p></div>
  </div></footer>`}
 function seasonNote(){return FALL?`<p class="w-season">${LEAF_SVG}<span>Happy Thanksgiving from Ridgeline Logistics. Byte the office dog is on vacation, so say hi to Gobbles the turkey in the hallway.</span></p>`:WINTER?`<p class="w-season">${SNOW_SVG}<span>Happy holidays from Ridgeline Logistics. Byte is back in a Santa hat, and the office tree is up in the hallway.</span></p>`:""}
 // "New in vX" line: the website's version (site) and the game's title screen version (game look)
@@ -6851,11 +6851,11 @@ function renderHome(){
    ["workbench","The IT workbench","Add memory, swap an SSD or pull a swollen battery. Skip a safety step and it costs you.","The IT workbench with a laptop and a tray of parts"]];
   return`${siteNav("home")}<main class="w">
    <section class="w-hero"><div class="w-wrap w-herogrid">
-    <div class="w-herotxt">${seasonNote()}
-     <h1>Your first IT job, before your first IT job.</h1>
-     <p class="w-lead">A free help desk simulator. You're the new IT tech at Ridgeline Logistics: phones ring, coworkers walk up to your desk, and the tickets keep coming.</p>
-     <div class="w-btns"><a href="#play" class="w-btn w-btn-go w-btn-lg">Play free</a><a href="${wLink("game")}" class="w-btn w-btn-ghost w-btn-lg">See how it works</a></div>
-     <p class="w-live w-wait" id="w-live" aria-hidden="true" title="People playing in the last few minutes"><span class="w-dot" aria-hidden="true"></span><span id="w-livetxt">&nbsp;</span></p><p class="w-fine">No sign-up. Plays in your browser on a laptop, phone or tablet.</p>${newInHtml(true)}</div>
+    <div class="w-herotxt"><a class="tr-path" href="../arcade/">IMON ARCADE</a> <span class="tr-path">/ IT SIMULATOR</span>
+     <h1>Ticket Rush</h1>
+     <p class="w-lead">Take the help desk at Ridgeline Logistics. Talk to your team, diagnose the issue and close your first ticket.</p>
+     <div class="w-btns"><a href="#play" class="w-btn w-btn-go w-btn-lg">Start a shift</a><a href="#minigames" class="w-btn w-btn-ghost w-btn-lg">Mini games</a></div>
+     <p class="w-live w-wait" id="w-live" aria-hidden="true" title="People playing in the last few minutes"><span class="w-dot" aria-hidden="true"></span><span id="w-livetxt">&nbsp;</span></p><p class="w-fine">12 chapters &nbsp; · &nbsp; 233 tickets &nbsp; · &nbsp; 5 mini games</p><a class="tr-guide" href="guide.html">Open the field guide &rarr;</a></div>
     <div class="w-heroart"><div class="w-monitor"><canvas id="preview" width="${MW*TS*2}" height="${MH*TS*2}" aria-label="The Ridgeline Logistics office from the game"></canvas>
      <div class="w-feed" id="w-feed" aria-live="off"></div></div></div>
    </div></section>
@@ -7086,7 +7086,7 @@ function renderAbout(){
     <p>Now and then, after a shift, the game may ask how it's going: a star rating, a few taps and an optional comment. It only sends what you pick or write, never your name, and you can say "Not now" or "Don't ask me again". A comment only ever appears on this website if you tick "You can quote my comment", and then without a name. It doesn't ask if you turned off anonymous play stats.</p></div>`)}
    ${sec("about","contact","Contact",`<div class="w-contact"><div><h3>Bugs and ideas</h3><p>Questions, feedback, bug reports or partnership ideas for this version go to the <a href="${IMON_ISSUES}" target="_blank" rel="noopener">issue tracker on GitHub</a>.</p></div>
     <div><h3>Find us on</h3><p>Updates, clips and behind the scenes at IMON.world.</p>${socialRow()}</div>
-    <div><h3>The original game</h3><p>Ticket Rush was made by ${CREATOR}. The original, and the author's own account of it, is at <a href="${UPSTREAM_URL}" target="_blank" rel="noopener">ticketrushgame.com</a>.</p></div></div>`,"w-alt")}
+    <div><h3>The original game</h3><p>Ticket Rush was made by ${CREATOR}. Read the <a href="guide.html">IMON game guide</a>.</p></div></div>`,"w-alt")}
   </main>${siteFooter()}`;
 }
 function drawPreview(){
@@ -7197,7 +7197,7 @@ function applyRoute(){
   else if(!same&&!keep)scr.scrollTo(0,0);
 }
 // Back, Forward and hash links. Both events can fire for one hash change, so a route already shown is skipped.
-function routeChanged(){kofiClose();if(location.href!==ROUTED)applyRoute()}
+function routeChanged(){if(location.href!==ROUTED)applyRoute()}
 window.addEventListener("hashchange",routeChanged);
 window.addEventListener("popstate",routeChanged);
 // Links to site pages change the page without reloading the game (Ctrl/Cmd/Shift-click still opens a new tab)
@@ -7209,7 +7209,7 @@ document.addEventListener("click",e=>{
   e.preventDefault();
   if(href===location.hash){if(routeFromHash()!=="play")applyRoute();return}
   location.hash=href;
-  kofiClose();});
+  });
 /* Each page's tab title, search description and canonical address. The server writes the same into the HTML it
    sends for each page (scripts/prerender.js copies them into lib/prerender.json), and the home page's <title> and
    description in <head> must match PAGE_META.home. */
@@ -7287,22 +7287,6 @@ function startReveal(scr){
   const vh=scr.clientHeight;
   startReveal.io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("w-in");startReveal.io.unobserve(e.target)}}),{root:scr,rootMargin:"0px 0px -8% 0px"});
   els.forEach(el=>{if(el.getBoundingClientRect().top<vh*.92)return;el.classList.add("w-rv");startReveal.io.observe(el)})}
-/* Tips open Ko-fi's own tip box in a pop-up over the page, so people don't leave the site.
-   The payment happens inside Ko-fi's frame (card or PayPal); the page never sees payment details.
-   Ctrl/Cmd-click still opens Ko-fi in a new tab, and the pop-up has a link to do the same.
-
-   IMON addition: the tip box is switched off. The button that opened it is gone,
-   so nothing should be able to reach this code any more - but the click handler
-   below still matches any stray Ko-fi link, so the box is left in place and
-   simply never opened. The keyboard handler stays too, for the same reason. */
-const KOFI_EMBED=KOFI+"/?hidefeed=true&widget=true&embed=true&preview=true";
-function kofiOpen(){return}
-function kofiClose(){const m=document.getElementById("kofimodal");if(!m||m.hidden)return;m.hidden=true;document.documentElement.classList.remove("kf-lock");if(kofiOpen.back&&kofiOpen.back.focus)kofiOpen.back.focus()}
-document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="'+KOFI+'"]');if(!a||a.hasAttribute("data-kofi-out"))return;
-  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();siteMenu&&siteMenu(false);});
-document.addEventListener("keydown",e=>{const m=document.getElementById("kofimodal");if(!m||m.hidden)return;
-  if(e.key==="Escape"){e.preventDefault();kofiClose();return}
-  if(e.key==="Tab"){const f=[...m.querySelectorAll("button,a,iframe")];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}},true);
 /* Live numbers on the home page, from /api/public (totals only, nothing about any one player) */
 const WSTATS={timer:0};
 function fmtN(n){return Math.round(n).toLocaleString("en-US")}
@@ -7804,7 +7788,7 @@ function drawShareCard(cv,D){const c=cv.getContext("2d"),W=1200,H=630;cv.width=W
   if(D.medals)SKILLS.forEach((b,i)=>{const on=PROF.badges[b.id],cx=px+17+i*35.5,cy=py+336;c.fillStyle=on?b.c:"#d8d0bd";c.beginPath();c.arc(cx,cy,15,0,Math.PI*2);c.fill();c.lineWidth=3;c.strokeStyle=on?"#1a1612":"#b9b09b";c.stroke();
     c.fillStyle=on?"#fff":"#b9b09b";c.font="16px Silkscreen";c.textAlign="center";c.fillText(on?b.sym:"?",cx,cy+6);c.textAlign="left"});
   // footer
-  c.fillStyle="#5c5546";c.font="30px VT323";c.fillText("imon.com.bd/ticket-rush",L,H-62);c.textAlign="right";c.fillText("Your first IT job, before your first IT job.",W-62,H-62);c.textAlign="left"}
+  c.fillStyle="#5c5546";c.font="30px VT323";c.fillText("imon.com.bd/ticket-rush",L,H-62);c.textAlign="right";c.fillText("Ticket Rush",W-62,H-62);c.textAlign="left"}
 function shareOpen(kind,o){const D=shareData(kind,o);if(!D)return;SH=D;let m=document.getElementById("sharemodal");
   if(!m){m=document.createElement("div");m.id="sharemodal";m.className="kofimodal shmodal";m.hidden=true;document.body.appendChild(m);
     m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-shclose]")){shareClose();return}const b=e.target.closest("[data-sh]");if(b)shareGo(b.dataset.sh)});
@@ -9620,7 +9604,7 @@ function titleFoot(){const best=bestScore(),showBest=best&&!(PROF.asked&&!PROF.o
   return`<div class="tm-foot">${newInHtml()}${showBest?`<p class="tm-best">Best shift score: ${best}</p>`:""}
    <p class="tm-keys" aria-hidden="true"><kbd>&uarr;</kbd><kbd>&darr;</kbd> choose · <kbd>&larr;</kbd><kbd>&rarr;</kbd> change · <kbd>Enter</kbd> select · <kbd>Esc</kbd> back</p></div>`}
 function renderTitle(){if(touchMode()&&!phoneOk){tdNav("phonenote");return renderPhoneNote()}
-  const kick=FALL?"Happy Thanksgiving from the IT desk.":WINTER?"Happy holidays from the IT desk.":"Your first IT job, before your first IT job.";
+  const kick=FALL?"Happy Thanksgiving from the IT desk.":WINTER?"Happy holidays from the IT desk.":"Ticket Rush";
   return`<button class="tm-skip" data-a="tm-skip">Skip to Start</button>${siteNav("play")}<div class="tm"><div class="tm-head"><h1 class="logo tm-logo">Ticket Rush</h1><p class="tm-kicker">${kick}</p></div>
    <div class="tm-wrap${tdFirstTimer()?" first":""}">${titleScene()}${titleMenu()}</div>${titleFoot()}<div class="tm-admin" id="tm-admin">${ADMIN?adminTitleBox():""}</div></div>`}
 
@@ -9862,9 +9846,9 @@ function ppNewRun(mode,levels,only){if(ARC.run&&!ARC.sent)ppTrack(ARC.run.state=
   ARC.run=R;ARC.sent=false;ARCD.cmd.runs++;ARCD.cmd.seen=1;arcSave();ppStartQ();return R}
 function ppQList(R){const li=R.levels[R.li];return R.only?R.only:PP_LEVELS[li].q}
 function ppQ(R){R=R||ARC.run;return ppQList(R)[R.qi]}
-function ppStartQ(){const R=ARC.run;R.state="ask";R.hint=0;R.res=null;R.input="";R.qT=performance.now();R.hi=-1}
+function ppStartQ(){const R=ARC.run;R.state="ask";R.hint=0;R.res=null;R.input="";delete R.hiddenAt;R.qT=performance.now();R.hi=-1}
 function ppLimit(){return 30000}
-function ppSpeed(R){if(R.mode!=="round")return 0;const el=performance.now()-R.qT;return Math.max(0,Math.round(50*(1-el/ppLimit())))}
+function ppSpeed(R){if(R.mode!=="round")return 0;const el=(R.hiddenAt??performance.now())-R.qT;return Math.max(0,Math.round(50*(1-el/ppLimit())))}
 function ppMult(c){return c>=10?4:c>=6?3:c>=3?2:1}
 function ppAnswer(kind,val){const R=ARC.run;if(!R||R.state!=="ask")return;const q=ppQ(R);let res;
   if(q.t==="type"){res=ppCheck(q,val);if(res.empty)return;
@@ -9902,7 +9886,7 @@ function ppNext(){const R=ARC.run;if(!R||R.state!=="result")return;
 function ppLevelGo(){const R=ARC.run;if(!R)return;if(R.li+1<R.levels.length&&(R.mode==="round"||R.lastClear)){R.li++;R.qi=0;R.lvRight=0;R.lvHints=0;R.lvMiss=0;ppStartQ();arcRender()}else ppEnd("done")}
 function ppEnd(why){const R=ARC.run;if(!R)return;R.state="end";R.why=why;if(R.mode==="round"&&R.score>ARCD.cmd.best){R.newBest=true;ARCD.cmd.best=R.score}arcSave();ppTrack("end");arcSfx(why==="cups"?"no":"level");arcRender()}
 function ppTrack(msg){const R=ARC.run;if(!R||ARC.sent)return;ARC.sent=true;track("arcade",{title:"cmd",diff:R.mode,ticket:R.levels[R.li]+1,score:R.score,hints:R.hints,sec:Math.round((performance.now()-R.t0)/1000),msg})}
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&arcOn()&&ARC.run&&ARC.run.state!=="end"&&ARC.run.state!=="level")ppTrack("quit")});
+
 function arcSfx(k){if(k==="ok"){tone(660,.08,"triangle",.05);tone(880,.12,"triangle",.05,.08)}else if(k==="combo"){tone(988,.07,"triangle",.035,.2)}else if(k==="near"){tone(440,.1,"triangle",.045)}
   else if(k==="no"){tone(247,.16,"triangle",.05);tone(196,.22,"triangle",.05,.12)}else if(k==="bad"){tone(196,.3,"triangle",.06)}else if(k==="hint"){tone(587,.06,"triangle",.03)}
   else if(k==="level"){[523,659,784,1046].forEach((f,i)=>tone(f,.12,"triangle",.045,i*.1))}}
@@ -10076,7 +10060,7 @@ function showArcade(){syncImonBar();TD.fromArc=!arcBoxOn();const scr=arcRoot();i
     if(b)b.click();
     return}}
   cancelAnimationFrame(ppTimerRaf);const R=ARC.run;qgAfterRender(scr);
-  if(ARC.view==="play"&&R&&R.state==="ask"&&R.mode==="round"){const bar=document.getElementById("pp-tbar");const tick=()=>{if(!bar.isConnected)return;const f=Math.max(0,1-(performance.now()-R.qT)/ppLimit());bar.style.width=(f*100)+"%";bar.classList.toggle("low",f<.3);if(f>0)ppTimerRaf=requestAnimationFrame(tick)};tick()}
+  if(ARC.view==="play"&&R&&R.state==="ask"&&R.mode==="round"){const bar=document.getElementById("pp-tbar");const tick=()=>{if(!bar.isConnected)return;const f=Math.max(0,1-((R.hiddenAt??performance.now())-R.qT)/ppLimit());bar.style.width=(f*100)+"%";bar.classList.toggle("low",f<.3);if(f>0)ppTimerRaf=requestAnimationFrame(tick)};tick()}
   const touch=touchMode();let f=null;
   if(ARC.view==="play"&&R){if(R.state==="ask"){f=document.getElementById("pp-in");if(f&&touch){f=null}if(!f&&!touch)f=scr.querySelector(".pp-opt")}else f=document.getElementById("pp-next")}
   if(ARC.view==="qg"&&ARC.q){const b=ARC.q.state==="ask"?null:document.getElementById("pp-next");if(b&&!(touch&&ARC.q.state!=="end"))b.focus({preventScroll:true});else if(document.activeElement&&document.activeElement.blur&&scr.contains(document.activeElement))document.activeElement.blur();
@@ -10515,8 +10499,8 @@ function qgQ(R){R=R||ARC.q;return R.deck[R.i]}
 function qgNew(g,mode,only){if(ARC.q)qgTrack(ARC.q.state==="end"?"end":"quit");const G=QG[g];
   const R={g,mode,only:!!only,deck:only||G.deck(mode),i:0,score:0,combo:0,best:0,cups:3,right:0,missN:0,missed:[],hints:0,state:"ask",res:null,t0:performance.now(),sent:false};
   ARC.q=R;ARC.view="qg";if(!only){ARCD[g].runs++;arcSave()}qgStart();return R}
-function qgStart(){const R=ARC.q;R.state="ask";R.res=null;R.hint=0;R.cut=null;R.qT=performance.now();R.tEnd=0;clearTimeout(R.autoT)}
-function qgSpeed(R){if(R.mode!=="round")return 0;return Math.max(0,Math.round(50*(1-(performance.now()-R.qT)/qgLimit(R))))}
+function qgStart(){const R=ARC.q;R.state="ask";R.res=null;R.hint=0;R.cut=null;delete R.hiddenAt;R.qT=performance.now();R.tEnd=0;clearTimeout(R.autoT)}
+function qgSpeed(R){if(R.mode!=="round")return 0;return Math.max(0,Math.round(50*(1-((R.hiddenAt??performance.now())-R.qT)/qgLimit(R))))}
 function qgAnswer(i,timeout){const R=ARC.q;if(!R||R.state!=="ask")return;const G=QG[R.g],q=qgQ(R),a=G.right(q);if(!timeout&&R.cut&&R.cut.includes(i))return;
   const ok=!timeout&&i===a;let pts=0,lost=false;R.tEnd=performance.now();
   if(ok){R.right++;if(!R.hint)R.combo++;pts=Math.round((100+qgSpeed(R))*(R.hint?.5:1))*ppMult(R.combo);if(R.combo>=3&&ppMult(R.combo)>ppMult(R.combo-1))arcSfx("combo");arcSfx("ok");
@@ -10541,7 +10525,17 @@ function qgEnd(why){const R=ARC.q;if(!R)return;clearTimeout(R.autoT);R.state="en
   if(R.mode==="round"&&!R.only){if(R.score>D.best){R.newBest=D.best>0||R.score>0;D.best=R.score}R.stars=G.stars(R);D.stars=Math.max(D.stars||0,R.stars)}
   arcSave();qgTrack("end");arcSfx(why==="cups"&&!(R.stars>0)?"no":"level");arcRender()}
 function qgTrack(msg){const R=ARC.q;if(!R||R.sent)return;R.sent=true;track("arcade",{title:R.g,diff:R.mode,ticket:R.i+(R.state==="ask"?0:1),score:R.score,hints:R.hints,sec:Math.round((performance.now()-R.t0)/1000),msg})}
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&arcOn()&&ARC.q&&ARC.q.state!=="end")qgTrack("quit")});
+// IMON addition: don't charge the player for time in a hidden tab.
+document.addEventListener("visibilitychange",()=>{
+  for(const round of [ARC.run, ARC.q]){
+    if(!round || round.state!=="ask" || round.mode!=="round")continue;
+    if(document.hidden) round.hiddenAt ??= performance.now();
+    else if(round.hiddenAt!=null){
+      round.qT+=performance.now()-Math.max(round.qT,round.hiddenAt);
+      delete round.hiddenAt;
+    }
+  }
+});
 function qgStarsHtml(n){return`<span class="arc-stars" aria-label="${n} of 3 stars">${"&#9733;".repeat(n)}<span class="off">${"&#9733;".repeat(3-n)}</span></span>`}
 /* ---------- Screens ---------- */
 function qgHeader(R,back){return`<div class="arc-top"><button class="btn arc-back" data-a="${back}" data-nav="back">&lsaquo; Mini games</button><h1 class="arc-h">${QG[R.g].name}</h1></div>`}
@@ -10573,7 +10567,7 @@ function qgAfterRender(scr){const R=ARC.q;cancelAnimationFrame(paRaf);if(ARC.vie
   scr.querySelectorAll("canvas.pl-cv").forEach(cv=>{const c=cv.getContext("2d");c.imageSmoothingEnabled=false;drawPlug(c,cv.dataset.k)});
   if(R.g==="port"&&R.state!=="end")paDraw();
   const bar=document.getElementById("qg-tbar"),G=QG[R.g];
-  if(bar&&R.state==="ask"&&R.mode==="round"){const tick=()=>{if(!bar.isConnected||ARC.q!==R||R.state!=="ask")return;const f=Math.max(0,1-(performance.now()-R.qT)/qgLimit(R));bar.style.width=(f*100)+"%";bar.classList.toggle("low",f<.3);
+  if(bar&&R.state==="ask"&&R.mode==="round"){const tick=()=>{if(!bar.isConnected||ARC.q!==R||R.state!=="ask")return;const f=Math.max(0,1-((R.hiddenAt??performance.now())-R.qT)/qgLimit(R));bar.style.width=(f*100)+"%";bar.classList.toggle("low",f<.3);
     if(f>0)ppTimerRaf=requestAnimationFrame(tick);else if(G.hard)qgAnswer(-1,true)};tick()}}
 function qgKeys(e){const k=e.key,R=ARC.q,el=document.activeElement||document.body;if(!R)return false;
   if(k==="Escape"){qgAct(R.state==="end"?"qg-hub":"qg-quit",{});return true}

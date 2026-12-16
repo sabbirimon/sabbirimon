@@ -99,7 +99,7 @@ export async function setArcadeMusic(value){
   return music;
 }
 
-export const effectNotes = { brick: [740, 520], power: [440, 587, 740, 988], pulse: [208, 132], enabled: [392, 523], lesson: [392, 494], run: [294, 440], correct: [523, 659, 784], retry: [330, 294], bookmark: [740, 880], portal: [392, 587, 784], clock: [660], click: [440], move: [310], roll: [270, 380, 490], start: [330, 440, 660], coin: [660, 990], eat: [570, 760], merge: [440, 660], hit: [150, 90], crash: [190, 100, 45], win: [440, 550, 660, 880], coast: [196, 247, 294, 370], raindrop: [980, 620], beacon: [392, 392, 587], charge: [185, 277, 415, 622] };
+export const effectNotes = { guide: [494,622,740], switchLab: [330,494], closeGuide: [494,370], brick: [740, 520], power: [440, 587, 740, 988], pulse: [208, 132], enabled: [392, 523], lesson: [392, 494], run: [294, 440], correct: [523, 659, 784], retry: [330, 294], bookmark: [740, 880], portal: [392, 587, 784], clock: [660], click: [440], move: [310], roll: [270, 380, 490], start: [330, 440, 660], coin: [660, 990], eat: [570, 760], merge: [440, 660], hit: [150, 90], crash: [190, 100, 45], win: [440, 550, 660, 880], coast: [196, 247, 294, 370], raindrop: [980, 620], beacon: [392, 392, 587], charge: [185, 277, 415, 622] };
 export function soundEffect(context,kind) {
   const notes=effectNotes[kind] || effectNotes.click;
   try {
@@ -148,4 +148,13 @@ export function initGameSoundControls() {
     }
   });
   gameSoundObserver.observe(document.body, { childList: true, subtree: true });
+}
+
+// Native disclosure controls work with the keyboard too. Only play on a real click.
+if (typeof document !== 'undefined' && document.body?.querySelector?.('.track-switch')) {
+  document.addEventListener('click',event=>{
+    const summary=event.target.closest?.('.track-switch summary,.study-chapter summary,.lab-learn summary');
+    if(!summary || !event.isTrusted)return;
+    playSound(summary.parentElement.open?'closeGuide':summary.closest('.track-switch')?'switchLab':'guide');
+  });
 }

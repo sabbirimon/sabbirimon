@@ -714,7 +714,18 @@ export function initWorld(canvas, { onCollect = () => {} } = {}) {
       robot(width*(portrait?.16:.93),height*.95);
       return;
     }
-    if (scene === 'neon-coast' || scene === 'coastal-boardwalk') {
+    if (scene === 'neon-coast') {
+      // Bright reflections of the coastal skyline, broken by passing ripples.
+      for(let i=0;i<32;i++){
+        const x=width*(.1+(i%8)*.11), y=height*(.66+Math.floor(i/8)*.045);
+        ctx.globalAlpha=.35+.23*Math.sin(t*2+i);
+        rect(x+Math.sin(t+i)*4,y,4+i%9,1,i%2?'#45f4ff':'#ff74de');
+      }
+      ctx.globalAlpha=1;
+      robot(width*.71,height*.89);
+      return;
+    }
+    if (scene === 'coastal-boardwalk') {
       for (let i=0;i<10;i++) {
         const x=width*(.06+i*.056), y=height*(.64+(i%3)*.025);
         ctx.globalAlpha=.2+.13*Math.sin(t+i);
@@ -724,6 +735,16 @@ export function initWorld(canvas, { onCollect = () => {} } = {}) {
       robot(width*.71,height*.89);
       return;
     }
+    if(scene==='twilight-lake'){
+      // Expanding rings across the still water.
+      ctx.save();
+      for(let i=0;i<7;i++){
+        const phase=(t*.21+i*.37)%1;
+        ctx.strokeStyle='rgba(175,220,255,'+(.52*(1-phase))+')';
+        ctx.beginPath();ctx.ellipse(width*(.21+.09*i),height*(.74+.04*(i%3)),3+phase*17,1+phase*3,0,0,2*Math.PI);ctx.stroke();
+      }
+      ctx.restore();
+    }
     // Thin atmospheric clouds sit behind the UI; detail remains visible through them.
     cloud(width*.08+Math.sin(t*.08)*9,height*.16,.8,p,.11);
     cloud(width*.71-Math.sin(t*.07)*8,height*.26,.65,p,.09);
@@ -732,7 +753,7 @@ export function initWorld(canvas, { onCollect = () => {} } = {}) {
       const shimmer=.18+(Math.sin(t*1.2+i*2.1)+1)*.13;
       ctx.globalAlpha=shimmer;rect(x+Math.sin(t*.6+i)*3,y,3+i%4,1,scene==='neon-forest'?'#c5c0ff':'#d2ffef');
     }ctx.globalAlpha=1;
-    for(let i=0;i<4;i++) {
+    if(scene==='waterfall-valley')for(let i=0;i<4;i++) {
       const x=(width*.13+i*width*.22+t*(2+i*.4))%(width+15)-5,y=height*(.32+(i%3)*.05),flap=motion&&Math.sin(t*3+i)>0?1:-1;
       ctx.globalAlpha=.65;rect(x,y,2,1,'#e3f0d8');rect(x-2,y+flap,2,1,'#e3f0d8');rect(x+2,y+flap,2,1,'#e3f0d8');
     }ctx.globalAlpha=1;
@@ -827,8 +848,8 @@ export function initWorld(canvas, { onCollect = () => {} } = {}) {
     ctx.restore();
     } else drawBiome(WORLD_ART[scene]?'forest':scene,p,cy,px,py);
     }
-    if (['mountains','islands','waterfall-valley','energy-ridge','forest'].includes(scene)) {
-      const ridgeX=width*.87, ridgeY=height*(scene==='energy-ridge'?.53:portrait?.68:.75);
+    if (scene==='energy-ridge') {
+      const ridgeX=width*.87, ridgeY=height*.53;
       horizonFarm(p,ridgeY-height*.22);
       polygon([[width*.7,height],[width*.74,ridgeY+18],[ridgeX-12,ridgeY],[ridgeX+12,ridgeY],[width*.95,ridgeY+17],[width,height*.79],[width,height]],p.mountain[1]);
       rect(ridgeX-11,ridgeY,22,2,p.grassLight);

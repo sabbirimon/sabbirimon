@@ -20,6 +20,7 @@
  * Their response headers are configured in docs/_headers.
  */
 
+import { handleBlog } from './blog.js';
 import {
   handleFiles,
   handleHealth,
@@ -198,6 +199,7 @@ async function handleApi(request, env, url) {
   const path = url.pathname.replace(/^\/api\/?/, '');
 
   // A check that the deployment is alive and can see its bindings.
+  if (path === 'blog') return handleBlog(request,env,url);
   if (path === 'health') {
     return handleHealth(env);
   }

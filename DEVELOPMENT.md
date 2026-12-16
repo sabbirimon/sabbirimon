@@ -207,7 +207,7 @@ built from published incidents.
 **The re-sync rule — this is the important one.** The ported `ticket-rush.js` is kept
 re-syncable from upstream. Every IMON addition lives either in `alert.js` (a separate
 file, so it never conflicts) or inside a clearly-marked `/* IMON addition */` block in
-`ticket-rush.js`. The file currently carries **101** such markers. A new IMON change to
+`ticket-rush.js`. The file currently carries **102** such markers. A new IMON change to
 the game file goes in a marked block; a new feature that can live on its own goes in
 `alert.js` or in a new `days-*.js` chapter file. Do not edit an upstream block without
 marking it.
@@ -536,3 +536,10 @@ Apply `scripts/course-content.sql` after `scripts/site-management.sql` to add th
 Edit the language mappings, core-learning notes and provider problem lists in `scripts/build-interview-practice.mjs`. Run `node scripts/build-interview-practice.mjs` to regenerate the static pages under `docs/practice/`. Run the same command with `--check` to detect stale generated pages, then run `node scripts/course-catalog.mjs --check` and `python3 scripts/check-site.py`. The problem lists are learning resources. Completion checkboxes are local self-assessments and never award exam credit.
 
 See [learning requirements](REQUIREMENTS.md) for acceptance criteria and [build progress](BUILD-PROGRESS.md) for the last verified status.
+
+## Learning and community updates · December 2026
+
+- Run `node scripts/course-catalog.mjs` and `node scripts/build-study-pages.mjs` after curriculum edits. The coding paths in `scripts/learning-paths.mjs` select existing chapters. Every course has a project and an independent check in `scripts/course-projects.mjs`. Run `node --test tests/learning-journeys.test.mjs` to verify exercise links.
+- Run `python3 scripts/profile-motion.py` with librsvg installed to regenerate the profile animations and still frames. Both SVGs run without JavaScript.
+- The community blog needs the Cloudflare Worker and its COURSE_DB D1 binding. Static preview serves the editorial note only. The first authenticated submission creates the table and indexes. The Worker verifies Supabase sessions and calls can_edit_site for reviews. The dashboard includes pending and published articles. A withdrawal clears the text and leaves a record for rate limiting.
+- Verify with a test user and a separate editor on a staging deployment before promoting submissions. Test submit, review, publish, withdraw and a rejected non-editor request. The automated SQLite test substitutes auth responses and does not exercise live credentials.

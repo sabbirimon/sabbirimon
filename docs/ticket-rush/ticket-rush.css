@@ -2195,3 +2195,43 @@ body.tr-playing .consent-panel,body.pcopen .consent-panel{display:none!important
   .tr-alert{animation:none}
   .tr-alert.out{transition:none}
 }
+
+/* IMON arcade cabinet. Keep the desktop simulation and its window controls separate. */
+@font-face{font-family:Silkscreen;src:url(../fonts/silkscreen-regular.ttf);font-display:swap}
+@font-face{font-family:Mulish;src:url(../fonts/mulish-regular.ttf);font-display:swap}
+@font-face{font-family:Mulish;src:url(../fonts/mulish-extra-bold.ttf);font-weight:700 950;font-display:swap}
+#screen.sitemode .w{font-family:Mulish,system-ui,sans-serif}
+#screen.sitemode .tr-imonword{color:#ffd563}
+#screen.sitemode .w-hero{
+ background:radial-gradient(ellipse at 79% 45%,#243967 0%,transparent 55%),linear-gradient(115deg,#090e22,#131936);
+ color:#f1f6ff;isolation:isolate;position:relative;padding-block:clamp(48px,7.6vw,124px);
+ border-bottom:1px solid #4e5380
+}
+#screen .w-hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#748af614 1px,transparent 1px),linear-gradient(90deg,#748af614 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to right,transparent,#000)}
+#screen .w-herogrid{position:relative;align-items:center;gap:clamp(24px,4vw,72px)}
+#screen .w-hero h1{font:400 clamp(3.1rem,6.5vw,6rem)/1 Silkscreen,monospace;letter-spacing:-.08em;color:#ffda75;text-shadow:0 5px #ac4c48,0 9px #080c1d;margin:.24em 0 .39em}
+#screen .tr-path{color:#83f7da;font:400 1rem/1.5 Silkscreen,monospace}
+#screen .w-hero .w-lead{color:#e3eafa;font:400 clamp(17px,1.4vw,22px)/1.55 Mulish,sans-serif;max-width:39ch}
+#screen .w-hero .w-btn{color:#0d152c;background:#86f1cf;border:2px solid #adffe8;box-shadow:0 4px #2a907e;border-radius:8px;font:700 17px/1.35 Mulish,sans-serif;letter-spacing:0;padding:13px 20px}
+#screen .w-hero .w-btn-ghost{background:#202d50;color:white;border-color:#566990;box-shadow:0 4px #0a1226}
+#screen .w-hero .w-btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
+#screen .w-hero .w-fine{color:#c1cfea;margin:26px 0 12px;font:700 15px/1.5 Mulish,sans-serif}
+#screen .tr-guide{color:#9de2ff;font:700 16px/1.5 Mulish,sans-serif;text-underline-offset:4px}
+#screen .w-monitor{border:1px solid #7885ce;background:#182340;box-shadow:0 0 0 6px #121a36,0 30px 70px #06061a88,0 0 50px #5972ff39;padding:12px}
+#screen .w-hero .w-wait,#screen .w-hero .w-snow{display:none}
+#screen .w-hero :focus-visible{outline:3px solid #ffd96d;outline-offset:5px}
+@media(max-width:1180px){
+ #screen .w-top .tr-imonbar .tr-gamenav{display:none}
+ #screen .tr-imonin{justify-content:space-between;flex-wrap:nowrap;gap:6px}
+ #screen .tr-imonbrand{min-width:0;gap:8px}
+ #screen .w-top .w-acts{margin:0;flex:none}
+}
+@media(max-width:530px){
+ #screen .w-top .tr-imonproduct,#screen .w-top .tr-imonsep{display:none}
+ #screen .w-hero .w-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ #screen .w-hero .w-btn{padding-inline:5px}
+ #screen .w-hero .w-feed{display:none}
+ #screen .w-hero .w-heroart{margin:12px 6px}
+}
+#screen .w-hero .w-btn.w-btn-ghost{color:#f1f6ff!important}
+#screen .w-hero .w-leaves{opacity:.4;pointer-events:none}
