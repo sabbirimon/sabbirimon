@@ -89,8 +89,8 @@ An open-source builder from **Dhaka, Bangladesh**, exploring the space between *
 <p align="center">
   <a href="https://imon.com.bd/systems.html">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="docs/art/tower-grid.png">
-      <img src="docs/art/tower-grid.gif" width="864" alt="Six spinning wind turbines, a solar farm, three 5G towers and two data halls connected by a three-wire power line.">
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/city-circuit.png">
+      <img src="assets/city-circuit.svg" width="864" alt="An evening train crosses a skyline lit by flowing signals.">
     </picture>
   </a>
 </p>
@@ -98,7 +98,7 @@ An open-source builder from **Dhaka, Bangladesh**, exploring the space between *
   <a href="https://imon.com.bd/systems.html#workbench"><img src="assets/profile-buttons/try-labs.svg" width="240" alt="Try labs"></a>
 </p>
 
-Follow the yellow power lines from the solar panels and wind turbines, then trace the cyan data packets between towers. Open the Systems Lab to predict what happens when a service loses capacity, or [build your own city grid in Gridworks](https://imon.com.bd/gridworks/).
+Watch the express train cross the river as packets travel between rooftops. Open the Systems Lab to predict what happens when a service loses capacity, or [build your own city grid in Gridworks](https://imon.com.bd/gridworks/).
 
 ### Pick a lab challenge
 
@@ -129,15 +129,15 @@ Follow the yellow power lines from the solar panels and wind turbines, then trac
   </tr>
 </table>
 
-[Course catalog](https://imon.com.bd/courses.html) · [Practical exams](https://imon.com.bd/exams/) · [Browser tools](https://imon.com.bd/tools/)
+[Course catalog](https://imon.com.bd/courses.html) · [24 coding paths](https://imon.com.bd/learn/code/) · [Community blog](https://imon.com.bd/blog/) · [Practical exams](https://imon.com.bd/exams/) · [Browser tools](https://imon.com.bd/tools/)
 
-#### A closer look at the radio link
+#### Follow a signal
 
 <p align="center">
-  <a href="https://imon.com.bd/systems.html"><img src="assets/cellular-5g.svg" width="760" alt="Three cell towers exchanging signals with the 5G core. Open the Systems Lab."></a>
+  <a href="https://imon.com.bd/systems.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/signal-flow.png"><img src="assets/signal-flow.svg" width="864" alt="Pulses travelling through an animated wave. Open the Systems Lab."></picture></a>
 </p>
 
-The phone is the user equipment (UE). Each tower is a 5G base station (gNB). The arcs illustrate a handover between neighboring base stations, which lets a moving phone stay connected.
+Each dot represents a packet moving through a shared channel. [Try the Networking Lab](https://imon.com.bd/networking.html) to explore what changes when a connection fills up.
 
 ### A few things I'm building
 
@@ -154,10 +154,10 @@ Meshlit and OmniCast approach the same phone from two directions. Meshlit gives 
 
 | Project | What it explores | Built with |
 | :--- | :--- | :--- |
-| [**Meshlit**](https://github.com/sabbirimon/meshlit) | Local GGUF models and agents on Android, plus a native desktop workspace for chat and coding. | Kotlin on Android · Rust and JavaScript in Studio |
+| [**Meshlit**](https://github.com/sabbirimon/meshlit) | Local chat and companions on Android and desktop. [Desktop downloads](https://github.com/sabbirimon/meshlit/releases/latest) include local model routing and ARTEX review. | Rust · Android · Desktop |
 | [**OmniCast**](https://github.com/sabbirimon/OmniCast) | Mirror, control, and record Android over USB or Wi-Fi, with desktop device tools. | Kotlin |
 | [**OmniRecovery**](https://github.com/sabbirimon/OmniRecovery) | Cross-platform data recovery, verified USB acquisition, and forensic inspection. | Rust |
-| [**HyperL**](https://github.com/sabbirimon/HyperL) | Experimental AI compute with sharding, memory-tier planning, SafeTensors tools and authenticated workers. | Rust · Python |
+| [**HyperL**](https://github.com/sabbirimon/HyperL) | [Offline Studio](https://github.com/sabbirimon/HyperL/releases/latest) and experimental AI compute with sharding, memory-tier planning, SafeTensors tools and authenticated workers. | Rust · Python |
 
 [Browse my public repositories →](https://github.com/sabbirimon?tab=repositories)
 
