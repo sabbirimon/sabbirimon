@@ -36,6 +36,12 @@
 </div>
 <div class="release-links"><a href="https://github.com/sabbirimon/OmniRecovery/releases/tag/v0.3.17-r12">Release notes</a><a href="https://github.com/sabbirimon/OmniRecovery/releases/download/v0.3.17-r12/SHA256SUMS.txt">SHA-256 checksums</a><a href="https://github.com/sabbirimon/OmniRecovery/tree/v0.3.17-r12">Source for this build</a><a href="https://github.com/sabbirimon/OmniRecovery/tree/main">Main branch</a></div>
 </section>
+<section class="prose" id="quick-guide" aria-labelledby="guide-title"><h2 id="guide-title">Plan a recovery without overwriting the source</h2>
+<details><summary>Choose the input</summary><p>Use a copy of an acquired image for a first scan. Keep the original untouched and choose a separate destination with enough free space.</p></details>
+<details><summary>Review results</summary><p>Compare filesystem and signature matches. Preview a few recovered files and check their contents before relying on filenames or counts.</p></details>
+<details><summary>Keep a record</summary><p>Save the scan report with your results and record the source digest. Encryption, overwrites and discarded storage blocks can limit recovery.</p></details>
+<details><summary>Verify an update</summary><p>Use the checksum from the release that contains your exact download. Compare it with <code>Get-FileHash FILE</code> in PowerShell, <code>shasum -a 256 FILE</code> on macOS or <code>sha256sum FILE</code> on Linux. Keep the previous build until the new one opens and your first check succeeds.</p></details>
+</section>
 
 <h2 class="feature-heading">WHAT IT DOES</h2>
 <div class="feature-grid">

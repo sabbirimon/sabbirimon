@@ -19,3 +19,10 @@ Run local AI chat with Qwen, twelve animated companions and six illustrated room
 
 - [Paired preview for Android ARM64 and Intel macOS](https://github.com/sabbirimon/meshlit/releases/tag/peers-2026.12.16) Development-signed APK and ad hoc Mac app. One optional saved peer, foreground reconnect and independent answers from two local models. [Setup](https://imon.com.bd/meshlit/#mac-r7).
 - [AQUOS R7 test results](https://github.com/sabbirimon/meshlit/blob/2e954b7d6b1a5920f846321ef9ae95c46010eec2/docs/MAC_R7_LINK.md) Five cross-network HyperL checks passed via imon.com.bd with a 405 ms median round trip. USB layer splitting is experimental and slower than the Intel Mac alone.
+
+## Choose a local chat or a paired session
+
+- Start with one model. Extract the complete desktop package. Open Chat and ask the included Qwen model a short question with networking off. Check the model name before adding another model in Settings → Local models.
+- Connect a second device. Use the paired preview on both supported devices. Match the Android ARM64 build with the Intel Mac build from the same paired release. Verify the peer and model before sharing a prompt.
+- If a model will not load. Close unused models to free memory, then try one smaller model. A paired preview, an editor extension and the standalone desktop app have separate release files.
+- [Quick guide](https://imon.com.bd/meshlit/#quick-guide)

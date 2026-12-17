@@ -14,3 +14,10 @@ Build C and C++ applications with the HyperL native SDK. Explore Goose extension
 - Engineering handoff: https://github.com/sabbirimon/HyperL/blob/feature/native-mlir-engine/docs/ARCHITECTURE_AND_ROADMAP.md
 
 - [Development preview · When should a projection stay on the Mac?](https://github.com/sabbirimon/HyperL/blob/a79acab846fa7ecee97a66c3090bf355ba28e5b5/docs/R7_MAC_QUALIFICATION.md) Across five USB runs the Mac and AQUOS R7 produced the correct combined output for a 256 × 256 projection. The median was 656 ms with transfer and startup, compared with 36 ms on the Mac alone. Studio now compares setup costs and repeated runs on the selected GPU and CPU in the development build.
+
+## Choose Studio, the engine or the SDK
+
+- Try local chat. For a first offline prompt, extract the complete Studio ZIP. Keep the bundled CPU server and model alongside the launcher. Select the desktop build for your processor.
+- Check one calculation. For a reproducible run, use the engine archive and the projection example below. Verify the input digest and compare the planned output size with the result before scaling up.
+- Integrate the runtime. Use the native SDK for application development. Keep its headers and libraries together. Match your compiler target to the library architecture and record which backend ran.
+- [Quick guide](https://imon.com.bd/hyperl/#quick-guide)

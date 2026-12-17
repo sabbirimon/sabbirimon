@@ -49,6 +49,12 @@
 <p>For Debian 13, Enterprise Linux 10 with EPEL, Alpine edge and the Windows Bluetooth calling companion, open the release and choose the asset for your CPU. Android and Alpine use different APK files.</p>
 <div class="release-links"><a href="#compare">Compare mirroring apps</a><a href="https://github.com/sabbirimon/OmniCast/releases/tag/v2.1.5">Release notes</a><a href="https://github.com/sabbirimon/OmniCast/releases/download/v2.1.5/SHA256SUMS">SHA-256 checksums</a><a href="https://github.com/sabbirimon/OmniCast/tree/v2.1.5">Source for this build</a><a href="https://github.com/sabbirimon/OmniCast/tree/main">Main branch</a></div>
 </section>
+<section class="prose" id="quick-guide" aria-labelledby="guide-title"><h2 id="guide-title">Get a reliable first mirror</h2>
+<details><summary>Connect one phone</summary><p>Start with a data-capable USB cable. Unlock the Android phone, enable USB debugging and accept the prompt for your own computer. Select that device in Studio.</p></details>
+<details><summary>Check audio and video</summary><p>Make a short test recording with permission. Replay it to check the audio source, orientation and frame pacing before starting a longer session.</p></details>
+<details><summary>If the screen stays blank</summary><p>Check the selected device, cable and authorization. Try the home screen before changing capture settings. Protected apps can restrict screen capture.</p></details>
+<details><summary>Verify an update</summary><p>Use the checksum from the release that contains your exact download. Compare it with <code>Get-FileHash FILE</code> in PowerShell, <code>shasum -a 256 FILE</code> on macOS or <code>sha256sum FILE</code> on Linux. Keep the previous build until the new one opens and your first check succeeds.</p></details>
+</section>
 
 <section class="prose" id="benefits" aria-labelledby="benefits-heading">
 <h2 id="benefits-heading">What you can do with OmniCast</h2>

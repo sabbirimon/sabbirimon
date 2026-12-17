@@ -60,11 +60,11 @@ PROJECTS = {
     },
     "meshlit": {
         "repo": "meshlit",
-        "tags": (r"^v\d",),
+        "tags": (r"^desktop-\d",),
     },
     "hyperl": {
         "repo": "HyperL",
-        "tags": (r"^engine-v",),
+        "tags": (r"^studio-\d",),
     },
 }
 
@@ -119,10 +119,17 @@ def newest_release(repo, tag_patterns):
     rows.sort(key=lambda row: (row["published_at"], row["id"]), reverse=True)
     matching = [row for row in rows
                 if any(re.match(pattern, row["tag_name"]) for pattern in tag_patterns)]
+    desktop = {"meshlit":"MeshLit-Desktop-", "HyperL":"HyperL-Studio-"}.get(repo)
     for row in matching:
+        if desktop:
+            names = {a["name"] for a in row.get("assets", []) if a["state"] == "uploaded"}
+            targets = ("Windows-X64", "Linux-X64", "macOS-ARM64", "macOS-Intel")
+            if all(desktop + t + ".zip" in names for t in targets):
+                return row
+            continue
         if row.get("assets"):
             return row
-    return matching[0] if matching else None
+    return matching[0] if matching and not desktop else None
 
 
 def pretty_version(tag):
@@ -231,7 +238,8 @@ def rewrite_page(project, config, release):
         match.group("tag") for match in DOWNLOAD_RE.finditer(text)
         if match.group("repo").lower() == repo.lower()
     )
-    own_tag = counts.most_common(1)[0][0] if counts else tag
+    own_tag = next((t for t, _ in counts.most_common()
+                    if any(re.match(pattern,t) for pattern in config["tags"])),tag)
     # Only the tag the page is about moves to the new release. The
     # others are older releases the page deliberately links to.
     movable = {own_tag} if own_tag in existing else set()

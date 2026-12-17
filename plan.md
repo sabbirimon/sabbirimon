@@ -486,3 +486,6 @@ The new chapters do not score "did you find the right cause". They score:
 A password reset without checking inbox rules, OAuth grants and live sessions is
 **partially correct**, not correct. That distinction — what you verified versus what
 you assumed — is what the incident chapters teach, and what the desk chapters do not.
+
+## Project guides refresh
+Refresh the four public project guides from published releases. Include setup, common troubleshooting and update verification. Check downloads and production copies.

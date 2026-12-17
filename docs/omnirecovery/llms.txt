@@ -1,0 +1,8 @@
+# OmniRecovery
+
+## Plan a recovery without overwriting the source
+
+- Choose the input. Use a copy of an acquired image for a first scan. Keep the original untouched and choose a separate destination with enough free space.
+- Review results. Compare filesystem and signature matches. Preview a few recovered files and check their contents before relying on filenames or counts.
+- Keep a record. Save the scan report with your results and record the source digest. Encryption, overwrites and discarded storage blocks can limit recovery.
+- [Quick guide](https://imon.com.bd/omnirecovery/#quick-guide)

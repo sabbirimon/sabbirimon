@@ -13,3 +13,10 @@
 - [Open issues](https://github.com/sabbirimon/OmniCast/issues)
 
 Android determines available sensors and call audio. Windows Bluetooth calling needs a compatible paired handset. Consult the validation report for hardware coverage.
+
+## Get a reliable first mirror
+
+- Connect one phone. Start with a data-capable USB cable. Unlock the Android phone, enable USB debugging and accept the prompt for your own computer. Select that device in Studio.
+- Check audio and video. Make a short test recording with permission. Replay it to check the audio source, orientation and frame pacing before starting a longer session.
+- If the screen stays blank. Check the selected device, cable and authorization. Try the home screen before changing capture settings. Protected apps can restrict screen capture.
+- [Quick guide](https://imon.com.bd/omnicast/#quick-guide)
