@@ -150,14 +150,26 @@ Each dot represents a packet moving through a shared channel. [Try the Networkin
   </a>
 </p>
 
-Meshlit and OmniCast approach the same phone from two directions. Meshlit gives it a local AI workspace. OmniCast brings its screen and controls to a desktop.
+MeshLit and OmniCast approach the same phone from two directions. MeshLit gives it a local AI workspace. OmniCast brings its screen and controls to a desktop.
 
 | Project | What it explores | Built with |
 | :--- | :--- | :--- |
-| [**Meshlit**](https://github.com/sabbirimon/meshlit) | Local chat and companions on Android and desktop. [Desktop downloads](https://github.com/sabbirimon/meshlit/releases/latest) include local model routing and ARTEX review. | Rust · Android · Desktop |
+| [**MeshLit**](https://github.com/sabbirimon/meshlit) | Local chat and companions on Android and desktop. [Desktop downloads](https://imon.com.bd/meshlit/#desktop) include local model routing and ARTEX review. | Rust · Android · Desktop |
 | [**OmniCast**](https://github.com/sabbirimon/OmniCast) | Mirror, control, and record Android over USB or Wi-Fi, with desktop device tools. | Kotlin |
 | [**OmniRecovery**](https://github.com/sabbirimon/OmniRecovery) | Cross-platform data recovery, verified USB acquisition, and forensic inspection. | Rust |
-| [**HyperL**](https://github.com/sabbirimon/HyperL) | [Offline Studio](https://github.com/sabbirimon/HyperL/releases/latest) and experimental AI compute with sharding, memory-tier planning, SafeTensors tools and authenticated workers. | Rust · Python |
+| [**HyperL**](https://github.com/sabbirimon/HyperL) | [Offline Studio](https://imon.com.bd/hyperl/#desktop) and experimental AI compute with sharding, memory-tier planning, SafeTensors tools and authenticated workers. | Rust · Python |
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/project-signal.png">
+  <img src="assets/project-signal.svg" width="900" alt="MeshLit for local chat, OmniCast for mirroring, OmniRecovery for recovery and HyperL for compute.">
+</picture>
+
+#### Try one small experiment
+
+- [MeshLit](https://imon.com.bd/meshlit/#quick-guide) · Ask a local model a question with networking off, then check which model answered.
+- [OmniCast](https://imon.com.bd/omnicast/#quick-guide) · Connect one Android phone by USB and check a short recording for audio sync.
+- [OmniRecovery](https://imon.com.bd/omnirecovery/#quick-guide) · Scan a copy of a test disk image and preview recovered files.
+- [HyperL](https://imon.com.bd/hyperl/#quick-guide) · Run the sample projection and compare its planned and actual output sizes.
 
 [Browse my public repositories →](https://github.com/sabbirimon?tab=repositories)
 

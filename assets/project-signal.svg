@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="164" viewBox="0 0 900 164" role="img" aria-labelledby="title desc">
+<title id="title">Four projects for working with devices</title>
+<desc id="desc">Local chat, screen mirroring, data recovery and compute, connected by a decorative animated signal.</desc>
+<defs>
+ <linearGradient id="night" x2="1" y2=".6"><stop stop-color="#0c152e"/><stop offset="1" stop-color="#221d50"/></linearGradient>
+ <linearGradient id="path"><stop stop-color="#76e5d2"/><stop offset=".34" stop-color="#92c3ff"/><stop offset=".66" stop-color="#ffc073"/><stop offset="1" stop-color="#cbb3ff"/></linearGradient>
+ <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#acbdf0" opacity=".15"/></pattern>
+ <path id="wire" d="M110 62H190l8 -10 10 22 12 -31 10 36 11 -17H414l9 -14 9 23 12 -26 11 33 10 -16H638l10 -11 10 21 10 -30 12 36 12 -16H793"/>
+</defs>
+<style>
+.flow{stroke-dasharray:14 112;animation:trace 3s linear infinite}
+.eye{animation:blink 5s ease-in-out infinite;transform-origin:110px 59px}
+.scan{animation:scan 2.5s ease-in-out alternate infinite}
+@keyframes trace{to{stroke-dashoffset:-252}}
+@keyframes blink{0%,43%,48%,100%{transform:scaleY(1)}45%{transform:scaleY(.1)}}
+@keyframes scan{to{transform:translateY(18px)}}
+@media(prefers-reduced-motion: reduce){*{animation:none!important}}
+text{font-family:system-ui,sans-serif;text-anchor:middle;font-size:20px;font-weight:650;fill:#f4f6ff}
+.sub text{font-size:14px;fill:#bbc8e7;font-weight:400}
+</style>
+<rect width="900" height="164" rx="18" fill="url(#night)"/><rect width="900" height="164" rx="18" fill="url(#dots)"/>
+<g stroke="url(#path)" stroke-width="3" fill="none" stroke-linejoin="round"><use href="#wire" opacity=".35"/><use class="flow" href="#wire"/></g>
+<g fill="#121d3d" stroke-width="4" stroke-linejoin="round">
+ <g stroke="#76e5d2"><path d="M80 41h8v-7h45v7h8v36h-8v7h-23l-15 10V84H88v-7h-8Z"/><path class="eye" d="M99 52v12m23 -12v12"/><path d="M106 68h9"/></g>
+ <g stroke="#92c3ff"><rect x="300" y="35" width="65" height="43" rx="4"/><path d="M330 78v9m-15 0h30"/><rect x="345" y="48" width="25" height="42" rx="4"/><path d="M355 83h5M310 62l8 -8 10 10 7 -8"/></g>
+ <g stroke="#ffc073"><path d="M531 37h51l9 29v18h-70V66Z"/><path d="M521 66h70m-57 9h18m21 0h7"/><path class="scan" d="M537 43h39"/></g>
+ <g stroke="#cbb3ff"><path d="M763 25v11m15 -11v11m15 -11v11m15 -11v11m-45 46v12m15 -12v12m15 -12v12m15 -12v12m-67 -47h11m-11 13h11m-11 13h11m66 -26h11m-11 13h11m-11 13h11"/><rect x="752" y="36" width="66" height="47" rx="4"/><path d="M773 48v23m24 -23v23m-24 -12h24"/></g>
+</g>
+<text x="110" y="119">MeshLit</text><text x="335" y="119">OmniCast</text><text x="556" y="119">OmniRecovery</text><text x="785" y="119">HyperL</text>
+<g class="sub"><text x="110" y="142">Local chat</text><text x="335" y="142">Screen mirroring</text><text x="556" y="142">Data recovery</text><text x="785" y="142">AI compute</text></g>
+</svg>
