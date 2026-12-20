@@ -7,9 +7,9 @@ Run local AI chat with Qwen, twelve animated companions and six illustrated room
 
 - Product guide: https://imon.com.bd/meshlit/
 - Source: https://github.com/sabbirimon/meshlit/tree/desktop-2026.12.16.1
-- Earlier Android preview assets and checksums: https://github.com/sabbirimon/meshlit/releases/tag/companions-2026.12.14
+- Desktop and Android companion assets and checksums: https://github.com/sabbirimon/meshlit/releases/tag/desktop-2026.12.16.1
 - Native runtime: Rust, egui, C/C++ and llama.cpp. The Android package targets ARM64 and x86_64 on API 28+. Separate Mac archives target Intel and Apple silicon. Private conversation text and roleplay premises stay out of the preferences file.
-- User guide: https://github.com/sabbirimon/meshlit/blob/companions-2026.12.14/docs/COMPANIONS.md
+- User guide: https://github.com/sabbirimon/meshlit/blob/desktop-2026.12.16.1/docs/COMPANIONS.md
 
 - Illustrated feature list and all twelve profiles: https://imon.com.bd/meshlit/#companion-features
 - Desktop Studio 2.0.52 includes the companion room, searchable controls and workspace approvals. Sound effects and spoken replies have independent switches.

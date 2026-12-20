@@ -16,7 +16,7 @@
 <div><div class="kicker"><img src="logo.svg" alt="">Heterogeneous compute</div>
 <h1>HyperL</h1>
 <p class="lede">One projection, three GPUs. HyperL split a model layer across Intel, AMD and Adreno hardware and checked the combined result against a reference.</p>
-<div class="actions"><a class="primary" href="#desktop">Download Studio</a><a href="#evidence">Explore hardware results</a><a href="#start">Run the CPU engine</a></div></div>
+<div class="actions"><a class="primary" href="#desktop">Download Studio</a><a href="#native-sdk">Get the native SDK</a><a href="#evidence">Hardware results</a><a href="#start">Run the CPU engine</a></div></div>
 <figure class="gpu-map"><figcaption>How 256 rows were shared</figcaption>
 <div class="map-layout"><svg viewBox="0 0 160 160" aria-hidden="true" focusable="false">
 <defs><pattern id="row-cells" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10V0H10" fill="none" stroke="#102622" stroke-width="2.5"/></pattern></defs>
@@ -44,7 +44,8 @@
 <section class="section" id="native-sdk"><h2>Build with the native HyperL SDK</h2>
 <p>Use the C ABI, C++20 wrapper or optional Goose example from an installed CMake package. The graph compiler can validate supported operations and emit Metal, CUDA, HIP, OpenCL, Vulkan GLSL or C99 source.</p>
 <p>The Intel Mac kit ran the same multiply and ReLU graph on Intel UHD Graphics 630 and AMD Radeon Pro 560X. Both returned <code>0, 6, 12</code>. Other targets need their own compiler and hardware checks.</p>
-<div class="refs"><a href="https://github.com/sabbirimon/HyperL/releases/tag/native-sdk-2026.12.14">Download the SDK, Studio and Android CPU diagnostic</a></div></section>
+<p>For an Intel Mac, download the SDK archive and its checksums into the same folder. Run <code>shasum -a 256 HyperL-native-SDK-macOS-Intel.tar.gz</code> there. Compare the result with the SDK entry before extracting the archive.</p>
+<div class="refs"><a href="https://github.com/sabbirimon/HyperL/releases/download/studio-2026.12.16/HyperL-native-SDK-macOS-Intel.tar.gz">Intel Mac SDK (.tar.gz)</a><a href="https://github.com/sabbirimon/HyperL/releases/download/studio-2026.12.16/SHA256SUMS.txt">SHA-256 checksums</a><a href="https://github.com/sabbirimon/HyperL/blob/studio-2026.12.16/docs/NATIVE_SDK.md">CMake guide</a><a href="https://github.com/sabbirimon/HyperL/releases/tag/studio-2026.12.16">All downloads and Android diagnostic</a></div></section>
 <section class="section" id="start">
 <h2>Run your first projection</h2><div class="cols">
 <article>
